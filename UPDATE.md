@@ -107,6 +107,13 @@ Yalnızca son günleri iste (günlük: son 5 gün, haftalık: son 3 hafta, aylı
 
 Haftalık seriler (rezerv, yabancı akışları, kredi, mevduat) TCMB'de Perşembe günleri bir önceki hafta için yayımlanır; yeni satır yoksa bu normaldir.
 
+## 5. Haber sekmesi (N · HABER): `kap.txt`, `gundem.txt`, `lig.txt`
+Bu dosyalar bağlantı çıktısı değil, web aramasıyla derlenir. Biçim: `## metadata` (source, `updated: YYYY-MM-DD SS:DD Istanbul`), `## data`, ardından ```tsv bloğu.
+- `kap.txt` sütunları: `date code type summary source url`. Son 5 iş gününün KAP bildirimleri (Borsa MCP `get_news` boş dönerse haber sitelerinin "KAP'ta öne çıkanlar / günün KAP haberleri" derlemelerinden: hisse.net, infoyatirim, ekonomist, CNBC-e, Midas, borsatek). `type` şunlardan biri: Yeni iş, Sermaye, Temettü, Geri alım, Satış, Birleşme, Yönetim, Finansman, Yatırım, Halka arz, Finansal. 25–40 satır; en yeni üstte olmak zorunda değil, sayfa tarihe göre sıralar.
+- `gundem.txt` sütunları: `date category headline source url`. `category`: Politika, Ekonomi, Dünya, Spor. Son 2–3 günden 15–25 başlık; dengeli dağıt (her kategoriden en az 3).
+- `lig.txt` sütunları: `rank team played points`. Süper Lig puan durumunun ilk 10'u, güncel haftadan.
+- Özet ve başlıkları **kendi cümlenle** yaz (en fazla ~15 kelime, rakamları koru); kaynak metni kopyalama. `url` gerçek haber sayfası olmalı, uydurma bağlantı yazma. Doğrulayamadığın haberi ekleme.
+
 ## 4. Kontrol ve gönderim
 1. `python3 build.py` → "index.html built" yazmalı.
 2. Script sözdizimi testi + (varsa) headless Chrome ile sayfayı aç, konsol hatası olmamalı.

@@ -102,6 +102,20 @@ html, body { margin: 0; background: #000; }
 .al-items { display: flex; gap: 14px; overflow-x: auto; white-space: nowrap; flex: 1 1 auto; scrollbar-width: none; }
 .al-it b { margin-right: 4px; } .al-it.high b { color: var(--dn); } .al-it.medium b { color: var(--am); } .al-it.low b { color: var(--cy); }
 .al-bell { font: inherit; font-size: 10.5px; background: #161616; color: var(--mu); border: 1px solid var(--ln); padding: 1px 6px; cursor: pointer; flex: 0 0 auto; }
+.nw-tab { color: #ff9ad5 !important; }
+.tabs .nw-tab[aria-selected="true"] { color: #000 !important; }
+.nw-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 2px 0 6px; }
+.nw-bar button { font: inherit; font-size: 11px; background: #161616; color: var(--tx); border: 1px solid var(--ln); border-left: 3px solid var(--c, var(--am)); padding: 2px 8px; cursor: pointer; }
+.nw-bar button[aria-pressed="true"] { background: var(--c, var(--am)); color: #000; }
+.nw-search { font: inherit; font-size: 11px; background: #0a0a0a; color: var(--tx); border: 1px solid var(--ln); padding: 3px 7px; margin-left: auto; min-width: 240px; }
+.nw-tag { display: inline-block; font-size: 10px; padding: 0 5px; border: 1px solid var(--c, #aaa); color: var(--c, #aaa); white-space: nowrap; }
+.nw-code { color: var(--am); font-weight: 700; white-space: nowrap; }
+tr.nw-day td { color: var(--cy); font-weight: 700; padding-top: 8px; border-bottom: 1px solid var(--ln); letter-spacing: .06em; }
+.nw-list { max-height: 640px; overflow: auto; }
+.nw-item { display: grid; grid-template-columns: 82px 74px 1fr auto; gap: 8px; align-items: baseline; padding: 5px 2px; border-bottom: 1px solid var(--ln); font-size: 11.5px; }
+.nw-dt { color: var(--mu); font-size: 10.5px; } .nw-src { color: var(--mu); font-size: 10.5px; white-space: nowrap; }
+.nw-h a, .tb td a { color: var(--tx); text-decoration: none; } .nw-h a:hover, .tb td a:hover { color: var(--am); text-decoration: underline; }
+@media (max-width: 700px) { .nw-item { grid-template-columns: 1fr; gap: 2px; } .nw-search { min-width: 0; width: 100%; } }
 .sh-btns { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 0 6px; }
 .sh-btns button { font: inherit; font-size: 11px; background: #161616; color: var(--tx); border: 1px solid var(--ln); padding: 3px 8px; cursor: pointer; }
 .sh-btns button[aria-pressed="true"] { background: var(--cy); color: #000; border-color: var(--cy); }
@@ -211,10 +225,11 @@ ul.soon li::marker { color: var(--am); }
     <button role="tab" data-tab="credit"><span class="k">9</span>CREDIT</button>
     <button role="tab" data-tab="private"><span class="k">P</span>PRIVATE</button>
     <button role="tab" data-tab="ship" class="sh-tab"><span class="k">T</span>SHIPPING</button>
+    <button role="tab" data-tab="news" class="nw-tab"><span class="k">N</span>HABER</button>
     <button role="tab" data-tab="kaan" class="kn-tab"><span class="k">K</span>KAAN</button>
     <button class="mon" type="button" aria-pressed="false" title="Rotates through the tabs every 15 seconds">▶ MONITOR<i></i></button>
   </nav>
-  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, K tabs · [ ] functions · M monitor )" aria-label="Command line"></div>
+  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, N, K tabs · [ ] functions · M monitor )" aria-label="Command line"></div>
   <div class="al-strip" data-draw="al-strip" aria-live="polite"></div>
 
   <!-- 0 MARKETS -->
@@ -953,6 +968,27 @@ ul.soon li::marker { color: var(--am); }
 <p class="note">Harita VesselFinder'ın ücretsiz gömme aracıdır (kıyı AIS kapsamı). Görünmüyorsa tarayıcı eklentisi üçüncü taraf içeriği engelliyor olabilir.</p></div></div>
 </div>
 <p class="note" style="margin-top:4px">Kaynak: IMF PortWatch (sayfa açılınca tarayıcıdan canlı çekilir), VesselFinder, TCMB EVDS.</p>
+  </section>
+
+  <section class="page" id="news" hidden>
+<div class="kv">
+      <div><div class="l">KAP BİLDİRİMİ</div><div class="v" data-draw="nw-k-kap">—</div><div class="c" data-draw="nw-k-kap-c">—</div></div>
+      <div><div class="l">EN SIK BAŞLIK</div><div class="v" data-draw="nw-k-type">—</div><div class="c" data-draw="nw-k-type-c">—</div></div>
+      <div><div class="l">GÜNDEM</div><div class="v" data-draw="nw-k-gnd">—</div><div class="c" data-draw="nw-k-gnd-c">—</div></div>
+      <div><div class="l">SÜPER LİG LİDERİ</div><div class="v kn-y" data-draw="nw-k-lig">—</div><div class="c" data-draw="nw-k-lig-c">—</div></div>
+    </div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="KAP" aria-selected="true"><b>KAP</b>Borsa şirket bildirimleri</button><button data-fn="GNDM" aria-selected="false"><b>GNDM</b>Gündem · politika · ekonomi · dünya · spor</button></div>
+<div class="fsub" data-fn="KAP">
+<div class="pn" style="margin-top:4px"><h2><span class="n">KAP 1</span>Şirket bildirimleri<span class="live"><i class="blink">●</i> CANLI</span><span class="s" data-draw="nw-upd">—</span></h2><div class="bd"><div class="nw-bar" data-draw="nw-kap-types"></div><div class="tw"><table class="tb"><thead><tr><th>Kod</th><th>Başlık</th><th>Özet</th><th class="r">Son TL</th><th class="r">Gün</th><th>Kaynak</th></tr></thead><tbody data-draw="nw-kap"></tbody></table></div>
+<p class="note">Bildirimler KAP'a gönderilen açıklamalardan, haber sitelerinin KAP derlemeleri üzerinden kendi ifademizle özetlenmiştir; tam metin için kaynağa ya da kap.org.tr'ye bakın. Fiyat, kod sayfadaki BIST listelerinde varsa gösterilir. Yatırım tavsiyesi değildir.</p></div></div>
+</div>
+<div class="fsub" data-fn="GNDM" hidden>
+<div class="g ov-main" style="margin-top:4px">
+<div class="pn"><h2><span class="n">GNDM 1</span>Gündem<span class="s">başlıklar kendi ifademizle · tıklayınca kaynağa gider</span></h2><div class="bd"><div class="nw-bar" data-draw="nw-cats"></div><div class="nw-list" data-draw="nw-gnd"></div></div></div>
+<div class="ov-side"><div class="pn"><h2><span class="n">GNDM 2</span>Süper Lig puan durumu<span class="s">ilk 10</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>#</th><th>Takım</th><th class="r">O</th><th class="r">P</th><th class="r">Fark</th></tr></thead><tbody data-draw="nw-lig"></tbody></table></div></div></div></div>
+</div>
+</div>
+<p class="note" style="margin-top:4px">Kaynaklar: KAP (haber sitesi derlemeleri), Bloomberg HT, Midas, Türkiye Gazetesi, Sporx ve diğerleri. Zamanlanmış güncelleme bu dosyaları da yeniler.</p>
   </section>
 
   <section class="page" id="kaan" hidden>
