@@ -64,10 +64,11 @@
         .map(([m, v]) => Object.assign({ m }, v)).filter((x) => x.n >= new Date(Date.UTC(+x.m.slice(0, 4), +x.m.slice(5, 7), 0)).getUTCDate()).sort((a, b) => a.m < b.m ? -1 : 1);
       mon.forEach((x) => { const y = mon.find((z) => z.m === (+x.m.slice(0, 4) - 1) + x.m.slice(4)); x.exp_y = y ? pch(x.exp, y.exp) : null; x.imp_y = y ? pch(x.imp, y.imp) : null; x.calls_y = y ? pch(x.calls, y.calls) : null; });
       S.mon = mon;
-      S.st = 'ok';
+      S.st = 'ok'; window.TTship = S; setTimeout(() => document.dispatchEvent(new Event('tt-ship')), 0);
     } catch (e) { console.error('ship', e); S.st = 'err'; S.err = String(e.message || e); }
     redraw();
   }
+  document.addEventListener('DOMContentLoaded', () => setTimeout(() => { if (S.st === 'idle') load(); }, 1500));
   const ensure = () => { if (S.st === 'idle') load(); return S.st === 'ok'; };
   const NAMES = [];
   const draw = (name, fn) => { NAMES.push(name); dash.draw(name, (el) => { if (!ensure()) { if (!el.closest('.kv')) { el.replaceChildren(); const p = document.createElement('div'); p.className = 'tt-empty'; p.textContent = S.st === 'err' ? 'PortWatch verisi alınamadı: ' + S.err : 'PortWatch verisi yükleniyor…'; el.appendChild(p); } else el.textContent = S.st === 'err' ? '—' : '…'; return; } fn(el); }); };

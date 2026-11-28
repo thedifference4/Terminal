@@ -97,6 +97,11 @@ html, body { margin: 0; background: #000; }
 .tabs .mon[aria-pressed="true"] i { animation: prog var(--mon, 15s) linear infinite; }
 @keyframes prog { from { width: 0; } to { width: 100%; } }
 .tabs .hint { margin-left: 8px; }
+.al-strip { display: flex; align-items: center; gap: 8px; border: 1px solid var(--ln); background: #0a0a0a; padding: 2px 6px; font-size: 11px; min-height: 22px; overflow: hidden; }
+.al-lab { background: var(--dn); color: #000; font-weight: 700; padding: 0 5px; letter-spacing: .06em; flex: 0 0 auto; }
+.al-items { display: flex; gap: 14px; overflow-x: auto; white-space: nowrap; flex: 1 1 auto; scrollbar-width: none; }
+.al-it b { margin-right: 4px; } .al-it.high b { color: var(--dn); } .al-it.medium b { color: var(--am); } .al-it.low b { color: var(--cy); }
+.al-bell { font: inherit; font-size: 10.5px; background: #161616; color: var(--mu); border: 1px solid var(--ln); padding: 1px 6px; cursor: pointer; flex: 0 0 auto; }
 .sh-btns { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 0 6px; }
 .sh-btns button { font: inherit; font-size: 11px; background: #161616; color: var(--tx); border: 1px solid var(--ln); padding: 3px 8px; cursor: pointer; }
 .sh-btns button[aria-pressed="true"] { background: var(--cy); color: #000; border-color: var(--cy); }
@@ -210,6 +215,7 @@ ul.soon li::marker { color: var(--am); }
     <button class="mon" type="button" aria-pressed="false" title="Rotates through the tabs every 15 seconds">▶ MONITOR<i></i></button>
   </nav>
   <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, K tabs · [ ] functions · M monitor )" aria-label="Command line"></div>
+  <div class="al-strip" data-draw="al-strip" aria-live="polite"></div>
 
   <!-- 0 MARKETS -->
   <section class="page" id="piyasa">
@@ -454,7 +460,7 @@ ul.soon li::marker { color: var(--am); }
       <div><div class="l">REAL EFFECTIVE RATE</div><div class="v" data-draw="fx-k-reer">—</div><div class="c" data-draw="fx-k-reer-c">—</div></div>
       <div><div class="l">DOLLAR INDEX</div><div class="v" data-draw="fx-k-dxy">—</div><div class="c">DXY</div></div>
     </div>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="FXC" aria-selected="true"><b>FXC</b>TRY monitor · crosses</button><button data-fn="WCRS" aria-selected="false"><b>WCRS</b>World currencies</button><button data-fn="FRD" aria-selected="false"><b>FRD</b>Forwards · carry</button><button data-fn="FXV" aria-selected="false"><b>FXV</b>Volatility</button><button data-fn="CBFX" aria-selected="false"><b>CBFX</b>CBRT · REER</button></div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="FXC" aria-selected="true"><b>FXC</b>TRY monitor · crosses</button><button data-fn="WCRS" aria-selected="false"><b>WCRS</b>World currencies</button><button data-fn="FRD" aria-selected="false"><b>FRD</b>Forwards · carry</button><button data-fn="FXV" aria-selected="false"><b>FXV</b>Volatility</button><button data-fn="CBFX" aria-selected="false"><b>CBFX</b>CBRT · REER</button><button data-fn="FLOW" aria-selected="false"><b>FLOW</b>Yabancı akış · rezerv</button></div>
 <div class="fsub" data-fn="FXC">
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">FXC 1</span>Turkish lira monitor<span class="s">TRY per unit · change of each currency against TRY (red = TRY weaker)</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Pair</th><th>Currency</th><th class="r">TRY</th><th class="r">1W</th><th class="r">1M</th><th class="r">3M</th><th class="r">6M</th></tr></thead><tbody data-draw="fx-try"></tbody></table></div><p class="note">USD/TRY and EUR/TRY: CBRT and Borsa quotes; other crosses derived from USD rates (Yahoo Finance). Changes use weekly closes.</p></div></div>
@@ -484,6 +490,23 @@ ul.soon li::marker { color: var(--am); }
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">CBFX 1</span>Real effective exchange rate<span class="s">CPI-based, 2025 = 100 · higher = real TRY appreciation</span></h2><div class="bd"><div class="tt-chart" style="min-height:240px" data-draw="fx-reer" aria-label="REER"></div></div></div>
 <div class="pn"><h2><span class="n">CBFX 2</span>CBRT FX operations<span class="s">swap stocks and TRY-settled FX forwards, weekly</span></h2><div class="bd"><div class="tt-chart" style="min-height:240px" data-draw="fx-ops" aria-label="CBRT swaps and forwards"></div><div class="tw" style="margin-top:6px"><table class="tb"><thead><tr><th>Position</th><th class="r">Latest</th><th class="r">4W chg</th><th class="r">6M chg</th></tr></thead><tbody data-draw="fx-ops-table"></tbody></table></div><p class="note">Source: CBRT EVDS, weekly (week-ending Friday; a week still in progress is not shown).</p></div></div>
+</div>
+</div>
+  <div class="fsub" data-fn="FLOW" hidden>
+<div class="kv" style="margin-top:4px">
+      <div><div class="l">YABANCI DİBS</div><div class="v" data-draw="fl-k-bond">—</div><div class="c" data-draw="fl-k-bond-c">—</div></div>
+      <div><div class="l">YABANCI HİSSE</div><div class="v" data-draw="fl-k-eq">—</div><div class="c" data-draw="fl-k-eq-c">—</div></div>
+      <div><div class="l">BRÜT REZERV</div><div class="v" data-draw="fl-k-res">—</div><div class="c" data-draw="fl-k-res-c">—</div></div>
+      <div><div class="l">SWAP HARİÇ</div><div class="v" data-draw="fl-k-ex">—</div><div class="c" data-draw="fl-k-ex-c">—</div></div>
+    </div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">FLOW 1</span>Haftalık yabancı akışı<span class="s">milyar $ · DİBS: TCMB · hisse: stok değişimi − fiyat etkisi</span></h2><div class="bd"><div class="tt-chart" data-draw="fl-flows" aria-label="Yabancı akışları"></div></div></div>
+<div class="pn"><h2><span class="n">FLOW 2</span>Yabancı pozisyon stokları<span class="s">milyar $ · piyasa değeri</span></h2><div class="bd"><div class="tt-chart" data-draw="fl-stocks" aria-label="Yabancı stokları"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">FLOW 3</span>TCMB rezervleri<span class="s">milyar $ · haftalık</span></h2><div class="bd"><div class="tt-chart" data-draw="fl-res" aria-label="TCMB rezervleri"></div></div></div>
+<div class="pn"><h2><span class="n">FLOW 4</span>Haftalık tablo<span class="s">son 12 hafta</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Hafta</th><th class="r">DİBS akışı mn $</th><th class="r">Hisse akışı mn $*</th><th class="r">BIST100 $ getiri</th><th class="r">Brüt rezerv $mr</th><th class="r">Haftalık</th><th class="r">Altın</th><th class="r">Döviz</th><th class="r">Swap hariç</th></tr></thead><tbody data-draw="fl-tbl"></tbody></table></div>
+<p class="note">* Hisse akışı tahmindir: yabancı hisse stokundaki haftalık değişimden BIST 100'ün dolar getirisi kadar fiyat etkisi düşülür; yabancı portföyün endeksten farklı seyri hata payı yaratır. Swap hariç rezerv = brüt − TCMB'nin alım yönlü swap stoku; net rezerv değildir (TCMB döviz yükümlülükleri dahil edilmez).</p></div></div>
 </div>
 </div>
   </section>
@@ -886,7 +909,7 @@ ul.soon li::marker { color: var(--am); }
       <div><div class="l">İSTANBUL BOĞAZI</div><div class="v" data-draw="sh-k-bos">—</div><div class="c" data-draw="sh-k-bos-c">—</div></div>
       <div><div class="l">SÜVEYŞ</div><div class="v" data-draw="sh-k-suez">—</div><div class="c" data-draw="sh-k-suez-c">—</div></div>
     </div>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="TRPT" aria-selected="true"><b>TRPT</b>Türkiye limanları</button><button data-fn="CHKP" aria-selected="false"><b>CHKP</b>Boğazlar · geçiş noktaları</button><button data-fn="DTIC" aria-selected="false"><b>DTIC</b>Dış ticaret · aylık</button><button data-fn="AIS" aria-selected="false"><b>AIS</b>Canlı gemi haritası</button></div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="TRPT" aria-selected="true"><b>TRPT</b>Türkiye limanları</button><button data-fn="CHKP" aria-selected="false"><b>CHKP</b>Boğazlar · geçiş noktaları</button><button data-fn="DTIC" aria-selected="false"><b>DTIC</b>Dış ticaret · aylık</button><button data-fn="NAVL" aria-selected="false"><b>NAVL</b>Navlun · denizcilik hisseleri</button><button data-fn="AIS" aria-selected="false"><b>AIS</b>Canlı gemi haritası</button></div>
 <div class="fsub" data-fn="TRPT">
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">TRPT 1</span>Deniz yolu ihracat ve ithalat tonajı<span class="s">bin ton/gün · 7 günlük ortalama · AIS tahmini</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-tr-ton" aria-label="Türkiye deniz yolu tonajı"></div></div></div>
@@ -906,6 +929,11 @@ ul.soon li::marker { color: var(--am); }
 </div>
 <div class="fsub" data-fn="DTIC" hidden>
 <div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">DTIC A</span>Dış ticaret, USD<span class="s">TÜİK · EVDS · 12 aylık toplam</span></h2><div class="bd"><div class="tt-chart" data-draw="dt-usd" aria-label="Dış ticaret USD"></div></div></div>
+<div class="pn"><h2><span class="n">DTIC B</span>Değer mi, hacim mi?<span class="s">dolar ihracatı ile deniz yolu tonajının yıllık farkı</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Ay</th><th class="r">İhracat $mr</th><th class="r">Yıllık</th><th class="r">İthalat $mr</th><th class="r">Yıllık</th><th class="r">Denge $mr</th><th class="r">Karşılama</th><th class="r">Deniz ihr. ton yıllık</th><th class="r">Fiyat/karma etkisi</th></tr></thead><tbody data-draw="dt-tbl"></tbody></table></div>
+<p class="note">Son sütun: dolar bazlı ihracat artışı eksi deniz yolu tonaj artışı. Pozitifse büyüme fiyat ya da daha değerli ürün karmasından, negatifse ağırlıkla hacimden geliyor. Kara ve hava taşımacılığı tonajda yok, yaklaşık bir okumadır.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">DTIC 1</span>Aylık ihracat tonajı<span class="s">deniz yolu · yıllık %</span></h2><div class="bd"><div data-draw="sh-mon-exp" aria-label="Aylık ihracat tonajı"></div></div></div>
 <div class="pn"><h2><span class="n">DTIC 2</span>Aylık ithalat tonajı<span class="s">deniz yolu · yıllık %</span></h2><div class="bd"><div data-draw="sh-mon-imp" aria-label="Aylık ithalat tonajı"></div></div></div>
 </div>
@@ -914,6 +942,11 @@ ul.soon li::marker { color: var(--am); }
 <div class="pn"><h2><span class="n">DTIC 4</span>Cari denge ve enerji<span class="s">TCMB EVDS · 12 aylık toplam, milyar $</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-ca" aria-label="Cari denge ve enerji dengesi"></div>
 <p class="note">Tonaj, resmi dış ticaret verisinden (TÜİK, ay bitiminden ~4 hafta sonra) haftalar önce gelir: yön için öncü gösterge, tutar için değil.</p></div></div>
 </div>
+</div>
+<div class="fsub" data-fn="NAVL" hidden>
+<div class="pn" style="margin-top:4px"><h2><span class="n">NAVL 1</span>Navlun ve denizcilik<span class="s">BDRY ve BWET navlun vadelilerini izleyen ETF'ler · Baltık endekslerinin günlük vekili</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Kod</th><th>Gösterge</th><th class="r">Son $</th><th class="r">1A</th><th class="r">3A</th><th class="r">1Y</th><th class="r">52H aralıkta</th><th class="r">52H dip – zirve</th></tr></thead><tbody data-draw="nv-tbl"></tbody></table></div></div></div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">NAVL 2</span>Son 1 yıl<span class="s">başlangıç = 100 · kalın: navlun ETF'leri, kesikli: hisseler</span></h2><div class="bd"><div class="tt-chart" data-draw="nv-chart" aria-label="Navlun ve denizcilik hisseleri"></div>
+<p class="note">BDRY, Capesize/Panamax/Supramax navlun vadelilerini (Baltık Kuru Yük endekslerine bağlı) tutar; BWET tanker navlun vadelilerini. Navlun yükselişi Türkiye için ithal hammadde ve enerjinin daha pahalı gelmesi, ihracatçının teslim maliyetinin artması demektir. Yahoo Finance, Borsa üzerinden.</p></div></div>
 </div>
 <div class="fsub" data-fn="AIS" hidden>
 <div class="pn" style="margin-top:4px"><h2><span class="n">AIS 1</span>Canlı gemi haritası<span class="live"><i class="blink">●</i> CANLI</span><span class="s">VesselFinder · gemiye tıklayınca bayrak, tip, varış limanı</span></h2><div class="bd"><div class="sh-btns" data-draw="sh-ais-btn"></div><div data-draw="sh-ais" aria-label="Canlı AIS haritası"></div>
