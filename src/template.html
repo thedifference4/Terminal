@@ -97,22 +97,27 @@ html, body { margin: 0; background: #000; }
 .tabs .mon[aria-pressed="true"] i { animation: prog var(--mon, 15s) linear infinite; }
 @keyframes prog { from { width: 0; } to { width: 100%; } }
 .tabs .hint { margin-left: 8px; }
-.kn-tab { color: #ffd23c !important; }
-.kn-banner { border: 1px solid #2a3a8a; background: #0b1240; }
-.kn-stripe { height: 5px; background: repeating-linear-gradient(90deg, #ffd23c 0 28px, #1b2a8b 28px 56px); }
-.kn-title { padding: 8px 12px; font-size: 22px; font-weight: 800; letter-spacing: .12em; color: #ffd23c; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.kn-title .kn-sub { font-size: 11px; font-weight: 400; letter-spacing: .06em; color: #c9d2ff; }
+.sh-btns { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 0 6px; }
+.sh-btns button { font: inherit; font-size: 11px; background: #161616; color: var(--tx); border: 1px solid var(--ln); padding: 3px 8px; cursor: pointer; }
+.sh-btns button[aria-pressed="true"] { background: var(--cy); color: #000; border-color: var(--cy); }
+.sh-tab { color: var(--cy) !important; }
+.tabs .sh-tab[aria-selected="true"], .tabs .kn-tab[aria-selected="true"] { color: #000 !important; }
+.kn-tab { color: #fdb912 !important; }
+.kn-banner { border: 1px solid #8a1426; background: #2a0509; }
+.kn-stripe { height: 5px; background: repeating-linear-gradient(90deg, #fdb912 0 28px, #a90432 28px 56px); }
+.kn-title { padding: 8px 12px; font-size: 22px; font-weight: 800; letter-spacing: .12em; color: #fdb912; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.kn-title .kn-sub { font-size: 11px; font-weight: 400; letter-spacing: .06em; color: #ffd9c2; }
 .kn-title .kn-sub b { color: #ff6b6b; }
-.kn-dot { color: #ffd23c; font-size: 14px; }
-.kn-y { color: #ffd23c !important; }
-tr.kn-fb td { background: rgba(255, 210, 60, .07); }
+.kn-dot { color: #ff4545; font-size: 14px; }
+.kn-y { color: #fdb912 !important; }
+tr.kn-gs td { background: rgba(255, 69, 69, .09); }
 .kn-bar { height: 8px; background: linear-gradient(90deg, #ffa028, #ff4545); }
 .kn-gb { background: linear-gradient(90deg, #2ee66b, #ffa028 50%, #ff4545) !important; }
 .kn-wire { max-height: 560px; overflow: auto; }
 .kn-hl { display: flex; gap: 8px; padding: 4px 2px; border-bottom: 1px solid var(--ln); font-size: 11px; line-height: 1.35; color: #e6e6e6; }
 .kn-hl .kn-t { color: var(--am); flex: 0 0 34px; }
-.kn-hl:first-child { color: #ffd23c; }
-@media (prefers-reduced-motion: no-preference) { .kn-title { text-shadow: 0 0 10px rgba(255, 210, 60, .35); } .kn-hl:first-child { animation: glow 2.4s ease-in-out infinite; } }
+.kn-hl:first-child { color: #fdb912; }
+@media (prefers-reduced-motion: no-preference) { .kn-title { text-shadow: 0 0 10px rgba(253, 185, 18, .4); } .kn-hl:first-child { animation: glow 2.4s ease-in-out infinite; } }
 .ov-main { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
 @media (max-width: 1100px) { .ov-main { grid-template-columns: 1fr; } }
 .ov-gauge { padding: 2px 0 8px; }
@@ -200,10 +205,11 @@ ul.soon li::marker { color: var(--am); }
     <button role="tab" data-tab="funds"><span class="k">8</span>FUNDS &amp; ETFs</button>
     <button role="tab" data-tab="credit"><span class="k">9</span>CREDIT</button>
     <button role="tab" data-tab="private"><span class="k">P</span>PRIVATE</button>
+    <button role="tab" data-tab="ship" class="sh-tab"><span class="k">T</span>SHIPPING</button>
     <button role="tab" data-tab="kaan" class="kn-tab"><span class="k">K</span>KAAN</button>
     <button class="mon" type="button" aria-pressed="false" title="Rotates through the tabs every 15 seconds">▶ MONITOR<i></i></button>
   </nav>
-  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P tabs · [ ] functions · M monitor )" aria-label="Command line"></div>
+  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, K tabs · [ ] functions · M monitor )" aria-label="Command line"></div>
 
   <!-- 0 MARKETS -->
   <section class="page" id="piyasa">
@@ -871,22 +877,67 @@ ul.soon li::marker { color: var(--am); }
 </div>
 </div>
   </section>
+  <section class="page" id="ship" hidden>
+<div class="kv">
+      <div><div class="l">TR LİMAN ÇAĞRISI</div><div class="v" data-draw="sh-k-calls">—</div><div class="c" data-draw="sh-k-calls-c">—</div></div>
+      <div><div class="l">İHRACAT TONAJI</div><div class="v" data-draw="sh-k-exp">—</div><div class="c" data-draw="sh-k-exp-c">—</div></div>
+      <div><div class="l">İTHALAT TONAJI</div><div class="v" data-draw="sh-k-imp">—</div><div class="c" data-draw="sh-k-imp-c">—</div></div>
+      <div><div class="l">İHR / İTH</div><div class="v" data-draw="sh-k-ratio">—</div><div class="c" data-draw="sh-k-ratio-c">—</div></div>
+      <div><div class="l">İSTANBUL BOĞAZI</div><div class="v" data-draw="sh-k-bos">—</div><div class="c" data-draw="sh-k-bos-c">—</div></div>
+      <div><div class="l">SÜVEYŞ</div><div class="v" data-draw="sh-k-suez">—</div><div class="c" data-draw="sh-k-suez-c">—</div></div>
+    </div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="TRPT" aria-selected="true"><b>TRPT</b>Türkiye limanları</button><button data-fn="CHKP" aria-selected="false"><b>CHKP</b>Boğazlar · geçiş noktaları</button><button data-fn="DTIC" aria-selected="false"><b>DTIC</b>Dış ticaret · aylık</button><button data-fn="AIS" aria-selected="false"><b>AIS</b>Canlı gemi haritası</button></div>
+<div class="fsub" data-fn="TRPT">
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">TRPT 1</span>Deniz yolu ihracat ve ithalat tonajı<span class="s">bin ton/gün · 7 günlük ortalama · AIS tahmini</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-tr-ton" aria-label="Türkiye deniz yolu tonajı"></div></div></div>
+<div class="pn"><h2><span class="n">TRPT 2</span>Gemi tipine göre liman çağrıları<span class="s">günlük · 7 günlük ortalama</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-tr-type" aria-label="Gemi tipine göre liman çağrıları"></div></div></div>
+</div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">TRPT 3</span>Liman monitörü<span class="live"><i class="blink">●</i> CANLI</span><span class="s" data-draw="sh-ports-s">son 4 hafta</span></h2><div class="bd"><div class="tw"><table class="tb sticky"><thead><tr><th>#</th><th>Liman</th><th class="r">Çağrı</th><th class="r">Yıllık</th><th class="r">İhracat bin t</th><th class="r">İthalat bin t</th><th class="r">İhr/İth</th><th class="r">Tonaj yıllık</th><th class="r">Tanker</th><th class="r">Konteyner</th></tr></thead><tbody data-draw="sh-ports"></tbody></table></div>
+<p class="note">IMF PortWatch (Oxford Üniversitesi ile; uydu ve kıyı AIS sinyalleri). İhracat/ithalat, gemilerin su çekimi değişiminden tahmin edilen yük tonudur; TÜİK gümrük verisi değildir, değer (USD) değil hacimdir. Veri genelde 5–10 gün gecikmeli gelir.</p></div></div>
+</div>
+<div class="fsub" data-fn="CHKP" hidden>
+<div class="pn" style="margin-top:4px"><h2><span class="n">CHKP 1</span>Kritik geçiş noktaları<span class="s">günlük gemi geçişi · yıllık = 364 gün önceki 7G ortalama</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Geçiş noktası</th><th class="r">7G ort.</th><th class="r">30G ort.</th><th class="r">1Y önce</th><th class="r">Yıllık</th><th class="r">Tanker payı</th><th class="r">Kapasite 7G (DWT)</th><th>Son veri</th></tr></thead><tbody data-draw="sh-chk"></tbody></table></div></div></div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">CHKP 2</span>İstanbul Boğazı<span class="s">tanker, kargo ve toplam · 7G ort. · kesikli = geçen yıl</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-bos" aria-label="İstanbul Boğazı geçişleri"></div></div></div>
+<div class="pn"><h2><span class="n">CHKP 3</span>Yıllık değişim<span class="s">son 7G ortalama, geçen yılın aynı dönemine göre</span></h2><div class="bd"><div data-draw="sh-chk-yoy" aria-label="Geçiş noktaları yıllık değişim"></div></div></div>
+</div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">CHKP 4</span>Kızıldeniz · Körfez rotası<span class="s">Süveyş, Bab el-Mandeb, Hürmüz ve Ümit Burnu · gemi/gün, 7G ort.</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-red" aria-label="Kızıldeniz ve Körfez geçişleri"></div>
+<p class="note">Süveyş ve Bab el-Mandeb düşerken Ümit Burnu yükseliyorsa Asya–Avrupa yükü Afrika'yı dolaşıyor demektir: navlun ve teslim süresi uzar, Asya'dan ara malı ithalatı pahalanır. Hürmüz, petrol ve LNG maliyeti için izlenir.</p></div></div>
+</div>
+<div class="fsub" data-fn="DTIC" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">DTIC 1</span>Aylık ihracat tonajı<span class="s">deniz yolu · yıllık %</span></h2><div class="bd"><div data-draw="sh-mon-exp" aria-label="Aylık ihracat tonajı"></div></div></div>
+<div class="pn"><h2><span class="n">DTIC 2</span>Aylık ithalat tonajı<span class="s">deniz yolu · yıllık %</span></h2><div class="bd"><div data-draw="sh-mon-imp" aria-label="Aylık ithalat tonajı"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">DTIC 3</span>Aylık deniz ticareti<span class="s">PortWatch · tamamlanan aylar</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Ay</th><th class="r">İhracat mn t</th><th class="r">Yıllık</th><th class="r">İthalat mn t</th><th class="r">Yıllık</th><th class="r">İhr/İth</th><th class="r">Çağrı</th><th class="r">Yıllık</th></tr></thead><tbody data-draw="sh-mon-tbl"></tbody></table></div></div></div>
+<div class="pn"><h2><span class="n">DTIC 4</span>Cari denge ve enerji<span class="s">TCMB EVDS · 12 aylık toplam, milyar $</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-ca" aria-label="Cari denge ve enerji dengesi"></div>
+<p class="note">Tonaj, resmi dış ticaret verisinden (TÜİK, ay bitiminden ~4 hafta sonra) haftalar önce gelir: yön için öncü gösterge, tutar için değil.</p></div></div>
+</div>
+</div>
+<div class="fsub" data-fn="AIS" hidden>
+<div class="pn" style="margin-top:4px"><h2><span class="n">AIS 1</span>Canlı gemi haritası<span class="live"><i class="blink">●</i> CANLI</span><span class="s">VesselFinder · gemiye tıklayınca bayrak, tip, varış limanı</span></h2><div class="bd"><div class="sh-btns" data-draw="sh-ais-btn"></div><div data-draw="sh-ais" aria-label="Canlı AIS haritası"></div>
+<p class="note">Harita VesselFinder'ın ücretsiz gömme aracıdır (kıyı AIS kapsamı). Görünmüyorsa tarayıcı eklentisi üçüncü taraf içeriği engelliyor olabilir.</p></div></div>
+</div>
+<p class="note" style="margin-top:4px">Kaynak: IMF PortWatch (sayfa açılınca tarayıcıdan canlı çekilir), VesselFinder, TCMB EVDS.</p>
+  </section>
+
   <section class="page" id="kaan" hidden>
-<div class="kn-banner" aria-label="En büyük Fenerbahçe"><div class="kn-stripe"></div><div class="kn-title"><span class="blink kn-dot">●</span> EN BÜYÜK FENERBAHÇE <span class="kn-sub">KAAN TERMINAL · Sarı-Lacivert Stratejik Araştırma · GSRAY kapsama başlatıldı: <b>SAT</b></span></div><div class="kn-stripe"></div></div>
+<div class="kn-banner" aria-label="Cimbom Galatasaray"><div class="kn-stripe"></div><div class="kn-title"><span class="blink kn-dot">●</span> CİMBOM · GALATASARAY <span class="kn-sub">KAAN TERMINAL · Sarı-Kırmızı Stratejik Araştırma · GSRAY kapsama başlatıldı: <b>GÜÇLÜ AL</b> · FENER: <b>SAT</b></span></div><div class="kn-stripe"></div></div>
 <div class="kv" style="margin-top:4px">
-      <div><div class="l">EN BÜYÜK</div><div class="v kn-y" data-draw="kn-k-big">—</div><div class="c" data-draw="kn-k-big-c">—</div></div>
-      <div><div class="l">FENER / GSRAY</div><div class="v" data-draw="kn-k-ratio">—</div><div class="c" data-draw="kn-k-ratio-c">—</div></div>
-      <div><div class="l">FENER</div><div class="v" data-draw="kn-k-fener">—</div><div class="c" data-draw="kn-k-fener-c">—</div></div>
+      <div><div class="l">KÂRLI DEV</div><div class="v kn-y" data-draw="kn-k-big">—</div><div class="c" data-draw="kn-k-big-c">—</div></div>
       <div><div class="l">GSRAY</div><div class="v" data-draw="kn-k-gs">—</div><div class="c" data-draw="kn-k-gs-c">—</div></div>
       <div><div class="l">GSRAY P/DD</div><div class="v" data-draw="kn-k-pb">—</div><div class="c" data-draw="kn-k-pb-c">—</div></div>
-      <div><div class="l">KAAN ACI ENDEKSİ</div><div class="v dn" data-draw="kn-k-pain">—</div><div class="c" data-draw="kn-k-pain-c">—</div></div>
+      <div><div class="l">FENER / GSRAY P/DD</div><div class="v" data-draw="kn-k-ratio">—</div><div class="c" data-draw="kn-k-ratio-c">—</div></div>
+      <div><div class="l">FENER</div><div class="v" data-draw="kn-k-fener">—</div><div class="c" data-draw="kn-k-fener-c">—</div></div>
+      <div><div class="l">FENER ACI ENDEKSİ</div><div class="v dn" data-draw="kn-k-pain">—</div><div class="c" data-draw="kn-k-pain-c">—</div></div>
     </div>
 <div class="g ov-main" style="margin-top:4px">
 <div>
-<div class="pn"><h2><span class="n">KAAN 1</span>Kulüp hisseleri monitörü<span class="live"><i class="blink">●</i> CANLI</span><span class="s">BIST · piyasa değerine göre sıralı · notlar tamamen şaka</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>#</th><th>Kod</th><th>Kulüp</th><th class="r">Son TL</th><th class="r">Piyasa değeri</th><th class="r">P/DD</th><th class="r">1A</th><th class="r">1Y</th><th class="r">Zirveden</th><th class="r">Not</th><th>Gerekçe</th></tr></thead><tbody data-draw="kn-tbl"></tbody></table></div></div></div>
+<div class="pn"><h2><span class="n">KAAN 1</span>Kulüp hisseleri monitörü<span class="live"><i class="blink">●</i> CANLI</span><span class="s">BIST · piyasa değerine göre sıralı · notlar tamamen şaka</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>#</th><th>Kod</th><th>Kulüp</th><th class="r">Son TL</th><th class="r">Piyasa değeri</th><th class="r">P/DD</th><th class="r">F/K</th><th class="r">1A</th><th class="r">1Y</th><th class="r">Zirveden</th><th class="r">Not</th><th>Gerekçe</th></tr></thead><tbody data-draw="kn-tbl"></tbody></table></div></div></div>
 <div class="g w2" style="margin-top:4px">
-<div class="pn"><h2><span class="n">KAAN 2</span>Büyüklük ligi<span class="s">piyasa değeri, milyar TL · tartışmaya kapalı</span></h2><div class="bd"><div data-draw="kn-league" aria-label="Piyasa değeri sıralaması"></div></div></div>
-<div class="pn"><h2><span class="n">KAAN 3</span>Kaan Acı Endeksi<span class="s">dört bileşenli, bilimsel olmayan ölçüm</span></h2><div class="bd"><div data-draw="kn-pain"></div></div></div>
+<div class="pn"><h2><span class="n">KAAN 2</span>Değer ligi<span class="s" data-draw="kn-league-s">P/DD, düşük = ucuz</span></h2><div class="bd"><div data-draw="kn-league" aria-label="Piyasa değeri / defter değeri sıralaması"></div></div></div>
+<div class="pn"><h2><span class="n">KAAN 3</span>Fener Acı Endeksi<span class="s">dört bileşenli, bilimsel olmayan ölçüm</span></h2><div class="bd"><div data-draw="kn-pain"></div></div></div>
 </div>
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">KAAN 4</span>Son 1 ay<span class="s">günlük kapanış · başlangıç = 100</span></h2><div class="bd"><div class="tt-chart" data-draw="kn-1m" aria-label="Son bir ay"></div></div></div>
@@ -895,10 +946,10 @@ ul.soon li::marker { color: var(--am); }
 </div>
 <div class="ov-side">
 <div class="pn"><h2><span class="n">KAAN 6</span>KAAN ALERT<span class="live"><i class="blink">●</i> AKTİF</span><span class="s">kural bazlı · otomatik</span></h2><div class="bd"><div class="alerts" style="max-height:none" data-draw="kn-alerts"></div></div></div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">KAAN 7</span>Sarı-Lacivert haber ajansı<span class="s">kaynak: bu terminal · doğrulama: gerek yok</span></h2><div class="bd"><div class="kn-wire" data-draw="kn-wire"></div></div></div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">KAAN 7</span>Sarı-Kırmızı haber ajansı<span class="s">kaynak: bu terminal · doğrulama: gerek yok</span></h2><div class="bd"><div class="kn-wire" data-draw="kn-wire"></div></div></div>
 </div>
 </div>
-<p class="note" style="margin-top:4px">Bu sekme arkadaşlar arası bir şakadır. Fiyatlar, piyasa değerleri ve oranlar gerçektir (Yahoo Finance, Borsa üzerinden; günde üç kez güncellenir). Notlar, gerekçeler, manşetler ve Acı Endeksi uydurmadır ve yatırım tavsiyesi değildir. Kulüp logoları ve tezahüratlar bilerek kullanılmadı.</p>
+<p class="note" style="margin-top:4px">Bu sekme arkadaşlar arası bir şakadır. Fiyatlar, piyasa değerleri ve oranlar gerçektir (Yahoo Finance, Borsa üzerinden; günde üç kez güncellenir). Notlar, gerekçeler, manşetler ve Fener Acı Endeksi uydurmadır ve yatırım tavsiyesi değildir. Kulüp logoları ve tezahüratlar bilerek kullanılmadı.</p>
   </section>
 
   <details class="foot">

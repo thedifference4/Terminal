@@ -71,6 +71,7 @@ def main():
 <script>{read('src/ois.js')}</script>
 <script>{read('src/private.js')}</script>
 <script>{read('src/overview.js')}</script>
+<script>{read('src/ship.js')}</script>
 <script>{read('src/kaan.js')}</script>
 <script>{read('src/pulse.js')}</script>
 <script>{read('src/nav.js')}</script>

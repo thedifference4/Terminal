@@ -104,22 +104,27 @@ html, body { margin: 0; background: #000; }
 .tabs .mon[aria-pressed="true"] i { animation: prog var(--mon, 15s) linear infinite; }
 @keyframes prog { from { width: 0; } to { width: 100%; } }
 .tabs .hint { margin-left: 8px; }
-.kn-tab { color: #ffd23c !important; }
-.kn-banner { border: 1px solid #2a3a8a; background: #0b1240; }
-.kn-stripe { height: 5px; background: repeating-linear-gradient(90deg, #ffd23c 0 28px, #1b2a8b 28px 56px); }
-.kn-title { padding: 8px 12px; font-size: 22px; font-weight: 800; letter-spacing: .12em; color: #ffd23c; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.kn-title .kn-sub { font-size: 11px; font-weight: 400; letter-spacing: .06em; color: #c9d2ff; }
+.sh-btns { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px 0 6px; }
+.sh-btns button { font: inherit; font-size: 11px; background: #161616; color: var(--tx); border: 1px solid var(--ln); padding: 3px 8px; cursor: pointer; }
+.sh-btns button[aria-pressed="true"] { background: var(--cy); color: #000; border-color: var(--cy); }
+.sh-tab { color: var(--cy) !important; }
+.tabs .sh-tab[aria-selected="true"], .tabs .kn-tab[aria-selected="true"] { color: #000 !important; }
+.kn-tab { color: #fdb912 !important; }
+.kn-banner { border: 1px solid #8a1426; background: #2a0509; }
+.kn-stripe { height: 5px; background: repeating-linear-gradient(90deg, #fdb912 0 28px, #a90432 28px 56px); }
+.kn-title { padding: 8px 12px; font-size: 22px; font-weight: 800; letter-spacing: .12em; color: #fdb912; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.kn-title .kn-sub { font-size: 11px; font-weight: 400; letter-spacing: .06em; color: #ffd9c2; }
 .kn-title .kn-sub b { color: #ff6b6b; }
-.kn-dot { color: #ffd23c; font-size: 14px; }
-.kn-y { color: #ffd23c !important; }
-tr.kn-fb td { background: rgba(255, 210, 60, .07); }
+.kn-dot { color: #ff4545; font-size: 14px; }
+.kn-y { color: #fdb912 !important; }
+tr.kn-gs td { background: rgba(255, 69, 69, .09); }
 .kn-bar { height: 8px; background: linear-gradient(90deg, #ffa028, #ff4545); }
 .kn-gb { background: linear-gradient(90deg, #2ee66b, #ffa028 50%, #ff4545) !important; }
 .kn-wire { max-height: 560px; overflow: auto; }
 .kn-hl { display: flex; gap: 8px; padding: 4px 2px; border-bottom: 1px solid var(--ln); font-size: 11px; line-height: 1.35; color: #e6e6e6; }
 .kn-hl .kn-t { color: var(--am); flex: 0 0 34px; }
-.kn-hl:first-child { color: #ffd23c; }
-@media (prefers-reduced-motion: no-preference) { .kn-title { text-shadow: 0 0 10px rgba(255, 210, 60, .35); } .kn-hl:first-child { animation: glow 2.4s ease-in-out infinite; } }
+.kn-hl:first-child { color: #fdb912; }
+@media (prefers-reduced-motion: no-preference) { .kn-title { text-shadow: 0 0 10px rgba(253, 185, 18, .4); } .kn-hl:first-child { animation: glow 2.4s ease-in-out infinite; } }
 .ov-main { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
 @media (max-width: 1100px) { .ov-main { grid-template-columns: 1fr; } }
 .ov-gauge { padding: 2px 0 8px; }
@@ -270,10 +275,11 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 27-11-2026\n\n| Tarih | TP_BISTTLRE
     <button role="tab" data-tab="funds"><span class="k">8</span>FUNDS &amp; ETFs</button>
     <button role="tab" data-tab="credit"><span class="k">9</span>CREDIT</button>
     <button role="tab" data-tab="private"><span class="k">P</span>PRIVATE</button>
+    <button role="tab" data-tab="ship" class="sh-tab"><span class="k">T</span>SHIPPING</button>
     <button role="tab" data-tab="kaan" class="kn-tab"><span class="k">K</span>KAAN</button>
     <button class="mon" type="button" aria-pressed="false" title="Rotates through the tabs every 15 seconds">▶ MONITOR<i></i></button>
   </nav>
-  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P tabs · [ ] functions · M monitor )" aria-label="Command line"></div>
+  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, K tabs · [ ] functions · M monitor )" aria-label="Command line"></div>
 
   <!-- 0 MARKETS -->
   <section class="page" id="piyasa">
@@ -941,22 +947,67 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 27-11-2026\n\n| Tarih | TP_BISTTLRE
 </div>
 </div>
   </section>
+  <section class="page" id="ship" hidden>
+<div class="kv">
+      <div><div class="l">TR LİMAN ÇAĞRISI</div><div class="v" data-draw="sh-k-calls">—</div><div class="c" data-draw="sh-k-calls-c">—</div></div>
+      <div><div class="l">İHRACAT TONAJI</div><div class="v" data-draw="sh-k-exp">—</div><div class="c" data-draw="sh-k-exp-c">—</div></div>
+      <div><div class="l">İTHALAT TONAJI</div><div class="v" data-draw="sh-k-imp">—</div><div class="c" data-draw="sh-k-imp-c">—</div></div>
+      <div><div class="l">İHR / İTH</div><div class="v" data-draw="sh-k-ratio">—</div><div class="c" data-draw="sh-k-ratio-c">—</div></div>
+      <div><div class="l">İSTANBUL BOĞAZI</div><div class="v" data-draw="sh-k-bos">—</div><div class="c" data-draw="sh-k-bos-c">—</div></div>
+      <div><div class="l">SÜVEYŞ</div><div class="v" data-draw="sh-k-suez">—</div><div class="c" data-draw="sh-k-suez-c">—</div></div>
+    </div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="TRPT" aria-selected="true"><b>TRPT</b>Türkiye limanları</button><button data-fn="CHKP" aria-selected="false"><b>CHKP</b>Boğazlar · geçiş noktaları</button><button data-fn="DTIC" aria-selected="false"><b>DTIC</b>Dış ticaret · aylık</button><button data-fn="AIS" aria-selected="false"><b>AIS</b>Canlı gemi haritası</button></div>
+<div class="fsub" data-fn="TRPT">
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">TRPT 1</span>Deniz yolu ihracat ve ithalat tonajı<span class="s">bin ton/gün · 7 günlük ortalama · AIS tahmini</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-tr-ton" aria-label="Türkiye deniz yolu tonajı"></div></div></div>
+<div class="pn"><h2><span class="n">TRPT 2</span>Gemi tipine göre liman çağrıları<span class="s">günlük · 7 günlük ortalama</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-tr-type" aria-label="Gemi tipine göre liman çağrıları"></div></div></div>
+</div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">TRPT 3</span>Liman monitörü<span class="live"><i class="blink">●</i> CANLI</span><span class="s" data-draw="sh-ports-s">son 4 hafta</span></h2><div class="bd"><div class="tw"><table class="tb sticky"><thead><tr><th>#</th><th>Liman</th><th class="r">Çağrı</th><th class="r">Yıllık</th><th class="r">İhracat bin t</th><th class="r">İthalat bin t</th><th class="r">İhr/İth</th><th class="r">Tonaj yıllık</th><th class="r">Tanker</th><th class="r">Konteyner</th></tr></thead><tbody data-draw="sh-ports"></tbody></table></div>
+<p class="note">IMF PortWatch (Oxford Üniversitesi ile; uydu ve kıyı AIS sinyalleri). İhracat/ithalat, gemilerin su çekimi değişiminden tahmin edilen yük tonudur; TÜİK gümrük verisi değildir, değer (USD) değil hacimdir. Veri genelde 5–10 gün gecikmeli gelir.</p></div></div>
+</div>
+<div class="fsub" data-fn="CHKP" hidden>
+<div class="pn" style="margin-top:4px"><h2><span class="n">CHKP 1</span>Kritik geçiş noktaları<span class="s">günlük gemi geçişi · yıllık = 364 gün önceki 7G ortalama</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Geçiş noktası</th><th class="r">7G ort.</th><th class="r">30G ort.</th><th class="r">1Y önce</th><th class="r">Yıllık</th><th class="r">Tanker payı</th><th class="r">Kapasite 7G (DWT)</th><th>Son veri</th></tr></thead><tbody data-draw="sh-chk"></tbody></table></div></div></div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">CHKP 2</span>İstanbul Boğazı<span class="s">tanker, kargo ve toplam · 7G ort. · kesikli = geçen yıl</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-bos" aria-label="İstanbul Boğazı geçişleri"></div></div></div>
+<div class="pn"><h2><span class="n">CHKP 3</span>Yıllık değişim<span class="s">son 7G ortalama, geçen yılın aynı dönemine göre</span></h2><div class="bd"><div data-draw="sh-chk-yoy" aria-label="Geçiş noktaları yıllık değişim"></div></div></div>
+</div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">CHKP 4</span>Kızıldeniz · Körfez rotası<span class="s">Süveyş, Bab el-Mandeb, Hürmüz ve Ümit Burnu · gemi/gün, 7G ort.</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-red" aria-label="Kızıldeniz ve Körfez geçişleri"></div>
+<p class="note">Süveyş ve Bab el-Mandeb düşerken Ümit Burnu yükseliyorsa Asya–Avrupa yükü Afrika'yı dolaşıyor demektir: navlun ve teslim süresi uzar, Asya'dan ara malı ithalatı pahalanır. Hürmüz, petrol ve LNG maliyeti için izlenir.</p></div></div>
+</div>
+<div class="fsub" data-fn="DTIC" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">DTIC 1</span>Aylık ihracat tonajı<span class="s">deniz yolu · yıllık %</span></h2><div class="bd"><div data-draw="sh-mon-exp" aria-label="Aylık ihracat tonajı"></div></div></div>
+<div class="pn"><h2><span class="n">DTIC 2</span>Aylık ithalat tonajı<span class="s">deniz yolu · yıllık %</span></h2><div class="bd"><div data-draw="sh-mon-imp" aria-label="Aylık ithalat tonajı"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">DTIC 3</span>Aylık deniz ticareti<span class="s">PortWatch · tamamlanan aylar</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Ay</th><th class="r">İhracat mn t</th><th class="r">Yıllık</th><th class="r">İthalat mn t</th><th class="r">Yıllık</th><th class="r">İhr/İth</th><th class="r">Çağrı</th><th class="r">Yıllık</th></tr></thead><tbody data-draw="sh-mon-tbl"></tbody></table></div></div></div>
+<div class="pn"><h2><span class="n">DTIC 4</span>Cari denge ve enerji<span class="s">TCMB EVDS · 12 aylık toplam, milyar $</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-ca" aria-label="Cari denge ve enerji dengesi"></div>
+<p class="note">Tonaj, resmi dış ticaret verisinden (TÜİK, ay bitiminden ~4 hafta sonra) haftalar önce gelir: yön için öncü gösterge, tutar için değil.</p></div></div>
+</div>
+</div>
+<div class="fsub" data-fn="AIS" hidden>
+<div class="pn" style="margin-top:4px"><h2><span class="n">AIS 1</span>Canlı gemi haritası<span class="live"><i class="blink">●</i> CANLI</span><span class="s">VesselFinder · gemiye tıklayınca bayrak, tip, varış limanı</span></h2><div class="bd"><div class="sh-btns" data-draw="sh-ais-btn"></div><div data-draw="sh-ais" aria-label="Canlı AIS haritası"></div>
+<p class="note">Harita VesselFinder'ın ücretsiz gömme aracıdır (kıyı AIS kapsamı). Görünmüyorsa tarayıcı eklentisi üçüncü taraf içeriği engelliyor olabilir.</p></div></div>
+</div>
+<p class="note" style="margin-top:4px">Kaynak: IMF PortWatch (sayfa açılınca tarayıcıdan canlı çekilir), VesselFinder, TCMB EVDS.</p>
+  </section>
+
   <section class="page" id="kaan" hidden>
-<div class="kn-banner" aria-label="En büyük Fenerbahçe"><div class="kn-stripe"></div><div class="kn-title"><span class="blink kn-dot">●</span> EN BÜYÜK FENERBAHÇE <span class="kn-sub">KAAN TERMINAL · Sarı-Lacivert Stratejik Araştırma · GSRAY kapsama başlatıldı: <b>SAT</b></span></div><div class="kn-stripe"></div></div>
+<div class="kn-banner" aria-label="Cimbom Galatasaray"><div class="kn-stripe"></div><div class="kn-title"><span class="blink kn-dot">●</span> CİMBOM · GALATASARAY <span class="kn-sub">KAAN TERMINAL · Sarı-Kırmızı Stratejik Araştırma · GSRAY kapsama başlatıldı: <b>GÜÇLÜ AL</b> · FENER: <b>SAT</b></span></div><div class="kn-stripe"></div></div>
 <div class="kv" style="margin-top:4px">
-      <div><div class="l">EN BÜYÜK</div><div class="v kn-y" data-draw="kn-k-big">—</div><div class="c" data-draw="kn-k-big-c">—</div></div>
-      <div><div class="l">FENER / GSRAY</div><div class="v" data-draw="kn-k-ratio">—</div><div class="c" data-draw="kn-k-ratio-c">—</div></div>
-      <div><div class="l">FENER</div><div class="v" data-draw="kn-k-fener">—</div><div class="c" data-draw="kn-k-fener-c">—</div></div>
+      <div><div class="l">KÂRLI DEV</div><div class="v kn-y" data-draw="kn-k-big">—</div><div class="c" data-draw="kn-k-big-c">—</div></div>
       <div><div class="l">GSRAY</div><div class="v" data-draw="kn-k-gs">—</div><div class="c" data-draw="kn-k-gs-c">—</div></div>
       <div><div class="l">GSRAY P/DD</div><div class="v" data-draw="kn-k-pb">—</div><div class="c" data-draw="kn-k-pb-c">—</div></div>
-      <div><div class="l">KAAN ACI ENDEKSİ</div><div class="v dn" data-draw="kn-k-pain">—</div><div class="c" data-draw="kn-k-pain-c">—</div></div>
+      <div><div class="l">FENER / GSRAY P/DD</div><div class="v" data-draw="kn-k-ratio">—</div><div class="c" data-draw="kn-k-ratio-c">—</div></div>
+      <div><div class="l">FENER</div><div class="v" data-draw="kn-k-fener">—</div><div class="c" data-draw="kn-k-fener-c">—</div></div>
+      <div><div class="l">FENER ACI ENDEKSİ</div><div class="v dn" data-draw="kn-k-pain">—</div><div class="c" data-draw="kn-k-pain-c">—</div></div>
     </div>
 <div class="g ov-main" style="margin-top:4px">
 <div>
-<div class="pn"><h2><span class="n">KAAN 1</span>Kulüp hisseleri monitörü<span class="live"><i class="blink">●</i> CANLI</span><span class="s">BIST · piyasa değerine göre sıralı · notlar tamamen şaka</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>#</th><th>Kod</th><th>Kulüp</th><th class="r">Son TL</th><th class="r">Piyasa değeri</th><th class="r">P/DD</th><th class="r">1A</th><th class="r">1Y</th><th class="r">Zirveden</th><th class="r">Not</th><th>Gerekçe</th></tr></thead><tbody data-draw="kn-tbl"></tbody></table></div></div></div>
+<div class="pn"><h2><span class="n">KAAN 1</span>Kulüp hisseleri monitörü<span class="live"><i class="blink">●</i> CANLI</span><span class="s">BIST · piyasa değerine göre sıralı · notlar tamamen şaka</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>#</th><th>Kod</th><th>Kulüp</th><th class="r">Son TL</th><th class="r">Piyasa değeri</th><th class="r">P/DD</th><th class="r">F/K</th><th class="r">1A</th><th class="r">1Y</th><th class="r">Zirveden</th><th class="r">Not</th><th>Gerekçe</th></tr></thead><tbody data-draw="kn-tbl"></tbody></table></div></div></div>
 <div class="g w2" style="margin-top:4px">
-<div class="pn"><h2><span class="n">KAAN 2</span>Büyüklük ligi<span class="s">piyasa değeri, milyar TL · tartışmaya kapalı</span></h2><div class="bd"><div data-draw="kn-league" aria-label="Piyasa değeri sıralaması"></div></div></div>
-<div class="pn"><h2><span class="n">KAAN 3</span>Kaan Acı Endeksi<span class="s">dört bileşenli, bilimsel olmayan ölçüm</span></h2><div class="bd"><div data-draw="kn-pain"></div></div></div>
+<div class="pn"><h2><span class="n">KAAN 2</span>Değer ligi<span class="s" data-draw="kn-league-s">P/DD, düşük = ucuz</span></h2><div class="bd"><div data-draw="kn-league" aria-label="Piyasa değeri / defter değeri sıralaması"></div></div></div>
+<div class="pn"><h2><span class="n">KAAN 3</span>Fener Acı Endeksi<span class="s">dört bileşenli, bilimsel olmayan ölçüm</span></h2><div class="bd"><div data-draw="kn-pain"></div></div></div>
 </div>
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">KAAN 4</span>Son 1 ay<span class="s">günlük kapanış · başlangıç = 100</span></h2><div class="bd"><div class="tt-chart" data-draw="kn-1m" aria-label="Son bir ay"></div></div></div>
@@ -965,10 +1016,10 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 27-11-2026\n\n| Tarih | TP_BISTTLRE
 </div>
 <div class="ov-side">
 <div class="pn"><h2><span class="n">KAAN 6</span>KAAN ALERT<span class="live"><i class="blink">●</i> AKTİF</span><span class="s">kural bazlı · otomatik</span></h2><div class="bd"><div class="alerts" style="max-height:none" data-draw="kn-alerts"></div></div></div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">KAAN 7</span>Sarı-Lacivert haber ajansı<span class="s">kaynak: bu terminal · doğrulama: gerek yok</span></h2><div class="bd"><div class="kn-wire" data-draw="kn-wire"></div></div></div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">KAAN 7</span>Sarı-Kırmızı haber ajansı<span class="s">kaynak: bu terminal · doğrulama: gerek yok</span></h2><div class="bd"><div class="kn-wire" data-draw="kn-wire"></div></div></div>
 </div>
 </div>
-<p class="note" style="margin-top:4px">Bu sekme arkadaşlar arası bir şakadır. Fiyatlar, piyasa değerleri ve oranlar gerçektir (Yahoo Finance, Borsa üzerinden; günde üç kez güncellenir). Notlar, gerekçeler, manşetler ve Acı Endeksi uydurmadır ve yatırım tavsiyesi değildir. Kulüp logoları ve tezahüratlar bilerek kullanılmadı.</p>
+<p class="note" style="margin-top:4px">Bu sekme arkadaşlar arası bir şakadır. Fiyatlar, piyasa değerleri ve oranlar gerçektir (Yahoo Finance, Borsa üzerinden; günde üç kez güncellenir). Notlar, gerekçeler, manşetler ve Fener Acı Endeksi uydurmadır ve yatırım tavsiyesi değildir. Kulüp logoları ve tezahüratlar bilerek kullanılmadı.</p>
   </section>
 
   <details class="foot">
@@ -4697,15 +4748,165 @@ window.FI = (function () {
   });
 })();
 </script>
-<script>// KAAN tab: a friendly Fenerbahçe-vs-Galatasaray joke page on top of real BIST club-stock data.
+<script>// SHIPPING tab: merchant-ship traffic as a high-frequency read on Türkiye's foreign trade.
+// Live, in the browser: IMF PortWatch (AIS-based daily port calls, estimated import/export tonnes, chokepoint transits)
+// via its public ArcGIS REST API; VesselFinder's free embed for the live AIS map; EVDS balance of payments already in the page.
+(function () {
+  const BASE = 'https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/';
+  const CHOKE = [['chokepoint3', 'İstanbul Boğazı', '#ff4545'], ['chokepoint1', 'Süveyş Kanalı', '#ffa028'], ['chokepoint4', 'Bab el-Mandeb', '#c86bff'], ['chokepoint6', 'Hürmüz Boğazı', '#3cc8f0'],
+    ['chokepoint8', 'Cebelitarık', '#2ee66b'], ['chokepoint7', 'Ümit Burnu', '#e8e8e8'], ['chokepoint2', 'Panama Kanalı', '#ff6b9a'], ['chokepoint28', 'Kerç Boğazı', '#ffd23c'], ['chokepoint5', 'Malakka Boğazı', '#8a8aff']];
+  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const N = (v, d) => v == null || !isFinite(v) ? '—' : L.format(',.' + (d == null ? 1 : d) + 'f')(v);
+  const isN = (v) => typeof v === 'number' && isFinite(v);
+  const sgn = (v) => v > 0 ? '+' : v < 0 ? '−' : '';
+  const PC = (v) => isN(v) ? sgn(v) + N(Math.abs(v), 1) + '%' : '—';
+  const DAY = 864e5;
+  const iso = (t) => new Date(t).toISOString().slice(0, 10);
+  const dkey = (v) => typeof v === 'number' ? iso(v) : String(v).slice(0, 10);
+  const pch = (a, b) => isN(a) && isN(b) && b ? (a / b - 1) * 100 : null;
+  const S = { st: 'idle', err: '' };
+
+  async function q(layer, params) {
+    const u = BASE + layer + '/FeatureServer/0/query?' + new URLSearchParams(Object.assign({ f: 'json', returnGeometry: 'false' }, params));
+    const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const j = await r.json(); if (j.error) throw new Error(j.error.message || 'ArcGIS error');
+    return { rows: (j.features || []).map((f) => f.attributes), more: !!j.exceededTransferLimit };
+  }
+  const sum = (fields) => JSON.stringify(fields.map((f) => ({ statisticType: 'sum', onStatisticField: f, outStatisticFieldName: f })));
+  // trailing n-day mean over a dense daily series
+  const roll = (arr, k, n) => arr.map((d, i) => { if (i < n - 1) return null; let s = 0; for (let j = i - n + 1; j <= i; j++) s += arr[j][k] || 0; return s / n; });
+
+  async function load() {
+    S.st = 'loading'; redraw();
+    try {
+      const d0 = iso(Date.now() - 800 * DAY), c0 = iso(Date.now() - 440 * DAY); // ~25 months for monthly y/y; 14 months for chokepoints
+      const PF = ['portcalls', 'portcalls_tanker', 'portcalls_container', 'portcalls_dry_bulk', 'portcalls_general_cargo', 'portcalls_roro', 'import', 'export', 'import_tanker', 'export_tanker', 'export_container', 'import_container'];
+      const trP = q('Daily_Ports_Data', { where: `ISO3='TUR' AND date >= DATE '${d0}'`, groupByFieldsForStatistics: 'date', outStatistics: sum(PF), orderByFields: 'date' });
+      const chkW = `portid IN (${CHOKE.map((c) => "'" + c[0] + "'").join(',')}) AND date >= DATE '${c0}'`;
+      const chkP = Promise.all([0, 1000, 2000, 3000, 4000].map((o) => q('Daily_Chokepoints_Data', { where: chkW, outFields: 'date,portid,n_total,n_tanker,n_cargo,n_container,n_dry_bulk,capacity', orderByFields: 'ObjectId', resultOffset: o, resultRecordCount: 1000 })));
+      const tr = (await trP).rows;
+      // dense daily Türkiye series
+      const by = new Map(tr.map((r) => [dkey(r.date), r]));
+      const keys = Array.from(by.keys()).sort(); if (!keys.length) throw new Error('PortWatch boş döndü');
+      const days = []; for (let t = Date.parse(keys[0]); t <= Date.parse(keys[keys.length - 1]); t += DAY) { const r = by.get(iso(t)) || {}; const o = { date: iso(t), t }; PF.forEach((f) => { o[f] = r[f] || 0; }); days.push(o); }
+      PF.forEach((f) => { const m = roll(days, f, 7); days.forEach((d, i) => { d[f + '_7'] = m[i]; }); });
+      S.tr = days; S.last = days[days.length - 1].date;
+      // ports: last 4 weeks vs the same 4 weeks a year earlier
+      const lt = Date.parse(S.last), w = (a, b) => `ISO3='TUR' AND date >= DATE '${iso(a)}' AND date <= DATE '${iso(b)}'`;
+      const PP = ['portcalls', 'import', 'export', 'portcalls_tanker', 'portcalls_container'];
+      const [p1, p0] = await Promise.all([q('Daily_Ports_Data', { where: w(lt - 27 * DAY, lt), groupByFieldsForStatistics: 'portname', outStatistics: sum(PP) }), q('Daily_Ports_Data', { where: w(lt - 391 * DAY, lt - 364 * DAY), groupByFieldsForStatistics: 'portname', outStatistics: sum(PP) })]);
+      const prev = new Map(p0.rows.map((r) => [r.portname, r]));
+      S.ports = p1.rows.map((r) => { const b = prev.get(r.portname) || {}; return { name: r.portname, calls: r.portcalls, calls_y: pch(r.portcalls, b.portcalls), imp: r.import, exp: r.export, ton_y: pch((r.import || 0) + (r.export || 0), (b.import || 0) + (b.export || 0)), tank: r.portcalls ? r.portcalls_tanker / r.portcalls * 100 : null, cont: r.portcalls ? r.portcalls_container / r.portcalls * 100 : null }; })
+        .filter((r) => r.calls > 0).sort((a, b) => b.calls - a.calls);
+      // chokepoints
+      const ch = (await chkP).flatMap((p) => p.rows);
+      S.chk = CHOKE.map(([id, name, color]) => {
+        const m = new Map(ch.filter((r) => r.portid === id).map((r) => [dkey(r.date), r]));
+        const ks = Array.from(m.keys()).sort(); if (!ks.length) return null;
+        const d = []; for (let t = Date.parse(ks[0]); t <= Date.parse(ks[ks.length - 1]); t += DAY) { const r = m.get(iso(t)) || {}; d.push({ date: iso(t), t, n: r.n_total || 0, tank: r.n_tanker || 0, cargo: r.n_cargo || 0, cap: r.capacity || 0 }); }
+        ['n', 'tank', 'cargo', 'cap'].forEach((k) => { const r7 = roll(d, k, 7); d.forEach((x, i) => { x[k + '_7'] = r7[i]; }); });
+        const L1 = d[d.length - 1], ago = d.find((x) => x.t === L1.t - 364 * DAY);
+        const m30 = d3.mean(d.slice(-30), (x) => x.n);
+        return { id, name, color, d, last: L1.date, n7: L1.n_7, n30: m30, n7y: ago && ago.n_7, yoy: ago ? pch(L1.n_7, ago.n_7) : null, tank: L1.n_7 ? L1.tank_7 / L1.n_7 * 100 : null, cap7: L1.cap_7 };
+      }).filter(Boolean);
+      // monthly Türkiye tonnage (full months only)
+      const mon = d3.rollups(days, (v) => ({ n: v.length, exp: d3.sum(v, (x) => x.export), imp: d3.sum(v, (x) => x.import), calls: d3.sum(v, (x) => x.portcalls) }), (x) => x.date.slice(0, 7))
+        .map(([m, v]) => Object.assign({ m }, v)).filter((x) => x.n >= new Date(Date.UTC(+x.m.slice(0, 4), +x.m.slice(5, 7), 0)).getUTCDate()).sort((a, b) => a.m < b.m ? -1 : 1);
+      mon.forEach((x) => { const y = mon.find((z) => z.m === (+x.m.slice(0, 4) - 1) + x.m.slice(4)); x.exp_y = y ? pch(x.exp, y.exp) : null; x.imp_y = y ? pch(x.imp, y.imp) : null; x.calls_y = y ? pch(x.calls, y.calls) : null; });
+      S.mon = mon;
+      S.st = 'ok';
+    } catch (e) { console.error('ship', e); S.st = 'err'; S.err = String(e.message || e); }
+    redraw();
+  }
+  const ensure = () => { if (S.st === 'idle') load(); return S.st === 'ok'; };
+  const NAMES = [];
+  const draw = (name, fn) => { NAMES.push(name); dash.draw(name, (el) => { if (!ensure()) { if (!el.closest('.kv')) { el.replaceChildren(); const p = document.createElement('div'); p.className = 'tt-empty'; p.textContent = S.st === 'err' ? 'PortWatch verisi alınamadı: ' + S.err : 'PortWatch verisi yükleniyor…'; el.appendChild(p); } else el.textContent = S.st === 'err' ? '—' : '…'; return; } fn(el); }); };
+  function redraw() { NAMES.forEach((n) => window.TTredraw && window.TTredraw(n)); }
+  const tone = (el, v) => { el.classList.toggle('up', isN(v) && v > 0.05); el.classList.toggle('dn', isN(v) && v < -0.05); };
+  const kv = (name, fn) => draw(name, (el) => { const r = fn(); el.textContent = r && r.text != null ? r.text : '—'; if (r && 'tone' in r) tone(el, r.tone); });
+  const TRL = () => S.tr[S.tr.length - 1], TRY = () => S.tr.find((x) => x.t === TRL().t - 364 * DAY);
+  const CK = (id) => (S.chk || []).find((c) => c.id === id);
+  const D = (s) => TT.parseD(s);
+
+  // KPIs
+  kv('sh-k-calls', () => ({ text: N(TRL().portcalls_7, 0) + '/gün' }));
+  kv('sh-k-calls-c', () => { const y = TRY(); const v = y && pch(TRL().portcalls_7, y.portcalls_7); return { text: 'TR liman çağrısı, 7G ort. · yıllık ' + PC(v), tone: v }; });
+  kv('sh-k-exp', () => ({ text: N(TRL().export_7 / 1000, 0) + ' bin t' }));
+  kv('sh-k-exp-c', () => { const y = TRY(); const v = y && pch(TRL().export_7, y.export_7); return { text: 'deniz yolu ihracat/gün · yıllık ' + PC(v), tone: v }; });
+  kv('sh-k-imp', () => ({ text: N(TRL().import_7 / 1000, 0) + ' bin t' }));
+  kv('sh-k-imp-c', () => { const y = TRY(); const v = y && pch(TRL().import_7, y.import_7); return { text: 'deniz yolu ithalat/gün · yıllık ' + PC(v) }; });
+  kv('sh-k-ratio', () => ({ text: N(TRL().export_7 / TRL().import_7, 2) + '×' }));
+  kv('sh-k-ratio-c', () => { const y = TRY(); return { text: 'ihracat/ithalat tonaj · 1Y önce ' + (y ? N(y.export_7 / y.import_7, 2) + '×' : '—') }; });
+  kv('sh-k-bos', () => { const c = CK('chokepoint3'); return c && { text: N(c.n7, 0) + '/gün' }; });
+  kv('sh-k-bos-c', () => { const c = CK('chokepoint3'); return c && { text: 'İstanbul Boğazı geçişi · yıllık ' + PC(c.yoy), tone: c.yoy }; });
+  kv('sh-k-suez', () => { const c = CK('chokepoint1'); return c && { text: N(c.n7, 0) + '/gün' }; });
+  kv('sh-k-suez-c', () => { const c = CK('chokepoint1'); return c && { text: 'Süveyş geçişi · yıllık ' + PC(c.yoy) + ' · veri ' + TT.dt(c.last), tone: c.yoy }; });
+
+  // TRPT: Türkiye ports
+  const last365 = (a) => a.filter((x) => x.t >= Date.parse(S.last) - 365 * DAY);
+  draw('sh-tr-ton', (el) => { const d = last365(S.tr); TT.chart(el, [
+    { name: 'İhracat (bin t/gün, 7G)', color: '#2ee66b', width: 2.2, values: d.map((x) => ({ x: D(x.date), y: x.export_7 / 1000 })) },
+    { name: 'İthalat (bin t/gün, 7G)', color: '#ff6b6b', width: 2.2, values: d.map((x) => ({ x: D(x.date), y: x.import_7 / 1000 })) },
+    { name: 'İhracat, 1Y önce', color: '#2ee66b', dash: true, width: 1, values: d.map((x) => { const y = S.tr.find((z) => z.t === x.t - 364 * DAY); return { x: D(x.date), y: y && y.export_7 != null ? y.export_7 / 1000 : null }; }) }],
+  { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 0) + ' bin t' }); });
+  draw('sh-tr-type', (el) => { const d = last365(S.tr); const f = (k, n, c, w) => ({ name: n, color: c, width: w || 1.6, values: d.map((x) => ({ x: D(x.date), y: x[k + '_7'] })) }); TT.chart(el, [f('portcalls', 'Toplam', '#ffa028', 2.4), f('portcalls_general_cargo', 'Genel kargo', '#e8e8e8'), f('portcalls_tanker', 'Tanker', '#ff4545'), f('portcalls_dry_bulk', 'Dökme', '#c86bff'), f('portcalls_container', 'Konteyner', '#3cc8f0'), f('portcalls_roro', 'Ro-Ro', '#2ee66b')], { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' çağrı' }); });
+  draw('sh-ports', (tb) => {
+    tb.replaceChildren();
+    S.ports.slice(0, 25).forEach((r, i) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
+      c((i + 1) + '.', 'mu'); c(r.name, 'hi'); c(N(r.calls, 0), 'r yl'); tone(c(PC(r.calls_y), 'r'), r.calls_y); c(N(r.exp / 1000, 0), 'r'); c(N(r.imp / 1000, 0), 'r'); c(r.imp ? N(r.exp / r.imp, 2) + '×' : '—', 'r'); tone(c(PC(r.ton_y), 'r'), r.ton_y); c(N(r.tank, 0) + '%', 'r mu'); c(N(r.cont, 0) + '%', 'r mu'); });
+  });
+  draw('sh-ports-s', (el) => { el.textContent = 'son 4 hafta · ' + TT.dt(S.last) + '\'e kadar · tonaj bin t · yıllık = geçen yılın aynı 4 haftası'; });
+
+  // CHKP: chokepoints
+  draw('sh-chk', (tb) => {
+    tb.replaceChildren();
+    S.chk.forEach((r) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
+      const nm = c(r.name, 'hi'); nm.style.color = r.color; c(N(r.n7, 0), 'r yl'); c(N(r.n30, 0), 'r'); c(N(r.n7y, 0), 'r mu'); tone(c(PC(r.yoy), 'r'), r.yoy); c(N(r.tank, 0) + '%', 'r'); c(N(r.cap7 / 1e6, 2) + ' mn', 'r'); c(TT.dt(r.last), 'mu'); });
+  });
+  draw('sh-chk-yoy', (el) => { TT.hbars(el, S.chk.filter((r) => isN(r.yoy)).sort((a, b) => b.yoy - a.yoy).map((r) => ({ label: r.name, v: r.yoy, hl: r.id === 'chokepoint3' })), { lw: 130, rh: 20, fmt: (v) => PC(v) }); });
+  draw('sh-bos', (el) => { const c = CK('chokepoint3'); if (!c) return; const d = c.d.filter((x) => x.t >= Date.parse(c.last) - 365 * DAY);
+    TT.chart(el, [{ name: 'Toplam (7G)', color: '#ff4545', width: 2.4, values: d.map((x) => ({ x: D(x.date), y: x.n_7 })) }, { name: 'Tanker', color: '#ffa028', width: 1.6, values: d.map((x) => ({ x: D(x.date), y: x.tank_7 })) }, { name: 'Kargo', color: '#3cc8f0', width: 1.6, values: d.map((x) => ({ x: D(x.date), y: x.cargo_7 })) },
+      { name: 'Toplam, 1Y önce', color: '#ff4545', dash: true, width: 1, values: d.map((x) => { const y = c.d.find((z) => z.t === x.t - 364 * DAY); return { x: D(x.date), y: y ? y.n_7 : null }; }) }], { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' gemi' }); });
+  draw('sh-red', (el) => { const ids = ['chokepoint1', 'chokepoint4', 'chokepoint6', 'chokepoint7']; TT.chart(el, ids.map(CK).filter(Boolean).map((c) => ({ name: c.name, color: c.color, width: 1.8, values: c.d.filter((x) => x.n_7 != null).map((x) => ({ x: D(x.date), y: x.n_7 })) })), { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' gemi/gün' }); });
+
+  // DTIC: monthly seaborne trade + EVDS external balance
+  draw('sh-mon-exp', (el) => TT.bars(el, S.mon.filter((x) => isN(x.exp_y)).map((x) => ({ x: D(x.m + '-01'), y: x.exp_y })), { label: 'Deniz yolu ihracat tonajı, yıllık %', signColor: true, height: 150, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => PC(v) }));
+  draw('sh-mon-imp', (el) => TT.bars(el, S.mon.filter((x) => isN(x.imp_y)).map((x) => ({ x: D(x.m + '-01'), y: x.imp_y })), { label: 'Deniz yolu ithalat tonajı, yıllık %', signColor: true, height: 150, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => PC(v) }));
+  draw('sh-mon-tbl', (tb) => {
+    tb.replaceChildren();
+    S.mon.slice().reverse().slice(0, 13).forEach((x) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
+      c(x.m, 'hi'); c(N(x.exp / 1e6, 2), 'r yl'); tone(c(PC(x.exp_y), 'r'), x.exp_y); c(N(x.imp / 1e6, 2), 'r'); tone(c(PC(x.imp_y), 'r'), x.imp_y); c(N(x.exp / x.imp, 2) + '×', 'r'); c(N(x.calls, 0), 'r mu'); tone(c(PC(x.calls_y), 'r'), x.calls_y); });
+  });
+  // EVDS balance of payments, already embedded (not dependent on PortWatch)
+  dash.draw('sh-ca', (el) => { const d = dash.data('e_ext'); const s = d.status === 'ok' ? d.data.filter((r) => isN(r.ca)) : []; if (!s.length) return;
+    const f = (k, n, c, w, ds) => ({ name: n, color: c, width: w, dash: ds, values: s.filter((r) => isN(r[k])).map((r) => ({ x: D(r.date), y: r[k] / 1000 })) });
+    TT.chart(el, [f('ca_12m', 'Cari denge, 12A', '#ffd23c', 2.4), f('energy_12m', 'Enerji dengesi, 12A', '#ff6b6b', 1.6), f('core_12m', 'Altın & enerji hariç, 12A', '#2ee66b', 1.6), f('gold_12m', 'Altın dengesi, 12A', '#ffa028', 1.2, true)], { height: 230, yFmt: (v) => '$' + N(v, 0) + 'mr', tipFmt: (v) => '$' + N(v, 1) + 'mr', refs: [{ y: 0, label: '0' }] }); });
+
+  // AIS: VesselFinder live map in a sandboxed srcdoc iframe
+  const AREAS = { BOS: ['İstanbul Boğazı', 41.12, 29.06, 11], CNK: ['Çanakkale', 40.2, 26.45, 10], MRM: ['Marmara · Ambarlı', 40.85, 28.7, 9], IZT: ['İzmit Körfezi', 40.74, 29.65, 11], ALI: ['İzmir · Aliağa', 38.7, 26.85, 10], MER: ['Mersin', 36.75, 34.65, 11], ISK: ['İskenderun · Ceyhan', 36.75, 35.95, 10], KRD: ['Karadeniz', 43.0, 34.0, 6], SUE: ['Süveyş', 30.3, 32.45, 8], BAB: ['Bab el-Mandeb', 12.8, 43.3, 8], HOR: ['Hürmüz', 26.4, 56.4, 8] };
+  let area = 'BOS'; try { area = localStorage.getItem('tl-ais') || 'BOS'; } catch (e) { /* ignore */ }
+  dash.draw('sh-ais-btn', (el) => {
+    if (el.childElementCount) return;
+    Object.entries(AREAS).forEach(([k, a]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.area = k; b.textContent = a[0]; b.setAttribute('aria-pressed', String(k === area)); b.addEventListener('click', () => { area = k; try { localStorage.setItem('tl-ais', k); } catch (e) { /* ignore */ } el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.area === k))); window.TTredraw('sh-ais'); }); el.appendChild(b); });
+  });
+  dash.draw('sh-ais', (el) => {
+    if (el.offsetParent === null || el.dataset.area === area) return;
+    el.dataset.area = area; const a = AREAS[area];
+    const f = document.createElement('iframe'); f.title = 'Canlı AIS gemi haritası · ' + a[0]; f.loading = 'lazy'; f.style.cssText = 'width:100%;height:560px;border:0;display:block;background:#0a0a0a';
+    f.srcdoc = `<!DOCTYPE html><html><body style="margin:0;background:#0a0a0a"><script>var width="100%";var height="560";var latitude="${a[1]}";var longitude="${a[2]}";var zoom="${a[3]}";var names=${a[3] >= 10};<\/script><script src="https://www.vesselfinder.com/aismap.js"><\/script></body></html>`;
+    el.replaceChildren(f);
+  });
+})();
+</script>
+<script>// KAAN tab: a friendly Galatasaray-vs-Fenerbahçe joke page on top of real BIST club-stock data.
 // Prices are real (Yahoo Finance via Borsa); ratings, headlines and the "pain index" are jokes, not advice.
 (function () {
   const P = window.TTparse;
   ['kq', 'kh1y', 'kh1m'].forEach((id) => dash.loader(id, { description: '', fn: P.tsv }));
   const isN = (v) => typeof v === 'number' && isFinite(v);
   const R2 = (v) => isN(v) ? Math.round(v * 100) / 100 : null;
-  const CLUBS = { FENER: { name: 'Fenerbahçe', color: '#ffd23c', note: 'GÜÇLÜ AL', why: 'Tarihsel büyüklük henüz fiyatlanmadı' },
-    GSRAY: { name: 'Galatasaray', color: '#ff4545', note: 'SAT', why: 'Gerekçe: Kaan alıyor' },
+  const CLUBS = { GSRAY: { name: 'Galatasaray', color: '#ff4545', note: 'GÜÇLÜ AL', why: 'Avrupa fatihi henüz fiyatlanmadı' },
+    FENER: { name: 'Fenerbahçe', color: '#ffd23c', note: 'SAT', why: 'Gerekçe: Kaan satıyor' },
     BJKAS: { name: 'Beşiktaş', color: '#d0d0d0', note: 'TUT', why: 'Komşuya saygı, pozisyona mesafe' },
     TSPOR: { name: 'Trabzonspor', color: '#3cc8f0', note: 'TUT', why: 'Karadeniz primi dahil' } };
   window.KAAN_CLUBS = CLUBS;
@@ -4714,23 +4915,24 @@ window.FI = (function () {
     const t = (q || []).filter((r) => CLUBS[r.symbol] && isN(r.current_price)).map((r) => {
       const c1 = closes(m, r.symbol), cy = closes(y, r.symbol);
       const px = r.current_price;
-      return { sym: r.symbol, name: CLUBS[r.symbol].name, color: CLUBS[r.symbol].color, note: CLUBS[r.symbol].note, why: CLUBS[r.symbol].why, px, mcap: r.market_cap, pb: r.pb_ratio, hi: r.week_52_high, lo: r.week_52_low,
+      return { sym: r.symbol, name: CLUBS[r.symbol].name, color: CLUBS[r.symbol].color, note: CLUBS[r.symbol].note, why: CLUBS[r.symbol].why, px, mcap: r.market_cap, pb: r.pb_ratio, pe: isN(r.pe_ratio) ? r.pe_ratio : null, hi: r.week_52_high, lo: r.week_52_low,
         from_hi: isN(r.week_52_high) ? R2((px / r.week_52_high - 1) * 100) : null, to_lo: isN(r.week_52_low) ? R2((px / r.week_52_low - 1) * 100) : null,
         m1: c1.length ? R2((px / c1[0].close - 1) * 100) : null, y1: cy.length ? R2((px / cy[0].close - 1) * 100) : null, spark: c1.map((d) => d.close), hist1m: c1, hist1y: cy };
     }).sort((a, b) => (b.mcap || 0) - (a.mcap || 0));
     t.forEach((r, i) => { r.rank = i + 1; });
     return t;
   } });
+  // Fener Acı Endeksi: how bad the day looks from the other side of the derby
   dash.calc('k_pain', { inputs: ['k_tbl'], title: 'k_pain', fn: (t) => {
     const g = (t || []).find((r) => r.sym === 'GSRAY'), f = (t || []).find((r) => r.sym === 'FENER'); if (!g || !f) return [];
     const cl = (v) => Math.max(0, Math.min(100, v));
     const parts = [
-      ['52 haftalık zirveden düşüş', cl(Math.abs(Math.min(0, g.from_hi || 0)) * 1.4), (g.from_hi || 0).toFixed(0) + '%'],
-      ['Son 1 ay Fener\'e göre', cl(50 + ((f.m1 || 0) - (g.m1 || 0)) * 5), ((g.m1 || 0) - (f.m1 || 0) >= 0 ? '+' : '') + ((g.m1 || 0) - (f.m1 || 0)).toFixed(1) + ' puan'],
-      ['Defter değerine iskonto', cl((1 - (g.pb || 1)) * 140), 'P/DD ' + (g.pb || 0).toFixed(2) + '×'],
-      ['Piyasa değeri sıralaması', g.rank === 1 ? 0 : g.rank === 2 ? 60 : 100, g.rank + '. sıra']];
+      ['52 haftalık zirveden düşüş', cl(Math.abs(Math.min(0, f.from_hi || 0)) * 1.4), (f.from_hi || 0).toFixed(0) + '%'],
+      ['Son 1 ay Cimbom\'a göre', cl(50 + ((g.m1 || 0) - (f.m1 || 0)) * 5), ((f.m1 || 0) - (g.m1 || 0) >= 0 ? '+' : '') + ((f.m1 || 0) - (g.m1 || 0)).toFixed(1) + ' puan'],
+      ['Kârlılık (F/K)', f.pe == null ? 100 : cl(f.pe * 3), f.pe == null ? 'zarar · F/K yok' : 'F/K ' + f.pe.toFixed(1) + '×'],
+      ['Defterine ödenen prim', cl(((f.pb || 1) - 0.5) * 80), 'P/DD ' + (f.pb || 0).toFixed(2) + '×']];
     const score = Math.round(d3.mean(parts, (p) => p[1]));
-    return [{ score, parts, label: score >= 75 ? 'AKUT' : score >= 55 ? 'KRONİK' : score >= 35 ? 'HAFİF SIZI' : 'KAAN BUGÜN MUTLU' }];
+    return [{ score, parts, label: score >= 75 ? 'AKUT' : score >= 55 ? 'KRONİK' : score >= 35 ? 'HAFİF SIZI' : 'FENER BUGÜN ŞANSLI' }];
   } });
 })();
 
@@ -4746,40 +4948,42 @@ window.FI = (function () {
   const C = (s) => rows('k_tbl').find((r) => r.sym === s);
   const BN = (v) => isN(v) ? N(v / 1e9, 1) + ' mlr TL' : '—';
   const kv = (name, fn) => dash.draw(name, (el) => { const r = fn(); el.textContent = r && r.text != null ? r.text : '—'; if (r && 'tone' in r) tone(el, r.tone); });
+  const onlyProfit = () => { const t = rows('k_tbl'); const g = C('GSRAY'); return g && g.pe != null && t.every((r) => r.sym === 'GSRAY' || r.pe == null); };
 
-  kv('kn-k-big', () => { const f = C('FENER'); return f && { text: f.rank === 1 ? '#1' : '#' + f.rank }; });
-  kv('kn-k-big-c', () => { const f = C('FENER'); return f && { text: f.rank === 1 ? 'piyasa değerinde lider · ' + BN(f.mcap) : 'geçici teknik sapma · ' + BN(f.mcap) }; });
-  kv('kn-k-ratio', () => { const f = C('FENER'), g = C('GSRAY'); return f && g && { text: N(f.mcap / g.mcap, 2) + '×' }; });
-  kv('kn-k-ratio-c', () => { const f = C('FENER'), g = C('GSRAY'); return f && g && { text: 'Fener / Galatasaray piyasa değeri' }; });
-  kv('kn-k-fener', () => { const f = C('FENER'); return f && { text: N(f.px) + ' TL' }; });
-  kv('kn-k-fener-c', () => { const f = C('FENER'); return f && { text: '1A ' + PC(f.m1) + ' · not: ' + f.note, tone: f.m1 }; });
+  kv('kn-k-big', () => { const g = C('GSRAY'); return g && { text: g.pe != null ? N(g.pe, 1) + '×' : '#' + g.rank }; });
+  kv('kn-k-big-c', () => { const g = C('GSRAY'); return g && { text: g.pe != null ? (onlyProfit() ? 'GSRAY F/K · dört büyükte kâr eden tek kulüp' : 'GSRAY F/K · kâr eden dev') : 'piyasa değeri sırası · ' + BN(g.mcap) }; });
+  kv('kn-k-ratio', () => { const f = C('FENER'), g = C('GSRAY'); return f && g && isN(f.pb) && isN(g.pb) && { text: N(f.pb / g.pb, 1) + '×' }; });
+  kv('kn-k-ratio-c', () => { const f = C('FENER'), g = C('GSRAY'); return f && g && { text: 'Fener defterine Cimbom\'dan bu kadar pahalı (P/DD)' }; });
   kv('kn-k-gs', () => { const g = C('GSRAY'); return g && { text: N(g.px) + ' TL' }; });
-  kv('kn-k-gs-c', () => { const g = C('GSRAY'); return g && { text: '1A ' + PC(g.m1) + ' · zirveden ' + PC(g.from_hi), tone: g.m1 }; });
+  kv('kn-k-gs-c', () => { const g = C('GSRAY'); return g && { text: '1A ' + PC(g.m1) + ' · not: ' + g.note, tone: g.m1 }; });
+  kv('kn-k-fener', () => { const f = C('FENER'); return f && { text: N(f.px) + ' TL' }; });
+  kv('kn-k-fener-c', () => { const f = C('FENER'); return f && { text: '1A ' + PC(f.m1) + ' · zirveden ' + PC(f.from_hi), tone: f.m1 }; });
   kv('kn-k-pb', () => { const g = C('GSRAY'); return g && { text: N(g.pb) + '×' }; });
-  kv('kn-k-pb-c', () => { const g = C('GSRAY'); return g && { text: isN(g.pb) && g.pb < 1 ? 'GSRAY P/DD: piyasa defterin ' + N(g.pb * 100, 0) + '%\'ini veriyor' : 'GSRAY P/DD' }; });
+  kv('kn-k-pb-c', () => { const g = C('GSRAY'); return g && { text: isN(g.pb) && g.pb < 1 ? 'Şampiyon, defterin %' + N(g.pb * 100, 0) + '\'ine indirimde' : 'GSRAY P/DD' }; });
   kv('kn-k-pain', () => { const p = rows('k_pain')[0]; return p && { text: p.score + '/100' }; });
-  kv('kn-k-pain-c', () => { const p = rows('k_pain')[0]; return p && { text: 'Kaan Acı Endeksi · ' + p.label }; });
+  kv('kn-k-pain-c', () => { const p = rows('k_pain')[0]; return p && { text: 'Fener Acı Endeksi · ' + p.label }; });
 
   dash.draw('kn-tbl', (tb) => {
     tb.replaceChildren();
     rows('k_tbl').forEach((r) => {
-      const tr = tb.insertRow(); if (r.sym === 'FENER') tr.className = 'kn-fb';
+      const tr = tb.insertRow(); if (r.sym === 'GSRAY') tr.className = 'kn-gs';
       cell(tr, r.rank + '.', 'mu'); const s = cell(tr, r.sym, ''); s.style.color = r.color; s.style.fontWeight = 700; cell(tr, r.name, 'hi');
-      cell(tr, N(r.px), 'r yl'); cell(tr, BN(r.mcap), 'r'); cell(tr, isN(r.pb) ? N(r.pb) + '×' : '—', 'r');
+      cell(tr, N(r.px), 'r yl'); cell(tr, BN(r.mcap), 'r'); cell(tr, isN(r.pb) ? N(r.pb) + '×' : '—', 'r'); cell(tr, r.pe != null ? N(r.pe, 1) + '×' : 'zarar', r.pe != null ? 'r up' : 'r mu');
       tone(cell(tr, PC(r.m1), 'r'), r.m1); tone(cell(tr, PC(r.y1), 'r'), r.y1); tone(cell(tr, PC(r.from_hi), 'r'), r.from_hi);
       const n = cell(tr, r.note, 'r'); n.className = 'r ' + (r.note === 'GÜÇLÜ AL' ? 'up' : r.note === 'SAT' ? 'dn' : 'am'); n.style.fontWeight = 700;
       cell(tr, r.why, 'mu').style.fontSize = '10.5px';
     });
   });
   dash.draw('kn-league', (el) => {
-    const t = rows('k_tbl'); if (!t.length) return;
-    TT.hbars(el, t.map((r) => ({ label: r.rank + '. ' + r.name, v: r.mcap / 1e9, color: r.color, hl: r.sym === 'FENER' })), { lw: 150, rh: 24, fmt: (v) => N(v, 1) + ' mlr' });
+    const t = rows('k_tbl').slice().sort((a, b) => (a.pb || 9) - (b.pb || 9)); if (!t.length) return;
+    TT.hbars(el, t.map((r, i) => ({ label: (i + 1) + '. ' + r.name, v: r.pb, color: r.color, hl: r.sym === 'GSRAY' })), { lw: 150, rh: 24, fmt: (v) => N(v, 2) + '×' });
   });
+  dash.draw('kn-league-s', (el) => { const f = C('FENER'), g = C('GSRAY'); el.textContent = f && g && f.mcap > g.mcap ? 'P/DD, düşük = ucuz · piyasa değerinde Fener önde: kazanabildiği tek lig' : 'P/DD, düşük = ucuz · tartışmaya kapalı'; });
   const reb = (h) => h.length ? h.map((d) => ({ x: TT.parseD(d.date), y: d.close / h[0].close * 100 })) : [];
   const lines = (key) => (el) => {
     const t = rows('k_tbl'); if (!t.length) return;
-    const order = ['GSRAY', 'BJKAS', 'TSPOR', 'FENER'];
-    TT.chart(el, order.map((s) => t.find((r) => r.sym === s)).filter(Boolean).map((r) => ({ name: r.sym === 'GSRAY' ? 'GSRAY (Kaan\'ın portföyü)' : r.sym === 'FENER' ? 'FENER (en büyük)' : r.name, color: r.color, width: r.sym === 'FENER' ? 3 : 1.4, dash: r.sym === 'GSRAY', values: reb(r[key]) })),
+    const order = ['FENER', 'BJKAS', 'TSPOR', 'GSRAY'];
+    TT.chart(el, order.map((s) => t.find((r) => r.sym === s)).filter(Boolean).map((r) => ({ name: r.sym === 'GSRAY' ? 'GSRAY (Kaan\'ın portföyü)' : r.sym === 'FENER' ? 'FENER (komşu)' : r.name, color: r.color, width: r.sym === 'GSRAY' ? 3 : 1.4, dash: r.sym === 'FENER', values: reb(r[key]) })),
       { height: 230, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1), refs: [{ y: 100, label: '100' }] });
   };
   dash.draw('kn-1m', lines('hist1m'));
@@ -4788,7 +4992,7 @@ window.FI = (function () {
   dash.draw('kn-pain', (el) => {
     el.replaceChildren(); const p = rows('k_pain')[0]; if (!p) return;
     const head = document.createElement('div'); head.className = 'ov-gauge';
-    head.innerHTML = `<div class="ov-gl" style="color:${p.score >= 55 ? 'var(--dn)' : 'var(--am)'}">${p.label} · ${p.score}/100</div><div class="ov-gb kn-gb"><span style="left:${p.score}%"></span></div><div class="ov-gs">0 = Kaan mutlu · 100 = Kaan telefonu kapattı</div>`;
+    head.innerHTML = `<div class="ov-gl" style="color:${p.score >= 55 ? 'var(--dn)' : 'var(--am)'}">${p.label} · ${p.score}/100</div><div class="ov-gb kn-gb"><span style="left:${p.score}%"></span></div><div class="ov-gs">0 = Fenerli arkadaş sakin · 100 = telefonu kapattı</div>`;
     el.appendChild(head);
     const t = document.createElement('table'); t.className = 'tb'; const tb = t.createTBody(); el.appendChild(t);
     p.parts.forEach(([n, v, s]) => { const tr = tb.insertRow(); cell(tr, n, 'hi'); cell(tr, s, 'r yl'); const td = tr.insertCell(); td.style.width = '45%'; const b = document.createElement('div'); b.className = 'kn-bar'; b.style.width = Math.round(v) + '%'; td.appendChild(b); cell(tr, Math.round(v) + '', 'r mu'); });
@@ -4798,29 +5002,31 @@ window.FI = (function () {
     el.replaceChildren(); const f = C('FENER'), g = C('GSRAY'); if (!f || !g) return;
     const now = (window.TT_ASOF || '').slice(11, 16) || '09:35';
     const h = [];
-    h.push(f.rank === 1 ? 'FENERBAHÇE PİYASA DEĞERİNDE ZİRVEDE: "EN BÜYÜK" ARTIK SLOGAN DEĞİL, VERİ (' + BN(f.mcap) + ')' : 'FENERBAHÇE PİYASA DEĞERİNDE GEÇİCİ TEKNİK MOLADA; YÖNETİM "ZİRVE KISA SÜREDE GERİ ALINACAK" DİYOR');
-    if (isN(g.pb) && g.pb < 1) h.push('GSRAY DEFTER DEĞERİNİN ' + N(g.pb * 100, 0) + '%\'İNDEN İŞLEM GÖRÜYOR: MUHASEBECİLER PİYASADAN DAHA İYİMSER');
-    if (isN(g.from_hi)) h.push('GSRAY 52 HAFTALIK ZİRVESİNİN ' + PC(g.from_hi) + ' ALTINDA; KAAN: "BU BİR DÜŞÜŞ DEĞİL, İNDİRİM"');
-    if (isN(g.to_lo) && g.to_lo < 12) h.push('GSRAY 52 HAFTALIK DİBE ' + N(g.to_lo, 1) + '% MESAFEDE: TERMİNAL KAAN İÇİN DESTEK HATTI AÇTI');
-    if (isN(f.y1) && isN(g.y1) && f.y1 < g.y1) h.push('FENER 1 YILDA ' + PC(f.y1) + ', GSRAY ' + PC(g.y1) + ': SARI-LACİVERT YATIRIMCILAR BUNA "BÜYÜKLÜĞÜN VOLATİLİTESİ" DİYOR');
-    if (isN(f.m1) && isN(g.m1)) h.push(f.m1 >= g.m1 ? 'SON 1 AYDA FENER GSRAY\'İ ' + N(f.m1 - g.m1, 1) + ' PUAN GERİDE BIRAKTI; KAAN YORUM YAPMAYI REDDETTİ' : 'SON 1 AYDA GSRAY ÖNDE (' + PC(g.m1) + '); ANALİSTLER: "TEKNİK TEPKİ, KAAN ERKEN SEVİNMESİN"');
-    h.push('KAAN: "GELECEK SEZON BİZİM" — TERMİNAL AÇIKLAMAYI ARŞİVE ALDI, AYNI CÜMLENİN YIL İÇİNDEKİ KAÇINCI TEKRARI OLDUĞU HESAPLANIYOR');
-    h.push('ANALİSTLER: KAAN\'IN SARSILMAZ İYİMSERLİĞİ KORUNMASI GEREKEN NADİR BİR VARLIK');
-    h.push('KAAN PORTFÖYÜNÜ ÇEŞİTLENDİRME ÖNERİSİNİ REDDETTİ: "TEK HİSSE, TEK AŞK"');
-    h.push('KAAN\'A GÖRE SON DÜŞÜŞLER "UZUN VADELİ STRATEJİNİN PARÇASI"; UZUN VADE HENÜZ TANIMLANMADI');
-    h.push('TCMB FAİZİ DEĞERLENDİRİYOR; KAAN\'IN BEKLENTİLERİ İSE ENFLASYON KADAR YÜKSEK');
+    h.push(onlyProfit() ? 'GALATASARAY DÖRT BÜYÜKTE KÂR EDEN TEK KULÜP: F/K ' + N(g.pe, 1) + '×. "EN BÜYÜK" SLOGAN DEĞİL, BİLANÇO' : g.rank === 1 ? 'CİMBOM PİYASA DEĞERİNDE ZİRVEDE (' + BN(g.mcap) + ')' : 'GALATASARAY ŞAMPİYONLUKLARI SAYMAKTAN PİYASA DEĞERİNE BAKMAYA VAKİT BULAMADI');
+    if (isN(g.pb) && g.pb < 1) h.push('GSRAY DEFTER DEĞERİNİN %' + N(g.pb * 100, 0) + '\'İNDEN İŞLEM GÖRÜYOR: KAAN "BU BİR DÜŞÜŞ DEĞİL, İNDİRİM SEZONU" DEDİ VE SEPETİ DOLDURDU');
+    if (isN(f.from_hi)) h.push('FENER 52 HAFTALIK ZİRVESİNİN ' + PC(f.from_hi) + ' ALTINDA; SARI-LACİVERT CEPHE "TEKNİK MOLA" AÇIKLAMASI YAPTI');
+    if (isN(f.pb) && isN(g.pb) && f.pb > g.pb) h.push('PİYASA FENER\'İN DEFTERİNE ' + N(f.pb, 1) + '×, CİMBOM\'UNKİNE ' + N(g.pb, 1) + '× ÖDÜYOR: ANALİSTLER "AYNI PARAYA ' + N(f.pb / g.pb, 1) + ' KAT GALATASARAY"');
+    if (f.pe == null) h.push('FENER BİLANÇOSUNDA F/K HESAPLANAMADI; MUHASEBE DEPARTMANI "ÖNCE KÂR, SONRA ORAN" DİYOR');
+    if (isN(f.mcap) && isN(g.mcap) && f.mcap > g.mcap) h.push('FENER PİYASA DEĞERİNDE ÖNDE (' + BN(f.mcap) + '); KAAN: "KUPA MÜZESİ BİLANÇODA YOK"');
+    if (isN(f.y1) && isN(g.y1)) h.push(g.y1 >= f.y1 ? '1 YILDA GSRAY ' + PC(g.y1) + ', FENER ' + PC(f.y1) + ': CİMBOM FARKI AÇTI' : '1 YILDA GSRAY ' + PC(g.y1) + ', FENER ' + PC(f.y1) + ': KAAN BUNA "SAĞLIKLI KONSOLİDASYON" DİYOR');
+    if (isN(f.m1) && isN(g.m1)) h.push(g.m1 >= f.m1 ? 'SON 1 AYDA CİMBOM FENER\'İ ' + N(g.m1 - f.m1, 1) + ' PUAN GERİDE BIRAKTI; KADIKÖY YORUM YAPMAYI REDDETTİ' : 'SON 1 AYDA FENER ÖNDE (' + PC(f.m1) + '); ANALİSTLER: "TEKNİK TEPKİ, ERKEN SEVİNMESİNLER"');
+    h.push('KAAN: "BU SEZON DA BİZİM" — TERMİNAL AÇIKLAMAYI ARŞİVE ALDI, KUPA DOLABI GENİŞLETİLİYOR');
+    h.push('ANALİSTLER: KAAN\'IN SARSILMAZ İYİMSERLİĞİ, GERÇEKLE DESTEKLENEN NADİR BİR VARLIK');
+    h.push('KAAN PORTFÖYÜNÜ ÇEŞİTLENDİRME ÖNERİSİNİ REDDETTİ: "TEK HİSSE, TEK AŞK, CİMBOM"');
+    h.push('TCMB FAİZİ DEĞERLENDİRİYOR; KAAN\'IN BEKLENTİLERİ İSE AVRUPA KUPALARI KADAR YÜKSEK');
     h.forEach((t, i) => { const d = document.createElement('div'); d.className = 'kn-hl'; const tm = document.createElement('span'); tm.className = 'kn-t'; tm.textContent = i === 0 ? now : '•'; const x = document.createElement('span'); x.textContent = t; d.append(tm, x); el.appendChild(d); });
   });
 
   dash.draw('kn-alerts', (el) => {
     el.replaceChildren(); const f = C('FENER'), g = C('GSRAY'); if (!f || !g) return;
     const a = [];
-    if (f.rank === 1) a.push(['high', 'EN BÜYÜK', 'Fenerbahçe piyasa değerinde 1. sırada (' + BN(f.mcap) + ')']);
-    if (f.mcap > g.mcap) a.push(['high', 'FARK', 'Fener, Galatasaray\'dan ' + N(f.mcap / g.mcap, 2) + ' kat büyük (piyasa değeri)']);
-    if (isN(g.pb) && g.pb < 1) a.push(['medium', 'İSKONTO', 'GSRAY defter değerinin altında: P/DD ' + N(g.pb) + '×']);
-    if (isN(g.to_lo) && g.to_lo < 12) a.push(['medium', 'DİP', 'GSRAY 52 haftalık dibe %' + N(g.to_lo, 1) + ' uzaklıkta']);
-    if (isN(g.m1) && isN(f.m1) && g.m1 > f.m1) a.push(['low', 'DİKKAT', 'GSRAY son 1 ayda Fener\'den iyi (' + PC(g.m1) + ' vs ' + PC(f.m1) + '); muhtemelen geçici']);
-    a.push(['low', 'KAAN', 'Kaan\'ın bu sayfayı açma olasılığı: yüksek. Tepki olasılığı: çok yüksek.']);
+    if (onlyProfit()) a.push(['high', 'KÂRLI DEV', 'Galatasaray dört büyükte F/K\'sı olan tek kulüp (' + N(g.pe, 1) + '×)']);
+    if (g.rank === 1) a.push(['high', 'ZİRVE', 'Galatasaray piyasa değerinde 1. sırada (' + BN(g.mcap) + ')']);
+    if (isN(f.pb) && isN(g.pb) && f.pb > g.pb) a.push(['high', 'PRİM', 'Fener defterine Cimbom\'dan ' + N(f.pb / g.pb, 1) + ' kat pahalı (P/DD)']);
+    if (isN(g.pb) && g.pb < 1) a.push(['medium', 'İNDİRİM', 'GSRAY defter değerinin altında: P/DD ' + N(g.pb) + '× · Kaan sepeti dolduruyor']);
+    if (isN(f.to_lo) && f.to_lo < 12) a.push(['medium', 'DİP', 'FENER 52 haftalık dibe %' + N(f.to_lo, 1) + ' uzaklıkta']);
+    if (isN(g.m1) && isN(f.m1) && f.m1 > g.m1) a.push(['low', 'DİKKAT', 'FENER son 1 ayda GSRAY\'den iyi (' + PC(f.m1) + ' vs ' + PC(g.m1) + '); muhtemelen geçici']);
+    a.push(['low', 'KAAN', 'Kaan\'ın bu sayfayı açma olasılığı: yüksek. Ekran görüntüsünü gruba atma olasılığı: çok yüksek.']);
     a.forEach(([lv, k, t]) => { const d = document.createElement('div'); d.className = lv; const b = document.createElement('span'); b.className = 'lv'; b.textContent = lv === 'high' ? 'HIGH' : lv === 'medium' ? 'MED' : 'LOW'; const kk = document.createElement('span'); kk.className = 'k'; kk.textContent = k; const m = document.createElement('span'); m.textContent = t; d.append(b, kk, m); el.appendChild(d); });
   });
 })();
@@ -4875,8 +5081,8 @@ window.FI = (function () {
 <script>// Navigation: 11 top-level tabs, Bloomberg-style function bars inside each tab, a global command line,
 // deep links (#page/FUNCTION), keyboard shortcuts and monitor mode.
 (function () {
-  const PAGES = ['piyasa', 'equity', 'fixed', 'fx', 'cmdty', 'deriv', 'mm', 'eco', 'funds', 'credit', 'private', 'kaan'];
-  const KEYS = { '0': 'piyasa', '1': 'equity', '2': 'fixed', '3': 'fx', '4': 'cmdty', '5': 'deriv', '6': 'mm', '7': 'eco', '8': 'funds', '9': 'credit', 'p': 'private', 'P': 'private', 'k': 'kaan', 'K': 'kaan' };
+  const PAGES = ['piyasa', 'equity', 'fixed', 'fx', 'cmdty', 'deriv', 'mm', 'eco', 'funds', 'credit', 'private', 'ship', 'kaan'];
+  const KEYS = { '0': 'piyasa', '1': 'equity', '2': 'fixed', '3': 'fx', '4': 'cmdty', '5': 'deriv', '6': 'mm', '7': 'eco', '8': 'funds', '9': 'credit', 'p': 'private', 'P': 'private', 't': 'ship', 'T': 'ship', 'k': 'kaan', 'K': 'kaan' };
   const MON_MS = 15000;
   let cur = 'piyasa', monTimer = null;
   const fnOf = {}; // page -> current function
@@ -4936,7 +5142,7 @@ window.FI = (function () {
     MM: ['mm'], MONEY: ['mm'], BTMM: ['mm', 'BTMM'], MMR: ['mm', 'BTMM'], LIQ: ['mm', 'LIQ'], CP: ['mm', 'CP'], USMM: ['mm', 'USMM'], WIRP: ['mm', 'USMM'], FEDS: ['mm', 'USMM'],
     ECO: ['eco', 'ECO'], ECST: ['eco', 'ECST'], ECFC: ['eco', 'ECST'], INFL: ['eco', 'INFL'], CPI: ['eco', 'INFL'], GDP: ['eco', 'GDP'], ACT: ['eco', 'ACT'], IP: ['eco', 'ACT'], BOP: ['eco', 'BOP'], CA: ['eco', 'BOP'], BUDG: ['eco', 'BOP'], ECON: ['eco'], ECFC: ['eco', 'ECO'], CAL: ['eco', 'CAL'], ECOC: ['eco', 'CAL'], CB: ['eco', 'CB'], WIR: ['eco', 'CB'], CENB: ['eco', 'CB'],
     FUNDS: ['funds'], FUND: ['funds', 'FUND'], TEFAS: ['funds', 'FUND'], FSRC: ['funds', 'FSRT'], FSRT: ['funds', 'FSRT'], FDES: ['funds', 'FDES'], ETF: ['funds', 'ETF'], ETFS: ['funds', 'ETF'], ETFR: ['funds', 'ETFR'], RRG: ['funds', 'ETFR'], BETF: ['funds', 'BETF'], CREDIT: ['credit'], TRCR: ['credit', 'TRCR'], LOANR: ['credit', 'TRCR'], LOAN: ['credit', 'LOAN'], NPL: ['credit', 'LOAN'], CRPR: ['credit', 'CRPR'], WCDS: ['credit', 'CRPR'], SOVR: ['credit', 'CRPR'], RATC: ['credit', 'CRPR'], CDSW: ['credit', 'CRPR'], CORP: ['credit', 'CORP'], IGHY: ['credit', 'CORP'],
-    PRIVATE: ['private'], KAAN: ['kaan'], FB: ['kaan'], GS: ['kaan'], FENER: ['kaan'], GSRAY: ['kaan'], PE: ['private', 'ALTS'], PREQ: ['private', 'ALTS'], ALTS: ['private', 'ALTS'], PCRD: ['private', 'PCRD'], BDC: ['private', 'PCRD'], RLAS: ['private', 'RLAS'], REIT: ['private', 'RLAS'], TRPM: ['private', 'TRPM'], GYO: ['private', 'TRPM'], HOUS: ['private', 'TRPM'], TECH: ['equity', 'TECH'], EQS: ['equity', 'EQS'], NIM: ['fixed', 'NIM'], NEWS: ['fixed', 'NEWS'], TOP: ['fixed', 'NEWS'], UST: ['fixed', 'UST'], WB: ['fixed', 'WB'], YAS: ['fixed', 'YAS'], STRC: ['deriv', 'STRC'], MTGE: ['deriv', 'STRC']
+    PRIVATE: ['private'], SHIP: ['ship'], SHIPPING: ['ship'], GEMI: ['ship'], TRADE: ['ship', 'DTIC'], PORT: ['ship', 'TRPT'], PORTS: ['ship', 'TRPT'], LIMAN: ['ship', 'TRPT'], BOGAZ: ['ship', 'CHKP'], SUEZ: ['ship', 'CHKP'], HORMUZ: ['ship', 'CHKP'], MAP: ['ship', 'AIS'], VSL: ['ship', 'AIS'], KAAN: ['kaan'], FB: ['kaan'], GS: ['kaan'], FENER: ['kaan'], GSRAY: ['kaan'], PE: ['private', 'ALTS'], PREQ: ['private', 'ALTS'], ALTS: ['private', 'ALTS'], PCRD: ['private', 'PCRD'], BDC: ['private', 'PCRD'], RLAS: ['private', 'RLAS'], REIT: ['private', 'RLAS'], TRPM: ['private', 'TRPM'], GYO: ['private', 'TRPM'], HOUS: ['private', 'TRPM'], TECH: ['equity', 'TECH'], EQS: ['equity', 'EQS'], NIM: ['fixed', 'NIM'], NEWS: ['fixed', 'NEWS'], TOP: ['fixed', 'NEWS'], UST: ['fixed', 'UST'], WB: ['fixed', 'WB'], YAS: ['fixed', 'YAS'], STRC: ['deriv', 'STRC'], MTGE: ['deriv', 'STRC']
   };
   function go(text) {
     const v = String(text || '').trim().toUpperCase().replace(/\s*<?GO>?$/, '');
