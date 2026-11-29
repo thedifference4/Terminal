@@ -102,6 +102,13 @@ html, body { margin: 0; background: #000; }
 .al-items { display: flex; gap: 14px; overflow-x: auto; white-space: nowrap; flex: 1 1 auto; scrollbar-width: none; }
 .al-it b { margin-right: 4px; } .al-it.high b { color: var(--dn); } .al-it.medium b { color: var(--am); } .al-it.low b { color: var(--cy); }
 .al-bell { font: inherit; font-size: 10.5px; background: #161616; color: var(--mu); border: 1px solid var(--ln); padding: 1px 6px; cursor: pointer; flex: 0 0 auto; }
+.ht-tab { color: #7dffa8 !important; }
+.tabs .ht-tab[aria-selected="true"] { color: #000 !important; }
+.ht-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 3px; }
+.ht-tile { padding: 5px 4px; min-height: 46px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; font-size: 10px; line-height: 1.25; cursor: default; border: 1px solid rgba(0,0,0,.4); }
+.ht-tile b { font-size: 11.5px; letter-spacing: .02em; } .ht-tile span { opacity: .9; } .ht-tile i { font-style: normal; opacity: .75; font-size: 9.5px; }
+.ht-tile.ob { box-shadow: inset 0 0 0 2px #ffd23c; } .ht-tile.os { box-shadow: inset 0 0 0 2px #3cc8f0; }
+.ht-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 10.5px; color: var(--mu); padding-top: 6px; } .ht-legend i { display: inline-block; width: 12px; height: 10px; margin-right: 4px; vertical-align: -1px; }
 .nw-tab { color: #ff9ad5 !important; }
 .tabs .nw-tab[aria-selected="true"] { color: #000 !important; }
 .nw-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 2px 0 6px; }
@@ -225,11 +232,12 @@ ul.soon li::marker { color: var(--am); }
     <button role="tab" data-tab="credit"><span class="k">9</span>CREDIT</button>
     <button role="tab" data-tab="private"><span class="k">P</span>PRIVATE</button>
     <button role="tab" data-tab="ship" class="sh-tab"><span class="k">T</span>SHIPPING</button>
+    <button role="tab" data-tab="heat" class="ht-tab"><span class="k">H</span>ISI HARİTASI</button>
     <button role="tab" data-tab="news" class="nw-tab"><span class="k">N</span>HABER</button>
     <button role="tab" data-tab="kaan" class="kn-tab"><span class="k">K</span>KAAN</button>
     <button class="mon" type="button" aria-pressed="false" title="Rotates through the tabs every 15 seconds">▶ MONITOR<i></i></button>
   </nav>
-  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, N, K tabs · [ ] functions · M monitor )" aria-label="Command line"></div>
+  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, H, N, K tabs · [ ] functions · M monitor )" aria-label="Command line"></div>
   <div class="al-strip" data-draw="al-strip" aria-live="polite"></div>
 
   <!-- 0 MARKETS -->
@@ -968,6 +976,37 @@ ul.soon li::marker { color: var(--am); }
 <p class="note">Harita VesselFinder'ın ücretsiz gömme aracıdır (kıyı AIS kapsamı). Görünmüyorsa tarayıcı eklentisi üçüncü taraf içeriği engelliyor olabilir.</p></div></div>
 </div>
 <p class="note" style="margin-top:4px">Kaynak: IMF PortWatch (sayfa açılınca tarayıcıdan canlı çekilir), VesselFinder, TCMB EVDS.</p>
+  </section>
+
+  <section class="page" id="heat" hidden>
+<div class="fnbar" role="tablist"><button data-fn="BIST" aria-selected="true"><b>BIST</b>BIST 100</button><button data-fn="NDX" aria-selected="false"><b>NDX</b>Nasdaq-100</button></div>
+<div class="fsub" data-fn="BIST">
+<div class="kv" style="margin-top:4px">
+      <div><div class="l">HİSSE</div><div class="v" data-draw="hb-k-n">—</div><div class="c" data-draw="hb-k-n-c">—</div></div>
+      <div><div class="l">POZİTİF / NEGATİF</div><div class="v" data-draw="hb-k-pos">—</div><div class="c" data-draw="hb-k-pos-c">—</div></div>
+      <div><div class="l">ORTALAMA RSI</div><div class="v" data-draw="hb-k-rsi">—</div><div class="c" data-draw="hb-k-rsi-c">—</div></div>
+      <div><div class="l">20G ÜSTÜNDE</div><div class="v" data-draw="hb-k-a20">—</div><div class="c" data-draw="hb-k-a20-c">—</div></div>
+      <div><div class="l">AŞIRI SATIM</div><div class="v up" data-draw="hb-k-os">—</div><div class="c" data-draw="hb-k-os-c">—</div></div>
+      <div><div class="l">AŞIRI ALIM</div><div class="v dn" data-draw="hb-k-ob">—</div><div class="c" data-draw="hb-k-ob-c">—</div></div>
+    </div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">BIST 1</span>BIST 100 teknik ısı haritası<span class="s">günlük grafik · kutu rengi = momentum skoru · üzerine gel: ayrıntı</span></h2><div class="bd"><div class="nw-bar" data-draw="hb-ctl"></div><div class="ht-grid" data-draw="hb-grid" aria-label="BIST 100 ısı haritası"></div>
+<div class="ht-legend"><span><i style="background:#0f7a35"></i>Güçlü pozitif (+3/+4)</span><span><i style="background:#1f6b3c"></i>Pozitif</span><span><i style="background:#3a3a3a"></i>Nötr</span><span><i style="background:#7a2a2a"></i>Negatif</span><span><i style="background:#c42020"></i>Güçlü negatif (−3/−4)</span><span><i style="background:#222;box-shadow:inset 0 0 0 2px #ffd23c"></i>RSI ≥ 70</span><span><i style="background:#222;box-shadow:inset 0 0 0 2px #3cc8f0"></i>RSI ≤ 30</span></div></div></div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">BIST 2</span>Ayrıntılı tablo<span class="s">sıralama ve filtre yukarıdaki düğmelerle</span></h2><div class="bd"><div class="tw" style="max-height:560px;overflow:auto"><table class="tb sticky"><thead><tr><th>Kod</th><th>Şirket</th><th class="r">Fiyat</th><th class="r">RSI(14)</th><th class="r">20G farkı</th><th class="r">50G farkı</th><th class="r">MACD hist.</th><th>Trend</th><th class="r">Skor</th></tr></thead><tbody data-draw="hb-tbl"></tbody></table></div></div></div>
+</div>
+<div class="fsub" data-fn="NDX" hidden>
+<div class="kv" style="margin-top:4px">
+      <div><div class="l">HİSSE</div><div class="v" data-draw="hn-k-n">—</div><div class="c" data-draw="hn-k-n-c">—</div></div>
+      <div><div class="l">POZİTİF / NEGATİF</div><div class="v" data-draw="hn-k-pos">—</div><div class="c" data-draw="hn-k-pos-c">—</div></div>
+      <div><div class="l">ORTALAMA RSI</div><div class="v" data-draw="hn-k-rsi">—</div><div class="c" data-draw="hn-k-rsi-c">—</div></div>
+      <div><div class="l">20G ÜSTÜNDE</div><div class="v" data-draw="hn-k-a20">—</div><div class="c" data-draw="hn-k-a20-c">—</div></div>
+      <div><div class="l">AŞIRI SATIM</div><div class="v up" data-draw="hn-k-os">—</div><div class="c" data-draw="hn-k-os-c">—</div></div>
+      <div><div class="l">AŞIRI ALIM</div><div class="v dn" data-draw="hn-k-ob">—</div><div class="c" data-draw="hn-k-ob-c">—</div></div>
+    </div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">NDX 1</span>Nasdaq-100 teknik ısı haritası<span class="s">günlük grafik · kutu rengi = momentum skoru · üzerine gel: ayrıntı</span></h2><div class="bd"><div class="nw-bar" data-draw="hn-ctl"></div><div class="ht-grid" data-draw="hn-grid" aria-label="Nasdaq-100 ısı haritası"></div>
+<div class="ht-legend"><span><i style="background:#0f7a35"></i>Güçlü pozitif (+3/+4)</span><span><i style="background:#1f6b3c"></i>Pozitif</span><span><i style="background:#3a3a3a"></i>Nötr</span><span><i style="background:#7a2a2a"></i>Negatif</span><span><i style="background:#c42020"></i>Güçlü negatif (−3/−4)</span><span><i style="background:#222;box-shadow:inset 0 0 0 2px #ffd23c"></i>RSI ≥ 70</span><span><i style="background:#222;box-shadow:inset 0 0 0 2px #3cc8f0"></i>RSI ≤ 30</span></div></div></div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">NDX 2</span>Ayrıntılı tablo<span class="s">sıralama ve filtre yukarıdaki düğmelerle</span></h2><div class="bd"><div class="tw" style="max-height:560px;overflow:auto"><table class="tb sticky"><thead><tr><th>Kod</th><th>Şirket</th><th class="r">Fiyat</th><th class="r">RSI(14)</th><th class="r">20G farkı</th><th class="r">50G farkı</th><th class="r">MACD hist.</th><th>Trend</th><th class="r">Skor</th></tr></thead><tbody data-draw="hn-tbl"></tbody></table></div></div></div>
+</div>
+<p class="note" style="margin-top:4px">Skor −4…+4: fiyat 20 ve 50 günlük ortalamanın üstünde/altında (±1, ±1), MACD histogramı pozitif/negatif (±1), RSI(14) ≥ 55 / ≤ 45 (±1). Bir momentum özetidir; al-sat önerisi değildir. Veri: Borsa MCP teknik analiz (BIST: İş Yatırım/borsapy, ABD: Yahoo Finance), günlük kapanışlar.</p>
   </section>
 
   <section class="page" id="news" hidden>

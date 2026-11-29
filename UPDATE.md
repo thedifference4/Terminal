@@ -114,6 +114,27 @@ Bu dosyalar bağlantı çıktısı değil, web aramasıyla derlenir. Biçim: `##
 - `lig.txt` sütunları: `rank team played points`. Süper Lig puan durumunun ilk 10'u, güncel haftadan.
 - Özet ve başlıkları **kendi cümlenle** yaz (en fazla ~15 kelime, rakamları koru); kaynak metni kopyalama. `url` gerçek haber sayfası olmalı, uydurma bağlantı yazma. Doğrulayamadığın haberi ekleme.
 
+## 6. Isı haritası (H · ISI HARİTASI): `heat_bist.txt`, `heat_ndx.txt`
+Bu iki dosya araç çıktısının kendisi değil, **normalize edilmiş** tablodur (BIST ve ABD çıktıları farklı biçimde gelir).
+1. Bileşenler: BIST 100 için `get_index_data` code=XU100 market=bist include_components=true (100 kod + şirket adı). Nasdaq-100 için `get_index_data` code=QQQ market=us include_components=true; bileşen dönmezse güncel Nasdaq-100 listesini web'den doğrula (~100 kod).
+2. `get_technical_analysis` timeframe=1d, en fazla 10 sembollük gruplar hâlinde (BIST: market=bist, Nasdaq: market=us). Hata veren sembolü atla.
+3. Her hisse için şu sütunları çıkar: `symbol name price rsi macd macd_signal macd_hist ma20 ma50 trend`.
+   - BIST çıktısında `moving_averages` JSON'ı: ma20 = `sma_20`, ma50 = `ema_50`; `indicators`: `rsi_14`, `macd`, `macd_signal`, `macd_histogram`; `signals.trend` (yatay/yükseliş/düşüş).
+   - ABD çıktısında: ma20 = `sma_20`, ma50 = `sma_50`, `rsi_14`, `macd`, `macd_signal`, `macd_histogram`, `trend` (bullish/bearish/neutral).
+   - Sayılar nokta ondalıklı, en fazla 4 basamak; olmayan değer boş bırakılır.
+4. Dosya biçimi:
+```
+## metadata
+source: Borsa MCP get_technical_analysis 1d
+updated: YYYY-MM-DD SS:DD Istanbul
+## data
+```tsv
+symbol	name	price	rsi	macd	macd_signal	macd_hist	ma20	ma50	trend
+THYAO	TÜRK HAVA YOLLARI A.O.	314	54.44	10.6084	12.2679	-1.6595	309.7375	303.6855	yatay
+```
+```
+Skor ve renkler sayfada hesaplanır; dosyaya skor yazma.
+
 ## 4. Kontrol ve gönderim
 1. `python3 build.py` → "index.html built" yazmalı.
 2. Script sözdizimi testi + (varsa) headless Chrome ile sayfayı aç, konsol hatası olmamalı.
