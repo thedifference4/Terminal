@@ -22,15 +22,15 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   // Plain GET (every query below has a short URL); up to 3 attempts, since the service intermittently returns 5xx without CORS headers.
   async function q(layer, params) {
-    const u = BASE + layer + '/FeatureServer/0/query?' + new URLSearchParams(Object.assign({ f: 'json', returnGeometry: 'false' }, params));
+    const u = BASE + layer + '/FeatureServer/0/query?' + new URLSearchParams(Object.assign({ f: 'json' }, params)); // no returnGeometry: these are tables and the gateway can reject it with 400
     let last;
-    for (let a = 0; a < 3; a++) {
+    for (let a = 0; a < 4; a++) {
       try {
         const r = await fetch(u);
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const j = await r.json(); if (j.error) throw new Error('ArcGIS ' + (j.error.code || '') + ' ' + (j.error.message || 'error'));
         return { rows: (j.features || []).map((f) => f.attributes), more: !!j.exceededTransferLimit };
-      } catch (e) { last = e; if (a < 2) await wait(1200 * (a + 1)); }
+      } catch (e) { last = e; if (a < 3) await wait(1500 * 2 ** a); }
     }
     throw last;
   }
@@ -47,20 +47,27 @@
     try {
       const d0 = iso(Date.now() - 800 * DAY), c0 = iso(Date.now() - 440 * DAY); // ~25 months for monthly y/y; 14 months for chokepoints
       const PF = ['portcalls', 'portcalls_tanker', 'portcalls_container', 'portcalls_dry_bulk', 'portcalls_general_cargo', 'portcalls_roro', 'import', 'export', 'import_tanker', 'export_tanker', 'export_container', 'import_container'];
-      // Chokepoints: this layer rejects any WHERE other than 1=1 (ArcGIS 400 "Invalid URL"), so page newest-first and filter client-side.
+      // Chokepoints: per-chokepoint query without date filter (date/other filters intermittently get 400 "Invalid URL"),
+      // paged by 1000; if that shape is rejected, fall back to all rows newest-first. Rows outside the window are dropped here.
+      const CF = 'date,portid,n_total,n_tanker,n_cargo,n_container,n_dry_bulk,capacity';
       const chkP = (async () => {
-        const want = new Set(CHOKE.map((c) => c[0])), rows = [];
-        for (let off = 0; off < 40000; off += 10000) {
-          const r = await q('Daily_Chokepoints_Data', { where: '1=1', outFields: 'date,portid,n_total,n_tanker,n_cargo,n_container,n_dry_bulk,capacity', orderByFields: 'date DESC', resultOffset: off, resultRecordCount: 10000 });
-          rows.push(...r.rows.filter((x) => want.has(x.portid)));
-          const oldest = r.rows.length ? dkey(r.rows[r.rows.length - 1].date) : '';
-          if (!r.more || !r.rows.length || oldest < c0) break;
+        try {
+          const per = await pool(CHOKE.map((c) => c[0]), 2, async (id) => { const rows = []; for (let off = 0; off < 6000; off += 1000) { const r = await q('Daily_Chokepoints_Data', { where: `portid='${id}'`, outFields: CF, resultOffset: off }); rows.push(...r.rows); if (!r.more || !r.rows.length) break; } return rows; });
+          return [{ rows: per.flat().filter((x) => dkey(x.date) >= c0) }];
+        } catch (e) {
+          console.warn('ship chokepoints (filter), falling back', e);
+          const want = new Set(CHOKE.map((c) => c[0])), rows = [];
+          for (let off = 0; off < 40000; off += 1000) {
+            const r = await q('Daily_Chokepoints_Data', { where: '1=1', outFields: CF, orderByFields: 'date DESC', resultOffset: off, resultRecordCount: 1000 });
+            rows.push(...r.rows.filter((x) => want.has(x.portid)));
+            if (!r.more || !r.rows.length || dkey(r.rows[r.rows.length - 1].date) < c0) break;
+          }
+          return [{ rows: rows.filter((x) => dkey(x.date) >= c0) }];
         }
-        return [{ rows: rows.filter((x) => dkey(x.date) >= c0) }];
       })().catch((e) => { console.warn('ship chokepoints', e); return []; });
       // Ports: one query per Türkiye port (indexed portid equality; IN-lists and ISO3 filters time out), summed client-side.
       const PO = 'date,portname,' + PF.join(',');
-      const portRows = (await pool(TR_PORTS, 6, async (id) => {
+      const portRows = (await pool(TR_PORTS, 3, async (id) => {
         try { const rows = []; for (let off = 0; off < 3000; off += 1000) { const r = await q('Daily_Ports_Data', { where: `portid = '${id}' AND date >= DATE '${d0}'`, outFields: PO, orderByFields: 'date', resultOffset: off, resultRecordCount: 1000 }); rows.push(...r.rows); if (!r.more) break; } return rows; } catch (e) { console.warn('ship port', id, e); return null; }
       }));
       const okPorts = portRows.filter(Boolean); if (okPorts.length < TR_PORTS.length / 2) throw new Error('liman sorgularının çoğu başarısız (' + okPorts.length + '/' + TR_PORTS.length + ')');
