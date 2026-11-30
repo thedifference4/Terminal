@@ -16,12 +16,28 @@
   const pch = (a, b) => isN(a) && isN(b) && b ? (a / b - 1) * 100 : null;
   const S = { st: 'idle', err: '' };
 
+  // Türkiye port ids in PortWatch. Filtering on the indexed portid column instead of ISO3 keeps queries fast;
+  // ISO3 is not indexed and long-range ISO3 queries time out on the server (the browser then only sees "Failed to fetch").
+  const TR_PORTS = ['port33', 'port54', 'port109', 'port162', 'port163', 'port286', 'port287', 'port327', 'port385', 'port401', 'port429', 'port457', 'port477', 'port503', 'port504', 'port510', 'port527', 'port542', 'port735', 'port805', 'port1139', 'port1280', 'port1313', 'port1316', 'port1406', 'port1407', 'port1430', 'port2034', 'port2037', 'port2043', 'port2049', 'port2233', 'port2295', 'port2307', 'port2328', 'port2341', 'port2464', 'port2484'];
+  const TRW = `portid IN (${TR_PORTS.map((x) => "'" + x + "'").join(',')})`;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // POST (form-encoded, a CORS "simple" request) keeps long WHERE clauses out of the URL; up to 3 attempts.
   async function q(layer, params) {
-    const u = BASE + layer + '/FeatureServer/0/query?' + new URLSearchParams(Object.assign({ f: 'json', returnGeometry: 'false' }, params));
-    const r = await fetch(u); if (!r.ok) throw new Error('HTTP ' + r.status);
-    const j = await r.json(); if (j.error) throw new Error(j.error.message || 'ArcGIS error');
-    return { rows: (j.features || []).map((f) => f.attributes), more: !!j.exceededTransferLimit };
+    const u = BASE + layer + '/FeatureServer/0/query';
+    const body = new URLSearchParams(Object.assign({ f: 'json', returnGeometry: 'false' }, params));
+    let last;
+    for (let a = 0; a < 3; a++) {
+      try {
+        const r = await fetch(u, { method: 'POST', body });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const j = await r.json(); if (j.error) throw new Error((j.error.message || 'ArcGIS error') + (j.error.code ? ' (' + j.error.code + ')' : ''));
+        return { rows: (j.features || []).map((f) => f.attributes), more: !!j.exceededTransferLimit };
+      } catch (e) { last = e; if (a < 2) await wait(1200 * (a + 1)); }
+    }
+    throw last;
   }
+  // split [from, to] into windows of n days → array of [a, b] ISO dates
+  const windows = (from, to, n) => { const o = []; for (let t = from; t <= to; t += n * DAY) o.push([iso(t), iso(Math.min(t + (n - 1) * DAY, to))]); return o; };
   const sum = (fields) => JSON.stringify(fields.map((f) => ({ statisticType: 'sum', onStatisticField: f, outStatisticFieldName: f })));
   // trailing n-day mean over a dense daily series
   const roll = (arr, k, n) => arr.map((d, i) => { if (i < n - 1) return null; let s = 0; for (let j = i - n + 1; j <= i; j++) s += arr[j][k] || 0; return s / n; });
@@ -31,10 +47,12 @@
     try {
       const d0 = iso(Date.now() - 800 * DAY), c0 = iso(Date.now() - 440 * DAY); // ~25 months for monthly y/y; 14 months for chokepoints
       const PF = ['portcalls', 'portcalls_tanker', 'portcalls_container', 'portcalls_dry_bulk', 'portcalls_general_cargo', 'portcalls_roro', 'import', 'export', 'import_tanker', 'export_tanker', 'export_container', 'import_container'];
-      const trP = q('Daily_Ports_Data', { where: `ISO3='TUR' AND date >= DATE '${d0}'`, groupByFieldsForStatistics: 'date', outStatistics: sum(PF), orderByFields: 'date' });
-      const chkW = `portid IN (${CHOKE.map((c) => "'" + c[0] + "'").join(',')}) AND date >= DATE '${c0}'`;
-      const chkP = Promise.all([0, 1000, 2000, 3000, 4000].map((o) => q('Daily_Chokepoints_Data', { where: chkW, outFields: 'date,portid,n_total,n_tanker,n_cargo,n_container,n_dry_bulk,capacity', orderByFields: 'ObjectId', resultOffset: o, resultRecordCount: 1000 })));
-      const tr = (await trP).rows;
+      // daily Türkiye totals in 100-day windows (small, index-backed queries), merged client-side
+      const trP = Promise.all(windows(Date.parse(d0), Date.now(), 100).map(([a, b]) => q('Daily_Ports_Data', { where: `${TRW} AND date >= DATE '${a}' AND date <= DATE '${b}'`, groupByFieldsForStatistics: 'date', outStatistics: sum(PF) })));
+      // one query per chokepoint (≈440 rows each, under maxRecordCount); a failing chokepoint is skipped, not fatal
+      const chkP = Promise.allSettled(CHOKE.map((c) => q('Daily_Chokepoints_Data', { where: `portid = '${c[0]}' AND date >= DATE '${c0}'`, outFields: 'date,portid,n_total,n_tanker,n_cargo,n_container,n_dry_bulk,capacity' })))
+        .then((rs) => rs.filter((r) => r.status === 'fulfilled').map((r) => r.value));
+      const tr = (await trP).flatMap((x) => x.rows);
       // dense daily Türkiye series
       const by = new Map(tr.map((r) => [dkey(r.date), r]));
       const keys = Array.from(by.keys()).sort(); if (!keys.length) throw new Error('PortWatch boş döndü');
@@ -42,7 +60,7 @@
       PF.forEach((f) => { const m = roll(days, f, 7); days.forEach((d, i) => { d[f + '_7'] = m[i]; }); });
       S.tr = days; S.last = days[days.length - 1].date;
       // ports: last 4 weeks vs the same 4 weeks a year earlier
-      const lt = Date.parse(S.last), w = (a, b) => `ISO3='TUR' AND date >= DATE '${iso(a)}' AND date <= DATE '${iso(b)}'`;
+      const lt = Date.parse(S.last), w = (a, b) => `${TRW} AND date >= DATE '${iso(a)}' AND date <= DATE '${iso(b)}'`;
       const PP = ['portcalls', 'import', 'export', 'portcalls_tanker', 'portcalls_container'];
       const [p1, p0] = await Promise.all([q('Daily_Ports_Data', { where: w(lt - 27 * DAY, lt), groupByFieldsForStatistics: 'portname', outStatistics: sum(PP) }), q('Daily_Ports_Data', { where: w(lt - 391 * DAY, lt - 364 * DAY), groupByFieldsForStatistics: 'portname', outStatistics: sum(PP) })]);
       const prev = new Map(p0.rows.map((r) => [r.portname, r]));
