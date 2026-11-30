@@ -23,7 +23,7 @@ import requests
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
 BASE = 'https://www.kap.org.tr'
-DAYS = 10
+DAYS = 7
 HDR = {
     'Origin': BASE,
     'Referer': BASE + '/tr/bildirim-sorgu',
@@ -97,7 +97,8 @@ def companies():
     return out
 
 
-CLASS = {'ODA': 'Özel durum', 'FR': 'Finansal rapor', 'DG': 'Diğer', 'DUY': 'Duyuru'}
+CLASS = {'ODA': 'Özel durum', 'FR': 'Finansal rapor', 'DG': 'Diğer', 'DUY': 'Duyuru', 'DKB': 'Borsa/kurum'}
+SKIP = ('Pay Bazında Devre Kesici Bildirimi',)  # hundreds a day, no company content
 
 
 def disclosures(now):
@@ -118,12 +119,14 @@ def disclosures(now):
         if not idx or not t:
             continue
         cls = clean(b.get('disclosureClass'))
+        if clean(b.get('subject')) in SKIP:
+            continue
         out.append({
             'time': t.strftime('%Y-%m-%d %H:%M'),
             'code': clean(b.get('stockCodes') or b.get('stockCode')).replace(' ', ''),
             'company': clean(b.get('companyTitle') or b.get('memberTitle') or b.get('kapTitle')),
             'subject': clean(b.get('subject') or b.get('title')),
-            'summary': clean(b.get('summary'))[:400],
+            'summary': clean(b.get('summary'))[:220],
             'class': CLASS.get(cls, cls),
             'category': clean(b.get('disclosureCategory') or b.get('disclosureType')),
             'period': ' '.join(x for x in (clean(b.get('year')), clean(b.get('ruleType'))) if x),
@@ -131,7 +134,6 @@ def disclosures(now):
             'corrective': 'düzeltme' if str(b.get('isCorrective') or b.get('isChanged')).lower() in ('true', '1') else '',
             'attach': str(b.get('attachmentCount') or ('1' if str(b.get('hasAttachment')).lower() == 'true' else '')),
             'index': str(idx),
-            'url': f'{BASE}/tr/Bildirim/{idx}',
         })
     out.sort(key=lambda x: (x['time'], x['index']), reverse=True)
     return rows is not None, out
@@ -145,6 +147,8 @@ def calendar(now):
     S.headers.update(hdr)
     rows = call('POST', 'https://kap.org.tr/tr/api/expected-disclosure-inquiry/company', body)
     S.headers.update({'Origin': BASE, 'Referer': BASE + '/tr/bildirim-sorgu'})
+    if rows:
+        print('kap_cal first row keys:', json.dumps(rows[0], ensure_ascii=False)[:600], file=sys.stderr)
     out = []
     for r in rows or []:
         s, e = parse_dt(r.get('startDate')), parse_dt(r.get('endDate'))
@@ -171,7 +175,7 @@ def main():
             if not r['company'] and r['code']:
                 r['company'] = cos.get(r['code'].split(',')[0], {}).get('title', '')
         write('kap_api.txt', {'source': 'KAP www.kap.org.tr (disclosure/members/byCriteria, BIST şirketleri)', 'window': f'son {DAYS} gün', 'updated': stamp},
-              ['time', 'code', 'company', 'subject', 'summary', 'class', 'category', 'period', 'late', 'corrective', 'attach', 'index', 'url'], rows)
+              ['time', 'code', 'company', 'subject', 'summary', 'class', 'category', 'period', 'late', 'corrective', 'attach', 'index'], rows)
     else:
         print('kap_api: no data, old file kept', file=sys.stderr)
     ok, cal = calendar(now)

@@ -48,6 +48,12 @@ def viop():
     r = requests.get(URL, headers={'User-Agent': UA, 'Accept-Language': 'tr-TR,tr;q=0.9'}, timeout=40)
     r.raise_for_status()
     soup = BeautifulSoup(r.text, 'html.parser')
+    for a in soup.find_all('a'):
+        if a.get_text(strip=True) == 'Döviz Vadeli İşlem Ana Pazarı':
+            box = a.find_parent('div', class_='accordion-item')
+            th = box.find_all('th') if box else []
+            print('VİOP columns:', [x.get_text(strip=True) for x in th], file=sys.stderr)
+            break
     out = []
     for tr in soup.find_all('tr'):
         tds = tr.find_all('td')
@@ -97,6 +103,64 @@ def vols(s):
     big = lr.tail(252)
     jump = float((big.abs() > 0.02).mean() * 100) if len(big) else None
     return {'vol30': v(21), 'vol90': v(63), 'vol1y': v(252), 'vol_ewma': math.sqrt(var * 252) * 100, 'jump_days_pct': jump}
+
+
+# CBRT meeting dates (decision days). Extend when the CBRT publishes the 2027 H2 calendar.
+MEETINGS = ['2026-12-10', '2027-01-21', '2027-03-18', '2027-04-22', '2027-06-10']
+
+
+def tlref():
+    p = DATA / 'rates.txt'
+    if not p.exists():
+        return None
+    last = None
+    for line in p.read_text(encoding='utf-8').split('\n'):
+        c = [x.strip() for x in line.strip().strip('|').split('|')]
+        if len(c) > 1 and re.match(r'\d{2}-\d{2}-\d{4}', c[0]) and c[1]:
+            try:
+                last = (c[0], float(c[1]))
+            except ValueError:
+                pass
+    return last
+
+
+def fit_path(today, usd_rows, l0):
+    """Piecewise-constant overnight-rate path L0 (today) → L1 (after meeting 1) → … plus a constant basis b, fitted by
+    least squares to the forward-forward TRY yields between consecutive USD/TRY expiries:
+        fwd_i = Σ_k (share of period i spent at level L_k) · L_k + b.  L0 = latest TLREF (known)."""
+    mts = [dt.date.fromisoformat(m) for m in MEETINGS if dt.date.fromisoformat(m) > today]
+    if not mts:
+        return None
+    last_ok = dt.date(mts[-1].year, mts[-1].month, 1) + dt.timedelta(days=62)
+    obs, start = [], today
+    for r in usd_rows:
+        e = dt.date.fromisoformat(r['expiry'])
+        if r['fwd_fwd'] == '' or e > last_ok:
+            start = e
+            continue
+        n = (e - start).days
+        if n <= 0:
+            continue
+        w = [0.0] * (len(mts) + 1)
+        for k in range(n):
+            day = start + dt.timedelta(days=k + 1)
+            lvl = sum(1 for m in mts if day > m)
+            w[lvl] += 1 / n
+        obs.append((w, float(r['fwd_fwd']), r['code']))
+        start = e
+    n_unk = 1 + len(mts)  # b, L1..Ln
+    if len(obs) < n_unk:
+        return None
+    A = np.array([[1.0] + o[0][1:] for o in obs])
+    y = np.array([o[1] - o[0][0] * l0 for o in obs])
+    x, *_ = np.linalg.lstsq(A, y, rcond=None)
+    resid = y - A @ x
+    b, L = float(x[0]), [float(v) for v in x[1:]]
+    out, prev = [], l0
+    for m, lv in zip(mts, L):
+        out.append({'meeting': m.isoformat(), 'rate_after': lv, 'change_bp': (lv - prev) * 100, 'cum_bp': (lv - l0) * 100})
+        prev = lv
+    return {'basis': b, 'rmse_bp': float(np.sqrt(np.mean(resid ** 2)) * 100), 'n_obs': len(obs), 'meetings': out}
 
 
 def r4(x):
@@ -165,10 +229,19 @@ def main():
     out = ['## metadata'] + [f'{k}: {v}' for k, v in meta.items()] + ['## data', '```tsv', '\t'.join(cols)] + ['\t'.join(r[c] for c in cols) for r in rows] + ['```']
     (DATA / 'fx_fwd.txt').write_text('\n'.join(out) + '\n', encoding='utf-8')
     print(f'fx_fwd: {len(rows)} contracts, spot {spot["USDTRY"]:.4f}')
+    tl = tlref()
+    path = fit_path(today, [r for r in rows if r['pair'] == 'USDTRY'], tl[1]) if tl else None
+    if path:
+        pm = ['## metadata', 'source: VİOP USD/TRY ima TL getirileri (forward-forward) + TLREF, scripts/fxfwd.py en küçük kareler', f'updated: {meta["updated"]}',
+              f'tlref: {r4(tl[1])}', f'tlref_date: {tl[0]}', f'basis: {r4(path["basis"])}', f'rmse_bp: {r4(path["rmse_bp"])}', f'n_obs: {path["n_obs"]}',
+              '## data', '```tsv', 'meeting\trate_after\tchange_bp\tcum_bp'] + \
+             [f'{m["meeting"]}\t{r4(m["rate_after"])}\t{r4(m["change_bp"])}\t{r4(m["cum_bp"])}' for m in path['meetings']] + ['```']
+        (DATA / 'fx_path.txt').write_text('\n'.join(pm) + '\n', encoding='utf-8')
+        print('fx_path:', [(m['meeting'], round(m['rate_after'], 2)) for m in path['meetings']], 'basis', round(path['basis'], 2), 'rmse bp', round(path['rmse_bp'], 1))
     # history: one row per day (front three USD/TRY contracts)
     us = [r for r in rows if r['pair'] == 'USDTRY'][:3]
     hp = DATA / 'fx_fwd_hist.txt'
-    hcols = ['date', 'spot', 'f1', 'f2', 'f3', 'd1', 'd2', 'd3', 'y1', 'y2', 'y3', 'a1', 'a2', 'a3']
+    hcols = ['date', 'spot', 'f1', 'f2', 'f3', 'd1', 'd2', 'd3', 'y1', 'y2', 'y3', 'a1', 'a2', 'a3', 'next_mtg', 'next_rate', 'end_rate']
     hist = {}
     if hp.exists() and '```tsv' in hp.read_text(encoding='utf-8'):
         body = hp.read_text(encoding='utf-8').split('```tsv', 1)[1].split('```', 1)[0].strip().split('\n')[1:]
@@ -178,7 +251,8 @@ def main():
                 hist[p[0]] = p + [''] * (len(hcols) - len(p))
     g = lambda i, k: us[i][k] if i < len(us) else ''
     hist[today.isoformat()] = [today.isoformat(), r4(spot['USDTRY'])] + [g(i, 'price') for i in range(3)] + [g(i, 'days') for i in range(3)] + \
-                              [g(i, 'implied_try_yield') for i in range(3)] + [g(i, 'ann_dep_pct') for i in range(3)]
+                              [g(i, 'implied_try_yield') for i in range(3)] + [g(i, 'ann_dep_pct') for i in range(3)] + \
+                              ([path['meetings'][0]['meeting'], r4(path['meetings'][0]['rate_after']), r4(path['meetings'][-1]['rate_after'])] if path else ['', '', ''])
     keep = sorted(hist)[-400:]
     hout = ['## metadata', 'source: scripts/fxfwd.py günlük kayıt (ön üç USD/TRY VİOP vadesi)', '## data', '```tsv', '\t'.join(hcols)] + ['\t'.join(hist[k][:len(hcols)]) for k in keep] + ['```']
     hp.write_text('\n'.join(hout) + '\n', encoding='utf-8')
