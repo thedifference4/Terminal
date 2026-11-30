@@ -1,0 +1,44 @@
+name: Heatmap technicals
+# BIST 100 + Nasdaq-100 technical heatmap (scripts/heatmap.py): weekdays 10:15 and 11:00 Istanbul (07:15 / 08:00 UTC).
+# GitHub may start scheduled runs a few minutes late. Run manually from the Actions tab with "Run workflow".
+on:
+  schedule:
+    - cron: '15 7 * * 1-5'
+    - cron: '0 8 * * 1-5'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: heatmap
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install --quiet yfinance pandas numpy
+      - name: Compute heatmap
+        run: python3 scripts/heatmap.py
+      - name: Build page
+        run: python3 build.py
+      - name: Commit and push
+        run: |
+          git config user.name "heatmap-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/heat_bist.txt data/heat_ndx.txt index.html
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Heatmap technicals $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main || { git rebase --abort; exit 1; }
+            python3 build.py
+            git add index.html
+            git diff --cached --quiet || git commit -m "Rebuild index.html after heatmap update"
+            git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

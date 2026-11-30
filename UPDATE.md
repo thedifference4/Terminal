@@ -115,25 +115,13 @@ Bu dosyalar bağlantı çıktısı değil, web aramasıyla derlenir. Biçim: `##
 - Özet ve başlıkları **kendi cümlenle** yaz (en fazla ~15 kelime, rakamları koru); kaynak metni kopyalama. `url` gerçek haber sayfası olmalı, uydurma bağlantı yazma. Doğrulayamadığın haberi ekleme.
 
 ## 6. Isı haritası (H · ISI HARİTASI): `heat_bist.txt`, `heat_ndx.txt`
-Bu iki dosya araç çıktısının kendisi değil, **normalize edilmiş** tablodur (BIST ve ABD çıktıları farklı biçimde gelir).
-1. Bileşenler: BIST 100 için `get_index_data` code=XU100 market=bist include_components=true (100 kod + şirket adı). Nasdaq-100 için `get_index_data` code=QQQ market=us include_components=true; bileşen dönmezse güncel Nasdaq-100 listesini web'den doğrula (~100 kod).
-2. `get_technical_analysis` timeframe=1d, en fazla 10 sembollük gruplar hâlinde (BIST: market=bist, Nasdaq: market=us). Hata veren sembolü atla.
-3. Her hisse için şu sütunları çıkar: `symbol name price rsi macd macd_signal macd_hist ma20 ma50 trend`.
-   - BIST çıktısında `moving_averages` JSON'ı: ma20 = `sma_20`, ma50 = `ema_50`; `indicators`: `rsi_14`, `macd`, `macd_signal`, `macd_histogram`; `signals.trend` (yatay/yükseliş/düşüş).
-   - ABD çıktısında: ma20 = `sma_20`, ma50 = `sma_50`, `rsi_14`, `macd`, `macd_signal`, `macd_histogram`, `trend` (bullish/bearish/neutral).
-   - Sayılar nokta ondalıklı, en fazla 4 basamak; olmayan değer boş bırakılır.
-4. Dosya biçimi:
-```
-## metadata
-source: Borsa MCP get_technical_analysis 1d
-updated: YYYY-MM-DD SS:DD Istanbul
-## data
-```tsv
-symbol	name	price	rsi	macd	macd_signal	macd_hist	ma20	ma50	trend
-THYAO	TÜRK HAVA YOLLARI A.O.	314	54.44	10.6084	12.2679	-1.6595	309.7375	303.6855	yatay
-```
-```
-Skor ve renkler sayfada hesaplanır; dosyaya skor yazma.
+Bu iki dosyayı artık **GitHub Actions (`Heatmap technicals`, `.github/workflows/heatmap.yml`)** yazar: hafta içi 10:15 ve 11:00 (İstanbul), `scripts/heatmap.py` yfinance'tan 15 aylık günlük bar çeker ve 10 oylayan gösterge (SMA20/50/200, Supertrend, ADX/DMI, RSI, Stokastik, CCI, MACD, Momentum) + bağlam metrikleri (BB %B, göreli hacim, 52H zirveye uzaklık, ATR%, W%R, 1G/1H/1A getiri) ve TradingView tarzı derece hesaplar.
+- Güncelleme turunda bu dosyalara **dokunma**. Yalnızca kontrol et: dosyadaki `updated:` satırı bugünün tarihini taşıyor mu? (`git log -1 --format=%cd -- data/heat_bist.txt`.)
+- Actions çalışmadıysa: `gh` ile ya da GitHub web arayüzünden `Heatmap technicals` iş akışını elle tetiklemeyi öner; hâlâ olmazsa eski yöntemle (Borsa `get_technical_analysis`, sütunlar `symbol name price rsi macd macd_signal macd_hist ma20 ma50 trend`) yaz — sayfa iki biçimi de okur, ama eski biçim yalnız 4 metrik gösterir.
+- Endeks bileşimi değişirse (BIST 100 dönem değişimi, Nasdaq-100 yıllık yeniden dengeleme) evren listesi dosyadaki `symbol name` sütunlarından okunur: yeni kodu ekleyip çıkanı silmek yeterli.
+
+## 6b. Fon kategorileri (FUNDS › FCAT): `fc_hisse, fc_degisken, fc_katilim, fc_sepet, fc_serbest, fc_bes`
+`screen_funds` limit=12 (varsayılan sıralama return_1y): category = `Hisse Senedi`, `Değişken`, `Katılım`, `Fon Sepeti`, `Serbest` (fund_type YAT); `fc_bes` için fund_type=EMK, kategori yok. Çıktıyı olduğu gibi yaz (`fmm.txt` biçimi). TEFAS fiyatları günde bir kez yayımlanır: aynı gün ikinci turda (11:00) yeniden çekmeye gerek yok, ancak sabah turunda veri hâlâ önceki günü gösteriyorsa 11:00'de yenile.
 
 ## 7. Shipping sekmesi (T · SHIPPING): `nav_q.txt`, `nav_h.txt`, `trade.txt`
 Liman, boğaz ve deniz yolu tonaj panelleri `data/portwatch.txt`'den gelir; bu dosyayı her gün GitHub Actions (`PortWatch snapshot`) yazar. Güncelleme turunda bu dosyaya dokunma. Dosyaya bağlı paneller:
