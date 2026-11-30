@@ -12,7 +12,7 @@ Canlı sayfa: https://fatiheldes.github.io/tl-terminal/
 
 ## Kasım 2026 eklemeleri
 
-- **T · SHIPPING** (`src/ship.js`): IMF PortWatch'tan (tarayıcıdan, canlı) Türkiye liman çağrıları, deniz yolu ihracat/ithalat tonajı, boğaz ve kanal geçişleri; VesselFinder canlı AIS haritası. Zamanlanmış görev gerektirmez.
+- **T · SHIPPING** (`src/ship.js`): IMF PortWatch'tan (tarayıcıdan, canlı) Türkiye liman çağrıları, deniz yolu ihracat/ithalat tonajı, boğaz ve kanal geçişleri; VesselFinder canlı AIS haritası. PortWatch verisi her gün GitHub Actions ile (`.github/workflows/portwatch.yml` → `scripts/portwatch.py` → `data/portwatch.txt`) çekilir ve sayfaya gömülür; dosya yoksa sayfa tarayıcıdan canlı sorgulamayı dener. Elle çalıştırmak için Actions › PortWatch snapshot › Run workflow.
 - **3 · FX › FLOW** (`src/ext.js`): yabancı DİBS akışı, fiyat etkisinden arındırılmış yabancı hisse akışı tahmini, brüt ve swap hariç rezerv. Mevcut `nonres`, `reserves`, `fxops`, `usd`, `xu100_hist` dosyalarıyla çalışır.
 - **ALERT şeridi** (`src/ext.js`): kur, BIST, TLREF, rezerv, yabancı akış, boğaz trafiği ve navlun eşiklerini aşan hareketler; isteğe bağlı masaüstü bildirimi.
 - **K · KAAN**: Galatasaray versiyonu.

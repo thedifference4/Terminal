@@ -47,10 +47,15 @@
     try {
       const d0 = iso(Date.now() - 800 * DAY), c0 = iso(Date.now() - 440 * DAY); // ~25 months for monthly y/y; 14 months for chokepoints
       const PF = ['portcalls', 'portcalls_tanker', 'portcalls_container', 'portcalls_dry_bulk', 'portcalls_general_cargo', 'portcalls_roro', 'import', 'export', 'import_tanker', 'export_tanker', 'export_container', 'import_container'];
+      // Prefer the daily snapshot written by GitHub Actions (data/portwatch.txt, scripts/portwatch.py); live queries only without it.
+      let snap = null; try { const t = (window.TT_RAW || {}).portwatch; if (t && t.trim()) snap = JSON.parse(t); } catch (e) { console.warn('ship snapshot', e); }
+      S.src = snap ? 'snapshot ' + snap.updated : 'live';
+      let tr, chkP, allPort = [];
+      if (snap) { tr = snap.tr || []; chkP = Promise.resolve([{ rows: snap.chk || [] }]); S.portsMissing = (snap.missing || []).length; } else {
       // Chokepoints: per-chokepoint query without date filter (date/other filters intermittently get 400 "Invalid URL"),
       // paged by 1000; if that shape is rejected, fall back to all rows newest-first. Rows outside the window are dropped here.
       const CF = 'date,portid,n_total,n_tanker,n_cargo,n_container,n_dry_bulk,capacity';
-      const chkP = (async () => {
+      chkP = (async () => {
         try {
           const per = await pool(CHOKE.map((c) => c[0]), 2, async (id) => { const rows = []; for (let off = 0; off < 6000; off += 1000) { const r = await q('Daily_Chokepoints_Data', { where: `portid='${id}'`, outFields: CF, resultOffset: off }); rows.push(...r.rows); if (!r.more || !r.rows.length) break; } return rows; });
           return [{ rows: per.flat().filter((x) => dkey(x.date) >= c0) }];
@@ -72,9 +77,10 @@
       }));
       const okPorts = portRows.filter(Boolean); if (okPorts.length < TR_PORTS.length / 2) throw new Error('liman sorgularının çoğu başarısız (' + okPorts.length + '/' + TR_PORTS.length + ')');
       S.portsMissing = TR_PORTS.length - okPorts.length;
-      const allPort = okPorts.flat();
+      allPort = okPorts.flat();
       const trBy = new Map(); allPort.forEach((r) => { const k = dkey(r.date); const o = trBy.get(k) || (trBy.set(k, { date: k }), trBy.get(k)); PF.forEach((f) => { o[f] = (o[f] || 0) + (r[f] || 0); }); });
-      const tr = Array.from(trBy.values());
+      tr = Array.from(trBy.values());
+      }
 
       // dense daily Türkiye series
       const by = new Map(tr.map((r) => [dkey(r.date), r]));
@@ -86,7 +92,7 @@
       const lt = Date.parse(S.last);
       const PP = ['portcalls', 'import', 'export', 'portcalls_tanker', 'portcalls_container'];
       const agg = (from, to) => { const m = new Map(); allPort.forEach((r) => { const k = dkey(r.date); if (k < iso(from) || k > iso(to)) return; const o = m.get(r.portname) || (m.set(r.portname, { portname: r.portname }), m.get(r.portname)); PP.forEach((f) => { o[f] = (o[f] || 0) + (r[f] || 0); }); }); return { rows: Array.from(m.values()) }; };
-      const p1 = agg(lt - 27 * DAY, lt), p0 = agg(lt - 391 * DAY, lt - 364 * DAY);
+      const p1 = snap ? { rows: snap.p1 || [] } : agg(lt - 27 * DAY, lt), p0 = snap ? { rows: snap.p0 || [] } : agg(lt - 391 * DAY, lt - 364 * DAY);
       const prev = new Map(p0.rows.map((r) => [r.portname, r]));
       S.ports = p1.rows.map((r) => { const b = prev.get(r.portname) || {}; return { name: r.portname, calls: r.portcalls, calls_y: pch(r.portcalls, b.portcalls), imp: r.import, exp: r.export, ton_y: pch((r.import || 0) + (r.export || 0), (b.import || 0) + (b.export || 0)), tank: r.portcalls ? r.portcalls_tanker / r.portcalls * 100 : null, cont: r.portcalls ? r.portcalls_container / r.portcalls * 100 : null }; })
         .filter((r) => r.calls > 0).sort((a, b) => b.calls - a.calls);

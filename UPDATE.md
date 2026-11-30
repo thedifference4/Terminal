@@ -136,7 +136,7 @@ THYAO	TÜRK HAVA YOLLARI A.O.	314	54.44	10.6084	12.2679	-1.6595	309.7375	303.685
 Skor ve renkler sayfada hesaplanır; dosyaya skor yazma.
 
 ## 7. Shipping sekmesi (T · SHIPPING): `nav_q.txt`, `nav_h.txt`, `trade.txt`
-Liman, boğaz ve deniz yolu tonaj panelleri IMF PortWatch'tan tarayıcıda canlı çekilir; onlar için dosya yazılmaz. Dosyaya bağlı paneller:
+Liman, boğaz ve deniz yolu tonaj panelleri `data/portwatch.txt`'den gelir; bu dosyayı her gün GitHub Actions (`PortWatch snapshot`) yazar. Güncelleme turunda bu dosyaya dokunma. Dosyaya bağlı paneller:
 - `nav_q.txt`: `get_quote` market=us, `BDRY, BWET, ZIM, MATX, DAC, SBLK, FRO`. Çıktıyı olduğu gibi yaz.
 - `nav_h.txt`: `get_historical_data` market=us, aynı semboller, period=1y (aylık barlar döner). `kh1y.txt` biçiminde yaz: `symbol start_date end_date data data_points bar_interval`; `data` = `[{"date": "YYYY-MM-DD", "close": x}, ...]` (tarihin ilk 10 karakteri, kapanış en fazla 4 basamak).
 - `trade.txt`: EVDS `get_series_data` `TP.IHRACATBEC.9999-TP.ITHALATBEC.9999`, aylık; son 3 ayı iste ve bölüm 3'teki gibi dosyaya birleştir (TÜİK verisi ayın sonunda bir önceki ay için yayımlanır).
