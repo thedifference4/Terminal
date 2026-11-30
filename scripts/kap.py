@@ -147,8 +147,6 @@ def calendar(now):
     S.headers.update(hdr)
     rows = call('POST', 'https://kap.org.tr/tr/api/expected-disclosure-inquiry/company', body)
     S.headers.update({'Origin': BASE, 'Referer': BASE + '/tr/bildirim-sorgu'})
-    if rows:
-        print('kap_cal first row keys:', json.dumps(rows[0], ensure_ascii=False)[:600], file=sys.stderr)
     out = []
     for r in rows or []:
         s, e = parse_dt(r.get('startDate')), parse_dt(r.get('endDate'))
@@ -156,7 +154,7 @@ def calendar(now):
             'start': s.strftime('%Y-%m-%d') if s else clean(r.get('startDate')),
             'end': e.strftime('%Y-%m-%d') if e else clean(r.get('endDate')),
             'code': clean(r.get('stockCode') or r.get('stockCodes')).replace(' ', ''),
-            'company': clean(r.get('memberTitle') or r.get('kapMemberTitle') or r.get('companyTitle')),
+            'company': clean(r.get('kapTitle') or r.get('memberTitle') or r.get('kapMemberTitle') or r.get('companyTitle')),
             'subject': clean(r.get('subject')),
             'period': ' '.join(x for x in (clean(r.get('year')), clean(r.get('ruleTypeTerm') or r.get('ruleType'))) if x),
         })
@@ -180,9 +178,12 @@ def main():
         print('kap_api: no data, old file kept', file=sys.stderr)
     ok, cal = calendar(now)
     if ok and cal:
+        by_title = {}
+        for c, v in cos.items():
+            by_title.setdefault(v['title'].upper(), []).append(c)
         for r in cal:
-            if not r['company'] and r['code']:
-                r['company'] = cos.get(r['code'].split(',')[0], {}).get('title', '')
+            if not r['code'] and r['company']:
+                r['code'] = ','.join(by_title.get(r['company'].upper(), []))
         write('kap_cal.txt', {'source': 'KAP beklenen bildirimler (expected-disclosure-inquiry)', 'window': 'önümüzdeki 60 gün', 'updated': stamp},
               ['start', 'end', 'code', 'company', 'subject', 'period'], cal)
     else:

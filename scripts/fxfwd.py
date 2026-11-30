@@ -48,12 +48,6 @@ def viop():
     r = requests.get(URL, headers={'User-Agent': UA, 'Accept-Language': 'tr-TR,tr;q=0.9'}, timeout=40)
     r.raise_for_status()
     soup = BeautifulSoup(r.text, 'html.parser')
-    for a in soup.find_all('a'):
-        if a.get_text(strip=True) == 'Döviz Vadeli İşlem Ana Pazarı':
-            box = a.find_parent('div', class_='accordion-item')
-            th = box.find_all('th') if box else []
-            print('VİOP columns:', [x.get_text(strip=True) for x in th], file=sys.stderr)
-            break
     out = []
     for tr in soup.find_all('tr'):
         tds = tr.find_all('td')
@@ -71,7 +65,9 @@ def viop():
         if not 1 <= mm <= 12:
             continue
         out.append({'code': code, 'pair': pair, 'expiry': last_bday(yy, mm), 'price': num(tds[1].get_text(strip=True)),
-                    'change': num(tds[2].get_text(strip=True)), 'volume_tl': num(tds[3].get_text(strip=True)), 'volume_qty': num(tds[4].get_text(strip=True))})
+                    'change': num(tds[2].get_text(strip=True)),  # columns: Kontrat, Son, Değişim %, Değişim TL, Hacim TL, Hacim adet
+                    'volume_tl': num(tds[4].get_text(strip=True)) if len(tds) > 5 else num(tds[3].get_text(strip=True)),
+                    'volume_qty': num(tds[5].get_text(strip=True)) if len(tds) > 5 else num(tds[4].get_text(strip=True))})
     seen, uniq = set(), []
     for x in out:
         if x['code'] not in seen and x['price']:
@@ -146,14 +142,16 @@ def fit_path(today, usd_rows, l0):
             day = start + dt.timedelta(days=k + 1)
             lvl = sum(1 for m in mts if day > m)
             w[lvl] += 1 / n
-        obs.append((w, float(r['fwd_fwd']), r['code']))
+        vol = float(r['volume_tl'] or 0)
+        obs.append((w, float(r['fwd_fwd']), r['code'], max(1.0, math.log10(vol + 10) - 4)))
         start = e
     n_unk = 1 + len(mts)  # b, L1..Ln
     if len(obs) < n_unk:
         return None
     A = np.array([[1.0] + o[0][1:] for o in obs])
     y = np.array([o[1] - o[0][0] * l0 for o in obs])
-    x, *_ = np.linalg.lstsq(A, y, rcond=None)
+    W = np.sqrt(np.array([o[3] for o in obs]))
+    x, *_ = np.linalg.lstsq(A * W[:, None], y * W, rcond=None)
     resid = y - A @ x
     b, L = float(x[0]), [float(v) for v in x[1:]]
     out, prev = [], l0

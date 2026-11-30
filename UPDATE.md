@@ -123,6 +123,12 @@ Bu iki dosyayı artık **GitHub Actions (`Heatmap technicals`, `.github/workflow
 ## 6b. Fon kategorileri (FUNDS › FCAT): `fc_hisse, fc_degisken, fc_katilim, fc_sepet, fc_serbest, fc_bes`
 `screen_funds` limit=12 (varsayılan sıralama return_1y): category = `Hisse Senedi`, `Değişken`, `Katılım`, `Fon Sepeti`, `Serbest` (fund_type YAT); `fc_bes` için fund_type=EMK, kategori yok. Çıktıyı olduğu gibi yaz (`fmm.txt` biçimi). TEFAS fiyatları günde bir kez yayımlanır: aynı gün ikinci turda (11:00) yeniden çekmeye gerek yok, ancak sabah turunda veri hâlâ önceki günü gösteriyorsa 11:00'de yenile.
 
+
+## 6c. Otomatik akışlar (GitHub Actions `KAP and VIOP feeds`, `.github/workflows/feeds.yml`)
+Hafta içi 09:20–19:20 arası her saat ve 22:20'de çalışır; Claude güncelleme turunda bu dosyalara **dokunma**: `kap_api.txt`, `kap_cal.txt` (scripts/kap.py, KAP JSON servisleri), `fx_fwd.txt`, `fx_path.txt`, `fx_fwd_hist.txt` (scripts/fxfwd.py, VİOP USD/TRY-EUR/TRY vadeli + Yahoo spot). Yalnız son çalışmanın başarılı olduğunu kontrol et (`gh api "repos/thedifference4/Terminal/actions/workflows/feeds.yml/runs?per_page=1"`).
+- `scripts/fxfwd.py` içindeki `MEETINGS` listesi TCMB PPK karar günleridir. TCMB 2027 ikinci yarı takvimini açıkladığında listeye ekle (şu an son tarih 10.06.2027).
+- `fx_path.txt` TLREF'i `data/rates.txt`'den okur; rates.txt güncel tutulmalı (bölüm 3).
+
 ## 7. Shipping sekmesi (T · SHIPPING): `nav_q.txt`, `nav_h.txt`, `trade.txt`
 Liman, boğaz ve deniz yolu tonaj panelleri `data/portwatch.txt`'den gelir; bu dosyayı her gün GitHub Actions (`PortWatch snapshot`) yazar. Güncelleme turunda bu dosyaya dokunma. Dosyaya bağlı paneller:
 - `nav_q.txt`: `get_quote` market=us, `BDRY, BWET, ZIM, MATX, DAC, SBLK, FRO`. Çıktıyı olduğu gibi yaz.
