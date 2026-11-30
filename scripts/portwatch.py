@@ -39,7 +39,7 @@ PAUSE = float(os.environ.get('PORTWATCH_PAUSE', '1.0'))  # seconds between reque
 
 
 def query(layer, params, tries=6):
-    url = BASE + layer + '/FeatureServer/0/query?' + urllib.parse.urlencode(dict(params, f='json'))
+    url = BASE + layer + '/FeatureServer/0/query?' + urllib.parse.urlencode(dict({'f': 'json'}, **params))
     err = None
     for a in range(tries):
         try:
@@ -55,10 +55,10 @@ def query(layer, params, tries=6):
     raise RuntimeError('%s %s: %s' % (layer, params.get('where'), err))
 
 
-def paged(layer, params, limit):
+def paged(layer, params, limit, tries=6):
     out = []
     for off in range(0, limit, 1000):
-        rows, more = query(layer, dict(params, resultOffset=off))
+        rows, more = query(layer, dict(params, resultOffset=off), tries=tries)
         out += rows
         if not more or not rows:
             break
@@ -68,24 +68,75 @@ def paged(layer, params, limit):
 def dkey(v):
     if isinstance(v, (int, float)):
         return dt.datetime.fromtimestamp(v / 1000, dt.timezone.utc).strftime('%Y-%m-%d')
-    return str(v)[:10]
+    return str(v)[:10].replace('/', '-')
 
 
-def chokepoints(c0):
-    try:
-        rows = []
-        for cid in CHOKE:
-            rows += paged('Daily_Chokepoints_Data', {'where': "portid='%s'" % cid, 'outFields': CF}, 10000)
-        return [r for r in rows if dkey(r['date']) >= c0]
-    except Exception as e:  # noqa: BLE001
-        print('chokepoint filter query failed, falling back to 1=1 newest-first:', e, file=sys.stderr)
+HUB_IDS = ['3da2b9ca97684916b75c4013f95d18ab', '42132aa4e2fc4d41bdaf9a445f688931']  # Daily_Chokepoints_Data item (and the "Chokepoint Transit" item)
+HUB_URLS = ['https://hub.arcgis.com/api/v3/datasets/{}_0/downloads/data?format=csv&spatialRefId=4326&where=1%3D1',
+            'https://opendata.arcgis.com/api/v3/datasets/{}_0/downloads/data?format=csv&spatialRefId=4326']
+NUM = ['n_total', 'n_tanker', 'n_cargo', 'n_container', 'n_dry_bulk', 'capacity']
+
+
+def chk_query_filter(c0):
+    rows = []
+    for cid in CHOKE:
+        rows += paged('Daily_Chokepoints_Data', {'where': "portid='%s'" % cid, 'outFields': CF}, 10000, tries=3)
+    return rows
+
+
+def chk_query_all(c0):
     want, rows = set(CHOKE), []
     for off in range(0, 40000, 1000):
-        page, more = query('Daily_Chokepoints_Data', {'where': '1=1', 'outFields': CF, 'orderByFields': 'date DESC', 'resultOffset': off, 'resultRecordCount': 1000})
+        page, more = query('Daily_Chokepoints_Data', {'where': '1=1', 'outFields': CF, 'orderByFields': 'date DESC', 'resultOffset': off, 'resultRecordCount': 1000}, tries=3)
         rows += [r for r in page if r['portid'] in want]
         if not more or not page or dkey(page[-1]['date']) < c0:
             break
-    return [r for r in rows if dkey(r['date']) >= c0]
+    return rows
+
+
+def chk_hub_csv(c0):
+    """Full-table CSV export from the ArcGIS Hub download API (does not go through the query gateway)."""
+    import csv
+    import io
+    err = None
+    for item in HUB_IDS:
+        for tpl in HUB_URLS:
+            url = tpl.format(item)
+            try:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r:
+                    text = r.read().decode('utf-8-sig')
+                rd = csv.DictReader(io.StringIO(text))
+                want, rows = set(CHOKE), []
+                for x in rd:
+                    x = {k.strip().lower(): v for k, v in x.items() if k}
+                    if x.get('portid') in want:
+                        o = {'date': dkey(x.get('date', '')), 'portid': x['portid']}
+                        for k in NUM:
+                            try:
+                                o[k] = float(x.get(k) or 0)
+                            except ValueError:
+                                o[k] = 0
+                        rows.append(o)
+                if rows:
+                    print('hub csv ok:', url, len(rows), 'rows', file=sys.stderr)
+                    return rows
+                err = RuntimeError('no matching rows in ' + url)
+            except Exception as e:  # noqa: BLE001
+                err = e
+                print('hub csv failed:', url, e, file=sys.stderr)
+    raise RuntimeError(err)
+
+
+def chokepoints(c0):
+    for name, fn in (('filter', chk_query_filter), ('all', chk_query_all), ('hub-csv', chk_hub_csv)):
+        try:
+            rows = [r for r in fn(c0) if dkey(r['date']) >= c0]
+            if rows:
+                print('chokepoints via', name, len(rows), 'rows, last', max(dkey(r['date']) for r in rows), file=sys.stderr)
+                return rows
+        except Exception as e:  # noqa: BLE001
+            print('chokepoints via %s failed: %s' % (name, e), file=sys.stderr)
+    raise RuntimeError('all chokepoint sources failed')
 
 
 def main():
