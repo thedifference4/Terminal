@@ -1,0 +1,108 @@
+## metadata
+source: Borsa MCP get_technical_analysis 1d
+updated: 2026-11-30 10:05 Istanbul
+## data
+```tsv
+symbol	name	price	rsi	macd	macd_signal	macd_hist	ma20	ma50	trend
+AAPL	Apple Inc.	358.54	66.3493	3.4321	3.4321	0	349.0351	343.2741	bullish
+NVDA	NVIDIA Corporation	150.49	35.7957	-16.3542	-16.3542	0	169.319	202.2774	bearish
+MSFT	Microsoft Corporation	492.85	32.4162	-8.6584	-8.6584	0	514.5643	518.5656	bearish
+AMZN	Amazon.com, Inc.	254.12	47.0353	-1.0126	-1.0126	0	257.704	255.1744	bullish
+MU	Micron Technology, Inc.	646.95	46.5255	-70.3776	-70.3776	0	728.4355	888.8046	bearish
+AMD	Advanced Micro Devices, Inc.	424.54	47.2511	-29.5826	-29.5826	0	482.126	545.9396	bearish
+TSLA	Tesla, Inc.	400	62.7658	1.4524	1.4524	0	381.9825	377.8446	bullish
+META	Meta Platforms, Inc.	628.96	54.0604	-15.2562	-15.2562	0	615.49	671.3393	bearish
+GOOGL	Alphabet Inc. (A)	274.96	43.9398	-11.6932	-11.6932	0	282.6055	316.7934	bearish
+WMT	Walmart Inc.	133.13	78.5875	3.4892	3.4892	0	127.6935	118.5552	bullish
+AVGO	Broadcom Inc.	312.34	54.5437	-7.597	-7.597	0	325.3565	339.8392	bearish
+SPCX	Space Exploration Technologies Corp.	133.59	49.4103	-4.0711	-4.0711	0	135.957	146.1702	bearish
+GOOG	Alphabet Inc. (C)	272.44	42.2038	-11.5636	-11.5636	0	280.477	313.861	bearish
+COST	Costco Wholesale Corporation	1097.8101	78.1141	32.3985	32.3985	0	1052.3744	975.6472	bullish
+PLTR	Palantir Technologies Inc.	172.17	58.351	-6.2971	-6.2971	0	165.1	182.4572	bearish
+CSCO	Cisco Systems, Inc.	97.04	54.2118	-3.1558	-3.1558	0	97.583	105.0472	bearish
+INTC	Intel Corporation	57.4	51.4538	-8.1932	-8.1932	0	57.629	86.6672	bearish
+AMAT	Applied Materials, Inc.	322.04	47.9726	-25.7769	-25.7769	0	352.3512	417.5821	bearish
+LRCX	Lam Research Corporation	192.69	47.3981	-18.1342	-18.1342	0	212.375	261.2573	bearish
+TXN	Texas Instruments Incorporated	281.85	51.3148	-3.8539	-3.8539	0	291.908	286.6723	bullish
+PANW	Palo Alto Networks, Inc.	366.76	67.6353	-2.0298	-2.0298	0	339.0315	366.0132	bearish
+NFLX	Netflix, Inc.	60.93	41.6216	-2.135	-2.135	0	61.627	65.9516	bearish
+AMGN	Amgen Inc.	474.08	59.5605	6.8357	6.8357	0	459.4163	435.2597	bullish
+LIN	Linde plc	532.61	62.0088	5.3556	5.3556	0	518.938	499.5294	bullish
+CRWD	CrowdStrike Holdings, Inc.	217.2	50.1521	-7.6133	-7.6133	0	227.5475	244.6728	bearish
+GILD	Gilead Sciences, Inc.	177	68.2425	4.308	4.308	0	170.2885	159.4854	bullish
+KLAC	KLA Corporation	140.86	51.3348	-7.583	-7.583	0	145.7052	166.1322	bearish
+PEP	PepsiCo, Inc.	144.6	57.3623	2.0858	2.0858	0	141.9955	134.7518	bullish
+ADI	Analog Devices, Inc.	346	46.409	-15.2854	-15.2854	0	381.3925	394.1054	bearish
+TMUS	T-Mobile US, Inc.	170.19	66.3057	2.1551	2.1551	0	164.1554	160.3922	bullish
+QCOM	QUALCOMM Incorporated	179.27	59.4286	-1.8722	-1.8722	0	167.1525	176.0456	bearish
+SHOP	Shopify Inc.	141.78	44.1452	-6.3117	-6.3117	0	143.519	153.653	bearish
+ISRG	Intuitive Surgical, Inc.	430.18	40.7568	-2.4403	-2.4403	0	438.0115	427.2522	bullish
+ASML	ASML Holding N.V.	1325.8199	42.1978	-80.4321	-80.4321	0	1431.3005	1602.5222	bearish
+MRVL	Marvell Technology, Inc.	140.54	49.7405	-22.1295	-22.1295	0	151.075	212.9914	bearish
+VRTX	Vertex Pharmaceuticals Incorporated	534.57	44.9014	4.6127	4.6127	0	542.685	525.4752	bullish
+SNDK	Sandisk Corporation	85.36	40.6523	-22.0329	-22.0329	0	105.9171	159.137	bearish
+APP	AppLovin Corporation	399.21	52.0245	23.9815	23.9815	0	360.028	313.6452	bullish
+ADP	Automatic Data Processing, Inc.	319.43	68.637	6.4042	6.4042	0	305.6805	288.0608	bullish
+SBUX	Starbucks Corporation	108.8	58.2979	1.7092	1.7092	0	106.6501	100.2444	bullish
+BKNG	Booking Holdings Inc.	150.39	33.29	-3.5173	-3.5173	0	155.531	157.9686	bearish
+STX	Seagate Technology Holdings plc	509.66	56.2808	-50.2293	-50.2293	0	522.224	680.2787	bearish
+MAR	Marriott International, Inc.	421.01	54.2949	7.3904	7.3904	0	418.3295	389.3508	bullish
+WDC	Western Digital Corporation	292.11	56.5826	-23.203	-23.203	0	297.627	362.3426	bearish
+CEG	Constellation Energy Corporation	238.1	45.4905	-6.4216	-6.4216	0	258.1561	264.3442	bearish
+ADBE	Adobe Inc.	234.79	46.0625	-4.8694	-4.8694	0	237.306	241.6814	bearish
+REGN	Regeneron Pharmaceuticals, Inc.	992.14	71.9919	36.5073	36.5073	0	944.5622	844.4242	bullish
+CSX	CSX Corporation	51.38	62.2294	0.2139	0.2139	0	51.015	49.3438	bullish
+INTU	Intuit Inc.	271.94	17.6646	-13.9157	-13.9157	0	322.633	312.4923	bullish
+FTNT	Fortinet, Inc.	139.48	71.6443	-6.7034	-6.7034	0	128.284	158.4976	bearish
+MNST	Monster Beverage Corporation	42.59	28.1729	-0.8022	-0.8022	0	45.291	44.7186	bullish
+CTAS	Cintas Corporation	228.58	64.698	3.1303	3.1303	0	224.1705	212.8496	bullish
+MRNA	Moderna, Inc.	228.64	40.9146	0.7221	0.7221	0	227.5195	213.7841	bullish
+CMCSA	Comcast Corporation	26.08	71.2846	0.7135	0.7135	0	24.8505	22.951	bullish
+CDNS	Cadence Design Systems, Inc.	303.91	43.3563	-8.0463	-8.0463	0	315.1995	324.006	bearish
+SNPS	Synopsys, Inc.	420.07	40.5321	-11.523	-11.523	0	443.106	451.6114	bearish
+MDLZ	Mondelez International, Inc.	67.77	64.9063	1.0269	1.0269	0	66.6055	63.3187	bullish
+ARM	Arm Holdings plc	171.55	49.0152	-17.0699	-17.0699	0	182.0855	233.2502	bearish
+ABNB	Airbnb, Inc.	179.16	37.6792	0.9276	0.9276	0	177.7165	170.1753	bullish
+MELI	MercadoLibre, Inc.	1532.92	52.5207	-73.3739	-73.3739	0	1507.666	1679.3876	bearish
+ORLY	O'Reilly Automotive, Inc.	96.28	82.7692	1.7599	1.7599	0	92.102	89.0894	bullish
+ROST	Ross Stores, Inc.	224.21	45.0116	-2.9487	-2.9487	0	229.189	230.5048	bearish
+HON	Honeywell International Inc.	228.48	59.1368	1.9913	1.9913	0	222.2333	215.9931	bullish
+AEP	American Electric Power Company, Inc.	127.67	58.388	0.3963	0.3963	0	127.5634	124.5226	bullish
+DASH	DoorDash, Inc.	167.9	38.5036	-6.2265	-6.2265	0	172.956	181.3893	bearish
+MPWR	Monolithic Power Systems, Inc.	1265.02	53.381	-10.3947	-10.3947	0	1289.6495	1298.5503	bearish
+NXPI	NXP Semiconductors N.V.	253.19	52.2923	0.5509	0.5509	0	254.745	244.0508	bullish
+FAST	Fastenal Company	53.41	52.0388	0.2449	0.2449	0	53.4455	51.8057	bullish
+DDOG	Datadog, Inc.	165.75	40.3317	-21.3194	-21.3194	0	180.6325	232.9078	bearish
+PCAR	PACCAR Inc	109.97	69.2522	-0.2129	-0.2129	0	104.9145	107.3337	bearish
+IDXX	IDEXX Laboratories, Inc.	719.23	64.388	32.2062	32.2062	0	686.5665	595.6214	bullish
+ADSK	Autodesk, Inc.	251.88	41.7836	1.7261	1.7261	0	256.978	240.53	bullish
+LITE	Lumentum Holdings Inc.	514.63	47.7641	-85.3276	-85.3276	0	580.34	796.7703	bearish
+PDD	PDD Holdings Inc.	88.43	61.157	1.8363	1.8363	0	81.892	80.2506	bullish
+HONA	Honeywell Aerospace Inc.	167.6	64.5049	-0.4638	-0.4638	0	158.995	159.7315	bearish
+FANG	Diamondback Energy, Inc.	182.26	56.4595	-4.0535	-4.0535	0	181.5999	188.1211	bearish
+CCEP	Coca-Cola Europacific Partners PLC	118.06	64.6344	2.2376	2.2376	0	115.5653	108.7733	bullish
+XEL	Xcel Energy Inc.	81.47	63.8037	1.0511	1.0511	0	80.41	76.4818	bullish
+PYPL	PayPal Holdings, Inc.	59.14	49.702	0.0732	0.0732	0	58.057	56.2491	bullish
+KDP	Keurig Dr Pepper Inc.	35.45	43.7764	0.2827	0.2827	0	35.9595	33.9166	bullish
+BKR	Baker Hughes Company	47.47	49.2415	-2.0818	-2.0818	0	48.3601	52.9277	bearish
+EXC	Exelon Corporation	46.66	64.1304	0.6064	0.6064	0	46.004	43.7588	bullish
+ROP	Roper Technologies, Inc.	484.45	55.6925	13.8595	13.8595	0	475.6305	419.4094	bullish
+FER	Ferrovial N.V.	60.25	56.116	1.4503	1.4503	0	59.3833	54.6971	bullish
+TTWO	Take-Two Interactive Software, Inc.	230.22	57.3805	3.9759	3.9759	0	213.625	208.071	bullish
+TRI	Thomson Reuters Corporation	111.72	49.7186	-0.678	-0.678	0	109.137	106.3718	bullish
+PAYX	Paychex, Inc.	118.13	52.5059	1.1735	1.1735	0	115.4765	109.9858	bullish
+MSTR	Strategy Inc	81.62	16.7814	-16.2089	-16.2089	0	108.501	134.8802	bearish
+TER	Teradyne, Inc.	222.96	51.3755	-27.0885	-27.0885	0	238.5015	318.3422	bearish
+ALAB	Astera Labs, Inc.	206.84	53.8221	-20.8233	-20.8233	0	213.113	279.9734	bearish
+WDAY	Workday, Inc.	181.93	37.6101	-4.5858	-4.5858	0	188.301	191.4906	bearish
+GEHC	GE HealthCare Technologies Inc.	84.62	57.4567	2.5497	2.5497	0	82.3315	73.6829	bullish
+RKLB	Rocket Lab Corporation	50.88	47.6487	-2.9387	-2.9387	0	54.0695	60.0608	bearish
+ODFL	Old Dominion Freight Line, Inc.	176.01	63.9849	-1.7278	-1.7278	0	172.5815	177.2898	bearish
+MCHP	Microchip Technology Incorporated	60.37	54.1853	-3.9887	-3.9887	0	62.8211	70.7337	bearish
+DXCM	DexCom, Inc.	85.15	66.0515	0.1466	0.1466	0	82.558	83.7492	bearish
+CPRT	Copart, Inc.	33.2	62.6263	0.7754	0.7754	0	31.91	29.4814	bullish
+NBIS	Nebius Group N.V.	89.46	36.5761	-23.785	-23.785	0	118.5563	171.5526	bearish
+AXON	Axon Enterprise, Inc.	363.48	66.4559	-21.1603	-21.1603	0	338.524	388.0644	bearish
+CRWV	CoreWeave, Inc.	44.15	47.8494	-5.6701	-5.6701	0	48.7563	65.0018	bearish
+ALNY	Alnylam Pharmaceuticals, Inc.	162.7	54.8563	-12.4044	-12.4044	0	157.5825	202.2838	bearish
+```
