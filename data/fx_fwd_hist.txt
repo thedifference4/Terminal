@@ -2,6 +2,6 @@
 source: scripts/fxfwd.py günlük kayıt (ön üç USD/TRY VİOP vadesi)
 ## data
 ```tsv
-date	spot	f1	f2	f3	d1	d2	d3	y1	y2	y3	a1	a2	a3
-2026-11-30	50.8001	52.173	53.438	54.67	31	60	88	36.1522	36.0258	36.1361	36.8863	36.0649	35.5964
+date	spot	f1	f2	f3	d1	d2	d3	y1	y2	y3	a1	a2	a3	next_mtg	next_rate	end_rate
+2026-11-30	50.7888	52.173	53.438	54.67	31	60	88	36.4219	36.169	36.2363	37.2449	36.2489	35.7215	2026-12-10	35.2448	30.81
 ```
