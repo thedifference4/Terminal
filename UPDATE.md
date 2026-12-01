@@ -10,6 +10,12 @@ Bir güncelleme turu = aşağıdaki dosyaları yenile → `data/asof.txt` → bu
 - Build sonrası `index.html` içindeki her `<script>` bloğu sözdizimi hatasız olmalı; mümkünse sayfayı headless tarayıcıda açıp konsol hatası olmadığını kontrol et.
 - Commit mesajı: `Data update GG.AA.YYYY SS:DD`.
 
+
+## 0. Otomatik takvim (özet)
+- cron-job.org → `heatmap.yml` (mode auto15 / auto20): hafta içi 09:00–22:15 her 15 dk fiyatlar (`scripts/quotes.py`: hisse, emtia, vadeli, FX, shipping…), ısı haritası; saat başı KAP (`kap.py` + `kapnews.py` → `kap.txt`); 20 dk'da bir ABD hacim taraması.
+- `feeds.yml` saatlik (piyasa geçmişleri, getiri tabloları, VİOP, gündem, lig, KAP yedek), `daily.yml` 10:05/16:05 (EVDS, TEFAS), `portwatch.yml` 07:17, `makro-bddk.yml` 07:00, `makro-evds.yml` 08:15 (hafta içi).
+- Claude görevi "Terminal sabah 09:05 kontrolü" yalnız durum kontrol eder ve telefona bildirir; veri yazmaz.
+
 ## 1. Borsa MCP: anlık fiyat dosyaları (`get_quote`)
 **Otomatik:** GitHub Actions (`feeds.yml` → `scripts/quotes.py`) bu dosyaları hafta içi her saat 09:20–19:20 ve 22:20'de yfinance'tan yeniler ve `asof.txt`'i yazar. Elle güncelleme gerekmez; yalnız bir dosya bozulursa `python3 scripts/quotes.py <dosya>` ya da Borsa MCP ile düzelt.
 Dosyadaki `market:` ve `symbols:` satırları çağrının kendisidir. Çıktıyı olduğu gibi yaz.
