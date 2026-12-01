@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: LQD, BWX, BNDX, TIP, AGG, IGOV, JNK, VWOB, DX-Y.NYB, ^VIX
-timestamp: 2026-12-01T07:24:24.780889
+timestamp: 2026-12-01T11:08:34.098188
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-LQD	iShares iBoxx $ Investment Grade Corporate Bond ETF	us	USD	103.97	31808300	31.44	0.77	4.85	111.93	101.2	31820453
-BWX	State Street SPDR Bloomberg International Treasury Bond ETF	us	USD	21.13	1259100			2.46	23.12	20.98	591876
-BNDX	Vanguard Total International Bond Index Fund ETF Shares	us	USD	47.73	4478000			4.64	49.45	46.63	5283247
-TIP	iShares TIPS Bond ETF	us	USD	105.67	4398900	11.87	0.84	4.41	111.98	103.76	2171673
-AGG	iShares Core U.S. Aggregate Bond ETF	us	USD	96.2	12623600	122.7	0.83	4.11	101.46	93.84	11537095
-IGOV	iShares International Treasury Bond ETF	us	USD	39.7	123900			1.46	43.12	39.23	240048
-JNK	State Street SPDR Bloomberg High Yield Bond ETF	us	USD	91.94	4220700	19.26	0.85	6.83	98.03	91.3	4027432
-VWOB	Vanguard Emerging Markets Government Bond Index Fund ETF Shares	us	USD	63.16	766800			6.07	68.41	62.42	626501
-DX-Y.NYB	US Dollar Index	us	USD	104.382	0				104.59	95.55	0
-^VIX	CBOE Volatility Index	us	USD	21.96	0				40.03	13.38	0
+symbol	name	market	currency	current_price	volume	dividend_yield	week_52_high	week_52_low	avg_volume
+LQD	iShares iBoxx $ Investment Grad	us	USD	103.97	31807970	4.85	111.93	101.2	31820453
+BWX	State Street SPDR Bloomberg Int	us	USD	21.13	1259129	2.46	23.12	20.98	591876
+BNDX	Vanguard Total International Bo	us	USD	47.73	4477595	4.64	49.45	46.63	5283247
+TIP	iShares TIPS Bond ETF	us	USD	105.67	4366873	4.41	111.98	103.76	2171673
+AGG	iShares Core U.S. Aggregate Bon	us	USD	96.2	12622045	4.11	101.46	93.84	11537095
+IGOV	iShares International Treasury 	us	USD	39.7	123856	1.46	43.12	39.23	240048
+JNK	State Street SPDR Bloomberg Hig	us	USD	91.94	4220727	6.83	98.03	91.3	4027432
+VWOB	Vanguard Emerging Markets Gover	us	USD	63.16	766847	6.07	68.41	62.42	626501
+DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	104.159			104.59	95.55	
+^VIX	CBOE Volatility Index	us	USD	20.76			40.03	13.38	
 ```
