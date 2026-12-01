@@ -23,9 +23,11 @@ NOW = dt.datetime.now(TZ)
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
       'Accept-Language': 'tr-TR,tr;q=0.9'}
 PER = 6
+CAP = {'Politika': 3}  # per-source cap, keeps the politics list from one outlet
 FEEDS = {
-    'Politika': [('AA', 'https://www.aa.com.tr/tr/rss/default?cat=politika'), ('T24', 'https://t24.com.tr/rss/haber/politika'),
-                 ('Habertürk', 'https://www.haberturk.com/rss/kategori/politika.xml'), ('Cumhuriyet', 'https://www.cumhuriyet.com.tr/rss/siyaset'),
+    # Politics: two politics-specific feeds of different editorial lines, at most CAP each (AA's politics feed is no longer updated).
+    'Politika': [('Cumhuriyet', 'https://www.cumhuriyet.com.tr/rss/siyaset'), ('Milliyet', 'https://www.milliyet.com.tr/rss/rssnew/siyasetrss.xml'),
+                 ('Yeni Şafak', 'https://www.yenisafak.com/rss?xml=politika'), ('Sabah', 'https://www.sabah.com.tr/rss/politika.xml'),
                  ('NTV', 'https://www.ntv.com.tr/turkiye.rss')],
     'Ekonomi': [('AA', 'https://www.aa.com.tr/tr/rss/default?cat=ekonomi'), ('NTV', 'https://www.ntv.com.tr/ekonomi.rss'),
                 ('TRT Haber', 'https://www.trthaber.com/xml_mobile.php?tur=xml_genel&kategori=ekonomi&adet=30&selectEx=yorumSay,okunmaadedi,anasayfamanset,kategorimanset')],
@@ -104,8 +106,9 @@ def gundem():
                     except Exception as e:  # noqa: BLE001
                         cache[url] = []
                         stats.append(f'{cat}/{name} HATA {str(e)[:60]}')
+                took = sum(1 for g in got if g[2] == name)
                 for d, t, l in sorted(cache[url], key=lambda x: x[0] or NOW, reverse=True):
-                    if len(got) >= PER:
+                    if len(got) >= PER or took >= CAP.get(cat, PER):
                         break
                     if d is not None and d < cutoff:
                         continue
@@ -113,7 +116,7 @@ def gundem():
                     if k in seen:
                         continue
                     seen.add(k)
-                    got.append((d or NOW, t, name, l))
+                    got.append((d or NOW, t, name, l)); took += 1
             if len(got) >= PER:
                 break
         got.sort(key=lambda x: x[0], reverse=True)
@@ -122,7 +125,7 @@ def gundem():
     cats = {r[1] for r in rows}
     if len(rows) < 8 or len(cats) < 3:
         raise RuntimeError(f'yetersiz: {len(rows)} başlık, {len(cats)} kategori')
-    out = ['## metadata', 'source: yayıncıların RSS akışları (AA, NTV, TRT Haber, BBC Türkçe); başlık ve bağlantı yayıncınındır',
+    out = ['## metadata', 'source: yayıncıların RSS akışları (AA, NTV, BBC Türkçe, Cumhuriyet, Milliyet, Yeni Şafak, Sabah); başlık ve bağlantı yayıncınındır',
            f'updated: {NOW:%Y-%m-%d %H:%M} Istanbul', '## data', '```tsv', 'date\tcategory\theadline\tsource\turl']
     out += ['\t'.join(r) for r in rows] + ['```']
     open(os.path.join(D, 'gundem.txt'), 'w', encoding='utf-8').write('\n'.join(out) + '\n')
