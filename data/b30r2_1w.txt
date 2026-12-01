@@ -1,20 +1,20 @@
 ## metadata
-window: 2026-11-20 .. 2026-11-27
+window: 2026-11-24 .. 2026-12-01
 base_currency: TRY
 fx_series: USD (borsapy/canlidoviz)
 resolved: GUBRF=bist, ISCTR=bist, KCHOL=bist, KRDMD=bist, MGROS=bist, PETKM=bist, PGSUS=bist, SAHOL=bist, SASA=bist, SISE=bist
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-GUBRF	bist	TRY	last	2026-11-20	2026-11-26	268.75	277	0.0307	0.0287
-PETKM	bist	TRY	last	2026-11-20	2026-11-26	15.01	15.42	0.0273	0.0253
-SASA	bist	TRY	last	2026-11-20	2026-11-26	1.44	1.44	0	-0.002
-KCHOL	bist	TRY	last	2026-11-20	2026-11-26	187.2	186	-0.0064	-0.0084
-SISE	bist	TRY	last	2026-11-20	2026-11-26	32.18	31.28	-0.028	-0.0299
-PGSUS	bist	TRY	last	2026-11-20	2026-11-26	156.6	151.4	-0.0332	-0.0351
-SAHOL	bist	TRY	last	2026-11-20	2026-11-26	78.5	75.15	-0.0427	-0.0446
-ISCTR	bist	TRY	last	2026-11-20	2026-11-26	12.56	11.81	-0.0597	-0.0616
-KRDMD	bist	TRY	last	2026-11-20	2026-11-26	37.58	35.3	-0.0607	-0.0625
-MGROS	bist	TRY	last	2026-11-20	2026-11-26	435.25	399.75	-0.0816	-0.0834
+GUBRF	bist	TRY	last	2026-11-24	2026-12-01	272	289.5	0.0643	0.0595
+PETKM	bist	TRY	last	2026-11-24	2026-12-01	14.9	15.67	0.0517	0.0469
+KRDMD	bist	TRY	last	2026-11-24	2026-12-01	35.84	37.34	0.0419	0.0371
+SISE	bist	TRY	last	2026-11-24	2026-12-01	31.22	32.46	0.0397	0.035
+SASA	bist	TRY	last	2026-11-24	2026-12-01	1.43	1.47	0.028	0.0233
+SAHOL	bist	TRY	last	2026-11-24	2026-12-01	75.95	77.95	0.0263	0.0216
+KCHOL	bist	TRY	last	2026-11-24	2026-12-01	188.1	192.8	0.025	0.0203
+MGROS	bist	TRY	last	2026-11-24	2026-12-01	414.25	417.5	0.0078	0.0032
+PGSUS	bist	TRY	last	2026-11-24	2026-12-01	154.2	151.4	-0.0182	-0.0226
+ISCTR	bist	TRY	last	2026-11-24	2026-12-01	12.3	11.9	-0.0325	-0.0369
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.

@@ -1,7 +1,7 @@
 ## metadata
 market: bist
 symbols: XU100
-timestamp: 2026-12-01T07:31:54.092002
+timestamp: 2026-12-01T16:53:27.197055
 source: borsapy
 successful_count: 1
 failed_count: 0
@@ -23,9 +23,6 @@ date	open	high	low	close	volume
 2026-11-06T00:00:00	10765.09	11617	10626.34	11482.6	30724333102
 2026-11-13T00:00:00	11559.31	11935.51	11521.4	11842.82	23967676958
 2026-11-20T00:00:00	11808.77	11951.86	11102.52	11131.32	19314566788
-2026-11-27T00:00:00	11192.08	11289.25	10615.74	10977.01	22578420499
-2026-12-04T00:00:00	11054.83	11159.83	10931.01	11159.01	5048212898
+2026-11-27T00:00:00	11192.08	11289.25	10615.74	10977.01	22578417354
+2026-12-04T00:00:00	11054.83	11198.34	10931.01	11140.63	8718361735
 ```
-data_points: 14
-bar_interval: weekly
-> Not: Resampled from 64 daily bars to 13 weekly bars to bound response size. These are NOT daily candles. For daily bars, request a period of 1mo or shorter, or pass an explicit start_date/end_date range.

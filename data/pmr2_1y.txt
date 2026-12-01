@@ -1,22 +1,20 @@
 ## metadata
-window: 2025-11-27 .. 2026-11-27
+window: 2025-12-01 .. 2026-12-01
 base_currency: USD
 fx_series: USD (borsapy/canlidoviz)
 resolved: ARCC=us, OBDC=us, BXSL=us, FSK=fund, MAIN=us, HTGC=us, GBDC=us, PSEC=us, BIZD=us, PSP=us
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-FSK	fund	TRY	nav	2025-11-27	2026-11-26	4.6491	6.7194	0.4453	0.2106
-MAIN	us	USD	last	2025-11-28	2026-11-25	58.04	57.69	0.1851	-0.006
-ARCC	us	USD	last	2025-11-28	2026-11-25	20.62	18.95	0.0957	-0.081
-GBDC	us	USD	last	2025-11-28	2026-11-25	14.09	12.6	0.0662	-0.1057
-HTGC	us	USD	last	2025-11-28	2026-11-25	18	15.89	0.0525	-0.1172
-PSP	us	USD	last	2025-11-28	2026-11-25	66.15	58.08	0.0468	-0.122
-BIZD	us	USD	last	2025-11-28	2026-11-25	14.64	12.37	0.0074	-0.1551
-BXSL	us	USD	last	2025-11-28	2026-11-25	27.59	23.22	0.0034	-0.1584
-OBDC	us	USD	last	2025-11-28	2026-11-25	13.17	10.99	-0.0051	-0.1655
-PSEC	us	USD	last	2025-11-28	2026-11-25	2.64	1.43	-0.3542	-0.4583
+MAIN	us	USD	last	2025-12-01	2026-12-01	53.608	57.625	0.2866	0.0749
+ARCC	us	USD	last	2025-12-01	2026-12-01	18.6217	19.035	0.2235	0.0222
+GBDC	us	USD	last	2025-12-01	2026-12-01	12.5834	12.445	0.1838	-0.011
+HTGC	us	USD	last	2025-12-01	2026-12-01	16.0571	15.69	0.1696	-0.0229
+PSP	us	USD	last	2025-12-01	2026-12-01	62.1693	59.65	0.1484	-0.0405
+BIZD	us	USD	last	2025-12-01	2026-12-01	12.9134	12.345	0.1442	-0.044
+OBDC	us	USD	last	2025-12-01	2026-12-01	11.6964	10.995	0.1252	-0.06
+BXSL	us	USD	last	2025-12-01	2026-12-01	24.3619	22.865	0.1234	-0.0614
+FSK	fund	USD	last	2025-12-01	2026-12-01	13.2842	11.39	0.0263	-0.1426
+PSEC	us	USD	last	2025-12-01	2026-12-01	2.108	1.26	-0.2846	-0.4023
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.
-> Not: FSK: Fund rows are keyed on their valuation date (the previous trading day), not TEFAS's publication date. A fund's freshest NAV always trails the freshest stock close by one trading day.
-> Not: FSK: Fund NAV accrues its holdings' dividends, so a fund is a total return while the stocks beside it are a price return (dividends excluded).
