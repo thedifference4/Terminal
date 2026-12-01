@@ -14,7 +14,14 @@ on:
     # US outside-Nasdaq-100 volume scan: every 20 minutes 09:00-22:00 Istanbul (before the US open it shows the previous session)
     - cron: '*/20 6-18 * * 1-5'
     - cron: '0 19 * * 1-5'
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'all = everything now; auto15 = the 15-minute line (BIST in session + Nasdaq-100); auto20 = US volume scan'
+        required: false
+        default: 'all'
+        type: choice
+        options: ['all', 'auto15', 'auto20']
 permissions:
   contents: write
 concurrency:
@@ -34,17 +41,22 @@ jobs:
       - name: Pick markets
         id: pick
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "m=bist ndx bistx usx force" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # cron-job.org calls workflow_dispatch with mode auto15 / auto20 (GitHub's own schedule is best-effort and often late)
+          mode="${{ github.event.inputs.mode }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && { [ -z "$mode" ] || [ "$mode" = "all" ]; }; then echo "m=bist ndx bistx usx force" >> "$GITHUB_OUTPUT"; exit 0; fi
+          line=15
+          case "${{ github.event.schedule }}" in '*/20 6-18 * * 1-5'|'0 19 * * 1-5') line=20 ;; esac
+          if [ "$mode" = "auto20" ]; then line=20; fi
+          dow=$(TZ=Europe/Istanbul date +%u)
           t=$((10#$(TZ=Europe/Istanbul date +%H%M))); m=""
-          case "${{ github.event.schedule }}" in
-            '*/20 6-18 * * 1-5'|'0 19 * * 1-5')
-              # 20-minute line: US volume scan only
-              if [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then m="usx force"; fi ;;
-            *)
-              # 15-minute line; a little slack for late-starting runs
+          if [ "$dow" -le 5 ]; then
+            if [ "$line" = "20" ]; then
+              if [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then m="usx force"; fi
+            else
               if [ "$t" -ge 1000 ] && [ "$t" -le 1825 ]; then m="bist bistx force"; fi
-              if [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then m="$m ndx"; fi ;;
-          esac
+              if [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then m="$m ndx"; fi
+            fi
+          fi
           echo "Istanbul $t -> '$m'"; echo "m=$m" >> "$GITHUB_OUTPUT"
       - name: Compute heatmap
         if: steps.pick.outputs.m != '' && steps.pick.outputs.m != ' '
