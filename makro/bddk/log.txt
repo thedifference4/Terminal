@@ -1,0 +1,63 @@
+bdmk fk: tables [(1, 'Bilanço'), (2, 'Kâr Zarar'), (3, 'Sektörel Dağılım-Finansal Kiralama'), (6, 'Finansal Varlıklar'), (7, 'Rasyolar'), (8, 'Diğer Bilgiler'), (9, 'Kiralama Alacakları - Taraf İtibariyle')] from 2008
+bdmk fa: tables [(1, 'Bilanço'), (2, 'Kâr Zarar'), (4, 'Sektörel Dağılım-Faktoring'), (5, 'Sektörel Dağılım-Faktoring(Ciro)'), (7, 'Rasyolar'), (8, 'Diğer Bilgiler'), (10, 'Faktoring Alacakları - Taraf İtibariyle')] from 2008
+bdmk fs: tables [(1, 'Bilanço'), (2, 'Kâr Zarar'), (7, 'Rasyolar'), (8, 'Diğer Bilgiler'), (11, 'Finansman Kredileri - Taraf İtibariyle'), (12, 'Tüketici Kredileri')] from 2008
+bdmk vys: tables [(14, 'Bilanço'), (15, 'Kar/Zarar'), (16, 'Bilanço Dışı İşlemler'), (17, 'Diğer Bilgiler')] from 2020
+161 jobs, budget 2520s, 12 workers
+monthly t7 TL: 2 months
+monthly t4 TL: 2 months
+monthly t9 TL: 2 months
+monthly t3 TL: 2 months
+monthly t8 TL: 2 months
+monthly t2 TL: 2 months
+monthly t1 TL: 2 months
+monthly t16 TL: 2 months
+monthly t12 TL: 2 months
+monthly t17 TL: 2 months
+monthly t14 TL: 2 months
+monthly t1 USD: 2 months
+monthly t15 TL: 2 months
+monthly t13 TL: 2 months
+monthly t10 TL: 2 months
+monthly t5 TL: 2 months
+monthly t6 TL: 2 months
+finturk t1: 1 quarters
+monthly t11 TL: 2 months
+finturk t2: 1 quarters
+finturk t3: 1 quarters
+finturk t4: 1 quarters
+finturk t5: 1 quarters
+finturk t6: 1 quarters
+bdmk fk t1: 2 months
+bdmk fk t2: 5 months
+bdmk fk t3: 8 months
+checkpoint: 12 files, {'req': 815, 'err': 56}
+finturk t7: 1 quarters
+daily: 36 items, dates ['2026-11-18', '2026-11-19', '2026-11-20', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26']
+checkpoint: 12 files, {'req': 1552, 'err': 63}
+bdmk fk t6: 81 months
+checkpoint: 13 files, {'req': 2296, 'err': 64}
+bdmk fk t7: 137 months
+bdmk fk t8: 93 months
+checkpoint: 13 files, {'req': 3021, 'err': 64}
+bdmk fk t9: 93 months
+checkpoint: 12 files, {'req': 3711, 'err': 65}
+bdmk fa t2: 137 months
+bdmk fa t1: 137 months
+checkpoint: 14 files, {'req': 4397, 'err': 65}
+checkpoint: 12 files, {'req': 5098, 'err': 65}
+bdmk fa t4: 137 months
+bdmk fa t7: 137 months
+checkpoint: 14 files, {'req': 5835, 'err': 65}
+bdmk fa t5: 130 months
+bdmk fa t8: 93 months
+weekly p10001 t291: 356 weeks, 38 left
+weekly p10001 t289: 367 weeks, 84 left
+bdmk fa t10: 44 months
+weekly p10001 t290: 376 weeks, 47 left
+weekly p10001 t293: 359 weeks, 88 left
+weekly p10001 t295: 344 weeks, 134 left
+weekly p10001 t292: 359 weeks, 130 left
+weekly p10001 t297: 374 weeks, 86 left
+weekly p10001 t294: 385 weeks, 98 left
+weekly p10001 t296: 340 weeks, 131 left
+done: 10 files written, {'req': 5958, 'err': 65}, 2467s

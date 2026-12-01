@@ -1,0 +1,64 @@
+# TCMB·EVDS section (makro/, copied from efeust96-star/tl-terminal): weekday EVDS refresh -> makro/data, data45 -> makro/index.html.
+# Daily 10:47 Istanbul (07:47 UTC). Secret EVDS_API_KEY. No model involved. Manual: Actions › Run workflow.
+name: Makro EVDS (TCMB section)
+
+on:
+  schedule:
+    - cron: '47 7 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/makro-evds.yml', 'makro/scripts/update.py', 'makro/meta/request.txt', 'makro/data45/groups.tsv']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: makro-evds
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: makro
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Series metadata (only when meta/request.txt exists)
+        env:
+          EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+        run: python3 scripts/update.py meta
+      - name: Fetch recent windows from EVDS
+        env:
+          EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+        run: python3 scripts/update.py fetch
+      - name: Whole datagroups for page 4 (data45)
+        continue-on-error: true
+        env:
+          EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+        run: python3 scripts/update.py groups
+      - name: Merge and build
+        run: |
+          python3 scripts/update.py merge
+          python3 build.py
+      - name: Commit and push
+        if: always()
+        run: |
+          git config user.name "makro-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf data/delta
+          git add -A data index.html meta data45
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -q -m "Makro EVDS refresh $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase -X theirs origin main || { git rebase --abort; exit 1; }
+            python3 build.py || true
+            git add index.html
+            git diff --cached --quiet || git commit -q -m "Rebuild makro/index.html"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1

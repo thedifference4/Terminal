@@ -1,0 +1,54 @@
+# BDDK section (makro/bddk, copied from efeust96-star/tl-terminal): banking bulletins fetched on GitHub's runners.
+# Daily 11:23 Istanbul (08:23 UTC). While the history is still backfilling each run adds up to ~40 minutes of it;
+# once complete a run only adds new periods (usually no commit). No model involved. Manual: Actions › Run workflow.
+name: Makro BDDK (BDDK section)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 8 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/makro-bddk.yml', 'makro/scripts/bddk.py']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: makro-bddk
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: makro
+
+jobs:
+  bddk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch
+        continue-on-error: true
+        env:
+          BDDK_BUDGET: '2520'
+        run: python3 scripts/bddk.py
+      - name: Commit and push
+        if: always()
+        run: |
+          git config user.name "makro-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # only this workflow writes makro/bddk, so this run's copy wins: move onto the newest main and put it back
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/bddk && cp -a bddk /tmp/bddk
+            git fetch -q origin main && git reset -q --hard origin/main
+            rm -rf bddk && cp -a /tmp/bddk bddk
+            git add -A bddk
+            if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+            git commit -q -m "Makro BDDK data $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1

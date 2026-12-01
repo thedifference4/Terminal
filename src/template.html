@@ -208,6 +208,8 @@ p.soon { color: var(--mu); margin: 2px 0 6px; }
 ul.soon { margin: 0 0 4px 16px; padding: 0; color: var(--tx); line-height: 1.7; }
 ul.soon li::marker { color: var(--am); }
 .lnk { background:none; border:0; color:#ffa028; cursor:pointer; padding:0 3px 0 0; font:inherit; }
+.mk-tab .k { background:#3cc8f0; }
+.mk-frame { display:block; width:100%; height:calc(100vh - 175px); min-height:640px; border:0; background:#000; }
 </style>
 
 <div class="bt">
@@ -235,6 +237,8 @@ ul.soon li::marker { color: var(--am); }
     <button role="tab" data-tab="ship" class="sh-tab"><span class="k">T</span>SHIPPING</button>
     <button role="tab" data-tab="heat" class="ht-tab"><span class="k">H</span>ISI HARİTASI</button>
     <button role="tab" data-tab="news" class="nw-tab"><span class="k">N</span>HABER</button>
+    <button role="tab" data-tab="evds" class="mk-tab"><span class="k">E</span>TCMB·EVDS</button>
+    <button role="tab" data-tab="bddk" class="mk-tab"><span class="k">B</span>BDDK</button>
     <button role="tab" data-tab="kaan" class="kn-tab"><span class="k">K</span>KAAN</button>
     <button class="mon" type="button" aria-pressed="false" title="Rotates through the tabs every 15 seconds">▶ MONITOR<i></i></button>
   </nav>
@@ -1054,6 +1058,14 @@ ul.soon li::marker { color: var(--am); }
 <p class="note" style="margin-top:4px">Gündem: AA, NTV, TRT Haber ve BBC Türkçe RSS akışları (son 48 saat, her kategoride en fazla 6 başlık); Süper Lig puan durumu TFF sitesinden (yedek: ESPN). İkisi de GitHub Actions ile hafta içi 09:20–19:20 arası her saat ve 22:20'de yenilenir. KAP sekmesindeki derleme haber sitelerinden elle hazırlanır; şirket bazında canlı bildirimler KAPS'tadır.</p>
   </section>
 
+  <section class="page" id="evds" hidden>
+<iframe class="mk-frame" data-src="makro/index.html#tcmb" title="TCMB·EVDS" loading="lazy"></iframe>
+<p class="note">TCMB · EVDS: likidite ve rezerv, büyüme · istihdam · maliye, ödemeler dengesi, parasal ve finansal, reel sektör (5 sayfa). EVDS verisi GitHub Actions ile her iş günü 10:47'de yenilenir. Bölüm efeust96-star/tl-terminal çalışmasından aktarıldı ve bu repoda <code>makro/</code> klasöründe kendi başına çalışır; üst çubuktaki Ana Sayfa · TCMB-EVDS · BDDK düğmeleri ve 1–9 / [ ] tuşları çerçevenin içinde geçerlidir. <a class="hi" href="makro/index.html#tcmb" target="_blank" rel="noopener">Tam ekran aç →</a></p>
+  </section>
+  <section class="page" id="bddk" hidden>
+<iframe class="mk-frame" data-src="makro/index.html#bm" title="BDDK" loading="lazy"></iframe>
+<p class="note">BDDK: aylık, haftalık ve günlük banka bültenleri, FinTürk iller, banka dışı finans (BDMK), kredi kartları. Bültenler GitHub Actions ile her gün 11:23'te BDDK'dan çekilir. Bölüm efeust96-star/tl-terminal çalışmasından aktarıldı ve bu repoda <code>makro/</code> klasöründe kendi başına çalışır; üst çubuktaki Ana Sayfa · TCMB-EVDS · BDDK düğmeleri ve 1–9 / [ ] tuşları çerçevenin içinde geçerlidir. <a class="hi" href="makro/index.html#bm" target="_blank" rel="noopener">Tam ekran aç →</a></p>
+  </section>
   <section class="page" id="kaan" hidden>
 <div class="kn-banner" aria-label="Cimbom Galatasaray"><div class="kn-stripe"></div><div class="kn-title"><span class="blink kn-dot">●</span> CİMBOM · GALATASARAY <span class="kn-sub">KAAN TERMINAL · Sarı-Kırmızı Stratejik Araştırma · GSRAY kapsama başlatıldı: <b>GÜÇLÜ AL</b> · FENER: <b>SAT</b></span></div><div class="kn-stripe"></div></div>
 <div class="kv" style="margin-top:4px">
