@@ -24,8 +24,7 @@ UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
       'Accept-Language': 'tr-TR,tr;q=0.9'}
 PER = 6
 FEEDS = {
-    'Politika': [('AA', 'https://www.aa.com.tr/tr/rss/default?cat=politika'), ('NTV', 'https://www.ntv.com.tr/turkiye.rss'),
-                 ('TRT Haber', 'https://www.trthaber.com/xml_mobile.php?tur=xml_genel&kategori=gundem&adet=30&selectEx=yorumSay,okunmaadedi,anasayfamanset,kategorimanset')],
+    'Politika': [('AA', 'https://www.aa.com.tr/tr/rss/default?cat=politika'), ('NTV', 'https://www.ntv.com.tr/turkiye.rss')],
     'Ekonomi': [('AA', 'https://www.aa.com.tr/tr/rss/default?cat=ekonomi'), ('NTV', 'https://www.ntv.com.tr/ekonomi.rss'),
                 ('TRT Haber', 'https://www.trthaber.com/xml_mobile.php?tur=xml_genel&kategori=ekonomi&adet=30&selectEx=yorumSay,okunmaadedi,anasayfamanset,kategorimanset')],
     'Dünya': [('AA', 'https://www.aa.com.tr/tr/rss/default?cat=dunya'), ('BBC Türkçe', 'https://feeds.bbci.co.uk/turkce/rss.xml'), ('NTV', 'https://www.ntv.com.tr/dunya.rss')],
@@ -87,25 +86,32 @@ def norm(t):
 
 def gundem():
     rows, seen, stats = [], set(), []
-    cutoff = NOW - dt.timedelta(hours=48)
+    cache = {}
     for cat, srcs in FEEDS.items():
         got = []
-        for name, url in srcs:
-            try:
-                items = feed(url)
-                stats.append(f'{cat}/{name} {len(items)}')
-            except Exception as e:  # noqa: BLE001
-                stats.append(f'{cat}/{name} HATA {str(e)[:60]}')
-                continue
-            for d, t, l in items:
-                if d is not None and d < cutoff:
-                    continue
-                k = norm(t)
-                if k in seen:
-                    continue
-                seen.add(k)
-                got.append((d or NOW, t, name, l))
-            if len(got) >= PER * 2:
+        for hours in (48, 96):  # widen the window only when the category is thin
+            cutoff = NOW - dt.timedelta(hours=hours)
+            for name, url in srcs:  # sources in priority order; the next one only fills the gap
+                if len(got) >= PER:
+                    break
+                if url not in cache:
+                    try:
+                        cache[url] = feed(url)
+                        stats.append(f'{cat}/{name} {len(cache[url])}')
+                    except Exception as e:  # noqa: BLE001
+                        cache[url] = []
+                        stats.append(f'{cat}/{name} HATA {str(e)[:60]}')
+                for d, t, l in sorted(cache[url], key=lambda x: x[0] or NOW, reverse=True):
+                    if len(got) >= PER:
+                        break
+                    if d is not None and d < cutoff:
+                        continue
+                    k = norm(t)
+                    if k in seen:
+                        continue
+                    seen.add(k)
+                    got.append((d or NOW, t, name, l))
+            if len(got) >= PER:
                 break
         got.sort(key=lambda x: x[0], reverse=True)
         rows += [(d.strftime('%Y-%m-%d'), cat, t.replace('\t', ' '), n, l) for d, t, n, l in got[:PER]]
@@ -128,26 +134,56 @@ TEAM = {'Fenerbahce': 'Fenerbahçe', 'Besiktas': 'Beşiktaş', 'Basaksehir': 'Ba
         'Amed Sportif': 'Amedspor', 'Amedspor': 'Amedspor', 'Erzurumspor': 'Erzurumspor', 'Bodrum FK': 'Bodrum FK', 'Sivasspor': 'Sivasspor'}
 
 
+CLUBS = [('GALATASARAY', 'Galatasaray'), ('FENERBAH', 'Fenerbahçe'), ('BEŞİKTAŞ', 'Beşiktaş'), ('BESIKTAS', 'Beşiktaş'), ('TRABZONSPOR', 'Trabzonspor'),
+         ('BAŞAKŞEHİR', 'Başakşehir FK'), ('BASAKSEHIR', 'Başakşehir FK'), ('AMED', 'Amedspor'), ('KASIMPAŞA', 'Kasımpaşa'), ('KASIMPASA', 'Kasımpaşa'),
+         ('KOCAELİ', 'Kocaelispor'), ('KOCAELI', 'Kocaelispor'), ('RİZESPOR', 'Rizespor'), ('RIZESPOR', 'Rizespor'), ('GÖZTEPE', 'Göztepe'), ('GOZTEPE', 'Göztepe'),
+         ('SAMSUNSPOR', 'Samsunspor'), ('KONYASPOR', 'Konyaspor'), ('ALANYASPOR', 'Alanyaspor'), ('ANTALYASPOR', 'Antalyaspor'), ('KAYSERİSPOR', 'Kayserispor'),
+         ('KAYSERISPOR', 'Kayserispor'), ('GAZİANTEP', 'Gaziantep FK'), ('GAZIANTEP', 'Gaziantep FK'), ('EYÜPSPOR', 'Eyüpspor'), ('EYUPSPOR', 'Eyüpspor'),
+         ('GENÇLERBİRLİĞİ', 'Gençlerbirliği'), ('GENCLERBIRLIGI', 'Gençlerbirliği'), ('KARAGÜMRÜK', 'Karagümrük'), ('KARAGUMRUK', 'Karagümrük'),
+         ('SİVASSPOR', 'Sivasspor'), ('SIVASSPOR', 'Sivasspor'), ('BODRUM', 'Bodrum FK'), ('ERZURUM', 'Erzurumspor'), ('HATAYSPOR', 'Hatayspor'), ('ADANA', 'Adana Demirspor')]
+
+
+def tr_upper(t):
+    return t.replace('i', 'İ').replace('ı', 'I').upper()
+
+
+def tr_title(t):
+    w = t.replace('I', 'ı').replace('İ', 'i').lower().split()
+    return ' '.join(x[:1].replace('i', 'İ').replace('ı', 'I').upper() + x[1:] for x in w)
+
+
+def club(name):
+    u = tr_upper(name)
+    for k, v in CLUBS:
+        if k in u:
+            return v
+    return tr_title(re.sub(r'\s*A\.?\s*Ş\.?$', '', name).strip())
+
+
 def tff():
     r = requests.get('https://www.tff.org/default.aspx?pageID=198', headers=UA, timeout=30)
     r.raise_for_status()
     from bs4 import BeautifulSoup
     soup = BeautifulSoup(r.text, 'html.parser')
-    rows = []
-    for tr in soup.find_all('tr'):
-        tds = [td.get_text(' ', strip=True) for td in tr.find_all('td')]
-        if len(tds) < 9:
-            continue
-        m = re.match(r'^(\d{1,2})\.?\s*(.+)$', tds[0])
-        if not m:
-            continue
-        team = re.sub(r'\s*A\.?Ş\.?$', '', m.group(2)).strip()
-        try:
-            played, pts = int(tds[1]), int(tds[-1])
-        except ValueError:
-            continue
-        rows.append((int(m.group(1)), team.title() if team.isupper() else team, played, pts))
-    return rows
+    best = []
+    for tb in soup.find_all('table'):
+        rows = []
+        for tr in tb.find_all('tr', recursive=False) or tb.find_all('tr'):
+            tds = [td.get_text(' ', strip=True) for td in tr.find_all('td', recursive=False)]
+            if len(tds) < 9:
+                continue
+            m = re.match(r'^(\d{1,2})\.?\s*(.+)$', tds[0])
+            if not m or m.group(2).lower().startswith('devre'):
+                continue
+            try:
+                played, pts = int(tds[1]), int(tds[-1])
+            except ValueError:
+                continue
+            rows.append((int(m.group(1)), club(m.group(2)), played, pts))
+        ranks = [r[0] for r in rows]
+        if len(rows) >= 10 and ranks[:10] == list(range(1, 11)) and len(rows) > len(best):
+            best = rows
+    return best
 
 
 def espn():
@@ -162,7 +198,7 @@ def espn():
         st = {s.get('name') or s.get('type'): s.get('value') for s in e.get('stats', [])}
         name = (e.get('team') or {}).get('shortDisplayName') or (e.get('team') or {}).get('displayName', '')
         rank = st.get('rank')
-        rows.append((int(rank) if rank else 0, TEAM.get(name, name), int(st.get('gamesPlayed') or 0), int(st.get('points') or 0)))
+        rows.append((int(rank) if rank else 0, club(TEAM.get(name, name)), int(st.get('gamesPlayed') or 0), int(st.get('points') or 0)))
     rows.sort(key=lambda x: (x[0] or 99, -x[3]))
     return rows
 
