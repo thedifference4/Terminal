@@ -1,5 +1,5 @@
 name: KAP and VIOP feeds
-# KAP company disclosures (scripts/kap.py) and VİOP USD/TRY-EUR/TRY futures curve (scripts/fxfwd.py).
+# Live quotes (scripts/quotes.py, UPDATE.md §1), KAP company disclosures (scripts/kap.py) and VİOP USD/TRY-EUR/TRY futures curve (scripts/fxfwd.py).
 # Weekdays hourly 09:20-19:20 Istanbul (06:20-16:20 UTC) plus 22:20 for evening KAP disclosures. Manual: Actions › Run workflow.
 on:
   schedule:
@@ -26,15 +26,17 @@ jobs:
         run: python3 scripts/kap.py || echo "kap.py failed"
       - name: VIOP forwards
         run: python3 scripts/fxfwd.py || echo "fxfwd.py failed"
+      - name: Live quotes
+        run: python3 scripts/quotes.py || echo "quotes.py failed"
       - name: Build page
         run: python3 build.py
       - name: Commit and push
         run: |
           git config user.name "feeds-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/kap_api.txt data/kap_cal.txt data/fx_fwd.txt data/fx_fwd_hist.txt data/fx_path.txt index.html 2>/dev/null || true
+          git add data/*.txt data/kap_api.txt data/kap_cal.txt data/fx_fwd.txt data/fx_fwd_hist.txt data/fx_path.txt index.html 2>/dev/null || true
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "KAP + VIOP feeds $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          git commit -m "Feeds + quotes $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
           for i in 1 2 3; do
             git pull --rebase -X theirs origin main || { git rebase --abort; exit 1; }
             python3 build.py
