@@ -1,7 +1,10 @@
 ## metadata
-source: scripts/heatmap.py
-updated: 2000-01-01 00:00 Istanbul
+source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
+universe: Nasdaq-100 dışı ABD · hacimle öne çıkanlar
+updated: 2026-12-01 21:19 Istanbul
 ## data
 ```tsv
-symbol	name
+symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover
+PCVX	Vaxcyte, Inc.	49.385	-24.0698	-13.2074	-20.3853	34.2703	-1.1629	-0.5977	-0.5652	61.8823	62.2441	57.942	44.4082	55.9779	-220.9094	19.2825	20.4536	39.882	-12.225	-1	-0.2012	-98.0672	7.3306	-45.5813	8.394	-1	65.15	37.7664		-1	-1	-1	-1	0	-1	-1	0	0	0	-1	-1	0	-1	-0.8571	-0.4286	-0.6429	yatay	495877040
+RBRK	Rubrik, Inc.	98.985	-15.2017	-12.919	-20.2698	40.5237	-2.0468	-1.7977	-0.249	109.7972	116.0031	82.0155	45.2907	50.4027	-173.8575	14.0538	25.0781	36.5991	-7.045	-1	-0.0471	-95.6008	3.3439	-29.256	8.8944	-1	123.65	52.3506		-1	-1	1	-1	0	-1	-1	0	0	0	-1	-1	0	-1	-0.5714	-0.4286	-0.5	yatay	1012009976
 ```
