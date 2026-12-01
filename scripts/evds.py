@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""EVDS tablolarını (UPDATE.md bölüm 3) TCMB EVDS API'sinden yeniler ve dosyaya birleştirir.
+
+`| Tarih | ...` başlıklı her data/*.txt dosyasındaki sütunlar seri kodudur (`_` -> `.`). Yalnız son dönem
+istenir; aynı tarihli satırın dolu hücreleri güncellenir, yeni tarihler sona eklenir, `Bugünün tarihi:` ve
+`(N satır.)` satırları yenilenir. Hata veren dosyaya dokunulmaz. Anahtar: EVDS_API_KEY ortam değişkeni.
+"""
+import datetime as dt, glob, os, re, sys, time
+import requests
+
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
+KEY = os.environ.get('EVDS_API_KEY', '').strip()
+BASES = ['https://evds3.tcmb.gov.tr/igmevdsms-dis/', 'https://evds2.tcmb.gov.tr/service/evds/']
+
+
+def fmt(v):
+    if v is None or str(v).strip() in ('', 'null', 'None'): return ''
+    try: f = float(v)
+    except ValueError: return str(v)
+    s = repr(f)
+    return ('%.6f' % f).rstrip('0').rstrip('.') if 'e' in s else s
+
+
+def lookback(dates):
+    d = next((x for x in reversed(dates) if x), '')
+    if re.fullmatch(r'\d\d-\d\d-\d{4}', d): return 25
+    if re.fullmatch(r'\d{4}-\d{1,2}', d): return 130
+    if 'Q' in d: return 400
+    return 1100
+
+
+def fetch(codes, start, end):
+    q = f"series={'-'.join(codes)}&startDate={start}&endDate={end}&type=json"
+    err = None
+    for b in BASES:
+        try:
+            r = requests.get(b + q, headers={'key': KEY}, timeout=60)
+            if r.ok and r.text.lstrip().startswith('{'): return r.json().get('items') or []
+            err = f'{r.status_code} {r.text[:120]!r}'
+        except Exception as e:
+            err = e
+    raise RuntimeError(err)
+
+
+def update(p):
+    lines = open(p, encoding='utf-8').read().split('\n')
+    hi = next(i for i, l in enumerate(lines) if l.startswith('| Tarih |'))
+    cols = [c.strip() for c in lines[hi].strip('|').split('|')]
+    ri, rows = hi + 2, {}
+    order = []
+    while ri < len(lines) and lines[ri].startswith('|'):
+        cells = [c.strip() for c in lines[ri].strip('|').split('|')]
+        cells += [''] * (len(cols) - len(cells)); rows[cells[0]] = cells; order.append(cells[0]); ri += 1
+    codes = [c.replace('_', '.') for c in cols[1:] if c != 'YEARWEEK']
+    today = dt.date.today()
+    start = (today - dt.timedelta(days=lookback(order))).strftime('%d-%m-%Y')
+    items = fetch(codes, start, today.strftime('%d-%m-%Y'))
+    changed = 0
+    for it in items:
+        t = it.get('Tarih')
+        if not t: continue
+        new = [t] + [fmt(it.get(c)) for c in cols[1:]]
+        if t in rows:
+            old = rows[t]; merged = [n if n else o for n, o in zip(new, old)]
+            if merged != old: rows[t] = merged; changed += 1
+        elif any(new[1:]):
+            rows[t] = new; order.append(t); changed += 1
+    if not changed: return 0
+    body = ['| ' + ' | '.join(rows[t]) + ' |' for t in order]
+    out = lines[:hi + 2] + body + lines[ri:]
+    out = [f"Bugünün tarihi: {today.strftime('%d-%m-%Y')}" if l.startswith('Bugünün tarihi:') else l for l in out]
+    out = [f'({len(body)} satır.)' if re.fullmatch(r'\(\d+ satır\.\)', l) else l for l in out]
+    open(p, 'w', encoding='utf-8').write('\n'.join(out))
+    return changed
+
+
+def main():
+    if not KEY: sys.exit('EVDS_API_KEY tanımlı değil; atlandı')
+    only = set(sys.argv[1:])
+    for p in sorted(glob.glob(os.path.join(D, '*.txt'))):
+        f = os.path.basename(p)[:-4]
+        if only and f not in only: continue
+        if '| Tarih |' not in open(p, encoding='utf-8').read(): continue
+        try: print(f, 'güncellenen satır:', update(p))
+        except Exception as e: print(f, 'HATA', str(e)[:200])
+        time.sleep(0.5)
+
+
+if __name__ == '__main__':
+    main()

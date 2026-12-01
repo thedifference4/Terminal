@@ -68,6 +68,7 @@ Dosyadaki `market:` ve `symbols:` satırları çağrının kendisidir. Çıktıy
 - `news`, `wgb`, `cds`, `ratings`, `tr_ratings`: web kaynaklı elle derlenmiş dosyalar; güncelleme turunda dokunma.
 
 ## 3. EVDS MCP (`get_series_data`, full_data=true)
+**Otomatik:** GitHub Actions (`daily.yml` → `scripts/evds.py`, secret `EVDS_API_KEY`) `| Tarih |` tablolu tüm dosyaları hafta içi 10:05 ve 16:05'te birleştirerek yeniler. Elle güncelleme yalnız script bir dosyada hata verirse.
 Dosyadaki `| Tarih | ...` başlığı seri listesidir. Sütun adlarında `_` → `.` yapıp kodları `-` ile birleştirerek tek çağrıda iste (ör. `TP.BISTTLREF.ORAN-TP.APIFON4-TP.AOFOBAP`). `YEARWEEK` bir seri değildir, istekten çıkar. Kod hata verirse `data/bills_codes.txt` / `data/bond_codes.txt` içindeki gerçek kodları ya da `list_series` aramasını kullan.
 Yalnızca son günleri iste (günlük: son 5 gün, haftalık: son 3 hafta, aylık: son 3 ay) ve **dosyaya birleştir**: aynı tarihli satırı değiştir, yeni tarihleri sona ekle, `Bugünün tarihi:` ve `(N satır.)` satırlarını güncelle. Boş hücreli (henüz yayımlanmamış) satırları, dolu hali gelince değiştir.
 
@@ -122,6 +123,7 @@ Bu iki dosyayı artık **GitHub Actions (`Heatmap technicals`, `.github/workflow
 - Endeks bileşimi değişirse (BIST 100 dönem değişimi, Nasdaq-100 yıllık yeniden dengeleme) evren listesi dosyadaki `symbol name` sütunlarından okunur: yeni kodu ekleyip çıkanı silmek yeterli.
 
 ## 6b. Fon kategorileri (FUNDS › FCAT): `fc_hisse, fc_degisken, fc_katilim, fc_sepet, fc_serbest, fc_bes`
+**Otomatik:** `fq*`, `fmm`, `fdebt`, `fc_*` dosyalarını `daily.yml` → `scripts/funds.py` (borsapy) hafta içi 10:05 ve 16:05'te yeniler.
 `screen_funds` limit=12 (varsayılan sıralama return_1y): category = `Hisse Senedi`, `Değişken`, `Katılım`, `Fon Sepeti`, `Serbest` (fund_type YAT); `fc_bes` için fund_type=EMK, kategori yok. Çıktıyı olduğu gibi yaz (`fmm.txt` biçimi). TEFAS fiyatları günde bir kez yayımlanır: aynı gün ikinci turda (11:00) yeniden çekmeye gerek yok, ancak sabah turunda veri hâlâ önceki günü gösteriyorsa 11:00'de yenile.
 
 
