@@ -25,7 +25,8 @@ jobs:
         env:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
         run: python3 scripts/evds.py || echo "evds.py failed"
-      # TEFAS (scripts/funds.py) kapalı: borsapy screen_funds kategori/fon büyüklüğü döndürmüyor; fonlar sabah Claude turunda.
+      - name: TEFAS
+        run: python3 scripts/tefas.py || echo "tefas.py failed"
       - name: Build page
         run: python3 build.py
       - name: Commit and push
