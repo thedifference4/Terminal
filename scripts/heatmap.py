@@ -46,8 +46,13 @@ def fetch_components(fname):
     r = requests.get('https://en.wikipedia.org/wiki/Nasdaq-100', headers={'User-Agent': 'Mozilla/5.0 (terminal heatmap; github actions)'}, timeout=30)
     r.raise_for_status()
     best = []
-    for tb in BeautifulSoup(r.text, 'html.parser').find_all('table', class_='wikitable'):
-        hdr = [th.get_text(' ', strip=True).lower() for th in tb.find('tr').find_all(['th', 'td'])]
+    tables = BeautifulSoup(r.text, 'html.parser').find_all('table')
+    print('  wikipedia tables:', len(tables), [[th.get_text(' ', strip=True)[:12] for th in t.find_all('th')[:4]] for t in tables[:8]])
+    for tb in tables:
+        first = tb.find('tr')
+        if first is None:
+            continue
+        hdr = [th.get_text(' ', strip=True).lower() for th in first.find_all(['th', 'td'])]
         if not any('ticker' in x or 'symbol' in x for x in hdr):
             continue
         ti = next(i for i, x in enumerate(hdr) if 'ticker' in x or 'symbol' in x)
@@ -87,7 +92,11 @@ def universe_list(fname):
             print(fname, 'component list too short:', len(comp))
         except Exception as e:  # noqa: BLE001
             print(fname, 'components failed:', str(e)[:120])
-    return cached or universe(fname)
+    if not cached:  # keep today's file symbols as the universe so a failed download cannot shrink it
+        cached = universe(fname)
+        if cached:
+            up.write_text('updated: \n' + 'symbol\tname\n' + ''.join(f'{a}\t{b}\n' for a, b in cached), encoding='utf-8')
+    return cached
 
 
 def universe(fname):
