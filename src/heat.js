@@ -4,7 +4,8 @@
 (function () {
   const P = window.TTparse;
   const opt = (f) => (a) => (typeof a.answer === 'string' && !a.answer.trim()) ? [] : f(a);
-  ['heat_bist', 'heat_ndx'].forEach((id) => dash.loader(id, { description: '', fn: opt(P.tsv) }));
+  const SETS = [['heat_bist', 'hb'], ['heat_ndx', 'hn'], ['heat_bistx', 'hx'], ['heat_usx', 'hu']];
+  SETS.forEach(([id]) => dash.loader(id, { description: '', fn: opt(P.tsv) }));
   const isN = (v) => typeof v === 'number' && isFinite(v);
   const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
@@ -29,11 +30,10 @@
     });
   };
   const meta = (id) => { const t = (window.TT_RAW && window.TT_RAW[id]) || ''; const m = /updated:\s*(.*)/.exec(t); return m ? m[1] : ''; };
-  const state = { heat_bist: { sort: 'score', filter: '', color: 'score' }, heat_ndx: { sort: 'score', filter: '', color: 'score' } };
+  const state = {}; SETS.forEach(([id]) => { state[id] = { sort: id.endsWith('x') ? 'relvol' : 'score', filter: '', color: 'score' }; });
   const CHG_COLOR = (v) => !isN(v) ? '#2a2a2a' : v >= 3 ? '#0f8a3c' : v >= 1 ? '#16723a' : v > 0 ? '#22543a' : v > -1 ? '#5c2a2a' : v > -3 ? '#8a2626' : '#c42020';
 
-  ['heat_bist', 'heat_ndx'].forEach((id) => {
-    const k = id === 'heat_bist' ? 'hb' : 'hn';
+  SETS.forEach(([id, k]) => {
     const kv = (name, fn) => dash.draw(name, (el) => { const r = prep(id); el.textContent = r.length ? fn(r) : '—'; });
     const cnt = (r, f) => r.filter(f).length;
     kv(k + '-k-n', (r) => String(r.length));
@@ -76,7 +76,7 @@
           '\nDerece ' + N(x.score, 2) + ' (' + LABEL(x.score) + ')' + (x.full ? ' · trend ' + N(x.ma_rating, 2) + ' / osilatör ' + N(x.osc_rating, 2) : '') +
           '\nRSI ' + N(x.rsi, 1) + (x.zone ? ' (' + x.zone + ')' : '') + (isN(x.stoch_k) ? ' · Stok %K ' + N(x.stoch_k, 0) : '') + (isN(x.cci) ? ' · CCI ' + N(x.cci, 0) : '') + (isN(x.adx) ? ' · ADX ' + N(x.adx, 0) : '') + (isN(x.mfi) ? ' · MFI ' + N(x.mfi, 0) : '') +
           (isN(x.ichimoku) ? '\nIchimoku: ' + (x.ichimoku > 0 ? 'bulutun üstünde' : x.ichimoku < 0 ? 'bulutun altında' : 'bulutun içinde') + (isN(x.psar) ? ' · SAR ' + N(x.psar) + (x.price > x.psar ? ' (altta, yükseliş)' : ' (üstte, düşüş)') : '') : '') + (x.cross ? '\n' + (x.cross === 'golden' ? 'Golden cross: SMA50 son 10 günde SMA200\'ü yukarı kesti' : 'Death cross: SMA50 son 10 günde SMA200\'ü aşağı kesti') : '') +
-          '\n20G ' + PC(x.vs20) + ' · 50G ' + PC(x.vs50) + (isN(x.vs200) ? ' · 200G ' + PC(x.vs200) : '') + (isN(x.relvol) ? '\nHacim ' + N(x.relvol, 1) + '× ort. · 52H zirveden ' + PC(x.hi52) + ' · ATR %' + N(x.atrp, 1) : '') + (votes ? '\n' + votes : '');
+          '\n20G ' + PC(x.vs20) + ' · 50G ' + PC(x.vs50) + (isN(x.vs200) ? ' · 200G ' + PC(x.vs200) : '') + (isN(x.turnover) ? '\nCiro ' + N(x.turnover / 1e6, 0) + ' mn ' + (id === 'heat_usx' ? '$' : 'TL') : '') + (isN(x.relvol) ? '\nHacim ' + N(x.relvol, 1) + '× ort. · 52H zirveden ' + PC(x.hi52) + ' · ATR %' + N(x.atrp, 1) : '') + (votes ? '\n' + votes : '');
         const s = document.createElement('b'); s.textContent = x.symbol;
         const v = document.createElement('span'); v.textContent = st.color === 'score' ? (x.full ? LABEL(x.score).replace('Güçlü ', 'G.') : 'RSI ' + N(x.rsi, 0)) : PC(x[st.color]);
         const z = document.createElement('i'); z.textContent = 'RSI ' + N(x.rsi, 0) + (isN(x.chg1d) && st.color === 'score' ? ' · ' + PC(x.chg1d) : '');

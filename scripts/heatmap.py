@@ -31,21 +31,24 @@ COLS = ['symbol', 'name', 'price', 'chg1d', 'chg1w', 'chg1m', 'rsi', 'macd', 'ma
         'ma_rating', 'osc_rating', 'rating', 'trend']
 
 
-UNI = {'heat_bist.txt': 'uni_bist.txt', 'heat_ndx.txt': 'uni_ndx.txt'}
+UNI = {'heat_bist.txt': 'uni_bist.txt', 'heat_ndx.txt': 'uni_ndx.txt', 'heat_bistx.txt': 'uni_bistx.txt', 'heat_usx.txt': 'uni_usx.txt'}
+MIN_UNI = {'heat_bist.txt': 90, 'heat_ndx.txt': 95, 'heat_bistx.txt': 300, 'heat_usx.txt': 300}
 
 
 def fetch_components(fname):
     """Current index members: BIST 100 from borsapy (Borsa İstanbul list), Nasdaq-100 from Wikipedia's component table."""
-    if fname == 'heat_bist.txt':
+    if fname in ('heat_bist.txt', 'heat_bistx.txt'):
         import borsapy as bp
-        comp = bp.Index('XU100').components
+        comp = bp.Index('XU100' if fname == 'heat_bist.txt' else 'XTUMY').components  # XTUMY = BIST Tüm-100
         out = [(str(c.get('symbol', '')).strip().upper(), str(c.get('name') or c.get('symbol') or '').strip()) for c in comp]
         return [(s, n) for s, n in out if re.fullmatch(r'[A-Z0-9]{3,6}', s)]
     import requests
     from bs4 import BeautifulSoup
     ua = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'}
-    for url in ('https://en.wikipedia.org/wiki/List_of_Nasdaq-100_companies', 'https://www.slickcharts.com/nasdaq100',
-                'https://en.wikipedia.org/wiki/Nasdaq-100'):
+    urls = ('https://www.slickcharts.com/nasdaq100', 'https://en.wikipedia.org/wiki/Nasdaq-100')
+    if fname == 'heat_usx.txt':  # S&P 500 members (Nasdaq-100 removed later) plus Yahoo's most-active screens
+        urls = ('https://www.slickcharts.com/sp500',)
+    for url in urls:
         try:
             r = requests.get(url, headers=ua, timeout=30)
             r.raise_for_status()
@@ -69,6 +72,10 @@ def fetch_components(fname):
             if len(rows) > len(best):
                 best = rows
         print('  ', url, len(best))
+        if fname == 'heat_usx.txt':
+            if len(best) >= 400:
+                return best
+            continue
         if len(best) >= 95:
             return best
     return []
@@ -89,8 +96,7 @@ def universe_list(fname):
     if stamp != today or not cached:
         try:
             comp = fetch_components(fname)
-            lo = 90 if fname == 'heat_bist.txt' else 95
-            if len(comp) >= lo:
+            if len(comp) >= MIN_UNI[fname]:
                 names = dict(universe(fname))
                 comp = [(s_, names.get(s_) or n_) for s_, n_ in comp]
                 up.write_text('updated: ' + today + '\n' + 'symbol\tname\n' + ''.join(f'{a}\t{b}\n' for a, b in comp), encoding='utf-8')
@@ -293,11 +299,11 @@ def fmt(v):
     return ('%.4f' % v).rstrip('0').rstrip('.') if abs(v) < 1e6 else '%.0f' % v
 
 
-def write(fname, rows, label):
+def write(fname, rows, label, extra=()):
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime('%Y-%m-%d %H:%M')
     lines = ['## metadata', 'source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)',
-             'universe: ' + label, 'updated: ' + now + ' Istanbul', '## data', '```tsv', '\t'.join(COLS)]
-    lines += ['\t'.join(fmt(r.get(k)) for k in COLS) for r in rows]
+             'universe: ' + label, 'updated: ' + now + ' Istanbul', '## data', '```tsv', '\t'.join(list(COLS) + list(extra))]
+    lines += ['\t'.join(fmt(r.get(k)) for k in list(COLS) + list(extra)) for r in rows]
     lines.append('```')
     (DATA / fname).write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
@@ -324,17 +330,99 @@ def run(fname, suffix, label, download):
     return True
 
 
+SCAN = {  # outside-index volume leaders: relative volume, turnover and price floors, how many to keep
+    'heat_bistx.txt': {'suffix': '.IS', 'label': 'BIST 100 dışı · hacimle öne çıkanlar', 'inside': 'heat_bist.txt', 'relvol': 2.0, 'turnover': 50e6, 'price': 1.0, 'top': 30},
+    'heat_usx.txt': {'suffix': '', 'label': 'Nasdaq-100 dışı ABD · hacimle öne çıkanlar', 'inside': 'heat_ndx.txt', 'relvol': 2.0, 'turnover': 50e6, 'price': 2.0, 'top': 30},
+}
+
+
+def us_movers():
+    """Yahoo's most-active / gainers / losers screens (any US listing), if this yfinance version has them."""
+    out = []
+    try:
+        import yfinance as yf
+        for q in ('most_actives', 'day_gainers', 'day_losers'):
+            try:
+                res = yf.screen(q, count=100)
+                out += [(x['symbol'], x.get('shortName') or x.get('longName') or x['symbol']) for x in res.get('quotes', []) if x.get('symbol')]
+            except Exception as e:  # noqa: BLE001
+                print('  screen', q, str(e)[:80])
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
+def fresh(fname, minutes):
+    p = DATA / fname
+    if not p.exists():
+        return False
+    m = re.search(r'^updated: (\d{4}-\d{2}-\d{2} \d{2}:\d{2})', p.read_text(encoding='utf-8'), re.M)
+    if not m:
+        return False
+    t = dt.datetime.strptime(m.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=dt.timezone(dt.timedelta(hours=3)))
+    return (dt.datetime.now(dt.timezone(dt.timedelta(hours=3))) - t).total_seconds() < minutes * 60
+
+
+def run_scan(fname, download, force=False):
+    cfg = SCAN[fname]
+    if not force and fresh(fname, 50):  # hourly is enough for a scan of ~500 stocks
+        print(fname, 'fresh, skipped'); return True
+    inside = {s_ for s_, _ in universe(cfg['inside'])} | {s_ for s_, _ in universe_list(cfg['inside'])}
+    uni = dict(universe_list(fname))
+    if fname == 'heat_usx.txt':
+        for s_, n_ in us_movers():
+            uni.setdefault(s_, n_)
+    uni = {s_: n_ for s_, n_ in uni.items() if s_ not in inside and re.fullmatch(r'[A-Z0-9.\-]{1,7}', s_)}
+    if not uni:
+        print(fname, 'no universe'); return False
+    tick = {(s_.replace('.', '-') if not cfg['suffix'] else s_) + cfg['suffix']: (s_, n_) for s_, n_ in uni.items()}
+    data = download(list(tick))
+    cand = []
+    for t, (s_, n_) in tick.items():
+        try:
+            df = (data[t] if isinstance(data, dict) else data.xs(t, axis=1, level=0)).dropna(subset=['Close'])
+            if len(df) < 60:
+                continue
+            c, v = df['Close'], df['Volume']
+            px, vol = float(c.iloc[-1]), float(v.iloc[-1])
+            avg = float(v.iloc[-21:-1].mean())
+            if not avg or px < cfg['price']:
+                continue
+            rv, turn = vol / avg, px * vol
+            if rv >= cfg['relvol'] and turn >= cfg['turnover']:
+                cand.append((rv, s_, n_, df, turn))
+        except Exception:  # noqa: BLE001
+            continue
+    cand.sort(key=lambda x: x[0], reverse=True)
+    rows = []
+    for rv, s_, n_, df, turn in cand[:cfg['top']]:
+        o = row(s_, n_, df)
+        if o:
+            o['turnover'] = turn
+            rows.append(o)
+    print(fname, f'{len(tick)} hisse tarandı, {len(cand)} aday, {len(rows)} yazıldı')
+    if len(tick) < 0.5 * len(uni):
+        return False
+    write(fname, rows, cfg['label'], extra=['turnover'])
+    return True
+
+
 def yf_download(tickers):
     import yfinance as yf
     return yf.download(tickers, period='15mo', interval='1d', group_by='ticker', auto_adjust=True, threads=True, progress=False)
 
 
 if __name__ == '__main__':
-    # `heatmap.py bist`, `heatmap.py ndx` or no argument for both
+    # `heatmap.py bist ndx bistx usx [force]`; no argument = bist + ndx
     want = set(a.lower() for a in sys.argv[1:]) or {'bist', 'ndx'}
     oks = []
     if 'bist' in want:
         oks.append(run('heat_bist.txt', '.IS', 'BIST 100', yf_download))
     if 'ndx' in want:
         oks.append(run('heat_ndx.txt', '', 'Nasdaq-100', yf_download))
+    force = 'force' in want
+    if 'bistx' in want:
+        oks.append(run_scan('heat_bistx.txt', yf_download, force))
+    if 'usx' in want:
+        oks.append(run_scan('heat_usx.txt', yf_download, force))
     sys.exit(0 if any(oks) else 1)
