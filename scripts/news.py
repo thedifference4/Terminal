@@ -24,7 +24,9 @@ UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
       'Accept-Language': 'tr-TR,tr;q=0.9'}
 PER = 6
 FEEDS = {
-    'Politika': [('AA', 'https://www.aa.com.tr/tr/rss/default?cat=politika'), ('NTV', 'https://www.ntv.com.tr/turkiye.rss')],
+    'Politika': [('AA', 'https://www.aa.com.tr/tr/rss/default?cat=politika'), ('T24', 'https://t24.com.tr/rss/haber/politika'),
+                 ('Habertürk', 'https://www.haberturk.com/rss/kategori/politika.xml'), ('Cumhuriyet', 'https://www.cumhuriyet.com.tr/rss/siyaset'),
+                 ('NTV', 'https://www.ntv.com.tr/turkiye.rss')],
     'Ekonomi': [('AA', 'https://www.aa.com.tr/tr/rss/default?cat=ekonomi'), ('NTV', 'https://www.ntv.com.tr/ekonomi.rss'),
                 ('TRT Haber', 'https://www.trthaber.com/xml_mobile.php?tur=xml_genel&kategori=ekonomi&adet=30&selectEx=yorumSay,okunmaadedi,anasayfamanset,kategorimanset')],
     'Dünya': [('AA', 'https://www.aa.com.tr/tr/rss/default?cat=dunya'), ('BBC Türkçe', 'https://feeds.bbci.co.uk/turkce/rss.xml'), ('NTV', 'https://www.ntv.com.tr/dunya.rss')],
@@ -97,7 +99,8 @@ def gundem():
                 if url not in cache:
                     try:
                         cache[url] = feed(url)
-                        stats.append(f'{cat}/{name} {len(cache[url])}')
+                        nd = max((x[0] for x in cache[url] if x[0]), default=None)
+                        stats.append(f'{cat}/{name} {len(cache[url])} (en yeni {nd:%d.%m %H:%M})' if nd else f'{cat}/{name} {len(cache[url])}')
                     except Exception as e:  # noqa: BLE001
                         cache[url] = []
                         stats.append(f'{cat}/{name} HATA {str(e)[:60]}')
