@@ -3,90 +3,97 @@ bdmk fa: tables [(1, 'Bilanço'), (2, 'Kâr Zarar'), (4, 'Sektörel Dağılım-F
 bdmk fs: tables [(1, 'Bilanço'), (2, 'Kâr Zarar'), (7, 'Rasyolar'), (8, 'Diğer Bilgiler'), (11, 'Finansman Kredileri - Taraf İtibariyle'), (12, 'Tüketici Kredileri')] from 2008
 bdmk vys: tables [(14, 'Bilanço'), (15, 'Kar/Zarar'), (16, 'Bilanço Dışı İşlemler'), (17, 'Diğer Bilgiler')] from 2020
 161 jobs, budget 2520s, 12 workers
-monthly t7 TL: 2 months
-monthly t3 TL: 2 months
-monthly t8 TL: 2 months
-monthly t2 TL: 2 months
 monthly t9 TL: 2 months
+monthly t3 TL: 2 months
 monthly t4 TL: 2 months
+monthly t8 TL: 2 months
+monthly t7 TL: 2 months
+monthly t2 TL: 2 months
 monthly t1 TL: 2 months
 monthly t12 TL: 2 months
-monthly t17 TL: 2 months
 monthly t16 TL: 2 months
-monthly t1 USD: 2 months
-monthly t14 TL: 2 months
+monthly t17 TL: 2 months
 monthly t15 TL: 2 months
+monthly t1 USD: 2 months
 monthly t13 TL: 2 months
-monthly t10 TL: 2 months
-monthly t5 TL: 2 months
-monthly t6 TL: 2 months
-finturk t1: 1 quarters
-monthly t11 TL: 2 months
+weekly p10001 t289: 2 weeks, 0 left
+weekly p10001 t291: 2 weeks, 0 left
+weekly p10001 t294: 2 weeks, 0 left
+weekly p10001 t290: 2 weeks, 0 left
+weekly p10001 t293: 2 weeks, 0 left
 finturk t2: 1 quarters
+finturk t1: 1 quarters
 finturk t3: 1 quarters
 finturk t4: 1 quarters
 finturk t5: 1 quarters
+weekly p10001 t296: 2 weeks, 0 left
+monthly t10 TL: 2 months
+monthly t5 TL: 2 months
 finturk t6: 1 quarters
 finturk t7: 1 quarters
+weekly p10001 t295: 2 weeks, 0 left
+monthly t14 TL: 2 months
+weekly p10001 t297: 2 weeks, 0 left
 bdmk fk t1: 2 months
-bdmk fk t2: 2 months
 bdmk fk t3: 2 months
-bdmk fk t6: 2 months
 bdmk fk t7: 2 months
+bdmk fk t6: 2 months
+bdmk fk t2: 2 months
 bdmk fk t8: 2 months
 bdmk fk t9: 2 months
 bdmk fa t1: 2 months
 bdmk fa t2: 2 months
-bdmk fa t4: 2 months
 bdmk fa t5: 2 months
+bdmk fa t10: 2 months
+bdmk fs t1: 2 months
+bdmk fs t2: 2 months
+bdmk fs t11: 2 months
+bdmk fs t12: 2 months
+bdmk vys t14: 1 months
+monthly t11 TL: 2 months
+bdmk vys t17: 1 months
+bdmk vys t16: 1 months
+weekly p10001 t292: 2 weeks, 0 left
 bdmk fa t7: 2 months
-weekly p10001 t291: 40 weeks, 0 left
-weekly p10001 t290: 49 weeks, 0 left
-checkpoint: 12 files, {'req': 853, 'err': 5}
-weekly p10001 t293: 90 weeks, 0 left
-checkpoint: 10 files, {'req': 1516, 'err': 20}
-weekly p10001 t297: 88 weeks, 0 left
+bdmk fa t4: 2 months
 bdmk fa t8: 2 months
-weekly p10001 t294: 100 weeks, 0 left
-weekly p10001 t289: 86 weeks, 0 left
-checkpoint: 13 files, {'req': 2002, 'err': 41}
-weekly p10001 t296: 133 weeks, 0 left
+bdmk fs t7: 2 months
+monthly t6 TL: 2 months
+bdmk vys t15: 1 months
+bdmk fs t8: 2 months
+cards VAKIF KATILIM BANKASI A.Ş.: 2 cards (2026 - Ekim)
+cards TÜRKİYE EMLAK KATILIM BANKASI A.Ş.: 1 cards (2026 - Ekim)
+checkpoint: 0 files, {'req': 716, 'err': 10}
+cards HAYAT FİNANS KATILIM BANKASI A.Ş.: 2 cards (2026 - Ekim)
+cards TÜRKİYE FİNANS KATILIM BANKASI A.Ş.: 9 cards (2026 - Ekim)
+cards ENPARA BANK A.Ş.: 2 cards (2026 - Ekim)
+cards DÜNYA KATILIM BANKASI A.Ş.: 4 cards (2026 - Ekim)
+cards T.O.M. KATILIM BANKASI A.Ş.: 5 cards (2026 - Ekim)
+checkpoint: 4 files, {'req': 899, 'err': 13}
+cards ALBARAKA TÜRK KATILIM BANKASI A.Ş.: 13 cards (2026 - Ekim)
 daily: 36 items, dates ['2026-11-18', '2026-11-19', '2026-11-20', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26']
-bdmk fa t10: 51 months
-bdmk fs t1: 137 months
-checkpoint: 13 files, {'req': 2417, 'err': 69}
-bdmk vys t14: 27 months
-bdmk vys t15: 27 months
-weekly p10001 t295: 136 weeks, 0 left
-checkpoint: 11 files, {'req': 2861, 'err': 95}
-bdmk vys t16: 27 months
-weekly p10001 t292: 132 weeks, 0 left
-cards T.C. ZİRAAT BANKASI A.Ş.: 10 cards (2026 - Ekim)
-cards TÜRK EKONOMİ BANKASI A.Ş.: 8 cards (2026 - Ekim)
-cards ŞEKERBANK T.A.Ş.: 4 cards (2026 - Ekim)
-bdmk fs t2: 137 months
-cards CITIBANK A.Ş.: 1 cards (2026 - Ekim)
-bdmk vys t17: 28 months
-cards AKBANK T.A.Ş.: 11 cards (2026 - Ekim)
-checkpoint: 6 files, {'req': 3259, 'err': 106}
-bdmk fs t7: 137 months
-cards FREEDOM BANK A.Ş.: 3 cards (2026 - Ekim)
-cards TÜRKİYE GARANTİ BANKASI A.Ş.: 12 cards (2026 - Ekim)
-cards TÜRKİYE HALK BANKASI A.Ş.: 28 cards (2026 - Ekim)
-bdmk fs t11: 93 months
-cards BURGAN BANK A.Ş.: 2 cards (2026 - Ekim)
-cards FİBABANKA A.Ş.: 10 cards (2026 - Ekim)
-checkpoint: 1 files, {'req': 3564, 'err': 116}
-cards DENİZBANK A.Ş.: 3 cards (2026 - Ekim)
-cards AKTİF YATIRIM BANKASI A.Ş.: 1 cards (2026 - Ekim)
-cards HSBC BANK A.Ş.: 9 cards (2026 - Ekim)
-cards TÜRKİYE VAKIFLAR BANKASI T.A.O.: 25 cards (2026 - Ekim)
-cards KUVEYT TÜRK KATILIM BANKASI A.Ş.: 2 cards (2026 - Ekim)
-cards ICBC TURKEY BANK A.Ş.: 13 cards (2026 - Ekim)
-cards YAPI VE KREDİ BANKASI A.Ş.: 21 cards (2026 - Ekim)
-bdmk fs t12: 93 months
-cards TÜRK TİCARET BANKASI A.Ş.: 2 cards (2026 - Ekim)
-checkpoint: 0 files, {'req': 3743, 'err': 122}
-cards ALTERNATİFBANK A.Ş.: 11 cards (2026 - Ekim)
-bdmk fs t8: 93 months
-done: 0 files written, {'req': 3758, 'err': 124}, 2487s
+cards ZİRAAT KATILIM BANKASI A.Ş.: 10 cards (2026 - Ekim)
+checkpoint: 7 files, {'req': 1276, 'err': 21}
+cards QNB BANK A.Ş.: 29 cards (2026 - Ekim)
+cards ODEA BANK A.Ş.: 22 cards (2026 - Ekim)
+cards ING BANK A.Ş.: 30 cards (2026 - Ekim)
+checkpoint: 10 files, {'req': 1735, 'err': 29}
+checkpoint: 10 files, {'req': 2231, 'err': 38}
+cards TÜRKİYE İŞ BANKASI A.Ş.: 43 cards (2026 - Ekim)
+cards ANADOLUBANK A.Ş.: 70 cards (2026 - Ekim)
+checkpoint: 12 files, {'req': 2856, 'err': 44}
+checkpoint: 12 files, {'req': 3531, 'err': 50}
+checkpoint: 12 files, {'req': 4250, 'err': 54}
+weekly p10003 t291: 156 weeks, 517 left
+weekly p10003 t289: 230 weeks, 443 left
+weekly p10003 t290: 125 weeks, 548 left
+weekly p10002 t294: 280 weeks, 393 left
+weekly p10002 t296: 276 weeks, 397 left
+weekly p10002 t293: 360 weeks, 313 left
+weekly p10002 t295: 226 weeks, 447 left
+weekly p10002 t290: 350 weeks, 323 left
+weekly p10002 t292: 346 weeks, 327 left
+weekly p10002 t291: 360 weeks, 313 left
+weekly p10002 t297: 267 weeks, 406 left
+weekly p10002 t289: 306 weeks, 367 left
+done: 12 files written, {'req': 4357, 'err': 55}, 2491s
