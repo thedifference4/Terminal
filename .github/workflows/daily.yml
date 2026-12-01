@@ -1,4 +1,4 @@
-name: EVDS and TEFAS
+name: EVDS
 # EVDS tabloları (scripts/evds.py, UPDATE.md §3; secret EVDS_API_KEY) ve TEFAS fonları (scripts/funds.py: fq*, fmm, fdebt, fc_*).
 # Hafta içi 10:05 ve 16:05 İstanbul (07:05, 13:05 UTC). Elle: Actions › Run workflow.
 on:
@@ -25,8 +25,7 @@ jobs:
         env:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
         run: python3 scripts/evds.py || echo "evds.py failed"
-      - name: TEFAS funds
-        run: python3 scripts/funds.py || echo "funds.py failed"
+      # TEFAS (scripts/funds.py) kapalı: borsapy screen_funds kategori/fon büyüklüğü döndürmüyor; fonlar sabah Claude turunda.
       - name: Build page
         run: python3 build.py
       - name: Commit and push

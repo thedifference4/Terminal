@@ -123,7 +123,6 @@ Bu iki dosyayı artık **GitHub Actions (`Heatmap technicals`, `.github/workflow
 - Endeks bileşimi değişirse (BIST 100 dönem değişimi, Nasdaq-100 yıllık yeniden dengeleme) evren listesi dosyadaki `symbol name` sütunlarından okunur: yeni kodu ekleyip çıkanı silmek yeterli.
 
 ## 6b. Fon kategorileri (FUNDS › FCAT): `fc_hisse, fc_degisken, fc_katilim, fc_sepet, fc_serbest, fc_bes`
-**Otomatik:** `fq*`, `fmm`, `fdebt`, `fc_*` dosyalarını `daily.yml` → `scripts/funds.py` (borsapy) hafta içi 10:05 ve 16:05'te yeniler.
 `screen_funds` limit=12 (varsayılan sıralama return_1y): category = `Hisse Senedi`, `Değişken`, `Katılım`, `Fon Sepeti`, `Serbest` (fund_type YAT); `fc_bes` için fund_type=EMK, kategori yok. Çıktıyı olduğu gibi yaz (`fmm.txt` biçimi). TEFAS fiyatları günde bir kez yayımlanır: aynı gün ikinci turda (11:00) yeniden çekmeye gerek yok, ancak sabah turunda veri hâlâ önceki günü gösteriyorsa 11:00'de yenile.
 
 
