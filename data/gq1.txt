@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ^IRX, ^FVX, ^TNX, ^TYX, TLT, IEF, SHY, EMB, EMLC, HYG
-timestamp: 2026-11-28T19:47:40.081904
+timestamp: 2026-12-01T07:24:13.785337
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	week_52_high	week_52_low	avg_volume	pb_ratio	dividend_yield	pe_ratio
-^IRX	13 WEEK TREASURY BILL	us	USD	4.153	0	4.175	3.507	0			
-^FVX	Treasury Yield 5 Years	us	USD	4.746	0	5.153	3.507	0			
-^TNX	CBOE Interest Rate 10 Year T Note	us	USD	4.936	0	5.364	3.956	0			
-^TYX	Treasury Yield 30 Years	us	USD	5.325	0	5.732	4.627	0			
-TLT	iShares 20+ Year Treasury Bond ETF	us	USD	81.27	37456600	90.86	76.43	40934676	0.55	4.76	
-IEF	iShares 7-10 Year Treasury Bond ETF	us	USD	91.66	4738800	98.05	88.64	11177219	0.78	4.05	
-SHY	iShares 1-3 Year Treasury Bond ETF	us	USD	81.62	3920900	83.2	80.95	4977025	0.95	3.61	3710
-EMB	iShares J.P. Morgan USD Emerging Markets Bond ETF	us	USD	91.14	5309900	97.8	89.69	8172388		5.37	
-EMLC	VanEck J.P. Morgan EM Local Currency Bond ETF	us	USD	24.12	963000	26.63	23.85	2443607		6.49	
-HYG	iShares iBoxx $ High Yield Corporate Bond ETF	us	USD	76.61	13760400	81.24	76.14	50475693	0.87	6.09	10.53
+^IRX	13 WEEK TREASURY BILL	us	USD	4.147	0	4.175	3.507	0
+^FVX	Treasury Yield 5 Years	us	USD	4.756	0	5.153	3.507	0
+^TNX	CBOE Interest Rate 10 Year T Note	us	USD	4.923	0	5.364	3.956	0
+^TYX	Treasury Yield 30 Years	us	USD	5.301	0	5.732	4.627	0
+TLT	iShares 20+ Year Treasury Bond ETF	us	USD	81.51	34883800	90.86	76.43	40840131	0.55	4.76
+IEF	iShares 7-10 Year Treasury Bond ETF	us	USD	91.63	9721800	98.05	88.64	11154478	0.78	4.05
+SHY	iShares 1-3 Year Treasury Bond ETF	us	USD	81.53	4358300	83.2	80.95	4967357	0.95	3.61	3705.91
+EMB	iShares J.P. Morgan USD Emerging Markets Bond ETF	us	USD	90.82	11387900	97.8	89.69	8222631		5.37
+EMLC	VanEck J.P. Morgan EM Local Currency Bond ETF	us	USD	24.12	3689100	26.63	23.85	2463068		6.49
+HYG	iShares iBoxx $ High Yield Corporate Bond ETF	us	USD	76.62	53262400	81.24	76.14	50519235	0.87	6.09	10.54
 ```
