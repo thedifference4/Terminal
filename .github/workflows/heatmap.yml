@@ -2,7 +2,8 @@ name: Heatmap technicals
 # BIST 100 + Nasdaq-100 technical heatmap (scripts/heatmap.py), weekdays every 15 minutes:
 #   BIST 100    10:00-18:15 Istanbul (session open to close)
 #   Nasdaq-100  09:00-22:15 Istanbul
-#   Outside-index volume leaders (heat_bistx, heat_usx): hourly, BIST 10:00-18:15 and US 16:30-22:15
+#   BIST outside BIST 100 volume leaders (heat_bistx): every 15 minutes with BIST 100
+#   US outside Nasdaq-100 volume leaders (heat_usx): every 20 minutes, 09:00-22:00 (own cron lines below)
 # Cron covers 09:00-22:15 Istanbul = 06:00-19:15 UTC; the "Pick markets" step decides which universes to compute.
 # GitHub runs 15-minute schedules on a best-effort basis: runs can start late or be skipped when its queues are busy.
 # Run manually from the Actions tab with "Run workflow" (computes both).
@@ -10,6 +11,9 @@ on:
   schedule:
     - cron: '*/15 6-18 * * 1-5'
     - cron: '0,15 19 * * 1-5'
+    # US outside-Nasdaq-100 volume scan: every 20 minutes 09:00-22:00 Istanbul (before the US open it shows the previous session)
+    - cron: '*/20 6-18 * * 1-5'
+    - cron: '0 19 * * 1-5'
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -32,11 +36,15 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "m=bist ndx bistx usx force" >> "$GITHUB_OUTPUT"; exit 0; fi
           t=$((10#$(TZ=Europe/Istanbul date +%H%M))); m=""
-          # a little slack for late-starting runs
-          if [ "$t" -ge 1000 ] && [ "$t" -le 1825 ]; then m="bist bistx"; fi
-          if [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then m="$m ndx"; fi
-          # outside-index volume scans run at most hourly (the script skips a scan younger than 50 minutes); US only while its session is open
-          if [ "$t" -ge 1630 ] && [ "$t" -le 2225 ]; then m="$m usx"; fi
+          case "${{ github.event.schedule }}" in
+            '*/20 6-18 * * 1-5'|'0 19 * * 1-5')
+              # 20-minute line: US volume scan only
+              if [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then m="usx force"; fi ;;
+            *)
+              # 15-minute line; a little slack for late-starting runs
+              if [ "$t" -ge 1000 ] && [ "$t" -le 1825 ]; then m="bist bistx force"; fi
+              if [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then m="$m ndx"; fi ;;
+          esac
           echo "Istanbul $t -> '$m'"; echo "m=$m" >> "$GITHUB_OUTPUT"
       - name: Compute heatmap
         if: steps.pick.outputs.m != '' && steps.pick.outputs.m != ' '
