@@ -43,28 +43,35 @@ def fetch_components(fname):
         return [(s, n) for s, n in out if re.fullmatch(r'[A-Z0-9]{3,6}', s)]
     import requests
     from bs4 import BeautifulSoup
-    r = requests.get('https://en.wikipedia.org/wiki/Nasdaq-100', headers={'User-Agent': 'Mozilla/5.0 (terminal heatmap; github actions)'}, timeout=30)
-    r.raise_for_status()
-    best = []
-    tables = BeautifulSoup(r.text, 'html.parser').find_all('table')
-    print('  wikipedia tables:', len(tables), [[th.get_text(' ', strip=True)[:12] for th in t.find_all('th')[:4]] for t in tables[:8]])
-    for tb in tables:
-        first = tb.find('tr')
-        if first is None:
-            continue
-        hdr = [th.get_text(' ', strip=True).lower() for th in first.find_all(['th', 'td'])]
-        if not any('ticker' in x or 'symbol' in x for x in hdr):
-            continue
-        ti = next(i for i, x in enumerate(hdr) if 'ticker' in x or 'symbol' in x)
-        ni = next((i for i, x in enumerate(hdr) if 'company' in x or 'security' in x), None)
-        rows = []
-        for tr in tb.find_all('tr')[1:]:
-            c = [td.get_text(' ', strip=True) for td in tr.find_all(['td', 'th'])]
-            if len(c) > ti and re.fullmatch(r'[A-Z]{1,5}', c[ti]):
-                rows.append((c[ti], c[ni] if ni is not None and ni < len(c) else c[ti]))
-        if len(rows) > len(best):
-            best = rows
-    return best
+    ua = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'}
+    for url in ('https://en.wikipedia.org/wiki/List_of_Nasdaq-100_companies', 'https://www.slickcharts.com/nasdaq100',
+                'https://en.wikipedia.org/wiki/Nasdaq-100'):
+        try:
+            r = requests.get(url, headers=ua, timeout=30)
+            r.raise_for_status()
+        except Exception as e:  # noqa: BLE001
+            print('  ', url, str(e)[:80]); continue
+        best = []
+        for tb in BeautifulSoup(r.text, 'html.parser').find_all('table'):
+            first = tb.find('tr')
+            if first is None:
+                continue
+            hdr = [th.get_text(' ', strip=True).lower() for th in first.find_all(['th', 'td'])]
+            ti = next((i for i, x in enumerate(hdr) if x in ('ticker', 'symbol') or x.startswith('ticker') or x.startswith('symbol')), None)
+            if ti is None:
+                continue
+            ni = next((i for i, x in enumerate(hdr) if 'company' in x or 'security' in x or x == 'name'), None)
+            rows = []
+            for tr in tb.find_all('tr')[1:]:
+                c = [td.get_text(' ', strip=True) for td in tr.find_all(['td', 'th'])]
+                if len(c) > ti and re.fullmatch(r'[A-Z]{1,5}', c[ti]):
+                    rows.append((c[ti], c[ni] if ni is not None and ni < len(c) else c[ti]))
+            if len(rows) > len(best):
+                best = rows
+        print('  ', url, len(best))
+        if len(best) >= 95:
+            return best
+    return []
 
 
 def universe_list(fname):
