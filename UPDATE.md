@@ -11,6 +11,7 @@ Bir güncelleme turu = aşağıdaki dosyaları yenile → `data/asof.txt` → bu
 - Commit mesajı: `Data update GG.AA.YYYY SS:DD`.
 
 ## 1. Borsa MCP: anlık fiyat dosyaları (`get_quote`)
+**Otomatik:** GitHub Actions (`feeds.yml` → `scripts/quotes.py`) bu dosyaları hafta içi her saat 09:20–19:20 ve 22:20'de yfinance'tan yeniler ve `asof.txt`'i yazar. Elle güncelleme gerekmez; yalnız bir dosya bozulursa `python3 scripts/quotes.py <dosya>` ya da Borsa MCP ile düzelt.
 Dosyadaki `market:` ve `symbols:` satırları çağrının kendisidir. Çıktıyı olduğu gibi yaz.
 
 | Dosya | market | Semboller |

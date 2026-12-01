@@ -83,7 +83,7 @@ def crypto_rows(syms):
 
 
 def main():
-    only = set(sys.argv[1:])
+    only = set(sys.argv[1:]); n = 0
     for f in FILES:
         if only and f not in only: continue
         p = os.path.join(D, f + '.txt')
@@ -98,9 +98,12 @@ def main():
             out = header(market, syms, src, len(rows), len(syms) - len(rows)) + '\t'.join(cols) + '\n'
             out += ''.join('\t'.join(r.get(c, '') for c in cols) + '\n' for r in rows) + '```\n'
             open(p, 'w', encoding='utf-8').write(out)
-            print(f, len(rows), '/', len(syms))
+            print(f, len(rows), '/', len(syms)); n += 1
         except Exception as e:
             print(f, 'HATA', e)
+    if n:
+        now = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime('%d.%m.%Y %H:%M')
+        open(os.path.join(D, 'asof.txt'), 'w').write(now + '\n')
 
 
 if __name__ == '__main__':
