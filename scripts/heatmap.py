@@ -198,6 +198,11 @@ def yf_download(tickers):
 
 
 if __name__ == '__main__':
-    ok1 = run('heat_bist.txt', '.IS', 'BIST 100', yf_download)
-    ok2 = run('heat_ndx.txt', '', 'Nasdaq-100', yf_download)
-    sys.exit(0 if (ok1 or ok2) else 1)
+    # `heatmap.py bist`, `heatmap.py ndx` or no argument for both
+    want = set(a.lower() for a in sys.argv[1:]) or {'bist', 'ndx'}
+    oks = []
+    if 'bist' in want:
+        oks.append(run('heat_bist.txt', '.IS', 'BIST 100', yf_download))
+    if 'ndx' in want:
+        oks.append(run('heat_ndx.txt', '', 'Nasdaq-100', yf_download))
+    sys.exit(0 if any(oks) else 1)

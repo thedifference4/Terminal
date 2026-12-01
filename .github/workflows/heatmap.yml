@@ -1,10 +1,14 @@
 name: Heatmap technicals
-# BIST 100 + Nasdaq-100 technical heatmap (scripts/heatmap.py): weekdays 10:15 and 11:00 Istanbul (07:15 / 08:00 UTC).
-# GitHub may start scheduled runs a few minutes late. Run manually from the Actions tab with "Run workflow".
+# BIST 100 + Nasdaq-100 technical heatmap (scripts/heatmap.py), weekdays every 15 minutes:
+#   BIST 100    10:00-18:15 Istanbul (session open to close)
+#   Nasdaq-100  09:00-22:15 Istanbul
+# Cron covers 09:00-22:15 Istanbul = 06:00-19:15 UTC; the "Pick markets" step decides which universes to compute.
+# GitHub runs 15-minute schedules on a best-effort basis: runs can start late or be skipped when its queues are busy.
+# Run manually from the Actions tab with "Run workflow" (computes both).
 on:
   schedule:
-    - cron: '15 7 * * 1-5'
-    - cron: '0 8 * * 1-5'
+    - cron: '*/15 6-18 * * 1-5'
+    - cron: '0,15 19 * * 1-5'
   workflow_dispatch: {}
 permissions:
   contents: write
@@ -22,8 +26,18 @@ jobs:
           python-version: '3.12'
       - name: Install
         run: pip install --quiet yfinance pandas numpy
+      - name: Pick markets
+        id: pick
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "m=bist ndx" >> "$GITHUB_OUTPUT"; exit 0; fi
+          t=$((10#$(TZ=Europe/Istanbul date +%H%M))); m=""
+          # a little slack for late-starting runs
+          if [ "$t" -ge 1000 ] && [ "$t" -le 1825 ]; then m="bist"; fi
+          if [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then m="$m ndx"; fi
+          echo "Istanbul $t -> '$m'"; echo "m=$m" >> "$GITHUB_OUTPUT"
       - name: Compute heatmap
-        run: python3 scripts/heatmap.py
+        if: steps.pick.outputs.m != '' && steps.pick.outputs.m != ' '
+        run: python3 scripts/heatmap.py ${{ steps.pick.outputs.m }}
       - name: Build page
         run: python3 build.py
       - name: Commit and push
