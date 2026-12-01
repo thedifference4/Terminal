@@ -23,7 +23,9 @@ jobs:
       - name: Install
         run: pip install --quiet requests beautifulsoup4 yfinance pandas numpy borsapy
       - name: KAP disclosures
-        run: python3 scripts/kap.py || echo "kap.py failed"
+        run: |
+          python3 scripts/kap.py || echo "kap.py failed"
+          python3 scripts/kapnews.py || echo "kapnews.py failed"
       - name: VIOP forwards
         run: python3 scripts/fxfwd.py || echo "fxfwd.py failed"
       - name: Live quotes

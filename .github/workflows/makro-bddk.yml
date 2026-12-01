@@ -1,12 +1,12 @@
 # BDDK section (makro/bddk, copied from efeust96-star/tl-terminal): banking bulletins fetched on GitHub's runners.
-# Daily 11:23 Istanbul (08:23 UTC). While the history is still backfilling each run adds up to ~40 minutes of it;
+# Daily 07:00 Istanbul (04:00 UTC), done before 09:00. While the history is still backfilling each run adds up to ~40 minutes of it;
 # once complete a run only adds new periods (usually no commit). No model involved. Manual: Actions › Run workflow.
 name: Makro BDDK (BDDK section)
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '23 8 * * *'
+    - cron: '0 4 * * *'
   push:
     branches: [main]
     paths: ['.github/workflows/makro-bddk.yml', 'makro/scripts/bddk.py']

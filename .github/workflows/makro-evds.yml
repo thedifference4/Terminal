@@ -1,10 +1,10 @@
 # TCMB·EVDS section (makro/, copied from efeust96-star/tl-terminal): weekday EVDS refresh -> makro/data, data45 -> makro/index.html.
-# Daily 10:47 Istanbul (07:47 UTC). Secret EVDS_API_KEY. No model involved. Manual: Actions › Run workflow.
+# Weekdays 08:15 Istanbul (05:15 UTC), done before 09:00. Secret EVDS_API_KEY. No model involved. Manual: Actions › Run workflow.
 name: Makro EVDS (TCMB section)
 
 on:
   schedule:
-    - cron: '47 7 * * 1-5'
+    - cron: '15 5 * * 1-5'
   workflow_dispatch:
   push:
     branches: [main]

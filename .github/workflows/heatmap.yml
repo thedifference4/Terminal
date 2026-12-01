@@ -1,4 +1,4 @@
-name: Heatmap technicals
+name: Heatmap technicals (+ quotes every 15 min, KAP hourly)
 # BIST 100 + Nasdaq-100 technical heatmap (scripts/heatmap.py), weekdays every 15 minutes:
 #   BIST 100    10:00-18:15 Istanbul (session open to close)
 #   Nasdaq-100  09:00-22:15 Istanbul
@@ -43,12 +43,17 @@ jobs:
         run: |
           # cron-job.org calls workflow_dispatch with mode auto15 / auto20 (GitHub's own schedule is best-effort and often late)
           mode="${{ github.event.inputs.mode }}"
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && { [ -z "$mode" ] || [ "$mode" = "all" ]; }; then echo "m=bist ndx bistx usx force" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && { [ -z "$mode" ] || [ "$mode" = "all" ]; }; then printf 'm=bist ndx bistx usx force\nq=1\nk=1\n' >> "$GITHUB_OUTPUT"; exit 0; fi
           line=15
           case "${{ github.event.schedule }}" in '*/20 6-18 * * 1-5'|'0 19 * * 1-5') line=20 ;; esac
           if [ "$mode" = "auto20" ]; then line=20; fi
           dow=$(TZ=Europe/Istanbul date +%u)
           t=$((10#$(TZ=Europe/Istanbul date +%H%M))); m=""
+          mi=$((10#$(TZ=Europe/Istanbul date +%M)))
+          if [ "$dow" -le 5 ] && [ "$line" = "15" ] && [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then
+            echo "q=1" >> "$GITHUB_OUTPUT"                          # quotes (equities, commodities, derivatives, FX, shipping...) every 15 min
+            if [ "$mi" -lt 15 ]; then echo "k=1" >> "$GITHUB_OUTPUT"; fi   # KAP once an hour
+          fi
           if [ "$dow" -le 5 ]; then
             if [ "$line" = "20" ]; then
               if [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then m="usx force"; fi
@@ -61,15 +66,23 @@ jobs:
       - name: Compute heatmap
         if: steps.pick.outputs.m != '' && steps.pick.outputs.m != ' '
         run: python3 scripts/heatmap.py ${{ steps.pick.outputs.m }}
+      - name: Quotes (every 15 min)
+        if: steps.pick.outputs.q == '1'
+        run: python3 scripts/quotes.py || echo "quotes.py failed"
+      - name: KAP disclosures and KAP list (hourly)
+        if: steps.pick.outputs.k == '1'
+        run: |
+          python3 scripts/kap.py || echo "kap.py failed"
+          python3 scripts/kapnews.py || echo "kapnews.py failed"
       - name: Build page
         run: python3 build.py
       - name: Commit and push
         run: |
           git config user.name "heatmap-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/heat_*.txt data/uni_*.txt index.html
+          git add data/*.txt index.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
-          git commit -m "Heatmap technicals $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          git commit -m "Heatmap/quotes/KAP $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
           for i in 1 2 3; do
             git pull --rebase -X theirs origin main || { git rebase --abort; exit 1; }
             python3 build.py
