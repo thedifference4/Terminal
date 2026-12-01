@@ -65,7 +65,7 @@ Dosyadaki `market:` ve `symbols:` satırları çağrının kendisidir. Çıktıy
 - Günlük geçmiş serileri (`usd.txt` USD fx, `gold_hist.txt` gram-altin fx, `xu100_daily.txt` XU100 bist): `get_historical_data` period=5d ile son günleri al; dosyada olmayan tarihleri satır olarak ekle, aynı tarih varsa satırı değiştir, `data_points:` sayısını ve `timestamp:` satırını güncelle. `xu100_hist.txt` haftalık barlardır: son haftanın kapanışını güncelle.
 - `cal_this.txt` / `cal_next.txt` / `cal_global.txt`: `get_economic_calendar` (TR this_week, TR next_week, global this_week). Dosyanın sonundaki `period:` satırını koru.
 - Getiri tabloları (`etr*`, `wir*`, `b30r*`, `bsa*`, `pmr*`): `compare_assets`; pencere ve varlıklar dosyanın `window:` ve `resolved:` satırlarındadır. Pencereyi bugüne kaydır (1w=7 gün, 1m=1 ay, 3m, ytd=yılbaşı, 1y). Zaman kalmazsa bunları atla.
-- `fq*` / `fd*` / `fmm` / `fdebt` (TEFAS) ve `*_h*`, `cmh*`, `fxh*`, `spxd`, `volh`, `us_yh`, `bist_hist`, `tech`, `kh1m`, `kh1y`, `cmc_*`, `futs*`: önceki biçimi birebir koruyabiliyorsan güncelle, emin değilsen dokunma.
+- `fq*` / `fd*` / `fmm` / `fdebt` (TEFAS) ve `*_h*`, `cmh*`, `fxh*`, `spxd`, `volh`, `us_yh`, `bist_hist`, `tech`, `cmc_*`, `futs*`: önceki biçimi birebir koruyabiliyorsan güncelle, emin değilsen dokunma.
 - `news`, `wgb`, `cds`, `ratings`, `tr_ratings`: web kaynaklı elle derlenmiş dosyalar; güncelleme turunda dokunma.
 
 ## 3. EVDS MCP (`get_series_data`, full_data=true)
@@ -136,7 +136,7 @@ Hafta içi 09:20–19:20 arası her saat ve 22:20'de çalışır; Claude güncel
 ## 7. Shipping sekmesi (T · SHIPPING): `nav_q.txt`, `nav_h.txt`, `trade.txt`
 Liman, boğaz ve deniz yolu tonaj panelleri `data/portwatch.txt`'den gelir; bu dosyayı her gün GitHub Actions (`PortWatch snapshot`) yazar. Güncelleme turunda bu dosyaya dokunma. Dosyaya bağlı paneller:
 - (Otomatik: `nav_q` → quotes.py, `nav_h` → market.py, `trade` → evds.py.) `nav_q.txt`: `get_quote` market=us, `BDRY, BWET, ZIM, MATX, DAC, SBLK, FRO`. Çıktıyı olduğu gibi yaz.
-- `nav_h.txt`: `get_historical_data` market=us, aynı semboller, period=1y (aylık barlar döner). `kh1y.txt` biçiminde yaz: `symbol start_date end_date data data_points bar_interval`; `data` = `[{"date": "YYYY-MM-DD", "close": x}, ...]` (tarihin ilk 10 karakteri, kapanış en fazla 4 basamak).
+- `nav_h.txt`: `get_historical_data` market=us, aynı semboller, period=1y (aylık barlar döner). `nav_h.txt` mevcut biçiminde yaz: `symbol start_date end_date data data_points bar_interval`; `data` = `[{"date": "YYYY-MM-DD", "close": x}, ...]` (tarihin ilk 10 karakteri, kapanış en fazla 4 basamak).
 - `trade.txt`: EVDS `get_series_data` `TP.IHRACATBEC.9999-TP.ITHALATBEC.9999`, aylık; son 3 ayı iste ve bölüm 3'teki gibi dosyaya birleştir (TÜİK verisi ayın sonunda bir önceki ay için yayımlanır).
 
 ## 4. Kontrol ve gönderim

@@ -127,23 +127,8 @@ tr.nw-day td { color: var(--cy); font-weight: 700; padding-top: 8px; border-bott
 .sh-btns button { font: inherit; font-size: 11px; background: #161616; color: var(--tx); border: 1px solid var(--ln); padding: 3px 8px; cursor: pointer; }
 .sh-btns button[aria-pressed="true"] { background: var(--cy); color: #000; border-color: var(--cy); }
 .sh-tab { color: var(--cy) !important; }
-.tabs .sh-tab[aria-selected="true"], .tabs .kn-tab[aria-selected="true"] { color: #000 !important; }
-.kn-tab { color: #fdb912 !important; }
-.kn-banner { border: 1px solid #8a1426; background: #2a0509; }
-.kn-stripe { height: 5px; background: repeating-linear-gradient(90deg, #fdb912 0 28px, #a90432 28px 56px); }
-.kn-title { padding: 8px 12px; font-size: 22px; font-weight: 800; letter-spacing: .12em; color: #fdb912; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.kn-title .kn-sub { font-size: 11px; font-weight: 400; letter-spacing: .06em; color: #ffd9c2; }
-.kn-title .kn-sub b { color: #ff6b6b; }
-.kn-dot { color: #ff4545; font-size: 14px; }
+.tabs .sh-tab[aria-selected="true"] { color: #000 !important; }
 .kn-y { color: #fdb912 !important; }
-tr.kn-gs td { background: rgba(255, 69, 69, .09); }
-.kn-bar { height: 8px; background: linear-gradient(90deg, #ffa028, #ff4545); }
-.kn-gb { background: linear-gradient(90deg, #2ee66b, #ffa028 50%, #ff4545) !important; }
-.kn-wire { max-height: 560px; overflow: auto; }
-.kn-hl { display: flex; gap: 8px; padding: 4px 2px; border-bottom: 1px solid var(--ln); font-size: 11px; line-height: 1.35; color: #e6e6e6; }
-.kn-hl .kn-t { color: var(--am); flex: 0 0 34px; }
-.kn-hl:first-child { color: #fdb912; }
-@media (prefers-reduced-motion: no-preference) { .kn-title { text-shadow: 0 0 10px rgba(253, 185, 18, .4); } .kn-hl:first-child { animation: glow 2.4s ease-in-out infinite; } }
 .ov-main { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
 @media (max-width: 1100px) { .ov-main { grid-template-columns: 1fr; } }
 .ov-gauge { padding: 2px 0 8px; }
@@ -239,10 +224,9 @@ ul.soon li::marker { color: var(--am); }
     <button role="tab" data-tab="news" class="nw-tab"><span class="k">N</span>HABER</button>
     <button role="tab" data-tab="evds" class="mk-tab"><span class="k">E</span>TCMB·EVDS</button>
     <button role="tab" data-tab="bddk" class="mk-tab"><span class="k">B</span>BDDK</button>
-    <button role="tab" data-tab="kaan" class="kn-tab"><span class="k">K</span>KAAN</button>
     <button class="mon" type="button" aria-pressed="false" title="Rotates through the tabs every 15 seconds">▶ MONITOR<i></i></button>
   </nav>
-  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, H, N, K tabs · [ ] functions · M monitor )" aria-label="Command line"></div>
+  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, H, N, E, B tabs · [ ] functions · M monitor )" aria-label="Command line"></div>
   <div class="al-strip" data-draw="al-strip" aria-live="polite"></div>
 
   <!-- 0 MARKETS -->
@@ -1079,35 +1063,6 @@ ul.soon li::marker { color: var(--am); }
   <section class="page" id="bddk" hidden>
 <iframe class="mk-frame" data-src="makro/index.html#bm" title="BDDK" loading="lazy"></iframe>
 <p class="note">BDDK: aylık, haftalık ve günlük banka bültenleri, FinTürk iller, banka dışı finans (BDMK), kredi kartları. Bültenler GitHub Actions ile her gün 11:23'te BDDK'dan çekilir. Bölüm efeust96-star/tl-terminal çalışmasından aktarıldı ve bu repoda <code>makro/</code> klasöründe kendi başına çalışır; üst çubuktaki Ana Sayfa · TCMB-EVDS · BDDK düğmeleri ve 1–9 / [ ] tuşları çerçevenin içinde geçerlidir. <a class="hi" href="makro/index.html#bm" target="_blank" rel="noopener">Tam ekran aç →</a></p>
-  </section>
-  <section class="page" id="kaan" hidden>
-<div class="kn-banner" aria-label="Cimbom Galatasaray"><div class="kn-stripe"></div><div class="kn-title"><span class="blink kn-dot">●</span> CİMBOM · GALATASARAY <span class="kn-sub">KAAN TERMINAL · Sarı-Kırmızı Stratejik Araştırma · GSRAY kapsama başlatıldı: <b>GÜÇLÜ AL</b> · FENER: <b>SAT</b></span></div><div class="kn-stripe"></div></div>
-<div class="kv" style="margin-top:4px">
-      <div><div class="l">KÂRLI DEV</div><div class="v kn-y" data-draw="kn-k-big">—</div><div class="c" data-draw="kn-k-big-c">—</div></div>
-      <div><div class="l">GSRAY</div><div class="v" data-draw="kn-k-gs">—</div><div class="c" data-draw="kn-k-gs-c">—</div></div>
-      <div><div class="l">GSRAY P/DD</div><div class="v" data-draw="kn-k-pb">—</div><div class="c" data-draw="kn-k-pb-c">—</div></div>
-      <div><div class="l">FENER / GSRAY P/DD</div><div class="v" data-draw="kn-k-ratio">—</div><div class="c" data-draw="kn-k-ratio-c">—</div></div>
-      <div><div class="l">FENER</div><div class="v" data-draw="kn-k-fener">—</div><div class="c" data-draw="kn-k-fener-c">—</div></div>
-      <div><div class="l">FENER ACI ENDEKSİ</div><div class="v dn" data-draw="kn-k-pain">—</div><div class="c" data-draw="kn-k-pain-c">—</div></div>
-    </div>
-<div class="g ov-main" style="margin-top:4px">
-<div>
-<div class="pn"><h2><span class="n">KAAN 1</span>Kulüp hisseleri monitörü<span class="live"><i class="blink">●</i> CANLI</span><span class="s">BIST · piyasa değerine göre sıralı · notlar tamamen şaka</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>#</th><th>Kod</th><th>Kulüp</th><th class="r">Son TL</th><th class="r">Piyasa değeri</th><th class="r">P/DD</th><th class="r">F/K</th><th class="r">1A</th><th class="r">1Y</th><th class="r">Zirveden</th><th class="r">Not</th><th>Gerekçe</th></tr></thead><tbody data-draw="kn-tbl"></tbody></table></div></div></div>
-<div class="g w2" style="margin-top:4px">
-<div class="pn"><h2><span class="n">KAAN 2</span>Değer ligi<span class="s" data-draw="kn-league-s">P/DD, düşük = ucuz</span></h2><div class="bd"><div data-draw="kn-league" aria-label="Piyasa değeri / defter değeri sıralaması"></div></div></div>
-<div class="pn"><h2><span class="n">KAAN 3</span>Fener Acı Endeksi<span class="s">dört bileşenli, bilimsel olmayan ölçüm</span></h2><div class="bd"><div data-draw="kn-pain"></div></div></div>
-</div>
-<div class="g w2" style="margin-top:4px">
-<div class="pn"><h2><span class="n">KAAN 4</span>Son 1 ay<span class="s">günlük kapanış · başlangıç = 100</span></h2><div class="bd"><div class="tt-chart" data-draw="kn-1m" aria-label="Son bir ay"></div></div></div>
-<div class="pn"><h2><span class="n">KAAN 5</span>Son 1 yıl<span class="s">aylık kapanış · başlangıç = 100</span></h2><div class="bd"><div class="tt-chart" data-draw="kn-1y" aria-label="Son bir yıl"></div></div></div>
-</div>
-</div>
-<div class="ov-side">
-<div class="pn"><h2><span class="n">KAAN 6</span>KAAN ALERT<span class="live"><i class="blink">●</i> AKTİF</span><span class="s">kural bazlı · otomatik</span></h2><div class="bd"><div class="alerts" style="max-height:none" data-draw="kn-alerts"></div></div></div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">KAAN 7</span>Sarı-Kırmızı haber ajansı<span class="s">kaynak: bu terminal · doğrulama: gerek yok</span></h2><div class="bd"><div class="kn-wire" data-draw="kn-wire"></div></div></div>
-</div>
-</div>
-<p class="note" style="margin-top:4px">Bu sekme arkadaşlar arası bir şakadır. Fiyatlar, piyasa değerleri ve oranlar gerçektir (Yahoo Finance, Borsa üzerinden; günde üç kez güncellenir). Notlar, gerekçeler, manşetler ve Fener Acı Endeksi uydurmadır ve yatırım tavsiyesi değildir. Kulüp logoları ve tezahüratlar bilerek kullanılmadı.</p>
   </section>
 
   <details class="foot">
