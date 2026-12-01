@@ -58,7 +58,8 @@ def update(p):
     changed = 0
     for it in items:
         t = it.get('Tarih')
-        if not t: continue
+        if t in (None, ''): continue
+        t = str(t)
         new = [t] + [fmt(it.get(c)) for c in cols[1:]]
         if t in rows:
             old = rows[t]; merged = [n if n else o for n, o in zip(new, old)]
