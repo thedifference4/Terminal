@@ -377,6 +377,12 @@ def run_scan(fname, download, force=False):
         print(fname, 'no universe'); return False
     tick = {(s_.replace('.', '-') if not cfg['suffix'] else s_) + cfg['suffix']: (s_, n_) for s_, n_ in uni.items()}
     data = download(list(tick))
+    # during the session compare today's volume with the share of a normal day that has elapsed (floor 25 %)
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=3)))
+    o_, c_ = ((10, 0), (18, 10)) if fname == 'heat_bistx.txt' else ((16, 30), (23, 0))
+    t0, t1 = now.replace(hour=o_[0], minute=o_[1], second=0), now.replace(hour=c_[0], minute=c_[1], second=0)
+    frac = 1.0 if not (t0 <= now <= t1) else max(0.25, (now - t0).total_seconds() / (t1 - t0).total_seconds())
+    print(fname, f'session fraction {frac:.2f}')
     cand = []
     for t, (s_, n_) in tick.items():
         try:
@@ -388,22 +394,22 @@ def run_scan(fname, download, force=False):
             avg = float(v.iloc[-21:-1].mean())
             if not avg or px < cfg['price']:
                 continue
-            rv, turn = vol / avg, px * vol
-            if rv >= cfg['relvol'] and turn >= cfg['turnover']:
+            rv, turn = vol / (avg * frac), px * vol
+            if rv >= cfg['relvol'] and turn >= cfg['turnover'] * frac:
                 cand.append((rv, s_, n_, df, turn))
         except Exception:  # noqa: BLE001
             continue
     cand.sort(key=lambda x: x[0], reverse=True)
-    rows = []
+    rows = []  # x[0] is the session-adjusted relative volume
     for rv, s_, n_, df, turn in cand[:cfg['top']]:
         o = row(s_, n_, df)
         if o:
-            o['turnover'] = turn
+            o['turnover'], o['relvol_adj'] = turn, rv
             rows.append(o)
     print(fname, f'{len(tick)} hisse tarandı, {len(cand)} aday, {len(rows)} yazıldı')
     if len(tick) < 0.5 * len(uni):
         return False
-    write(fname, rows, cfg['label'], extra=['turnover'])
+    write(fname, rows, cfg['label'], extra=['turnover', 'relvol_adj'])
     return True
 
 
