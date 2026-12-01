@@ -58,6 +58,7 @@ Dosyadaki `market:` ve `symbols:` satırları çağrının kendisidir. Çıktıy
 | `bist_quotes.txt` | bist | THYAO, GARAN, AKBNK, YKBNK, ISCTR, ASELS, KCHOL, BIMAS, TUPRS, SISE |
 
 ## 2. Borsa MCP: diğerleri
+**Otomatik:** GitHub Actions (`feeds.yml` → `scripts/market.py`) hafta içi her saat şunları yeniler: `usd`, `gold_hist`, `xu100_daily`, `xu100_hist`, `bist`, `gainers`, `losers`, `nav_h`, getiri tabloları (`etr*`, `wir*`, `b30r*`, `pmr*`, `pmrt`) ve `bsa*`; `nav_q` artık `scripts/quotes.py` içinde. Bunlara elle dokunma; bir dosya bozulursa `python3 scripts/market.py usd xu100 movers nav_h returns bsa` ile yeniden üret. Elle kalanlar: ekonomik takvim (`cal_*`) ve aşağıdaki web derlemeleri.
 - `fx.txt`: `get_quote` market=fx, `USD, EUR, GBP, CHF, JPY, gram-altin, BRENT`.
 - `bist.txt`: `get_index_data` code=XU100 market=bist.
 - `gainers.txt` / `losers.txt`: `scan_stocks` index=XU100 preset=`big_gainers` / `big_losers`.
@@ -110,6 +111,7 @@ Yalnızca son günleri iste (günlük: son 5 gün, haftalık: son 3 hafta, aylı
 Haftalık seriler (rezerv, yabancı akışları, kredi, mevduat) TCMB'de Perşembe günleri bir önceki hafta için yayımlanır; yeni satır yoksa bu normaldir.
 
 ## 5. Haber sekmesi (N · HABER): `kap.txt`, `gundem.txt`, `lig.txt`
+**Otomatik:** `gundem.txt` (yayıncı RSS akışları) ve `lig.txt` (TFF puan durumu, yedek ESPN) GitHub Actions (`feeds.yml` → `scripts/news.py`) ile her saat yenilenir; elle yazma. Elle kalan yalnız `kap.txt` derlemesidir (şirket bazında canlı KAP verisi zaten `kap_api.txt`).
 Bu dosyalar bağlantı çıktısı değil, web aramasıyla derlenir. Biçim: `## metadata` (source, `updated: YYYY-MM-DD SS:DD Istanbul`), `## data`, ardından ```tsv bloğu.
 - `kap.txt` sütunları: `date code type summary source url`. Son 5 iş gününün KAP bildirimleri (Borsa MCP `get_news` boş dönerse haber sitelerinin "KAP'ta öne çıkanlar / günün KAP haberleri" derlemelerinden: hisse.net, infoyatirim, ekonomist, CNBC-e, Midas, borsatek). `type` şunlardan biri: Yeni iş, Sermaye, Temettü, Geri alım, Satış, Birleşme, Yönetim, Finansman, Yatırım, Halka arz, Finansal. 25–40 satır; en yeni üstte olmak zorunda değil, sayfa tarihe göre sıralar.
 - `gundem.txt` sütunları: `date category headline source url`. `category`: Politika, Ekonomi, Dünya, Spor. Son 2–3 günden 15–25 başlık; dengeli dağıt (her kategoriden en az 3).
@@ -133,7 +135,7 @@ Hafta içi 09:20–19:20 arası her saat ve 22:20'de çalışır; Claude güncel
 
 ## 7. Shipping sekmesi (T · SHIPPING): `nav_q.txt`, `nav_h.txt`, `trade.txt`
 Liman, boğaz ve deniz yolu tonaj panelleri `data/portwatch.txt`'den gelir; bu dosyayı her gün GitHub Actions (`PortWatch snapshot`) yazar. Güncelleme turunda bu dosyaya dokunma. Dosyaya bağlı paneller:
-- `nav_q.txt`: `get_quote` market=us, `BDRY, BWET, ZIM, MATX, DAC, SBLK, FRO`. Çıktıyı olduğu gibi yaz.
+- (Otomatik: `nav_q` → quotes.py, `nav_h` → market.py, `trade` → evds.py.) `nav_q.txt`: `get_quote` market=us, `BDRY, BWET, ZIM, MATX, DAC, SBLK, FRO`. Çıktıyı olduğu gibi yaz.
 - `nav_h.txt`: `get_historical_data` market=us, aynı semboller, period=1y (aylık barlar döner). `kh1y.txt` biçiminde yaz: `symbol start_date end_date data data_points bar_interval`; `data` = `[{"date": "YYYY-MM-DD", "close": x}, ...]` (tarihin ilk 10 karakteri, kapanış en fazla 4 basamak).
 - `trade.txt`: EVDS `get_series_data` `TP.IHRACATBEC.9999-TP.ITHALATBEC.9999`, aylık; son 3 ayı iste ve bölüm 3'teki gibi dosyaya birleştir (TÜİK verisi ayın sonunda bir önceki ay için yayımlanır).
 
