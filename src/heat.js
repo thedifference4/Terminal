@@ -1,5 +1,5 @@
 // H · ISI HARİTASI: technical heatmap for BIST 100 (data/heat_bist.txt) and Nasdaq-100 (data/heat_ndx.txt).
-// New files (scripts/heatmap.py on GitHub Actions) carry 10 voting indicators (TradingView Technical Ratings rules) and context metrics.
+// New files (scripts/heatmap.py on GitHub Actions) carry 14 voting indicators (TradingView Technical Ratings rules) and context metrics.
 // Old 4-metric files (Borsa MCP get_technical_analysis) still render: their score is computed here from MA20/MA50/MACD/RSI.
 (function () {
   const P = window.TTparse;
@@ -10,7 +10,9 @@
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
   const PC = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), 1) + '%' : '—';
   const VOTES = [['v_sma20', 'SMA20', 'ma'], ['v_sma50', 'SMA50', 'ma'], ['v_sma200', 'SMA200', 'ma'], ['v_st', 'Supertrend', 'ma'], ['v_adx', 'ADX/DMI', 'ma'],
-    ['v_rsi', 'RSI(14)', 'osc'], ['v_stoch', 'Stokastik', 'osc'], ['v_cci', 'CCI(20)', 'osc'], ['v_macd', 'MACD', 'osc'], ['v_mom', 'Momentum', 'osc']];
+    ['v_ichi', 'Ichimoku', 'ma'], ['v_psar', 'Parabolic SAR', 'ma'],
+    ['v_rsi', 'RSI(14)', 'osc'], ['v_stoch', 'Stokastik', 'osc'], ['v_cci', 'CCI(20)', 'osc'], ['v_macd', 'MACD', 'osc'], ['v_mom', 'Momentum', 'osc'],
+    ['v_mfi', 'MFI(14)', 'osc'], ['v_obv', 'OBV', 'osc']];
   const TREND = { bullish: 'yükseliş', bearish: 'düşüş', neutral: 'yatay', yukselis: 'yükseliş', dusus: 'düşüş' };
   // rating in [−1, 1]; TradingView bands
   const LABEL = (s) => !isN(s) ? '—' : s > 0.5 ? 'Güçlü pozitif' : s >= 0.1 ? 'Pozitif' : s <= -0.5 ? 'Güçlü negatif' : s <= -0.1 ? 'Negatif' : 'Nötr';
@@ -35,7 +37,7 @@
     const kv = (name, fn) => dash.draw(name, (el) => { const r = prep(id); el.textContent = r.length ? fn(r) : '—'; });
     const cnt = (r, f) => r.filter(f).length;
     kv(k + '-k-n', (r) => String(r.length));
-    kv(k + '-k-n-c', (r) => { const u = meta(id); return (r[0] && r[0].full ? '10 göstergeli derece' : '4 göstergeli eski derece') + (u ? ' · ' + u : ''); });
+    kv(k + '-k-n-c', (r) => { const u = meta(id); return (r[0] && r[0].full ? (isN(r[0].v_ichi) || isN(r[0].v_psar) ? '14' : '10') + ' göstergeli derece' : '4 göstergeli eski derece') + (u ? ' · ' + u : ''); });
     kv(k + '-k-pos', (r) => cnt(r, (x) => x.score >= 0.1) + ' / ' + cnt(r, (x) => x.score <= -0.1));
     kv(k + '-k-pos-c', (r) => 'pozitif / negatif · güçlü: ' + cnt(r, (x) => x.score > 0.5) + ' / ' + cnt(r, (x) => x.score <= -0.5));
     kv(k + '-k-rsi', (r) => N(d3.mean(r.filter((x) => isN(x.rsi)), (x) => x.rsi), 1));
@@ -54,11 +56,11 @@
       const lab = (t) => { const s = document.createElement('span'); s.className = 'mu'; s.textContent = t; s.style.margin = '0 4px 0 8px'; el.appendChild(s); };
       lab('Renk:'); mk('Teknik derece', 'color', 'score'); mk('Günlük %', 'color', 'chg1d'); mk('Haftalık %', 'color', 'chg1w');
       lab('Sırala:'); mk('Derece', 'sort', 'score'); mk('RSI', 'sort', 'rsi'); mk('1G %', 'sort', 'chg1d'); mk('1H %', 'sort', 'chg1w'); mk('Hacim', 'sort', 'relvol'); mk('A–Z', 'sort', 'az');
-      lab('Göster:'); mk('Tümü', 'filter', ''); mk('Pozitif', 'filter', 'pos'); mk('Negatif', 'filter', 'neg'); mk('Aşırı satım', 'filter', 'os'); mk('Aşırı alım', 'filter', 'ob'); mk('Güçlü trend', 'filter', 'adx'); mk('Hacim patlaması', 'filter', 'vol'); mk('52H zirveye yakın', 'filter', 'hi');
+      lab('Göster:'); mk('Tümü', 'filter', ''); mk('Pozitif', 'filter', 'pos'); mk('Negatif', 'filter', 'neg'); mk('Aşırı satım', 'filter', 'os'); mk('Aşırı alım', 'filter', 'ob'); mk('Güçlü trend', 'filter', 'adx'); mk('Hacim patlaması', 'filter', 'vol'); mk('Bulut üstünde', 'filter', 'cloud'); mk('Golden cross', 'filter', 'gc'); mk('Death cross', 'filter', 'dc'); mk('52H zirveye yakın', 'filter', 'hi');
     });
     const view = () => {
       const st = state[id]; let r = prep(id);
-      const F = { pos: (x) => x.score >= 0.1, neg: (x) => x.score <= -0.1, os: (x) => isN(x.rsi) && x.rsi <= 30, ob: (x) => isN(x.rsi) && x.rsi >= 70, adx: (x) => isN(x.adx) && x.adx >= 25, vol: (x) => isN(x.relvol) && x.relvol >= 2, hi: (x) => isN(x.hi52) && x.hi52 >= -5 }[st.filter];
+      const F = { pos: (x) => x.score >= 0.1, neg: (x) => x.score <= -0.1, os: (x) => isN(x.rsi) && x.rsi <= 30, ob: (x) => isN(x.rsi) && x.rsi >= 70, adx: (x) => isN(x.adx) && x.adx >= 25, vol: (x) => isN(x.relvol) && x.relvol >= 2, hi: (x) => isN(x.hi52) && x.hi52 >= -5, cloud: (x) => x.ichimoku === 1, gc: (x) => x.cross === 'golden', dc: (x) => x.cross === 'death' }[st.filter];
       if (F) r = r.filter(F);
       const g = (x, key) => isN(x[key]) ? x[key] : -1e9;
       return r.sort(st.sort === 'az' ? (a, b) => a.symbol.localeCompare(b.symbol) : (a, b) => g(b, st.sort) - g(a, st.sort) || g(b, 'rsi') - g(a, 'rsi'));
@@ -72,7 +74,8 @@
         const votes = VOTES.filter(([v]) => isN(x[v])).map(([v, n]) => n + ' ' + (x[v] > 0 ? '▲' : x[v] < 0 ? '▼' : '•')).join(' · ');
         t.title = x.symbol + (x.name ? ' · ' + x.name : '') + '\nFiyat ' + N(x.price) + ' · 1G ' + PC(x.chg1d) + ' · 1H ' + PC(x.chg1w) + ' · 1A ' + PC(x.chg1m) +
           '\nDerece ' + N(x.score, 2) + ' (' + LABEL(x.score) + ')' + (x.full ? ' · trend ' + N(x.ma_rating, 2) + ' / osilatör ' + N(x.osc_rating, 2) : '') +
-          '\nRSI ' + N(x.rsi, 1) + (x.zone ? ' (' + x.zone + ')' : '') + (isN(x.stoch_k) ? ' · Stok %K ' + N(x.stoch_k, 0) : '') + (isN(x.cci) ? ' · CCI ' + N(x.cci, 0) : '') + (isN(x.adx) ? ' · ADX ' + N(x.adx, 0) : '') +
+          '\nRSI ' + N(x.rsi, 1) + (x.zone ? ' (' + x.zone + ')' : '') + (isN(x.stoch_k) ? ' · Stok %K ' + N(x.stoch_k, 0) : '') + (isN(x.cci) ? ' · CCI ' + N(x.cci, 0) : '') + (isN(x.adx) ? ' · ADX ' + N(x.adx, 0) : '') + (isN(x.mfi) ? ' · MFI ' + N(x.mfi, 0) : '') +
+          (isN(x.ichimoku) ? '\nIchimoku: ' + (x.ichimoku > 0 ? 'bulutun üstünde' : x.ichimoku < 0 ? 'bulutun altında' : 'bulutun içinde') + (isN(x.psar) ? ' · SAR ' + N(x.psar) + (x.price > x.psar ? ' (altta, yükseliş)' : ' (üstte, düşüş)') : '') : '') + (x.cross ? '\n' + (x.cross === 'golden' ? 'Golden cross: SMA50 son 10 günde SMA200\'ü yukarı kesti' : 'Death cross: SMA50 son 10 günde SMA200\'ü aşağı kesti') : '') +
           '\n20G ' + PC(x.vs20) + ' · 50G ' + PC(x.vs50) + (isN(x.vs200) ? ' · 200G ' + PC(x.vs200) : '') + (isN(x.relvol) ? '\nHacim ' + N(x.relvol, 1) + '× ort. · 52H zirveden ' + PC(x.hi52) + ' · ATR %' + N(x.atrp, 1) : '') + (votes ? '\n' + votes : '');
         const s = document.createElement('b'); s.textContent = x.symbol;
         const v = document.createElement('span'); v.textContent = st.color === 'score' ? (x.full ? LABEL(x.score).replace('Güçlü ', 'G.') : 'RSI ' + N(x.rsi, 0)) : PC(x[st.color]);
@@ -95,8 +98,12 @@
         c(N(x.stoch_k, 0), 'r mu'); c(N(x.cci, 0), 'r mu'); const ad = c(isN(x.adx) ? N(x.adx, 0) + (x.pdi > x.mdi ? '▲' : '▼') : '—', 'r mu'); if (isN(x.adx) && x.adx >= 25) ad.classList.add(x.pdi > x.mdi ? 'up' : 'dn');
         ud(c(N(x.macd_hist, 2), 'r mu'), x.macd_hist); ud(c(PC(x.vs20), 'r'), x.vs20); ud(c(PC(x.vs50), 'r'), x.vs50); ud(c(PC(x.vs200), 'r'), x.vs200);
         c(isN(x.supertrend) ? (x.supertrend > 0 ? '▲' : '▼') : '—', 'r ' + (x.supertrend > 0 ? 'up' : x.supertrend < 0 ? 'dn' : 'mu'));
+        c(isN(x.ichimoku) ? (x.ichimoku > 0 ? '▲' : x.ichimoku < 0 ? '▼' : '•') : '—', 'r ' + (x.ichimoku > 0 ? 'up' : x.ichimoku < 0 ? 'dn' : 'mu'));
+        c(isN(x.psar) ? (x.price > x.psar ? '▲' : '▼') : '—', 'r ' + (isN(x.psar) ? (x.price > x.psar ? 'up' : 'dn') : 'mu'));
+        const mf = c(N(x.mfi, 0), 'r mu'); if (isN(x.mfi)) mf.classList.add(x.mfi >= 80 ? 'dn' : x.mfi <= 20 ? 'up' : 'x');
         c(N(x.bbp, 2), 'r mu'); const rv = c(isN(x.relvol) ? N(x.relvol, 1) + '×' : '—', 'r'); if (x.relvol >= 2) rv.classList.add('yl');
-        c(PC(x.hi52), 'r mu'); c(isN(x.atrp) ? N(x.atrp, 1) : '—', 'r mu'); c(x.trendTr, 'mu'); });
+        c(PC(x.hi52), 'r mu'); c(isN(x.atrp) ? N(x.atrp, 1) : '—', 'r mu'); c(x.trendTr, 'mu');
+        const cr = c(x.cross === 'golden' ? 'Golden' : x.cross === 'death' ? 'Death' : '', x.cross === 'golden' ? 'up' : 'dn'); cr.title = x.cross ? 'SMA50 / SMA200 kesişimi, son 10 gün' : ''; });
     });
   });
 })();

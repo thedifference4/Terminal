@@ -16,6 +16,7 @@ If fewer than 60% of a universe's symbols compute, the old file is kept and the 
 """
 import datetime as dt
 import pathlib
+import re
 import sys
 
 import numpy as np
@@ -25,7 +26,68 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
 COLS = ['symbol', 'name', 'price', 'chg1d', 'chg1w', 'chg1m', 'rsi', 'macd', 'macd_signal', 'macd_hist', 'ma20', 'ma50', 'ma200',
         'stoch_k', 'stoch_d', 'cci', 'adx', 'pdi', 'mdi', 'mom10', 'supertrend', 'bbp', 'wr', 'relvol', 'hi52', 'atrp',
-        'v_sma20', 'v_sma50', 'v_sma200', 'v_st', 'v_adx', 'v_rsi', 'v_stoch', 'v_cci', 'v_macd', 'v_mom', 'ma_rating', 'osc_rating', 'rating', 'trend']
+        'ichimoku', 'psar', 'mfi', 'cross',
+        'v_sma20', 'v_sma50', 'v_sma200', 'v_st', 'v_adx', 'v_ichi', 'v_psar', 'v_rsi', 'v_stoch', 'v_cci', 'v_macd', 'v_mom', 'v_mfi', 'v_obv',
+        'ma_rating', 'osc_rating', 'rating', 'trend']
+
+
+UNI = {'heat_bist.txt': 'uni_bist.txt', 'heat_ndx.txt': 'uni_ndx.txt'}
+
+
+def fetch_components(fname):
+    """Current index members: BIST 100 from borsapy (Borsa İstanbul list), Nasdaq-100 from Wikipedia's component table."""
+    if fname == 'heat_bist.txt':
+        import borsapy as bp
+        comp = bp.Index('XU100').components
+        out = [(str(c.get('symbol', '')).strip().upper(), str(c.get('name') or c.get('symbol') or '').strip()) for c in comp]
+        return [(s, n) for s, n in out if re.fullmatch(r'[A-Z0-9]{3,6}', s)]
+    import requests
+    from bs4 import BeautifulSoup
+    r = requests.get('https://en.wikipedia.org/wiki/Nasdaq-100', headers={'User-Agent': 'Mozilla/5.0 (terminal heatmap; github actions)'}, timeout=30)
+    r.raise_for_status()
+    best = []
+    for tb in BeautifulSoup(r.text, 'html.parser').find_all('table', class_='wikitable'):
+        hdr = [th.get_text(' ', strip=True).lower() for th in tb.find('tr').find_all(['th', 'td'])]
+        if not any('ticker' in x or 'symbol' in x for x in hdr):
+            continue
+        ti = next(i for i, x in enumerate(hdr) if 'ticker' in x or 'symbol' in x)
+        ni = next((i for i, x in enumerate(hdr) if 'company' in x or 'security' in x), None)
+        rows = []
+        for tr in tb.find_all('tr')[1:]:
+            c = [td.get_text(' ', strip=True) for td in tr.find_all(['td', 'th'])]
+            if len(c) > ti and re.fullmatch(r'[A-Z]{1,5}', c[ti]):
+                rows.append((c[ti], c[ni] if ni is not None and ni < len(c) else c[ti]))
+        if len(rows) > len(best):
+            best = rows
+    return best
+
+
+def universe_list(fname):
+    """Index members, refreshed once a day; falls back to the cached list, then to the symbols in the heat file."""
+    up = DATA / UNI[fname]
+    today = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime('%Y-%m-%d')
+    cached, stamp = [], ''
+    if up.exists():
+        for line in up.read_text(encoding='utf-8').splitlines():
+            if line.startswith('updated:'):
+                stamp = line.split(':', 1)[1].strip()
+            elif '\t' in line and not line.startswith('symbol'):
+                s_, n_ = line.split('\t', 1)
+                cached.append((s_, n_))
+    if stamp != today or not cached:
+        try:
+            comp = fetch_components(fname)
+            lo = 90 if fname == 'heat_bist.txt' else 95
+            if len(comp) >= lo:
+                names = dict(universe(fname))
+                comp = [(s_, names.get(s_) or n_) for s_, n_ in comp]
+                up.write_text('updated: ' + today + '\n' + 'symbol\tname\n' + ''.join(f'{a}\t{b}\n' for a, b in comp), encoding='utf-8')
+                print(fname, 'universe refreshed:', len(comp))
+                return comp
+            print(fname, 'component list too short:', len(comp))
+        except Exception as e:  # noqa: BLE001
+            print(fname, 'components failed:', str(e)[:120])
+    return cached or universe(fname)
 
 
 def universe(fname):
@@ -100,6 +162,40 @@ def indicators(df):
         else:
             dirn[i] = dirn[i - 1]
     r['supertrend'] = pd.Series(dirn, index=c.index)
+    # Ichimoku (9, 26, 52): cloud plotted 26 bars ahead, so today's cloud = spans computed 26 bars ago
+    mid_hl = lambda n: (h.rolling(n).max() + l.rolling(n).min()) / 2
+    r['tenkan'], r['kijun'] = mid_hl(9), mid_hl(26)
+    span_a, span_b = ((r['tenkan'] + r['kijun']) / 2).shift(26), mid_hl(52).shift(26)
+    r['cloud_top'], r['cloud_bot'] = np.maximum(span_a, span_b), np.minimum(span_a, span_b)
+    # Parabolic SAR (0.02, step 0.02, max 0.2)
+    hv, lv = h.values, l.values
+    sar, up_, af, ep = np.full(len(cc), np.nan), True, 0.02, hv[0]
+    if len(cc) > 1:
+        sar[0] = lv[0]
+        for i in range(1, len(cc)):
+            prev_sar = sar[i - 1]
+            sar[i] = prev_sar + af * (ep - prev_sar)
+            if up_:
+                sar[i] = min(sar[i], lv[i - 1], lv[i - 2] if i > 1 else lv[i - 1])
+                if lv[i] < sar[i]:
+                    up_, sar[i], ep, af = False, ep, lv[i], 0.02
+                elif hv[i] > ep:
+                    ep, af = hv[i], min(af + 0.02, 0.2)
+            else:
+                sar[i] = max(sar[i], hv[i - 1], hv[i - 2] if i > 1 else hv[i - 1])
+                if hv[i] > sar[i]:
+                    up_, sar[i], ep, af = True, ep, hv[i], 0.02
+                elif lv[i] < ep:
+                    ep, af = lv[i], min(af + 0.02, 0.2)
+    r['psar'] = pd.Series(sar, index=c.index)
+    # Money Flow Index (14)
+    mf = tp * v
+    pos = mf.where(tp > tp.shift(), 0.0).rolling(14).sum()
+    neg = mf.where(tp < tp.shift(), 0.0).rolling(14).sum()
+    r['mfi'] = 100 - 100 / (1 + pos / neg.replace(0, np.nan))
+    # On-Balance Volume vs its 20-day average
+    obv = (np.sign(c.diff()).fillna(0) * v).cumsum()
+    r['obv'], r['obv_ma'] = obv, obv.rolling(20).mean()
     return r
 
 
@@ -141,8 +237,28 @@ def row(sym, name, df):
     o['v_macd'] = None if None in (o['macd'], o['macd_signal']) else sgn(o['macd'] > o['macd_signal'], o['macd'] < o['macd_signal'])
     mv, mp = o['mom10'], prev('mom10')
     o['v_mom'] = None if None in (mv, mp) else sgn(mv > mp, mv < mp)
-    ma_v = [o[k] for k in ['v_sma20', 'v_sma50', 'v_sma200', 'v_st', 'v_adx'] if o[k] is not None]
-    os_v = [o[k] for k in ['v_rsi', 'v_stoch', 'v_cci', 'v_macd', 'v_mom'] if o[k] is not None]
+    tk, kj, ct, cb = last(r['tenkan']), last(r['kijun']), last(r['cloud_top']), last(r['cloud_bot'])
+    o['ichimoku'] = None if None in (ct, cb) else (1 if px > ct else (-1 if px < cb else 0))
+    o['v_ichi'] = None if None in (tk, kj, ct, cb) else sgn(px > ct and tk > kj, px < cb and tk < kj)
+    ps = last(r['psar'])
+    o['psar'] = ps
+    o['v_psar'] = None if ps is None else (1 if px > ps else -1)
+    fv, fp = last(r['mfi']), prev('mfi')
+    o['mfi'] = fv
+    o['v_mfi'] = None if None in (fv, fp) else sgn(fv < 20 and fv > fp, fv > 80 and fv < fp)
+    ob, obm = last(r['obv']), last(r['obv_ma'])
+    o['v_obv'] = None if None in (ob, obm) else (1 if ob > obm else (-1 if ob < obm else 0))
+    # golden / death cross of SMA50 and SMA200 within the last 10 sessions
+    d50 = (r['ma50'] - r['ma200']).dropna().tail(11)
+    o['cross'] = ''
+    if len(d50) == 11:
+        sg = np.sign(d50.values)
+        if sg[-1] > 0 and (sg[:-1] < 0).any():
+            o['cross'] = 'golden'
+        elif sg[-1] < 0 and (sg[:-1] > 0).any():
+            o['cross'] = 'death'
+    ma_v = [o[k] for k in ['v_sma20', 'v_sma50', 'v_sma200', 'v_st', 'v_adx', 'v_ichi', 'v_psar'] if o[k] is not None]
+    os_v = [o[k] for k in ['v_rsi', 'v_stoch', 'v_cci', 'v_macd', 'v_mom', 'v_mfi', 'v_obv'] if o[k] is not None]
     o['ma_rating'] = float(np.mean(ma_v)) if ma_v else None
     o['osc_rating'] = float(np.mean(os_v)) if os_v else None
     parts = [x for x in (o['ma_rating'], o['osc_rating']) if x is not None]
@@ -171,7 +287,7 @@ def write(fname, rows, label):
 
 
 def run(fname, suffix, label, download):
-    uni = universe(fname)
+    uni = universe_list(fname)
     if not uni:
         print(fname, 'no universe'); return False
     tick = {s + suffix: (s, n) for s, n in uni}
