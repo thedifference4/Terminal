@@ -21,13 +21,17 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install
-        run: pip install --quiet requests beautifulsoup4 yfinance pandas numpy
+        run: pip install --quiet requests beautifulsoup4 yfinance pandas numpy borsapy
       - name: KAP disclosures
         run: python3 scripts/kap.py || echo "kap.py failed"
       - name: VIOP forwards
         run: python3 scripts/fxfwd.py || echo "fxfwd.py failed"
       - name: Live quotes
         run: python3 scripts/quotes.py || echo "quotes.py failed"
+      - name: Market histories, movers, return tables
+        run: python3 scripts/market.py || echo "market.py failed"
+      - name: Agenda headlines and league table
+        run: python3 scripts/news.py || echo "news.py failed"
       - name: Build page
         run: python3 build.py
       - name: Commit and push
