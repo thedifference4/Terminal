@@ -4,17 +4,17 @@ bdmk fs: tables [(1, 'Bilanço'), (2, 'Kâr Zarar'), (7, 'Rasyolar'), (8, 'Diğe
 bdmk vys: tables [(14, 'Bilanço'), (15, 'Kar/Zarar'), (16, 'Bilanço Dışı İşlemler'), (17, 'Diğer Bilgiler')] from 2020
 161 jobs, budget 2520s, 12 workers
 monthly t7 TL: 2 months
-monthly t4 TL: 2 months
-monthly t9 TL: 2 months
 monthly t3 TL: 2 months
 monthly t8 TL: 2 months
 monthly t2 TL: 2 months
+monthly t9 TL: 2 months
+monthly t4 TL: 2 months
 monthly t1 TL: 2 months
-monthly t16 TL: 2 months
 monthly t12 TL: 2 months
 monthly t17 TL: 2 months
-monthly t14 TL: 2 months
+monthly t16 TL: 2 months
 monthly t1 USD: 2 months
+monthly t14 TL: 2 months
 monthly t15 TL: 2 months
 monthly t13 TL: 2 months
 monthly t10 TL: 2 months
@@ -27,37 +27,66 @@ finturk t3: 1 quarters
 finturk t4: 1 quarters
 finturk t5: 1 quarters
 finturk t6: 1 quarters
-bdmk fk t1: 2 months
-bdmk fk t2: 5 months
-bdmk fk t3: 8 months
-checkpoint: 12 files, {'req': 815, 'err': 56}
 finturk t7: 1 quarters
+bdmk fk t1: 2 months
+bdmk fk t2: 2 months
+bdmk fk t3: 2 months
+bdmk fk t6: 2 months
+bdmk fk t7: 2 months
+bdmk fk t8: 2 months
+bdmk fk t9: 2 months
+bdmk fa t1: 2 months
+bdmk fa t2: 2 months
+bdmk fa t4: 2 months
+bdmk fa t5: 2 months
+bdmk fa t7: 2 months
+weekly p10001 t291: 40 weeks, 0 left
+weekly p10001 t290: 49 weeks, 0 left
+checkpoint: 12 files, {'req': 853, 'err': 5}
+weekly p10001 t293: 90 weeks, 0 left
+checkpoint: 10 files, {'req': 1516, 'err': 20}
+weekly p10001 t297: 88 weeks, 0 left
+bdmk fa t8: 2 months
+weekly p10001 t294: 100 weeks, 0 left
+weekly p10001 t289: 86 weeks, 0 left
+checkpoint: 13 files, {'req': 2002, 'err': 41}
+weekly p10001 t296: 133 weeks, 0 left
 daily: 36 items, dates ['2026-11-18', '2026-11-19', '2026-11-20', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26']
-checkpoint: 12 files, {'req': 1552, 'err': 63}
-bdmk fk t6: 81 months
-checkpoint: 13 files, {'req': 2296, 'err': 64}
-bdmk fk t7: 137 months
-bdmk fk t8: 93 months
-checkpoint: 13 files, {'req': 3021, 'err': 64}
-bdmk fk t9: 93 months
-checkpoint: 12 files, {'req': 3711, 'err': 65}
-bdmk fa t2: 137 months
-bdmk fa t1: 137 months
-checkpoint: 14 files, {'req': 4397, 'err': 65}
-checkpoint: 12 files, {'req': 5098, 'err': 65}
-bdmk fa t4: 137 months
-bdmk fa t7: 137 months
-checkpoint: 14 files, {'req': 5835, 'err': 65}
-bdmk fa t5: 130 months
-bdmk fa t8: 93 months
-weekly p10001 t291: 356 weeks, 38 left
-weekly p10001 t289: 367 weeks, 84 left
-bdmk fa t10: 44 months
-weekly p10001 t290: 376 weeks, 47 left
-weekly p10001 t293: 359 weeks, 88 left
-weekly p10001 t295: 344 weeks, 134 left
-weekly p10001 t292: 359 weeks, 130 left
-weekly p10001 t297: 374 weeks, 86 left
-weekly p10001 t294: 385 weeks, 98 left
-weekly p10001 t296: 340 weeks, 131 left
-done: 10 files written, {'req': 5958, 'err': 65}, 2467s
+bdmk fa t10: 51 months
+bdmk fs t1: 137 months
+checkpoint: 13 files, {'req': 2417, 'err': 69}
+bdmk vys t14: 27 months
+bdmk vys t15: 27 months
+weekly p10001 t295: 136 weeks, 0 left
+checkpoint: 11 files, {'req': 2861, 'err': 95}
+bdmk vys t16: 27 months
+weekly p10001 t292: 132 weeks, 0 left
+cards T.C. ZİRAAT BANKASI A.Ş.: 10 cards (2026 - Ekim)
+cards TÜRK EKONOMİ BANKASI A.Ş.: 8 cards (2026 - Ekim)
+cards ŞEKERBANK T.A.Ş.: 4 cards (2026 - Ekim)
+bdmk fs t2: 137 months
+cards CITIBANK A.Ş.: 1 cards (2026 - Ekim)
+bdmk vys t17: 28 months
+cards AKBANK T.A.Ş.: 11 cards (2026 - Ekim)
+checkpoint: 6 files, {'req': 3259, 'err': 106}
+bdmk fs t7: 137 months
+cards FREEDOM BANK A.Ş.: 3 cards (2026 - Ekim)
+cards TÜRKİYE GARANTİ BANKASI A.Ş.: 12 cards (2026 - Ekim)
+cards TÜRKİYE HALK BANKASI A.Ş.: 28 cards (2026 - Ekim)
+bdmk fs t11: 93 months
+cards BURGAN BANK A.Ş.: 2 cards (2026 - Ekim)
+cards FİBABANKA A.Ş.: 10 cards (2026 - Ekim)
+checkpoint: 1 files, {'req': 3564, 'err': 116}
+cards DENİZBANK A.Ş.: 3 cards (2026 - Ekim)
+cards AKTİF YATIRIM BANKASI A.Ş.: 1 cards (2026 - Ekim)
+cards HSBC BANK A.Ş.: 9 cards (2026 - Ekim)
+cards TÜRKİYE VAKIFLAR BANKASI T.A.O.: 25 cards (2026 - Ekim)
+cards KUVEYT TÜRK KATILIM BANKASI A.Ş.: 2 cards (2026 - Ekim)
+cards ICBC TURKEY BANK A.Ş.: 13 cards (2026 - Ekim)
+cards YAPI VE KREDİ BANKASI A.Ş.: 21 cards (2026 - Ekim)
+bdmk fs t12: 93 months
+cards TÜRK TİCARET BANKASI A.Ş.: 2 cards (2026 - Ekim)
+checkpoint: 0 files, {'req': 3743, 'err': 122}
+cards ALTERNATİFBANK A.Ş.: 11 cards (2026 - Ekim)
+bdmk fs t8: 93 months
+done: 0 files written, {'req': 3758, 'err': 124}, 2487s
