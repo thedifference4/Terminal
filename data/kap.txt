@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-02 10:04 Istanbul
+updated: 2026-12-02 11:04 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-02	HUZFA	Özel durum	İzmir Şube Adres Değişikliği Hakkında (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705040
+2026-12-02	TAMFA	Finansman	TRFTAMF32714 ISIN Kodlu Finansman Bonosunun 3. Kupon Ödemesinin Yapılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705039
+2026-12-02	MEKMD	Finansman	Finansman Bonosu İhracı Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705036
+2026-12-02	VAKFN	Finansal	Kredi Derecelendirme Notu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1704989
+2026-12-02	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1704982
 2026-12-02	DGATE	Geri alım	Geri Alımına İlişkin Programın Başlatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1704949
 2026-12-02	ISATR	Finansman	Sendikasyon Kredisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1704937
 2026-12-02	ZKBVK	Finansman	TRDZKVK32716 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1704925
@@ -67,8 +72,6 @@ date	code	type	summary	source	url
 2026-12-01	MEGMT	Yatırım	Yatırımcı İlişkileri Bölümü Yapılanması	KAP	https://www.kap.org.tr/tr/Bildirim/1704649
 2026-12-01	SMRVA	Finansman	TRFSUVY32716 ISIN Kodlu Finansman Bonosunun 3.Kupon Oranı Belirlenmesine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1704648
 2026-12-01	TAC	Finansman	Borçlanma Aracı İhraç Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1704643
-2026-12-01	TKNSA	Finansman	TRFTKNOA2613 ISIN Kodlu Finansman Bonosu Kupon Ödemesi ve Anapara İtfası (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1704629
-2026-12-01	EMVAR	Finansman	TRDEMVK62722 ISIN Kodlu Kira Sertifikasının 6. Dönemsel Getiri Ödemesi Hk. (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1704625
 2026-12-01	QYHOL	Özel durum	Adli Sürece İlişkin Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1704595
 2026-12-01	FONET	Yeni iş	Hatay İl Sağlık Müdürlüğü ile İmzalanan Sözleşme Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1704585
 2026-12-01	AKFYE	Özel durum	2027 Yılı EPDK YEKDEM Başvuruları	KAP	https://www.kap.org.tr/tr/Bildirim/1704568
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-11-30	RAYSG	Özel durum	SEDDK İdari Para Cezası	KAP	https://www.kap.org.tr/tr/Bildirim/1703522
 2026-11-30	ONCSM	Sermaye	Şirketimiz İç Kaynaklardan Bedelsiz Sermaye Artışı SPK Onayı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1703517
 2026-11-30	GZNMI	Özel durum	Uzakrota Travel Awards 2026 Kapsamında Alınan Ödül Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1703513
-2026-11-30	ISSEN	Finansal	Kredi Derecelendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1703499
-2026-11-30	QUICK	Özel durum	SEDDK Tarafından Uygulanan İdari Para Cezası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1703497
-2026-11-30	YBTAS	Özel durum	Geçici Fırın Duruşu	KAP	https://www.kap.org.tr/tr/Bildirim/1703487
 ```
