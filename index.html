@@ -106,7 +106,11 @@ html, body { margin: 0; background: #000; }
 .tabs .hint { margin-left: 8px; }
 .al-strip { display: flex; align-items: center; gap: 8px; border: 1px solid var(--ln); background: #0a0a0a; padding: 2px 6px; font-size: 11px; min-height: 22px; overflow: hidden; }
 .al-lab { background: var(--dn); color: #000; font-weight: 700; padding: 0 5px; letter-spacing: .06em; flex: 0 0 auto; }
-.al-items { display: flex; gap: 14px; overflow-x: auto; white-space: nowrap; flex: 1 1 auto; scrollbar-width: none; }
+.al-view { flex: 1 1 auto; overflow: hidden; white-space: nowrap; position: relative; -webkit-mask-image: linear-gradient(90deg, #000 92%, transparent); mask-image: linear-gradient(90deg, #000 92%, transparent); }
+.al-track { display: inline-flex; gap: 28px; will-change: transform; }
+.al-it { color: var(--tx); text-decoration: none; } a.al-it:hover { text-decoration: underline; }
+.al-src { font-style: normal; font-size: 9px; text-transform: uppercase; color: #000; background: #555; padding: 0 3px; margin-right: 5px; letter-spacing: .05em; }
+.al-it.high .al-src { background: var(--dn); } .al-it.medium .al-src { background: var(--am); } .al-it.low .al-src { background: var(--cy); }
 .al-it b { margin-right: 4px; } .al-it.high b { color: var(--dn); } .al-it.medium b { color: var(--am); } .al-it.low b { color: var(--cy); }
 .al-bell { font: inherit; font-size: 10.5px; background: #161616; color: var(--mu); border: 1px solid var(--ln); padding: 1px 6px; cursor: pointer; flex: 0 0 auto; }
 .ht-tab { color: #7dffa8 !important; }
@@ -5302,9 +5306,12 @@ window.FI = (function () {
   });
 
   // ---------- 5. ALERT strip (global) ----------
+  const ymd = (d) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
+  const TT_today = () => ymd(new Date());
+  const TT_ago = (n) => ymd(new Date(Date.now() - n * 864e5));
   const TH = { usd: 0.75, xu: 3, tlref_bp: 50, res_bn: 3, bond_mn: 500, eq_mn: 300, chk: 15 };
   function alerts() {
-    const a = []; const add = (lv, k, t) => a.push({ lv, k, t });
+    const a = [], seenA = new Set(); const add = (lv, k, t, src, url) => { const key = k + '|' + t; if (seenA.has(key)) return; seenA.add(key); a.push({ lv, k, t, src: src || 'veri', url }); };
     const u = byDate(rows('usd').filter((x) => isN(x.close)), 'date');
     if (u.length > 1) { const r = pch(u[u.length - 1].close, u[u.length - 2].close); if (Math.abs(r) >= TH.usd) add('high', 'USD/TRY', 'Günlük ' + PC(r) + ' → ' + N(u[u.length - 1].close, 4)); const w = u.length > 5 ? pch(u[u.length - 1].close, u[u.length - 6].close) : null; if (isN(w) && Math.abs(w) >= 2) add('medium', 'USD/TRY', '5 günde ' + PC(w)); }
     const b = rows('bist')[0]; if (b && isN(b.change_percent) && Math.abs(b.change_percent) >= TH.xu) add(Math.abs(b.change_percent) >= 5 ? 'high' : 'medium', 'BIST 100', 'Günlük ' + PC(b.change_percent) + ' → ' + N(b.value, 0));
@@ -5317,6 +5324,37 @@ window.FI = (function () {
     const S = window.TTship; if (S && S.chk) S.chk.forEach((c) => { if (isN(c.yoy) && Math.abs(c.yoy) >= TH.chk * (c.id === 'chokepoint3' ? 1 : 2)) add(c.id === 'chokepoint3' || c.id === 'chokepoint6' ? 'medium' : 'low', c.name.toUpperCase(), 'Geçişler yıllık ' + PC(c.yoy) + ' (7G ort. ' + N(c.n7, 0) + '/gün)'); });
     if (S && S.tr) { const l = S.tr[S.tr.length - 1], p = S.tr.find((z) => z.t === l.t - 364 * 864e5); const r = p ? pch(l.export_7, p.export_7) : null; if (isN(r) && Math.abs(r) >= 20) add('low', 'DENİZ İHRACATI', 'Tonaj yıllık ' + PC(r) + ' (7G)'); }
     const nv = rows('nav_tbl').find((z) => z.sym === 'BDRY'); if (nv && isN(nv.m1) && Math.abs(nv.m1) >= 20) add('low', 'NAVLUN', 'Kuru dökme navlun 1 ayda ' + PC(nv.m1));
+    // ---- live and frequently refreshed data (band every 5 min, heat maps every 15 min, KAP hourly, news hourly)
+    const BAND = { 'USD/TRY': [0.5, 1], 'EUR/TRY': [0.8, 1.5], 'GBP/TRY': [1, 2], 'EUR/USD': [0.8, 1.5], 'DXY': [0.8, 1.5], 'Gram altın': [2, 3.5], 'Ons altın': [2, 3.5], 'Gümüş': [3, 5],
+      'Platin': [3, 5], 'Brent': [3, 5], 'BIST 100': [2.5, 4], 'BIST 30': [2.5, 4], 'S&P 500': [1.5, 3], 'Nasdaq 100': [2, 3.5], 'DAX': [1.5, 3], 'Bitcoin': [5, 8] };
+    rows('band').forEach((r) => { const th = BAND[r.label]; if (!th || !isN(r.chg_pct)) return; const m = Math.abs(r.chg_pct);
+      if (m >= th[0]) add(m >= th[1] ? 'high' : 'medium', String(r.label).toLocaleUpperCase('tr-TR'), 'Günlük ' + PC(r.chg_pct) + ' → ' + N(r.price, String(r.label).includes('/') ? 4 : 2), 'canlı'); });
+    const vix = rows('volq1').find((r) => r.symbol === '^VIX'); if (vix && isN(vix.current_price) && vix.current_price >= 20) add(vix.current_price >= 25 ? 'high' : 'medium', 'VIX', 'Korku endeksi ' + N(vix.current_price, 1) + (vix.current_price >= 25 ? ' (stres bölgesi)' : ' (gerginlik)'), 'canlı');
+    const heat = (id, label, th) => {
+      const h = rows(id).filter((r) => r.symbol && isN(r.chg1d)); if (!h.length) return;
+      const up = h.filter((r) => r.chg1d >= th).sort((p, q) => q.chg1d - p.chg1d).slice(0, 4), dn = h.filter((r) => r.chg1d <= -th).sort((p, q) => p.chg1d - q.chg1d).slice(0, 4);
+      if (up.length) add(up[0].chg1d >= 2 * th ? 'medium' : 'low', label + ' ▲', up.map((r) => r.symbol + ' ' + PC(r.chg1d)).join(', '), 'ısı');
+      if (dn.length) add(dn[0].chg1d <= -2 * th ? 'high' : 'medium', label + ' ▼', dn.map((r) => r.symbol + ' ' + PC(r.chg1d)).join(', '), 'ısı');
+      const v = h.filter((r) => isN(r.relvol) && r.relvol >= 3).sort((p, q) => q.relvol - p.relvol).slice(0, 3); if (v.length) add('low', label + ' HACİM', v.map((r) => r.symbol + ' ' + N(r.relvol, 1) + '× ort.').join(', '), 'ısı');
+      const gc = h.filter((r) => r.cross === 'golden').map((r) => r.symbol), dc = h.filter((r) => r.cross === 'death').map((r) => r.symbol);
+      if (gc.length) add('low', label + ' GOLDEN CROSS', gc.slice(0, 5).join(', ') + ' (50G, 200G'+"'"+'ü yukarı kesti, son 10 gün)', 'ısı');
+      if (dc.length) add('low', label + ' DEATH CROSS', dc.slice(0, 5).join(', ') + ' (50G, 200G'+"'"+'ü aşağı kesti)', 'ısı');
+    };
+    heat('heat_bist', 'BIST 100', 5); heat('heat_ndx', 'NASDAQ', 5);
+    const bx = rows('heat_bistx').filter((r) => isN(r.relvol)).sort((p, q) => q.relvol - p.relvol)[0]; if (bx && bx.relvol >= 4) add('low', 'BIST 100 DIŞI', bx.symbol + ' hacmi ' + N(bx.relvol, 1) + '× ortalama, günlük ' + PC(bx.chg1d), 'ısı');
+    const fa = rows('fa_bist'); if (fa.length) { const fm = new Map(fa.map((r) => [String(r.symbol), r]));
+      const st = rows('heat_bist').filter((r) => isN(r.rating) && fm.has(String(r.symbol)) && isN(fm.get(String(r.symbol)).fscore)).map((r) => ({ s: r.symbol, c: 0.5 * r.rating + 0.5 * (fm.get(String(r.symbol)).fscore - 50) / 50 }));
+      const top = st.filter((x) => x.c > 0.5).sort((p, q) => q.c - p.c).slice(0, 4); if (top.length) add('low', 'TEMEL+TEKNİK', 'Güçlü pozitif: ' + top.map((x) => x.s + ' ' + SG(x.c, 2)).join(', '), 'skor'); }
+    const today = TT_today();
+    const kap = rows('kap').filter((r) => String(r.date) === today);
+    const KAPT = [['Birleşme', 'high'], ['Halka arz', 'medium'], ['Sermaye', 'medium'], ['Temettü', 'medium'], ['Ortak işlemi', 'medium'], ['Geri alım', 'low'], ['Yeni iş', 'low'], ['Yatırım', 'low'], ['Satış', 'low']];
+    KAPT.forEach(([t, lv]) => { const c = [...new Set(kap.filter((r) => r.type === t).map((r) => r.code))]; if (c.length) add(lv, 'KAP · ' + t.toLocaleUpperCase('tr-TR'), c.slice(0, 6).join(', ') + (c.length > 6 ? ' +' + (c.length - 6) : ''), 'kap'); });
+    const HOT = /faiz|enflasyon|TÜFE|dolar|kur\b|Merkez Bankası|TCMB|rezerv|zam|vergi|borsa|BIST|petrol|altın|savaş|ateşkes|saldırı|deprem|seçim|Fed\b|ECB|yaptırım|grev|iflas|rekor|kriz|resesyon|tarife|gümrük|asgari ücret|not (artırımı|indirimi)|Moody|Fitch|S&P/i;
+    const NOISE = /öldür|cinayet|bıçak|kaza|maç|gol|transfer|magazin/i;
+    rows('gundem').filter((r) => r.category !== 'Spor' && String(r.date) >= TT_ago(1) && HOT.test(r.headline) && !NOISE.test(r.headline)).slice(0, 5)
+      .forEach((r) => add('low', 'HABER · ' + String(r.source || r.category).toLocaleUpperCase('tr-TR'), r.headline, 'haber', r.url));
+    ['cal_this', 'cal_global'].forEach((id) => rows(id).filter((r) => String(r.date) === today && r.importance === 'high' && r.actual != null && String(r.actual) !== '').slice(0, 4)
+      .forEach((r) => add('medium', 'VERİ · ' + r.country, r.event + ': ' + r.actual + (r.forecast != null && String(r.forecast) !== '' ? ' (beklenti ' + r.forecast + ')' : '') + (r.previous != null && String(r.previous) !== '' ? ' · önceki ' + r.previous : ''), 'takvim')));
     const o = { high: 0, medium: 1, low: 2 }; return a.sort((p, q) => o[p.lv] - o[q.lv]);
   }
   window.TTalerts = alerts;
@@ -5328,16 +5366,43 @@ window.FI = (function () {
     Object.keys(seen).forEach((k) => { if (Date.now() - seen[k] > 7 * 864e5) delete seen[k]; });
     try { localStorage.setItem('tl-seen', JSON.stringify(seen)); } catch (e) { /* ignore */ }
   }
+  // Ticker: one item steps to the left edge, then holds for HOLD ms so it can be read; hover pauses. Rebuilt on every data update, keeping the item on screen.
+  const HOLD = 5000, MOVE = 700; let tick = null, curKey = '';
+  const keyOf = (x) => x.k + '|' + x.t;
+  function runTicker(view, track) {
+    clearTimeout(tick);
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const step = () => {
+      if (!track.isConnected) return;
+      if (track.scrollWidth <= view.clientWidth + 4 || track.children.length < 2) { tick = setTimeout(step, HOLD); return; }
+      if (view.matches(':hover')) { tick = setTimeout(step, 400); return; }
+      const first = track.firstElementChild, w = first.getBoundingClientRect().width + 28;
+      const done = () => { track.style.transition = 'none'; track.style.transform = 'translateX(0)'; track.appendChild(first); curKey = track.firstElementChild.dataset.key || ''; tick = setTimeout(step, HOLD); };
+      if (reduce) { done(); return; }
+      track.style.transition = 'transform ' + MOVE + 'ms ease-in-out'; track.style.transform = 'translateX(' + (-w) + 'px)';
+      tick = setTimeout(done, MOVE + 20);
+    };
+    tick = setTimeout(step, HOLD);
+  }
   dash.draw('al-strip', (el) => {
     const list = alerts(); el.replaceChildren();
-    const lab = document.createElement('span'); lab.className = 'al-lab'; lab.textContent = list.length ? 'ALERT ' + list.length : 'ALERT · sakin'; el.appendChild(lab);
-    const box = document.createElement('span'); box.className = 'al-items';
-    list.forEach((x) => { const s = document.createElement('span'); s.className = 'al-it ' + x.lv; const k = document.createElement('b'); k.textContent = x.k; s.append(k, document.createTextNode(' ' + x.t)); box.appendChild(s); });
-    if (!list.length) { const s = document.createElement('span'); s.className = 'mu'; s.textContent = 'eşik aşan hareket yok · kur ±%' + TH.usd + ', BIST ±%' + TH.xu + ', TLREF ±' + TH.tlref_bp + 'bp, rezerv ±$' + TH.res_bn + 'mr/hafta, yabancı akış, boğaz trafiği'; box.appendChild(s); }
-    el.appendChild(box);
+    const hi = list.filter((x) => x.lv === 'high').length;
+    const lab = document.createElement('span'); lab.className = 'al-lab'; lab.textContent = list.length ? 'ALERT ' + list.length + (hi ? ' · ' + hi + ' kritik' : '') : 'ALERT · sakin'; el.appendChild(lab);
+    const view = document.createElement('span'); view.className = 'al-view';
+    const track = document.createElement('span'); track.className = 'al-track';
+    let items = list.slice(); const i0 = items.findIndex((x) => keyOf(x) === curKey); if (i0 > 0) items = items.slice(i0).concat(items.slice(0, i0));
+    items.forEach((x) => {
+      const s = document.createElement(x.url ? 'a' : 'span'); s.className = 'al-it ' + x.lv; s.dataset.key = keyOf(x);
+      if (x.url) { s.href = x.url; s.target = '_blank'; s.rel = 'noopener'; }
+      const g = document.createElement('i'); g.className = 'al-src'; g.textContent = x.src;
+      const k = document.createElement('b'); k.textContent = x.k; s.append(g, k, document.createTextNode(' ' + x.t)); track.appendChild(s); });
+    if (!list.length) { const s = document.createElement('span'); s.className = 'mu'; s.textContent = 'eşik aşan hareket yok · kur ±%' + TH.usd + ', BIST ±%' + TH.xu + ', TLREF ±' + TH.tlref_bp + 'bp, rezerv ±$' + TH.res_bn + 'mr/hafta, yabancı akış, boğaz trafiği, canlı fiyatlar, KAP, haberler'; track.appendChild(s); }
+    view.appendChild(track); el.appendChild(view);
     if ('Notification' in window) { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'al-bell'; bt.textContent = notifyOn() ? '🔔 bildirim açık' : '🔕 bildirim'; bt.title = 'Sayfa açıkken yeni HIGH/MED uyarıları masaüstü bildirimi olarak gönderir';
       bt.addEventListener('click', async () => { const on = !notifyOn(); if (on && Notification.permission !== 'granted') { const p = await Notification.requestPermission(); if (p !== 'granted') return; } try { localStorage.setItem('tl-notify', on ? '1' : '0'); } catch (e) { /* ignore */ } window.TTredraw('al-strip'); });
       el.appendChild(bt); }
+    curKey = items.length ? keyOf(items[0]) : '';
+    runTicker(view, track);
     notify(list);
   });
   document.addEventListener('tt-ship', () => { ['al-strip', 'dt-tbl'].forEach((n) => window.TTredraw && window.TTredraw(n)); });
