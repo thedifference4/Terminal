@@ -4393,7 +4393,7 @@ window.FI = (function () {
   const sortRows = (rs) => (rs || []).slice().sort((a, b) => a.tarih < b.tarih ? -1 : 1);
   const asOfRow = (rs, d, keyTest) => { const r = sortRows(rs).filter((x) => x.tarih <= d && keyTest(x)); return r[r.length - 1] || null; };
 
-  dash.calc('ois_path', { inputs: ['bills', 'fi_curves', 'rates', 'pka', 'ois_hist'], title: 'ois_path', fn: (bills, curves, rates, pka, hist) => {
+  dash.calc('ois_path', { inputs: ['bills', 'fi_curves', 'rates', 'pka', 'ois_hist', 'polrates1'], title: 'ois_path', fn: (bills, curves, rates, pka, hist, pol) => {
     const done = (hist || []).filter((r) => r.gap_bp != null); const lastDone = done.length ? T(done[done.length - 1].date) : 0;
     const recent = done.filter((r) => T(r.date) > lastDone - 182 * DAY); const gap = recent.length ? d3.median(recent, (r) => r.gap_bp) : null;
     const hasBill = (r) => Object.keys(r).some((k) => /^TRB/.test(k) && isN(r[k]));
@@ -4405,16 +4405,25 @@ window.FI = (function () {
       const rhist = rr.filter((r) => r.tarih <= date).slice(-20); if (!rhist.length) return null;
       const aofm = rhist[rhist.length - 1].aofm, aOn = wkToOn(aofm);
       const basis = d3.median(rhist, (r) => r.tlref - wkToOn(r.aofm)); // TLREF vs AWFC on an overnight basis
-      const bo = billObs(brow, t0).map((o) => gapBp ? Object.assign({}, o, { ldf: o.ldf + gapBp / 1e4 * o.d / 365 }) : o); const lastBill = d3.max(bo, (o) => o.d) || 0;
-      const obs = bo.concat(curveObs(g, lastBill));
+      // bill-richness adjustment: full up to 3 months, fading linearly to zero at one year (beyond that bonds carry term premium instead)
+      const fade = (d) => d <= 91 ? 1 : Math.max(0, 1 - (d - 91) / 274);
+      const adjObs = (o) => gapBp ? Object.assign({}, o, { ldf: o.ldf + gapBp * fade(o.d) / 1e4 * o.d / 365 }) : o;
+      const bo = billObs(brow, t0).map(adjObs); const lastBill = d3.max(bo, (o) => o.d) || 0;
+      const obs = bo.concat(curveObs(g, lastBill).map(adjObs));
       const res = bootstrap(t0, obs, aOn + basis); if (!res) return null;
       let prev = aofm;
       const meets = res.meets.map((m) => { const pol = onToWk(m.on - basis); const o = { date: m.date, official: !!m.off, days: m.d, on: R2(m.on), policy: R2(pol), chg_bp: Math.round((pol - prev) * 100), cum_bp: Math.round((pol - aofm) * 100), src: m.d <= lastBill ? 'bills' : 'bond curve' }; prev = pol; return o; });
       return { label, date: brow.tarih, t0, aofm, aofm_on: R2(aOn), basis_bp: Math.round(basis * 100), tlref: rhist[rhist.length - 1].tlref, stub_on: R2(aOn + basis), last_bill_days: lastBill, last_bill_date: iso(t0 + lastBill * DAY), meets, fit: res.fit, bills: bo };
     };
-    const now = build('Today', 'Today'), ago = build('1M ago', '1M ago');
+    // T-bills trade rich to the overnight rate (banks hold them for liquidity): over the last six months of completed windows
+    // they priced the 3-month O/N |gap| below what TLREF then averaged. That bias is removed from every bill before fitting,
+    // otherwise it shows up as phantom cuts at the next meetings. The unadjusted fit is kept as 'raw' for comparison.
+    const adj = gap != null && gap < 0 ? gap : 0;
+    const now = build('Today', 'Today', adj), ago = build('1M ago', '1M ago', adj), raw = build('Today', 'Today');
+    const pr = sortRows((pol || []).map((r) => Object.assign({ tarih: r.tarih || r.date }, r))).filter((r) => isN(r.BISPOLFAIZ_TUR)).pop();
+    const policy = pr ? pr.BISPOLFAIZ_TUR : null;
     const p = sortRows(pka).filter((r) => isN(r.ppk_ilk)).pop() || null;
-    return [{ now, ago, survey: p, gap_bp: gap != null ? Math.round(gap) : null, gap_n: recent.length, gap_all: done.length ? Math.round(d3.median(done, (r) => r.gap_bp)) : null, gap_from: recent.length ? recent[0].date : null, gap_to: recent.length ? recent[recent.length - 1].date : null }];
+    return [{ now, ago, raw, policy, adj_bp: Math.round(adj), survey: p, gap_bp: gap != null ? Math.round(gap) : null, gap_n: recent.length, gap_all: done.length ? Math.round(d3.median(done, (r) => r.gap_bp)) : null, gap_from: recent.length ? recent[0].date : null, gap_to: recent.length ? recent[recent.length - 1].date : null }];
   } });
 
   // Curve in overnight terms: bills, bonds, fitted curve and the path-implied average
@@ -4473,7 +4482,7 @@ window.FI = (function () {
   kv('ois-k-gap', () => { const p = P(); return isN(p.gap_bp) && { text: BP(p.gap_bp) + ' bp', tone: p.gap_bp }; });
   kv('ois-k-gap-c', () => { const p = P(); return isN(p.gap_bp) && { text: '3M bills vs realised TLREF · 6M median · 1Y ' + BP(p.gap_all) }; });
   kv('ois-k-m1', () => { const p = P().now; const m = p && p.meets[0]; return m && { text: BP(m.chg_bp) + ' bp', tone: -m.chg_bp }; });
-  kv('ois-k-m1-c', () => { const p = P(); const m = p.now && p.now.meets[0]; return m && { text: 'priced for ' + fmtDs(D(m.date)) + ' MPC · survey ' + (p.survey ? BP(Math.round((p.survey.ppk_ilk - p.now.aofm) * 100)) + ' bp' : '—') }; });
+  kv('ois-k-m1-c', () => { const p = P(); const m = p.now && p.now.meets[0]; return m && { text: 'vs funding · ' + fmtDs(D(m.date)) + ' MPC → ' + N(m.policy) + '% · policy ' + (isN(p.policy) ? N(p.policy) + '%' : '—') + ' · survey ' + (p.survey ? N(p.survey.ppk_ilk) + '%' : '—') }; });
   kv('ois-k-6m', () => { const m = at(P().now, 6.5); return m && { text: BP(m.cum_bp) + ' bp', tone: -m.cum_bp }; });
   kv('ois-k-6m-c', () => { const m = at(P().now, 6.5); return m && { text: 'cumulative to ' + fmtD(D(m.date)) + ' · policy ' + N(m.policy) + '%' }; });
   kv('ois-k-12', () => { const m = at(P().now, 12); return m && { text: N(m.policy) + '%' }; });
@@ -4483,11 +4492,11 @@ window.FI = (function () {
     const m1 = n.meets[0], m6 = at(n, 6.5), m12 = at(n, 12), s = p.survey;
     const k = document.createElement('span'); k.className = 'k'; k.textContent = 'SUMMARY'; el.appendChild(k);
     const add = (t, b) => { const e = document.createElement(b ? 'b' : 'span'); e.textContent = t; el.appendChild(e); };
-    add('CBRT funding rate '); add(N(n.aofm) + '%', 1); add(' (TLREF ' + N(n.tlref) + '%). Bills and bonds price '); add(BP(m1.chg_bp) + ' bp', 1); add(' at the ' + fmtDs(D(m1.date)) + ' meeting');
+    add('CBRT funding rate '); add(N(n.aofm) + '%', 1); add(' (TLREF ' + N(n.tlref) + '%), policy rate ' + (isN(p.policy) ? N(p.policy) + '%' : '—') + '. After removing the usual bill richness (' + Math.abs(p.adj_bp || 0) + ' bp), bills and bonds price the funding rate '); add(BP(m1.chg_bp) + ' bp', 1); add(' lower after the ' + fmtDs(D(m1.date)) + ' meeting, i.e. ' + N(m1.policy) + '% in 1-week repo terms' + (isN(p.policy) ? ' (' + BP(Math.round((m1.policy - p.policy) * 100)) + ' bp vs the policy rate)' : '') + '; part of this is the funding rate returning from the top of the corridor towards the policy rate');
     if (m6) { add(', '); add(BP(m6.cum_bp) + ' bp', 1); add(' in total by ' + fmtD(D(m6.date))); }
     if (m12) { add(' and a policy rate of '); add(N(m12.policy) + '%', 1); add(' in a year'); }
     add('. Survey: '); add(s ? N(s.ppk_ilk) + '%' : '—', 1); add(' at the next meeting, '); add(s ? N(s.ppk_12a) + '%' : '—', 1); add(' in 12 months.');
-    if (isN(p.gap_bp)) { add(' Caution: over the past six months of completed windows, bills priced the 3-month overnight rate '); add(Math.abs(p.gap_bp) + ' bp', 1); add(' below what TLREF then averaged, so near-term cuts look larger than they probably are; beyond March 2027 the path comes from bonds and includes term premium.'); }
+    if (p.raw && p.raw.meets[0]) { add(' Unadjusted bills would imply '); add(BP(p.raw.meets[0].chg_bp) + ' bp', 1); add(', but over the past six months bills priced the 3-month overnight rate ' + Math.abs(p.gap_bp || 0) + ' bp below what TLREF then averaged; the yellow line removes that bias (fully up to 3 months, fading out by one year). Beyond March 2027 the path comes from bonds and includes term premium.'); }
   });
 
   // OIS 1: policy path chart
@@ -4495,7 +4504,7 @@ window.FI = (function () {
     d3.select(el).selectAll('*').remove();
     const p = P(), n = p.now; if (!n) { el.innerHTML = '<div class="tt-empty">No data.</div>'; return; }
     const lg = d3.select(el).append('div').attr('class', 'tt-legend');
-    [['TLREF, last 3 months (actual)', '#e8e8e8'], ['Market-implied', '#ffd23c'], ['1 month ago', '#8a8a8a', 1], ['Next 3M, adjusted for the usual bill gap', '#ff8c3c', 1], ['Survey (CBRT SMP)', '#3cc8f0'], ['CBRT funding rate', '#5a5a5a', 1]].forEach(([t, c, d]) => lg.append('span').attr('class', d ? 'dash' : null).style('--sw', c).text(t));
+    [['TLREF, last 3 months (actual)', '#e8e8e8'], ['Market-implied (bill richness removed)', '#ffd23c'], ['Raw: bills as quoted', '#b05a5a', 1], ['1 month ago', '#8a8a8a', 1], ['Policy rate (1-week repo)', '#2ee66b', 1], ['Next 3M, adjusted for the usual bill gap', '#ff8c3c', 1], ['Survey (CBRT SMP)', '#3cc8f0'], ['CBRT funding rate', '#5a5a5a', 1]].forEach(([t, c, d]) => lg.append('span').attr('class', d ? 'dash' : null).style('--sw', c).text(t));
     const W = Math.max(320, el.clientWidth), H = 320, m = { t: 22, r: 16, b: 36, l: 44 };
     const t0 = n.t0, tEnd = t0 + 745 * 864e5;
     const step = (q) => { if (!q) return []; const v = [{ x: new Date(q.t0), y: q.aofm }]; q.meets.forEach((x) => v.push({ x: D(x.date), y: x.policy })); v.push({ x: new Date(Math.max(tEnd, q.t0)), y: q.meets.length ? q.meets[q.meets.length - 1].policy : q.aofm }); return v; };
@@ -4507,7 +4516,8 @@ window.FI = (function () {
     // realised TLREF over the last ~3 months, so the current level (and any recent jump) is visible next to the priced path
     const rmap = new Map(); rows('rates_hist').concat(rows('rates')).forEach((r) => { const v = r && (isN(r.tlref) ? r.tlref : r.BISTTLREF_ORAN); if (r && r.tarih && isN(v)) rmap.set(String(r.tarih).slice(0, 10), v); });
     const real = Array.from(rmap, ([d, v]) => ({ x: D(d), y: v })).filter((v) => +v.x >= t0 - 92 * 864e5 && +v.x <= t0 + 864e5).sort((a, b) => a.x - b.x);
-    const ys = sv.concat(sa, sj, surv, real).map((v) => v.y).concat([n.aofm]);
+    const sr = p.raw ? clip(step(p.raw)) : [];
+    const ys = sv.concat(sa, sj, surv, real, sr).map((v) => v.y).concat([n.aofm]).concat(isN(p.policy) ? [p.policy] : []);
     const y = d3.scaleLinear().domain([d3.min(ys) - 1, d3.max(ys) + 1]).nice().range([H - m.b, m.t]);
     const x = d3.scaleUtc().domain([new Date(t0 - (real.length ? 92 : 3) * 864e5), new Date(tEnd)]).range([m.l, W - m.r]);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Market-implied CBRT policy path');
@@ -4531,6 +4541,9 @@ window.FI = (function () {
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(n.aofm)).attr('y2', y(n.aofm)).style('stroke', '#6a6a6a').style('stroke-dasharray', '5 3');
     svg.append('text').attr('x', W - m.r - 4).attr('y', y(n.aofm) - 4).attr('text-anchor', 'end').style('fill', '#8a8a8a').style('font-size', '10px').text('funding rate today ' + N(n.aofm) + '%');
     const line = d3.line().x((d) => x(d.x)).y((d) => y(d.y)).curve(d3.curveStepAfter);
+    if (sr.length) svg.append('path').datum(sr).attr('d', line).style('fill', 'none').style('stroke', '#b05a5a').style('stroke-width', 1.2).style('stroke-dasharray', '2 3');
+    if (isN(p.policy)) { svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(p.policy)).attr('y2', y(p.policy)).style('stroke', '#2ee66b').style('stroke-dasharray', '6 4').style('opacity', 0.7);
+      svg.append('text').attr('x', m.l + 120).attr('y', y(p.policy) + 12).attr('text-anchor', 'start').style('fill', '#2ee66b').style('font-size', '10px').text('policy rate ' + N(p.policy) + '% (1-week repo)'); }
     if (sa.length) svg.append('path').datum(sa).attr('d', line).style('fill', 'none').style('stroke', '#8a8a8a').style('stroke-width', 1.4).style('stroke-dasharray', '5 3');
     if (sj.length) { svg.append('path').datum(sj).attr('d', d3.line().x((d) => x(d.x)).y((d) => y(d.y))).style('fill', 'none').style('stroke', '#ff8c3c').style('stroke-width', 2.2).style('stroke-dasharray', '6 3'); svg.append('text').attr('x', x(sj[1].x) + 4).attr('y', y(g3) + 3).style('fill', '#ff8c3c').style('font-size', '10px').text(N(g3) + '% avg (gap ' + BP(p.gap_bp) + ' bp removed)'); }
     const pth = svg.append('path').datum(sv).attr('d', line).style('fill', 'none').style('stroke', '#ffd23c').style('stroke-width', 2.6);
