@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-02 14:06 Istanbul
+updated: 2026-12-02 14:28 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-02	QUICK	Yönetim	Olağanüstü Genel Kurul Toplantısı Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705166
+2026-12-02	PCILT	Yatırım	Genel Yatırımcı Sunumu ve Yatırımcı Webinarı	KAP	https://www.kap.org.tr/tr/Bildirim/1705163
+2026-12-02	ADB	Finansman	TRFANBK32710 ISIN Kodlu Finansman Bonosu Kupon Ödemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705162
 2026-12-02	DNFIN	Finansman	TRFDNFK62712 Kodlu finansman bonosunun kupon ödemesi yapılmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705152
 2026-12-02	SMRVA	Finansman	TRFSUVY32716 ISIN Kodlu Finansman Bonosunun 3.Kupon Ödemesine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1705151
 2026-12-02	TDGYO	Yönetim	2025 Yılı Olağan Genel Kurul Toplantısının Ertelenmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705121
@@ -71,7 +74,6 @@ date	code	type	summary	source	url
 2026-12-01	ARCLK	Satış	Arçelik Hitachi Home Appliances B.V. Payının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1704817
 2026-12-01	HTTBT	Yeni iş	CEIBA Intercontinental?ın Hitit Bilgisayar Hizmetleri A.Ş.?nin yazılım çözümlerini kullanmaya başlaması	KAP	https://www.kap.org.tr/tr/Bildirim/1704815
 2026-12-01	SUMAS	Yatırım	Edremit Fabrikası Ana Dağıtım Panoları Modernizasyon Yatırımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704814
-2026-12-01	MDASM	Finansman	Midas Menkul Değerler A.Ş. İhraç Belgesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1704813
 2026-12-01	BORLS	Özel durum	Borlease Otomotiv A.Ş 30.09.2026 TTK 376 Bilançosu	KAP	https://www.kap.org.tr/tr/Bildirim/1704792
 2026-12-01	PRDGS	Yönetim	Yönetim Kurulu Üyesi Atanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704786
 2026-12-01	SEYKM	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisi Ataması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704782
@@ -134,7 +136,6 @@ date	code	type	summary	source	url
 2026-11-30	BORLS	Yönetim	Bağımsız Yönetim Kurulu Üyesi Başvurusu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1703923
 2026-11-30	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+9 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1703922
 2026-11-30	KCHOL	Özel durum	Üst Düzey Yönetici Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1703912
-2026-11-30	PRDGS	Yönetim	Bağımsız Yönetim Kurulu Üyesi Atanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1703906
 2026-11-30	BNTAS	Özel durum	Yeniden Değerleme Yaptırılması	KAP	https://www.kap.org.tr/tr/Bildirim/1703904
 2026-11-30	DERHL	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisinin Görevinden Ayrılması	KAP	https://www.kap.org.tr/tr/Bildirim/1703899
 2026-11-30	VEYAS	Sermaye	Bağlı Ortaklıklarımızın Sermaye Artırımları	KAP	https://www.kap.org.tr/tr/Bildirim/1703896
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-11-30	DCTTR	Özel durum	Yönetici Sorumluluk Sigortasının Yenilenmesi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1703580
 2026-11-30	ALCTL	Yeni iş	Şirketimizin satışa yönelik aldığı yeni iş emri hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1703568
 2026-11-30	RYGYO	Birleşme	Rekabet Kurulu Onayı ve Satın Alma Görüşmelerine Başlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1703567
-2026-11-30	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1703564
 ```
