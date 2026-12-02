@@ -159,7 +159,7 @@
     d3.select(el).selectAll('*').remove();
     const p = P(), n = p.now; if (!n) { el.innerHTML = '<div class="tt-empty">No data.</div>'; return; }
     const lg = d3.select(el).append('div').attr('class', 'tt-legend');
-    [['Market-implied', '#ffd23c'], ['1 month ago', '#8a8a8a', 1], ['Next 3M, adjusted for the usual bill gap', '#ff8c3c', 1], ['Survey (CBRT SMP)', '#3cc8f0'], ['CBRT funding rate', '#5a5a5a', 1]].forEach(([t, c, d]) => lg.append('span').attr('class', d ? 'dash' : null).style('--sw', c).text(t));
+    [['TLREF, last 3 months (actual)', '#e8e8e8'], ['Market-implied', '#ffd23c'], ['1 month ago', '#8a8a8a', 1], ['Next 3M, adjusted for the usual bill gap', '#ff8c3c', 1], ['Survey (CBRT SMP)', '#3cc8f0'], ['CBRT funding rate', '#5a5a5a', 1]].forEach(([t, c, d]) => lg.append('span').attr('class', d ? 'dash' : null).style('--sw', c).text(t));
     const W = Math.max(320, el.clientWidth), H = 320, m = { t: 22, r: 16, b: 36, l: 44 };
     const t0 = n.t0, tEnd = t0 + 745 * 864e5;
     const step = (q) => { if (!q) return []; const v = [{ x: new Date(q.t0), y: q.aofm }]; q.meets.forEach((x) => v.push({ x: D(x.date), y: x.policy })); v.push({ x: new Date(Math.max(tEnd, q.t0)), y: q.meets.length ? q.meets[q.meets.length - 1].policy : q.aofm }); return v; };
@@ -168,9 +168,12 @@
     const s = p.survey, sd = s ? D(s.tarih) : null;
     const surv = s ? [{ x: new Date(t0), y: n.aofm, lab: '' }, { x: D(n.meets[0].date), y: s.ppk_ilk, lab: 'next MPC ' + N(s.ppk_ilk) }, { x: new Date(Date.UTC(sd.getUTCFullYear(), 11, 31)), y: s.ppk_ys, lab: 'year-end ' + N(s.ppk_ys) }, { x: new Date(Date.UTC(sd.getUTCFullYear() + 1, sd.getUTCMonth(), 1)), y: s.ppk_12a, lab: '12M ' + N(s.ppk_12a) }].filter((v) => +v.x >= t0).sort((a, b) => a.x - b.x) : [];
     for (let i = surv.length - 1; i > 1; i--) if (surv[i].x - surv[i - 1].x < 40 * 864e5 && Math.abs(surv[i].y - surv[i - 1].y) < 0.3) { surv[i - 1].lab = surv[i - 1].lab.replace(/ [\d.]+$/, '') + ' / ' + surv[i].lab; surv.splice(i, 1); }
-    const ys = sv.concat(sa, sj, surv).map((v) => v.y).concat([n.aofm]);
+    // realised TLREF over the last ~3 months, so the current level (and any recent jump) is visible next to the priced path
+    const rmap = new Map(); rows('rates_hist').concat(rows('rates')).forEach((r) => { const v = r && (isN(r.tlref) ? r.tlref : r.BISTTLREF_ORAN); if (r && r.tarih && isN(v)) rmap.set(String(r.tarih).slice(0, 10), v); });
+    const real = Array.from(rmap, ([d, v]) => ({ x: D(d), y: v })).filter((v) => +v.x >= t0 - 92 * 864e5 && +v.x <= t0 + 864e5).sort((a, b) => a.x - b.x);
+    const ys = sv.concat(sa, sj, surv, real).map((v) => v.y).concat([n.aofm]);
     const y = d3.scaleLinear().domain([d3.min(ys) - 1, d3.max(ys) + 1]).nice().range([H - m.b, m.t]);
-    const x = d3.scaleUtc().domain([new Date(t0 - 3 * 864e5), new Date(tEnd)]).range([m.l, W - m.r]);
+    const x = d3.scaleUtc().domain([new Date(t0 - (real.length ? 92 : 3) * 864e5), new Date(tEnd)]).range([m.l, W - m.r]);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Market-implied CBRT policy path');
     const lb = n.t0 + n.last_bill_days * 864e5;
     svg.append('rect').attr('x', x(new Date(lb))).attr('y', m.t).attr('width', Math.max(0, W - m.r - x(new Date(lb)))).attr('height', H - m.b - m.t).style('fill', '#ffffff').style('opacity', 0.025);
@@ -178,6 +181,13 @@
     svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - m.l - m.r)).tickFormat(''));
     svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat((v) => v + '%'));
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(d3.utcMonth.every(3)).tickFormat(d3.utcFormat('%b %y')).tickSizeOuter(0));
+    if (real.length > 1) {
+      svg.append('path').datum(real).attr('d', d3.line().x((v) => x(v.x)).y((v) => y(v.y)).curve(d3.curveStepAfter)).style('fill', 'none').style('stroke', '#e8e8e8').style('stroke-width', 1.6);
+      const lr = real[real.length - 1];
+      svg.append('text').attr('x', x(lr.x) - 4).attr('y', y(lr.y) - 6).attr('text-anchor', 'end').style('fill', '#e8e8e8').style('font-size', '10px').text('TLREF ' + N(lr.y) + '% (' + fmtDs(lr.x) + ')');
+      svg.append('line').attr('x1', x(new Date(t0))).attr('x2', x(new Date(t0))).attr('y1', m.t).attr('y2', H - m.b).style('stroke', '#e8e8e8').style('stroke-dasharray', '2,3').style('opacity', 0.5);
+      svg.append('text').attr('x', x(new Date(t0)) + 4).attr('y', H - m.b - 4).style('fill', '#8a8a8a').style('font-size', '10px').text('today');
+    }
     // meeting markers
     const mg = svg.append('g');
     n.meets.forEach((mt) => { const xx = x(D(mt.date)); mg.append('line').attr('x1', xx).attr('x2', xx).attr('y1', m.t).attr('y2', H - m.b).style('stroke', mt.official ? '#3a3a3a' : '#262626').style('stroke-dasharray', mt.official ? null : '2 3'); });
