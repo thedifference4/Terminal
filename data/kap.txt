@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-02 16:05 Istanbul
+updated: 2026-12-02 17:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-02	ALBRK	Sermaye	Esas Sözleşme Değişikliğine İlişkin BDDK ve SPK Başvuruları Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705421
+2026-12-02	TVB	Finansman	GMTN Programı Çerçevesinde Türkiye Dışında Sürdürülebilir Borçlanma Aracı İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1705420
+2026-12-02	BETAE	Özel durum	İstanbul Şubesi Açılışı	KAP	https://www.kap.org.tr/tr/Bildirim/1705393
+2026-12-02	HUZFA	Finansman	İlgili Şablondan İhraç Tavanına ilişkin Bildirimin Tekrar Duyurulması	KAP	https://www.kap.org.tr/tr/Bildirim/1705365
+2026-12-02	DURDO	Özel durum	BOBST EXPERTCUT 145 Kesim Makinesi Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1705355
 2026-12-02	TDGYO	Yönetim	2025 yılı Olağan Genel Kurul 2.Toplantı Çağrısı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705289
 2026-12-02	KARTN	Özel durum	Ticari Faaliyetler Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705278
 2026-12-02	QNBFK	Finansman	TRFQFKRA2613 ISIN KODLU FİNANSMAN BONOSU İTFASI	KAP	https://www.kap.org.tr/tr/Bildirim/1705237
@@ -36,11 +41,9 @@ date	code	type	summary	source	url
 2026-12-02	IAZ	Finansman	InvestAZ Yatırım Menkul Değerler A.Ş. İhraç Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1704924
 2026-12-02	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1704923
 2026-12-02	OZYSR	Geri alım	1 Aralık 2026 Tarihli Geri Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1704921
-2026-12-02	LIDFA	Finansman	TRFLDFK32719 ISIN Kodlu Bono Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1704919
 2026-12-02	TAE	Finansal	Finansal Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1704905
 2026-12-01	KZBGY	Satış	Marmaris Sinpaş Kızılbük Thermal Wellness Resort Projemize Ait Güncel Satış Bilgisi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704903
 2026-12-01	AYES	Geri alım	01.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1704899
-2026-12-01	ENJSA	Finansman	TRSENSA32710 ISIN Kodlu Tahvilin 7. Kupon Faiz Oranının Belirlenmesi.	KAP	https://www.kap.org.tr/tr/Bildirim/1704898
 2026-12-01	BIMAS	Özel durum	Basında Yer Alan Haberlere İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1704896
 2026-12-01	EKOS	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1704895
 2026-12-01	EUREN	Geri alım	01.12.2026 Pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1704894
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-11-30	BULGS	Yatırım	Yatırımcı İlişkileri Bölümü Yöneticisi ve Üye Değişiklikleri ile Kurumsal Yönetim Komitesi Üyesinin Görevine Son Verilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1703716
 2026-11-30	EKGYO	Özel durum	İstanbul Esenler Atışalanı Kuzey 1. Etap İhale İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1703713
 2026-11-30	QUICK	Finansal	Kredi Derecelendirme Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1703711
-2026-11-30	BETAE	Özel durum	Ankara Şubesi Açılışı	KAP	https://www.kap.org.tr/tr/Bildirim/1703675
-2026-11-30	SMRTG	Özel durum	Kamuoyu Bilgilendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1703642
-2026-11-30	MEKAG	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1703602
 ```
