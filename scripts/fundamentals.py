@@ -1,0 +1,233 @@
+#!/usr/bin/env python3
+"""Fundamental scores for the H · ISI HARİTASI › TEMEL tab.
+
+One request per market to TradingView's public scanner (scanner.tradingview.com/{turkey|america}/scan):
+  BIST pool   = BIST 100 (uni_bist.txt) + BIST Tüm-100 / XTUMY (uni_bistx.txt), ~575 stocks
+  Nasdaq pool = Nasdaq-100 (uni_ndx.txt)
+Metrics are ranked as percentiles inside the pool, half against the whole pool and half against the stock's own
+sector (when the sector has ≥ 8 members), so a bank is compared with banks as well as with the market. Four pillars:
+  Değerleme   P/E, P/B, EV/EBITDA, P/S (lower is better), dividend yield (higher)
+  Karlılık    ROE, ROA, net margin, operating margin
+  Büyüme      revenue growth y/y, EPS growth y/y
+  Sağlamlık   debt/equity (lower), current ratio, free-cash-flow margin
+fscore 0–100 = 30 % value + 30 % profitability + 20 % growth + 20 % health (pillars without data drop out and the
+weights are re-normalised; at least two pillars are needed). The page turns it into −1…+1 and averages it 50/50 with
+the technical rating of data/heat_*.txt. Negative P/E or EV/EBITDA (losses) rank at the bottom of their metric.
+Writes data/fa_bist.txt and data/fa_ndx.txt (tsv). Runs daily on GitHub Actions (fundamentals.yml).
+"""
+import datetime as dt
+import json
+import math
+import pathlib
+import re
+import sys
+import time
+
+import requests
+
+D = pathlib.Path(__file__).resolve().parent.parent / 'data'
+TZ = dt.timezone(dt.timedelta(hours=3))
+UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+H = {'User-Agent': UA, 'Content-Type': 'application/json', 'Origin': 'https://www.tradingview.com', 'Referer': 'https://www.tradingview.com/'}
+
+# metric -> (candidate TradingView fields, direction: +1 higher is better, -1 lower is better, pillar)
+METRICS = {
+    'pe': (['price_earnings_ttm'], -1, 'val'),
+    'pb': (['price_book_fq', 'price_book_ratio'], -1, 'val'),
+    'ev_ebitda': (['enterprise_value_ebitda_ttm'], -1, 'val'),
+    'ps': (['price_sales_current', 'price_revenue_ttm'], -1, 'val'),
+    'dy': (['dividends_yield_current', 'dividend_yield_recent', 'dividends_yield'], 1, 'val'),
+    'roe': (['return_on_equity', 'return_on_equity_fq'], 1, 'prof'),
+    'roa': (['return_on_assets', 'return_on_assets_fq'], 1, 'prof'),
+    'net_margin': (['net_margin', 'net_margin_ttm'], 1, 'prof'),
+    'op_margin': (['operating_margin', 'operating_margin_ttm'], 1, 'prof'),
+    'rev_g': (['total_revenue_yoy_growth_ttm', 'total_revenue_yoy_growth_fq'], 1, 'growth'),
+    'eps_g': (['earnings_per_share_diluted_yoy_growth_ttm', 'net_income_yoy_growth_ttm', 'earnings_per_share_diluted_yoy_growth_fq'], 1, 'growth'),
+    'de': (['debt_to_equity', 'debt_to_equity_fq'], -1, 'health'),
+    'cr': (['current_ratio', 'current_ratio_fq'], 1, 'health'),
+    'fcf_m': (['free_cash_flow_margin_ttm', 'free_cash_flow_margin_fy'], 1, 'health'),
+}
+EXTRA = {'name': ['name'], 'desc': ['description'], 'sector': ['sector'], 'mcap': ['market_cap_basic'], 'close': ['close']}
+PILLARS = {'val': 0.3, 'prof': 0.3, 'growth': 0.2, 'health': 0.2}
+LOSS_BOTTOM = {'pe', 'ev_ebitda'}  # a negative multiple means losses: rank it last
+SECTOR_TR = {'Finance': 'Finans', 'Electronic Technology': 'Elektronik teknoloji', 'Technology Services': 'Teknoloji hizmetleri', 'Health Technology': 'Sağlık teknolojisi',
+             'Consumer Durables': 'Dayanıklı tüketim', 'Consumer Non-Durables': 'Dayanıksız tüketim', 'Consumer Services': 'Tüketici hizmetleri', 'Retail Trade': 'Perakende',
+             'Energy Minerals': 'Enerji hammaddeleri', 'Non-Energy Minerals': 'Metal ve madencilik', 'Process Industries': 'Proses sanayi', 'Producer Manufacturing': 'İmalat',
+             'Industrial Services': 'Endüstriyel hizmetler', 'Transportation': 'Ulaştırma', 'Utilities': 'Kamu hizmetleri (enerji)', 'Communications': 'İletişim',
+             'Distribution Services': 'Dağıtım', 'Commercial Services': 'Ticari hizmetler', 'Health Services': 'Sağlık hizmetleri', 'Miscellaneous': 'Diğer'}
+
+
+def scan(market, tickers, cols):
+    r = requests.post(f'https://scanner.tradingview.com/{market}/scan', headers=H, timeout=60,
+                      data=json.dumps({'symbols': {'tickers': tickers, 'query': {'types': []}}, 'columns': cols}))
+    return r
+
+
+def valid_columns(market, probe):
+    """Pick, for every metric, the first candidate field this scanner accepts (an unknown field fails the whole request)."""
+    ok = {}
+    for key, cands in list({k: v[0] for k, v in METRICS.items()}.items()) + list(EXTRA.items()):
+        for c in cands:
+            r = scan(market, [probe], [c])
+            if r.status_code == 200 and r.json().get('data') is not None:
+                ok[key] = c
+                break
+            time.sleep(0.3)
+        else:
+            print(f'  {market}: no field for {key}', file=sys.stderr)
+    return ok
+
+
+def fetch(market, prefix, syms):
+    probe = prefix + syms[0]
+    cols = valid_columns(market, probe)
+    names = list(cols)
+    out = {}
+    for i in range(0, len(syms), 200):
+        chunk = [prefix + s for s in syms[i:i + 200]]
+        for attempt in range(3):
+            r = scan(market, chunk, [cols[k] for k in names])
+            if r.status_code == 200:
+                break
+            print(f'  {market} HTTP {r.status_code}: {r.text[:200]}', file=sys.stderr)
+            time.sleep(5 * (attempt + 1))
+        else:
+            continue
+        for row in r.json().get('data') or []:
+            sym = row['s'].split(':', 1)[1]
+            out[sym] = dict(zip(names, row.get('d') or []))
+    print(f'{market}: {len(out)}/{len(syms)} symbols, fields: {", ".join(f"{k}={v}" for k, v in cols.items())}')
+    return out
+
+
+def num(v):
+    try:
+        x = float(v)
+        return x if math.isfinite(x) else None
+    except (TypeError, ValueError):
+        return None
+
+
+def pct_rank(vals, direction, loss_bottom):
+    """vals: {sym: value}. Returns {sym: 0..100}; ties share the average rank."""
+    good, bad = {}, []
+    for s, v in vals.items():
+        if v is None:
+            continue
+        if loss_bottom and v <= 0:
+            bad.append(s)
+        else:
+            good[s] = v * direction
+    order = sorted(good.items(), key=lambda kv: kv[1])
+    n = len(order) + len(bad)
+    if n < 3:
+        return {}
+    res = {s: 0.0 for s in bad}
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and order[j + 1][1] == order[i][1]:
+            j += 1
+        r = (len(bad) + (i + j) / 2) / (n - 1) * 100 if n > 1 else 50
+        for k in range(i, j + 1):
+            res[order[k][0]] = r
+        i = j + 1
+    if bad:
+        for s in bad:
+            res[s] = 0.0
+    return res
+
+
+def score(rows):
+    """rows: {sym: {metric: value, sector: ...}} -> adds s_<pillar>, fscore (0..100)."""
+    by_sector = {}
+    for s, r in rows.items():
+        by_sector.setdefault(r.get('sector') or '?', []).append(s)
+    ranks = {}
+    for m, (_, direction, _) in METRICS.items():
+        vals = {s: r.get(m) for s, r in rows.items()}
+        mk = pct_rank(vals, direction, m in LOSS_BOTTOM)
+        sec = {}
+        for sector, members in by_sector.items():
+            if len(members) >= 8 and sector != '?':
+                sec.update(pct_rank({s: vals[s] for s in members}, direction, m in LOSS_BOTTOM))
+        ranks[m] = {s: (mk[s] + sec[s]) / 2 if s in sec else mk[s] for s in mk}
+    for s, r in rows.items():
+        tot = wsum = 0.0
+        used = 0
+        for p, w in PILLARS.items():
+            xs = [ranks[m][s] for m, v in METRICS.items() if v[2] == p and s in ranks[m]]
+            r['s_' + p] = sum(xs) / len(xs) if xs else None
+            if xs:
+                tot += w * r['s_' + p]
+                wsum += w
+                used += 1
+        r['fscore'] = tot / wsum if used >= 2 else None
+
+
+def read_uni(name):
+    p = D / name
+    if not p.exists():
+        return {}
+    out = {}
+    for line in p.read_text(encoding='utf-8').splitlines()[2:]:
+        parts = line.split('\t')
+        if parts and parts[0].strip():
+            out[parts[0].strip()] = parts[1].strip() if len(parts) > 1 else ''
+    return out
+
+
+def fmt(v):
+    if v is None:
+        return ''
+    if isinstance(v, float):
+        return ('%.4f' % v).rstrip('0').rstrip('.')
+    return re.sub(r'[\t\n]', ' ', str(v))
+
+
+COLS = ['symbol', 'name', 'sector', 'mcap', 'pe', 'pb', 'ev_ebitda', 'ps', 'dy', 'roe', 'roa', 'net_margin', 'op_margin', 'rev_g', 'eps_g', 'de', 'cr', 'fcf_m',
+        's_val', 's_prof', 's_growth', 's_health', 'fscore', 'in100']
+
+
+def build(market, prefix, uni, in100, fname, label):
+    syms = sorted(uni)
+    raw = fetch(market, prefix, syms)
+    if len(raw) < max(20, len(syms) // 3):
+        print(f'{fname}: only {len(raw)} rows, file kept', file=sys.stderr)
+        return False
+    rows = {}
+    for s, d in raw.items():
+        r = {m: num(d.get(m)) for m in METRICS}
+        r['sector'] = SECTOR_TR.get(d.get('sector') or '', d.get('sector') or '')
+        r['mcap'] = num(d.get('mcap'))
+        r['name'] = uni.get(s) or d.get('desc') or ''
+        r['in100'] = 1 if s in in100 else 0
+        rows[s] = r
+    score(rows)
+    now = dt.datetime.now(TZ)
+    lines = ['## metadata', f'source: TradingView scanner ({market}); skorlar scripts/fundamentals.py', f'universe: {label}',
+             f'updated: {now:%Y-%m-%d %H:%M} Istanbul', '## data', '```tsv', '\t'.join(COLS)]
+    for s in sorted(rows):
+        r = dict(rows[s], symbol=s)
+        lines.append('\t'.join(fmt(r.get(c)) for c in COLS))
+    lines.append('```')
+    (D / fname).write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    have = sum(1 for r in rows.values() if r['fscore'] is not None)
+    print(f'{fname}: {len(rows)} rows, {have} with a score')
+    return True
+
+
+def main():
+    b100 = read_uni('uni_bist.txt')
+    bx = read_uni('uni_bistx.txt')
+    pool = dict(bx)
+    pool.update(b100)
+    ok = build('turkey', 'BIST:', pool, set(b100), 'fa_bist.txt', 'BIST 100 + BIST Tüm-100 (XTUMY)')
+    ndx = read_uni('uni_ndx.txt')
+    ok = build('america', 'NASDAQ:', ndx, set(ndx), 'fa_ndx.txt', 'Nasdaq-100') and ok
+    if not ok:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()
