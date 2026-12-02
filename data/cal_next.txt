@@ -1,8 +1,13 @@
 ## metadata
 market: fx
 symbols: calendar
-source: borsapy
-timestamp: 2026-11-27T14:41:51.116455
+source: doviz.com ekonomik takvim (borsapy)
+timestamp: 2026-12-02T22:01:53
 period: next_week
 country_filter: TR
-> Not: No events returned. This may be a data-source problem rather than a genuinely empty calendar, so do not report it as 'no events scheduled'. Note that importance defaults to 'high': pass importance='low' to widen the search before concluding anything.
+importance: mid ve üstü
+## events
+```tsv
+date	time	country	event	importance	actual	forecast	previous
+```
+period: next_week
