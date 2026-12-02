@@ -9,38 +9,36 @@
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
   const PC = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 2 : d) + '%' : '—';
   const rows = () => { const d = dash.data('metal_curve'); return d.status === 'ok' && Array.isArray(d.data) ? d.data.filter((r) => r.metal) : []; };
-  const COL = { gold: '#ffd23c', silver: '#c8c8c8', platinum: '#3cc8f0', palladium: '#c86bff', gold_try: '#ffa028', silver_try: '#8a8a8a' };
-  const ORDER = ['gold', 'silver', 'platinum', 'palladium', 'gold_try', 'silver_try'];
+  const COL = { gold: '#ffd23c', silver: '#c8c8c8', platinum: '#3cc8f0', palladium: '#c86bff', gold_try: '#ffa028', silver_try: '#8a8a8a', gold_viop: '#ffe680', silver_viop: '#9a9a9a', platinum_viop: '#7ad8f5', palladium_viop: '#d9a3ff' };
+  const ORDER = ['gold', 'silver', 'platinum', 'palladium', 'gold_try', 'silver_try', 'gold_viop', 'silver_viop', 'platinum_viop', 'palladium_viop'];
   const metals = () => ORDER.filter((m) => rows().some((r) => r.metal === m));
   const of = (m) => rows().filter((r) => r.metal === m).sort((a, b) => a.days - b.days);
   // structure from the first ~12 months: compare the contract nearest 1 year with spot (or the front contract)
-  const shape = (m) => {
+  const shape = (m) => {  // carry from the front contract to the contract nearest one year out
     const c = of(m); if (c.length < 2) return null;
-    const far = c.reduce((b, r) => Math.abs(r.days - 365) < Math.abs(b.days - 365) ? r : b, c[c.length - 1]);
-    const base = isN(c[0].spot) ? c[0].spot : c[0].price; const days = isN(c[0].spot) ? far.days : far.days - c[0].days;
-    if (!(days > 0)) return null;
-    const ann = (Math.pow(far.price / base, 365 / days) - 1) * 100;
+    const far = c.slice(1).reduce((b, r) => Math.abs(r.days - c[0].days - 365) < Math.abs(b.days - c[0].days - 365) ? r : b, c[c.length - 1]);
+    const ann = far.ann_pct; if (!isN(ann)) return null;
     const steps = c.slice(1).map((r) => r.step_ann_pct).filter(isN); const inv = steps.filter((v) => v < 0).length;
     const label = ann > 0.25 ? (inv ? 'Contango (kısmen ters)' : 'Contango') : ann < -0.25 ? (inv === steps.length ? 'Backwardation' : 'Backwardation (kısmen)') : 'Düz';
-    return { ann, far, label, lease: far.lease_pct, n: c.length };
+    return { ann, far, label, lease: far.lease_pct, n: c.length, months: Math.round((far.days - c[0].days) / 30) };
   };
   const kv = (name, fn) => dash.draw(name, (el) => { let r = null; try { r = fn(); } catch (e) { r = null; } el.textContent = r == null ? '—' : r; });
   ['gold', 'silver', 'platinum', 'palladium'].forEach((m, i) => {
     kv('km-k-' + m, () => { const s = shape(m); return s ? s.label : null; });
-    kv('km-k-' + m + '-c', () => { const s = shape(m); if (!s) return null; return '~' + Math.round(s.far.days / 30) + ' ay yıllık taşıma ' + PC(s.ann) + (isN(s.lease) ? ' · ima kira ' + PC(s.lease) : '') + ' · ' + s.n + ' kontrat'; });
+    kv('km-k-' + m + '-c', () => { const s = shape(m); if (!s) return null; return 'ön vade → ~' + s.months + ' ay: yıllık taşıma ' + PC(s.ann) + (isN(s.lease) ? ' · ima kira ' + PC(s.lease) : '') + ' · ' + s.n + ' kontrat'; });
   });
   kv('km-k-gtry', () => { const s = shape('gold_try'); return s ? s.label : null; });
   kv('km-k-gtry-c', () => { const s = shape('gold_try'); return s ? 'VİOP gram altın · yıllık ' + PC(s.ann) + ' (≈ TL faizi − altın getirisi farkı)' : 'VİOP kıymetli maden verisi yok'; });
   dash.draw('km-curve', (el) => {
     const ms = metals(); const today = new Date(String((window.TT_RAW && /updated:\s*(\d{4}-\d{2}-\d{2})/.exec(window.TT_RAW.metal_curve || '') || [])[1] || new Date().toISOString().slice(0, 10)) + 'T00:00:00Z');
     TT.chart(el, ms.filter((m) => !m.endsWith('_try')).map((m) => ({ name: (of(m)[0] || {}).name || m, color: COL[m], width: 2, dots: true,
-      values: [{ x: today, y: 0 }].concat(of(m).filter((r) => isN(r.prem_pct)).map((r) => ({ x: new Date(r.expiry + 'T00:00:00Z'), y: r.prem_pct }))) })),
-    { height: 260, yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => PC(v), refs: [{ y: 0, label: 'spot' }], empty: 'Vadeli verisi yok: data/metal_curve.txt bekleniyor (KAP and VIOP feeds).' });
+      values: of(m).filter((r) => isN(r.front_pct)).map((r) => ({ x: new Date(r.expiry + 'T00:00:00Z'), y: r.front_pct })) })),
+    { height: 260, yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => PC(v), refs: [{ y: 0, label: 'ön vade' }], empty: 'Vadeli verisi yok: data/metal_curve.txt bekleniyor (KAP and VIOP feeds).' });
   });
   dash.draw('km-curve-try', (el) => {
-    const ms = metals().filter((m) => m.endsWith('_try'));
-    TT.chart(el, ms.map((m) => ({ name: (of(m)[0] || {}).name || m, color: COL[m], width: 2, dots: true, values: of(m).map((r) => ({ x: new Date(r.expiry + 'T00:00:00Z'), y: r.price })) })),
-      { height: 200, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 2), empty: 'VİOP kıymetli maden vadelisi bulunamadı.' });
+    const ms = metals().filter((m) => m.endsWith('_try') || m.endsWith('_viop'));
+    TT.chart(el, ms.map((m) => ({ name: (of(m)[0] || {}).name || m, color: COL[m], width: 2, dots: true, values: of(m).filter((r) => isN(r.front_pct)).map((r) => ({ x: new Date(r.expiry + 'T00:00:00Z'), y: r.front_pct })) })),
+      { height: 220, yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => PC(v), refs: [{ y: 0, label: 'ön vade' }], empty: 'VİOP kıymetli maden vadelisi bulunamadı.' });
   });
   dash.draw('km-tbl', (tb) => {
     tb.replaceChildren(); const r = ORDER.flatMap((m) => of(m));

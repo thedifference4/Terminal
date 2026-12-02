@@ -21,6 +21,7 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 TZ = dt.timezone(dt.timedelta(hours=3))
 TODAY = dt.datetime.now(TZ).date()
 MON = 'FGHJKMNQUVXZ'
+ACTIVE = {'gold': 'GJMQVZ', 'silver': 'HKNUZ', 'platinum': 'FJNV', 'palladium': 'HMUZ'}  # liquid delivery months
 CME = {'gold': ('GC', '.CMX', 'XAU', 'Altın (COMEX)', '$/oz'), 'silver': ('SI', '.CMX', 'XAG-USD', 'Gümüş (COMEX)', '$/oz'),
        'platinum': ('PL', '.NYM', 'XPT-USD', 'Platin (NYMEX)', '$/oz'), 'palladium': ('PA', '.NYM', 'XPD-USD', 'Paladyum (NYMEX)', '$/oz')}
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
@@ -66,14 +67,16 @@ def cme_curves():
     import yfinance as yf
     tick = {}
     for metal, (root, suf, *_r) in CME.items():
-        for y, m in months_ahead(16):
-            tick[f'{root}{MON[m - 1]}{str(y)[2:]}{suf}'] = (metal, y, m)
+        for i, (y, m) in enumerate(months_ahead(16)):
+            if i < 2 or MON[m - 1] in ACTIVE[metal]:  # the next two months plus the liquid delivery months
+                tick[f'{root}{MON[m - 1]}{str(y)[2:]}{suf}'] = (metal, y, m)
     df = yf.download(list(tick), period='5d', interval='1d', auto_adjust=False, progress=False, group_by='ticker', threads=True)
     out = []
     for t, (metal, y, m) in tick.items():
         try:
-            c = df[t]['Close'].dropna()
-            if len(c) and float(c.iloc[-1]) > 0:
+            x = df[t].dropna(subset=['Close'])
+            c = x['Close']
+            if len(c) and float(c.iloc[-1]) > 0 and float(x['Volume'].fillna(0).sum()) > 0:  # skip months with no trades (stale quotes)
                 out.append({'metal': metal, 'venue': 'CME', 'code': t.split('.')[0], 'expiry': last_bday(y, m), 'price': float(c.iloc[-1])})
         except Exception:  # noqa: BLE001
             continue
@@ -103,7 +106,7 @@ def viop_metals():
         if not 1 <= mm <= 12 or px <= 0:
             continue
         metal = {'XAU': 'gold', 'XAG': 'silver', 'XPT': 'platinum', 'XPD': 'palladium'}[m.group(1)]
-        out.append({'metal': metal + ('_try' if m.group(2) == 'TRY' else ''), 'venue': 'VİOP', 'code': m.group(0), 'expiry': last_bday(yy, mm), 'price': px})
+        out.append({'metal': metal + ('_try' if m.group(2) == 'TRY' else '_viop'), 'venue': 'VİOP', 'code': m.group(0), 'expiry': last_bday(yy, mm), 'price': px})
     seen, uniq = set(), []
     for x in out:
         if x['code'] not in seen:
@@ -132,7 +135,10 @@ def main():
         if gram and usdtry:
             spots['gold'] = gram * 31.1034768 / usdtry
     names = {k: v[3] for k, v in CME.items()}
-    names.update({'gold_try': 'Altın (VİOP, TL/gram)', 'silver_try': 'Gümüş (VİOP, TL/gram)'})
+    names.update({'gold_try': 'Altın (VİOP, TL/gram)', 'silver_try': 'Gümüş (VİOP, TL/gram)', 'gold_viop': 'Altın (VİOP, $/oz)',
+                  'silver_viop': 'Gümüş (VİOP, $/oz)', 'platinum_viop': 'Platin (VİOP, $/oz)', 'palladium_viop': 'Paladyum (VİOP, $/oz)'})
+    for k in ('gold', 'silver', 'platinum', 'palladium'):
+        spots[k + '_viop'] = spots.get(k)
     out = []
     for metal in sorted({r['metal'] for r in rows}):
         cur = sorted([r for r in rows if r['metal'] == metal and (r['expiry'] - TODAY).days > 0], key=lambda r: r['expiry'])
@@ -144,23 +150,24 @@ def main():
             S = venue_spot
             if S and not 0.5 < r['price'] / S < 2:  # different unit (e.g. per kg, per 1000) — compare to the first contract instead
                 S = None
-            base = S or (cur[0]['price'] if r is not cur[0] else None)
-            prem = (r['price'] / base - 1) * 100 if base else None
-            ann = ((r['price'] / base) ** (365 / d) - 1) * 100 if base and S else None
+            prem = (r['price'] / S - 1) * 100 if S else None
+            f0, d0 = cur[0]['price'], (cur[0]['expiry'] - TODAY).days
+            ann = ((r['price'] / f0) ** (365 / (d - d0)) - 1) * 100 if r is not cur[0] and d - d0 >= 20 else None
             step = None
             if prev:
                 dd = d - prev[0]
                 if dd > 0:
                     step = ((r['price'] / prev[1]) ** (365 / dd) - 1) * 100
             lease = (usd_r - ann) if (ann is not None and usd_r is not None and not metal.endswith('_try')) else None
+            front_prem = (r['price'] / f0 - 1) * 100
             out.append([metal, names.get(metal, metal), r['venue'], r['code'], r['expiry'].isoformat(), str(d), f"{r['price']:.4f}",
                         f'{S:.4f}' if S else '', f'{prem:.4f}' if prem is not None else '', f'{ann:.4f}' if ann is not None else '',
-                        f'{step:.4f}' if step is not None else '', f'{lease:.4f}' if lease is not None else ''])
+                        f'{step:.4f}' if step is not None else '', f'{lease:.4f}' if lease is not None else '', f'{front_prem:.4f}'])
             prev = (d, r['price'])
     if len(out) < 6:
         print('metal_curve: yalnız', len(out), 'satır; eski dosya korunuyor')
         return
-    cols = ['metal', 'name', 'venue', 'code', 'expiry', 'days', 'price', 'spot', 'prem_pct', 'ann_pct', 'step_ann_pct', 'lease_pct']
+    cols = ['metal', 'name', 'venue', 'code', 'expiry', 'days', 'price', 'spot', 'prem_pct', 'ann_pct', 'step_ann_pct', 'lease_pct', 'front_pct']
     lines = ['## metadata', 'source: COMEX/NYMEX vadeli (Yahoo Finance, ~10-15 dk gecikmeli), VİOP kıymetli maden vadeli (İş Yatırım), spot borsapy',
              f'updated: {dt.datetime.now(TZ):%Y-%m-%d %H:%M} Istanbul', f'usd_rate: {usd_r if usd_r is not None else ""}', '## data', '```tsv', '\t'.join(cols)]
     lines += ['\t'.join(r) for r in out] + ['```']

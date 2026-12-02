@@ -658,8 +658,8 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 02-12-2026\n\n| Tarih | TP_BISTTLRE
 </div>
 <div class="fsub" data-fn="KMCV" hidden>
 <div class="kv" style="margin-top:4px"><div><div class="l">ALTIN</div><div class="v" data-draw="km-k-gold">—</div><div class="c" data-draw="km-k-gold-c">—</div></div><div><div class="l">GÜMÜŞ</div><div class="v" data-draw="km-k-silver">—</div><div class="c" data-draw="km-k-silver-c">—</div></div><div><div class="l">PLATİN</div><div class="v" data-draw="km-k-platinum">—</div><div class="c" data-draw="km-k-platinum-c">—</div></div><div><div class="l">PALADYUM</div><div class="v" data-draw="km-k-palladium">—</div><div class="c" data-draw="km-k-palladium-c">—</div></div><div><div class="l">VİOP GRAM ALTIN</div><div class="v" data-draw="km-k-gtry">—</div><div class="c" data-draw="km-k-gtry-c">—</div></div></div>
-<div class="g w2" style="margin-top:4px"><div class="pn"><h2><span class="n">KMCV 1</span>Vade eğrileri: spota göre prim<span class="s">COMEX / NYMEX · sıfırın üstü contango, altı backwardation</span></h2><div class="bd"><div class="tt-chart" style="min-height:260px" data-draw="km-curve" aria-label="Kıymetli maden vade eğrileri"></div></div></div><div class="pn"><h2><span class="n">KMCV 2</span>VİOP kıymetli maden vadelileri<span class="s">kontrat fiyatları, vadeye göre</span></h2><div class="bd"><div class="tt-chart" style="min-height:200px" data-draw="km-curve-try" aria-label="VİOP kıymetli maden vadelileri"></div><p class="note">Contango: uzak vade spottan pahalı; fark normalde finansman maliyeti (faiz) eksi metalin kira getirisi kadardır. Backwardation: uzak vade spottan ucuz; genellikle fiziki darlık, yüksek kira oranı ya da yakın teslim talebi işaretidir. İma kira oranı = ABD kısa vade faizi − yıllık taşıma; yükselmesi ödünç metal bulmanın zorlaştığını gösterir. VİOP TL kontratlarında taşıma büyük ölçüde TL faizini yansıtır.</p></div></div></div>
-<div style="margin-top:4px"><div class="pn"><h2><span class="n">KMCV 3</span>Kontratlar<span class="s">son fiyatlar ~10-15 dk gecikmeli · vade tarihi yaklaşık (ayın son iş günü)</span></h2><div class="bd"><div class="tw"><table class="tb sticky"><thead><tr><th>Metal</th><th>Kontrat</th><th>Borsa</th><th>Vade</th><th class="r">Gün</th><th class="r">Fiyat</th><th class="r">Spot</th><th class="r">Prim</th><th class="r">Yıllık taşıma</th><th class="r">Önceki vadeye göre</th><th class="r">İma kira</th></tr></thead><tbody data-draw="km-tbl"></tbody></table></div><p class="note">Kaynak: COMEX/NYMEX vadelileri Yahoo Finance, VİOP kıymetli maden vadelileri İş Yatırım, spot fiyatlar borsapy (doviz.com / OANDA). GitHub Actions ile hafta içi saatlik yenilenir. Yıllık taşıma = (F/S)^(365/gün) − 1.</p></div></div></div>
+<div class="g w2" style="margin-top:4px"><div class="pn"><h2><span class="n">KMCV 1</span>Vade eğrileri: ön vadeye göre<span class="s">COMEX / NYMEX · yükselen eğri contango, düşen backwardation</span></h2><div class="bd"><div class="tt-chart" style="min-height:260px" data-draw="km-curve" aria-label="Kıymetli maden vade eğrileri"></div></div></div><div class="pn"><h2><span class="n">KMCV 2</span>VİOP kıymetli maden vadelileri<span class="s">ön vadeye göre fark</span></h2><div class="bd"><div class="tt-chart" style="min-height:200px" data-draw="km-curve-try" aria-label="VİOP kıymetli maden vadelileri"></div><p class="note">Contango: uzak vade spottan pahalı; fark normalde finansman maliyeti (faiz) eksi metalin kira getirisi kadardır. Backwardation: uzak vade spottan ucuz; genellikle fiziki darlık, yüksek kira oranı ya da yakın teslim talebi işaretidir. İma kira oranı = ABD kısa vade faizi − yıllık taşıma; yükselmesi ödünç metal bulmanın zorlaştığını gösterir. VİOP TL kontratlarında taşıma büyük ölçüde TL faizini yansıtır.</p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">KMCV 3</span>Kontratlar<span class="s">son fiyatlar ~10-15 dk gecikmeli · vade tarihi yaklaşık (ayın son iş günü)</span></h2><div class="bd"><div class="tw"><table class="tb sticky"><thead><tr><th>Metal</th><th>Kontrat</th><th>Borsa</th><th>Vade</th><th class="r">Gün</th><th class="r">Fiyat</th><th class="r">Spot</th><th class="r">Prim</th><th class="r">Yıllık taşıma (ön vadeden)</th><th class="r">Önceki vadeye göre</th><th class="r">İma kira</th></tr></thead><tbody data-draw="km-tbl"></tbody></table></div><p class="note">Kaynak: COMEX/NYMEX vadelileri Yahoo Finance, VİOP kıymetli maden vadelileri İş Yatırım, spot fiyatlar borsapy (doviz.com / OANDA). GitHub Actions ile hafta içi saatlik yenilenir. Yıllık taşıma = ön vadeden bu vadeye (F/F<sub>ön</sub>)^(365/gün farkı) − 1; spot ile vadeli fiyatlar aynı anda oluşmadığı için taşıma ön vadeye göre ölçülür, prim sütunu spota göredir. Yalnız işlem gören (hacimli) ve likit teslim ayları alınır.</p></div></div></div>
 </div>
   </section>
   <!-- 5 DERIVATIVES -->
@@ -5953,38 +5953,36 @@ window.FI = (function () {
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
   const PC = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 2 : d) + '%' : '—';
   const rows = () => { const d = dash.data('metal_curve'); return d.status === 'ok' && Array.isArray(d.data) ? d.data.filter((r) => r.metal) : []; };
-  const COL = { gold: '#ffd23c', silver: '#c8c8c8', platinum: '#3cc8f0', palladium: '#c86bff', gold_try: '#ffa028', silver_try: '#8a8a8a' };
-  const ORDER = ['gold', 'silver', 'platinum', 'palladium', 'gold_try', 'silver_try'];
+  const COL = { gold: '#ffd23c', silver: '#c8c8c8', platinum: '#3cc8f0', palladium: '#c86bff', gold_try: '#ffa028', silver_try: '#8a8a8a', gold_viop: '#ffe680', silver_viop: '#9a9a9a', platinum_viop: '#7ad8f5', palladium_viop: '#d9a3ff' };
+  const ORDER = ['gold', 'silver', 'platinum', 'palladium', 'gold_try', 'silver_try', 'gold_viop', 'silver_viop', 'platinum_viop', 'palladium_viop'];
   const metals = () => ORDER.filter((m) => rows().some((r) => r.metal === m));
   const of = (m) => rows().filter((r) => r.metal === m).sort((a, b) => a.days - b.days);
   // structure from the first ~12 months: compare the contract nearest 1 year with spot (or the front contract)
-  const shape = (m) => {
+  const shape = (m) => {  // carry from the front contract to the contract nearest one year out
     const c = of(m); if (c.length < 2) return null;
-    const far = c.reduce((b, r) => Math.abs(r.days - 365) < Math.abs(b.days - 365) ? r : b, c[c.length - 1]);
-    const base = isN(c[0].spot) ? c[0].spot : c[0].price; const days = isN(c[0].spot) ? far.days : far.days - c[0].days;
-    if (!(days > 0)) return null;
-    const ann = (Math.pow(far.price / base, 365 / days) - 1) * 100;
+    const far = c.slice(1).reduce((b, r) => Math.abs(r.days - c[0].days - 365) < Math.abs(b.days - c[0].days - 365) ? r : b, c[c.length - 1]);
+    const ann = far.ann_pct; if (!isN(ann)) return null;
     const steps = c.slice(1).map((r) => r.step_ann_pct).filter(isN); const inv = steps.filter((v) => v < 0).length;
     const label = ann > 0.25 ? (inv ? 'Contango (kısmen ters)' : 'Contango') : ann < -0.25 ? (inv === steps.length ? 'Backwardation' : 'Backwardation (kısmen)') : 'Düz';
-    return { ann, far, label, lease: far.lease_pct, n: c.length };
+    return { ann, far, label, lease: far.lease_pct, n: c.length, months: Math.round((far.days - c[0].days) / 30) };
   };
   const kv = (name, fn) => dash.draw(name, (el) => { let r = null; try { r = fn(); } catch (e) { r = null; } el.textContent = r == null ? '—' : r; });
   ['gold', 'silver', 'platinum', 'palladium'].forEach((m, i) => {
     kv('km-k-' + m, () => { const s = shape(m); return s ? s.label : null; });
-    kv('km-k-' + m + '-c', () => { const s = shape(m); if (!s) return null; return '~' + Math.round(s.far.days / 30) + ' ay yıllık taşıma ' + PC(s.ann) + (isN(s.lease) ? ' · ima kira ' + PC(s.lease) : '') + ' · ' + s.n + ' kontrat'; });
+    kv('km-k-' + m + '-c', () => { const s = shape(m); if (!s) return null; return 'ön vade → ~' + s.months + ' ay: yıllık taşıma ' + PC(s.ann) + (isN(s.lease) ? ' · ima kira ' + PC(s.lease) : '') + ' · ' + s.n + ' kontrat'; });
   });
   kv('km-k-gtry', () => { const s = shape('gold_try'); return s ? s.label : null; });
   kv('km-k-gtry-c', () => { const s = shape('gold_try'); return s ? 'VİOP gram altın · yıllık ' + PC(s.ann) + ' (≈ TL faizi − altın getirisi farkı)' : 'VİOP kıymetli maden verisi yok'; });
   dash.draw('km-curve', (el) => {
     const ms = metals(); const today = new Date(String((window.TT_RAW && /updated:\s*(\d{4}-\d{2}-\d{2})/.exec(window.TT_RAW.metal_curve || '') || [])[1] || new Date().toISOString().slice(0, 10)) + 'T00:00:00Z');
     TT.chart(el, ms.filter((m) => !m.endsWith('_try')).map((m) => ({ name: (of(m)[0] || {}).name || m, color: COL[m], width: 2, dots: true,
-      values: [{ x: today, y: 0 }].concat(of(m).filter((r) => isN(r.prem_pct)).map((r) => ({ x: new Date(r.expiry + 'T00:00:00Z'), y: r.prem_pct }))) })),
-    { height: 260, yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => PC(v), refs: [{ y: 0, label: 'spot' }], empty: 'Vadeli verisi yok: data/metal_curve.txt bekleniyor (KAP and VIOP feeds).' });
+      values: of(m).filter((r) => isN(r.front_pct)).map((r) => ({ x: new Date(r.expiry + 'T00:00:00Z'), y: r.front_pct })) })),
+    { height: 260, yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => PC(v), refs: [{ y: 0, label: 'ön vade' }], empty: 'Vadeli verisi yok: data/metal_curve.txt bekleniyor (KAP and VIOP feeds).' });
   });
   dash.draw('km-curve-try', (el) => {
-    const ms = metals().filter((m) => m.endsWith('_try'));
-    TT.chart(el, ms.map((m) => ({ name: (of(m)[0] || {}).name || m, color: COL[m], width: 2, dots: true, values: of(m).map((r) => ({ x: new Date(r.expiry + 'T00:00:00Z'), y: r.price })) })),
-      { height: 200, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 2), empty: 'VİOP kıymetli maden vadelisi bulunamadı.' });
+    const ms = metals().filter((m) => m.endsWith('_try') || m.endsWith('_viop'));
+    TT.chart(el, ms.map((m) => ({ name: (of(m)[0] || {}).name || m, color: COL[m], width: 2, dots: true, values: of(m).filter((r) => isN(r.front_pct)).map((r) => ({ x: new Date(r.expiry + 'T00:00:00Z'), y: r.front_pct })) })),
+      { height: 220, yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => PC(v), refs: [{ y: 0, label: 'ön vade' }], empty: 'VİOP kıymetli maden vadelisi bulunamadı.' });
   });
   dash.draw('km-tbl', (tb) => {
     tb.replaceChildren(); const r = ORDER.flatMap((m) => of(m));
