@@ -1,9 +1,17 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-02 18:04 Istanbul
+updated: 2026-12-02 18:14 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-02	MERCN	Geri alım	02.12.2026 Pay Geri Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1705596
+2026-12-02	MZHLD	Özel durum	Ege Dünya Ticaret Merkezi Ticari ve İktisadi Bütünlüğü İhalesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705595
+2026-12-02	HKTM	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1705594
+2026-12-02	BORLS	Finansman	TRFBORL12613 ISIN kodlu Borçlanma aracı 4. kupon ve itfası hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705593
+2026-12-02	EPLAS	Özel durum	Ege Dünya Ticaret Merkezi Ticari ve İktisadi Bütünlüğü İhalesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705592
+2026-12-02	A1CAP	Özel durum	Organizasyonel Yapılanma Kapsamında Çalışan Sayısındaki Değişim	KAP	https://www.kap.org.tr/tr/Bildirim/1705591
+2026-12-02	BNTAS	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1705590
+2026-12-02	KPEKS	Yatırım	Özbekistan Üretim Tesisi Yatırımı Kapsamında Ek Arazi Kira Hakkı İhalesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705589
 2026-12-02	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705563
 2026-12-02	ALNUS	Finansman	TRFSRMDA2637 ISIN kodlu borçlanma aracının kupon ve anapara ödemesinin yapılamaması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705561
 2026-12-02	HALKF	Finansman	Nitelikli Yatırımcıya Borçlanma Aracı İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1705552
@@ -31,7 +39,6 @@ date	code	type	summary	source	url
 2026-12-02	ADB	Finansman	TRFANBK32710 ISIN Kodlu Finansman Bonosu Kupon Ödemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705162
 2026-12-02	DNFIN	Finansman	TRFDNFK62712 Kodlu finansman bonosunun kupon ödemesi yapılmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705152
 2026-12-02	SMRVA	Finansman	TRFSUVY32716 ISIN Kodlu Finansman Bonosunun 3.Kupon Ödemesine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1705151
-2026-12-02	ISMEN	Finansman	Borçlanma Aracı İhracı-Satışın Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1705113
 2026-12-02	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1705068
 2026-12-02	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1705062
 2026-12-02	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1705059
@@ -72,9 +79,7 @@ date	code	type	summary	source	url
 2026-12-01	GLYHO	Geri alım	01.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1704853
 2026-12-01	KCHOL	Özel durum	Güntner Group Gmbh paylarının alımı için bağlayıcı teklif verilmesi ve münhasır müzakere sürecine geçilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1704852
 2026-12-01	PCILT	Geri alım	01.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1704851
-2026-12-01	ULUUN	Geri alım	01.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704848
 2026-12-01	AVGYO	Yönetim	Genel Müdür Ataması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1704847
-2026-12-01	NETCD	Geri alım	01.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1704846
 2026-12-01	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1704843
 2026-12-01	POLHO	Özel durum	Zorunlu Pay Alım Teklifi Sürecine İlişkin SPK Başvurusu Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1704836
 2026-12-01	GWIND	Özel durum	Sustainable Fitch Kurumsal Derecelendirme (Entity Rating)	KAP	https://www.kap.org.tr/tr/Bildirim/1704834
@@ -159,9 +164,4 @@ date	code	type	summary	source	url
 2026-11-30	EUREN	Yatırım	Kapasite Artışı Yatırımları	KAP	https://www.kap.org.tr/tr/Bildirim/1703781
 2026-11-30	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1703771
 2026-11-30	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1703767
-2026-11-30	NETCD	Yeni iş	Uludağ Elektrik Dağıtım A.Ş. (UEDAŞ) ile Yazılım Lisans Alım Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1703766
-2026-11-30	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1703760
-2026-11-30	DUNYH	Yatırım	Yatırımcı İlişkileri Bölümü Yöneticisi ve Üye Değişiklikleri ile Kurumsal Yönetim Komitesi Üyesinin Görevine Son Verilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1703724
-2026-11-30	KONKA	Finansal	Kredi Derecelendirme Notu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1703722
-2026-11-30	BULGS	Yatırım	Yatırımcı İlişkileri Bölümü Yöneticisi ve Üye Değişiklikleri ile Kurumsal Yönetim Komitesi Üyesinin Görevine Son Verilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1703716
 ```
