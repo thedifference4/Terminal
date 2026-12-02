@@ -1,10 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-02 14:28 Istanbul
+updated: 2026-12-02 15:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
-2026-12-02	QUICK	Yönetim	Olağanüstü Genel Kurul Toplantısı Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705166
+2026-12-02	PNSUT	Finansman	TRFPNSTA2622 ISIN Kodlu Finansman Bonosunun İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1705231
+2026-12-02	ZKBVK	Finansman	TRDZKVKA2611 ISIN kodlu Yurtiçi Kira Sertifikalarının İtfa ve Getiri Ödeme İşlemlerinin Tamamlanması Hk (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705214
+2026-12-02	MOGAN	Özel durum	GÜRİŞ İnşaat ve Mühendislik A.Ş. Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1705184
+2026-12-02	TRYKI	Yönetim	Olağanüstü Genel Kurul Toplantı Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705179
+2026-12-02	QUICK	Yönetim	Bağımsız Yönetim Kurulu Üyesi Seçimi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705178
+2026-12-02	QUICK	Özel durum	Sürdürülebilirlik Denetim Kuruluşu Seçimi	KAP	https://www.kap.org.tr/tr/Bildirim/1705177
 2026-12-02	PCILT	Yatırım	Genel Yatırımcı Sunumu ve Yatırımcı Webinarı	KAP	https://www.kap.org.tr/tr/Bildirim/1705163
 2026-12-02	ADB	Finansman	TRFANBK32710 ISIN Kodlu Finansman Bonosu Kupon Ödemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705162
 2026-12-02	DNFIN	Finansman	TRFDNFK62712 Kodlu finansman bonosunun kupon ödemesi yapılmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705152
@@ -26,7 +31,6 @@ date	code	type	summary	source	url
 2026-12-02	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1704982
 2026-12-02	DGATE	Geri alım	Geri Alımına İlişkin Programın Başlatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1704949
 2026-12-02	ISATR	Finansman	Sendikasyon Kredisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1704937
-2026-12-02	ZKBVK	Finansman	TRDZKVK32716 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1704925
 2026-12-02	IAZ	Finansman	InvestAZ Yatırım Menkul Değerler A.Ş. İhraç Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1704924
 2026-12-02	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1704923
 2026-12-02	OZYSR	Geri alım	1 Aralık 2026 Tarihli Geri Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1704921
@@ -66,7 +70,6 @@ date	code	type	summary	source	url
 2026-12-01	NETCD	Geri alım	01.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1704846
 2026-12-01	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1704843
 2026-12-01	POLHO	Özel durum	Zorunlu Pay Alım Teklifi Sürecine İlişkin SPK Başvurusu Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1704836
-2026-12-01	SEK	Finansman	TRSSKBKA0017 ISIN Kodlu Sermaye Benzeri Borçlanma Aracı Kupon Oranı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704835
 2026-12-01	GWIND	Özel durum	Sustainable Fitch Kurumsal Derecelendirme (Entity Rating)	KAP	https://www.kap.org.tr/tr/Bildirim/1704834
 2026-12-01	ZGYO	Özel durum	Bilgilendirme, Ücretlendirme, Kâr Dağıtım, Bağış ve Yardım Politikalarının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1704833
 2026-12-01	VAKFA	Yönetim	Yönetim Kurulu Üye Değişiklikleri	KAP	https://www.kap.org.tr/tr/Bildirim/1704819
@@ -133,7 +136,6 @@ date	code	type	summary	source	url
 2026-11-30	BRKO	Özel durum	NEVA CAPİTAL HİSSE ALIMI HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1703937
 2026-11-30	GEDIK	Özel durum	Şube Organizasyonel Yapısında Değişiklik	KAP	https://www.kap.org.tr/tr/Bildirim/1703933
 2026-11-30	DMSAS	Finansal	Kredi Derecelendirme Notları Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1703924
-2026-11-30	BORLS	Yönetim	Bağımsız Yönetim Kurulu Üyesi Başvurusu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1703923
 2026-11-30	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+9 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1703922
 2026-11-30	KCHOL	Özel durum	Üst Düzey Yönetici Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1703912
 2026-11-30	BNTAS	Özel durum	Yeniden Değerleme Yaptırılması	KAP	https://www.kap.org.tr/tr/Bildirim/1703904
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-11-30	SMRTG	Özel durum	Kamuoyu Bilgilendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1703642
 2026-11-30	MEKAG	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1703602
 2026-11-30	DCTTR	Özel durum	Yönetici Sorumluluk Sigortasının Yenilenmesi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1703580
-2026-11-30	ALCTL	Yeni iş	Şirketimizin satışa yönelik aldığı yeni iş emri hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1703568
-2026-11-30	RYGYO	Birleşme	Rekabet Kurulu Onayı ve Satın Alma Görüşmelerine Başlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1703567
 ```
