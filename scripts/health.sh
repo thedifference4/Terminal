@@ -30,6 +30,7 @@ chk "KAP"                     data/kap.txt         95  1000 2240
 chk "Faizler/EVDS (günlük)"   data/rates.txt       gun 1030
 chk "Fonlar TEFAS"            data/fq1.txt         gun 1030
 chk "Fon kategorileri"        data/fc_hisse.txt    gun 1030
+chk "Temel analiz (TEMEL)"    data/fa_bist.txt     gun 0900
 chk "Denizcilik/PortWatch"    data/portwatch.txt   gun 0900
 wf() { # label workflow due_hhmm : today's latest run must be a success (these commit only when the source has new data)
   local r run; r=$(gh api "$R/actions/workflows/$2/runs?per_page=10" --jq '[.workflow_runs[]|select(.conclusion!=null)][0]|"\(.conclusion) \(.created_at)"')
