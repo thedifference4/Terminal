@@ -240,6 +240,7 @@ def w_parse(h):
     if len(ths) < 3: return None
     hd = clean(ths[1]); m = re.search(r'\(\s*(\d{1,2}) (\w+) (\d{4})', hd)
     if not m or '/' not in hd: return None
+    if 'USD' in hd.upper(): return None   # the page answers in the session's currency; we always ask for TL
     party, table = [x.strip() for x in hd.split('(')[0].split('/', 1)]
     date = f'{int(m.group(3))}-{TRMON[m.group(2)]:02d}-{int(m.group(1)):02d}'
     cols = [clean(c) for c in ths[2:]]
@@ -266,10 +267,11 @@ def weekly_job(party, tab):
     got = 0
     for p, y in todo:
         if left() < 60: break
-        h = s.get(B + '/BultenHaftalik/tr/Home/DonemDegistir', {'__RequestVerificationToken': s.tok, 'yil': y, 'donemId': p}, ref=W_HOME)
+        h = s.get(B + '/BultenHaftalik/tr/Home/DonemDegistir', {'__RequestVerificationToken': s.tok, 'yil': y, 'donemId': p, 'para': 'TL'}, ref=W_HOME)
         r = w_parse(h or '')
         if not r: continue
         pty, table, date, cols, rows = r
+        if not got: log(f'weekly p{party} t{tab} first page: {pty} / {table} {date} · {rows[0][0]} = {rows[0][2]}')
         if slug(pty) != slug(W_PARTY[party]) or slug(table) != slug(W_TABLES[tab]):
             log(f'weekly mismatch {party}/{tab}: got {pty}/{table}'); s = Sess(); return
         with LOCK: per[str(p)] = date

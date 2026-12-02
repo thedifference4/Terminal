@@ -235,9 +235,10 @@ ul.soon li::marker { color: var(--am); }
     <button role="tab" data-tab="news" class="nw-tab"><span class="k">N</span>HABER</button>
     <button role="tab" data-tab="evds" class="mk-tab"><span class="k">E</span>TCMB·EVDS</button>
     <button role="tab" data-tab="bddk" class="mk-tab"><span class="k">B</span>BDDK</button>
+    <button role="tab" data-tab="tbb" class="mk-tab"><span class="k">K</span>TBB</button>
     <button class="mon" type="button" aria-pressed="false" title="Rotates through the tabs every 15 seconds">▶ MONITOR<i></i></button>
   </nav>
-  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, H, N, E, B tabs · [ ] functions · M monitor )" aria-label="Command line"></div>
+  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, H, N, E, B, K tabs · [ ] functions · M monitor )" aria-label="Command line"></div>
   <div class="al-strip" data-draw="al-strip" aria-live="polite"></div>
 
   <!-- 0 MARKETS -->
@@ -1086,6 +1087,10 @@ ul.soon li::marker { color: var(--am); }
   <section class="page" id="bddk" hidden>
 <iframe class="mk-frame" data-src="makro/index.html#bm" title="BDDK" loading="lazy"></iframe>
 <p class="note">BDDK: aylık, haftalık ve günlük banka bültenleri, FinTürk iller, banka dışı finans (BDMK), kredi kartları. Bültenler GitHub Actions ile her sabah (07:00'de başlar, 09:00'a kadar biter) BDDK'dan çekilir. Bölüm efeust96-star/tl-terminal çalışmasından aktarıldı ve bu repoda <code>makro/</code> klasöründe kendi başına çalışır; üst çubuktaki Ana Sayfa · TCMB-EVDS · BDDK düğmeleri ve 1–9 / [ ] tuşları çerçevenin içinde geçerlidir. <a class="hi" href="makro/index.html#bm" target="_blank" rel="noopener">Tam ekran aç →</a></p>
+  </section>
+  <section class="page" id="tbb" hidden>
+<iframe class="mk-frame" data-src="makro/index.html#ta" title="TBB" loading="lazy"></iframe>
+<p class="note">TBB (Türkiye Bankalar Birliği): banka ve banka grubu mali tabloları, il ve bölge istatistikleri, Risk Merkezi aylık raporları. Bölüm efeust96-star/tl-terminal çalışmasından aktarıldı ve bu repoda <code>makro/</code> klasöründe çalışır; veriler GitHub Actions ile her sabah 07:41'de TBB veri sisteminden çekilir, yeni yayın yoksa değişmez. <a class="hi" href="makro/index.html#ta" target="_blank" rel="noopener">Tam ekran aç →</a></p>
   </section>
 
   <details class="foot">

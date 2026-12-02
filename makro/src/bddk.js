@@ -25,12 +25,30 @@
     const m = ds.slice(-6).map((d) => +d.slice(5, 7)); return m.every((x) => x % 3 === 0) && ds.length > 3 ? 'quarterly' : 'monthly';
   }
   LOADERS['b:'] = (g) => fetch('bddk/' + g.slice(2) + '.json?v=' + BV).then((r) => { if (r.status === 404) throw new Error('not downloaded yet: the BDDK history is still being fetched'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((raw) => prep(raw, g));
-  let IDX = null, idxP = null;
-  function idx() {
-    if (IDX) return Promise.resolve(IDX);
-    if (!idxP) idxP = fetch('bddk/index.json?v=' + BV).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((j) => (IDX = j)).catch((e) => { idxP = null; throw e; });
-    return idxP;
+  // the TBB files (tbb/) use the same format: groups 't:<path>'
+  LOADERS['t:'] = (g) => fetch('tbb/' + g.slice(2) + '.json?v=' + BV).then((r) => { if (r.status === 404) throw new Error('not downloaded yet: the TBB history is still being fetched'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((raw) => prep(raw, g));
+  // whole EVDS datagroups (data45/, page 4's files) as tables with one column: groups 'e:<category>/<datagroup>'
+  const EVF = { 'AYLIK': 'monthly', 'ÜÇ AYLIK': 'quarterly', 'YILLIK': 'yearly', 'ALTI AYLIK': 'half-yearly' };
+  LOADERS['e:'] = (g) => fetch('data45/' + g.split('/').pop() + '.json?v=' + encodeURIComponent(window.TT_ASOF || '')).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((x) => {
+    const qe = x.f === 'ÜÇ AYLIK';   // EVDS dates a quarter by its first month, the bank statements by the last: use the last
+    const rows = {}; x.d.forEach((d, t) => { const m = +d.slice(5, 7); rows[qe && m % 3 === 1 ? d.slice(0, 5) + String(m + 2).padStart(2, '0') + '-01' : d] = x.v.map((v) => v[t]); });
+    const j = prep({ items: x.n.map((n, i) => ({ n: n || x.c[i], code: x.c[i] })), cols: ['Değer'], rows, title: x.t, group: x.t, unit: '', evds: true }, g);
+    j.f = EVF[x.f] || (/HAFTA/.test(x.f) ? 'weekly' : 'daily'); return j;
+  });
+  function evdsIdx() {
+    const cat = {}; (window.TT_CAT || []).forEach(([c, n]) => { cat[c] = n; });
+    return { asof: window.TT_ASOF || '', cat, files: (window.TT_G45 || []).map(([dg, c, t, f, f0]) => ({ p: c + '/' + dg + '.json', title: t, group: t, freq: f, first: f0, cat: c })) };
   }
+  const IDX = {}, idxP = {};
+  function idx(src) {
+    src = src || 'bddk';
+    if (src === 'tcmb' && !IDX.tcmb) IDX.tcmb = evdsIdx();
+    if (IDX[src]) return Promise.resolve(IDX[src]);
+    if (!idxP[src]) idxP[src] = fetch(src + '/index.json?v=' + BV).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((j) => (IDX[src] = j)).catch((e) => { idxP[src] = null; throw e; });
+    return idxP[src];
+  }
+  const PFX = { bddk: 'b:', tbb: 't:', tcmb: 'e:' };
+  const gOf = (el, p) => PFX[(el && el.dataset.src) || 'bddk'] + p.replace(/\.json$/, '');
   // ---- access by name ----
   // item: index, or a regexp / string matched against the folded item names (first match wins; '^…$' for exact)
   function itemOf(g, item) {
@@ -78,7 +96,8 @@
     if (/sayisi|\(adet\)|\(kisi\)|\(gun\)/.test(n)) return [1, 'n'];
     if (/\(%\)|oran|rasyo|\(yuzde\)/.test(n) && !/tutar/.test(n)) return [1, '%'];
     if (/rasyo|yuzde|oran/.test(c) || /yuzde/.test(u)) return [1, '%'];
-    if (/adet|sayi/.test(c)) return [1, 'n'];
+    if (/adet|sayi|^kisi/.test(c)) return [1, 'n'];
+    if (/milyon/.test(c)) return [1e6, 'TL'];
     const cur = /usd/.test(u) || j.meta.cur === 'USD' ? '$' : 'TL';
     if (/bin/.test(u)) return [1e3, cur];
     if (/milyon/.test(u)) return [1e6, cur];
@@ -103,10 +122,11 @@
     return sr;
   }
   const DS = { m: 'Monthly bulletin', w: 'Weekly bulletin', d: 'Daily bulletin', f: 'FinTürk (provinces)', b: 'Non-bank financial institutions' };
+  const DST = { m: 'TBB financial statements', b: 'TBB regional statistics', r: 'TBB Risk Merkezi' };
   const fileLabel = (f) => f.p.startsWith('m/') ? (f.title + (f.cur === 'USD' ? ' (USD)' : '')) : f.p.startsWith('b/') ? f.group + ' · ' + f.title : f.title;
   const dateLbl = (j, i) => j.f === 'monthly' ? ML(j.d[i]) : j.f === 'quarterly' ? QL(j.d[i]) : TT.dt(j.d[i]);
   function paint(el) {
-    const ui = el.__ui, st = el.__st, g = 'b:' + st.p.replace(/\.json$/, ''), j = store[g];
+    const ui = el.__ui, st = el.__st, g = gOf(el, st.p), j = store[g];
     if (!j) return;
     if (ui.cur !== g) {
       ui.cur = g; ui.it.replaceChildren(); ui.it2.replaceChildren(); ui.it2.appendChild(new Option('— compare with: none —', ''));
@@ -129,7 +149,7 @@
     const mx = d3.max(ser.flatMap((q) => q.values), (p) => Math.abs(p.y)) || 0, dec = mx < 10 ? 2 : mx < 100 ? 1 : 0;
     if (!ser[0].values.length) msg(ui.ch, 'No observations in this range.');
     else TT.chart(ui.ch, ser, { height: 280, yFmt: (v) => N(v, dec), tipFmt: (v) => N(v, 2), refs: st.tr === 'lv' ? [] : [{ y: 0, label: '' }] });
-    ui.note.textContent = (DS[st.p[0]] || '') + ' · ' + (j.meta.title || '') + ' · ' + (j.meta.group || '') + ' · column: ' + j.cols[k] + ' · unit: ' + (j.meta.unit || (cur === '%' ? 'per cent' : '—')) + ' · ' + j.f + ', ' + j.d.length + ' periods from ' + dateLbl(j, 0) + ' · file bddk/' + st.p;
+    ui.note.textContent = ((el.dataset.src === 'tbb' ? DST : DS)[st.p[0]] || '') + ' · ' + (j.meta.title || '') + ' · ' + (j.meta.group || '') + ' · column: ' + j.cols[k] + ' · unit: ' + (j.meta.unit || (cur === '%' ? 'per cent' : '—')) + ' · ' + j.f + ', ' + j.d.length + ' periods from ' + dateLbl(j, 0) + ' · file ' + (el.dataset.src || 'bddk') + '/' + st.p;
     ui.tb.replaceChildren();
     const tw = (t, cls, tr) => { const x = tr.insertCell(); x.textContent = t; if (cls) x.className = cls; return x; };
     j.items.forEach((it, i) => {
@@ -148,18 +168,18 @@
     });
   }
   function load(el) {
-    const st = el.__st, ui = el.__ui; const g = 'b:' + st.p.replace(/\.json$/, '');
+    const st = el.__st, ui = el.__ui; const g = gOf(el, st.p);
     if (store[g]) return paint(el);
     if (location.protocol === 'file:') return msg(ui.ch, 'Open the published page: this data is loaded on demand.');
     msg(ui.ch, 'Loading…');
     ld(g).then(() => paint(el)).catch((e) => msg(ui.ch, 'Could not load data (' + e.message + ').'));
   }
-  function csv(p) {
-    const g = 'b:' + p.replace(/\.json$/, ''), j = store[g]; if (!j) return;
+  function csv(p, el) {
+    const g = gOf(el, p), j = store[g]; if (!j) return;
     const q = (x) => /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x;
     const lines = ['date,' + j.n.map(q).join(',')];
     j.d.forEach((d, t) => lines.push(d + ',' + j.v.map((v) => v[t] == null ? '' : v[t]).join(',')));
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' })); a.download = 'bddk_' + p.replace(/\.json$/, '').replace(/\//g, '_') + '.csv';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' })); a.download = ((el && el.dataset.src) || 'bddk') + '_' + p.replace(/\.json$/, '').replace(/\//g, '_') + '.csv';
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
   dash.draw('b-br', {
@@ -180,7 +200,7 @@
       ui.col.addEventListener('change', () => { st().k = +ui.col.value; load(el); });
       ui.it.addEventListener('change', () => { st().i = +ui.it.value; load(el); });
       ui.it2.addEventListener('change', () => { st().i2 = ui.it2.value === '' ? '' : +ui.it2.value; load(el); });
-      const dl = elm('button', 'csv', 'CSV ↓'); dl.type = 'button'; dl.title = 'Download this table (every item and column)'; dl.addEventListener('click', () => csv(st().p));
+      const dl = elm('button', 'csv', 'CSV ↓'); dl.type = 'button'; dl.title = 'Download this table (every item and column)'; dl.addEventListener('click', () => csv(st().p, el));
       bar.append(ui.cnt, ui.t, ui.gr, ui.col);
       const bar2 = elm('div', 'br-c');
       ui.trs = seg(TRS, 'lv', (k) => { st().tr = k; load(el); }); ui.rgs = seg(RGS, '5', (k) => { st().rg = k; load(el); });
@@ -199,7 +219,7 @@
       const ui = el.__ui; if (!ui || hidden(el)) return;
       if (!ui.files.length) {
         if (location.protocol === 'file:') return msg(ui.ch, 'Open the published page: this data is loaded on demand.');
-        idx().then((ix) => {
+        idx(el.dataset.src).then((ix) => {
           const pre = (el.dataset.ds || '').split(',');
           ui.files = ix.files.filter((f) => pre.some((p) => f.p.startsWith(p))).map((f) => Object.assign({ dir: f.p.split('/').slice(0, -1).join('/') }, f));
           if (!ui.files.length) return msg(ui.ch, 'This bulletin is still being downloaded; it will appear here within a few hours.');
@@ -223,13 +243,14 @@
   }
   // open a file / item in the browser of the screen that holds it
   B.open = function (p, item) {
-    const el = Array.from(document.querySelectorAll('[data-draw="b-br"]')).find((x) => (x.dataset.ds || '').split(',').some((q) => p.startsWith(q)));
+    const src = p.startsWith('tbb:') ? 'tbb' : 'bddk'; if (src === 'tbb') p = p.slice(4);
+    const el = Array.from(document.querySelectorAll('[data-draw="b-br"]')).find((x) => (x.dataset.src || 'bddk') === src && (x.dataset.ds || '').split(',').some((q) => p.startsWith(q)));
     if (!el) return;
     const sec = el.closest('section.page'), fs = el.closest('.fsub');
     if (window.TTshow) window.TTshow(sec.id, fs && fs.dataset.fn);
     el.__st = Object.assign(el.__st || { tr: 'lv', rg: '5' }, { p, i: 0, i2: '', k: null });
     const ui = el.__ui; if (ui) ui.cur = null;
-    const go = () => { if (ui && ui.files.length) { const f = ui.files.find((x) => x.p === p); if (f) { ui.t.value = f.dir; fillGroups(el, f.dir); ui.gr.value = p; } } const g = 'b:' + p.replace(/\.json$/, ''); ld(g).then(() => { if (item != null) el.__st.i = Math.max(0, itemOf(g, item)); paint(el); el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }); };
+    const go = () => { if (ui && ui.files.length) { const f = ui.files.find((x) => x.p === p); if (f) { ui.t.value = f.dir; fillGroups(el, f.dir); ui.gr.value = p; } } const g = gOf(el, p); ld(g).then(() => { if (item != null) el.__st.i = Math.max(0, itemOf(g, item)); paint(el); el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }); };
     setTimeout(go, 60);
   };
   document.addEventListener('click', (e) => { const a = e.target.closest('[data-bopen]'); if (!a) return; e.preventDefault(); const [p, it] = a.dataset.bopen.split('|'); B.open(p, it); });

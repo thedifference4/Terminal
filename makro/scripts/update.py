@@ -359,6 +359,8 @@ def groups():
             start = today - dt.timedelta(days=back)
         else:
             dflt = '2021-01-01' if any(h in dg for h in HEAVY) else '2016-01-01' if f1 in 'GH' else '2000-01-01' if freq[:1] == 'Y' else '2005-01-01' if cat.startswith('50') else '2010-01-01'
+            if cat.startswith(('10', '15', '20', '25', '40')):   # surveys, macro, prices, FX and metals: the whole history (the API caps a call at 1,000 rows)
+                dflt = '2005-01-01' if f1 == 'G' else '1950-01-01'
             try:
                 f0 = dt.datetime.strptime(first, '%d-%m-%Y').date()
             except ValueError:

@@ -128,6 +128,11 @@
     if (/^(akonutsat|uroto|elektuketim)/.test(g)) return [1, 'n'];
     if (/^(inyp|ackap)/.test(g)) return /\(TL\)|Sermaye TL/.test(name) ? [1, 'TL'] : [1, 'n'];
     if (g === 'kkislade') return [1, 'n'];
+    // exchange rates, metals, surveys and the macro groups used by the calculators: values as published
+    if (/^(goldimprt|altinadt|altingr|uraltin)$/.test(g) || /Gözlem Sayısı|Adet|Sayısı/i.test(name)) return [1, 'n'];
+    if (/^(dk|rk|redkur|brent|mkalt|altinbist|gumusbist|platinbist|paladiumbist)/.test(g)) return [1, 'idx'];
+    if (/\(%|%\)|Oran|Olasılı|DENGE|Beklenti/i.test(name) && /^(pkauo|urbek|bekod|enfbek|hanebek|iya|bkea|cdur|cndu|cons|fobe|intm|inve)/.test(g)) return [1, '%'];
+    if (/^(pkauo|urbek|bekod|enfbek|hanebek|rkge|iya|cdur|cndu|cons2|fobe|intm|inve|mbgven|ekoguv|hizsekt|parktic|insatsek|fhge|fhany|bkea|tukfiy|tufe|kfe|gsyzhend|cli2)/.test(g)) return [1, 'idx'];
     return [1e3, 'TL'];
   }
   const UNAME = { 1: '', 1e3: 'thousand', 1e6: 'million', 1e9: 'billion' };
@@ -174,8 +179,8 @@
   window.F45 = { store, LOADERS, ld, need, D, S, F, col, near, last, yago, yoy, roll, ann, from, lastN, usd, usdEnd, N, SG, big, ML, QL, WL, MY, QY, LN, STK, ln, C, PAL, tone, heatBg, isN, ok, z, msg, PD, unitOf, scaler, fmtB, hidden, G45 };
 
   // ---- data browser: every group of a screen, every series, four transforms, CSV ----
-  const SCREEN = { 3001: 'ANB', 3002: 'MKT', 3003: 'MBS', 3004: 'WVZ', 4501: 'MNY', 4502: 'WKLY', 4503: 'SEC', 4504: 'NBFI', 4505: 'RATE', 4506: 'RRQ', 4507: 'FINA', 4508: 'CARD', 5001: 'KKO', 5002: 'HOUS', 5003: 'ACT', 5004: 'BS25', 5005: 'FXP', 5006: 'BS09', 5007: 'PRDV' };
-  const pageOf = (cat) => String(cat).startsWith('50') ? 'real' : String(cat).startsWith('30') ? 'tcmb' : 'fin';
+  const SCREEN = { 3001: 'ANB', 3002: 'MKT', 3003: 'MBS', 3004: 'WVZ', 4501: 'MNY', 4502: 'WKLY', 4503: 'SEC', 4504: 'NBFI', 4505: 'RATE', 4506: 'RRQ', 4507: 'FINA', 4508: 'CARD', 5001: 'KKO', 5002: 'HOUS', 5003: 'ACT', 5004: 'BS25', 5005: 'FXP', 5006: 'BS09', 5007: 'PRDV', 2501: 'KUR', 2502: 'GOLD', 2503: 'GOLD', 2504: 'REER', 1001: 'BKEA', 1002: 'GUV', 1003: 'RKG', 1004: 'PKA', 1005: 'ENF', 1006: 'GUV', 1007: 'ENF', 1009: 'GUV' };
+  const pageOf = (cat) => String(cat).startsWith('50') ? 'real' : String(cat).startsWith('30') ? 'tcmb' : String(cat).startsWith('25') ? 'fxm' : String(cat).startsWith('10') ? 'svy' : 'fin';
   const screenOf = (cat) => SCREEN[String(cat).slice(0, 4)];
   const FREQ = { 'AYLIK': 'monthly', 'HAFTALIK(CUMA)': 'weekly', 'ÜÇ AYLIK': 'quarterly', 'GÜNLÜK': 'daily', 'YILLIK': 'annual', 'İŞ GÜNÜ': 'business days' };
   const fq = (f) => FREQ[f] || (f || '').toLowerCase();

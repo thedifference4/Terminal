@@ -1,0 +1,51 @@
+# TBB section (makro/tbb, copied from efeust96-star/tl-terminal): Banks Association of Türkiye data on GitHub's runners.
+# Daily 07:41 Istanbul (04:41 UTC); a run commits only when TBB published something new. Manual: Actions › Run workflow.
+name: Makro TBB (TBB section)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 4 * * *'   # 07:41 Istanbul; quarterly statements, yearly regional data, monthly Risk Merkezi
+  push:
+    branches: [main]
+    paths: ['.github/workflows/makro-tbb.yml', 'makro/scripts/tbb*.py']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: makro-tbb
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: makro
+
+jobs:
+  tbb:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch
+        continue-on-error: true
+        run: |
+          python3 scripts/tbb.py
+      - name: Commit and push
+        if: always()
+        run: |
+          git config user.name "makro-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/tbb && cp -a tbb /tmp/tbb 2>/dev/null || exit 0
+            git fetch -q origin main && git reset -q --hard origin/main
+            rm -rf tbb && cp -a /tmp/tbb tbb
+            git add -A tbb
+            if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+            git commit -q -m "Makro TBB data $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1

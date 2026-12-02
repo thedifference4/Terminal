@@ -16,6 +16,18 @@ html, body { margin: 0; background: #000; }
 @keyframes tape { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .tape-in .it { display: inline-block; margin: 0 14px; font-size: 11.5px; }
 .tape-in .it b { color: var(--am); font-weight: 600; margin-right: 6px; }
+.calc-l, .br-c b.calc-l { display: inline-block; width: 22px; text-align: center; background: var(--am); color: #000; cursor: pointer; }
+.br-c.off .calc-l, .br-c.off b.calc-l { background: #333; color: #888; }
+.br-c.off select, .br-c.off input { opacity: .45; }
+.calc-f { width: 260px; font-family: inherit; }
+.calc-pre button { font: inherit; font-size: 10.5px; background: #0b0b0b; color: #bbb; border: 1px solid #2a2a2a; padding: 1px 6px; cursor: pointer; }
+.calc-pre button:hover { color: var(--am); border-color: var(--am); }
+.calc-err { color: var(--rd); font-size: 11px; min-height: 14px; }
+.calc-leg { font-size: 11px; color: var(--mu); margin: 2px 0 4px; }
+.calc-leg b { color: var(--am); }
+.calc-help { font-size: 10.5px; color: var(--mu); margin: 2px 0; }
+.calc-help summary { cursor: pointer; color: var(--yl); }
+.calc-help code { color: var(--cy); }
 .secbar { display: flex; flex-wrap: wrap; gap: 3px; align-items: stretch; border-bottom: 1px solid var(--ln); padding-bottom: 4px; }
 .secbar button { font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; background: #0b0b0b; color: var(--mu); border: 1px solid var(--ln); padding: 5px 16px 5px 6px; cursor: pointer; }
 .secbar button .k { background: #333; color: #ddd; padding: 0 5px; margin-right: 8px; }
@@ -245,7 +257,8 @@ table.hm td { padding: 3px 6px; }
     <button role="tab" data-sec="home"><span class="k">0</span>ANA SAYFA</button>
     <button role="tab" data-sec="evds"><span class="k">E</span>TCMB · EVDS</button>
     <button role="tab" data-sec="bddk"><span class="k">B</span>BDDK</button>
-    <span class="sechint">0 home · E / B sections · 1–9 pages · [ ] screens · / command</span>
+    <button role="tab" data-sec="tbb"><span class="k">T</span>TBB</button>
+    <span class="sechint">0 home · E / B / T sections · 1–9 pages · [ ] screens · / command</span>
   </nav>
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="tcmb"><span class="k">1</span>LİKİDİTE VE REZERV</button>
@@ -253,12 +266,18 @@ table.hm td { padding: 3px 6px; }
     <button role="tab" data-tab="ext"><span class="k">3</span>ÖDEMELER DENGESİ · DIŞ SEKTÖR</button>
     <button role="tab" data-tab="fin"><span class="k">4</span>PARASAL VE FİNANSAL</button>
     <button role="tab" data-tab="real"><span class="k">5</span>REEL SEKTÖR</button>
+    <button role="tab" data-tab="fxm"><span class="k">6</span>DÖVİZ KURLARI · KIYMETLİ MADENLER</button>
+    <button role="tab" data-tab="svy"><span class="k">7</span>BEKLENTİ VE EĞİLİM ANKETLERİ</button>
     <button role="tab" data-tab="bm" hidden><span class="k">1</span>AYLIK BÜLTEN</button>
     <button role="tab" data-tab="bw" hidden><span class="k">2</span>HAFTALIK BÜLTEN</button>
     <button role="tab" data-tab="bd" hidden><span class="k">3</span>GÜNLÜK BÜLTEN</button>
     <button role="tab" data-tab="bf" hidden><span class="k">4</span>FİNTÜRK · İLLER</button>
     <button role="tab" data-tab="bn" hidden><span class="k">5</span>BANKA DIŞI FİNANS (BDMK)</button>
     <button role="tab" data-tab="bk" hidden><span class="k">6</span>KREDİ KARTLARI</button>
+    <button role="tab" data-tab="ta" hidden><span class="k">1</span>BANKALAR · MALİ TABLOLAR</button>
+    <button role="tab" data-tab="tl" hidden><span class="k">2</span>İLLER VE BÖLGELER</button>
+    <button role="tab" data-tab="tr" hidden><span class="k">3</span>RİSK MERKEZİ</button>
+    <button role="tab" data-tab="tx" hidden><span class="k">4</span>SERİ HESAPLAMA</button>
   </nav>
   <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: CBLQ, CBBS, CBRS, ANB, MKT, WVZ, MBS, CLI, FIS, DEBT, LAB, GDP, GDPA, PRV, BOP, TRD, FDI, EXD, TOU, IIP, RES, MNY, WKLY, SEC, NBFI, RATE, RRQ, FINA, CARD, FXP, KKO, HOUS, BS09, BS25, ACT, PRDV   ( / to focus · 1–5 pages · [ ] functions )" aria-label="Command line"></div>
 
@@ -267,6 +286,7 @@ table.hm td { padding: 3px 6px; }
 <div class="home-g">
 <div class="hs"><h2 data-go="evds"><span class="k">E</span>TCMB · EVDS<span class="s">Central Bank data: liquidity, reserves, macro, external, money, real sector</span></h2><div data-home="evds"></div></div>
 <div class="hs"><h2 data-go="bddk"><span class="k">B</span>BDDK<span class="s">Banking regulator bulletins: monthly, weekly, daily, provinces, non-banks, cards</span></h2><div data-home="bddk"></div></div>
+<div class="hs"><h2 data-go="tbb"><span class="k">T</span>TBB<span class="s">Banks Association: every bank’s statements, provinces, Risk Merkezi, series calculator</span></h2><div data-home="tbb"></div></div>
 </div>
 <div class="home-g" style="margin-top:4px">
 <div class="hs"><h2>GÜNLÜK HABERLER<span class="s">daily news</span></h2><div class="soon"><b>Coming next.</b> A daily feed of market and economy headlines will appear here.</div></div>
@@ -297,7 +317,7 @@ table.hm td { padding: 3px 6px; }
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>Central bank and markets<span class="s">written from the latest data on this page</span></h2><div class="bd"><div data-draw="c-story"></div></div></div></div>
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">FIND</span>Search every CBRT balance-sheet and market series<span class="s">18 groups · click a result to chart it</span></h2><div class="bd"><div data-draw="f-search" data-cat="30" data-eg="&quot;altın&quot;, &quot;TLREF&quot;, &quot;swap&quot;, &quot;emisyon&quot;"></div></div></div></div>
 <!-- CBM:KPI:END -->
-<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="CBLQ" aria-selected="true"><b>CBLQ</b>Liquidity surplus · deficit sources</button><button data-fn="CBBS" aria-selected="false"><b>CBBS</b>Analytical balance sheet</button><button data-fn="CBRS" aria-selected="false"><b>CBRS</b>Reserves · swaps</button><button data-fn="ANB" aria-selected="false"><b>ANB</b>Analitik bilanço (günlük)</button><button data-fn="MKT" aria-selected="false"><b>MKT</b>Piyasa verileri</button><button data-fn="WVZ" aria-selected="false"><b>WVZ</b>Haftalık vaziyet</button><button data-fn="MBS" aria-selected="false"><b>MBS</b>Merkez bankası bilançosu (aylık)</button></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="CBLQ" aria-selected="true"><b>CBLQ</b>Liquidity surplus · deficit sources</button><button data-fn="CBBS" aria-selected="false"><b>CBBS</b>Analytical balance sheet</button><button data-fn="CBRS" aria-selected="false"><b>CBRS</b>Reserves · swaps · carry</button><button data-fn="ANB" aria-selected="false"><b>ANB</b>Analitik bilanço (günlük)</button><button data-fn="MKT" aria-selected="false"><b>MKT</b>Piyasa verileri</button><button data-fn="WVZ" aria-selected="false"><b>WVZ</b>Haftalık vaziyet</button><button data-fn="MBS" aria-selected="false"><b>MBS</b>Merkez bankası bilançosu (aylık)</button></div>
 <div class="fsub" data-fn="CBLQ">
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">CBLQ 1</span>Where the TRY liquidity position comes from<span class="s">weekly, tn TRY · stacked: balance-sheet items · line: net position (+ surplus, − deficit)</span></h2><div class="bd"><div class="tt-chart" style="min-height:340px" data-draw="cb-liq-stack" aria-label="Sources of the liquidity position"></div><p class="note">Every item is read from the CBRT analytical balance sheet and signed by its effect on banks’ TRY liquidity: assets add liquidity, liabilities other than OMO drain it. The bars add up exactly to the OMO line (P.2Ba): above zero the CBRT is absorbing a surplus, below zero it is lending into a deficit. Net foreign assets = foreign assets − all FX liabilities, valued in TRY.</p></div></div></div>
 <div class="g w2" style="margin-top:4px">
@@ -333,11 +353,24 @@ table.hm td { padding: 3px 6px; }
 <div class="pn"><h2><span class="n">CBRS 5</span>Reserve composition (IRFCL)<span class="s">monthly, $ bn · red: net short FX forwards & swaps vs TRY</span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="cb-rs-irf" aria-label="IRFCL composition"></div><p class="note">IMF reserve template (International Reserves and Foreign Currency Liquidity). Item 2.2 is the CBRT’s net forward and swap position against TRY, including the forward legs of swaps: a negative number is FX the CBRT has to deliver.</p></div></div>
 <div class="pn"><h2><span class="n">CBRS 6</span>Reserve monitor<span class="s">$ bn · changes over 1W / 4W / YTD</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Item</th><th class="r">Level</th><th class="r">1W</th><th class="r">4W</th><th class="r">YTD</th><th class="r">As of</th></tr></thead><tbody data-draw="cb-rs-table"></tbody></table></div></div></div>
 </div>
-<div style="margin-top:4px"><div class="pn"><h2><span class="n">CBRS 7</span>Daily change in the net FX position<span class="s">last 30 business days, $ bn · excl. swaps · gold price effect removed <a class="src" href="#" data-open="abanlbil:">abanlbil</a><a class="src" href="#" data-open="swaptektarf:">swaptektarf</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="c-r-day" aria-label="Daily change in the net FX position"></div><p class="note">Built from the daily analytical balance sheet: (foreign assets − FX liabilities) at the day’s USD/TRY, minus the change in the value of the CBRT’s own gold (own gold × change in the dollar gold price), minus any increase in the CBRT’s market swaps (FX borrowed through swaps is not the CBRT’s own). A large negative bar is FX sold to the market. Balance-sheet entries carry the value date, so a sale done on one day usually shows on the next business day (T+1). Moves in EUR/USD are not removed.</p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">CBRS 7</span>Daily change in the net FX position<span class="s">last 30 business days, $ bn · excl. swaps · gold price effect removed <a class="src" href="#" data-open="abanlbil:">abanlbil</a><a class="src" href="#" data-open="swaptektarf:">swaptektarf</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="c-r-day" aria-label="Daily change in the net FX position"></div><p class="note">Built from the daily analytical balance sheet: (foreign assets − FX liabilities) at the day’s USD/TRY, minus the change in the value of the CBRT’s own gold (own gold × change in the dollar gold price; the balance sheet values gold during the day, so the price used is the average of that day’s and the previous day’s Borsa İstanbul close), minus any increase in the CBRT’s market swaps (FX borrowed through swaps is not the CBRT’s own). A large negative bar is FX sold to the market. Balance-sheet entries carry the value date, so a sale done on one day usually shows on the next business day (T+1). Moves in EUR/USD are not removed.</p></div></div></div>
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">CBRS 8</span>Net FX position excluding all swaps<span class="s">daily, $ bn</span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="c-r-lvl" aria-label="Net FX position excluding swaps"></div><p class="note">Net international reserves (CBRT definition, carried daily with the analytical balance sheet) − the CBRT’s net market swap stock − its other FX swaps and forwards (IRFCL item 2.2, latest month-end). Close to the “swap-excluded net reserves” quoted in the market; the result differs from analysts’ figures by their own assumptions for swap lines with other central banks.</p></div></div>
 <div class="pn"><h2><span class="n">CBRS 9</span>Daily breakdown<span class="s">last 15 business days</span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb"><thead><tr><th>Date</th><th class="r">USD/TRY</th><th class="r">Δ net FA</th><th class="r">Gold price</th><th class="r">Δ swaps</th><th class="r">Δ excl. gold</th><th class="r">Level</th></tr></thead><tbody data-draw="c-r-dtb"></tbody></table></div></div></div>
 </div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">CARRY</span>Carry trade monitor<span class="s">foreigners’ TL positions: derivatives, bonds, repo · weekly</span></h2><div class="bd"><div data-draw="c-c-story"></div><p class="note" style="margin:4px 0 0">Method after <i>Monetary Reflections, “Carry trade tartışmasına son”</i>. The headline carry figure is banks’ off-balance-sheet FX position (BDDK weekly bulletin, table “Yabancı Para Pozisyonu”) in dollars: when a foreign investor buys TL forward through a swap, the domestic bank ends up long FX off the balance sheet. That headline also contains banks’ swaps and forwards with the CBRT, which are not foreign carry, so the <b>adjusted</b> series removes them: adjusted = headline − CBRT buy-direction swap stock + CBRT sell-direction swap stock − CBRT TL-settled FX forward sales. Cash carry comes from the CBRT’s weekly securities statistics: non-residents’ government bonds (outright), reverse repo and private-sector bonds held in Türkiye. Equities are shown for reference only.</p></div></div></div>
+<div class="kv" style="margin-top:4px"><div><div class="l">CARRY FOOTPRINT</div><div class="v" data-kv="1" data-draw="c-k-cf">—</div><div class="c" data-kv="1" data-draw="c-k-cf-c">—</div></div><div><div class="l">DERIVATIVES, ADJUSTED</div><div class="v" data-kv="1" data-draw="c-k-cd">—</div><div class="c" data-kv="1" data-draw="c-k-cd-c">—</div></div><div><div class="l">HEADLINE (OFF-BALANCE)</div><div class="v" data-kv="1" data-draw="c-k-ch">—</div><div class="c" data-kv="1" data-draw="c-k-ch-c">—</div></div><div><div class="l">GOVERNMENT BONDS</div><div class="v" data-kv="1" data-draw="c-k-cb">—</div><div class="c" data-kv="1" data-draw="c-k-cb-c">—</div></div><div><div class="l">REVERSE REPO + PRIVATE BONDS</div><div class="v" data-kv="1" data-draw="c-k-cr">—</div><div class="c" data-kv="1" data-draw="c-k-cr-c">—</div></div><div><div class="l">BANK LIMIT, 30 DAYS</div><div class="v" data-kv="1" data-draw="c-k-cl">—</div><div class="c" data-kv="1" data-draw="c-k-cl-c">—</div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">CBRS 10</span>Foreign carry footprint<span class="s">weekly, $ bn · stacked: adjusted derivatives, government bonds, reverse repo, private bonds · line: total</span></h2><div class="bd"><div class="tt-chart" style="min-height:340px" data-draw="c-c-stack" aria-label="Carry footprint"></div><p class="note">The derivative leg is an upper-bound estimate: banks’ off-balance FX positions also hold swaps with domestic firms and with each other.</p></div></div></div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">CBRS 11</span>Banks’ off-balance FX position: headline and adjusted<span class="s">weekly, $ bn · dashed: regulatory ceilings for TL-selling positions with non-residents</span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="c-c-adj" aria-label="Headline and adjusted"></div><p class="note">Ceilings: BDDK decision 9248 caps banks’ TL-sell positions with non-residents at 5% (up to 7 days), 10% (up to 30 days) and 30% (up to 1 year) of legal equity; converted to dollars at the week’s rate.</p></div></div>
+<div class="pn"><h2><span class="n">CBRS 12</span>Weekly change, by component<span class="s">last 52 weeks, $ bn · line: change in the footprint</span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="c-c-flow" aria-label="Weekly change"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">CBRS 13</span>Non-residents and Turkish government bonds<span class="s">weekly, $ bn · stock at market value and cumulative net purchases since 2021</span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="c-c-dibs" aria-label="Government bonds"></div><p class="note">Net purchases strip out price and exchange-rate changes; the stock moves with both.</p></div></div>
+<div class="pn"><h2><span class="n">CBRS 14</span>CBRT positions that inflate the headline<span class="s">daily, $ bn · swap stocks by direction and TL-settled FX forward sales</span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="c-c-cb" aria-label="CBRT swaps and forwards"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px"><div class="pn"><h2><span class="n">CBRS 16</span>Who is on the other side of banks’ TL trades<span class="s">daily volume by counterparty, monthly average, $ bn per day</span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="c-c-vol" aria-label="Volume by counterparty"></div><p class="note">CBRT, “Bankaların Türk Lirası karşılığı döviz işlem hacimleri” (EVDS, every business day): banks’ TL-against-FX swaps and forwards with domestic customers and with non-residents (foreign banks, institutions, customers and banks’ own branches abroad). The thin white line is non-residents’ share of swap volume, drawn ÷ 20 to fit the scale: 2.5 = 50%, 4.0 = 80%. This is the series the Monetary Reflections article uses to argue that the 2026 rise came mostly from domestic customers.</p></div></div><div class="pn"><h2><span class="n">CBRS 17</span>How much of it is really foreign?<span class="s">weekly, $ bn · estimate band for non-residents’ net long-TL derivatives</span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="c-c-est" aria-label="Foreign derivative carry estimate"></div><p class="note"><b>Step 1</b> adjusted derivative position (CBRS 11). <b>Step 2</b> less non-financial firms’ net FX derivatives (CBRT, firms’ FX assets and liabilities, monthly, latest month held). <b>Step 3</b> × non-residents’ share of banks’ TL swap volume over the last 60 business days = <b>estimate</b>; using swaps and forwards together gives the <b>low</b> end. The 1-year regulatory ceiling (30% of legal equity) caps short-dated foreign positions. A volume share is only a proxy for a share of open positions: read the band, not the decimals. The article’s own estimates (29–31 bn$ end-August, 25–28 bn$ early October 2026) are marked.</p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">CBRS 15</span>Carry monitor<span class="s">latest week · changes over 1, 4 and 13 weeks and since year-end, $ bn</span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb"><thead><tr><th>Component</th><th class="r">Latest</th><th class="r">Δ 1W</th><th class="r">Δ 4W</th><th class="r">Δ 13W</th><th class="r">Δ YTD</th><th class="r">52W high</th><th class="r">52W low</th></tr></thead><tbody data-draw="c-c-tbl"></tbody></table></div></div></div></div>
 </div>
   <!-- CBM:SUBS -->
 <div class="fsub" data-fn="ANB" hidden>
@@ -991,6 +1024,184 @@ table.hm td { padding: 3px 6px; }
 </div>
   </section>
 <!-- REAL:END -->
+<!-- FXM:BEGIN -->
+  <!-- 6 EXCHANGE RATES AND PRECIOUS METALS (EVDS category 25; data loaded on demand from data45/) -->
+  <section class="page" id="fxm" hidden>
+<div class="kv">
+      <div><div class="l">USD/TRY</div><div class="v" data-kv="1" data-draw="fx-k-usd">—</div><div class="c" data-kv="1" data-draw="fx-k-usd-c">—</div></div>
+      <div><div class="l">EUR/TRY</div><div class="v" data-kv="1" data-draw="fx-k-eur">—</div><div class="c" data-kv="1" data-draw="fx-k-eur-c">—</div></div>
+      <div><div class="l">BASKET</div><div class="v" data-kv="1" data-draw="fx-k-bas">—</div><div class="c" data-kv="1" data-draw="fx-k-bas-c">—</div></div>
+      <div><div class="l">EUR/USD</div><div class="v" data-kv="1" data-draw="fx-k-eu">—</div><div class="c" data-kv="1" data-draw="fx-k-eu-c">—</div></div>
+      <div><div class="l">GBP/TRY</div><div class="v" data-kv="1" data-draw="fx-k-gbp">—</div><div class="c" data-kv="1" data-draw="fx-k-gbp-c">—</div></div>
+      <div><div class="l">REAL EFFECTIVE RATE</div><div class="v" data-kv="1" data-draw="fx-k-reer">—</div><div class="c" data-kv="1" data-draw="fx-k-reer-c">—</div></div>
+    </div>
+<div class="kv" style="margin-top:4px">
+      <div><div class="l">GOLD, TL/GRAM</div><div class="v" data-kv="1" data-draw="fx-k-gtl">—</div><div class="c" data-kv="1" data-draw="fx-k-gtl-c">—</div></div>
+      <div><div class="l">GOLD, USD/OZ</div><div class="v" data-kv="1" data-draw="fx-k-gus">—</div><div class="c" data-kv="1" data-draw="fx-k-gus-c">—</div></div>
+      <div><div class="l">SILVER, USD/OZ</div><div class="v" data-kv="1" data-draw="fx-k-sil">—</div><div class="c" data-kv="1" data-draw="fx-k-sil-c">—</div></div>
+      <div><div class="l">BRENT</div><div class="v" data-kv="1" data-draw="fx-k-brent">—</div><div class="c" data-kv="1" data-draw="fx-k-brent-c">—</div></div>
+      <div><div class="l">CUMHURİYET COIN</div><div class="v" data-kv="1" data-draw="fx-k-cum">—</div><div class="c" data-kv="1" data-draw="fx-k-cum-c">—</div></div>
+      <div><div class="l">LIRA VOLATILITY</div><div class="v" data-kv="1" data-draw="fx-k-vol">—</div><div class="c" data-kv="1" data-draw="fx-k-vol-c">—</div></div>
+    </div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>The lira and gold<span class="s">written from the latest data on this page</span></h2><div class="bd"><div data-draw="fx-story"></div><p class="note" data-draw="fxm-asof"></p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">FIND</span>Search every series in this category<span class="s">15 groups · click a result to chart it</span></h2><div class="bd"><div data-draw="f-search" data-cat="25" data-eg="&quot;sterlin&quot;, &quot;yuan&quot;, &quot;efektif&quot;, &quot;gümüş&quot;"></div></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How to read this page<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0"><b>Indicative rates</b> are the CBRT’s 15:30 fixing, used for accounting and contracts; <b>effective</b> rates are banknote prices. A rate rising means the lira weakens. The <b>basket</b> is 0.5 USD + 0.5 EUR. The <b>real effective exchange rate</b> adjusts for inflation differences: above 100 the lira is stronger than in 2025. Gold prices come from Borsa İstanbul’s precious metals market (TL/kg ÷ 1,000 = TL/gram) and, for the long history, the Ankara jewellers’ chamber.</p></div></div></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="KUR" aria-selected="true"><b>KUR</b>Döviz kurları</button><button data-fn="REER" aria-selected="false"><b>REER</b>Reel efektif döviz kuru</button><button data-fn="GOLD" aria-selected="false"><b>GOLD</b>Altın ve kıymetli madenler</button><button data-fn="OIL" aria-selected="false"><b>OIL</b>Brent petrol</button></div>
+<div class="fsub" data-fn="KUR">
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">KUR 1</span>The lira against the dollar and the euro<span class="s">CBRT indicative buying rate, TL <a class="src" href="#" data-open="dkdovytl:" title="Open this EVDS group in the data browser">dkdovytl</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="fx-main" aria-label="The lira against the dollar and the euro"></div><p class="note">Daily CBRT indicative rates (15:30). Dashed line: the 50/50 basket of dollar and euro.</p></div></div>
+<div class="pn"><h2><span class="n">KUR 2</span>How fast the lira loses value<span class="s">% change on a year earlier <a class="src" href="#" data-open="dkdovytl:" title="Open this EVDS group in the data browser">dkdovytl</a><a class="src" href="#" data-open="tukfiy2003:" title="Open this EVDS group in the data browser">tukfiy2003</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="fx-dep" aria-label="How fast the lira loses value"></div><p class="note">Lira depreciation against the dollar and the basket, against consumer inflation. When depreciation runs below inflation the lira is appreciating in real terms.</p></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">KUR 3</span>Every currency the CBRT quotes<span class="s">latest indicative rates and changes <a class="src" href="#" data-open="dkdovytl:" title="Open this EVDS group in the data browser">dkdovytl</a><a class="src" href="#" data-open="dkefkytl:" title="Open this EVDS group in the data browser">dkefkytl</a></span></h2><div class="bd"><div data-draw="fx-tbl"></div><p class="note">Sorted by trade importance. Changes are in TL terms: positive = the lira weakened against that currency. Click a row to chart it below.</p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">KUR 4</span>One currency in detail<span class="s">pick a currency · TL rate, its dollar cross rate, buy–sell spread <a class="src" href="#" data-open="dkdovytl:" title="Open this EVDS group in the data browser">dkdovytl</a><a class="src" href="#" data-open="dkefkytl:" title="Open this EVDS group in the data browser">dkefkytl</a></span></h2><div class="bd"><div data-draw="fx-one"></div></div></div></div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">KUR 5</span>Major currencies against the dollar<span class="s">index, one year ago = 100 (higher = stronger than the dollar) <a class="src" href="#" data-open="dkdovytl:" title="Open this EVDS group in the data browser">dkdovytl</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="fx-cross" aria-label="Major currencies against the dollar"></div></div></div>
+<div class="pn"><h2><span class="n">KUR 6</span>Lira volatility<span class="s">USD/TRY · realised volatility of daily changes, annualised % <a class="src" href="#" data-open="dkdovytl:" title="Open this EVDS group in the data browser">dkdovytl</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="fx-vol" aria-label="Lira volatility"></div><p class="note">Standard deviation of daily log changes over 30 and 90 business days, scaled to a year. Spikes mark the lira’s crises.</p></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">KUR 7</span>Currency converter<span class="s">any two currencies, at any date in the CBRT history <a class="src" href="#" data-open="dkdovytl:" title="Open this EVDS group in the data browser">dkdovytl</a></span></h2><div class="bd"><div data-draw="fx-conv"></div></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">KUR DATA</span>All exchange rate series<span class="s">pick any group and series · level, growth or change · CSV download</span></h2><div class="bd"><div data-draw="f-br" data-cats="2501"></div></div></div></div>
+</div>
+<div class="fsub" data-fn="REER" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">REER 1</span>Real effective exchange rate<span class="s">CBRT, 2025 = 100 · higher = stronger lira <a class="src" href="#" data-open="rktufey:" title="Open this EVDS group in the data browser">rktufey</a><a class="src" href="#" data-open="rkufey:" title="Open this EVDS group in the data browser">rkufey</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="fx-reer" aria-label="Real effective exchange rate"></div><p class="note">The lira against a trade-weighted basket of currencies, adjusted for the price gap between Türkiye and its partners. Above 100: the lira is stronger in real terms than in 2025 on average.</p></div></div>
+<div class="pn"><h2><span class="n">REER 2</span>Against developed and emerging economies<span class="s">CPI-based, 2025 = 100 <a class="src" href="#" data-open="rktufey:" title="Open this EVDS group in the data browser">rktufey</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="fx-reer2" aria-label="Against developed and emerging economies"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">REER 3</span>Nominal and real dollar rate<span class="s">monthly average USD/TRY, and the same in today’s lira (deflated by Turkish CPI) <a class="src" href="#" data-open="dkdovytl:" title="Open this EVDS group in the data browser">dkdovytl</a><a class="src" href="#" data-open="tukfiy2003:" title="Open this EVDS group in the data browser">tukfiy2003</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="fx-real" aria-label="Nominal and real dollar rate"></div><p class="note">Deflating the dollar rate by Turkish consumer prices shows what a dollar costs in constant lira: a falling line means dollars are getting cheaper in real terms.</p></div></div>
+<div class="pn"><h2><span class="n">REER 4</span>Real appreciation, year on year<span class="s">% change of the CPI-based real effective rate <a class="src" href="#" data-open="rktufey:" title="Open this EVDS group in the data browser">rktufey</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="fx-reerchg" aria-label="Real appreciation, year on year"></div></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">REER DATA</span>All real effective exchange rate series<span class="s">pick any group and series · level, growth or change · CSV download</span></h2><div class="bd"><div data-draw="f-br" data-cats="2504"></div></div></div></div>
+</div>
+<div class="fsub" data-fn="GOLD" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">GOLD 1</span>Gold in lira and in dollars<span class="s">Borsa İstanbul close, TL per gram, with its 50-day average <a class="src" href="#" data-open="altinbistbul:" title="Open this EVDS group in the data browser">altinbistbul</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="fx-gold" aria-label="Gold in lira and in dollars"></div><p class="note">TL/gram = Borsa İstanbul TL/kg close ÷ 1,000. The dollar price per ounce is in the KPI strip above and in the returns chart.</p></div></div>
+<div class="pn"><h2><span class="n">GOLD 2</span>Gold returns<span class="s">% change on a year earlier · in TL, in USD and the lira’s own depreciation <a class="src" href="#" data-open="altinbistbul:" title="Open this EVDS group in the data browser">altinbistbul</a><a class="src" href="#" data-open="dkdovytl:" title="Open this EVDS group in the data browser">dkdovytl</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="fx-goldyy" aria-label="Gold returns"></div><p class="note">Gold’s TL return is roughly its dollar return plus the lira’s depreciation.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">GOLD 3</span>Silver and the gold/silver ratio<span class="s">Borsa İstanbul close, USD per ounce · ratio <a class="src" href="#" data-open="gumusbistbul:" title="Open this EVDS group in the data browser">gumusbistbul</a><a class="src" href="#" data-open="altinbistbul:" title="Open this EVDS group in the data browser">altinbistbul</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="fx-silver" aria-label="Silver and the gold/silver ratio"></div></div></div>
+<div class="pn"><h2><span class="n">GOLD 4</span>Gold trading on Borsa İstanbul<span class="s">monthly, tonnes traded (TL/kg and USD/oz contracts) <a class="src" href="#" data-open="altinbistbul:" title="Open this EVDS group in the data browser">altinbistbul</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="fx-gvol" aria-label="Gold trading on Borsa İstanbul"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">GOLD 5</span>Cumhuriyet gold coin and bullion<span class="s">Ankara jewellers’ chamber, monthly, TL (log scale) <a class="src" href="#" data-open="mkaltytl:" title="Open this EVDS group in the data browser">mkaltytl</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="fx-cum" aria-label="Cumhuriyet gold coin and bullion"></div><p class="note">The longest gold price history in EVDS: monthly prices since 1950.</p></div></div>
+<div class="pn"><h2><span class="n">GOLD 6</span>London gold<span class="s">USD per ounce, monthly, since 1950 (log scale) <a class="src" href="#" data-open="mkaltytl:" title="Open this EVDS group in the data browser">mkaltytl</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="fx-lon" aria-label="London gold"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">GOLD 7</span>Gold imports through Borsa İstanbul<span class="s">tonnes · bars monthly, line 12-month average <a class="src" href="#" data-open="goldimprt:" title="Open this EVDS group in the data browser">goldimprt</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="fx-gimp" aria-label="Gold imports through Borsa İstanbul"></div><p class="note">Gold imports swell the current account deficit when households hedge against inflation and the lira.</p></div></div>
+<div class="pn"><h2><span class="n">GOLD 8</span>Gold coins minted<span class="s">State Mint, thousand coins · 12-month sums <a class="src" href="#" data-open="altinadt:" title="Open this EVDS group in the data browser">altinadt</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="fx-mint" aria-label="Gold coins minted"></div><p class="note">Ziynet = jewellery coins (quarter, half, full …); sikke = investment coins.</p></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GOLD DATA</span>All gold, silver, platinum, palladium and oil series<span class="s">pick any group and series · level, growth or change · CSV download</span></h2><div class="bd"><div data-draw="f-br" data-cats="2502,2503"></div></div></div></div>
+</div>
+<div class="fsub" data-fn="OIL" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">OIL 1</span>Brent crude<span class="s">Europe Brent spot FOB, USD per barrel <a class="src" href="#" data-open="brentpetrol:" title="Open this EVDS group in the data browser">brentpetrol</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="fx-brent" aria-label="Brent crude"></div></div></div>
+<div class="pn"><h2><span class="n">OIL 2</span>Brent in lira<span class="s">TL per barrel (Brent × USD/TRY) <a class="src" href="#" data-open="brentpetrol:" title="Open this EVDS group in the data browser">brentpetrol</a><a class="src" href="#" data-open="dkdovytl:" title="Open this EVDS group in the data browser">dkdovytl</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="fx-brtl" aria-label="Brent in lira"></div><p class="note">What Türkiye’s energy importers pay: the oil price and the lira together.</p></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">OIL DATA</span>All commodity series<span class="s">pick any group and series · level, growth or change · CSV download</span></h2><div class="bd"><div data-draw="f-br" data-cats="2503"></div></div></div></div>
+</div>
+  </section>
+<!-- FXM:END -->
+<!-- SVY:BEGIN -->
+  <!-- 7 EXPECTATION AND TENDENCY SURVEYS (EVDS category 10; data loaded on demand from data45/) -->
+  <section class="page" id="svy" hidden>
+<div class="kv">
+      <div><div class="l">CPI EXP. 12M (MARKET)</div><div class="v" data-kv="1" data-draw="sv-k-p12">—</div><div class="c" data-kv="1" data-draw="sv-k-p12-c">—</div></div>
+      <div><div class="l">CPI EXP. YEAR-END</div><div class="v" data-kv="1" data-draw="sv-k-pye">—</div><div class="c" data-kv="1" data-draw="sv-k-pye-c">—</div></div>
+      <div><div class="l">POLICY RATE EXP.</div><div class="v" data-kv="1" data-draw="sv-k-pol">—</div><div class="c" data-kv="1" data-draw="sv-k-pol-c">—</div></div>
+      <div><div class="l">USD/TRY EXP. 12M</div><div class="v" data-kv="1" data-draw="sv-k-fx">—</div><div class="c" data-kv="1" data-draw="sv-k-fx-c">—</div></div>
+      <div><div class="l">GDP GROWTH EXP.</div><div class="v" data-kv="1" data-draw="sv-k-gdp">—</div><div class="c" data-kv="1" data-draw="sv-k-gdp-c">—</div></div>
+      <div><div class="l">HOUSEHOLD CPI EXP.</div><div class="v" data-kv="1" data-draw="sv-k-hh">—</div><div class="c" data-kv="1" data-draw="sv-k-hh-c">—</div></div>
+    </div>
+<div class="kv" style="margin-top:4px">
+      <div><div class="l">FIRMS’ CPI EXP.</div><div class="v" data-kv="1" data-draw="sv-k-iya">—</div><div class="c" data-kv="1" data-draw="sv-k-iya-c">—</div></div>
+      <div><div class="l">REAL SECTOR CONFIDENCE</div><div class="v" data-kv="1" data-draw="sv-k-rk">—</div><div class="c" data-kv="1" data-draw="sv-k-rk-c">—</div></div>
+      <div><div class="l">ECONOMIC CONFIDENCE</div><div class="v" data-kv="1" data-draw="sv-k-eko">—</div><div class="c" data-kv="1" data-draw="sv-k-eko-c">—</div></div>
+      <div><div class="l">CONSUMER CONFIDENCE</div><div class="v" data-kv="1" data-draw="sv-k-cons">—</div><div class="c" data-kv="1" data-draw="sv-k-cons-c">—</div></div>
+      <div><div class="l">SERVICES CONFIDENCE</div><div class="v" data-kv="1" data-draw="sv-k-ser">—</div><div class="c" data-kv="1" data-draw="sv-k-ser-c">—</div></div>
+      <div><div class="l">CREDIT STANDARDS</div><div class="v" data-kv="1" data-draw="sv-k-bk">—</div><div class="c" data-kv="1" data-draw="sv-k-bk-c">—</div></div>
+    </div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>What people expect<span class="s">written from the latest surveys</span></h2><div class="bd"><div data-draw="sv-story"></div><p class="note" data-draw="svy-asof"></p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">FIND</span>Search every survey series<span class="s">31 groups · click a result to chart it</span></h2><div class="bd"><div data-draw="f-search" data-cat="10" data-eg="&quot;politika faizi&quot;, &quot;ihracat sipariş&quot;, &quot;dolar kuru&quot;, &quot;konut&quot;"></div></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How to read this page<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0">The CBRT asks <b>market participants</b> (monthly), <b>manufacturers</b> (business tendency survey, monthly), <b>banks</b> (lending survey, quarterly) and, with TÜİK, <b>households</b> what they see and expect. <b>Balances</b> are the share answering “up” minus “down”; <b>confidence indices</b> are built so that 100 is neutral. Expectations matter for policy: inflation that people expect tends to show up in wages and prices.</p></div></div></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="PKA" aria-selected="true"><b>PKA</b>Piyasa katılımcıları anketi</button><button data-fn="ENF" aria-selected="false"><b>ENF</b>Sektörel enflasyon beklentileri</button><button data-fn="RKG" aria-selected="false"><b>RKG</b>Reel kesim güven endeksi ve iktisadi yönelim</button><button data-fn="GUV" aria-selected="false"><b>GUV</b>Güven endeksleri</button><button data-fn="BKEA" aria-selected="false"><b>BKEA</b>Banka kredileri eğilim anketi</button></div>
+<div class="fsub" data-fn="PKA">
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">PKA 1</span>Inflation expectations of market participants<span class="s">% · annual CPI inflation expected 12 and 24 months ahead and in 5 years, and actual inflation <a class="src" href="#" data-open="pkauo:" title="Open this EVDS group in the data browser">pkauo</a><a class="src" href="#" data-open="tukfiy2003:" title="Open this EVDS group in the data browser">tukfiy2003</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="sv-p-cpi" aria-label="Inflation expectations of market participants"></div><p class="note">CBRT Survey of Market Participants (economists and financial professionals), “appropriate average” answers.</p></div></div>
+<div class="pn"><h2><span class="n">PKA 2</span>Year-end inflation forecasts, survey by survey<span class="s">% · expected CPI inflation at the end of this year and next year <a class="src" href="#" data-open="pkauo:" title="Open this EVDS group in the data browser">pkauo</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="sv-p-ye" aria-label="Year-end inflation forecasts, survey by survey"></div><p class="note">Each point is one month’s survey: the lines show how the forecast for a given year-end moved as it got closer.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">PKA 3</span>Where they expect the policy rate<span class="s">% · expected policy rate at the next meeting, at year-end, 12 and 24 months ahead; actual CBRT funding cost <a class="src" href="#" data-open="pkauo:" title="Open this EVDS group in the data browser">pkauo</a><a class="src" href="#" data-open="apifon:" title="Open this EVDS group in the data browser">apifon</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="sv-p-pol" aria-label="Where they expect the policy rate"></div><p class="note">Before mid-2025 the survey asked about the one-week repo rate; later about the policy rate (spliced here).</p></div></div>
+<div class="pn"><h2><span class="n">PKA 4</span>The dollar: expected and actual<span class="s">TL · USD/TRY expected 12 months ahead (plotted at the target month) against the realised rate <a class="src" href="#" data-open="pkauo:" title="Open this EVDS group in the data browser">pkauo</a><a class="src" href="#" data-open="dkdovytl:" title="Open this EVDS group in the data browser">dkdovytl</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="sv-p-fx" aria-label="The dollar: expected and actual"></div><p class="note">Where the dashed line is below the solid one, the lira ended up weaker than forecasters expected a year earlier.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">PKA 5</span>Growth and current account expectations<span class="s">GDP growth this year and next, % · current account, $ bn (right) <a class="src" href="#" data-open="pkauo:" title="Open this EVDS group in the data browser">pkauo</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="sv-p-gdp" aria-label="Growth and current account expectations"></div></div></div>
+<div class="pn"><h2><span class="n">PKA 6</span>How much forecasters disagree<span class="s">12-month-ahead CPI expectation · median, range and ±1 standard deviation <a class="src" href="#" data-open="urbek:" title="Open this EVDS group in the data browser">urbek</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="sv-p-dis" aria-label="How much forecasters disagree"></div><p class="note">A wide band means expectations are poorly anchored.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">PKA 7</span>How good were the forecasts?<span class="s">inflation expected 12 months earlier vs actual, and the miss (pp) <a class="src" href="#" data-open="pkauo:" title="Open this EVDS group in the data browser">pkauo</a><a class="src" href="#" data-open="tukfiy2003:" title="Open this EVDS group in the data browser">tukfiy2003</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="sv-p-err" aria-label="How good were the forecasts?"></div><p class="note">Bars: actual inflation minus what participants expected a year before (positive = inflation surprised on the upside).</p></div></div>
+<div class="pn"><h2><span class="n">PKA 8</span>Probability distribution of inflation 12 months ahead<span class="s">latest survey, average probability by range <a class="src" href="#" data-open="bekodtufeyeni:" title="Open this EVDS group in the data browser">bekodtufeyeni</a></span></h2><div class="bd"><div data-draw="sv-p-prob"></div><p class="note">Participants spread 100 points of probability over inflation ranges; the bars average them.</p></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">PKA 9</span>Every question, latest survey<span class="s">appropriate average, change on the previous survey and a year earlier <a class="src" href="#" data-open="pkauo:" title="Open this EVDS group in the data browser">pkauo</a></span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb"><thead><tr><th>Question</th><th class="r">Latest</th><th class="r">Previous</th><th class="r">Δ</th><th class="r">1 year ago</th><th class="r">Δ 1y</th></tr></thead><tbody data-draw="sv-p-tbl"></tbody></table></div></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">PKA DATA</span>All market participants survey series (averages, medians, ranges, distributions)<span class="s">pick any group and series · level, growth or change · CSV download</span></h2><div class="bd"><div data-draw="f-br" data-cats="1004"></div></div></div></div>
+</div>
+<div class="fsub" data-fn="ENF" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">ENF 1</span>Three views of inflation 12 months ahead<span class="s">% · market participants, firms and households, and actual CPI inflation <a class="src" href="#" data-open="enfbek:" title="Open this EVDS group in the data browser">enfbek</a><a class="src" href="#" data-open="tukfiy2003:" title="Open this EVDS group in the data browser">tukfiy2003</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:340px" data-draw="sv-e-all" aria-label="Three views of inflation 12 months ahead"></div><p class="note">Households expect far higher inflation than professionals; firms sit in between. The gap is a measure of credibility.</p></div></div>
+<div class="pn"><h2><span class="n">ENF 2</span>Households: will inflation rise or fall?<span class="s">% of households <a class="src" href="#" data-open="enfbek:" title="Open this EVDS group in the data browser">enfbek</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:340px" data-draw="sv-e-hh" aria-label="Households: will inflation rise or fall?"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">ENF 3</span>Households’ inflation expectations<span class="s">latest month · % of households by expected inflation range <a class="src" href="#" data-open="hanebekdag:" title="Open this EVDS group in the data browser">hanebekdag</a></span></h2><div class="bd"><div data-draw="sv-e-dist"></div><p class="note">From the CBRT household expectations survey (since January 2026).</p></div></div>
+<div class="pn"><h2><span class="n">ENF 4</span>If households had cash to invest…<span class="s">latest month · % of answers <a class="src" href="#" data-open="hanebek:" title="Open this EVDS group in the data browser">hanebek</a></span></h2><div class="bd"><div data-draw="sv-e-inv"></div><p class="note">Question 20 of the household survey: what would you do with cash you could invest?</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">ENF 5</span>Households’ house price and dollar expectations<span class="s">12 months ahead · house prices % (left) and USD/TRY (TL) <a class="src" href="#" data-open="hanebek:" title="Open this EVDS group in the data browser">hanebek</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="sv-e-hx" aria-label="Households’ house price and dollar expectations"></div></div></div>
+<div class="pn"><h2><span class="n">ENF 6</span>Prices households think rose most<span class="s">latest month · % of answers, last 12 months and next 12 months <a class="src" href="#" data-open="hanebek:" title="Open this EVDS group in the data browser">hanebek</a></span></h2><div class="bd"><div data-draw="sv-e-up"></div></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">ENF DATA</span>All sectoral and household expectation series<span class="s">pick any group and series · level, growth or change · CSV download</span></h2><div class="bd"><div data-draw="f-br" data-cats="1005,1007"></div></div></div></div>
+</div>
+<div class="fsub" data-fn="RKG" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">RKG 1</span>Real sector confidence<span class="s">CBRT, seasonally adjusted (line) and unadjusted, 100 = neutral <a class="src" href="#" data-open="rkgema:" title="Open this EVDS group in the data browser">rkgema</a><a class="src" href="#" data-open="rkgey2:" title="Open this EVDS group in the data browser">rkgey2</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="sv-r-rkge" aria-label="Real sector confidence"></div><p class="note">Above 100: manufacturers are more optimistic than pessimistic.</p></div></div>
+<div class="pn"><h2><span class="n">RKG 2</span>What drives it<span class="s">components, seasonally adjusted <a class="src" href="#" data-open="rkgema:" title="Open this EVDS group in the data browser">rkgema</a></span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px">Shading: distance from the 10-year average.</p><div class="tw"><table class="tb hm"><thead><tr><th>Component</th><th class="r">Latest</th><th class="r">Δ 1m</th><th class="r">Δ 1y</th><th class="r">10y avg</th><th class="r">vs avg</th></tr></thead><tbody data-draw="sv-r-cmp"></tbody></table></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">RKG 3</span>Orders, output and jobs<span class="s">balance of answers (% up − % down), seasonally adjusted, next 3 months <a class="src" href="#" data-open="iyama:" title="Open this EVDS group in the data browser">iyama</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="sv-r-act" aria-label="Orders, output and jobs"></div></div></div>
+<div class="pn"><h2><span class="n">RKG 4</span>Prices and costs<span class="s">balance, seasonally adjusted: selling prices next 3 months, unit costs last and next 3 months <a class="src" href="#" data-open="iyama:" title="Open this EVDS group in the data browser">iyama</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="sv-r-prc" aria-label="Prices and costs"></div><p class="note">Firms’ pricing intentions lead producer and consumer inflation by a few months.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">RKG 5</span>Confidence by type of goods<span class="s">balance for expected output in the next 3 months, 6-month average <a class="src" href="#" data-open="cdur2:" title="Open this EVDS group in the data browser">cdur2</a><a class="src" href="#" data-open="cndu2:" title="Open this EVDS group in the data browser">cndu2</a><a class="src" href="#" data-open="intm2:" title="Open this EVDS group in the data browser">intm2</a><a class="src" href="#" data-open="inve2:" title="Open this EVDS group in the data browser">inve2</a><a class="src" href="#" data-open="fobe2:" title="Open this EVDS group in the data browser">fobe2</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="sv-r-grp" aria-label="Confidence by type of goods"></div></div></div>
+<div class="pn"><h2><span class="n">RKG 6</span>Confidence by firm size<span class="s">balance for expected output in the next 3 months, 6-month average <a class="src" href="#" data-open="iyabgs2s:" title="Open this EVDS group in the data browser">iyabgs2s</a><a class="src" href="#" data-open="iyabgs3s:" title="Open this EVDS group in the data browser">iyabgs3s</a><a class="src" href="#" data-open="iyabgs4s:" title="Open this EVDS group in the data browser">iyabgs4s</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="sv-r-size" aria-label="Confidence by firm size"></div></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">RKG 7</span>Every business tendency question<span class="s">seasonally adjusted balances, latest month <a class="src" href="#" data-open="iyama:" title="Open this EVDS group in the data browser">iyama</a></span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px">Balance = share of firms answering “up” minus “down”.</p><div class="tw"><table class="tb"><thead><tr><th>Question</th><th class="r">Latest</th><th class="r">Δ 1m</th><th class="r">Δ 1y</th><th class="r">Min since 2007</th><th class="r">Max since 2007</th></tr></thead><tbody data-draw="sv-r-tbl"></tbody></table></div></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">RKG DATA</span>All business tendency series: by question, goods group and firm size<span class="s">pick any group and series · level, growth or change · CSV download</span></h2><div class="bd"><div data-draw="f-br" data-cats="1003"></div></div></div></div>
+</div>
+<div class="fsub" data-fn="GUV" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">GUV 1</span>Confidence across the economy<span class="s">indices, 100 = neutral · seasonally adjusted where available <a class="src" href="#" data-open="ekoguvend:" title="Open this EVDS group in the data browser">ekoguvend</a><a class="src" href="#" data-open="mbgven2:" title="Open this EVDS group in the data browser">mbgven2</a><a class="src" href="#" data-open="rkgema:" title="Open this EVDS group in the data browser">rkgema</a><a class="src" href="#" data-open="hizsektarnd:" title="Open this EVDS group in the data browser">hizsektarnd</a><a class="src" href="#" data-open="parkticendarnd:" title="Open this EVDS group in the data browser">parkticendarnd</a><a class="src" href="#" data-open="insatsekguvarnd:" title="Open this EVDS group in the data browser">insatsekguvarnd</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:340px" data-draw="sv-g-all" aria-label="Confidence across the economy"></div><p class="note">Economic confidence combines consumer, real sector, services, retail and construction confidence.</p></div></div>
+<div class="pn"><h2><span class="n">GUV 2</span>Confidence heatmap<span class="s">every index, last 12 months, compared with its own average <a class="src" href="#" data-open="ekoguvend:" title="Open this EVDS group in the data browser">ekoguvend</a><a class="src" href="#" data-open="mbgven2:" title="Open this EVDS group in the data browser">mbgven2</a><a class="src" href="#" data-open="rkgema:" title="Open this EVDS group in the data browser">rkgema</a><a class="src" href="#" data-open="hizsektarnd:" title="Open this EVDS group in the data browser">hizsektarnd</a><a class="src" href="#" data-open="parkticendarnd:" title="Open this EVDS group in the data browser">parkticendarnd</a><a class="src" href="#" data-open="insatsekguvarnd:" title="Open this EVDS group in the data browser">insatsekguvarnd</a><a class="src" href="#" data-open="fhge:" title="Open this EVDS group in the data browser">fhge</a></span></h2><div class="bd"><div data-draw="sv-g-heat"></div><p class="note">Green: above its long-run average; red: below.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">GUV 3</span>Consumers<span class="s">TÜİK–CBRT consumer tendency survey: confidence and its parts <a class="src" href="#" data-open="mbgven2:" title="Open this EVDS group in the data browser">mbgven2</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="sv-g-cons" aria-label="Consumers"></div></div></div>
+<div class="pn"><h2><span class="n">GUV 4</span>Selling-price expectations<span class="s">next 3 months, seasonally adjusted: services, retail, construction, manufacturing (balance + 100) <a class="src" href="#" data-open="hizsektarnd:" title="Open this EVDS group in the data browser">hizsektarnd</a><a class="src" href="#" data-open="parkticendarnd:" title="Open this EVDS group in the data browser">parkticendarnd</a><a class="src" href="#" data-open="insatsekguvarnd:" title="Open this EVDS group in the data browser">insatsekguvarnd</a><a class="src" href="#" data-open="iyama:" title="Open this EVDS group in the data browser">iyama</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="sv-g-pr" aria-label="Selling-price expectations"></div><p class="note">An early read on price pressure across sectors.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">GUV 5</span>Financial services confidence<span class="s">CBRT, 100 = neutral <a class="src" href="#" data-open="fhge:" title="Open this EVDS group in the data browser">fhge</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="sv-g-fin" aria-label="Financial services confidence"></div></div></div>
+<div class="pn"><h2><span class="n">GUV 6</span>Services, retail and construction<span class="s">seasonally adjusted confidence and expected demand <a class="src" href="#" data-open="hizsektarnd:" title="Open this EVDS group in the data browser">hizsektarnd</a><a class="src" href="#" data-open="parkticendarnd:" title="Open this EVDS group in the data browser">parkticendarnd</a><a class="src" href="#" data-open="insatsekguvarnd:" title="Open this EVDS group in the data browser">insatsekguvarnd</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="sv-g-ser" aria-label="Services, retail and construction"></div></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUV DATA</span>All confidence index series<span class="s">pick any group and series · level, growth or change · CSV download</span></h2><div class="bd"><div data-draw="f-br" data-cats="1002,1006,1009"></div></div></div></div>
+</div>
+<div class="fsub" data-fn="BKEA" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">BKEA 1</span>Credit standards for companies<span class="s">net % of banks tightening (+) or easing (−) · last 3 months and expected next 3 months <a class="src" href="#" data-open="bkea:" title="Open this EVDS group in the data browser">bkea</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="sv-b-std" aria-label="Credit standards for companies"></div><p class="note">Quarterly CBRT bank lending survey of the largest banks.</p></div></div>
+<div class="pn"><h2><span class="n">BKEA 2</span>Loan demand from companies<span class="s">net % of banks reporting higher demand <a class="src" href="#" data-open="bkea:" title="Open this EVDS group in the data browser">bkea</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="sv-b-dem" aria-label="Loan demand from companies"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">BKEA 3</span>Why companies borrow<span class="s">net % · factors behind corporate loan demand, last 3 months <a class="src" href="#" data-open="bkea:" title="Open this EVDS group in the data browser">bkea</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="sv-b-why" aria-label="Why companies borrow"></div></div></div>
+<div class="pn"><h2><span class="n">BKEA 4</span>Credit standards for households<span class="s">net % tightening: mortgages, vehicle loans, other consumer loans <a class="src" href="#" data-open="bkea:" title="Open this EVDS group in the data browser">bkea</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="sv-b-hh" aria-label="Credit standards for households"></div></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">BKEA DATA</span>All bank lending survey series<span class="s">pick any group and series · level, growth or change · CSV download</span></h2><div class="bd"><div data-draw="f-br" data-cats="1001"></div></div></div></div>
+</div>
+  </section>
+<!-- SVY:END -->
 
 <!-- BDDK:BEGIN -->
   <!-- BDDK MONTHLY BULLETIN (17 tables × 16 bank groups, December 2002 →; data loaded on demand from bddk/m/) -->
@@ -1337,6 +1548,156 @@ table.hm td { padding: 3px 6px; }
 </div>
   </section>
 <!-- BDDK:END -->
+
+<!-- TBB:BEGIN -->
+  <!-- TBB BANKS: FINANCIAL STATEMENTS (every bank and bank group, quarterly; data loaded on demand from tbb/m/) -->
+  <section class="page" id="ta" hidden>
+<div class="kv">
+      <div><div class="l">SECTOR ASSETS</div><div class="v" data-kv="1" data-draw="t-k-ast">—</div><div class="c" data-kv="1" data-draw="t-k-ast-c">—</div></div>
+      <div><div class="l">LOANS</div><div class="v" data-kv="1" data-draw="t-k-lon">—</div><div class="c" data-kv="1" data-draw="t-k-lon-c">—</div></div>
+      <div><div class="l">DEPOSITS</div><div class="v" data-kv="1" data-draw="t-k-dep">—</div><div class="c" data-kv="1" data-draw="t-k-dep-c">—</div></div>
+      <div><div class="l">NET PROFIT (4Q)</div><div class="v" data-kv="1" data-draw="t-k-np">—</div><div class="c" data-kv="1" data-draw="t-k-np-c">—</div></div>
+      <div><div class="l">RETURN ON EQUITY</div><div class="v" data-kv="1" data-draw="t-k-roe">—</div><div class="c" data-kv="1" data-draw="t-k-roe-c">—</div></div>
+      <div><div class="l">NET INTEREST MARGIN</div><div class="v" data-kv="1" data-draw="t-k-nim">—</div><div class="c" data-kv="1" data-draw="t-k-nim-c">—</div></div>
+    </div>
+<div class="kv" style="margin-top:4px">
+      <div><div class="l">BANKS REPORTING</div><div class="v" data-kv="1" data-draw="t-k-nb">—</div><div class="c" data-kv="1" data-draw="t-k-nb-c">—</div></div>
+      <div><div class="l">LARGEST BANK</div><div class="v" data-kv="1" data-draw="t-k-top">—</div><div class="c" data-kv="1" data-draw="t-k-top-c">—</div></div>
+      <div><div class="l">TOP-5 SHARE</div><div class="v" data-kv="1" data-draw="t-k-c5">—</div><div class="c" data-kv="1" data-draw="t-k-c5-c">—</div></div>
+      <div><div class="l">CONCENTRATION (HHI)</div><div class="v" data-kv="1" data-draw="t-k-hhi">—</div><div class="c" data-kv="1" data-draw="t-k-hhi-c">—</div></div>
+      <div><div class="l">COST / INCOME</div><div class="v" data-kv="1" data-draw="t-k-ci">—</div><div class="c" data-kv="1" data-draw="t-k-ci-c">—</div></div>
+      <div><div class="l">FX SHARE OF DEPOSITS</div><div class="v" data-kv="1" data-draw="t-k-fx">—</div><div class="c" data-kv="1" data-draw="t-k-fx-c">—</div></div>
+    </div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>Bank by bank<span class="s">written from the latest quarterly statements</span></h2><div class="bd"><div data-draw="t-story"></div><p class="note" data-draw="ta-asof"></p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How to read this page<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0"><b>The TBB data query system</b> holds every bank’s published statements: balance sheet, off-balance sheet, income statement, cash flow and (for bank groups) the footnotes, from 1988. The current format (TFRS 9) runs from March 2018; 2002–2017 and earlier formats are kept as separate families. Statements are <b>solo</b> (the bank alone) or <b>consolidated</b> (with subsidiaries). Income-statement lines are <b>year to date</b>: this page turns them into quarters and last-four-quarter sums. Amounts in million TL.</p></div></div></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="TRNK" aria-selected="true"><b>TRNK</b>Sıralama</button><button data-fn="TBNK" aria-selected="false"><b>TBNK</b>Banka</button><button data-fn="TCMP" aria-selected="false"><b>TCMP</b>Karşılaştır</button><button data-fn="TGRP" aria-selected="false"><b>TGRP</b>Gruplar</button><button data-fn="TTAB" aria-selected="false"><b>TTAB</b>Tüm tablolar</button></div>
+<div class="fsub" data-fn="TRNK">
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">TRNK 1</span>Every bank, side by side<span class="s">click a column to sort, a bank to open it <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div data-draw="t-rank"></div><p class="note">Profit, margins and ratios use the last four quarters. ROE and ROA divide by the average of the latest and year-earlier balance sheet.</p></div></div></div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">TRNK 2</span>Market share of the largest banks<span class="s">share of sector assets, % <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="t-shr" aria-label="Market share of the largest banks"></div></div></div>
+<div class="pn"><h2><span class="n">TRNK 3</span>How concentrated is the sector?<span class="s">share of the 5 and 10 largest banks, % · HHI ÷ 100 <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="t-conc" aria-label="How concentrated is the sector?"></div><p class="note">HHI: sum of squared market shares (0–10,000); above 1,500 is usually called moderately concentrated.</p></div></div>
+</div>
+</div>
+<div class="fsub" data-fn="TBNK" hidden>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">TBNK 1</span>Bank<span class="s">pick a bank or group </span></h2><div class="bd"><div data-draw="t-bpick"></div></div></div></div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">TBNK 2</span>Size<span class="s">TL bn <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="t-b-size" aria-label="Size"></div></div></div>
+<div class="pn"><h2><span class="n">TBNK 3</span>Market share<span class="s">% of sector <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="t-b-shr" aria-label="Market share"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">TBNK 4</span>Quarterly earnings<span class="s">TL bn per quarter <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="t-b-pl" aria-label="Quarterly earnings"></div><p class="note">Single-quarter figures from the year-to-date statements.</p></div></div>
+<div class="pn"><h2><span class="n">TBNK 5</span>Profitability against the sector<span class="s">%, last four quarters <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="t-b-rat" aria-label="Profitability against the sector"></div><p class="note">Solid: the bank; dashed: the sector.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">TBNK 6</span>Balance-sheet mix<span class="s">% of total assets <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="t-b-mix" aria-label="Balance-sheet mix"></div></div></div>
+<div class="pn"><h2><span class="n">TBNK 7</span>Foreign-currency share<span class="s">% <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="t-b-fx" aria-label="Foreign-currency share"></div></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">TBNK 8</span>The statements, line by line<span class="s">latest quarter · TL bn </span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px">Click a line to chart it in the data browser at the bottom of the page.</p><div class="tw"><table class="tb"><thead><tr><th>Item</th><th class="r">TL</th><th class="r">FX</th><th class="r">Total</th><th class="r">Year earlier</th><th class="r">Change</th><th class="r">% of assets</th></tr></thead><tbody data-draw="t-b-tbl"></tbody></table></div></div></div></div>
+</div>
+<div class="fsub" data-fn="TCMP" hidden>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">TCMP 1</span>Compare banks<span class="s">any key item, any measure, any banks <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div data-draw="t-cmp"></div><p class="note">Tick banks in the list; measures that use income are last-four-quarter sums.</p></div></div></div>
+</div>
+<div class="fsub" data-fn="TGRP" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">TGRP 1</span>Bank groups<span class="s">share of sector assets, % <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="t-g-shr" aria-label="Bank groups"></div></div></div>
+<div class="pn"><h2><span class="n">TGRP 2</span>Return on equity by group<span class="s">%, last four quarters <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="t-g-roe" aria-label="Return on equity by group"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">TGRP 3</span>Net interest margin by group<span class="s">%, last four quarters <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="t-g-nim" aria-label="Net interest margin by group"></div></div></div>
+<div class="pn"><h2><span class="n">TGRP 4</span>Loans / deposits by group<span class="s">% <a class="src" href="#" data-bopen="tbb:m/key.json" title="Open this BDDK table in the data browser">key items</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="t-g-ld" aria-label="Loans / deposits by group"></div></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">TGRP DATA</span>Bank groups in full, with the footnotes (solo statements)<span class="s">every bank / group, item and column · level, growth or change · CSV</span></h2><div class="bd"><div data-draw="b-br" data-src="tbb" data-ds="m/s18/g,m/s02/g,m/k18/g,m/k02/g" data-p="m/s18/g5.json"></div></div></div></div>
+</div>
+<div class="fsub" data-fn="TTAB" hidden>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">TTAB DATA</span>Every bank and group, every statement family<span class="s">every bank / group, item and column · level, growth or change · CSV</span></h2><div class="bd"><div data-draw="b-br" data-src="tbb" data-ds="m/" data-p="m/s18/g5.json"></div></div></div></div>
+</div>
+  </section>
+  <!-- TBB PROVINCES AND REGIONS (deposits by type, loans, staff, ATMs, POS; yearly from 1988) -->
+  <section class="page" id="tl" hidden>
+<div class="kv">
+      <div><div class="l">PROVINCES</div><div class="v" data-kv="1" data-draw="l-k-n">—</div><div class="c" data-kv="1" data-draw="l-k-n-c">—</div></div>
+      <div><div class="l">DEPOSITS</div><div class="v" data-kv="1" data-draw="l-k-dep">—</div><div class="c" data-kv="1" data-draw="l-k-dep-c">—</div></div>
+      <div><div class="l">İSTANBUL SHARE</div><div class="v" data-kv="1" data-draw="l-k-ist">—</div><div class="c" data-kv="1" data-draw="l-k-ist-c">—</div></div>
+      <div><div class="l">LOANS</div><div class="v" data-kv="1" data-draw="l-k-br">—</div><div class="c" data-kv="1" data-draw="l-k-br-c">—</div></div>
+      <div><div class="l">BANK STAFF</div><div class="v" data-kv="1" data-draw="l-k-st">—</div><div class="c" data-kv="1" data-draw="l-k-st-c">—</div></div>
+      <div><div class="l">POS TERMINALS</div><div class="v" data-kv="1" data-draw="l-k-pos">—</div><div class="c" data-kv="1" data-draw="l-k-pos-c">—</div></div>
+    </div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>Banking by province<span class="s">written from the latest year</span></h2><div class="bd"><div data-draw="l-story"></div><p class="note" data-draw="tl-asof"></p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How to read this page<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0"><b>TBB’s regional statistics</b> give, for every province and the statistical regions, year-end deposits by type (savings, commercial, public, banks, FX, gold), loans (general and specialised: agriculture, housing, tradesmen, shipping, tourism) and the size of the network (staff, ATMs, POS and merchants). They start in 1988, so they show the long shifts in where Türkiye banks. Amounts in million TL.</p></div></div></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="LMAP" aria-selected="true"><b>LMAP</b>Sıralama</button><button data-fn="LIL" aria-selected="false"><b>LIL</b>İl detayı</button><button data-fn="LREG" aria-selected="false"><b>LREG</b>Bölgeler</button><button data-fn="LTAB" aria-selected="false"><b>LTAB</b>Tüm veriler</button></div>
+<div class="fsub" data-fn="LMAP">
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">LMAP 1</span>Rank the provinces<span class="s">any measure, any year </span></h2><div class="bd"><div data-draw="l-rank"></div><p class="note">Click a province to open it.</p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">LMAP 2</span>Every province<span class="s">latest year </span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb hm"><thead><tr><th>Province</th><th class="r">Deposits</th><th class="r">Share</th><th class="r">y/y</th><th class="r">Savings</th><th class="r">FX dep.</th><th class="r">Loans</th><th class="r">Staff</th><th class="r">Loans / dep.</th><th class="r">ATMs</th><th class="r">POS</th></tr></thead><tbody data-draw="l-tbl"></tbody></table></div></div></div></div>
+</div>
+<div class="fsub" data-fn="LIL" hidden>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">LIL 1</span>Province<span class="s">pick a province </span></h2><div class="bd"><div data-draw="l-pick"></div></div></div></div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">LIL 2</span>Deposits by type<span class="s">TL bn </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="l-c-dep" aria-label="Deposits by type"></div></div></div>
+<div class="pn"><h2><span class="n">LIL 3</span>Share of Türkiye<span class="s">% </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="l-c-shr" aria-label="Share of Türkiye"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">LIL 4</span>Network<span class="s">bank staff and ATMs </span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="l-c-net" aria-label="Network"></div></div></div>
+<div class="pn"><h2><span class="n">LIL 5</span>Card acceptance<span class="s">POS terminals and merchants (thousand) </span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="l-c-pos" aria-label="Card acceptance"></div></div></div>
+</div>
+</div>
+<div class="fsub" data-fn="LREG" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">LREG 1</span>Deposits by region<span class="s">share of Türkiye, % </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="l-r-dep" aria-label="Deposits by region"></div></div></div>
+<div class="pn"><h2><span class="n">LREG 2</span>Loans by region<span class="s">share of Türkiye, % </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="l-r-br" aria-label="Loans by region"></div></div></div>
+</div>
+</div>
+<div class="fsub" data-fn="LTAB" hidden>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">LTAB DATA</span>Every regional series<span class="s">every bank / group, item and column · level, growth or change · CSV</span></h2><div class="bd"><div data-draw="b-br" data-src="tbb" data-ds="b/"></div></div></div></div>
+</div>
+  </section>
+  <!-- TBB RİSK MERKEZİ (monthly credit-bureau statistics: unpaid loans, cheques, protested bills, loans by sector and province) -->
+  <section class="page" id="tr" hidden>
+<div class="kv">
+      <div><div class="l">UNPAID BORROWERS</div><div class="v" data-kv="1" data-draw="r-k-np">—</div><div class="c" data-kv="1" data-draw="r-k-np-c">—</div></div>
+      <div><div class="l">BOUNCED CHEQUES</div><div class="v" data-kv="1" data-draw="r-k-bc">—</div><div class="c" data-kv="1" data-draw="r-k-bc-c">—</div></div>
+      <div><div class="l">BOUNCE RATE</div><div class="v" data-kv="1" data-draw="r-k-br">—</div><div class="c" data-kv="1" data-draw="r-k-br-c">—</div></div>
+      <div><div class="l">PROTESTED BILLS</div><div class="v" data-kv="1" data-draw="r-k-pb">—</div><div class="c" data-kv="1" data-draw="r-k-pb-c">—</div></div>
+      <div><div class="l">CHEQUE BANS</div><div class="v" data-kv="1" data-draw="r-k-ban">—</div><div class="c" data-kv="1" data-draw="r-k-ban-c">—</div></div>
+      <div><div class="l">CHEQUES PRESENTED</div><div class="v" data-kv="1" data-draw="r-k-pr">—</div><div class="c" data-kv="1" data-draw="r-k-pr-c">—</div></div>
+    </div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>Payment stress<span class="s">written from the latest Risk Merkezi month</span></h2><div class="bd"><div data-draw="r-story"></div><p class="note" data-draw="tr-asof"></p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How to read this page<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0"><b>Risk Merkezi</b> is the banks’ credit register run by TBB. Its monthly statistics are the best early signal of payment stress: people newly unable to pay consumer loans or cards, cheques bounced as a share of those presented, protested bills and cheque bans, by province and region; and the sector split of loans from banks, leasing, factoring and financing companies. Counts are people or documents; amounts in million TL.</p></div></div></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="RSUM" aria-selected="true"><b>RSUM</b>Özet</button><button data-fn="RSEC" aria-selected="false"><b>RSEC</b>Sektörler</button><button data-fn="RIL" aria-selected="false"><b>RIL</b>İller</button><button data-fn="RTAB" aria-selected="false"><b>RTAB</b>Tüm raporlar</button></div>
+<div class="fsub" data-fn="RSUM">
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">RSUM 1</span>People newly unable to pay<span class="s">number per month (unique persons) </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="r-c-np" aria-label="People newly unable to pay"></div></div></div>
+<div class="pn"><h2><span class="n">RSUM 2</span>Bounced cheques<span class="s">share of cheques presented, % · by number and by amount </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="r-c-ch" aria-label="Bounced cheques"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">RSUM 3</span>Protested bills<span class="s">number (thousand) and amount (TL bn) </span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="r-c-pb" aria-label="Protested bills"></div></div></div>
+<div class="pn"><h2><span class="n">RSUM 4</span>Cheque bans<span class="s">decisions per month </span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="r-c-ban" aria-label="Cheque bans"></div></div></div>
+</div>
+</div>
+<div class="fsub" data-fn="RSEC" hidden>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">RSEC 1</span>Loans by sector<span class="s">banks, leasing, factoring and financing companies · latest month </span></h2><div class="bd"><div data-draw="r-sec"></div><p class="note">Shares of cash loans; the NPL ratio is loans in liquidation / (cash + liquidation).</p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">RSEC 2</span>Share of the largest sectors over time<span class="s">bank cash loans, % </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="r-c-sec" aria-label="Share of the largest sectors over time"></div></div></div></div>
+</div>
+<div class="fsub" data-fn="RIL" hidden>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">RIL 1</span>Provinces<span class="s">bounced cheques, protested bills, loans </span></h2><div class="bd"><div data-draw="r-il"></div><p class="note">Bounce rate = amount bounced / amount presented in the last 12 months.</p></div></div></div>
+</div>
+<div class="fsub" data-fn="RTAB" hidden>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">RTAB DATA</span>Every Risk Merkezi report<span class="s">every bank / group, item and column · level, growth or change · CSV</span></h2><div class="bd"><div data-draw="b-br" data-src="tbb" data-ds="r/"></div></div></div></div>
+</div>
+  </section>
+  <!-- SERIES CALCULATOR (any TBB, BDDK or TCMB-EVDS series: divide, subtract, difference, annualise) -->
+  <section class="page" id="tx" hidden>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>How it works<span class="s">four series, three formulas</span></h2><div class="bd"><div data-draw="x-story"></div><p class="note" data-draw="tx-asof"></p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How to read this page<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0"><b>Pick up to four series</b> (A–D) from any TBB, BDDK or TCMB-EVDS file — a bank, a bank group, a province, a bulletin table, GDP, CPI, an exchange rate, gold, a survey — then write a formula. <code>A/B*100</code> gives a share, <code>A-B</code> a gap, <code>d(A)</code> the change on the previous period, <code>yoy(A)</code> the annual growth, <code>q(A)</code> turns year-to-date income into quarters and <code>ann(A)</code> into last-12-month sums, so <code>ann(A)/avg(B)*100</code> is a return on average assets or equity. Up to three formulas are drawn together; the table shows the last twelve values and the CSV has everything.</p></div></div></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="XCAL" aria-selected="true"><b>XCAL</b>Hesapla</button><button data-fn="XCMP" aria-selected="false"><b>XCMP</b>İkinci hesap</button></div>
+<div class="fsub" data-fn="XCAL">
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">XCAL f(x)</span>Series calculator<span class="s">TBB · BDDK · TCMB</span></h2><div class="bd"><div data-draw="x-calc" data-id="main" data-src="tbb" data-dir="m/s18" data-p="m/s18/g5.json" data-pb="m/s18/g5.json" data-f="A/B*100"></div></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">XCAL 1</span>Ready-made examples<span class="s">click to load into the calculator above </span></h2><div class="bd"><div data-draw="x-ex"></div></div></div></div>
+</div>
+<div class="fsub" data-fn="XCMP" hidden>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">XCMP f(x)</span>A second calculator<span class="s">kept separately, e.g. for BDDK series</span></h2><div class="bd"><div data-draw="x-calc" data-id="second" data-src="bddk" data-dir="m/t01" data-p="m/t01/sektor.json" data-f="yoy(A)"></div></div></div></div>
+</div>
+  </section>
+<!-- TBB:END -->
 
   <details class="foot">
     <summary>SOURCES &amp; METHODOLOGY</summary>
