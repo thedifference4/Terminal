@@ -145,51 +145,71 @@
   const TT_today = () => ymd(new Date());
   const TT_ago = (n) => ymd(new Date(Date.now() - n * 864e5));
   const TH = { usd: 0.75, xu: 3, tlref_bp: 50, res_bn: 3, bond_mn: 500, eq_mn: 300, chk: 15 };
+  // News-style Turkish: number + case suffix ("%29,77'ye", "142 milyar dolardan"), month locatives
+  const WD = { 1: 'bir', 2: 'iki', 3: 'üç', 4: 'dört', 5: 'beş', 6: 'altı', 7: 'yedi', 8: 'sekiz', 9: 'dokuz', 10: 'on', 20: 'yirmi', 30: 'otuz', 40: 'kırk', 50: 'elli', 60: 'altmış', 70: 'yetmiş', 80: 'seksen', 90: 'doksan' };
+  const CS = { bir: ["'e", "'de", "'den"], iki: ["'ye", "'de", "'den"], 'üç': ["'e", "'te", "'ten"], 'dört': ["'e", "'te", "'ten"], 'beş': ["'e", "'te", "'ten"], 'altı': ["'ya", "'da", "'dan"],
+    yedi: ["'ye", "'de", "'den"], sekiz: ["'e", "'de", "'den"], dokuz: ["'a", "'da", "'dan"], on: ["'a", "'da", "'dan"], yirmi: ["'ye", "'de", "'den"], otuz: ["'a", "'da", "'dan"],
+    'kırk': ["'a", "'ta", "'tan"], elli: ["'ye", "'de", "'den"], 'altmış': ["'a", "'ta", "'tan"], 'yetmiş': ["'e", "'te", "'ten"], seksen: ["'e", "'de", "'den"], doksan: ["'a", "'da", "'dan"],
+    'yüz': ["'e", "'de", "'den"], bin: ["'e", "'de", "'den"], milyon: ["'a", "'da", "'dan"], 'sıfır': ["'a", "'da", "'dan"] };
+  const lastWord = (txt) => { const t = String(txt).replace(/[.%+−\s]/g, ''); const [i, f] = t.split(','); const part = f && f.replace(/0+$/, '') ? f.replace(/0+$/, '') : i; const n = parseInt(part, 10) || 0;
+    return !n ? 'sıfır' : n % 10 ? WD[n % 10] : n % 100 ? WD[n % 100] : n % 1000 ? 'yüz' : n % 1e6 ? 'bin' : 'milyon'; };
+  const EK = (txt, c) => txt + CS[lastWord(txt)][{ e: 0, de: 1, den: 2 }[c]];
+  const PCT = (v, d) => '%' + N(Math.abs(v), d == null ? 1 : d);
+  const NAMES = { 'USD/TRY': ['Dolar/TL', 4], 'EUR/TRY': ['Euro/TL', 4], 'GBP/TRY': ['Sterlin/TL', 4], 'EUR/USD': ['Euro/dolar paritesi', 4], 'DXY': ['Dolar endeksi', 2], 'Gram altın': ['Gram altın', 2, ' liradan'],
+    'Ons altın': ['Altının onsu', 2, ' dolardan'], 'Gümüş': ['Gümüşün onsu', 2, ' dolardan'], 'Platin': ['Platinin onsu', 2, ' dolardan'], 'Brent': ["Brent petrolün varili", 2, ' dolardan'],
+    'BIST 100': ['BIST 100 endeksi', 0, ' puandan'], 'BIST 30': ['BIST 30 endeksi', 0, ' puandan'], 'S&P 500': ["ABD'de S&P 500 endeksi", 0, ' puandan'], 'Nasdaq 100': ['Nasdaq 100 endeksi', 0, ' puandan'],
+    'DAX': ["Almanya'da DAX endeksi", 0, ' puandan'], 'Bitcoin': ['Bitcoin', 0, ' dolardan'] };
+  const CTRY = { TR: "Türkiye'de", US: "ABD'de", EU: "Euro Bölgesi'nde", DE: "Almanya'da", GB: "İngiltere'de", JP: "Japonya'da", CN: "Çin'de" };
+  const AYS = ['', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  const TRD = (d) => { const m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(d)); return m ? (+m[3]) + ' ' + AYS[+m[2]] : String(d); };
   function alerts() {
     const a = [], seenA = new Set(); const add = (lv, k, t, src, url) => { const key = k + '|' + t; if (seenA.has(key)) return; seenA.add(key); a.push({ lv, k, t, src: src || 'veri', url }); };
     const u = byDate(rows('usd').filter((x) => isN(x.close)), 'date');
-    if (u.length > 1) { const r = pch(u[u.length - 1].close, u[u.length - 2].close); if (Math.abs(r) >= TH.usd) add('high', 'USD/TRY', 'Günlük ' + PC(r) + ' → ' + N(u[u.length - 1].close, 4)); const w = u.length > 5 ? pch(u[u.length - 1].close, u[u.length - 6].close) : null; if (isN(w) && Math.abs(w) >= 2) add('medium', 'USD/TRY', '5 günde ' + PC(w)); }
-    const b = rows('bist')[0]; if (b && isN(b.change_percent) && Math.abs(b.change_percent) >= TH.xu) add(Math.abs(b.change_percent) >= 5 ? 'high' : 'medium', 'BIST 100', 'Günlük ' + PC(b.change_percent) + ' → ' + N(b.value, 0));
-    const rt = byDate(rows('rates').filter((x) => isN(x.tlref)), 'tarih'); if (rt.length > 1) { const d = (rt[rt.length - 1].tlref - rt[rt.length - 2].tlref) * 100; if (Math.abs(d) >= TH.tlref_bp) add('high', 'TLREF', SG(d, 0, ' bp') + ' → %' + N(rt[rt.length - 1].tlref, 2) + ' (fonlama koşulu değişti)'); }
+    if (u.length > 1) { const r = pch(u[u.length - 1].close, u[u.length - 2].close); if (Math.abs(r) >= TH.usd) add('high', 'DOLAR/TL', 'Dolar/TL günlük bazda ' + PCT(r, 2) + ' ' + (r > 0 ? 'yükselerek ' : 'düşerek ') + EK(N(u[u.length - 1].close, 4), 'e') + ' ' + (r > 0 ? 'çıktı.' : 'geriledi.'));
+      const w = u.length > 5 ? pch(u[u.length - 1].close, u[u.length - 6].close) : null; if (isN(w) && Math.abs(w) >= 2) add('medium', 'DOLAR/TL', 'Dolar/TL son beş işlem gününde ' + PCT(w) + (w > 0 ? ' değer kazandı; TL üzerindeki baskı sürüyor.' : ' geriledi; TL toparlanıyor.')); }
+    const b = rows('bist')[0]; if (b && isN(b.change_percent) && Math.abs(b.change_percent) >= TH.xu) add(Math.abs(b.change_percent) >= 5 ? 'high' : 'medium', 'BORSA', "Borsa İstanbul'da BIST 100 endeksi günü " + PCT(b.change_percent) + (b.change_percent > 0 ? ' yükselişle ' : ' düşüşle ') + EK(N(b.value, 0), 'den') + ' puandan tamamladı.');
+    const rt = byDate(rows('rates').filter((x) => isN(x.tlref)), 'tarih'); if (rt.length > 1) { const d = (rt[rt.length - 1].tlref - rt[rt.length - 2].tlref) * 100; if (Math.abs(d) >= TH.tlref_bp) add('high', 'TLREF', 'Gecelik referans faiz TLREF bir günde ' + N(Math.abs(d), 0) + ' baz puan ' + (d > 0 ? 'yükselerek ' : 'düşerek ') + EK(PCT(rt[rt.length - 1].tlref, 2), 'e') + (d > 0 ? ' çıktı; fonlama koşulları sıkılaştı.' : ' indi; fonlama koşulları gevşedi.')); }
     const f = FL(); const x = f.filter((r) => isN(r.d_gross)).pop();
-    if (x && Math.abs(x.d_gross) >= TH.res_bn) add(x.d_gross < 0 ? 'high' : 'low', 'REZERV', 'Brüt rezerv haftalık ' + SG(x.d_gross, 1, ' mr $') + ' (' + TT.dt(x.date) + ')');
-    const r4 = f.slice(-4).filter((r) => isN(r.d_gross)); if (r4.length === 4 && d3.sum(r4, (r) => r.d_gross) <= -10) add('high', 'REZERV', '4 haftada ' + SG(d3.sum(r4, (r) => r.d_gross), 1, ' mr $'));
-    const y = f.filter((r) => isN(r.bond_flow)).pop(); if (y && Math.abs(y.bond_flow * 1000) >= TH.bond_mn) add(y.bond_flow < 0 ? 'medium' : 'low', 'YABANCI DİBS', 'Haftalık ' + SG(y.bond_flow * 1000, 0, ' mn $'));
-    const e = f.filter((r) => isN(r.eq_flow)).pop(); if (e && Math.abs(e.eq_flow * 1000) >= TH.eq_mn) add(e.eq_flow < 0 ? 'medium' : 'low', 'YABANCI HİSSE', 'Haftalık ' + SG(e.eq_flow * 1000, 0, ' mn $') + ' (fiyat etkisi hariç)');
-    const S = window.TTship; if (S && S.chk) S.chk.forEach((c) => { if (isN(c.yoy) && Math.abs(c.yoy) >= TH.chk * (c.id === 'chokepoint3' ? 1 : 2)) add(c.id === 'chokepoint3' || c.id === 'chokepoint6' ? 'medium' : 'low', c.name.toUpperCase(), 'Geçişler yıllık ' + PC(c.yoy) + ' (7G ort. ' + N(c.n7, 0) + '/gün)'); });
-    if (S && S.tr) { const l = S.tr[S.tr.length - 1], p = S.tr.find((z) => z.t === l.t - 364 * 864e5); const r = p ? pch(l.export_7, p.export_7) : null; if (isN(r) && Math.abs(r) >= 20) add('low', 'DENİZ İHRACATI', 'Tonaj yıllık ' + PC(r) + ' (7G)'); }
-    const nv = rows('nav_tbl').find((z) => z.sym === 'BDRY'); if (nv && isN(nv.m1) && Math.abs(nv.m1) >= 20) add('low', 'NAVLUN', 'Kuru dökme navlun 1 ayda ' + PC(nv.m1));
+    if (x && Math.abs(x.d_gross) >= TH.res_bn) add(x.d_gross < 0 ? 'high' : 'low', 'TCMB REZERV', 'TCMB brüt rezervleri ' + TRD(x.date) + ' ile biten haftada ' + N(Math.abs(x.d_gross), 1) + ' milyar dolar ' + (x.d_gross < 0 ? 'eridi.' : 'arttı.'));
+    const r4 = f.slice(-4).filter((r) => isN(r.d_gross)); if (r4.length === 4 && d3.sum(r4, (r) => r.d_gross) <= -10) add('high', 'TCMB REZERV', 'Rezervlerdeki erime son dört haftada ' + N(Math.abs(d3.sum(r4, (r) => r.d_gross)), 1) + ' milyar dolara ulaştı.');
+    const y = f.filter((r) => isN(r.bond_flow)).pop(); if (y && Math.abs(y.bond_flow * 1000) >= TH.bond_mn) add(y.bond_flow < 0 ? 'medium' : 'low', 'YABANCI', 'Yabancı yatırımcılar geçen hafta devlet tahvillerinde ' + N(Math.abs(y.bond_flow * 1000), 0) + ' milyon dolarlık net ' + (y.bond_flow < 0 ? 'satış yaptı.' : 'alım yaptı.'));
+    const e = f.filter((r) => isN(r.eq_flow)).pop(); if (e && Math.abs(e.eq_flow * 1000) >= TH.eq_mn) add(e.eq_flow < 0 ? 'medium' : 'low', 'YABANCI', 'Yabancıların hisse senedi piyasasında geçen hafta fiyat etkisinden arındırılmış ' + N(Math.abs(e.eq_flow * 1000), 0) + ' milyon dolarlık net ' + (e.eq_flow < 0 ? 'satış yaptığı' : 'alım yaptığı') + ' tahmin ediliyor.');
+    const S = window.TTship; if (S && S.chk) S.chk.forEach((c) => { if (isN(c.yoy) && Math.abs(c.yoy) >= TH.chk * (c.id === 'chokepoint3' ? 1 : 2)) add(c.id === 'chokepoint3' || c.id === 'chokepoint6' ? 'medium' : 'low', 'DENİZ TRAFİĞİ', 'Gemi geçişleri ' + c.name + ' hattında geçen yılın ' + PCT(c.yoy, 0) + ' ' + (c.yoy < 0 ? 'altında' : 'üzerinde') + ' seyrediyor; son yedi günün ortalaması günde ' + N(c.n7, 0) + ' gemi.'); });
+    if (S && S.tr) { const l = S.tr[S.tr.length - 1], p = S.tr.find((z) => z.t === l.t - 364 * 864e5); const r = p ? pch(l.export_7, p.export_7) : null; if (isN(r) && Math.abs(r) >= 20) add('low', 'DENİZ İHRACATI', "Türkiye'nin deniz yoluyla ihracat tonajı geçen yıla göre " + PCT(r, 0) + (r > 0 ? ' arttı.' : ' azaldı.')); }
+    const nv = rows('nav_tbl').find((z) => z.sym === 'BDRY'); if (nv && isN(nv.m1) && Math.abs(nv.m1) >= 20) add('low', 'NAVLUN', 'Kuru yük navlunları son bir ayda ' + PCT(nv.m1, 0) + (nv.m1 > 0 ? ' yükseldi; ithal hammadde taşıma maliyeti artıyor.' : ' düştü.'));
     // ---- live and frequently refreshed data (band every 5 min, heat maps every 15 min, KAP hourly, news hourly)
     const BAND = { 'USD/TRY': [0.5, 1], 'EUR/TRY': [0.8, 1.5], 'GBP/TRY': [1, 2], 'EUR/USD': [0.8, 1.5], 'DXY': [0.8, 1.5], 'Gram altın': [2, 3.5], 'Ons altın': [2, 3.5], 'Gümüş': [3, 5],
       'Platin': [3, 5], 'Brent': [3, 5], 'BIST 100': [2.5, 4], 'BIST 30': [2.5, 4], 'S&P 500': [1.5, 3], 'Nasdaq 100': [2, 3.5], 'DAX': [1.5, 3], 'Bitcoin': [5, 8] };
-    rows('band').forEach((r) => { const th = BAND[r.label]; if (!th || !isN(r.chg_pct)) return; const m = Math.abs(r.chg_pct);
-      if (m >= th[0]) add(m >= th[1] ? 'high' : 'medium', String(r.label).toLocaleUpperCase('tr-TR'), 'Günlük ' + PC(r.chg_pct) + ' → ' + N(r.price, String(r.label).includes('/') ? 4 : 2), 'canlı'); });
-    const vix = rows('volq1').find((r) => r.symbol === '^VIX'); if (vix && isN(vix.current_price) && vix.current_price >= 20) add(vix.current_price >= 25 ? 'high' : 'medium', 'VIX', 'Korku endeksi ' + N(vix.current_price, 1) + (vix.current_price >= 25 ? ' (stres bölgesi)' : ' (gerginlik)'), 'canlı');
-    const heat = (id, label, th) => {
+    rows('band').forEach((r) => { const th = BAND[r.label], nm = NAMES[r.label]; if (!th || !nm || !isN(r.chg_pct)) return; const m = Math.abs(r.chg_pct); if (m < th[0]) return;
+      const px = N(r.price, nm[1]), up = r.chg_pct > 0;
+      add(m >= th[1] ? 'high' : 'medium', String(r.label).toLocaleUpperCase('tr-TR'), nm[0] + ' günlük ' + PCT(r.chg_pct) + (up ? ' yükselişle ' : ' düşüşle ') + (nm[2] ? px + nm[2] : EK(px, 'den')) + ' işlem görüyor.', 'canlı'); });
+    const vix = rows('volq1').find((r) => r.symbol === '^VIX'); if (vix && isN(vix.current_price) && vix.current_price >= 20) add(vix.current_price >= 25 ? 'high' : 'medium', 'VIX', "Wall Street'in korku endeksi VIX " + EK(N(vix.current_price, 1), 'e') + (vix.current_price >= 25 ? ' yükseldi; piyasalarda stres belirginleşti.' : ' çıktı; yatırımcılar tedirgin.'), 'canlı');
+    const heat = (id, label, loc, th) => {
       const h = rows(id).filter((r) => r.symbol && isN(r.chg1d)); if (!h.length) return;
       const up = h.filter((r) => r.chg1d >= th).sort((p, q) => q.chg1d - p.chg1d).slice(0, 4), dn = h.filter((r) => r.chg1d <= -th).sort((p, q) => p.chg1d - q.chg1d).slice(0, 4);
-      if (up.length) add(up[0].chg1d >= 2 * th ? 'medium' : 'low', label + ' ▲', up.map((r) => r.symbol + ' ' + PC(r.chg1d)).join(', '), 'ısı');
-      if (dn.length) add(dn[0].chg1d <= -2 * th ? 'high' : 'medium', label + ' ▼', dn.map((r) => r.symbol + ' ' + PC(r.chg1d)).join(', '), 'ısı');
-      const v = h.filter((r) => isN(r.relvol) && r.relvol >= 3).sort((p, q) => q.relvol - p.relvol).slice(0, 3); if (v.length) add('low', label + ' HACİM', v.map((r) => r.symbol + ' ' + N(r.relvol, 1) + '× ort.').join(', '), 'ısı');
+      if (up.length) add(up[0].chg1d >= 2 * th ? 'medium' : 'low', label + ' ▲', loc + ' günün yıldızları: ' + up.map((r) => r.symbol + ' ' + PCT(r.chg1d)).join(', ') + ' değer kazandı.', 'ısı');
+      if (dn.length) add(dn[0].chg1d <= -2 * th ? 'high' : 'medium', label + ' ▼', loc + ' satış baskısı: ' + dn.map((r) => r.symbol + ' ' + PCT(r.chg1d)).join(', ') + ' değer kaybetti.', 'ısı');
+      const v = h.filter((r) => isN(r.relvol) && r.relvol >= 3).sort((p, q) => q.relvol - p.relvol).slice(0, 3); if (v.length) add('low', label + ' HACİM', v.map((r) => r.symbol).join(', ') + (v.length > 1 ? ' hisselerinde' : ' hissesinde') + ' işlem hacmi olağanın ' + N(v[0].relvol, 1) + ' katına kadar çıktı.', 'ısı');
       const gc = h.filter((r) => r.cross === 'golden').map((r) => r.symbol), dc = h.filter((r) => r.cross === 'death').map((r) => r.symbol);
-      if (gc.length) add('low', label + ' GOLDEN CROSS', gc.slice(0, 5).join(', ') + ' (50G, 200G'+"'"+'ü yukarı kesti, son 10 gün)', 'ısı');
-      if (dc.length) add('low', label + ' DEATH CROSS', dc.slice(0, 5).join(', ') + ' (50G, 200G'+"'"+'ü aşağı kesti)', 'ısı');
+      if (gc.length) add('low', 'ALTIN KESİŞİM', loc + ' ' + gc.slice(0, 5).join(', ') + (gc.length > 1 ? ' hisselerinde' : ' hissesinde') + " 50 günlük ortalama 200 günlüğü yukarı kesti; teknik analistler bunu yükseliş sinyali olarak okuyor.", 'ısı');
+      if (dc.length) add('low', 'ÖLÜM KESİŞİMİ', loc + ' ' + dc.slice(0, 5).join(', ') + (dc.length > 1 ? ' hisselerinde' : ' hissesinde') + ' 50 günlük ortalama 200 günlüğün altına indi.', 'ısı');
     };
-    heat('heat_bist', 'BIST 100', 5); heat('heat_ndx', 'NASDAQ', 5);
-    const bx = rows('heat_bistx').filter((r) => isN(r.relvol)).sort((p, q) => q.relvol - p.relvol)[0]; if (bx && bx.relvol >= 4) add('low', 'BIST 100 DIŞI', bx.symbol + ' hacmi ' + N(bx.relvol, 1) + '× ortalama, günlük ' + PC(bx.chg1d), 'ısı');
+    heat('heat_bist', 'BIST 100', "BIST 100'de", 5); heat('heat_ndx', 'NASDAQ', "Nasdaq'ta", 5);
+    const bx = rows('heat_bistx').filter((r) => isN(r.relvol)).sort((p, q) => q.relvol - p.relvol)[0]; if (bx && bx.relvol >= 4) add('low', 'BIST 100 DIŞI', 'BIST 100 dışında günün hacim lideri ' + bx.symbol + ': işlem hacmi ortalamanın ' + N(bx.relvol, 1) + ' katına çıktı, hisse günü ' + PCT(bx.chg1d) + (bx.chg1d >= 0 ? ' yükselişle' : ' düşüşle') + ' geçiriyor.', 'ısı');
     const fa = rows('fa_bist'); if (fa.length) { const fm = new Map(fa.map((r) => [String(r.symbol), r]));
       const st = rows('heat_bist').filter((r) => isN(r.rating) && fm.has(String(r.symbol)) && isN(fm.get(String(r.symbol)).fscore)).map((r) => ({ s: r.symbol, c: 0.5 * r.rating + 0.5 * (fm.get(String(r.symbol)).fscore - 50) / 50 }));
-      const top = st.filter((x) => x.c > 0.5).sort((p, q) => q.c - p.c).slice(0, 4); if (top.length) add('low', 'TEMEL+TEKNİK', 'Güçlü pozitif: ' + top.map((x) => x.s + ' ' + SG(x.c, 2)).join(', '), 'skor'); }
+      const top = st.filter((x) => x.c > 0.5).sort((p, q) => q.c - p.c).slice(0, 4); if (top.length) add('low', 'TEMEL+TEKNİK', top.map((x) => x.s).join(', ') + ' hem bilanço hem fiyat göstergelerinde güçlü sinyal veriyor.', 'skor'); }
     const today = TT_today();
     const kap = rows('kap').filter((r) => String(r.date) === today);
-    const KAPT = [['Birleşme', 'high'], ['Halka arz', 'medium'], ['Sermaye', 'medium'], ['Temettü', 'medium'], ['Ortak işlemi', 'medium'], ['Geri alım', 'low'], ['Yeni iş', 'low'], ['Yatırım', 'low'], ['Satış', 'low']];
-    KAPT.forEach(([t, lv]) => { const c = [...new Set(kap.filter((r) => r.type === t).map((r) => r.code))]; if (c.length) add(lv, 'KAP · ' + t.toLocaleUpperCase('tr-TR'), c.slice(0, 6).join(', ') + (c.length > 6 ? ' +' + (c.length - 6) : ''), 'kap'); });
+    const KAPT = [['Birleşme', 'high', 'birleşme'], ['Halka arz', 'medium', 'halka arz'], ['Sermaye', 'medium', 'sermaye artırımı'], ['Temettü', 'medium', 'kâr payı'], ['Ortak işlemi', 'medium', 'ortak işlemi'],
+      ['Geri alım', 'low', 'pay geri alımı'], ['Yeni iş', 'low', 'yeni iş ilişkisi'], ['Yatırım', 'low', 'yatırım'], ['Satış', 'low', 'varlık satışı']];
+    KAPT.forEach(([t, lv, w]) => { const c = [...new Set(kap.filter((r) => r.type === t).map((r) => r.code))]; if (c.length) add(lv, 'KAP', c.length === 1 ? c[0] + ", KAP'a " + w + ' açıklaması yaptı.' : c.slice(0, 6).join(', ') + (c.length > 6 ? ' ve ' + (c.length - 6) + ' şirket daha' : '') + " bugün KAP'a " + w + ' bildirimi gönderdi.', 'kap'); });
     const HOT = /faiz|enflasyon|TÜFE|dolar|kur\b|Merkez Bankası|TCMB|rezerv|zam|vergi|borsa|BIST|petrol|altın|savaş|ateşkes|saldırı|deprem|seçim|Fed\b|ECB|yaptırım|grev|iflas|rekor|kriz|resesyon|tarife|gümrük|asgari ücret|not (artırımı|indirimi)|Moody|Fitch|S&P/i;
     const NOISE = /öldür|cinayet|bıçak|kaza|maç|gol|transfer|magazin/i;
     rows('gundem').filter((r) => r.category !== 'Spor' && String(r.date) >= TT_ago(1) && HOT.test(r.headline) && !NOISE.test(r.headline)).slice(0, 5)
-      .forEach((r) => add('low', 'HABER · ' + String(r.source || r.category).toLocaleUpperCase('tr-TR'), r.headline, 'haber', r.url));
+      .forEach((r) => add('low', 'GÜNDEM', r.headline + ' (' + (r.source || r.category) + ')', 'haber', r.url));
     ['cal_this', 'cal_global'].forEach((id) => rows(id).filter((r) => String(r.date) === today && r.importance === 'high' && r.actual != null && String(r.actual) !== '').slice(0, 4)
-      .forEach((r) => add('medium', 'VERİ · ' + r.country, r.event + ': ' + r.actual + (r.forecast != null && String(r.forecast) !== '' ? ' (beklenti ' + r.forecast + ')' : '') + (r.previous != null && String(r.previous) !== '' ? ' · önceki ' + r.previous : ''), 'takvim')));
+      .forEach((r) => add('medium', 'VERİ', (CTRY[r.country] || r.country + ':') + ' ' + String(r.event).replace(/\s*\(-\)\s*$/, '').replace(/\s+/g, ' ') + ' ' + r.actual + ' olarak açıklandı' + (r.forecast != null && String(r.forecast) !== '' ? '; beklenti ' + r.forecast + ' idi' : '') + (r.previous != null && String(r.previous) !== '' ? ', önceki değer ' + r.previous : '') + '.', 'takvim')));
     const o = { high: 0, medium: 1, low: 2 }; return a.sort((p, q) => o[p.lv] - o[q.lv]);
   }
   window.TTalerts = alerts;
@@ -204,6 +224,8 @@
   // Ticker: one item steps to the left edge, then holds for HOLD ms so it can be read; hover pauses. Rebuilt on every data update, keeping the item on screen.
   const HOLD = 5000, MOVE = 700; let tick = null, curKey = '';
   const keyOf = (x) => x.k + '|' + x.t;
+  // About one item in three carries the agency byline; stable per headline (simple string hash)
+  const sig = (k) => { let h = 0; for (let i = 0; i < k.length; i += 1) h = (h * 31 + k.charCodeAt(i)) | 0; return Math.abs(h) % 3 === 0; };
   function runTicker(view, track) {
     clearTimeout(tick);
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -237,7 +259,9 @@
       if (x.url) { s.href = x.url; s.target = '_blank'; s.rel = 'noopener'; }
       else if (x.page && window.TTshow) { s.classList.add('go'); s.title = 'İlgili sekmeyi aç'; s.addEventListener('click', () => window.TTshow(x.page, x.fn || undefined)); }
       const g = document.createElement('i'); g.className = 'al-src'; g.textContent = x.src;
-      const k = document.createElement('b'); k.textContent = x.k; s.append(g, k, document.createTextNode(' ' + x.t)); track.appendChild(s); });
+      const k = document.createElement('b'); k.textContent = x.k; s.append(g, k, document.createTextNode(' ' + x.t));
+      if (x.src !== 'haber' && sig(keyOf(x))) { const ag = document.createElement('i'); ag.className = 'al-ag'; ag.textContent = ' (Kaan Haber Ajansı)'; s.appendChild(ag); }
+      track.appendChild(s); });
     if (!list.length) { const s = document.createElement('span'); s.className = 'mu'; s.textContent = 'eşik aşan hareket yok · kur ±%' + TH.usd + ', BIST ±%' + TH.xu + ', TLREF ±' + TH.tlref_bp + 'bp, rezerv ±$' + TH.res_bn + 'mr/hafta, yabancı akış, boğaz trafiği, canlı fiyatlar, KAP, haberler'; track.appendChild(s); }
     view.appendChild(track); el.appendChild(view);
     if ('Notification' in window) { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'al-bell'; bt.textContent = notifyOn() ? '🔔 bildirim açık' : '🔕 bildirim'; bt.title = 'Sayfa açıkken yeni HIGH/MED uyarıları masaüstü bildirimi olarak gönderir';
