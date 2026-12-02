@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-02 13:04 Istanbul
+updated: 2026-12-02 14:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-02	DNFIN	Finansman	TRFDNFK62712 Kodlu finansman bonosunun kupon ödemesi yapılmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705152
+2026-12-02	SMRVA	Finansman	TRFSUVY32716 ISIN Kodlu Finansman Bonosunun 3.Kupon Ödemesine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1705151
 2026-12-02	TDGYO	Yönetim	2025 Yılı Olağan Genel Kurul Toplantısının Ertelenmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705121
 2026-12-02	ISMEN	Finansman	Borçlanma Aracı İhracı-Satışın Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1705113
 2026-12-02	YKFIN	Finansman	TRFYKFKA2610 ISIN kodlu bononun kupon ödemesi ve anapara itfası gerçekleşmiştir	KAP	https://www.kap.org.tr/tr/Bildirim/1705103
@@ -73,8 +75,6 @@ date	code	type	summary	source	url
 2026-12-01	BORLS	Özel durum	Borlease Otomotiv A.Ş 30.09.2026 TTK 376 Bilançosu	KAP	https://www.kap.org.tr/tr/Bildirim/1704792
 2026-12-01	PRDGS	Yönetim	Yönetim Kurulu Üyesi Atanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704786
 2026-12-01	SEYKM	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisi Ataması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704782
-2026-12-01	FBB	Finansman	Yurt dışında İlave Ana Sermaye Hesaplamasına Dahil Edilebilir Borçlanma Aracı İhracı BDDK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1704770
-2026-12-01	TAMFA	Finansman	Tam Finans Faktoring A.Ş. Finansman Bonosu İhracının Tamamlanması Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1704754
 2026-12-01	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1704723
 2026-12-01	USAK	Finansal	Sözleşme İptali Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704701
 2026-12-01	KRDMA	Özel durum	İş birliği hk	KAP	https://www.kap.org.tr/tr/Bildirim/1704681
