@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-02 19:36 Istanbul
+updated: 2026-12-02 19:42 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-02	ENJSA	Finansman	TRSENSA32710 ISIN Kodlu Tahvilin 7. Kupon Faiz Ödemesi.	KAP	https://www.kap.org.tr/tr/Bildirim/1705678
+2026-12-02	NETCD	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705677
+2026-12-02	DAGI	Geri alım	02 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705676
 2026-12-02	DOFER	Geri alım	Payların Geri Alınması İşlemi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705675
 2026-12-02	SOKE	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705671
 2026-12-02	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705670
@@ -27,8 +30,6 @@ date	code	type	summary	source	url
 2026-12-02	GLYHO	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705632
 2026-12-02	ENERY	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705631
 2026-12-02	AHGAZ	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705630
-2026-12-02	ATATP	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705629
-2026-12-02	GEDIK	Geri alım	02.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705625
 2026-12-02	SEK	Finansman	TRSSKBKA0017 ISIN kodlu sermaye benzeri borçlanma aracının yirmi sekizinci kupon ödemesi yapılmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705620
 2026-12-02	GARAN	Finansman	Yurtdışı Piyasalara Tahvil İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1705619
 2026-12-02	PSDTC	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705618
@@ -60,7 +61,6 @@ date	code	type	summary	source	url
 2026-12-02	KARTN	Özel durum	Ticari Faaliyetler Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705278
 2026-12-02	QNBFK	Finansman	TRFQFKRA2613 ISIN KODLU FİNANSMAN BONOSU İTFASI	KAP	https://www.kap.org.tr/tr/Bildirim/1705237
 2026-12-02	PNSUT	Finansman	TRFPNSTA2622 ISIN Kodlu Finansman Bonosunun İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1705231
-2026-12-02	ZKBVK	Finansman	TRDZKVKA2611 ISIN kodlu Yurtiçi Kira Sertifikalarının İtfa ve Getiri Ödeme İşlemlerinin Tamamlanması Hk (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705214
 2026-12-02	MOGAN	Özel durum	GÜRİŞ İnşaat ve Mühendislik A.Ş. Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1705184
 2026-12-02	TRYKI	Yönetim	Olağanüstü Genel Kurul Toplantı Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705179
 2026-12-02	QUICK	Yönetim	Bağımsız Yönetim Kurulu Üyesi Seçimi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705178
