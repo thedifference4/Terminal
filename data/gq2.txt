@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: LQD, BWX, BNDX, TIP, AGG, IGOV, JNK, VWOB, DX-Y.NYB, ^VIX
-timestamp: 2026-12-02T16:56:04.958173
+timestamp: 2026-12-02T17:03:14.090497
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-LQD	iShares iBoxx $ Investment Grad	us	USD	102.855	10678776	31.1	0.76	4.85	111.93	101.2	31834203
-BWX	State Street SPDR Bloomberg Int	us	USD	20.955	221481			2.46	23.12	20.92	594375
-BNDX	Vanguard Total International Bo	us	USD	47.4876	2137448			4.64	49.45	46.63	5306833
-TIP	iShares TIPS Bond ETF	us	USD	104.23	354373	11.71	0.83	4.41	111.98	103.76	2193993
-AGG	iShares Core U.S. Aggregate Bon	us	USD	95.205	4353887	121.43	0.83	4.11	101.46	93.84	11647538
-IGOV	iShares International Treasury 	us	USD	39.44	19545			1.46	43.12	39.23	249685
-JNK	State Street SPDR Bloomberg Hig	us	USD	91.525	3442890	19.18	0.84	6.83	98.03	91.25	4026003
-VWOB	Vanguard Emerging Markets Gover	us	USD	62.4787	319433			6.07	68.41	62.4	648204
-DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	104.848					104.881	95.55	
-^VIX	CBOE Volatility Index	us	USD	18.85					40.03	13.38	
+LQD	iShares iBoxx $ Investment Grad	us	USD	102.89	11332155	31.11	0.76	4.85	111.93	101.2	31834203
+BWX	State Street SPDR Bloomberg Int	us	USD	20.955	228595			2.46	23.12	20.92	594375
+BNDX	Vanguard Total International Bo	us	USD	47.475	2360713			4.64	49.45	46.63	5306833
+TIP	iShares TIPS Bond ETF	us	USD	104.205	374371	11.71	0.83	4.41	111.98	103.76	2193993
+AGG	iShares Core U.S. Aggregate Bon	us	USD	95.215	4483616	121.45	0.83	4.11	101.46	93.84	11647538
+IGOV	iShares International Treasury 	us	USD	39.35	20090			1.46	43.12	39.23	249685
+JNK	State Street SPDR Bloomberg Hig	us	USD	91.525	3497401	19.18	0.84	6.83	98.03	91.25	4026003
+VWOB	Vanguard Emerging Markets Gover	us	USD	62.48	326862			6.07	68.41	62.4	648204
+DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	104.856					104.881	95.55	
+^VIX	CBOE Volatility Index	us	USD	18.8					40.03	13.38	
 ```
