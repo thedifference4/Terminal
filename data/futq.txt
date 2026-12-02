@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ES=F, NQ=F, YM=F, RTY=F, NKD=F, 6E=F, 6S=F, 6B=F, 6A=F, 6C=F
-timestamp: 2026-12-02T09:47:54.423133
+timestamp: 2026-12-02T10:02:58.823141
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	week_52_high	week_52_low	avg_volume
-ES=F	E-Mini S&P 500 Dec 26	us	USD	7396.75	97947	7897.5	6353.25	1725681
-NQ=F	Nasdaq 100 Dec 26	us	USD	27289.5	99486	31616.5	22961.5	678099
-YM=F	Mini Dow Jones Indus.-$5 Dec 26	us	USD	51108	9321	54884	45052	88919
-RTY=F	E-mini Russell 2000 Index Futur	us	USD	2767.8	7462	3079.9	2409.4	196724
-NKD=F	Nikkei/USD Futures,Dec-2026	us	USD	60960	2268	73830	48805	6102
-6E=F	Euro FX Futures,Dec-2026	us	USD	1.0866	41208	1.2075	1.0857	75634
-6S=F	Swiss Franc Futures,Dec-2026	us	USD	1.1801	8861	1.3219	1.1798	34080
-6B=F	British Pound Futures,Dec-2026	us	USD	1.3017	14636	1.3857	1.301	30248
-6A=F	Australian Dollar Futures,Dec-2	us	USD	0.6631	24582	0.7267	0.6539	36862
-6C=F	Canadian Dollar Futures,Dec-202	us	USD	0.7018	12817	0.742	0.6958	29376
+ES=F	E-Mini S&P 500 Dec 26	us	USD	7392.25	100426	7897.5	6353.25	1725681
+NQ=F	Nasdaq 100 Dec 26	us	USD	27265.75	101074	31616.5	22961.5	678099
+YM=F	Mini Dow Jones Indus.-$5 Dec 26	us	USD	51080	9502	54884	45052	88919
+RTY=F	E-mini Russell 2000 Index Futur	us	USD	2765.8	7752	3079.9	2409.4	196724
+NKD=F	Nikkei/USD Futures,Dec-2026	us	USD	60890	2280	73830	48805	6102
+6E=F	Euro FX Futures,Dec-2026	us	USD	1.0871	42980	1.2075	1.0857	75634
+6S=F	Swiss Franc Futures,Dec-2026	us	USD	1.18	9211	1.3219	1.1794	34080
+6B=F	British Pound Futures,Dec-2026	us	USD	1.302	14928	1.3857	1.301	30248
+6A=F	Australian Dollar Futures,Dec-2	us	USD	0.6632	24928	0.7267	0.6539	36862
+6C=F	Canadian Dollar Futures,Dec-202	us	USD	0.7019	13185	0.742	0.6958	29376
 ```
