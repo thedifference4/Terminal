@@ -1,0 +1,56 @@
+// COMMODITIES › KMCV: precious-metal futures curves — contango or backwardation, carry and implied lease rate.
+// Data: data/metal_curve.txt (scripts/metals.py on GitHub Actions: COMEX/NYMEX via Yahoo, VİOP via İş Yatırım, spot via borsapy).
+(function () {
+  const P = window.TTparse;
+  const opt = (f) => (a) => (typeof a.answer === 'string' && !a.answer.trim()) ? [] : f(a);
+  dash.loader('metal_curve', { description: '', fn: opt(P.tsv) });
+  const isN = (v) => typeof v === 'number' && isFinite(v);
+  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
+  const PC = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 2 : d) + '%' : '—';
+  const rows = () => { const d = dash.data('metal_curve'); return d.status === 'ok' && Array.isArray(d.data) ? d.data.filter((r) => r.metal) : []; };
+  const COL = { gold: '#ffd23c', silver: '#c8c8c8', platinum: '#3cc8f0', palladium: '#c86bff', gold_try: '#ffa028', silver_try: '#8a8a8a' };
+  const ORDER = ['gold', 'silver', 'platinum', 'palladium', 'gold_try', 'silver_try'];
+  const metals = () => ORDER.filter((m) => rows().some((r) => r.metal === m));
+  const of = (m) => rows().filter((r) => r.metal === m).sort((a, b) => a.days - b.days);
+  // structure from the first ~12 months: compare the contract nearest 1 year with spot (or the front contract)
+  const shape = (m) => {
+    const c = of(m); if (c.length < 2) return null;
+    const far = c.reduce((b, r) => Math.abs(r.days - 365) < Math.abs(b.days - 365) ? r : b, c[c.length - 1]);
+    const base = isN(c[0].spot) ? c[0].spot : c[0].price; const days = isN(c[0].spot) ? far.days : far.days - c[0].days;
+    if (!(days > 0)) return null;
+    const ann = (Math.pow(far.price / base, 365 / days) - 1) * 100;
+    const steps = c.slice(1).map((r) => r.step_ann_pct).filter(isN); const inv = steps.filter((v) => v < 0).length;
+    const label = ann > 0.25 ? (inv ? 'Contango (kısmen ters)' : 'Contango') : ann < -0.25 ? (inv === steps.length ? 'Backwardation' : 'Backwardation (kısmen)') : 'Düz';
+    return { ann, far, label, lease: far.lease_pct, n: c.length };
+  };
+  const kv = (name, fn) => dash.draw(name, (el) => { let r = null; try { r = fn(); } catch (e) { r = null; } el.textContent = r == null ? '—' : r; });
+  ['gold', 'silver', 'platinum', 'palladium'].forEach((m, i) => {
+    kv('km-k-' + m, () => { const s = shape(m); return s ? s.label : null; });
+    kv('km-k-' + m + '-c', () => { const s = shape(m); if (!s) return null; return '~' + Math.round(s.far.days / 30) + ' ay yıllık taşıma ' + PC(s.ann) + (isN(s.lease) ? ' · ima kira ' + PC(s.lease) : '') + ' · ' + s.n + ' kontrat'; });
+  });
+  kv('km-k-gtry', () => { const s = shape('gold_try'); return s ? s.label : null; });
+  kv('km-k-gtry-c', () => { const s = shape('gold_try'); return s ? 'VİOP gram altın · yıllık ' + PC(s.ann) + ' (≈ TL faizi − altın getirisi farkı)' : 'VİOP kıymetli maden verisi yok'; });
+  dash.draw('km-curve', (el) => {
+    const ms = metals(); const today = new Date(String((window.TT_RAW && /updated:\s*(\d{4}-\d{2}-\d{2})/.exec(window.TT_RAW.metal_curve || '') || [])[1] || new Date().toISOString().slice(0, 10)) + 'T00:00:00Z');
+    TT.chart(el, ms.filter((m) => !m.endsWith('_try')).map((m) => ({ name: (of(m)[0] || {}).name || m, color: COL[m], width: 2, dots: true,
+      values: [{ x: today, y: 0 }].concat(of(m).filter((r) => isN(r.prem_pct)).map((r) => ({ x: new Date(r.expiry + 'T00:00:00Z'), y: r.prem_pct }))) })),
+    { height: 260, yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => PC(v), refs: [{ y: 0, label: 'spot' }], empty: 'Vadeli verisi yok: data/metal_curve.txt bekleniyor (KAP and VIOP feeds).' });
+  });
+  dash.draw('km-curve-try', (el) => {
+    const ms = metals().filter((m) => m.endsWith('_try'));
+    TT.chart(el, ms.map((m) => ({ name: (of(m)[0] || {}).name || m, color: COL[m], width: 2, dots: true, values: of(m).map((r) => ({ x: new Date(r.expiry + 'T00:00:00Z'), y: r.price })) })),
+      { height: 200, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 2), empty: 'VİOP kıymetli maden vadelisi bulunamadı.' });
+  });
+  dash.draw('km-tbl', (tb) => {
+    tb.replaceChildren(); const r = ORDER.flatMap((m) => of(m));
+    if (!r.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 10; td.className = 'mu'; td.textContent = 'Veri yok.'; return; }
+    let last = '';
+    r.forEach((x) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
+      const nm = c(x.metal !== last ? x.name : '', 'hi'); nm.style.color = COL[x.metal]; last = x.metal;
+      c(x.code, 'mu'); c(x.venue, 'mu'); c(x.expiry, 'mu'); c(String(x.days), 'r mu'); c(N(x.price, x.price > 1000 ? 2 : 3), 'r'); c(isN(x.spot) ? N(x.spot, x.spot > 1000 ? 2 : 3) : '—', 'r mu');
+      const p = c(PC(x.prem_pct), 'r'); p.classList.toggle('up', x.prem_pct > 0); p.classList.toggle('dn', x.prem_pct < 0);
+      const a = c(PC(x.ann_pct), 'r yl'); const s = c(PC(x.step_ann_pct), 'r'); s.classList.toggle('dn', x.step_ann_pct < 0); s.title = 'Bir önceki kontrata göre yıllık fark; negatifse o aralıkta eğri ters (backwardation)';
+      c(PC(x.lease_pct), 'r mu'); });
+  });
+})();

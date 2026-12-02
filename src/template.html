@@ -198,17 +198,20 @@ ul.soon li::marker { color: var(--am); }
 .bs-form { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:6px 10px; }
 .bs-form label { display:flex; flex-direction:column; font-size:10px; color:#8a8a8a; gap:2px; }
 .bs-form input, .bs-form select { background:#111; color:#ffa028; border:1px solid #333; padding:3px 5px; font:inherit; font-size:12px; }
+.tv-live { height: 46px; overflow: hidden; border-bottom: 1px solid #222; }
+#ar-stat { margin-left: 8px; font-size: 10px; }
 </style>
 
 <div class="bt">
   <header class="bt-top">
     <h1>AĞABABA TERMINAL</h1>
     <span class="tag">EQUITIES · FIXED INCOME · FX · COMMODITIES · DERIVATIVES · MONEY MARKETS · ECONOMICS · FUNDS · CREDIT · PRIVATE</span>
-    <span class="upd"><span class="blink">●</span> UPDATED: __ASOF__</span>
+    <span class="upd"><span class="blink">●</span> UPDATED: __ASOF__ <span id="ar-stat" class="mu" title="Sayfa sunucudaki yeni veriyi 2 dakikada bir kontrol eder ve kendini yeniler; açık sekme ve fonksiyon korunur.">⟳ otomatik</span></span>
     <span class="clk">ISTANBUL <span data-draw="saat">—</span><span class="csep">│</span>JERUSALEM <span data-draw="saat-jer">—</span></span>
   </header>
 
   <div class="tape" aria-label="Price ticker"><div class="tape-in" data-draw="tape"></div></div>
+  <div class="tv-live" aria-label="Canlı kurlar ve kıymetli madenler (TradingView)"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>{"symbols":[{"proName":"FX_IDC:USDTRY","title":"USD/TRY"},{"proName":"FX_IDC:EURTRY","title":"EUR/TRY"},{"proName":"FX:EURUSD","title":"EUR/USD"},{"proName":"OANDA:XAUUSD","title":"Altın ons"},{"proName":"FX_IDC:XAUTRYG","title":"Gram altın"},{"proName":"OANDA:XAGUSD","title":"Gümüş"},{"proName":"OANDA:XPTUSD","title":"Platin"},{"proName":"OANDA:XPDUSD","title":"Paladyum"},{"proName":"TVC:DXY","title":"DXY"}],"showSymbolLogo":false,"isTransparent":true,"displayMode":"compact","colorTheme":"dark","locale":"tr"}</script></div></div>
 
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="piyasa"><span class="k">0</span>MARKETS</button>
@@ -548,7 +551,7 @@ ul.soon li::marker { color: var(--am); }
       <div><div class="l">COPPER ($/lb)</div><div class="v" data-draw="cm-k-hg">—</div><div class="c" data-draw="cm-k-hg-c">—</div></div>
       <div><div class="l">GRAM GOLD (TRY)</div><div class="v" data-draw="cm-k-gt">—</div><div class="c" data-draw="cm-k-gt-c">—</div></div>
     </div>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="GLCO" aria-selected="true"><b>GLCO</b>Commodity monitor</button><button data-fn="ENGY" aria-selected="false"><b>ENGY</b>Energy · curves · spreads</button><button data-fn="METL" aria-selected="false"><b>METL</b>Metals · gold in TRY</button><button data-fn="AGRI" aria-selected="false"><b>AGRI</b>Agriculture · livestock</button></div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="GLCO" aria-selected="true"><b>GLCO</b>Commodity monitor</button><button data-fn="ENGY" aria-selected="false"><b>ENGY</b>Energy · curves · spreads</button><button data-fn="METL" aria-selected="false"><b>METL</b>Metals · gold in TRY</button><button data-fn="AGRI" aria-selected="false"><b>AGRI</b>Agriculture · livestock</button><button data-fn="KMCV" aria-selected="false"><b>KMCV</b>Kıymetli maden vade yapısı</button></div>
 <div class="fsub" data-fn="GLCO">
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">GLCO 1</span>Performance heatmap<span class="s">front-month futures · change over the period</span></h2><div class="bd"><div class="seg" style="margin-bottom:4px"><button data-cmper="w1" aria-pressed="false">1W</button><button data-cmper="m1" aria-pressed="true">1M</button><button data-cmper="m3" aria-pressed="false">3M</button><button data-cmper="m6" aria-pressed="false">6M</button></div><div data-draw="cm-heat" style="min-height:240px" aria-label="Commodity performance heatmap"></div></div></div></div>
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">GLCO 2</span>Commodity monitor<span class="s">CME / ICE front month · weekly closes for changes and volatility</span></h2><div class="bd"><div class="seg" style="margin-bottom:4px;flex-wrap:wrap"><button data-cmg="ALL" aria-pressed="true">All</button><button data-cmg="Energy" aria-pressed="false">Energy</button><button data-cmg="Precious metals" aria-pressed="false">Precious</button><button data-cmg="Industrial metals" aria-pressed="false">Industrial</button><button data-cmg="Agriculture" aria-pressed="false">Agriculture</button></div>
@@ -582,6 +585,11 @@ ul.soon li::marker { color: var(--am); }
 <div class="pn"><h2><span class="n">AGRI 2</span>Grains &amp; livestock rebased<span class="s">6 months ago = 100 · weekly</span></h2><div class="bd"><div class="tt-chart" data-draw="cm-rb-grain" aria-label="Grains rebased"></div></div></div>
 <div class="pn"><h2><span class="n">AGRI 3</span>Softs rebased<span class="s">6 months ago = 100 · weekly</span></h2><div class="bd"><div class="tt-chart" data-draw="cm-rb-soft" aria-label="Softs rebased"></div></div></div>
 </div>
+</div>
+<div class="fsub" data-fn="KMCV" hidden>
+<div class="kv" style="margin-top:4px"><div><div class="l">ALTIN</div><div class="v" data-draw="km-k-gold">—</div><div class="c" data-draw="km-k-gold-c">—</div></div><div><div class="l">GÜMÜŞ</div><div class="v" data-draw="km-k-silver">—</div><div class="c" data-draw="km-k-silver-c">—</div></div><div><div class="l">PLATİN</div><div class="v" data-draw="km-k-platinum">—</div><div class="c" data-draw="km-k-platinum-c">—</div></div><div><div class="l">PALADYUM</div><div class="v" data-draw="km-k-palladium">—</div><div class="c" data-draw="km-k-palladium-c">—</div></div><div><div class="l">VİOP GRAM ALTIN</div><div class="v" data-draw="km-k-gtry">—</div><div class="c" data-draw="km-k-gtry-c">—</div></div></div>
+<div class="g w2" style="margin-top:4px"><div class="pn"><h2><span class="n">KMCV 1</span>Vade eğrileri: spota göre prim<span class="s">COMEX / NYMEX · sıfırın üstü contango, altı backwardation</span></h2><div class="bd"><div class="tt-chart" style="min-height:260px" data-draw="km-curve" aria-label="Kıymetli maden vade eğrileri"></div></div></div><div class="pn"><h2><span class="n">KMCV 2</span>VİOP kıymetli maden vadelileri<span class="s">kontrat fiyatları, vadeye göre</span></h2><div class="bd"><div class="tt-chart" style="min-height:200px" data-draw="km-curve-try" aria-label="VİOP kıymetli maden vadelileri"></div><p class="note">Contango: uzak vade spottan pahalı; fark normalde finansman maliyeti (faiz) eksi metalin kira getirisi kadardır. Backwardation: uzak vade spottan ucuz; genellikle fiziki darlık, yüksek kira oranı ya da yakın teslim talebi işaretidir. İma kira oranı = ABD kısa vade faizi − yıllık taşıma; yükselmesi ödünç metal bulmanın zorlaştığını gösterir. VİOP TL kontratlarında taşıma büyük ölçüde TL faizini yansıtır.</p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">KMCV 3</span>Kontratlar<span class="s">son fiyatlar ~10-15 dk gecikmeli · vade tarihi yaklaşık (ayın son iş günü)</span></h2><div class="bd"><div class="tw"><table class="tb sticky"><thead><tr><th>Metal</th><th>Kontrat</th><th>Borsa</th><th>Vade</th><th class="r">Gün</th><th class="r">Fiyat</th><th class="r">Spot</th><th class="r">Prim</th><th class="r">Yıllık taşıma</th><th class="r">Önceki vadeye göre</th><th class="r">İma kira</th></tr></thead><tbody data-draw="km-tbl"></tbody></table></div><p class="note">Kaynak: COMEX/NYMEX vadelileri Yahoo Finance, VİOP kıymetli maden vadelileri İş Yatırım, spot fiyatlar borsapy (doviz.com / OANDA). GitHub Actions ile hafta içi saatlik yenilenir. Yıllık taşıma = (F/S)^(365/gün) − 1.</p></div></div></div>
 </div>
   </section>
   <!-- 5 DERIVATIVES -->

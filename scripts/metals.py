@@ -21,7 +21,7 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 TZ = dt.timezone(dt.timedelta(hours=3))
 TODAY = dt.datetime.now(TZ).date()
 MON = 'FGHJKMNQUVXZ'
-CME = {'gold': ('GC', '.CMX', 'ons-altin', 'Altın (COMEX)', '$/oz'), 'silver': ('SI', '.CMX', 'XAG-USD', 'Gümüş (COMEX)', '$/oz'),
+CME = {'gold': ('GC', '.CMX', 'XAU', 'Altın (COMEX)', '$/oz'), 'silver': ('SI', '.CMX', 'XAG-USD', 'Gümüş (COMEX)', '$/oz'),
        'platinum': ('PL', '.NYM', 'XPT-USD', 'Platin (NYMEX)', '$/oz'), 'palladium': ('PA', '.NYM', 'XPD-USD', 'Paladyum (NYMEX)', '$/oz')}
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 
@@ -124,7 +124,7 @@ def main():
     spots = {k: spot(v[2]) for k, v in CME.items()}
     gram = spot('gram-altin')
     spots['gold_try'] = gram
-    gs = spot('gumus')
+    gs = spot('gram-gumus')
     spots['silver_try'] = gs
     usd_r = meta('fx_fwd.txt', 'usd_rate')
     names = {k: v[3] for k, v in CME.items()}
