@@ -168,23 +168,31 @@ def bist():
 
 # ---------------------------------------------------------------- economic calendar
 def cal():
-    import borsapy as bp
-    c = bp.EconomicCalendar()
+    from borsapy._providers.dovizcom_calendar import get_calendar_provider
+    prov = get_calendar_provider()
     today = NOW.date()
     mon = today - dt.timedelta(days=today.weekday())
     weeks = {'this_week': (mon, mon + dt.timedelta(days=6)), 'next_week': (mon + dt.timedelta(days=7), mon + dt.timedelta(days=13))}
+    clean = lambda v: '' if v is None or (isinstance(v, float) and math.isnan(v)) else re.sub(r'[\t\n]', ' ', str(v)).strip()
 
     def get(period, countries, importance):
         a, b = weeks[period]
-        df = c.events(start=dt.datetime.combine(a, dt.time()), end=dt.datetime.combine(b, dt.time()), country=countries, importance=importance)
-        rows = []
-        for _, r in df.iterrows():
-            d = r['Date']
+        ev = prov.get_economic_calendar(start=dt.datetime.combine(a, dt.time()), end=dt.datetime.combine(b, dt.time()), countries=countries)
+        keep = {'high': ('high',), 'mid': ('high', 'mid')}[importance]
+        rows, seen = [], set()
+        for r in ev:
+            if r.get('importance') not in keep:
+                continue
+            d = r['date']
             d = d.date() if hasattr(d, 'date') else dt.date.fromisoformat(str(d)[:10])
-            tm = str(r.get('Time') or '') or '00:00'
-            clean = lambda v: '' if v is None or (isinstance(v, float) and math.isnan(v)) else re.sub(r'[\t\n]', ' ', str(v))
-            rows.append([d.isoformat(), f'{d.isoformat()} {tm[:5]}:00', r['Country'], clean(r['Event']), r['Importance'], clean(r.get('Actual')), clean(r.get('Forecast')), clean(r.get('Previous'))])
-        return rows
+            tm = clean(r.get('time')) or '00:00'
+            cc = r.get('country_code') or r.get('country')
+            key = (d, tm, cc, clean(r.get('event')))
+            if key in seen:
+                continue
+            seen.add(key)
+            rows.append([d.isoformat(), f'{d.isoformat()} {tm[:5]}:00', cc, clean(r.get('event')), r.get('importance'), clean(r.get('actual')), clean(r.get('forecast')), clean(r.get('previous'))])
+        return sorted(rows, key=lambda x: x[1])
 
     cols = ['date', 'time', 'country', 'event', 'importance', 'actual', 'forecast', 'previous']
     jobs = [('cal_this', 'this_week', ['TR'], 'mid', 'TR'), ('cal_next', 'next_week', ['TR'], 'mid', 'TR'),
