@@ -25,10 +25,14 @@ chk "Bant"                    data/band.txt        35  0930 2240
 chk "FX forward/olasılık"     data/fx_fwd.txt      95  1000 1945
 chk "Emtia kontango"          data/metal_curve.txt 95  1000 1945
 chk "Piyasa özeti/kazananlar" data/gainers.txt     95  1000 1945
+chk "Ekonomik takvim"         data/cal_global.txt  95  1000 1945
+chk "Emtia/FX geçmiş grafikleri" data/cmh1.txt     95  1000 1945
+chk "BIST teknik özet"         data/tech.txt        95  1000 1945
 chk "Haber gündem"            data/gundem.txt      95  1000 1945
 chk "KAP"                     data/kap.txt         95  1000 2240
 chk "Faizler/EVDS (günlük)"   data/rates.txt       gun 1030
 chk "Fonlar TEFAS"            data/fq1.txt         gun 1030
+chk "Fon kartları (fd1-6)"     data/fd1.txt         gun 1030
 chk "Fon kategorileri"        data/fc_hisse.txt    gun 1030
 chk "Temel analiz (TEMEL)"    data/fa_bist.txt     gun 0900
 chk "Denizcilik/PortWatch"    data/portwatch.txt   gun 0900

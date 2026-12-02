@@ -14,7 +14,12 @@ Bir güncelleme turu = aşağıdaki dosyaları yenile → `data/asof.txt` → bu
 ## 0. Otomatik takvim (özet)
 - cron-job.org → `heatmap.yml` (mode auto15 / auto20): hafta içi 09:00–22:15 her 15 dk fiyatlar (`scripts/quotes.py`: hisse, emtia, vadeli, FX, shipping…), ısı haritası; saat başı KAP (`kap.py` + `kapnews.py` → `kap.txt`); 20 dk'da bir ABD hacim taraması.
 - `feeds.yml` saatlik (piyasa geçmişleri, getiri tabloları, VİOP, gündem, lig, KAP yedek), `daily.yml` 10:05/16:05 (EVDS, TEFAS), `portwatch.yml` 07:17, `makro-bddk.yml` 07:00, `makro-evds.yml` 08:15 (hafta içi).
-- Claude görevi "Terminal sabah 09:05 kontrolü" yalnız durum kontrol eder ve telefona bildirir; veri yazmaz.
+- `feeds.yml` ayrıca `scripts/autodata.py hist bist cal`: haftalık 6 aylık geçmişler (`cmh*`, `fxh*`, `volh`, `us_yh`, `etf_h*`), `spxd`, `bist_hist`, `tech` ve ekonomik takvim (`cal_this`, `cal_next`, `cal_global`, doviz.com).
+- `daily.yml` ayrıca `scripts/autodata.py fd`: fon kartları `fd1`–`fd6` (TEFAS yeni /api/funds servisleri).
+- `fundamentals.yml` hafta içi 08:35: TEMEL sekmesi için `fa_bist.txt`, `fa_ndx.txt` (TradingView tarayıcısı).
+- Elle kalanlar (web derlemesi, seyrek değişir): `cds`, `ratings`, `tr_ratings`, `wgb`, `news`, `bddk_liq`.
+- `scripts/health.sh`: sekme bazında veri tazeliği; durum raporları bunu çalıştırır.
+- Claude görevleri yalnız durum kontrol eder ve telefona bildirir; veri yazmaz.
 
 ## 1. Borsa MCP: anlık fiyat dosyaları (`get_quote`)
 **Otomatik:** GitHub Actions (`feeds.yml` → `scripts/quotes.py`) bu dosyaları hafta içi her saat 09:20–19:20 ve 22:20'de yfinance'tan yeniler ve `asof.txt`'i yazar. Elle güncelleme gerekmez; yalnız bir dosya bozulursa `python3 scripts/quotes.py <dosya>` ya da Borsa MCP ile düzelt.
