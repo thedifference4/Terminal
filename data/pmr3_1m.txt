@@ -6,13 +6,13 @@ resolved: VNQ=us, REET=us, IGF=us, IPO=us, ARKK=us, PAVE=us, VNQI=us, SRVR=us
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-IGF	us	USD	last	2026-11-02	2026-12-01	65.83	66.42	0.0264	0.009
-IPO	us	USD	last	2026-11-02	2026-12-01	46.33	46.47	0.0203	0.003
-VNQ	us	USD	last	2026-11-02	2026-12-01	95.06	94.98	0.0164	-0.0008
-REET	us	USD	last	2026-11-02	2026-12-01	26.69	26.65	0.0157	-0.0015
-VNQI	us	USD	last	2026-11-02	2026-12-01	42.99	42.88	0.0147	-0.0026
-PAVE	us	USD	last	2026-11-02	2026-12-01	54.45	53.81	0.0053	-0.0118
+IGF	us	USD	last	2026-11-02	2026-12-02	65.83	66.75	0.032	0.014
+VNQ	us	USD	last	2026-11-02	2026-12-02	95.06	95.0575	0.0178	-0
+REET	us	USD	last	2026-11-02	2026-12-02	26.69	26.675	0.0172	-0.0006
+VNQI	us	USD	last	2026-11-02	2026-12-02	42.99	42.95	0.0169	-0.0009
+IPO	us	USD	last	2026-11-02	2026-12-02	46.33	45.97	0.0099	-0.0078
+PAVE	us	USD	last	2026-11-02	2026-12-02	54.45	53.74	0.0045	-0.013
 SRVR	us	USD	last	2026-11-02	2026-12-01	27.77	26.84	-0.0168	-0.0335
-ARKK	us	USD	last	2026-11-02	2026-12-01	78.96	73.81	-0.0491	-0.0652
+ARKK	us	USD	last	2026-11-02	2026-12-02	78.96	73.44	-0.0533	-0.0699
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.
