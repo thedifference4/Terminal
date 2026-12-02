@@ -22,20 +22,21 @@ chk "Isı haritası Nasdaq"     data/heat_ndx.txt    35  0930 2240
 chk "Hacim liderleri ABD"     data/heat_usx.txt    45  0930 2240
 chk "FX kurlar"               data/fx.txt          35  0930 2240
 chk "Bant"                    data/band.txt        35  0930 2240
-chk "FX forward/olasılık"     data/fx_fwd.txt      95  1000
-chk "Emtia kontango"          data/metal_curve.txt 95  1000
-chk "Piyasa özeti/kazananlar" data/gainers.txt     95  1000
-chk "Haber gündem"            data/gundem.txt      95  1000
-chk "KAP"                     data/kap.txt         95  1000
+chk "FX forward/olasılık"     data/fx_fwd.txt      95  1000 1945
+chk "Emtia kontango"          data/metal_curve.txt 95  1000 1945
+chk "Piyasa özeti/kazananlar" data/gainers.txt     95  1000 1945
+chk "Haber gündem"            data/gundem.txt      95  1000 1945
+chk "KAP"                     data/kap.txt         95  1000 2240
 chk "Faizler/EVDS (günlük)"   data/rates.txt       gun 1030
 chk "Fonlar TEFAS"            data/fq1.txt         gun 1030
 chk "Fon kategorileri"        data/fc_hisse.txt    gun 1030
 chk "Denizcilik/PortWatch"    data/portwatch.txt   gun 0900
 wf() { # label workflow due_hhmm : today's latest run must be a success (these commit only when the source has new data)
-  local r; r=$(gh api "$R/actions/workflows/$2/runs?per_page=1" --jq '.workflow_runs[0]|"\(.conclusion) \(.created_at)"')
+  local r run; r=$(gh api "$R/actions/workflows/$2/runs?per_page=10" --jq '[.workflow_runs[]|select(.conclusion!=null)][0]|"\(.conclusion) \(.created_at)"')
+  run=$(gh api "$R/actions/workflows/$2/runs?per_page=1" --jq '.workflow_runs[0].status'); [ "$run" = completed ] && run="" || run=", şu an çalışıyor"
   read -r c t <<<"$r"; local st=OK
   if [ "$dow" -le 5 ] && [ "$hm" -ge "$3" ]; then [ "$c" = success ] && [ "$(TZ=Europe/Istanbul date -d "$t" +%F)" = "$today" ] || st=ESKİ; fi
-  printf '%-4s %-28s son %s (%s)\n' "$st" "$1" "$(TZ=Europe/Istanbul date -d "$t" +'%d.%m %H:%M')" "${c:-sürüyor}"
+  printf '%-4s %-28s son %s (%s%s)\n' "$st" "$1" "$(TZ=Europe/Istanbul date -d "$t" +'%d.%m %H:%M')" "$c" "$run"
 }
 wf "E·EVDS bölümü" makro-evds.yml 0900
 wf "B·BDDK bölümü" makro-bddk.yml 0900
