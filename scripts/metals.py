@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""Precious-metal futures curves for COMMODITIES › KMCV (contango / backwardation). Runs on GitHub Actions (feeds.yml, hourly).
+
+  COMEX gold (GC) and silver (SI), NYMEX platinum (PL) and palladium (PA): every listed month for ~15 months, Yahoo Finance
+  tickers like GCZ26.CMX / PLF27.NYM (delayed ~10-15 min).
+  VİOP precious-metal futures (gram gold, ounce gold, silver in TRY and USD): İş Yatırım VİOP page, same source as fxfwd.py.
+  Spot: borsapy FX (ons-altin, XAG-USD, XPT-USD, XPD-USD, gram-altin, gumus).
+For each contract: premium over spot, annualised carry (F/S)^(365/d) − 1, the step from the previous contract, and for USD
+metals the implied lease rate = US short rate − annualised carry. Writes data/metal_curve.txt; on failure the old file stays.
+"""
+import calendar
+import datetime as dt
+import math
+import os
+import re
+import sys
+
+import requests
+
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
+TZ = dt.timezone(dt.timedelta(hours=3))
+TODAY = dt.datetime.now(TZ).date()
+MON = 'FGHJKMNQUVXZ'
+CME = {'gold': ('GC', '.CMX', 'ons-altin', 'Altın (COMEX)', '$/oz'), 'silver': ('SI', '.CMX', 'XAG-USD', 'Gümüş (COMEX)', '$/oz'),
+       'platinum': ('PL', '.NYM', 'XPT-USD', 'Platin (NYMEX)', '$/oz'), 'palladium': ('PA', '.NYM', 'XPD-USD', 'Paladyum (NYMEX)', '$/oz')}
+UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
+
+
+def last_bday(y, m):
+    d = dt.date(y, m, calendar.monthrange(y, m)[1])
+    while d.weekday() >= 5:
+        d -= dt.timedelta(days=1)
+    return d
+
+
+def months_ahead(n):
+    y, m = TODAY.year, TODAY.month
+    for _ in range(n):
+        yield y, m
+        m += 1
+        if m > 12:
+            m, y = 1, y + 1
+
+
+def spot(name):
+    try:
+        import borsapy as bp
+        h = bp.FX(name).history(period='5d')
+        col = 'Close' if 'Close' in h.columns else h.columns[-1]
+        v = float(h[col].dropna().iloc[-1])
+        return v if v > 0 else None
+    except Exception as e:  # noqa: BLE001
+        print('  spot', name, str(e)[:80])
+        return None
+
+
+def meta(fname, key):
+    try:
+        m = re.search(r'^' + key + r':\s*([-\d.]+)\s*$', open(os.path.join(D, fname), encoding='utf-8').read(), re.M)
+        return float(m.group(1)) if m else None
+    except OSError:
+        return None
+
+
+def cme_curves():
+    import yfinance as yf
+    tick = {}
+    for metal, (root, suf, *_r) in CME.items():
+        for y, m in months_ahead(16):
+            tick[f'{root}{MON[m - 1]}{str(y)[2:]}{suf}'] = (metal, y, m)
+    df = yf.download(list(tick), period='5d', interval='1d', auto_adjust=False, progress=False, group_by='ticker', threads=True)
+    out = []
+    for t, (metal, y, m) in tick.items():
+        try:
+            c = df[t]['Close'].dropna()
+            if len(c) and float(c.iloc[-1]) > 0:
+                out.append({'metal': metal, 'venue': 'CME', 'code': t.split('.')[0], 'expiry': last_bday(y, m), 'price': float(c.iloc[-1])})
+        except Exception:  # noqa: BLE001
+            continue
+    return out
+
+
+def viop_metals():
+    from bs4 import BeautifulSoup
+    r = requests.get('https://www.isyatirim.com.tr/tr-tr/analiz/Sayfalar/viop.aspx', headers={'User-Agent': UA, 'Accept-Language': 'tr-TR'}, timeout=40)
+    r.raise_for_status()
+    soup = BeautifulSoup(r.text, 'html.parser')
+    out = []
+    for tr in soup.find_all('tr'):
+        tds = tr.find_all('td')
+        if len(tds) < 2:
+            continue
+        title = tds[0].get('title', '') or tds[0].get_text(' ', strip=True)
+        m = re.search(r'F_(XAU|XAG|XPT|XPD)(TRY|USD)M?(\d{2})(\d{2})', title)
+        if not m:
+            continue
+        txt = tds[1].get_text(strip=True).replace('.', '').replace(',', '.')
+        try:
+            px = float(txt)
+        except ValueError:
+            continue
+        mm, yy = int(m.group(3)), 2000 + int(m.group(4))
+        if not 1 <= mm <= 12 or px <= 0:
+            continue
+        metal = {'XAU': 'gold', 'XAG': 'silver', 'XPT': 'platinum', 'XPD': 'palladium'}[m.group(1)]
+        out.append({'metal': metal + ('_try' if m.group(2) == 'TRY' else ''), 'venue': 'VİOP', 'code': m.group(0), 'expiry': last_bday(yy, mm), 'price': px})
+    seen, uniq = set(), []
+    for x in out:
+        if x['code'] not in seen:
+            seen.add(x['code']); uniq.append(x)
+    return uniq
+
+
+def main():
+    rows = []
+    try:
+        rows += cme_curves()
+    except Exception as e:  # noqa: BLE001
+        print('CME failed:', str(e)[:120])
+    try:
+        rows += viop_metals()
+    except Exception as e:  # noqa: BLE001
+        print('VİOP failed:', str(e)[:120])
+    spots = {k: spot(v[2]) for k, v in CME.items()}
+    gram = spot('gram-altin')
+    spots['gold_try'] = gram
+    gs = spot('gumus')
+    spots['silver_try'] = gs
+    usd_r = meta('fx_fwd.txt', 'usd_rate')
+    names = {k: v[3] for k, v in CME.items()}
+    names.update({'gold_try': 'Altın (VİOP, TL/gram)', 'silver_try': 'Gümüş (VİOP, TL/gram)'})
+    out = []
+    for metal in sorted({r['metal'] for r in rows}):
+        cur = sorted([r for r in rows if r['metal'] == metal and (r['expiry'] - TODAY).days > 0], key=lambda r: r['expiry'])
+        venue_spot = spots.get(metal)
+        # VİOP USD-quoted metals share the CME spot; VİOP TRY gram contracts use gram spot when quoted per gram
+        prev = None
+        for r in cur:
+            d = (r['expiry'] - TODAY).days
+            S = venue_spot
+            if S and not 0.5 < r['price'] / S < 2:  # different unit (e.g. per kg, per 1000) — compare to the first contract instead
+                S = None
+            base = S or (cur[0]['price'] if r is not cur[0] else None)
+            prem = (r['price'] / base - 1) * 100 if base else None
+            ann = ((r['price'] / base) ** (365 / d) - 1) * 100 if base and S else None
+            step = None
+            if prev:
+                dd = d - prev[0]
+                if dd > 0:
+                    step = ((r['price'] / prev[1]) ** (365 / dd) - 1) * 100
+            lease = (usd_r - ann) if (ann is not None and usd_r is not None and not metal.endswith('_try')) else None
+            out.append([metal, names.get(metal, metal), r['venue'], r['code'], r['expiry'].isoformat(), str(d), f"{r['price']:.4f}",
+                        f'{S:.4f}' if S else '', f'{prem:.4f}' if prem is not None else '', f'{ann:.4f}' if ann is not None else '',
+                        f'{step:.4f}' if step is not None else '', f'{lease:.4f}' if lease is not None else ''])
+            prev = (d, r['price'])
+    if len(out) < 6:
+        print('metal_curve: yalnız', len(out), 'satır; eski dosya korunuyor')
+        return
+    cols = ['metal', 'name', 'venue', 'code', 'expiry', 'days', 'price', 'spot', 'prem_pct', 'ann_pct', 'step_ann_pct', 'lease_pct']
+    lines = ['## metadata', 'source: COMEX/NYMEX vadeli (Yahoo Finance, ~10-15 dk gecikmeli), VİOP kıymetli maden vadeli (İş Yatırım), spot borsapy',
+             f'updated: {dt.datetime.now(TZ):%Y-%m-%d %H:%M} Istanbul', f'usd_rate: {usd_r if usd_r is not None else ""}', '## data', '```tsv', '\t'.join(cols)]
+    lines += ['\t'.join(r) for r in out] + ['```']
+    open(os.path.join(D, 'metal_curve.txt'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    by = {}
+    for r in out:
+        by[r[0]] = by.get(r[0], 0) + 1
+    print('metal_curve:', len(out), 'kontrat ·', ', '.join(f'{k} {v}' for k, v in by.items()), '· spot', {k: (round(v, 2) if v else None) for k, v in spots.items()})
+
+
+if __name__ == '__main__':
+    main()

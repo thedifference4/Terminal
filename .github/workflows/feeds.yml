@@ -28,6 +28,8 @@ jobs:
           python3 scripts/kapnews.py || echo "kapnews.py failed"
       - name: VIOP forwards
         run: python3 scripts/fxfwd.py || echo "fxfwd.py failed"
+      - name: Precious-metal futures curves
+        run: python3 scripts/metals.py || echo "metals.py failed"
       - name: Live quotes
         run: python3 scripts/quotes.py || echo "quotes.py failed"
       - name: Market histories, movers, return tables
