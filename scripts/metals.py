@@ -127,6 +127,10 @@ def main():
     gs = spot('gram-gumus')
     spots['silver_try'] = gs
     usd_r = meta('fx_fwd.txt', 'usd_rate')
+    if not spots.get('gold'):  # this borsapy build has no USD ounce feed: ounce = gram gold (TRY) × 31.1035 / USD/TRY
+        usdtry = meta('fx_fwd.txt', 'spot_usdtry')
+        if gram and usdtry:
+            spots['gold'] = gram * 31.1034768 / usdtry
     names = {k: v[3] for k, v in CME.items()}
     names.update({'gold_try': 'Altın (VİOP, TL/gram)', 'silver_try': 'Gümüş (VİOP, TL/gram)'})
     out = []
