@@ -60,9 +60,15 @@ jobs:
             else
               if [ "$t" -ge 1000 ] && [ "$t" -le 1825 ]; then m="bist bistx force"; fi
               if [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then m="$m ndx"; fi
+              # safety net: if the 20-minute US scan has not refreshed heat_usx for 25+ minutes, do it in this run too
+              u=$(sed -n 's/^updated: \(.*\) Istanbul$/\1/p' data/heat_usx.txt | head -1)
+              if [ -n "$u" ] && [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then
+                age=$(( ($(date +%s) - $(TZ=Europe/Istanbul date -d "$u" +%s)) / 60 ))
+                if [ "$age" -ge 25 ]; then m="$m usx force"; echo "heat_usx is $age min old -> adding usx"; fi
+              fi
             fi
           fi
-          echo "Istanbul $t -> '$m'"; echo "m=$m" >> "$GITHUB_OUTPUT"
+          echo "mode=${mode:-schedule} line=$line Istanbul $t -> '$m'"; echo "m=$m" >> "$GITHUB_OUTPUT"
       - name: Live prices (start of run)
         if: steps.pick.outputs.q == '1'
         env:
