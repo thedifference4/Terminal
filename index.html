@@ -5975,7 +5975,7 @@ window.FI = (function () {
   kv('km-k-gtry-c', () => { const s = shape('gold_try'); return s ? 'VİOP gram altın · yıllık ' + PC(s.ann) + ' (≈ TL faizi − altın getirisi farkı)' : 'VİOP kıymetli maden verisi yok'; });
   dash.draw('km-curve', (el) => {
     const ms = metals(); const today = new Date(String((window.TT_RAW && /updated:\s*(\d{4}-\d{2}-\d{2})/.exec(window.TT_RAW.metal_curve || '') || [])[1] || new Date().toISOString().slice(0, 10)) + 'T00:00:00Z');
-    TT.chart(el, ms.filter((m) => !m.endsWith('_try')).map((m) => ({ name: (of(m)[0] || {}).name || m, color: COL[m], width: 2, dots: true,
+    TT.chart(el, ms.filter((m) => !m.endsWith('_try') && !m.endsWith('_viop')).map((m) => ({ name: (of(m)[0] || {}).name || m, color: COL[m], width: 2, dots: true,
       values: of(m).filter((r) => isN(r.front_pct)).map((r) => ({ x: new Date(r.expiry + 'T00:00:00Z'), y: r.front_pct })) })),
     { height: 260, yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => PC(v), refs: [{ y: 0, label: 'ön vade' }], empty: 'Vadeli verisi yok: data/metal_curve.txt bekleniyor (KAP and VIOP feeds).' });
   });
