@@ -1,0 +1,42 @@
+## metadata
+source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
+updated: 2026-12-02 22:41 Istanbul
+## data
+```tsv
+id	tag	headline	src	page	fn	weight	asof
+cpi	ENFLASYON	Yıllık enflasyon yükseldi: %29,77 (önceki ay %29,73); aylık %2,58 — Ekim 2026 verisi	evds	eco	INFL	3	2026-10
+pka	BEKLENTİ	Piyasa katılımcıları anketi: yıl sonu enflasyon beklentisi %30,04 (+0,41 puan), 12 ay sonrası %24,04; 12 ay sonrası dolar/TL beklentisi 60,77	evds	eco	ECO	2	2026-11
+unemp	İSTİHDAM	İşsizlik oranı %8,4 (Eylül 2026; yükseldi, önceki %7,9)	evds	eco	ACT	2	2026-09
+ip	SANAYİ	Sanayi üretimi aylık %2,1 arttı, yıllık değişim %2,4 (Eylül 2026)	evds	eco	ACT	2	2026-09
+kko	KAPASİTE	İmalatta kapasite kullanımı %74,1 (Kasım 2026)	evds	eco	ACT	1	2026-11
+conf	GÜVEN	Tüketici güven endeksi 86,8 (Kasım 2026); 100'ün altı kötümserlik demek	evds	eco	ACT	1	2026-11
+gdp	BÜYÜME	Ekonomi yıllık %2,6 büyüdü (2026 Q2, zincirlenmiş hacim)	evds	eco	GDP	2	2026-Q2
+ca	CARİ DENGE	Cari işlemler Eylül 2026 ayında 2,72 mr $ fazla verdi; 12 aylık açık 39,1 mr $	evds	eco	BOP	2	2026-09
+res	TCMB REZERV	Brüt rezervler 20 Kasım haftasında 142,0 mr $; haftalık −17,0 mr $, 4 haftada −20,2 mr $	evds	fx	REZV	2	2026-11-20
+nonres	YABANCI	Yabancılar 20 Kasım haftasında DİBS'te −463 mn $ net işlem yaptı; son 4 hafta −1.079 mn $	evds	fx	FLOW	2	2026-11-20
+tlref	PARA PİYASASI	TLREF 1 Aralık itibarıyla %38,99 (bir haftada +304 bp); politika faizi %36,00, fark +299 bp	evds	mm		2	2026-12-01
+real	REEL FAİZ	Politika faizi %36,00, yıllık enflasyon %29,77: ex-post reel faiz %4,8	evds	fixed		2	2026-10
+cb	MERKEZ BANKALARI	Politika faizleri: ABD %3,88, Euro Bölgesi %2,50, İngiltere %3,75, Brezilya %13,75, Meksika %6,50	evds	eco	CB	1	2026-10
+lrates	KREDİ FAİZİ	Bankalarda ihtiyaç kredisi faizi %61,68 (−0,59 puan, 4 hafta), ticari kredi %51,73, TL mevduat %41,62	evds	credit		2	2026-11-20
+lgrow	KREDİ HACMİ	Toplam krediler yıllık %34,4 büyüdü (20 Kasım); bireysel kredi kartı borcu yıllık %50,4	evds	credit		2	2026-11-20
+house	KONUT	Konut satışları 131.072 adet (Ekim 2026), geçen yıla göre %23,3 düştü; ipotekli satış payı %17,8	evds	private	TRPM	1	2026-10
+kfe	KONUT FİYATI	Konut fiyat endeksi yıllık %21,1 arttı (Ekim 2026)	evds	eco	INFL	1	2026-10
+reer	REEL KUR	TÜFE bazlı reel efektif kur 107,8 (Ekim 2026); yıllık +7,8 puan — yükseliş TL'nin reel değerlenmesi	evds	fx		1	2026-10
+bddk_loans	BDDK	BDDK haftalık bülten: toplam krediler 29,28 trilyon TL, haftalık %−0,03, yıllık %34,1 (20 Kasım)	bddk	eco	BDDK	2	2026-11-20
+bddk_dep	BDDK	Mevduatta döviz payı %38,2 (4 hafta önce %38,0); toplam mevduat 32,79 trilyon TL (20 Kasım)	bddk	eco	BDDK	2	2026-11-20
+bddk_npl	BDDK	Takipteki alacak oranı haftalık verilerle %3,37; kredi kartı takibi 221,1 milyar TL (20 Kasım)	bddk	eco	BDDK	2	2026-11-20
+bddk_ratios	BANKACILIK	BDDK Ekim 2026: özkaynak kârlılığı %21,0 (bir yıl önce %25,5), sermaye yeterliliği %16,8, takipteki kredi oranı %3,24, kredi/mevduat %92,8	bddk	eco	BDDK	2	2026-10
+fxfwd	VADELİ KUR	VİOP dolar/TL'yi Aralık 2026 vadesinde 52,123, Kasım 2027 vadesinde 66,934 fiyatlıyor	piyasa	deriv	VPPK	2	
+metal_gold	EMTİA	Altın vadeli eğrisi kontangoda: yaklaşık 1 yıl vadeli kontrat spota göre %5,44 primli	piyasa	cmdty	KMCV	1	
+metal_silver	EMTİA	Gümüş vadeli eğrisi kontangoda: yaklaşık 1 yıl vadeli kontrat spota göre %5,36 primli	piyasa	cmdty	KMCV	1	
+vix	OYNAKLIK	VIX 18,6, 3 aylık VIX 20,5: vade yapısı normal (sakin piyasa)	piyasa	deriv		1	
+cds	RİSK PRİMİ	Türkiye 5 yıllık CDS 262 baz puan; 1 ayda %3,3, 6 ayda %4,5	piyasa	credit		2	
+breadth	BIST GENİŞLİK	BIST 100'de hisselerin %11'i 200 günlük ortalamasının üstünde; ortalama RSI 43, teknik derecesi pozitif 13 hisse	ısı	heat	BIST	2	
+breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100 hisselerinin %50'i 200 günlük ortalamasının üstünde	ısı	heat	NDX	1	
+fa_top	TEMEL+TEKNİK	BIST 100'de birleşik skoru en yüksek üç hisse: CCOLA (+0,46), ALARK (+0,40), AHGAZ (+0,39)	skor	heat	TEMEL	2	
+fa_div	TEMEL+TEKNİK	Temeli güçlü ama fiyatı zayıf: RGYAS (temel 77/100), GRSEL (temel 75/100), TRALT (temel 72/100), LMKDC (temel 72/100)	skor	heat	TEMEL	1	
+fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör Finans (medyan F/K 4,9), en pahalı İmalat (F/K 22,0)	skor	heat	TEMEL	1	
+funds	FONLAR	Kategorisinde son 1 yılın lideri — hisse: PTO %70, değişken: SGT %55, katılım: ZA2 %58, serbest: PBE %195	tefas	funds		1	
+fmm	PARA PİYASASI FONU	Para piyasası fonlarında son 1 ayın en yükseği PTP %3,52 (yıllıklandırılmış ~%52)	tefas	funds		1	
+lig	SÜPER LİG	Zirvede Galatasaray 32 puan; Trabzonspor 1 puan geride	haber	news	GNDM	1	
+```

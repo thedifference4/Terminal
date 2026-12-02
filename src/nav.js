@@ -39,6 +39,7 @@
     try { history.replaceState(null, '', hashFor(page)); } catch (e) { /* file:// */ }
     render(document.getElementById(page));
   }
+  window.TTshow = (p, f) => show(p, f);
   function setFn(fn) {
     const fns = fnsIn(cur); if (!fns.includes(fn)) return false;
     fnOf[cur] = fn; applyFn(cur); save();

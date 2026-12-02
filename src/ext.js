@@ -131,6 +131,16 @@
   });
 
   // ---------- 5. ALERT strip (global) ----------
+  dash.loader('stories', { description: '', fn: (a) => (typeof a.answer === 'string' && !a.answer.trim()) ? [] : window.TTparse.tsv(a) });
+  // Headline stories (scripts/stories.py) rotate: weight-3 stories always run; the rest are a window of 10 that moves by 5 every 30 minutes.
+  const SLOT = 30 * 60 * 1000;
+  function stories() {
+    const all = rows('stories').filter((x) => x.headline);
+    const fixed = all.filter((x) => Number(x.weight) >= 3), pool = all.filter((x) => Number(x.weight) < 3).sort((p, q) => Number(q.weight) - Number(p.weight) || String(p.id).localeCompare(String(q.id)));
+    const slot = Math.floor(Date.now() / SLOT), n = pool.length, k = Math.min(10, n), pick = [];
+    for (let i = 0; i < k; i += 1) pick.push(pool[(slot * 5 + i) % n]);
+    return fixed.concat(pick).map((x) => ({ lv: 'story', k: String(x.tag), t: String(x.headline), src: String(x.src || 'veri'), page: x.page, fn: x.fn }));
+  }
   const ymd = (d) => d.toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' });
   const TT_today = () => ymd(new Date());
   const TT_ago = (n) => ymd(new Date(Date.now() - n * 864e5));
@@ -209,16 +219,23 @@
     };
     tick = setTimeout(step, HOLD);
   }
+  let lastSlot = Math.floor(Date.now() / SLOT);
+  setInterval(() => { const sl = Math.floor(Date.now() / SLOT); if (sl !== lastSlot) { lastSlot = sl; window.TTredraw && window.TTredraw('al-strip'); } }, 60000);
   dash.draw('al-strip', (el) => {
-    const list = alerts(); el.replaceChildren();
-    const hi = list.filter((x) => x.lv === 'high').length;
-    const lab = document.createElement('span'); lab.className = 'al-lab'; lab.textContent = list.length ? 'ALERT ' + list.length + (hi ? ' · ' + hi + ' kritik' : '') : 'ALERT · sakin'; el.appendChild(lab);
+    const al = alerts(), st = stories(); el.replaceChildren();
+    // critical alerts first, then stories and the other alerts alternating
+    const hiA = al.filter((x) => x.lv === 'high'), rest = al.filter((x) => x.lv !== 'high'), mix = [];
+    for (let i = 0; i < Math.max(rest.length, st.length); i += 1) { if (st[i]) mix.push(st[i]); if (rest[i]) mix.push(rest[i]); }
+    const list = hiA.concat(mix);
+    const hi = hiA.length;
+    const lab = document.createElement('span'); lab.className = 'al-lab'; lab.textContent = al.length ? 'ALERT ' + al.length + (hi ? ' · ' + hi + ' kritik' : '') + (st.length ? ' · ' + st.length + ' başlık' : '') : (st.length ? 'GÜNDEM · ' + st.length : 'ALERT · sakin'); el.appendChild(lab);
     const view = document.createElement('span'); view.className = 'al-view';
     const track = document.createElement('span'); track.className = 'al-track';
     let items = list.slice(); const i0 = items.findIndex((x) => keyOf(x) === curKey); if (i0 > 0) items = items.slice(i0).concat(items.slice(0, i0));
     items.forEach((x) => {
       const s = document.createElement(x.url ? 'a' : 'span'); s.className = 'al-it ' + x.lv; s.dataset.key = keyOf(x);
       if (x.url) { s.href = x.url; s.target = '_blank'; s.rel = 'noopener'; }
+      else if (x.page && window.TTshow) { s.classList.add('go'); s.title = 'İlgili sekmeyi aç'; s.addEventListener('click', () => window.TTshow(x.page, x.fn || undefined)); }
       const g = document.createElement('i'); g.className = 'al-src'; g.textContent = x.src;
       const k = document.createElement('b'); k.textContent = x.k; s.append(g, k, document.createTextNode(' ' + x.t)); track.appendChild(s); });
     if (!list.length) { const s = document.createElement('span'); s.className = 'mu'; s.textContent = 'eşik aşan hareket yok · kur ±%' + TH.usd + ', BIST ±%' + TH.xu + ', TLREF ±' + TH.tlref_bp + 'bp, rezerv ±$' + TH.res_bn + 'mr/hafta, yabancı akış, boğaz trafiği, canlı fiyatlar, KAP, haberler'; track.appendChild(s); }
@@ -228,7 +245,7 @@
       el.appendChild(bt); }
     curKey = items.length ? keyOf(items[0]) : '';
     runTicker(view, track);
-    notify(list);
+    notify(al);
   });
   document.addEventListener('tt-ship', () => { ['al-strip', 'dt-tbl'].forEach((n) => window.TTredraw && window.TTredraw(n)); });
 })();

@@ -28,6 +28,7 @@ chk "Piyasa özeti/kazananlar" data/gainers.txt     95  1000 1945
 chk "Ekonomik takvim"         data/cal_global.txt  95  1000 1945
 chk "Emtia/FX geçmiş grafikleri" data/cmh1.txt     95  1000 1945
 chk "BIST teknik özet"         data/tech.txt        95  1000 1945
+chk "Bant başlıkları (stories)" data/stories.txt  95  1000 1945
 chk "Haber gündem"            data/gundem.txt      95  1000 1945
 chk "KAP"                     data/kap.txt         95  1000 2240
 chk "Faizler/EVDS (günlük)"   data/rates.txt       gun 1030
