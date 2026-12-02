@@ -164,6 +164,14 @@ CATS = {'fc_hisse': 'Hisse Senedi', 'fc_degisken': 'Değişken', 'fc_katilim': '
         'fmm': 'Para Piyasası', 'fdebt': 'Borçlanma Araçları'}
 
 
+MIN_SIZE = 10e6  # TL; tiny funds make noisy leaders
+
+
+def sane(x):
+    """Drop funds whose TEFAS returns are broken by a unit split / re-denomination (e.g. -99.9 % over 3 months)."""
+    return all(x.get(k) is None or x[k] > -90 for k in ('return_1m', 'return_3m', 'return_6m', 'return_ytd', 'return_1y', 'return_3y'))
+
+
 def main():
     now = dt.datetime.now(TZ)
     stamp = now.strftime('%Y-%m-%dT%H:%M:%S')
@@ -194,9 +202,9 @@ def main():
             n = 12
         key = 'return_1m' if name in ('fmm', 'fdebt') else 'return_1y'
         kind = 'EMK' if cat is None else 'YAT'
-        pool = [x for x in funds.values() if x['kind'] == kind and (cat is None or cat.lower() in x['category'].lower()) and x.get(key) is not None]
+        pool = [x for x in funds.values() if x['kind'] == kind and (cat is None or cat.lower() in x['category'].lower()) and x.get(key) is not None and sane(x)]
         pool.sort(key=lambda x: x[key], reverse=True)
-        want |= {x['code'] for x in pool[:max(n, 12) + 8]}
+        want |= {x['code'] for x in pool[:max(n, 12) + 15]}
     want &= set(funds)
     t0 = time.time()
     for c in sorted(want):
@@ -216,7 +224,7 @@ def main():
         except Exception as e:  # noqa: BLE001
             print(f'{name}: {e}', file=sys.stderr)
     # category screens
-    big = lambda x: (x.get('fund_size') or 0) > 0
+    big = lambda x: (x.get('fund_size') or 0) >= MIN_SIZE and sane(x)
     for name, cat in CATS.items():
         try:
             meta, cols, n = read(name)
