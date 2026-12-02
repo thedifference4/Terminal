@@ -40,8 +40,9 @@ wf() { # label workflow due_hhmm : today's latest run must be a success (these c
 wf "E·EVDS bölümü" makro-evds.yml 0900
 wf "B·BDDK bölümü" makro-bddk.yml 0900
 wf "K·TBB bölümü"  makro-tbb.yml  0900
-# site yayını: son Pages yayını başarılı ve 30 dk içinde mi
-p=$(gh api "$R/actions/runs?event=dynamic&per_page=1" --jq '.workflow_runs[0]|"\(.conclusion) \(.created_at)"')
-read -r pc pt <<<"$p"; pm=$(( (now - $(date -d "$pt" +%s)) / 60 ))
-st=OK; [ "$pc" = success ] || st=ESKİ; [ "$dow" -le 5 ] && [ "$hm" -ge 0930 ] && [ "$hm" -le 2230 ] && [ "$pm" -gt 30 ] && st=ESKİ
+# site yayını: son github-pages yayını başarılı ve 30 dk içinde mi
+d=$(gh api "$R/deployments?environment=github-pages&per_page=1" --jq '.[0]|"\(.id) \(.created_at)"'); read -r did pt <<<"$d"
+pc=$(gh api "$R/deployments/$did/statuses" --jq '.[0].state'); pm=$(( (now - $(date -d "$pt" +%s)) / 60 ))
+st=OK; case "$pc" in success|in_progress|queued|pending) ;; *) st=ESKİ;; esac
+[ "$dow" -le 5 ] && [ "$hm" -ge 0930 ] && [ "$hm" -le 2240 ] && [ "$pm" -gt 30 ] && st=ESKİ
 printf '%-4s %-28s son %s (%s)\n' "$st" "Site yayını (Pages)" "$(TZ=Europe/Istanbul date -d "$pt" +'%d.%m %H:%M')" "$pc"
