@@ -1,6 +1,6 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-02 22:41 Istanbul
+updated: 2026-12-02 22:46 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
@@ -27,9 +27,9 @@ bddk_dep	BDDK	Mevduatta döviz payı %38,2 (4 hafta önce %38,0); toplam mevduat
 bddk_npl	BDDK	Takipteki alacak oranı haftalık verilerle %3,37; kredi kartı takibi 221,1 milyar TL (20 Kasım)	bddk	eco	BDDK	2	2026-11-20
 bddk_ratios	BANKACILIK	BDDK Ekim 2026: özkaynak kârlılığı %21,0 (bir yıl önce %25,5), sermaye yeterliliği %16,8, takipteki kredi oranı %3,24, kredi/mevduat %92,8	bddk	eco	BDDK	2	2026-10
 fxfwd	VADELİ KUR	VİOP dolar/TL'yi Aralık 2026 vadesinde 52,123, Kasım 2027 vadesinde 66,934 fiyatlıyor	piyasa	deriv	VPPK	2	
-metal_gold	EMTİA	Altın vadeli eğrisi kontangoda: yaklaşık 1 yıl vadeli kontrat spota göre %5,44 primli	piyasa	cmdty	KMCV	1	
-metal_silver	EMTİA	Gümüş vadeli eğrisi kontangoda: yaklaşık 1 yıl vadeli kontrat spota göre %5,36 primli	piyasa	cmdty	KMCV	1	
-vix	OYNAKLIK	VIX 18,6, 3 aylık VIX 20,5: vade yapısı normal (sakin piyasa)	piyasa	deriv		1	
+metal_gold	EMTİA	Altın vadeli eğrisi kontangoda: yaklaşık 1 yıl vadeli kontrat spota göre %5,06 primli	piyasa	cmdty	KMCV	1	
+metal_silver	EMTİA	Gümüş vadeli eğrisi kontangoda: yaklaşık 1 yıl vadeli kontrat spota göre %4,23 primli	piyasa	cmdty	KMCV	1	
+vix	OYNAKLIK	VIX 18,5, 3 aylık VIX 20,4: vade yapısı normal (sakin piyasa)	piyasa	deriv		1	
 cds	RİSK PRİMİ	Türkiye 5 yıllık CDS 262 baz puan; 1 ayda %3,3, 6 ayda %4,5	piyasa	credit		2	
 breadth	BIST GENİŞLİK	BIST 100'de hisselerin %11'i 200 günlük ortalamasının üstünde; ortalama RSI 43, teknik derecesi pozitif 13 hisse	ısı	heat	BIST	2	
 breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100 hisselerinin %50'i 200 günlük ortalamasının üstünde	ısı	heat	NDX	1	

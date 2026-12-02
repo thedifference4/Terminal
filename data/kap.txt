@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-02 22:10 Istanbul
+updated: 2026-12-02 22:42 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-02	AYES	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705728
+2026-12-02	KLYPV	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705727
+2026-12-02	PRKAB	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1705726
 2026-12-02	EKOS	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1705725
 2026-12-02	OYAKC	Özel durum	Yönetici Sorumluluk Sigortası	KAP	https://www.kap.org.tr/tr/Bildirim/1705723
 2026-12-02	OYAKC	Temettü	Olağanüstü Genel Kurul Toplantısı Kar Dağıtım Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1705722
@@ -35,12 +38,10 @@ date	code	type	summary	source	url
 2026-12-02	LXGYO	Geri alım	2 Aralık 2026 Tarihli Pay Geri Alım İşlemleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705657
 2026-12-02	KRSTL	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705656
 2026-12-02	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705655
-2026-12-02	GSDHO	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705653
 2026-12-02	DOAS	Yönetim	Şirketimizce, DGGYO Paylarının Satın Alınmasının İptaline İlişkin Dava Açılması -Güncelleme	KAP	https://www.kap.org.tr/tr/Bildirim/1705652
 2026-12-02	LINK	Yönetim	Bağımsız Denetim Kuruluşu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705650
 2026-12-02	POLHO	Özel durum	Zorunlu Pay Alım Teklifi Sürecine İlişkin SPK Onaylı Zorunlu Pay Alım Teklifi Bilgi Formu	KAP	https://www.kap.org.tr/tr/Bildirim/1705649
 2026-12-02	YKB	Satış	Yapı Kredi Portföy Yönetimi A.Ş. paylarının satışının tamamlanması ve Azimut Portföy Yönetimi ve Yapı Kredi Portföy Yönetimi A.Ş. ile Dağıtım Sözleşmesi imzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1705648
-2026-12-02	AKFIS	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705646
 2026-12-02	SEK	Finansman	TRSSKBKA0017 ISIN kodlu sermaye benzeri borçlanma aracının yirmi sekizinci kupon ödemesi yapılmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705620
 2026-12-02	GARAN	Finansman	Yurtdışı Piyasalara Tahvil İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1705619
 2026-12-02	PSDTC	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705618
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-11-30	PENTA	Özel durum	Logitech Perfomans Ödülü	KAP	https://www.kap.org.tr/tr/Bildirim/1703943
 2026-11-30	SEKUR	Satış	Pay Satış Bilgi Formu Başvurusunun Geri Çekilmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1703942
 2026-11-30	SKY	Sermaye	Kayıtlı Sermaye Tavan Artırımı ve Süre Uzatımı Hakkında SPK ya başvuru yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1703940
-2026-11-30	BRKO	Özel durum	NEVA CAPİTAL HİSSE ALIMI HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1703937
 ```
