@@ -41,7 +41,7 @@ wf "E·EVDS bölümü" makro-evds.yml 0900
 wf "B·BDDK bölümü" makro-bddk.yml 0900
 wf "K·TBB bölümü"  makro-tbb.yml  0900
 # site yayını: son başarılı Pages yayını 30 dk içinde mi (yeni commit gelince önceki yayın "cancelled" olur, bu normal)
-pt=$(gh api "$R/actions/workflows/434012430/runs?status=success&per_page=1" --jq '.workflow_runs[0].updated_at')
+pt=$(gh api "$R/actions/workflows/434012430/runs?per_page=30" --jq '[.workflow_runs[]|select(.conclusion=="success")][0].updated_at')
 pm=$(( (now - $(date -d "$pt" +%s)) / 60 )); st=OK
 [ "$dow" -le 5 ] && [ "$hm" -ge 0930 ] && [ "$hm" -le 2240 ] && [ "$pm" -gt 30 ] && st=ESKİ
 printf '%-4s %-28s son %s\n' "$st" "Site yayını (Pages)" "$(TZ=Europe/Istanbul date -d "$pt" +'%d.%m %H:%M')"
