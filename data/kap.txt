@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-02 20:20 Istanbul
+updated: 2026-12-02 20:40 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-02	ZRGYO	Özel durum	İstanbul Başakşehir Maddi Duran Varlık Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1705721
+2026-12-02	TABGD	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705720
+2026-12-02	VKGYO	Özel durum	Şirketimiz Maddi Duran Varlık Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1705719
+2026-12-02	HLGYO	Birleşme	Başakşehir İlçesinde Bulunan 6 Adet Parselin %25lik Kısmının Satın Alımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705718
+2026-12-02	EKGYO	Özel durum	İş Birliği Protokolü	KAP	https://www.kap.org.tr/tr/Bildirim/1705709
 2026-12-02	OYAKC	Yönetim	Olağanüstü Genel Kurul Toplantısı Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1705708
 2026-12-02	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1705707
 2026-12-02	CASA	Özel durum	Vergi Davasının Şirketimiz Lehine Sonuçlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705706
@@ -34,7 +39,6 @@ date	code	type	summary	source	url
 2026-12-02	YKB	Satış	Yapı Kredi Portföy Yönetimi A.Ş. paylarının satışının tamamlanması ve Azimut Portföy Yönetimi ve Yapı Kredi Portföy Yönetimi A.Ş. ile Dağıtım Sözleşmesi imzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1705648
 2026-12-02	AKFIS	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705646
 2026-12-02	ORGE	Geri alım	Veri güncellemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1705645
-2026-12-02	GLYHO	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705632
 2026-12-02	SEK	Finansman	TRSSKBKA0017 ISIN kodlu sermaye benzeri borçlanma aracının yirmi sekizinci kupon ödemesi yapılmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705620
 2026-12-02	GARAN	Finansman	Yurtdışı Piyasalara Tahvil İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1705619
 2026-12-02	PSDTC	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705618
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-11-30	BRKO	Özel durum	NEVA CAPİTAL HİSSE ALIMI HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1703937
 2026-11-30	GEDIK	Özel durum	Şube Organizasyonel Yapısında Değişiklik	KAP	https://www.kap.org.tr/tr/Bildirim/1703933
 2026-11-30	DMSAS	Finansal	Kredi Derecelendirme Notları Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1703924
-2026-11-30	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+9 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1703922
-2026-11-30	KCHOL	Özel durum	Üst Düzey Yönetici Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1703912
-2026-11-30	BNTAS	Özel durum	Yeniden Değerleme Yaptırılması	KAP	https://www.kap.org.tr/tr/Bildirim/1703904
-2026-11-30	DERHL	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisinin Görevinden Ayrılması	KAP	https://www.kap.org.tr/tr/Bildirim/1703899
 ```
