@@ -27,6 +27,8 @@ jobs:
         run: python3 scripts/evds.py || echo "evds.py failed"
       - name: TEFAS
         run: python3 scripts/tefas.py || echo "tefas.py failed"
+      - name: Fund cards (fd1-fd6)
+        run: python3 scripts/autodata.py fd || echo "fund cards failed"
       - name: Build page
         run: python3 build.py
       - name: Commit and push

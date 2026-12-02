@@ -36,6 +36,8 @@ jobs:
         run: python3 scripts/market.py || echo "market.py failed"
       - name: Agenda headlines and league table
         run: python3 scripts/news.py || echo "news.py failed"
+      - name: Histories, BIST technicals, economic calendar
+        run: python3 scripts/autodata.py hist bist cal || echo "autodata.py failed"
       - name: Build page
         run: python3 build.py
       - name: Commit and push
