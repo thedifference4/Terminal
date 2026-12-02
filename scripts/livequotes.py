@@ -39,6 +39,44 @@ def ticker(market, sym):
     return sym
 
 
+BAND = [  # label, Yahoo ticker, decimals — the scrolling band at the top of the page; items without data are left out
+    ('USD/TRY', 'USDTRY=X', 4), ('EUR/TRY', 'EURTRY=X', 4), ('GBP/TRY', 'GBPTRY=X', 4), ('EUR/USD', 'EURUSD=X', 4), ('DXY', 'DX-Y.NYB', 2),
+    ('Gram altın', 'GRAM', 2), ('Ons altın', 'GC=F', 1), ('Gümüş', 'SI=F', 2), ('Platin', 'PL=F', 1), ('Brent', 'BZ=F', 2),
+    ('BIST 100', 'XU100.IS', 2), ('BIST 30', 'XU030.IS', 2), ('S&P 500', '^GSPC', 2), ('Nasdaq 100', '^NDX', 2), ('DAX', '^GDAXI', 2),
+    ('ABD 10Y', '^TNX', 3), ('Bitcoin', 'BTC-USD', 0),
+    ('THYAO', 'THYAO.IS', 2), ('GARAN', 'GARAN.IS', 2), ('AKBNK', 'AKBNK.IS', 2), ('ASELS', 'ASELS.IS', 2), ('KCHOL', 'KCHOL.IS', 2),
+    ('TUPRS', 'TUPRS.IS', 2), ('BIMAS', 'BIMAS.IS', 2), ('EREGL', 'EREGL.IS', 2), ('YKBNK', 'YKBNK.IS', 2), ('SISE', 'SISE.IS', 2)]
+
+
+def band(last, last_day):
+    """Price and change against the previous session's close, from one batched daily download."""
+    tick = sorted({t for _, t, _ in BAND if t != 'GRAM'} | {'GC=F', 'USDTRY=X'})
+    d = yf.download(tick, period='7d', interval='1d', progress=False, group_by='ticker', threads=True, auto_adjust=False)
+    cur, prev = {}, {}
+    for t in tick:
+        try:
+            s = (d[t]['Close'] if isinstance(d.columns, pd.MultiIndex) else d['Close']).dropna()
+            if len(s) < 2:
+                continue
+            day = last_day.get(t)
+            if t in last and day is not None:  # traded today: today's last 1-minute price against the last close before today
+                before = s[[ix.date() < day for ix in s.index]]
+                if len(before):
+                    cur[t], prev[t] = last[t], float(before.iloc[-1])
+                    continue
+            cur[t], prev[t] = float(s.iloc[-1]), float(s.iloc[-2])  # closed today: the last session's move
+        except Exception:  # noqa: BLE001
+            continue
+    if all(k in cur for k in ('GC=F', 'USDTRY=X')):
+        cur['GRAM'] = cur['GC=F'] * cur['USDTRY=X'] / 31.1035
+        prev['GRAM'] = prev['GC=F'] * prev['USDTRY=X'] / 31.1035
+    rows = []
+    for lab, t, nd in BAND:
+        if t in cur and t in prev and cur[t] and prev[t]:
+            rows.append(f"{lab}\t{cur[t]:.{nd}f}\t{(cur[t] / prev[t] - 1) * 100:.2f}")
+    return '## metadata\nsource: Yahoo Finance (scripts/livequotes.py)\n## data\n```tsv\nlabel\tprice\tchg_pct\n' + '\n'.join(rows) + '\n```\n'
+
+
 def main():
     files, plan, need = {}, {}, set(['USDTRY=X', 'GC=F'])
     for f in FILES:
@@ -60,14 +98,14 @@ def main():
             for r in rows:
                 if r and r[0]:
                     need.add(ticker(market, r[0]))
-    need = sorted(need)
+    need = sorted(need | {t for _, t, _ in BAND if t != 'GRAM'})
     df = yf.download(need, period='1d', interval='1m', progress=False, group_by='ticker', threads=True, auto_adjust=False)
-    last = {}
+    last, last_day = {}, {}
     for t in need:
         try:
             s = (df[t]['Close'] if isinstance(df.columns, pd.MultiIndex) else df['Close']).dropna()
             if len(s):
-                last[t] = float(s.iloc[-1])
+                last[t] = float(s.iloc[-1]); last_day[t] = s.index[-1].date()
         except Exception:  # noqa: BLE001
             pass
     # tickers with no 1-minute bars today (closed markets, some indices): fall back to the daily close
@@ -111,6 +149,11 @@ def main():
                     r[pi] = num(last[t]); changed += 1
         head = re.sub(r'^timestamp: .*$', 'timestamp: ' + dt.datetime.utcnow().isoformat(), head, flags=re.M)
         out[f] = head + '```tsv\n' + '\t'.join(cols) + '\n' + ''.join('\t'.join(r) + '\n' for r in rows) + '```' + tail
+    try:
+        out['band'] = band(last, last_day)
+        open(os.path.join(D, 'band.txt'), 'w', encoding='utf-8').write(out['band'])
+    except Exception as e:  # noqa: BLE001
+        print('band failed:', str(e)[:120])
     stamp = now.strftime('%d.%m.%Y %H:%M')
     json.dump({'updated': stamp, 'updated_iso': now.isoformat(timespec='seconds'), 'files': out}, open(os.path.join(D, 'live.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, separators=(',', ':'))
