@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-02 20:04 Istanbul
+updated: 2026-12-02 20:16 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-02	CASA	Özel durum	Vergi Davasının Şirketimiz Lehine Sonuçlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705706
+2026-12-02	FLAP	Yönetim	Güncel Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1705696
 2026-12-02	FLAP	Sermaye	Bedelsiz Sermaye Artırımı Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1705683
 2026-12-02	EKIM	Geri alım	2 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705681
 2026-12-02	SMRFA	Yönetim	Şirketimize CEO Atanması ve Genel Müdür Değişikliği Hakkında Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1705679
@@ -150,7 +152,6 @@ date	code	type	summary	source	url
 2026-11-30	GSDDE	Yatırım	Yatırımcı İlişkileri Bölümü Yöneticisi ve Kurumsal Yönetim Komitesi Üyesi Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1703978
 2026-11-30	HFP	Özel durum	Özel Durum Açıklaması (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1703977
 2026-11-30	TSK	Sermaye	Kayıtlı Sermaye Tavanı Artırımına İlişkin Yönetim Kurulu Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1703970
-2026-11-30	TSK	Yönetim	Danışma Komitesi Ataması Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1703967
 2026-11-30	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1703955
 2026-11-30	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1703944
 2026-11-30	PENTA	Özel durum	Logitech Perfomans Ödülü	KAP	https://www.kap.org.tr/tr/Bildirim/1703943
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-11-30	KCHOL	Özel durum	Üst Düzey Yönetici Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1703912
 2026-11-30	BNTAS	Özel durum	Yeniden Değerleme Yaptırılması	KAP	https://www.kap.org.tr/tr/Bildirim/1703904
 2026-11-30	DERHL	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisinin Görevinden Ayrılması	KAP	https://www.kap.org.tr/tr/Bildirim/1703899
-2026-11-30	VEYAS	Sermaye	Bağlı Ortaklıklarımızın Sermaye Artırımları	KAP	https://www.kap.org.tr/tr/Bildirim/1703896
 ```
