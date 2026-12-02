@@ -1,8 +1,8 @@
 ## metadata
 market: fund
 symbols: ZBJ
-timestamp: 2026-11-27T06:54:54.168369
-source: borsapy
+timestamp: 2026-12-02T22:07:30
+source: TEFAS (tefas.gov.tr)
 successful_count: 1
 failed_count: 0
 ## fund
@@ -10,48 +10,49 @@ code: ZBJ
 name: ZİRAAT PORTFÖY BAŞAK PARA PİYASASI (TL) FONU
 category: Para Piyasası Fonu
 company: 
-price: 5.7
-total_assets: 48730020932.02
-investor_count: 37666
-daily_return: 0.0545
-weekly_return: 0.55
-return_1m: 2.9786
-return_3m: 9.3555
-return_6m: 20.2305
-return_ytd: 40.6774
-return_1y: 46.0429
-return_3y: 262.5668
-category_rank: 7
+price: 5.723877
+total_assets: 49979464068.4
+investor_count: 37442
+daily_return: 0.0936
+weekly_return: 0.5234
+return_1m: 2.8031
+return_3m: 9.1472
+return_6m: 20.5707
+return_ytd: 41.2679
+return_1y: 45.8699
+return_3y: 261.4531
+return_5y: 
+category_rank: 8
 category_fund_count: 86
-market_share: 3.22
+market_share: 3.36
 isin: TRYZIPO00394
 kap_link: https://www.kap.org.tr/tr/fon-bilgileri/genel/zbj-ziraat-portfoy-basak-para-piyasasi-tl-fonu
 order_cutoff_time: 13:30
 order_open_time: 09:00
-buy_valor_days: 0
-sell_valor_days: 0
+buy_valor_days: 
+sell_valor_days: 
 ## portfolio
-date: 2026-11-27
+date: 2026-12-02
 ### allocation
 ```tsv
 code	label	weight
-vmtl	Mevduat (TL)	41.48
-dt	Devlet Tahvili	19.86
-tr	Ters-Repo	17.66
-tpp	Takasbank Para Piyasası	9.71
-khtl	Katılma Hesabı (TL)	6.43
-ost	Özel Sektör Tahvili	2.38
-vdm	Varlığa Dayalı Menkul Kıymetler	1.45
-fb	Finansman Bonosu	1.02
+vmtl	Mevduat (TL)	40.15
+tr	Ters-Repo	22.31
+dt	Devlet Tahvili	19.38
+tpp	Takasbank Para Piyasası	7.03
+khtl	Katılma Hesabı (TL)	6.3
+ost	Özel Sektör Tahvili	2.34
+vdm	Varlığa Dayalı Menkul Kıymetler	1.43
+fb	Finansman Bonosu	1.08
 ```
 ## recent_prices
 ```tsv
 date	price
-2026-11-27	5.7
-2026-11-26	5.6968
-2026-11-25	5.6941
-2026-11-24	5.6897
-2026-11-23	5.6847
-2026-11-20	5.6685
-2026-11-19	5.6629
+2026-12-02	5.723877
+2026-12-01	5.718524
+2026-11-30	5.711753
+2026-11-27	5.699952
+2026-11-26	5.696849
+2026-11-25	5.694073
+2026-11-24	5.689665
 ```
