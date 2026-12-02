@@ -249,24 +249,18 @@
     const hiA = al.filter((x) => x.lv === 'high'), rest = al.filter((x) => x.lv !== 'high'), mix = [];
     for (let i = 0; i < Math.max(rest.length, st.length); i += 1) { if (st[i]) mix.push(st[i]); if (rest[i]) mix.push(rest[i]); }
     const list = hiA.concat(mix);
-    const hi = hiA.length;
-    const lab = document.createElement('span'); lab.className = 'al-lab'; lab.textContent = al.length ? 'ALERT ' + al.length + (hi ? ' · ' + hi + ' kritik' : '') + (st.length ? ' · ' + st.length + ' başlık' : '') : (st.length ? 'GÜNDEM · ' + st.length : 'ALERT · sakin'); el.appendChild(lab);
-    const view = document.createElement('span'); view.className = 'al-view';
+        const view = document.createElement('span'); view.className = 'al-view';
     const track = document.createElement('span'); track.className = 'al-track';
     let items = list.slice(); const i0 = items.findIndex((x) => keyOf(x) === curKey); if (i0 > 0) items = items.slice(i0).concat(items.slice(0, i0));
     items.forEach((x) => {
       const s = document.createElement(x.url ? 'a' : 'span'); s.className = 'al-it ' + x.lv; s.dataset.key = keyOf(x);
       if (x.url) { s.href = x.url; s.target = '_blank'; s.rel = 'noopener'; }
       else if (x.page && window.TTshow) { s.classList.add('go'); s.title = 'İlgili sekmeyi aç'; s.addEventListener('click', () => window.TTshow(x.page, x.fn || undefined)); }
-      const g = document.createElement('i'); g.className = 'al-src'; g.textContent = x.src;
-      const k = document.createElement('b'); k.textContent = x.k; s.append(g, k, document.createTextNode(' ' + x.t));
+      const k = document.createElement('b'); k.textContent = x.k; s.append(k, document.createTextNode(' ' + x.t));
       if (x.src !== 'haber' && sig(keyOf(x))) { const ag = document.createElement('i'); ag.className = 'al-ag'; ag.textContent = ' (Kaan Haber Ajansı)'; s.appendChild(ag); }
       track.appendChild(s); });
     if (!list.length) { const s = document.createElement('span'); s.className = 'mu'; s.textContent = 'eşik aşan hareket yok · kur ±%' + TH.usd + ', BIST ±%' + TH.xu + ', TLREF ±' + TH.tlref_bp + 'bp, rezerv ±$' + TH.res_bn + 'mr/hafta, yabancı akış, boğaz trafiği, canlı fiyatlar, KAP, haberler'; track.appendChild(s); }
     view.appendChild(track); el.appendChild(view);
-    if ('Notification' in window) { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'al-bell'; bt.textContent = notifyOn() ? '🔔 bildirim açık' : '🔕 bildirim'; bt.title = 'Sayfa açıkken yeni HIGH/MED uyarıları masaüstü bildirimi olarak gönderir';
-      bt.addEventListener('click', async () => { const on = !notifyOn(); if (on && Notification.permission !== 'granted') { const p = await Notification.requestPermission(); if (p !== 'granted') return; } try { localStorage.setItem('tl-notify', on ? '1' : '0'); } catch (e) { /* ignore */ } window.TTredraw('al-strip'); });
-      el.appendChild(bt); }
     curKey = items.length ? keyOf(items[0]) : '';
     runTicker(view, track);
     notify(al);

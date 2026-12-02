@@ -204,10 +204,10 @@ ul.soon li::marker { color: var(--am); }
 .bs-form label { display:flex; flex-direction:column; font-size:10px; color:#8a8a8a; gap:2px; }
 .bs-form input, .bs-form select { background:#111; color:#ffa028; border:1px solid #333; padding:3px 5px; font:inherit; font-size:12px; }
 #ar-stat { margin-left: 8px; font-size: 10px; }
-.band { overflow: hidden; white-space: nowrap; border-bottom: 1px solid #222; background: #050505; height: 24px; line-height: 24px; font-size: 12px; }
+.band { overflow: hidden; white-space: nowrap; border: 1px solid var(--ln); background: #050505; height: 36px; line-height: 36px; font-size: 14px; }
 .band-track { display: inline-block; animation: bandmove 120s linear infinite; }
 .band:hover .band-track { animation-play-state: paused; }
-.band .bi { margin-right: 26px; } .band .bi b { color: #ffa028; font-weight: 600; } .band .bi .p { color: #e8e8e8; }
+.band .bi { margin-right: 34px; } .band .bi b { color: #ffa028; font-weight: 600; } .band .bi .p { color: #e8e8e8; }
 @keyframes bandmove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .band-track { animation: none; } }
 </style>
@@ -220,7 +220,6 @@ ul.soon li::marker { color: var(--am); }
     <span class="clk">ISTANBUL <span data-draw="saat">—</span><span class="csep">│</span>JERUSALEM <span data-draw="saat-jer">—</span></span>
   </header>
 
-  <div class="tape" aria-label="Price ticker"><div class="tape-in" data-draw="tape"></div></div>
   <div class="band" aria-label="Fiyat bandı (günlük değişim)" hidden><div data-draw="band"></div></div>
 
   <nav class="tabs" role="tablist">

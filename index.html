@@ -211,10 +211,10 @@ ul.soon li::marker { color: var(--am); }
 .bs-form label { display:flex; flex-direction:column; font-size:10px; color:#8a8a8a; gap:2px; }
 .bs-form input, .bs-form select { background:#111; color:#ffa028; border:1px solid #333; padding:3px 5px; font:inherit; font-size:12px; }
 #ar-stat { margin-left: 8px; font-size: 10px; }
-.band { overflow: hidden; white-space: nowrap; border-bottom: 1px solid #222; background: #050505; height: 24px; line-height: 24px; font-size: 12px; }
+.band { overflow: hidden; white-space: nowrap; border: 1px solid var(--ln); background: #050505; height: 36px; line-height: 36px; font-size: 14px; }
 .band-track { display: inline-block; animation: bandmove 120s linear infinite; }
 .band:hover .band-track { animation-play-state: paused; }
-.band .bi { margin-right: 26px; } .band .bi b { color: #ffa028; font-weight: 600; } .band .bi .p { color: #e8e8e8; }
+.band .bi { margin-right: 34px; } .band .bi b { color: #ffa028; font-weight: 600; } .band .bi .p { color: #e8e8e8; }
 @keyframes bandmove { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .band-track { animation: none; } }
 </style>
@@ -292,7 +292,6 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 02-12-2026\n\n| Tarih | TP_BISTTLRE
     <span class="clk">ISTANBUL <span data-draw="saat">—</span><span class="csep">│</span>JERUSALEM <span data-draw="saat-jer">—</span></span>
   </header>
 
-  <div class="tape" aria-label="Price ticker"><div class="tape-in" data-draw="tape"></div></div>
   <div class="band" aria-label="Fiyat bandı (günlük değişim)" hidden><div data-draw="band"></div></div>
 
   <nav class="tabs" role="tablist">
@@ -5425,24 +5424,18 @@ window.FI = (function () {
     const hiA = al.filter((x) => x.lv === 'high'), rest = al.filter((x) => x.lv !== 'high'), mix = [];
     for (let i = 0; i < Math.max(rest.length, st.length); i += 1) { if (st[i]) mix.push(st[i]); if (rest[i]) mix.push(rest[i]); }
     const list = hiA.concat(mix);
-    const hi = hiA.length;
-    const lab = document.createElement('span'); lab.className = 'al-lab'; lab.textContent = al.length ? 'ALERT ' + al.length + (hi ? ' · ' + hi + ' kritik' : '') + (st.length ? ' · ' + st.length + ' başlık' : '') : (st.length ? 'GÜNDEM · ' + st.length : 'ALERT · sakin'); el.appendChild(lab);
-    const view = document.createElement('span'); view.className = 'al-view';
+        const view = document.createElement('span'); view.className = 'al-view';
     const track = document.createElement('span'); track.className = 'al-track';
     let items = list.slice(); const i0 = items.findIndex((x) => keyOf(x) === curKey); if (i0 > 0) items = items.slice(i0).concat(items.slice(0, i0));
     items.forEach((x) => {
       const s = document.createElement(x.url ? 'a' : 'span'); s.className = 'al-it ' + x.lv; s.dataset.key = keyOf(x);
       if (x.url) { s.href = x.url; s.target = '_blank'; s.rel = 'noopener'; }
       else if (x.page && window.TTshow) { s.classList.add('go'); s.title = 'İlgili sekmeyi aç'; s.addEventListener('click', () => window.TTshow(x.page, x.fn || undefined)); }
-      const g = document.createElement('i'); g.className = 'al-src'; g.textContent = x.src;
-      const k = document.createElement('b'); k.textContent = x.k; s.append(g, k, document.createTextNode(' ' + x.t));
+      const k = document.createElement('b'); k.textContent = x.k; s.append(k, document.createTextNode(' ' + x.t));
       if (x.src !== 'haber' && sig(keyOf(x))) { const ag = document.createElement('i'); ag.className = 'al-ag'; ag.textContent = ' (Kaan Haber Ajansı)'; s.appendChild(ag); }
       track.appendChild(s); });
     if (!list.length) { const s = document.createElement('span'); s.className = 'mu'; s.textContent = 'eşik aşan hareket yok · kur ±%' + TH.usd + ', BIST ±%' + TH.xu + ', TLREF ±' + TH.tlref_bp + 'bp, rezerv ±$' + TH.res_bn + 'mr/hafta, yabancı akış, boğaz trafiği, canlı fiyatlar, KAP, haberler'; track.appendChild(s); }
     view.appendChild(track); el.appendChild(view);
-    if ('Notification' in window) { const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'al-bell'; bt.textContent = notifyOn() ? '🔔 bildirim açık' : '🔕 bildirim'; bt.title = 'Sayfa açıkken yeni HIGH/MED uyarıları masaüstü bildirimi olarak gönderir';
-      bt.addEventListener('click', async () => { const on = !notifyOn(); if (on && Notification.permission !== 'granted') { const p = await Notification.requestPermission(); if (p !== 'granted') return; } try { localStorage.setItem('tl-notify', on ? '1' : '0'); } catch (e) { /* ignore */ } window.TTredraw('al-strip'); });
-      el.appendChild(bt); }
     curKey = items.length ? keyOf(items[0]) : '';
     runTicker(view, track);
     notify(al);
