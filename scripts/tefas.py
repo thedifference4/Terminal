@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TEFAS fund files straight from tefas.gov.tr (the JSON services behind its comparison and history pages).
+"""TEFAS fund files straight from tefas.gov.tr (the 2026 /api/funds JSON services; the old /api/DB ones return 404 since 2 Dec 2026).
 
 Runs on GitHub Actions (daily.yml). Two calls per fund type (YAT = investment funds, EMK = pension funds):
   POST /api/DB/BindComparisonFundReturns  -> every fund's category and 1M/3M/6M/YTD/1Y/3Y/5Y returns
@@ -28,24 +28,41 @@ S.headers.update({'User-Agent': UA, 'Origin': BASE, 'Referer': BASE + '/FonKarsi
 TZ = dt.timezone(dt.timedelta(hours=3))
 
 
-def post(path, data):
+API = BASE + '/api/funds/'
+J = requests.Session()
+J.headers.update({'User-Agent': UA, 'Content-Type': 'application/json', 'Accept': 'application/json', 'Origin': BASE, 'Referer': BASE + '/'})
+CALLS = [0]
+
+
+def api(ep, body, tries=4):
+    """POST to the 2026 TEFAS JSON API (/api/funds/*); returns resultList."""
     last = None
-    for i in range(4):
+    for i in range(tries):
         try:
-            if i == 0:
-                S.get(BASE + '/FonKarsilastirma.aspx', timeout=30)  # session cookie
-            r = S.post(BASE + path, data=data, timeout=60)
+            CALLS[0] += 1
+            r = J.post(API + ep, json=body, timeout=60)
+            if r.status_code == 429:  # burst block, clears in ~45 s
+                last = '429'
+                print(f'  {ep}: 429, waiting', file=sys.stderr)
+                time.sleep(50)
+                continue
             r.raise_for_status()
             j = r.json()
-            return j.get('data', j) if isinstance(j, dict) else j
+            if isinstance(j, dict):
+                if j.get('errorMessage'):
+                    raise RuntimeError(j['errorMessage'])
+                return j.get('resultList') or []
+            return j or []
         except Exception as e:  # noqa: BLE001
             last = e
-            print(f'  {path}: {e}', file=sys.stderr)
-            time.sleep(3 * (i + 1))
+            print(f'  {ep} {body.get("fonKodu", body.get("fonTipi", ""))}: {e}', file=sys.stderr)
+            time.sleep(2 * (i + 1))
     raise RuntimeError(last)
 
 
 def f(v):
+    if isinstance(v, str):
+        v = v.replace('.', '').replace(',', '.') if ',' in v else v
     try:
         x = float(v)
         return x if math.isfinite(x) else None
@@ -54,46 +71,59 @@ def f(v):
 
 
 def returns(kind):
-    rows = post('/api/DB/BindComparisonFundReturns', {'calismatipi': '2', 'fontip': kind, 'sfontur': '', 'kurucukod': '', 'fongrup': '', 'bastarih': 'Başlangıç',
-                                                      'bittarih': 'Bitiş', 'fonturkod': '', 'fonunvantip': '', 'strperiod': '1,1,1,1,1,1,1', 'islemdurum': '1'})
+    rows = api('fonGetiriBazliBilgiGetir', {'fonTipi': kind, 'dil': 'TR', 'calismaTipi': 2, 'donemGetiri1a': '1', 'donemGetiri3a': '1', 'donemGetiri6a': '1',
+                                           'donemGetiriyb': '1', 'donemGetiri1y': '1', 'donemGetiri3y': '1', 'donemGetiri5y': '1'})
     if rows:
         print(f'{kind} returns keys:', sorted(rows[0].keys()), file=sys.stderr)
     out = {}
-    for r in rows or []:
-        c = (r.get('FONKODU') or '').strip()
+    for r in rows:
+        c = (r.get('fonKodu') or '').strip()
         if not c:
             continue
-        out[c] = {'code': c, 'name': (r.get('FONUNVAN') or '').strip(), 'category': (r.get('FONTURACIKLAMA') or r.get('FONTUR') or '').strip(),
-                  'return_1m': f(r.get('GETIRI1A')), 'return_3m': f(r.get('GETIRI3A')), 'return_6m': f(r.get('GETIRI6A')), 'return_ytd': f(r.get('GETIRIYB')),
-                  'return_1y': f(r.get('GETIRI1Y')), 'return_3y': f(r.get('GETIRI3Y')), 'return_5y': f(r.get('GETIRI5Y'))}
+        out[c] = {'code': c, 'name': (r.get('fonUnvan') or '').strip(), 'category': (r.get('fonTurAciklama') or '').strip(),
+                  'return_1m': f(r.get('getiri1a')), 'return_3m': f(r.get('getiri3a')), 'return_6m': f(r.get('getiri6a')), 'return_ytd': f(r.get('getiriyb')),
+                  'return_1y': f(r.get('getiri1y')), 'return_3y': f(r.get('getiri3y')), 'return_5y': f(r.get('getiri5y'))}
     return out
 
 
-def history(kind, today):
-    frm = (today - dt.timedelta(days=12)).strftime('%d.%m.%Y')
-    rows = post('/api/DB/BindHistoryInfo', {'fontip': kind, 'sfontur': '', 'fonkod': '', 'fongrup': '', 'bastarih': frm, 'bittarih': today.strftime('%d.%m.%Y'),
-                                            'fonturkod': '', 'fonunvantip': '', 'kurucukod': ''})
-    if rows:
-        print(f'{kind} history keys:', sorted(rows[0].keys()), file=sys.stderr)
-    h = {}
-    for r in rows or []:
-        c = (r.get('FONKODU') or '').strip()
-        t = r.get('TARIH')
-        try:
-            t = int(t)
-        except (TypeError, ValueError):
-            continue
-        h.setdefault(c, []).append((t, f(r.get('FIYAT')), f(r.get('PORTFOYBUYUKLUK')), f(r.get('KISISAYISI'))))
+SHOWN = [False]
+
+
+def detail(code):
+    """Price, daily return, size and investors (fonBilgiGetir) + weekly return from the 1-month price history (fonFiyatBilgiGetir)."""
     out = {}
-    for c, v in h.items():
-        v = sorted(x for x in v if x[1])
-        if not v:
-            continue
-        last = v[-1]
-        prev = v[-2] if len(v) > 1 else None
-        wk = [x for x in v if x[0] <= last[0] - 6.5 * 864e5]
-        out[c] = {'price': last[1], 'fund_size': last[2], 'investor_count': last[3], 'asof': dt.datetime.fromtimestamp(last[0] / 1000, TZ).date().isoformat(),
-                  'daily_return': (last[1] / prev[1] - 1) * 100 if prev else None, 'weekly_return': (last[1] / wk[-1][1] - 1) * 100 if wk else None}
+    try:
+        info = api('fonBilgiGetir', {'fonKodu': code})
+        if info:
+            i = info[0]
+            if not SHOWN[0]:
+                print('fonBilgiGetir keys:', sorted(i.keys()), file=sys.stderr)
+                SHOWN[0] = True
+            out.update({'price': f(i.get('sonFiyat')), 'fund_size': f(i.get('portBuyukluk')), 'investor_count': f(i.get('yatirimciSayi')),
+                        'daily_return': f(i.get('gunlukGetiri'))})
+            if i.get('haftalikGetiri') is not None:
+                out['weekly_return'] = f(i.get('haftalikGetiri'))
+    except Exception as e:  # noqa: BLE001
+        print(f'{code} info: {e}', file=sys.stderr)
+    time.sleep(0.25)
+    if 'weekly_return' not in out:
+        try:
+            rows = api('fonFiyatBilgiGetir', {'fonKodu': code, 'dil': 'TR', 'periyod': 1})
+            v = sorted((str(r.get('tarih'))[:10], f(r.get('fiyat'))) for r in rows if r.get('tarih') and f(r.get('fiyat')))
+            if v:
+                last = v[-1]
+                d0 = dt.date.fromisoformat(last[0])
+                wk = [x for x in v if dt.date.fromisoformat(x[0]) <= d0 - dt.timedelta(days=7)]
+                out['asof'] = last[0]
+                out.setdefault('price', last[1])
+                if out.get('price') is None:
+                    out['price'] = last[1]
+                if out.get('daily_return') is None and len(v) > 1:
+                    out['daily_return'] = (last[1] / v[-2][1] - 1) * 100
+                out['weekly_return'] = (last[1] / wk[-1][1] - 1) * 100 if wk else None
+        except Exception as e:  # noqa: BLE001
+            print(f'{code} history: {e}', file=sys.stderr)
+        time.sleep(0.25)
     return out
 
 
@@ -141,17 +171,37 @@ def main():
     for kind in ('YAT', 'EMK'):
         try:
             r = returns(kind)
-            h = history(kind, now.date())
         except Exception as e:  # noqa: BLE001
             print(f'{kind} failed: {e}', file=sys.stderr)
             continue
         for c, x in r.items():
-            x.update(h.get(c, {}))
             x['kind'] = kind
             funds[c] = x
-        print(f'{kind}: {len(r)} funds with returns, {len(h)} with history')
+        print(f'{kind}: {len(r)} funds with returns')
     if len(funds) < 300:
         sys.exit('too few funds; files kept')
+    # per-fund details only for the funds that can appear in a file
+    want = set()
+    for name in ('fq1', 'fq2', 'fq3'):
+        try:
+            want |= {s.strip() for s in read(name)[0].get('symbols', '').split(',') if s.strip()}
+        except Exception:  # noqa: BLE001
+            pass
+    for name, cat in list(CATS.items()) + [('fc_bes', None)]:
+        try:
+            n = read(name)[2]
+        except Exception:  # noqa: BLE001
+            n = 12
+        key = 'return_1m' if name in ('fmm', 'fdebt') else 'return_1y'
+        kind = 'EMK' if cat is None else 'YAT'
+        pool = [x for x in funds.values() if x['kind'] == kind and (cat is None or cat.lower() in x['category'].lower()) and x.get(key) is not None]
+        pool.sort(key=lambda x: x[key], reverse=True)
+        want |= {x['code'] for x in pool[:max(n, 12) + 8]}
+    want &= set(funds)
+    t0 = time.time()
+    for c in sorted(want):
+        funds[c].update(detail(c))
+    print(f'details: {len(want)} funds, {CALLS[0]} calls, {time.time() - t0:.0f}s')
     # fq*: fixed symbol lists
     for name in ('fq1', 'fq2', 'fq3'):
         try:
