@@ -205,7 +205,6 @@ ul.soon li::marker { color: var(--am); }
 .bs-form { display:grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap:6px 10px; }
 .bs-form label { display:flex; flex-direction:column; font-size:10px; color:#8a8a8a; gap:2px; }
 .bs-form input, .bs-form select { background:#111; color:#ffa028; border:1px solid #333; padding:3px 5px; font:inherit; font-size:12px; }
-.tv-live { height: 46px; overflow: hidden; border-bottom: 1px solid #222; }
 #ar-stat { margin-left: 8px; font-size: 10px; }
 </style>
 <script>// https://d3js.org v7.9.2 Copyright 2010-2026 Mike Bostock
@@ -262,6 +261,8 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 02-12-2026\n\n| Tarih | TP_BISTTLRE
     }));
   }
   window.TTrun = run;
+  // live updates: replace raw file texts, forget every parsed / calculated result, redraw
+  window.TTupdate = (files) => { Object.keys(files || {}).forEach((k) => { RAW[k] = files[k]; }); Object.keys(cache).forEach((k) => { delete cache[k]; }); run(); };
   document.addEventListener('DOMContentLoaded', () => {
     run();
     let w = window.innerWidth, t;
@@ -281,7 +282,6 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 02-12-2026\n\n| Tarih | TP_BISTTLRE
   </header>
 
   <div class="tape" aria-label="Price ticker"><div class="tape-in" data-draw="tape"></div></div>
-  <div class="tv-live" aria-label="Canlı kurlar ve kıymetli madenler (TradingView)"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>{"symbols":[{"proName":"FX_IDC:USDTRY","title":"USD/TRY"},{"proName":"FX_IDC:EURTRY","title":"EUR/TRY"},{"proName":"FX:EURUSD","title":"EUR/USD"},{"proName":"OANDA:XAUUSD","title":"Altın ons"},{"proName":"FX_IDC:XAUTRYG","title":"Gram altın"},{"proName":"OANDA:XAGUSD","title":"Gümüş"},{"proName":"OANDA:XPTUSD","title":"Platin"},{"proName":"OANDA:XPDUSD","title":"Paladyum"},{"proName":"TVC:DXY","title":"DXY"}],"showSymbolLogo":false,"isTransparent":true,"displayMode":"compact","colorTheme":"dark","locale":"tr"}</script></div></div>
 
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="piyasa"><span class="k">0</span>MARKETS</button>
@@ -6024,6 +6024,31 @@ window.FI = (function () {
   }
   setInterval(check, EVERY); setInterval(() => { if (pending && !busy()) location.reload(); }, 15e3);
   document.addEventListener('visibilitychange', check); setTimeout(check, 3000);
+})();
+</script>
+<script>// Live prices: every 60 s (while the tab is visible) ask GitHub for data/live.json on the `live` branch, which
+// scripts/livequotes.py rewrites every ~5 minutes. When it is newer, the quote files are swapped in and every panel redraws
+// in place (no page reload). Conditional requests (ETag) keep this well inside GitHub's anonymous API limit.
+(function () {
+  if (location.protocol === 'file:') return;
+  const URL = 'https://api.github.com/repos/thedifference4/Terminal/contents/data/live.json?ref=live';
+  let etag = '', seen = '';
+  const stat = () => document.getElementById('ar-stat');
+  async function poll() {
+    if (document.visibilityState !== 'visible') return;
+    try {
+      const h = { Accept: 'application/vnd.github.raw+json' }; if (etag) h['If-None-Match'] = etag;
+      const r = await fetch(URL, { headers: h, cache: 'no-store' });
+      if (r.status === 304 || !r.ok) return;
+      etag = r.headers.get('etag') || '';
+      const j = await r.json();
+      if (!j || !j.files || j.updated_iso === seen) return;
+      seen = j.updated_iso;
+      window.TTupdate(j.files);
+      const s = stat(); if (s) s.textContent = '⚡ fiyatlar ' + j.updated.slice(-5);
+    } catch (e) { /* offline or rate-limited: try again next minute */ }
+  }
+  setInterval(poll, 60e3); document.addEventListener('visibilitychange', poll); setTimeout(poll, 2000);
 })();
 </script>
 <script>// N › KAPS: company-level KAP disclosures straight from KAP's own JSON API (data/kap_api.txt, data/kap_cal.txt; scripts/kap.py on GitHub Actions, hourly on weekdays).

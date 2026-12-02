@@ -47,6 +47,8 @@
     }));
   }
   window.TTrun = run;
+  // live updates: replace raw file texts, forget every parsed / calculated result, redraw
+  window.TTupdate = (files) => { Object.keys(files || {}).forEach((k) => { RAW[k] = files[k]; }); Object.keys(cache).forEach((k) => { delete cache[k]; }); run(); };
   document.addEventListener('DOMContentLoaded', () => {
     run();
     let w = window.innerWidth, t;

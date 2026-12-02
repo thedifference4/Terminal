@@ -25,7 +25,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: heatmap
+  group: heatmap-${{ github.event.inputs.mode || 'sched' }}
   cancel-in-progress: false
 jobs:
   build:
@@ -63,6 +63,20 @@ jobs:
             fi
           fi
           echo "Istanbul $t -> '$m'"; echo "m=$m" >> "$GITHUB_OUTPUT"
+      - name: Live prices (start of run)
+        if: steps.pick.outputs.q == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "LIVE_T0=$(date +%s)" >> "$GITHUB_ENV"
+          push_live() {
+            rm -rf /tmp/live && mkdir -p /tmp/live/data && cp data/live.json /tmp/live/data/ && cd /tmp/live
+            git init -q && git config user.name "live-bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/live.json && git commit -q -m "live prices $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+            git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:live && echo "live branch updated"
+            cd "$GITHUB_WORKSPACE"
+          }
+          python3 scripts/livequotes.py && push_live || echo "live prices failed"
       - name: Compute heatmap
         if: steps.pick.outputs.m != '' && steps.pick.outputs.m != ' '
         run: python3 scripts/heatmap.py ${{ steps.pick.outputs.m }}
@@ -92,3 +106,20 @@ jobs:
             sleep 10
           done
           exit 1
+      - name: Live prices every 5 minutes until the next run
+        if: always() && steps.pick.outputs.q == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          push_live() {
+            rm -rf /tmp/live && mkdir -p /tmp/live/data && cp data/live.json /tmp/live/data/ && cd /tmp/live
+            git init -q && git config user.name "live-bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/live.json && git commit -q -m "live prices $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+            git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:live && echo "live branch updated"
+            cd "$GITHUB_WORKSPACE"
+          }
+          for k in 1 2; do
+            target=$((LIVE_T0 + 300 * k)); now=$(date +%s)
+            if [ "$target" -gt "$now" ]; then sleep $((target - now)); fi
+            python3 scripts/livequotes.py && push_live || echo "live prices failed"
+          done
