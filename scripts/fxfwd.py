@@ -120,11 +120,79 @@ def tlref():
     return last
 
 
+def _md_last(name, col):
+    p = DATA / f'{name}.txt'
+    if not p.exists():
+        return None
+    head, val = None, None
+    for line in p.read_text(encoding='utf-8').split('\n'):
+        c = [x.strip() for x in line.strip().strip('|').split('|')]
+        if c and c[0] == 'Tarih':
+            head = c
+            continue
+        if head and col in head and len(c) == len(head):
+            try:
+                val = float(c[head.index(col)])
+            except ValueError:
+                pass
+    return val
+
+
+def policy_rate():
+    """CBRT one-week repo rate (EVDS BISPOLFAIZ_TUR, latest month)."""
+    return _md_last('polrates1', 'TP_BISPOLFAIZ_TUR')
+
+
+def funding_cost():
+    """CBRT weighted average funding cost (EVDS APIFON4, latest day)."""
+    return _md_last('rates', 'TP_APIFON4')
+
+
+BASIS_DEFAULT = 0.0  # assumption: in normal funding the VİOP-implied TL yield tracks TLREF; replaced by a measured median once enough normal days are logged
+
+
+def implied_basis(pol):
+    """Basis between the front VİOP-implied TL yield and TLREF, measured on days when TLREF sat at the policy rate
+    (|TLREF − policy| ≤ 30 bp, no corridor tightening). Fitting it freely together with the path is not identified:
+    it soaked up the 300 bp corridor tightening of late Nov 2026 and pushed the whole path up."""
+    tl = {}
+    p = DATA / 'rates.txt'
+    if p.exists():
+        for line in p.read_text(encoding='utf-8').split('\n'):
+            c = [x.strip() for x in line.strip().strip('|').split('|')]
+            if len(c) > 1 and re.match(r'\d{2}-\d{2}-\d{4}', c[0]) and c[1]:
+                try:
+                    d, m, y = c[0].split('-')
+                    tl[f'{y}-{m}-{d}'] = float(c[1])
+                except ValueError:
+                    pass
+    diffs = []
+    hp = DATA / 'fx_fwd_hist.txt'
+    if hp.exists() and pol is not None:
+        t = hp.read_text(encoding='utf-8')
+        if '```tsv' in t:
+            body = t.split('```tsv', 1)[1].split('```', 1)[0].strip().split('\n')
+            cols = body[0].split('\t')
+            for ln in body[1:]:
+                r = dict(zip(cols, ln.split('\t')))
+                try:
+                    y1 = float(r.get('y1') or 'nan')
+                except ValueError:
+                    continue
+                d = r.get('date')
+                if d in tl and math.isfinite(y1) and abs(tl[d] - pol) <= 0.3:
+                    diffs.append(y1 - tl[d])
+    if len(diffs) >= 5:
+        diffs.sort()
+        return diffs[len(diffs) // 2], f'{len(diffs)} normal fonlama gününün medyanı'
+    return BASIS_DEFAULT, 'varsayılan 0 (TLREF politika faizindeyken ön vade ima getiri ≈ TLREF)'
+
+
 MIN_VOL_TL = 2e7  # min daily TL volume for a contract to enter the path fit
 RIDGE = 0.5  # penalty weight on squared rate changes (percentage points)
 
 
-def fit_path(today, usd_rows, l0):
+def fit_path(today, usd_rows, l0, basis=None):
     """Piecewise-constant overnight-rate path L0 (today) → L1 (after meeting 1) → … plus a constant basis b, fitted by
     least squares to the forward-forward TRY yields between consecutive USD/TRY expiries:
         fwd_i = Σ_k (share of period i spent at level L_k) · L_k + b.  L0 = latest TLREF (known)."""
@@ -162,10 +230,13 @@ def fit_path(today, usd_rows, l0):
         obs.append((w, float(r['fwd_fwd']), r['code'], max(1.0, math.log10(vol + 10) - 4)))
         start = e
     n_unk = 1 + len(mts)  # b, L1..Ln
-    if len(obs) < n_unk:
+    if len(obs) < n_unk - (basis is not None):
         return None
     A = np.array([[1.0] + o[0][1:] for o in obs])
     y = np.array([o[1] - o[0][0] * l0 for o in obs])
+    if basis is not None:  # fixed basis: move it to the left-hand side and drop its column
+        y = y - basis
+        A[:, 0] = 0.0
     W = np.sqrt(np.array([o[3] for o in obs]))
     # ridge on the per-meeting rate changes: with few, noisy (illiquid) forward-forward points the unregularised fit
     # is almost exactly identified and produces absurd −600 bp steps; the penalty prefers smooth, small moves
@@ -182,7 +253,7 @@ def fit_path(today, usd_rows, l0):
     y_aug = np.concatenate([y * W, lam * rhs])
     x, *_ = np.linalg.lstsq(A_aug, y_aug, rcond=None)
     resid = y - A @ x
-    b, L = float(x[0]), [float(v) for v in x[1:]]
+    b, L = (float(x[0]) if basis is None else basis), [float(v) for v in x[1:]]
     out, prev = [], l0
     for m, lv in zip(mts, L):
         out.append({'meeting': m.isoformat(), 'rate_after': lv, 'change_bp': (lv - prev) * 100, 'cum_bp': (lv - l0) * 100})
@@ -257,14 +328,27 @@ def main():
     (DATA / 'fx_fwd.txt').write_text('\n'.join(out) + '\n', encoding='utf-8')
     print(f'fx_fwd: {len(rows)} contracts, spot {spot["USDTRY"]:.4f}')
     tl = tlref()
-    path = fit_path(today, [r for r in rows if r['pair'] == 'USDTRY'], tl[1]) if tl else None
+    pol = policy_rate()
+    usd_rows = [r for r in rows if r['pair'] == 'USDTRY']
+    basis, basis_src = implied_basis(pol)
+    path = fit_path(today, usd_rows, tl[1], basis=basis) if tl else None
+    free = fit_path(today, usd_rows, tl[1]) if tl else None  # old method (basis fitted freely), kept for reference
     if path:
+        aofm = funding_cost()
         pm = ['## metadata', 'source: VİOP USD/TRY ima TL getirileri (forward-forward) + TLREF, scripts/fxfwd.py en küçük kareler', f'updated: {meta["updated"]}',
-              f'tlref: {r4(tl[1])}', f'tlref_date: {tl[0]}', f'basis: {r4(path["basis"])}', f'rmse_bp: {r4(path["rmse_bp"])}', f'n_obs: {path["n_obs"]}',
-              '## data', '```tsv', 'meeting\trate_after\tchange_bp\tcum_bp'] + \
-             [f'{m["meeting"]}\t{r4(m["rate_after"])}\t{r4(m["change_bp"])}\t{r4(m["cum_bp"])}' for m in path['meetings']] + ['```']
+              f'tlref: {r4(tl[1])}', f'tlref_date: {tl[0]}', f'policy: {r4(pol)}', f'aofm: {r4(aofm)}', f'basis: {r4(path["basis"])}', f'basis_src: {basis_src}',
+              f'rmse_bp: {r4(path["rmse_bp"])}', f'n_obs: {path["n_obs"]}', f'free_basis: {r4(free["basis"]) if free else ""}',
+              f'free_first: {r4(free["meetings"][0]["rate_after"]) if free else ""}',
+              '## data', '```tsv', 'meeting\trate_after\tchange_bp\tcum_bp\tvs_policy_bp\tpolicy_step_bp']
+        prev = pol
+        for m in path['meetings']:
+            # reading: after each meeting the CBRT funds at the policy rate again, so the implied effective rate = implied policy rate
+            step = (m['rate_after'] - prev) * 100 if pol is not None else ''
+            pm.append(f'{m["meeting"]}\t{r4(m["rate_after"])}\t{r4(m["change_bp"])}\t{r4(m["cum_bp"])}\t{r4((m["rate_after"] - pol) * 100) if pol is not None else ""}\t{r4(step) if step != "" else ""}')
+            prev = m['rate_after']
+        pm.append('```')
         (DATA / 'fx_path.txt').write_text('\n'.join(pm) + '\n', encoding='utf-8')
-        print('fx_path:', [(m['meeting'], round(m['rate_after'], 2)) for m in path['meetings']], 'basis', round(path['basis'], 2), 'rmse bp', round(path['rmse_bp'], 1))
+        print('fx_path:', [(m['meeting'], round(m['rate_after'], 2)) for m in path['meetings']], 'basis', round(path['basis'], 2), basis_src, 'rmse bp', round(path['rmse_bp'], 1))
     # history: one row per day (front three USD/TRY contracts)
     us = [r for r in rows if r['pair'] == 'USDTRY'][:3]
     hp = DATA / 'fx_fwd_hist.txt'

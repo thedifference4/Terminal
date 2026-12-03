@@ -39,8 +39,9 @@
   kv('fp-k-dep-c', () => { const r = usd().find((x) => x.days >= 330) || usd().slice(-1)[0]; return r ? 'ima yıllık TL değer kaybı · ' + lab(r) + ' vadesi ' + N(r.price, 2) : null; });
   kv('fp-k-y', () => { const r = usd()[0]; return r && isN(r.implied_try_yield) ? '%' + N(r.implied_try_yield, 1) : null; });
   kv('fp-k-y-c', () => { const t = meta('fx_path', 'tlref'); const r = usd()[0]; return r ? 'ön vade ima TL getirisi · TLREF %' + N(t, 2) + (isN(t) ? ' (fark ' + BP((r.implied_try_yield - t) * 100) + ')' : '') : null; });
-  kv('fp-k-ppk', () => { const m = rows('fx_path')[0]; return m ? BP(m.change_bp) : null; });
-  kv('fp-k-ppk-c', () => { const m = rows('fx_path')[0]; if (!m) return null; const pr = probs(m.change_bp, st.step); return dtx(m.meeting) + ' PPK · ' + pr.map((x) => '%' + N(x.p * 100, 0) + ' ' + x.lab).join(' / '); });
+  const stepOf = (m) => isN(m.policy_step_bp) ? m.policy_step_bp : m.change_bp;
+  kv('fp-k-ppk', () => { const m = rows('fx_path')[0]; return m ? BP(stepOf(m)) : null; });
+  kv('fp-k-ppk-c', () => { const m = rows('fx_path')[0]; if (!m) return null; const pr = probs(stepOf(m), st.step); return dtx(m.meeting) + ' PPK · politika faizine göre · ' + pr.map((x) => '%' + N(x.p * 100, 0) + ' ' + x.lab).join(' / '); });
   kv('fp-k-vol', () => { const s = sigma(); return isN(s) ? '%' + N(s, 1) : null; });
   kv('fp-k-vol-c', () => { const j = meta('fx_fwd', 'jump_days_pct'); return 'yıllık oynaklık (' + (VOLS.find((v) => v[0] === st.vol) || [0, ''])[1] + ') · 1Y gerçekleşen %' + N(meta('fx_fwd', 'vol1y'), 1) + (isN(j) ? ' · |günlük| > %2 olan gün oranı %' + N(j, 1) : ''); });
 
@@ -88,18 +89,24 @@
     lbl('Adım:'); [50, 100, 150, 250].forEach((s) => btn(s + ' bp', 'step', s));
   });
   dash.draw('fp-ppk', (tb) => {
-    tb.replaceChildren(); const r = rows('fx_path');
-    if (!r.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 5; td.className = 'mu'; td.textContent = 'Patika hesaplanamadı (VİOP eğrisi ya da TLREF yok).'; return; }
+    tb.replaceChildren(); const r = rows('fx_path'); const pol = meta('fx_path', 'policy');
+    if (!r.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 6; td.className = 'mu'; td.textContent = 'Patika hesaplanamadı (VİOP eğrisi ya da TLREF yok).'; return; }
     r.forEach((m) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
-      c(dtx(m.meeting), 'hi'); c('%' + N(m.rate_after, 2), 'r'); const a = c(BP(m.change_bp), 'r'); a.classList.toggle('dn', m.change_bp < 0); a.classList.toggle('up', m.change_bp > 0);
-      c(BP(m.cum_bp), 'r mu'); c(probs(m.change_bp, st.step).map((x) => '%' + N(x.p * 100, 0) + ' ' + x.lab).join(' · '), 'mu'); });
+      const stp = stepOf(m);
+      c(dtx(m.meeting), 'hi'); c('%' + N(m.rate_after, 2), 'r'); c(isN(m.vs_policy_bp) ? BP(m.vs_policy_bp) : '—', 'r mu');
+      const a = c(BP(stp), 'r'); a.classList.toggle('dn', stp < 0); a.classList.toggle('up', stp > 0);
+      c(BP(m.change_bp), 'r mu'); c(probs(stp, st.step).map((x) => '%' + N(x.p * 100, 0) + ' ' + x.lab).join(' · '), 'mu'); });
   });
   dash.draw('fp-ppk-bars', (el) => {
     const r = rows('fx_path'); if (!r.length) { el.replaceChildren(); return; }
-    TT.hbars(el, r.map((m) => ({ label: dtx(m.meeting), v: m.change_bp, color: m.change_bp < 0 ? '#2ee66b' : '#ff4545' })), { lw: 110, rh: 24, fmt: (v) => BP(v) });
+    TT.hbars(el, r.map((m) => ({ label: dtx(m.meeting), v: stepOf(m), color: stepOf(m) < 0 ? '#2ee66b' : '#ff4545' })), { lw: 110, rh: 24, fmt: (v) => BP(v) });
   });
-  kv('fp-path-note', () => { const b = meta('fx_path', 'basis'), e = meta('fx_path', 'rmse_bp'), n = meta('fx_path', 'n_obs'), t = meta('fx_path', 'tlref'), d = meta('fx_path', 'tlref_date');
-    return isN(b) ? 'Başlangıç: TLREF %' + N(t, 2) + ' (' + d + ') · tahmini sabit baz ' + BP(b * 100) + ' · ' + n + ' forward-forward gözlem · uyum hatası (RMSE) ' + N(e, 0) + ' bp' + (e > 75 ? ' · ⚠ uyum zayıf: uzun vadeli kontratlar seyrek işlem görüyor, patika yalnızca yön göstergesidir (değişimler küçültülerek uydurulur)' : '') : null; });
+  kv('fp-path-note', () => { const b = meta('fx_path', 'basis'), e = meta('fx_path', 'rmse_bp'), n = meta('fx_path', 'n_obs'), t = meta('fx_path', 'tlref'), d = meta('fx_path', 'tlref_date'),
+      pol = meta('fx_path', 'policy'), af = meta('fx_path', 'aofm'), bs = meta('fx_path', 'basis_src'), ff = meta('fx_path', 'free_first');
+    if (!isN(b)) return null;
+    return 'Bugün: politika faizi %' + N(pol, 2) + ', TCMB ortalama fonlama maliyeti %' + N(af, 2) + ', TLREF %' + N(t, 2) + ' (' + d + '). Patika bugünkü TLREF\'ten başlar; "Adım" sütunu, TCMB\'nin toplantıdan sonra yeniden politika faiziyle fonladığı varsayımıyla ima politika faizindeki değişimdir (ilk toplantıda %' + N(pol, 2) + '\'e göre). ' +
+      'VİOP ima getirisi − TLREF farkı ' + BP(b * 100) + ' (' + bs + ') · ' + n + ' forward-forward gözlem · uyum hatası ' + N(e, 0) + ' bp' +
+      (isN(ff) ? ' · Farkı serbest bıraksaydık ilk toplantı sonrası %' + N(ff, 2) + ' çıkardı (eski yöntem: fark 300 bp\'lik koridor sıkılaştırmasını yutuyordu).' : '') + (e > 75 ? ' · ⚠ uyum zayıf, patika yalnızca yön göstergesidir.' : ''); });
 
   // Probability panel
   dash.draw('fp-pctl', (el) => {
