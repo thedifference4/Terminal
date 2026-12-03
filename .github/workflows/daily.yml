@@ -29,6 +29,12 @@ jobs:
         timeout-minutes: 6
         continue-on-error: true
         run: python3 scripts/tefas.py || echo "tefas.py failed"
+      - name: TEFAS fund universe (fund_all)
+        env:
+          # a manual run fills size / investors for every fund at once; scheduled runs refresh the 450 oldest
+          FUND_DETAILS: ${{ github.event_name == 'workflow_dispatch' && '3000' || '450' }}
+          FUND_BUDGET: ${{ github.event_name == 'workflow_dispatch' && '2400' || '900' }}
+        run: python3 scripts/fundall.py || echo "fundall.py failed"
       - name: Fund cards (fd1-fd6)
         run: python3 scripts/autodata.py fd || echo "fund cards failed"
       - name: Headline stories for the ALERT band

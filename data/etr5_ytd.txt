@@ -1,0 +1,10 @@
+## metadata
+window: 2025-12-31 .. 2026-12-03
+base_currency: USD
+fx_series: USD (borsapy/canlidoviz)
+resolved: ARKK=us, XBI=us, ITA=us, KRE=us, XHB=us, TAN=us, ICLN=us, URA=us, LIT=us, COPX=us
+## comparison
+```tsv
+asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
+```
+> Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.
