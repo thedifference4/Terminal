@@ -281,3 +281,23 @@
   dash.draw('t-losers', (tb) => { tb.replaceChildren(); rows('losers').filter((r) => typeof r.change === 'number').sort((a, b) => a.change - b.change).forEach((r) => { const tr = tb.insertRow(); cell(tr, r.symbol, 'hi'); cell(tr, N(r.close, 2), 'r'); tone(cell(tr, P(r.change), 'r'), r.change); cell(tr, N(r.volume / 1e6, 1), 'r mu'); }); });
   dash.draw('t-losers-bos', (el) => { const n = rows('losers').length; el.className = n ? '' : 'tt-empty'; el.textContent = n ? '' : 'No BIST 100 stock fell more than 3% today.'; });
 })();
+
+// Header: trading-session status of the main exchanges (regular hours, weekdays; exchange holidays are not modelled)
+dash.draw('sessions', { mount: (el) => {
+  const X = [['BIST', 'Europe/Istanbul', 10, 0, 18, 0], ['LONDON', 'Europe/London', 8, 0, 16, 30], ['XETRA', 'Europe/Berlin', 9, 0, 17, 30], ['NEW YORK', 'America/New_York', 9, 30, 16, 0], ['TOKYO', 'Asia/Tokyo', 9, 0, 15, 30]];
+  const part = (tz) => { const p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: tz, weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).forEach((x) => { p[x.type] = x.value; }); return p; };
+  const hm = (m) => Math.floor(m / 60) + 'h' + String(m % 60).padStart(2, '0');
+  const t = () => {
+    el.replaceChildren();
+    X.forEach(([n, tz, oh, om, ch, cm]) => {
+      const p = part(tz); const wk = !['Sat', 'Sun'].includes(p.weekday); const now = (+p.hour % 24) * 60 + +p.minute, o = oh * 60 + om, c = ch * 60 + cm;
+      const open = wk && now >= o && now < c;
+      const s = document.createElement('span'); s.className = open ? 'op' : 'cl';
+      s.title = n + ': regular session ' + String(oh).padStart(2, '0') + ':' + String(om).padStart(2, '0') + '–' + String(ch).padStart(2, '0') + ':' + String(cm).padStart(2, '0') + ' local time, weekdays; holidays not shown';
+      s.innerHTML = '<b></b><i>●</i><em></em>'; s.children[0].textContent = n;
+      s.children[2].textContent = open ? 'closes in ' + hm(c - now) : (wk && now < o ? 'opens in ' + hm(o - now) : 'closed');
+      el.appendChild(s);
+    });
+  };
+  t(); return setInterval(t, 30000);
+}, update: () => {}, unmount: (el, id) => clearInterval(id) });
