@@ -55,6 +55,20 @@ def spot(name):
         return None
 
 
+def live_gram():
+    # intraday gram gold from data/fx.txt (refreshed with the quotes); the borsapy history below is a daily close and is a
+    # day stale during the session, which inflated the VİOP gram premium
+    try:
+        for ln in open(os.path.join(D, 'fx.txt'), encoding='utf-8'):
+            c = ln.rstrip('\n').split('\t')
+            if len(c) >= 4 and c[0] == 'gram-altin' and c[3] == TODAY.isoformat():
+                v = float(c[2])
+                return v if v > 0 else None
+    except (OSError, ValueError):
+        pass
+    return None
+
+
 def meta(fname, key):
     try:
         m = re.search(r'^' + key + r':\s*([-\d.]+)\s*$', open(os.path.join(D, fname), encoding='utf-8').read(), re.M)
@@ -77,10 +91,19 @@ def cme_curves():
             x = df[t].dropna(subset=['Close'])
             c = x['Close']
             if len(c) and float(c.iloc[-1]) > 0 and float(x['Volume'].fillna(0).sum()) > 0:  # skip months with no trades (stale quotes)
-                out.append({'metal': metal, 'venue': 'CME', 'code': t.split('.')[0], 'expiry': last_bday(y, m), 'price': float(c.iloc[-1])})
+                out.append({'metal': metal, 'venue': 'CME', 'code': t.split('.')[0], 'expiry': last_bday(y, m), 'price': float(c.iloc[-1]), 'asof': c.index[-1]})
         except Exception:  # noqa: BLE001
             continue
-    return out
+    # a thin month whose last trade is days old would sit at an old price next to live months (a gold +3% day turned the
+    # far end of the curve into a fake 8% backwardation): keep only months that traded on the metal's latest session
+    last = {}
+    for r in out:
+        last[r['metal']] = max(last.get(r['metal'], r['asof']), r['asof'])
+    kept = [r for r in out if r['asof'] == last[r['metal']]]
+    for r in kept:
+        r.pop('asof', None)
+    print('CME:', len(kept), 'of', len(out), 'contracts traded on the latest session')
+    return kept
 
 
 def viop_metals():
@@ -125,7 +148,7 @@ def main():
     except Exception as e:  # noqa: BLE001
         print('VİOP failed:', str(e)[:120])
     spots = {k: spot(v[2]) for k, v in CME.items()}
-    gram = spot('gram-altin')
+    gram = live_gram() or spot('gram-altin')
     spots['gold_try'] = gram
     gs = spot('gram-gumus')
     spots['silver_try'] = gs
@@ -166,6 +189,10 @@ def main():
                 dd = d - prev[0]
                 if dd > 0:
                     step = ((r['price'] / prev[1]) ** (365 / dd) - 1) * 100
+                    lo, hi = (-5, 90) if metal.endswith('_try') else (-10, 15)
+                    if dd >= 20 and not lo < step < hi:  # carry no market would hold: an untraded VİOP/CME month at an old price
+                        print('  skip', r['code'], f'step {step:.1f}%')
+                        continue
             lease = (usd_r - ann) if (ann is not None and usd_r is not None and not metal.endswith('_try')) else None
             front_prem = (r['price'] / f0 - 1) * 100
             out.append([metal, names.get(metal, metal), r['venue'], r['code'], r['expiry'].isoformat(), str(d), f"{r['price']:.4f}",

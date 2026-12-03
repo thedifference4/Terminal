@@ -8,7 +8,7 @@ import datetime as dt, os, re, sys, time
 import requests, yfinance as yf
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
-FILES = ('b30q1 b30q2 b30q3 bsq1 bsq2 cmc_bz cmc_cl cmc_ng cmq1 cmq2 crypto etq1 etq2 etq3 etq4 futq futs1 futs2 '
+FILES = ('b30q1 b30q2 b30q3 bsq1 bsq2 cmc_bz cmc_cl cmc_ng cmq1 cmq2 cmq3 crypto etq1 etq2 etq3 etq4 futq futs1 futs2 '
          'futs_spot fx fxq1 fxq2 gq1 gq2 gq3 kq pmq1 pmq2 pmq3 pmqt struct us_quotes usmm volq1 volq2 wiq1 wiq2 wiq3 '
          'bist_quotes nav_q').split()
 COLS = ['symbol', 'name', 'market', 'currency', 'current_price', 'volume', 'market_cap', 'pe_ratio', 'pb_ratio',
