@@ -1,9 +1,10 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-03 11:03 Istanbul
+updated: 2026-12-03 11:18 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-03	BOBET	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705854
 2026-12-03	TCKRC	Yeni iş	İhale Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1705836
 2026-12-03	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1705828
 2026-12-03	ULUFA	Finansman	Şirketimiz TRSULFK92710 ISIN Kodlu Değişken Faizli Borçlanma Aracımızın Kupon Ödemesine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1705824
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-11-30	HATSN	Özel durum	Gemi Tamir, Bakım ve Onarım Projesinin Teslimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1704002
 2026-11-30	TCELL	Yeni iş	TFF Süper Lig ve TFF 1. Lig Müsabakaları Yayın Hakları İhalesi Sonucu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1704001
 2026-11-30	VKING	Sermaye	Tahsisli Satış Yöntemi Suretiyle Yapılması Planlanan Bedelli Sermaye Arttırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1703997
-2026-11-30	MTRYO	Özel durum	Müfettişin Görevinden Ayrılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1703993
 ```
