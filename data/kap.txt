@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-03 17:06 Istanbul
+updated: 2026-12-03 17:31 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-03	HKTM	Temettü	1.01.2025-31.12.2025 hesap dönemi Olağan Genel Kurulu toplantısında onaylanan Kar Payı Dağıtım Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1706185
+2026-12-03	OSVKS	Finansman	TRDOSMV32719 ISIN Kodlu İhracın Kupon Kar Payı/Getiri Oranının Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706183
+2026-12-03	HKTM	Yönetim	1.01.2025-31.12.2025 hesap dönemine ait Olağan Genel Kurul Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1706180
+2026-12-03	HDFFL	Finansman	TRSHDAK32810 ISIN Kodlu Tahvil İhracının 3. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706177
+2026-12-03	HPY	Ortak işlemi	03.12.2026 Tarihli Özel durum açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1706166
+2026-12-03	BRISA	Finansman	TRFBRSA12716 ISIN kodlu finansman bonosunun 2.kupon oranının belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706160
 2026-12-03	BIENY	Finansman	1. kupon oranının belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706157
 2026-12-03	BLKOM	Finansman	TRFBLKMA2617 ISIN Kodlu Kodlu Tahvilin 2. Kupon Faiz Oranının Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706155
 2026-12-03	LINK	Yönetim	Bağımsız Denetim Kuruluşunun Genel Kurul Tarafından Belirlenmesi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706154
@@ -25,10 +31,7 @@ date	code	type	summary	source	url
 2026-12-03	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705962
 2026-12-03	TUCLK	Sermaye	Kayıtlı Sermaye Tavanı Kabul Edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1705960
 2026-12-03	MRBKF	Finansman	TRSMBKFA2719 ISIN Kodlu Tahvil İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1705955
-2026-12-03	DFKTR	Finansman	Finansman Bonosu İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1705946
-2026-12-03	PBT	Finansman	PASHA Yatırım Bankası Yeşil Bono İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1705933
 2026-12-03	ALBRK	Sermaye	Esas Sözleşme Değişikliğine İlişkin BDDK Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705877
-2026-12-03	EXIMB	Finansman	XS3211851699 ISIN Kodlu Özel Sektör Tahvilinin İtfası Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1705865
 2026-12-03	BOBET	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705854
 2026-12-03	TCKRC	Yeni iş	İhale Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1705836
 2026-12-03	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1705828
@@ -129,7 +132,6 @@ date	code	type	summary	source	url
 2026-12-01	ISVEA	Halka arz	Halka Arz Fiyatının Belirlenmesinde Esas Alınan Varsayımlara İlişkin Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1704874
 2026-12-01	ISVEA	Sermaye	Sermaye Artırımından Elde Edilen Fonun Kullanımına İlişkin Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1704873
 2026-12-01	CEMZY	Satış	Pay satış bilgi formu onayı için SPK'ya yapılan başvuru hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1704872
-2026-12-01	KCHOL	Yönetim	Bağımsız Yönetim Kurulu Üye Adayına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1704870
 2026-12-01	ALKIM	Sermaye	Alkim Kağıt Sanayi ve Ticaret A.Ş.?nin sermaye artışına iştirak edilmesi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704856
 2026-12-01	KCHOL	Özel durum	Güntner Group Gmbh paylarının alımı için bağlayıcı teklif verilmesi ve münhasır müzakere sürecine geçilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1704852
 2026-12-01	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1704843
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-01	GZNMI	Özel durum	Devam Eden Adli Sürece İlişkin Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1704102
 2026-12-01	QUAGR	Özel durum	Devam Eden Adli Sürece İlişkin Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1704101
 2026-12-01	KBORU	Özel durum	Bükreş'te Stok ve Dağıtım Noktası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1704097
-2026-12-01	DAGI	Özel durum	Kasım 2026 Dönemi Mağaza Sayısı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1704095
-2026-12-01	DCTTR	Yatırım	Bağlı Ortaklık Makine Yatırımı	KAP	https://www.kap.org.tr/tr/Bildirim/1704073
 ```
