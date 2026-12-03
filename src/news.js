@@ -16,19 +16,22 @@
   // prices for tickers the page already has (BIST 30, main BIST quotes, real estate, clubs, gainers/losers)
   const priceMap = () => {
     const m = {};
-    ['b30q1', 'b30q2', 'b30q3', 'bist_quotes', 'pmqt', 'kq'].forEach((id) => rows(id).forEach((r) => { if (r.symbol && typeof r.current_price === 'number') m[r.symbol] = { px: r.current_price }; }));
+    rows('heat_bist').forEach((r) => { if (r.symbol && typeof r.price === 'number') m[r.symbol] = { px: r.price, ch: typeof r.chg1d === 'number' ? r.chg1d : undefined }; }); // BIST 100 heatmap: price + 1-day change
+    ['b30q1', 'b30q2', 'b30q3', 'bist_quotes', 'pmqt', 'kq'].forEach((id) => rows(id).forEach((r) => { if (r.symbol && typeof r.current_price === 'number') m[r.symbol] = Object.assign(m[r.symbol] || {}, { px: r.current_price }); }));
     ['gainers', 'losers'].forEach((id) => rows(id).forEach((r) => { if (r.symbol && typeof r.close === 'number') m[r.symbol] = Object.assign(m[r.symbol] || {}, { px: r.close, ch: r.change }); }));
     return m;
   };
-  const TYPE_COL = { 'Yeni iş': '#2ee66b', Sermaye: '#ffa028', Temettü: '#3cc8f0', 'Geri alım': '#c86bff', Satış: '#ff6b9a', Yönetim: '#ff4545', Birleşme: '#ff6b9a', Finansman: '#3cc8f0', Yatırım: '#2ee66b', 'Halka arz': '#ffd23c', Finansal: '#e8e8e8' };
+  const TYPE_COL = { 'Yeni iş': '#2ee66b', Sermaye: '#ffa028', Temettü: '#3cc8f0', 'Geri alım': '#c86bff', Satış: '#ff6b9a', Yönetim: '#ff4545', Birleşme: '#ff6b9a', Finansman: '#3cc8f0', Yatırım: '#2ee66b', 'Halka arz': '#ffd23c', Finansal: '#e8e8e8', Derecelendirme: '#ffd23c', 'Özel durum': '#e8e8e8', 'Genel kurul': '#8a8aff' };
   const CAT_COL = { Politika: '#ff6b6b', Ekonomi: '#ffa028', Dünya: '#3cc8f0', Spor: '#2ee66b' };
   let kapFilter = '', kapType = '', catFilter = '';
 
   // KPIs
   kv('nw-k-kap', () => { const r = rows('kap'); return r.length ? String(r.length) : null; });
   kv('nw-k-kap-c', () => { const r = byDateDesc(rows('kap')); return r.length ? 'bildirim · ' + dt(r[r.length - 1].date) + ' – ' + dt(r[0].date) : null; });
-  kv('nw-k-type', () => { const r = rows('kap'); if (!r.length) return null; const c = d3.rollups(r, (v) => v.length, (x) => x.type).sort((a, b) => b[1] - a[1]); return c[0][0]; });
-  kv('nw-k-type-c', () => { const r = rows('kap'); if (!r.length) return null; const c = d3.rollups(r, (v) => v.length, (x) => x.type).sort((a, b) => b[1] - a[1]); return c[0][1] + ' bildirim · en sık başlık'; });
+  // most frequent specific type (generic "Özel durum" / "Diğer" say nothing)
+  const topType = () => { const r = rows('kap').filter((x) => x.type && !['Diğer', 'Özel durum'].includes(x.type)); return r.length ? d3.rollups(r, (v) => v.length, (x) => x.type).sort((a, b) => b[1] - a[1])[0] : null; };
+  kv('nw-k-type', () => { const t = topType(); return t ? t[0] : null; });
+  kv('nw-k-type-c', () => { const t = topType(); return t ? t[1] + ' bildirim · özel durum ve diğer hariç' : null; });
   kv('nw-k-gnd', () => { const r = rows('gundem'); return r.length ? String(r.length) : null; });
   kv('nw-k-gnd-c', () => { const r = rows('gundem'); if (!r.length) return null; return d3.rollups(r, (v) => v.length, (x) => x.category).map(([k, n]) => k + ' ' + n).join(' · '); });
   kv('nw-k-lig', () => { const r = rows('lig'); return r.length ? r[0].team : null; });
@@ -64,7 +67,8 @@
   // Agenda list
   dash.draw('nw-cats', (el) => {
     if (el.childElementCount) return;
-    ['', 'Politika', 'Ekonomi', 'Dünya', 'Spor'].forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t || 'Tümü'; b.setAttribute('aria-pressed', String(t === catFilter)); if (t) b.style.setProperty('--c', CAT_COL[t]);
+    const cnt = (t) => rows('gundem').filter((x) => !t || x.category === t).length;
+    ['', 'Politika', 'Ekonomi', 'Dünya', 'Spor'].forEach((t) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = (t || 'Tümü') + ' ' + cnt(t); b.setAttribute('aria-pressed', String(t === catFilter)); if (t) b.style.setProperty('--c', CAT_COL[t]);
       b.addEventListener('click', () => { catFilter = t; el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); window.TTredraw('nw-gnd'); }); el.appendChild(b); });
   });
   dash.draw('nw-gnd', (el) => {
