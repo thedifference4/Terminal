@@ -1,6 +1,6 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-03 20:37 Istanbul
+updated: 2026-12-03 20:59 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
@@ -28,14 +28,14 @@ bddk_npl	BDDK	Bankacılıkta takipteki alacakların toplam kredilere oranı haft
 bddk_ratios	BANKACILIK	Bankacılık sektörünün özkaynak kârlılığı Ekim'de %21,0 oldu; bir yıl önce %25,5 seviyesindeydi. Sermaye yeterlilik oranı %16,8.	bddk	eco	BDDK	2	2026-10
 bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı Ekim'de %3,24, kredilerin mevduata oranı %92,8 oldu.	bddk	eco	BDDK	1	2026-10
 fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Aralık 2026 vadesinde 52,122'den, Kasım 2027 vadesinde 67,223'ten işlem görüyor.	piyasa	deriv	VPPK	2	
-metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %4,90 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
+metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %5,02 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
 metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %4,52 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
-vix	OYNAKLIK	Wall Street'in korku endeksi VIX 18,4'te bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
+vix	OYNAKLIK	Wall Street'in korku endeksi VIX 18,3'te bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
 cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 262 baz puan seviyesinde; son bir aydaki değişim %3,3.	piyasa	credit		2	
 breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %10 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 41, teknik görünümü olumlu hisse sayısı 8.	ısı	heat	BIST	2	
-breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %48 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
+breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %49 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
 fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde CCOLA, AHGAZ ve BRSAN yer alıyor.	skor	heat	TEMEL	2	
-fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: BRYAT, RGYAS, GRSEL, TCKRC. Bu hisselerde temel skor 100 üzerinden 77 puana kadar çıkıyor.	skor	heat	TEMEL	1	
+fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: BRYAT, ANSGR, TCKRC, GRSEL. Bu hisselerde temel skor 100 üzerinden 78 puana kadar çıkıyor.	skor	heat	TEMEL	1	
 fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,8 medyan F/K ile Finans, en pahalısı 21,5 F/K ile İmalat oldu.	skor	heat	TEMEL	1	
 funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%69), değişken fonlarında SGT (%54), katılım fonlarında ZA2 (%58), serbest fonlarında ZCA (%158).	tefas	funds		1	
 fmm	PARA PİYASASI FONU	Para piyasası fonlarında son bir ayın lideri %3,49 getiriyle PTP oldu; bu tempo yıllık yaklaşık %51'e denk geliyor.	tefas	funds		1	
