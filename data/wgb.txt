@@ -1,6 +1,7 @@
 ## metadata
-source: investing.com world government bonds
-fetched: 2026-11-27 17:40 Istanbul
+source: Bundesbank, Bank of Canada, RBA (scripts/wgb.py); other countries: investing.com snapshot
+snapshot: 2026-11-27 17:40 Istanbul
+fetched: 2026-12-03 15:48 Istanbul
 ## data
 ```tsv
 country	group	tenor	yield	prev	time
@@ -16,10 +17,10 @@ United Kingdom	DM	2Y	4.9373	4.9386	13:15:27
 United Kingdom	DM	5Y	5.0009	4.9988	13:15:10
 United Kingdom	DM	10Y	5.3517	5.3474	13:15:01
 United Kingdom	DM	30Y	5.749	5.746	13:15:09
-Germany	EZ	2Y	3.090	3.079	13:15:37
-Germany	EZ	5Y	3.182	3.174	13:15:35
-Germany	EZ	10Y	3.3732	3.3549	13:15:30
-Germany	EZ	30Y	3.695	3.684	13:15:34
+Germany	EZ	2Y	3.100	3.150	12:00:00
+Germany	EZ	5Y	3.100	3.160	12:00:00
+Germany	EZ	10Y	3.350	3.410	12:00:00
+Germany	EZ	30Y	3.780	3.840	12:00:00
 France	EZ	2Y	3.728	3.724	
 France	EZ	5Y	4.318	4.320	
 France	EZ	10Y	4.904	4.902	
@@ -77,13 +78,13 @@ Japan	DM	2Y	1.912	1.871	13:02:11
 Japan	DM	5Y	2.265	2.221	13:02:14
 Japan	DM	10Y	2.820	2.804	13:02:12
 Japan	DM	30Y	3.841	3.816	13:02:12
-Australia	DM	2Y	4.924	4.911	13:15:27
-Australia	DM	5Y	4.890	4.875	13:15:30
-Australia	DM	10Y	5.181	5.172	13:07:58
+Australia	DM	2Y	4.586	4.580	25/11
+Australia	DM	5Y	4.503	4.517	25/11
+Australia	DM	10Y	4.823	4.847	25/11
 Australia	DM	30Y	5.600	5.599	
-Canada	DM	2Y	3.366	3.361	13:15:08
-Canada	DM	5Y	3.573	3.576	13:15:37
-Canada	DM	10Y	3.831	3.847	13:15:30
+Canada	DM	2Y	3.230	3.270	26/11
+Canada	DM	5Y	3.400	3.440	26/11
+Canada	DM	10Y	3.640	3.690	26/11
 Canada	DM	30Y	4.126	4.140	13:15:29
 New Zealand	DM	2Y	3.920	3.920	23/10
 New Zealand	DM	5Y	4.468	4.468	23/10
