@@ -120,6 +120,9 @@ def tlref():
     return last
 
 
+RIDGE = 0.5  # penalty weight on squared rate changes (percentage points)
+
+
 def fit_path(today, usd_rows, l0):
     """Piecewise-constant overnight-rate path L0 (today) → L1 (after meeting 1) → … plus a constant basis b, fitted by
     least squares to the forward-forward TRY yields between consecutive USD/TRY expiries:
@@ -151,7 +154,20 @@ def fit_path(today, usd_rows, l0):
     A = np.array([[1.0] + o[0][1:] for o in obs])
     y = np.array([o[1] - o[0][0] * l0 for o in obs])
     W = np.sqrt(np.array([o[3] for o in obs]))
-    x, *_ = np.linalg.lstsq(A * W[:, None], y * W, rcond=None)
+    # ridge on the per-meeting rate changes: with few, noisy (illiquid) forward-forward points the unregularised fit
+    # is almost exactly identified and produces absurd −600 bp steps; the penalty prefers smooth, small moves
+    nm = len(mts)
+    P = np.zeros((nm, n_unk))
+    for k in range(nm):
+        P[k, 1 + k] = 1.0
+        if k:
+            P[k, k] = -1.0
+    lam = math.sqrt(RIDGE)
+    A_aug = np.vstack([A * W[:, None], lam * P])
+    rhs = np.zeros(nm)
+    rhs[0] = l0  # first penalty row is (L1 - L0)
+    y_aug = np.concatenate([y * W, lam * rhs])
+    x, *_ = np.linalg.lstsq(A_aug, y_aug, rcond=None)
     resid = y - A @ x
     b, L = float(x[0]), [float(v) for v in x[1:]]
     out, prev = [], l0

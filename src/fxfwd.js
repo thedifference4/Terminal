@@ -99,7 +99,7 @@
     TT.hbars(el, r.map((m) => ({ label: dtx(m.meeting), v: m.change_bp, color: m.change_bp < 0 ? '#2ee66b' : '#ff4545' })), { lw: 110, rh: 24, fmt: (v) => BP(v) });
   });
   kv('fp-path-note', () => { const b = meta('fx_path', 'basis'), e = meta('fx_path', 'rmse_bp'), n = meta('fx_path', 'n_obs'), t = meta('fx_path', 'tlref'), d = meta('fx_path', 'tlref_date');
-    return isN(b) ? 'Başlangıç: TLREF %' + N(t, 2) + ' (' + d + ') · tahmini sabit baz ' + BP(b * 100) + ' · ' + n + ' forward-forward gözlem · uyum hatası (RMSE) ' + N(e, 0) + ' bp' : null; });
+    return isN(b) ? 'Başlangıç: TLREF %' + N(t, 2) + ' (' + d + ') · tahmini sabit baz ' + BP(b * 100) + ' · ' + n + ' forward-forward gözlem · uyum hatası (RMSE) ' + N(e, 0) + ' bp' + (e > 75 ? ' · ⚠ uyum zayıf: uzun vadeli kontratlar seyrek işlem görüyor, patika yalnızca yön göstergesidir (değişimler küçültülerek uydurulur)' : '') : null; });
 
   // Probability panel
   dash.draw('fp-pctl', (el) => {
