@@ -92,7 +92,7 @@ def dhmi(old):
     links = re.findall(r'([^"\'<>\s]*Attachments/(\d+)/[^"\'<>]*?\.xlsx)', page, re.I)
     links = [(l, int(i)) for l, i in links if any(k in urllib.parse.unquote(l).upper() for k in ('TÜMÜ', 'TUMU'))]
     BR = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36'}
-    pre = 'https://www.dhmi.gov.tr/Lists/Istatislikler/Attachments/%d/' + urllib.parse.quote('TÜMÜ.xlsx')
+    pre = 'https://www.dhmi.gov.tr/Lists/Istatislikler/Attachments/{}/' + urllib.parse.quote('TÜMÜ.xlsx')
     if links:
         href, aid = max(links, key=lambda z: z[1]); url = urllib.parse.urljoin('https://www.dhmi.gov.tr/', href.replace('&amp;', '&')); b = None
     else:  # sayfa bağlantıları vermiyorsa (bot filtresi): bilinen son numaradan (444) yukarı numaraları dene
@@ -100,8 +100,8 @@ def dhmi(old):
         base = max(444, (old or {}).get('id') or 0); aid = url = b = None
         for i in range(base, base + 14):
             try:
-                x = requests.get(pre % i, headers=BR, timeout=60)
-                if x.status_code == 200 and x.content[:2] == b'PK': aid, url, b = i, pre % i, x
+                x = requests.get(pre.format(i), headers=BR, timeout=60)
+                if x.status_code == 200 and x.content[:2] == b'PK': aid, url, b = i, pre.format(i), x
                 elif i > base and aid and x.status_code == 404: continue
             except Exception as e: print('dhmi', i, str(e)[:80])  # noqa: BLE001
         if not aid: raise RuntimeError('TÜMÜ.xlsx indirilemedi (sayfa ve numara taraması)')
