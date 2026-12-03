@@ -120,6 +120,7 @@ def tlref():
     return last
 
 
+MIN_VOL_TL = 2e7  # min daily TL volume for a contract to enter the path fit
 RIDGE = 0.5  # penalty weight on squared rate changes (percentage points)
 
 
@@ -128,9 +129,21 @@ def fit_path(today, usd_rows, l0):
     least squares to the forward-forward TRY yields between consecutive USD/TRY expiries:
         fwd_i = Σ_k (share of period i spent at level L_k) · L_k + b.  L0 = latest TLREF (known)."""
     mts = [dt.date.fromisoformat(m) for m in MEETINGS if dt.date.fromisoformat(m) > today]
+    # only the liquid front of the curve: stop at the first contract thinly traded (illiquid forward-forwards jump
+    # around and make the fitted path meaningless); meetings after the last liquid expiry get no estimate
+    liquid = []
+    for r in usd_rows:
+        if float(r['volume_tl'] or 0) < MIN_VOL_TL:
+            break
+        liquid.append(r)
+    if not liquid:
+        return None
+    usd_rows = liquid
+    last_exp = dt.date.fromisoformat(liquid[-1]['expiry'])
+    mts = [m for m in mts if m <= last_exp]
     if not mts:
         return None
-    last_ok = dt.date(mts[-1].year, mts[-1].month, 1) + dt.timedelta(days=62)
+    last_ok = last_exp
     obs, start = [], today
     for r in usd_rows:
         e = dt.date.fromisoformat(r['expiry'])
