@@ -21,6 +21,10 @@
     (w || []).forEach((r) => { const c = r.country; (by[c] = by[c] || { country: nm(c), raw: c, group: r.group, t: {} }).t[r.tenor] = { y: num(r.yield), p: num(r.prev), date: String(r.date || ''), src: r.src || '' }; });
     const fm = /fetched:\s*(\d{4}-\d{2}-\d{2})/.exec((window.TT_RAW && window.TT_RAW.wgb) || ''); const ref = fm ? Date.parse(fm[1] + 'T00:00:00Z') : Date.now();
     const age = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) ? Math.round((ref - Date.parse(d + 'T00:00:00Z')) / 864e5) : 99;
+    // keep one quote date per country: tenors more than 4 days older than the country's newest quote are dropped, so a
+    // fresh 2Y is never set against a week-old 5Y in the curve and spread columns
+    Object.values(by).forEach((o) => { const ds = Object.values(o.t).map((v) => v.date).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort(); const top = ds.pop();
+      if (top) Object.keys(o.t).forEach((k) => { const d = o.t[k].date; if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Date.parse(top) - Date.parse(d) > 4 * 864e5) delete o.t[k]; }); });
     const us = by['United States'], de = by['Germany'];
     const y = (o, t) => o && o.t[t] ? o.t[t].y : null;
     return Object.values(by).map((o) => {
@@ -174,7 +178,8 @@
     el.replaceChildren(...IYC_ALL.map(([c, color]) => { const b = document.createElement('button'); b.dataset.iyc = c; b.setAttribute('aria-pressed', String(!!iycSel[c])); b.textContent = c === 'Turkey' ? 'TÜRKİYE' : c.toUpperCase(); b.style.setProperty('--sw', color); return b; }));
   });
   dash.draw('iyc', (el) => {
-    const w = rows('wgb');
+    const top = {}; rows('wgb').forEach((r) => { if (!top[r.country] || r.date > top[r.country]) top[r.country] = r.date; });
+    const w = rows('wgb').filter((r) => !top[r.country] || Date.parse(top[r.country]) - Date.parse(r.date) <= 4 * 864e5); // same-date curve per country
     const series = IYC_ALL.filter(([c]) => iycSel[c]).map(([c, color]) => ({ name: c === 'Turkey' ? 'Türkiye' : c, color, dots: true, width: 2, values: w.filter((r) => r.country === c && T[r.tenor] != null && typeof r.yield === 'number').map((r) => ({ x: T[r.tenor], y: r.yield })).sort((a, b) => a.x - b.x) })).filter((s) => s.values.length > 1);
     if (!series.length) { d3.select(el).selectAll('*').remove(); return; }
     TT.xy(el, series, { height: 300, xFmt: (v) => v === 0 ? '0' : N(v, 0) + 'Y', yFmt: (v) => N(v, 1) + '%', tipX: (v) => (v < 1 ? N(v * 12, 0) + 'M' : N(v, 0) + 'Y'), tipY: (v) => N(v, 3) + '%' });
