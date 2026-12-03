@@ -27,7 +27,7 @@
       const stale = Object.values(o.t).some((v) => /\d+\/\d+/.test(String(v.time || '')));
       return {
         country: o.country, raw: o.raw, group: o.group, y3m: y(o, '3M'), y2: y(o, '2Y'), y5: y(o, '5Y'), y10, y30: y(o, '30Y'),
-        chg10: y10 != null && p10 != null ? Math.round((y10 - p10) * 100) : null,
+        chg10: y10 != null && p10 != null && Math.abs(y10 - p10) <= 1 ? Math.round((y10 - p10) * 100) : null, // >100 bp in a day = stale previous quote
         s2s10: y10 != null && y(o, '2Y') != null ? Math.round((y10 - y(o, '2Y')) * 100) : null,
         s5s30: y(o, '30Y') != null && y(o, '5Y') != null ? Math.round((y(o, '30Y') - y(o, '5Y')) * 100) : null,
         vs_ust: y10 != null && y(us, '10Y') != null ? Math.round((y10 - y(us, '10Y')) * 100) : null,
@@ -177,6 +177,13 @@
   });
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-iyc]'); if (!b) return; iycSel[b.dataset.iyc] = !iycSel[b.dataset.iyc]; b.setAttribute('aria-pressed', String(iycSel[b.dataset.iyc])); TT.anim = true; dash.draw('iyc'); TT.anim = false; });
 
+  dash.draw('wb-age', (el) => {
+    const m = /fetched:\s*(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec((window.TT_RAW && window.TT_RAW.wgb) || '');
+    if (!m) { el.textContent = ''; return; }
+    const d = Math.floor((Date.now() - Date.UTC(+m[1], +m[2] - 1, +m[3])) / 864e5);
+    el.textContent = 'Snapshot: ' + m[3] + '.' + m[2] + '.' + m[1] + ' ' + m[4] + ':' + m[5] + (d >= 2 ? ' · ' + d + ' days old, not refreshed by a workflow in this repo ·' : ' ·');
+    el.style.color = d >= 2 ? '#ffa028' : '';
+  });
   // KPIs on the WB page
   const kv = (name, fn) => dash.draw(name, (el) => { const r = fn(); el.textContent = r && r.text != null ? r.text : '—'; if (r && 'tone' in r) tone(el, r.tone, r.inv); });
   const wbRow = (c) => rows('wb').find((r) => r.raw === c);

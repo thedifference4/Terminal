@@ -373,7 +373,7 @@ window.FI = (function () {
       ['Benchmarks', '1Y yield', (d) => y(d, '1Y'), '%'], ['Benchmarks', '2Y yield', (d) => y(d, '2Y'), '%'], ['Benchmarks', '5Y yield', (d) => y(d, '5Y'), '%'], ['Benchmarks', '7Y yield', (d) => y(d, '7Y'), '%'],
       ['Curves', '2s5s', (d) => (y(d, '5Y') - y(d, '2Y')) * 100, 'bp'], ['Curves', '2s7s', (d) => (y(d, '7Y') - y(d, '2Y')) * 100, 'bp'], ['Curves', '5s7s', (d) => (y(d, '7Y') - y(d, '5Y')) * 100, 'bp'], ['Curves', '1s2s', (d) => (y(d, '2Y') - y(d, '1Y')) * 100, 'bp'],
       ['Butterflies', '2s5s7s', (d) => (2 * y(d, '5Y') - y(d, '2Y') - y(d, '7Y')) * 100, 'bp'], ['Butterflies', '1s2s5s', (d) => (2 * y(d, '2Y') - y(d, '1Y') - y(d, '5Y')) * 100, 'bp'],
-      ['Real', '1Y real (vs 12M CPI exp.)', (d) => exp12 == null ? null : y(d, '1Y') - exp12, '%'], ['Real', '2Y real (vs 12M CPI exp.)', (d) => exp12 == null ? null : y(d, '2Y') - exp12, '%']
+      ['Real', '1Y real (vs 12M CPI exp.)', (d) => exp12 == null ? null : ((1 + y(d, '1Y') / 100) / (1 + exp12 / 100) - 1) * 100, '%'], ['Real', '2Y real (vs 12M CPI exp.)', (d) => exp12 == null ? null : ((1 + y(d, '2Y') / 100) / (1 + exp12 / 100) - 1) * 100, '%']
     ];
     return defs.map(([group, name, f, unit]) => {
       const s = dates.map((d) => f(d)).filter((v) => v != null && !isNaN(v));
