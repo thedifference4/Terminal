@@ -75,10 +75,13 @@ def live():
 def dhmi(old):
     today = dt.date.today().isoformat()
     if old and old.get('checked') == today: return old
-    page = requests.get('https://www.dhmi.gov.tr/Sayfalar/Istatistikler.aspx', headers=UA, timeout=60).text
-    links = re.findall(r'href="([^"]*Attachments/(\d+)/[^"]*\.xlsx)"', page, re.I)
-    links = [(l, int(i)) for l, i in links if 'T%C3%9CM%C3%9C' in l.upper() or 'TÜMÜ' in urllib.parse.unquote(l).upper()]
-    if not links: raise RuntimeError('TÜMÜ.xlsx bağlantısı bulunamadı')
+    r = requests.get('https://www.dhmi.gov.tr/Sayfalar/Istatistikler.aspx', headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36'}, timeout=60)
+    page = r.text.replace('\\u002f', '/').replace('\\/', '/')
+    links = re.findall(r'([^"\'<>\s]*Attachments/(\d+)/[^"\'<>]*?\.xlsx)', page, re.I)
+    links = [(l, int(i)) for l, i in links if any(k in urllib.parse.unquote(l).upper() for k in ('TÜMÜ', 'TUMU'))]
+    if not links:
+        print('dhmi sayfa', r.status_code, len(page), re.findall(r'.{80}xlsx.{20}', page, re.I)[:2])
+        raise RuntimeError('TÜMÜ.xlsx bağlantısı bulunamadı')
     href, aid = max(links, key=lambda z: z[1])
     if old and old.get('id') == aid: old['checked'] = today; return old
     url = urllib.parse.urljoin('https://www.dhmi.gov.tr/', href.replace('&amp;', '&'))
