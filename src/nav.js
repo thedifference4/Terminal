@@ -75,7 +75,7 @@
     show(t[0], t[1]); if (monTimer) monitor(true);
     return true;
   }
-  window.TTshow = show; window.TTgo = go; window.FIfn = setFn;
+  window.TTshow = show; window.TTgo = go; window.FIfn = setFn; window.TTalias = ALIAS;
 
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.addEventListener('click', () => { show(b.dataset.tab); if (monTimer) monitor(true); }));
