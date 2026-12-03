@@ -310,7 +310,6 @@ def main():
     run('xu100', xu100)
     run('movers', movers)
     run('nav_h', nav_h)
-    run('air_h', lambda: nav_h('air_h'))
     run('returns', returns_tables)
     run('bsa', sector_bases)
 
