@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: LQD, BWX, BNDX, TIP, AGG, IGOV, JNK, VWOB, DX-Y.NYB, ^VIX
-timestamp: 2026-12-03T18:34:03.880704
+timestamp: 2026-12-03T18:47:48.291183
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-LQD	iShares iBoxx $ Investment Grad	us	USD	102.965	14993035	31.14	0.76	4.85	111.93	101.2	32073917
-BWX	State Street SPDR Bloomberg Int	us	USD	20.9	558300			2.46	23.12	20.83	604004
-BNDX	Vanguard Total International Bo	us	USD	47.4875	4600631			4.64	49.43	46.63	5303730
-TIP	iShares TIPS Bond ETF	us	USD	103.935	946965	11.68	0.83	4.41	111.98	103.76	2202680
-AGG	iShares Core U.S. Aggregate Bon	us	USD	95.2475	6092227	121.49	0.83	4.11	101.46	93.84	11752596
-IGOV	iShares International Treasury 	us	USD	39.37	206136			1.46	43.12	39.23	250848
-JNK	State Street SPDR Bloomberg Hig	us	USD	91.505	1345788	19.17	0.84	6.83	98.03	91.25	4094808
-VWOB	Vanguard Emerging Markets Gover	us	USD	62.415	383034			6.07	68.41	62.36	648427
-DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	105.065					105.101	95.55	
-^VIX	CBOE Volatility Index	us	USD	18.53					40.03	13.38	
+LQD	iShares iBoxx $ Investment Grad	us	USD	103.015	15707352	31.15	0.76	4.85	111.93	101.2	32073917
+BWX	State Street SPDR Bloomberg Int	us	USD	20.9	577890			2.46	23.12	20.83	604004
+BNDX	Vanguard Total International Bo	us	USD	47.4922	4687817			4.64	49.43	46.63	5303730
+TIP	iShares TIPS Bond ETF	us	USD	103.975	970943	11.68	0.83	4.41	111.98	103.76	2202680
+AGG	iShares Core U.S. Aggregate Bon	us	USD	95.27	6568595	121.52	0.83	4.11	101.46	93.84	11752596
+IGOV	iShares International Treasury 	us	USD	39.315	207028			1.46	43.12	39.23	250848
+JNK	State Street SPDR Bloomberg Hig	us	USD	91.53	1426544	19.18	0.84	6.83	98.03	91.25	4094808
+VWOB	Vanguard Emerging Markets Gover	us	USD	62.401	437969			6.07	68.41	62.36	648427
+DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	105.069					105.101	95.55	
+^VIX	CBOE Volatility Index	us	USD	18.77					40.03	13.38	
 ```
