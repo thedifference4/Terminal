@@ -26,6 +26,8 @@ jobs:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
         run: python3 scripts/evds.py || echo "evds.py failed"
       - name: TEFAS
+        timeout-minutes: 6
+        continue-on-error: true
         run: python3 scripts/tefas.py || echo "tefas.py failed"
       - name: Fund cards (fd1-fd6)
         run: python3 scripts/autodata.py fd || echo "fund cards failed"
