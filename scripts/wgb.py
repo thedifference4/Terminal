@@ -1,16 +1,72 @@
 #!/usr/bin/env python3
-"""data/wgb.txt: world government bond yields (FI › WB), refreshed from official central-bank sources that answer from
-GitHub runners: Bundesbank (Germany, Svensson 2/5/10/30Y), Bank of Canada (2/5/10Y), RBA (Australia 2/5/10Y).
-investing.com is Cloudflare-blocked and stooq needs a captcha, so the other countries keep their last snapshot: their
-quote time is left untouched and the page shows the data age. Rows are replaced only when a source answers."""
-import csv, datetime as dt, io, json, pathlib, re, sys
+"""data/wgb.txt: world government bond yields (FIXED INCOME > WB, UST).
+
+Sources, in order of preference for each country/tenor:
+  1. CNBC quote service (US2Y, DE10Y-DE ...): ~150 benchmark yields with the previous close and quote time.
+  2. Official central-bank series where CNBC has no quote: Bundesbank (DE), Bank of Canada, RBA, Bank of England.
+  3. Otherwise the row keeps its last value and date, so the page can show its age.
+Columns: country, group, tenor, yield, prev (previous close), date (date of the last quote, YYYY-MM-DD), src.
+The file is rewritten only when at least 40 rows were refreshed, so a blocked source never wipes good data."""
+import csv
+import datetime as dt
+import io
+import json
+import pathlib
+import re
+import sys
+
 import requests
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 F = ROOT / 'data' / 'wgb.txt'
 S = requests.Session()
 S.headers['User-Agent'] = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'
+TENORS = ['3M', '6M', '1Y', '2Y', '3Y', '5Y', '7Y', '10Y', '20Y', '30Y']
+# country, group, ISO-2 used by CNBC
+COUNTRIES = [
+    ('United States', 'US', 'US'), ('United Kingdom', 'DM', 'GB'), ('Germany', 'EZ', 'DE'), ('France', 'EZ', 'FR'), ('Italy', 'EZ', 'IT'),
+    ('Spain', 'EZ', 'ES'), ('Netherlands', 'EZ', 'NL'), ('Belgium', 'EZ', 'BE'), ('Austria', 'EZ', 'AT'), ('Portugal', 'EZ', 'PT'),
+    ('Greece', 'EZ', 'GR'), ('Ireland', 'EZ', 'IE'), ('Finland', 'EZ', 'FI'), ('Switzerland', 'DM', 'CH'), ('Sweden', 'DM', 'SE'),
+    ('Denmark', 'DM', 'DK'), ('Norway', 'DM', 'NO'), ('Japan', 'DM', 'JP'), ('Australia', 'DM', 'AU'), ('Canada', 'DM', 'CA'),
+    ('New Zealand', 'DM', 'NZ'), ('Singapore', 'DM', 'SG'), ('Israel', 'EM', 'IL'), ('China', 'EM', 'CN'), ('South Korea', 'EM', 'KR'),
+    ('India', 'EM', 'IN'), ('Indonesia', 'EM', 'ID'), ('Malaysia', 'EM', 'MY'), ('Thailand', 'EM', 'TH'), ('Philippines', 'EM', 'PH'),
+    ('Vietnam', 'EM', 'VN'), ('Brazil', 'EM', 'BR'), ('Mexico', 'EM', 'MX'), ('Colombia', 'EM', 'CO'), ('Chile', 'EM', 'CL'),
+    ('Peru', 'EM', 'PE'), ('South Africa', 'EM', 'ZA'), ('Poland', 'EM', 'PL'), ('Czech Republic', 'EM', 'CZ'), ('Hungary', 'EM', 'HU'),
+    ('Romania', 'EM', 'RO'), ('Turkey', 'EM', 'TR'), ('Egypt', 'EM', 'EG'), ('Nigeria', 'EM', 'NG'), ('Kenya', 'EM', 'KE'), ('Pakistan', 'EM', 'PK'),
+]
+COLS = ['country', 'group', 'tenor', 'yield', 'prev', 'date', 'src']
 errs = []
+
+
+def num(s):
+    try:
+        return float(str(s).replace('%', '').replace(',', '').strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def cnbc():
+    """{(country, tenor): (yield, prev, date)} from CNBC; ~460 symbols in batches of 40."""
+    sym = {}
+    for name, _, cc in COUNTRIES:
+        for t in TENORS:
+            sym[(cc + t) if cc == 'US' else f'{cc}{t}-{cc}'] = (name, t)
+    keys, out = list(sym), {}
+    for i in range(0, len(keys), 40):
+        try:
+            r = S.get('https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol',
+                      params={'symbols': '|'.join(keys[i:i + 40]), 'output': 'json'}, timeout=(5, 20))
+            qs = r.json()['FormattedQuoteResult']['FormattedQuote']
+        except Exception as e:  # noqa: BLE001
+            errs.append(f'cnbc batch {i}: {str(e)[:80]}')
+            continue
+        for q in qs if isinstance(qs, list) else [qs]:
+            k = sym.get(q.get('symbol'))
+            y, p = num(q.get('last')), num(q.get('previous_day_closing'))
+            d = str(q.get('last_time') or '')[:10]
+            if k and str(q.get('code')) == '0' and y is not None and re.match(r'\d{4}-\d{2}-\d{2}$', d):
+                out[k] = (y, p if p is not None else y, d)
+    return out
 
 
 def get(url, **kw):
@@ -19,16 +75,21 @@ def get(url, **kw):
     return r.text
 
 
+def last2(v):
+    v = sorted(v)
+    return (v[-1][1], v[-2][1], v[-1][0]) if len(v) >= 2 else None
+
+
 def bundesbank():
     out = {}
     for t, k in (('2Y', 'R02XX'), ('5Y', 'R05XX'), ('10Y', 'R10XX'), ('30Y', 'R30XX')):
         txt = get(f'https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.{k}.R.A.A._Z._Z.A',
                   params={'lastNObservations': 3, 'format': 'csv'})
-        v = [(l.split(';')[0], float(l.split(';')[1].replace(',', '.'))) for l in txt.splitlines()
-             if re.match(r'\d{4}-\d{2}-\d{2};[-\d,.]+;?$', l)]
-        if len(v) >= 2:
-            out[t] = (v[-1][1], v[-2][1], v[-1][0])
-    return {'Germany': out}
+        q = last2([(l.split(';')[0], float(l.split(';')[1].replace(',', '.'))) for l in txt.splitlines()
+                   if re.match(r'\d{4}-\d{2}-\d{2};[-\d,.]+;?$', l)])
+        if q:
+            out[('Germany', t)] = q
+    return out
 
 
 def boc():
@@ -36,61 +97,88 @@ def boc():
     j = json.loads(get('https://www.bankofcanada.ca/valet/observations/' + ','.join(ids.values()) + '/json', params={'recent': 4}))
     out = {}
     for t, sid in ids.items():
-        v = [(o['d'], float(o[sid]['v'])) for o in j['observations'] if sid in o and o[sid].get('v') not in (None, '')]
-        if len(v) >= 2:
-            out[t] = (v[-1][1], v[-2][1], v[-1][0])
-    return {'Canada': out}
+        q = last2([(o['d'], float(o[sid]['v'])) for o in j['observations'] if o.get(sid, {}).get('v') not in (None, '')])
+        if q:
+            out[('Canada', t)] = q
+    return out
 
 
 def rba():
     rows = list(csv.reader(io.StringIO(get('https://www.rba.gov.au/statistics/tables/csv/f2-data.csv'))))
-    col = {'2Y': 1, '5Y': 3, '10Y': 4}
     data = [r for r in rows if r and re.match(r'\d{2}-[A-Za-z]{3}-\d{4}$', r[0])]
     out = {}
-    for t, c in col.items():
-        v = [(dt.datetime.strptime(r[0], '%d-%b-%Y').date().isoformat(), float(r[c])) for r in data if len(r) > c and r[c].strip()]
-        if len(v) >= 2:
-            out[t] = (v[-1][1], v[-2][1], v[-1][0])
-    return {'Australia': out}
+    for t, c in (('2Y', 1), ('5Y', 3), ('10Y', 4)):
+        q = last2([(dt.datetime.strptime(r[0], '%d-%b-%Y').date().isoformat(), float(r[c])) for r in data if len(r) > c and r[c].strip()])
+        if q:
+            out[('Australia', t)] = q
+    return out
+
+
+def boe():
+    start = (dt.date.today() - dt.timedelta(days=14)).strftime('%d/%b/%Y')
+    txt = get('https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp',
+              params={'csv.x': 'yes', 'Datefrom': start, 'Dateto': 'now', 'SeriesCodes': 'IUDSNPY,IUDMNPY',
+                      'CSVF': 'TN', 'UsingCodes': 'Y', 'VPD': 'Y', 'VFD': 'N'})
+    rows = [r for r in csv.reader(io.StringIO(txt)) if r and re.match(r'\d{2} \w{3} \d{4}$', r[0])]
+    out = {}
+    for t, c in (('5Y', 1), ('10Y', 2)):
+        q = last2([(dt.datetime.strptime(r[0], '%d %b %Y').date().isoformat(), float(r[c])) for r in rows if len(r) > c and r[c]])
+        if q:
+            out[('United Kingdom', t)] = q
+    return out
+
+
+def read_old():
+    old = {}
+    try:
+        body = F.read_text(encoding='utf-8').split('```tsv\n', 1)[1].split('```')[0].strip().splitlines()
+        cols = body[0].split('\t')
+        for l in body[1:]:
+            r = dict(zip(cols, l.split('\t')))
+            d = r.get('date', '')
+            if not re.match(r'\d{4}-\d{2}-\d{2}$', d):  # legacy files carried a time of day only
+                d = ''
+            old[(r['country'], r['tenor'])] = (num(r['yield']), num(r['prev']), d, r.get('src', 'snapshot') or 'snapshot', r['group'])
+    except Exception as e:  # noqa: BLE001
+        errs.append(f'old file: {e}')
+    return old
 
 
 def main():
-    txt = F.read_text(encoding='utf-8')
-    head, body = txt.split('```tsv\n', 1)
-    lines = body.split('```')[0].strip().splitlines()
-    cols = lines[0].split('\t')
-    rows = [dict(zip(cols, l.split('\t'))) for l in lines[1:] if l.strip()]
-    today = dt.date.today().isoformat()
-    new = {}
-    for fn in (bundesbank, boc, rba):
+    old = read_old()
+    snap_date = ''
+    m = re.search(r'(?:snapshot|fetched): (\d{4}-\d{2}-\d{2})', F.read_text(encoding='utf-8')) if F.exists() else None
+    if m:
+        snap_date = m.group(1)
+    fresh = {k: v + ('CNBC',) for k, v in cnbc().items()}
+    for fn, tag in ((bundesbank, 'Bundesbank'), (boc, 'Bank of Canada'), (rba, 'RBA'), (boe, 'Bank of England')):
         try:
-            new.update(fn())
+            for k, v in fn().items():
+                fresh.setdefault(k, v + (tag,))
         except Exception as e:  # noqa: BLE001
-            errs.append(f'{fn.__name__}: {str(e)[:100]}')
-    ok = 0
-    for r in rows:
-        q = new.get(r['country'], {}).get(r['tenor'])
-        if not q:
-            continue
-        y, p, d = q
-        if not 0 < y < 80:
-            continue
-        r['yield'], r['prev'] = f'{y:.3f}', f'{p:.3f}'
-        r['time'] = '12:00:00' if d >= (dt.date.today() - dt.timedelta(days=1)).isoformat() else dt.date.fromisoformat(d).strftime('%d/%m')
-        ok += 1
-    print(f'wgb: {ok} satır güncellendi; hata {len(errs)}', *errs[:6], sep='\n  ')
-    if not ok:
-        print('güncelleme yok; dosya değiştirilmedi')
+            errs.append(f'{tag}: {str(e)[:90]}')
+    group = {n: g for n, g, _ in COUNTRIES}
+    rows, n_new = [], 0
+    for name, g, _ in COUNTRIES:
+        for t in TENORS:
+            k = (name, t)
+            if k in fresh:
+                y, p, d, src = fresh[k]
+                if not -5 < y < 90:
+                    continue
+                rows.append([name, g, t, f'{y:.3f}', f'{p:.3f}', d, src])
+                n_new += 1
+            elif k in old and old[k][0] is not None:
+                y, p, d, src, _ = old[k]
+                rows.append([name, group.get(name, g), t, f'{y:.3f}', f'{(p if p is not None else y):.3f}', d or snap_date, src if src != 'CNBC' else 'CNBC (old)'])
+    print(f'wgb: {n_new} güncel satır, toplam {len(rows)}; hata {len(errs)}', *errs[:8], sep='\n  ')
+    if n_new < 40:
+        print('çok az güncel satır; dosya değiştirilmedi')
         return 0
-    # stamp: the file mixes fresh official rows with older snapshot rows, so keep the original snapshot date visible
-    old_fetched = re.search(r'fetched: (.*)', head).group(1) if 'fetched:' in head else ''
-    snap = re.search(r'snapshot: (.*)', head)
-    snap = snap.group(1) if snap else old_fetched
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime('%Y-%m-%d %H:%M')
-    meta = ('## metadata\nsource: Bundesbank, Bank of Canada, RBA (scripts/wgb.py); other countries: investing.com snapshot\n'
-            f'snapshot: {snap}\nfetched: {now} Istanbul\n## data\n')
-    out = meta + '```tsv\n' + '\t'.join(cols) + '\n' + '\n'.join('\t'.join(r[c] for c in cols) for r in rows) + '\n```\n'
-    F.write_text(out, encoding='utf-8')
+    meta = ('## metadata\nsource: CNBC benchmark quotes; Bundesbank, Bank of Canada, RBA, Bank of England where CNBC has none (scripts/wgb.py)\n'
+            f'fetched: {now} Istanbul\nfresh_rows: {n_new}\n## data\n')
+    F.write_text(meta + '```tsv\n' + '\t'.join(COLS) + '\n' + '\n'.join('\t'.join(r) for r in rows) + '\n```\n', encoding='utf-8')
     return 0
 
 
