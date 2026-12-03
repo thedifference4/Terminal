@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-03 15:06 Istanbul
+updated: 2026-12-03 16:04 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-03	AFB	Finansman	Sermaye piyasası aracı türünde düzeltme yapılması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706063
+2026-12-03	ALBTN	Yönetim	Genel Kurul Bilgilendirme Dokümanı Güncellemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706062
+2026-12-03	VAKVK	Finansman	TRDVVRKA2626 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının İtfa ve Kupon Ödemesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706053
 2026-12-03	KORTS	Finansman	TRSKORTA2614 ISIN kodlu borçlanma aracının 4. kupon ödeme ve itfa dönemine ilişkin açıklama (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706017
 2026-12-03	KOCFN	Finansman	TRSKCTFA2711 ISIN kodlu Tahvil 1.Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706010
 2026-12-03	BUCIM	Sermaye	Şirketimiz Bedelli ve Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706008
@@ -13,7 +16,6 @@ date	code	type	summary	source	url
 2026-12-03	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705962
 2026-12-03	TUCLK	Sermaye	Kayıtlı Sermaye Tavanı Kabul Edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1705960
 2026-12-03	MRBKF	Finansman	TRSMBKFA2719 ISIN Kodlu Tahvil İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1705955
-2026-12-03	VAKVK	Finansman	TRDVVRK32728 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1705954
 2026-12-03	DFKTR	Finansman	Finansman Bonosu İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1705946
 2026-12-03	PBT	Finansman	PASHA Yatırım Bankası Yeşil Bono İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1705933
 2026-12-03	ALBRK	Sermaye	Esas Sözleşme Değişikliğine İlişkin BDDK Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705877
@@ -76,7 +78,6 @@ date	code	type	summary	source	url
 2026-12-02	LINK	Yönetim	Bağımsız Denetim Kuruluşu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705650
 2026-12-02	POLHO	Özel durum	Zorunlu Pay Alım Teklifi Sürecine İlişkin SPK Onaylı Zorunlu Pay Alım Teklifi Bilgi Formu	KAP	https://www.kap.org.tr/tr/Bildirim/1705649
 2026-12-02	YKB	Satış	Yapı Kredi Portföy Yönetimi A.Ş. paylarının satışının tamamlanması ve Azimut Portföy Yönetimi ve Yapı Kredi Portföy Yönetimi A.Ş. ile Dağıtım Sözleşmesi imzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1705648
-2026-12-02	SEK	Finansman	TRSSKBKA0017 ISIN kodlu sermaye benzeri borçlanma aracının yirmi sekizinci kupon ödemesi yapılmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705620
 2026-12-02	PSDTC	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705618
 2026-12-02	AKFEN	Satış	Revize Pay Satış Bilgi Formunun SPK Tarafından Onaylanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705613
 2026-12-02	BORSK	Yönetim	Genel Kurul Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1705604
@@ -131,7 +132,6 @@ date	code	type	summary	source	url
 2026-12-01	POLHO	Özel durum	Zorunlu Pay Alım Teklifi Sürecine İlişkin SPK Başvurusu Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1704836
 2026-12-01	GWIND	Özel durum	Sustainable Fitch Kurumsal Derecelendirme (Entity Rating)	KAP	https://www.kap.org.tr/tr/Bildirim/1704834
 2026-12-01	ZGYO	Özel durum	Bilgilendirme, Ücretlendirme, Kâr Dağıtım, Bağış ve Yardım Politikalarının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1704833
-2026-12-01	VAKFA	Yönetim	Yönetim Kurulu Üye Değişiklikleri	KAP	https://www.kap.org.tr/tr/Bildirim/1704819
 2026-12-01	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1704818
 2026-12-01	ARCLK	Satış	Arçelik Hitachi Home Appliances B.V. Payının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1704817
 2026-12-01	HTTBT	Yeni iş	CEIBA Intercontinental?ın Hitit Bilgisayar Hizmetleri A.Ş.?nin yazılım çözümlerini kullanmaya başlaması	KAP	https://www.kap.org.tr/tr/Bildirim/1704815
