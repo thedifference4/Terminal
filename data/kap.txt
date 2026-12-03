@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-03 13:05 Istanbul
+updated: 2026-12-03 14:32 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-03	KORTS	Finansman	TRSKORTA2614 ISIN kodlu borçlanma aracının 4. kupon ödeme ve itfa dönemine ilişkin açıklama (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706017
+2026-12-03	KOCFN	Finansman	TRSKCTFA2711 ISIN kodlu Tahvil 1.Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706010
+2026-12-03	BUCIM	Sermaye	Şirketimiz Bedelli ve Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706008
+2026-12-03	TRFFA	Finansman	TRFAREN92713 ISIN kodlu ihracın 1. kupon ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706007
+2026-12-03	TVB	Finansman	Borçlanma Araçlarına İlişkin Satış Sonuçları Açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1706004
+2026-12-03	ISFIN	Finansman	TRFISFNA2619 ISIN Kodlu Finansman Bonosu Kupon Ödemesi ve İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1705994
 2026-12-03	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705962
 2026-12-03	TUCLK	Sermaye	Kayıtlı Sermaye Tavanı Kabul Edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1705960
 2026-12-03	MRBKF	Finansman	TRSMBKFA2719 ISIN Kodlu Tahvil İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1705955
@@ -18,7 +24,6 @@ date	code	type	summary	source	url
 2026-12-03	ULUFA	Finansman	Şirketimiz TRSULFK92710 ISIN Kodlu Değişken Faizli Borçlanma Aracımızın Kupon Ödemesine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1705824
 2026-12-03	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1705818
 2026-12-03	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1705817
-2026-12-03	TRFFA	Finansman	TRFAREN92713 KUPON ORAN BELİRLENMESİ	KAP	https://www.kap.org.tr/tr/Bildirim/1705816
 2026-12-03	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1705814
 2026-12-03	MIATK	Özel durum	Tripy?den Küresel Otonom Mobilite Alanında Stratejik İş Birliği Hak.	KAP	https://www.kap.org.tr/tr/Bildirim/1705799
 2026-12-03	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1705771
@@ -72,20 +77,16 @@ date	code	type	summary	source	url
 2026-12-02	POLHO	Özel durum	Zorunlu Pay Alım Teklifi Sürecine İlişkin SPK Onaylı Zorunlu Pay Alım Teklifi Bilgi Formu	KAP	https://www.kap.org.tr/tr/Bildirim/1705649
 2026-12-02	YKB	Satış	Yapı Kredi Portföy Yönetimi A.Ş. paylarının satışının tamamlanması ve Azimut Portföy Yönetimi ve Yapı Kredi Portföy Yönetimi A.Ş. ile Dağıtım Sözleşmesi imzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1705648
 2026-12-02	SEK	Finansman	TRSSKBKA0017 ISIN kodlu sermaye benzeri borçlanma aracının yirmi sekizinci kupon ödemesi yapılmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705620
-2026-12-02	GARAN	Finansman	Yurtdışı Piyasalara Tahvil İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1705619
 2026-12-02	PSDTC	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705618
 2026-12-02	AKFEN	Satış	Revize Pay Satış Bilgi Formunun SPK Tarafından Onaylanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705613
 2026-12-02	BORSK	Yönetim	Genel Kurul Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1705604
-2026-12-02	ULUFA	Finansman	Şirketimiz TRSULFK92710 ISIN Kodlu Değişken Faizli Borçlanma Aracımızın Kupon Oranına İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1705603
 2026-12-02	BAKAB	Yatırım	Yatırım Teşvik Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1705600
 2026-12-02	MZHLD	Özel durum	Ege Dünya Ticaret Merkezi Ticari ve İktisadi Bütünlüğü İhalesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705595
 2026-12-02	HKTM	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1705594
-2026-12-02	BORLS	Finansman	TRFBORL12613 ISIN kodlu Borçlanma aracı 4. kupon ve itfası hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705593
 2026-12-02	EPLAS	Özel durum	Ege Dünya Ticaret Merkezi Ticari ve İktisadi Bütünlüğü İhalesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705592
 2026-12-02	A1CAP	Özel durum	Organizasyonel Yapılanma Kapsamında Çalışan Sayısındaki Değişim	KAP	https://www.kap.org.tr/tr/Bildirim/1705591
 2026-12-02	KPEKS	Yatırım	Özbekistan Üretim Tesisi Yatırımı Kapsamında Ek Arazi Kira Hakkı İhalesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705589
 2026-12-02	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705563
-2026-12-02	ALNUS	Finansman	TRFSRMDA2637 ISIN kodlu borçlanma aracının kupon ve anapara ödemesinin yapılamaması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705561
 2026-12-02	TUCLK	Yönetim	Yönetim Kurulu Görev Dağılımı Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705518
 2026-12-02	TUCLK	Temettü	2.Olağan Genel Kurul Kar Dağıtım Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1705490
 2026-12-02	ALBRK	Sermaye	Esas Sözleşme Değişikliğine İlişkin BDDK ve SPK Başvuruları Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705421
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-11-30	BTCIM	Finansal	30.09.2026 Faaliyet Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1704018
 2026-11-30	AKFGY	Yatırım	Aylık Yatırımcı Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1704015
 2026-11-30	ALKLC	Özel durum	Üs Düzey Yönetici Hakkında,	KAP	https://www.kap.org.tr/tr/Bildirim/1704013
-2026-11-30	ANELE	Özel durum	Finansal sektöre olan borçların yeniden yapılandırılması hakkında,	KAP	https://www.kap.org.tr/tr/Bildirim/1704004
 ```
