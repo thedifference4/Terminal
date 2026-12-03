@@ -246,6 +246,17 @@ table.hm td { padding: 3px 6px; }
 .rk-t i.neg { background: var(--dn); }
 .rk-t u { position: absolute; top: -2px; bottom: -2px; border-left: 1px dashed #e8e8e8; }
 .rk-v { text-align: right; color: var(--yl); }
+
+/* ---- platform standard (same rules as the main terminal page) ---- */
+.tabs { flex-wrap: nowrap; gap: 2px; overflow-x: auto; scrollbar-width: none; } .tabs::-webkit-scrollbar { display: none; }
+.tabs button { padding: 3px 5px 3px 3px; font-size: 10px; letter-spacing: 0; white-space: nowrap; flex: 0 0 auto; }
+.tabs button .k { margin-right: 4px; padding: 0 3px; }
+.secbar button { font-size: 11px; letter-spacing: .04em; padding: 3px 9px 3px 4px; } .secbar button .k { margin-right: 5px; padding: 0 4px; }
+.fnbar button { font-size: 10px; padding: 2px 7px 2px 3px; gap: 5px; white-space: nowrap; }
+svg text, svg g[font-family] { font-family: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !important; }
+svg .domain { stroke: #3a3a3a; } svg .tick line { stroke: #3a3a3a; } svg .tick text { fill: var(--mu); }
+svg .grid line, svg .grid .tick line { stroke: #1b1b1b; stroke-dasharray: 2 3; } svg .grid path, svg .grid .domain { display: none; }
+button, input, select, textarea { font-family: inherit; }
 </style>
 
 <div class="bt">
