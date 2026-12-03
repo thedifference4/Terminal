@@ -65,7 +65,7 @@
     setAct(st.act); size(); redraw();
   }
   function size() {
-    if (innerWidth < 800) { grid.style.height = ''; return; }
+    if (innerWidth < 800 || st.l === 'L1') { grid.style.height = ''; return; } // one panel: the page itself scrolls
     grid.style.height = Math.max(420, innerHeight - grid.getBoundingClientRect().top - 6) + 'px';
   }
   function resolve(v) {
