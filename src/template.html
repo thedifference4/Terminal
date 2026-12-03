@@ -237,6 +237,10 @@ ul.soon li::marker { color: var(--am); }
 /* price ticks (src/tick.js) */
 @keyframes tkUp { 0% { background-color: rgba(46,230,107,.42); box-shadow: inset 0 0 0 1px rgba(46,230,107,.7); } 100% { background-color: transparent; box-shadow: inset 0 0 0 1px transparent; } }
 @keyframes tkDn { 0% { background-color: rgba(255,69,69,.42); box-shadow: inset 0 0 0 1px rgba(255,69,69,.7); } 100% { background-color: transparent; box-shadow: inset 0 0 0 1px transparent; } }
+.fxlive { display:inline-flex; align-items:center; gap:4px; margin-left:6px; padding:0 5px; border:1px solid #2ee66b55; border-radius:3px; color:#2ee66b; font-size:9px; letter-spacing:.06em; }
+.fxlive::before { content:""; width:6px; height:6px; border-radius:50%; background:#2ee66b; animation: fxlv 1.2s ease-in-out infinite; }
+.fxlive[hidden] { display:none; }
+@keyframes fxlv { 0%,100% { opacity:1; box-shadow:0 0 0 0 rgba(46,230,107,.6); } 50% { opacity:.35; box-shadow:0 0 0 4px rgba(46,230,107,0); } }
 .tkf-up { animation: tkUp 1.8s ease-out; } .tkf-dn { animation: tkDn 1.8s ease-out; }
 .tq-up { color: #2ee66b !important; font-weight: 700; text-shadow: 0 0 6px rgba(46,230,107,.55); }
 .tq-dn { color: #ff4545 !important; font-weight: 700; text-shadow: 0 0 6px rgba(255,69,69,.55); }
@@ -516,8 +520,8 @@ ul.soon li::marker { color: var(--am); }
   <!-- 3 FX -->
   <section class="page" id="fx" hidden>
 <div class="kv">
-      <div><div class="l">USD/TRY</div><div class="v" data-draw="fx-k-usd">—</div><div class="c" data-draw="fx-k-usd-c">—</div></div>
-      <div><div class="l">EUR/TRY</div><div class="v" data-draw="fx-k-eur">—</div><div class="c">CBRT</div></div>
+      <div><div class="l">USD/TRY <span class="fxlive" data-fxlive hidden>CANLI</span></div><div class="v" data-draw="fx-k-usd">—</div><div class="c" data-draw="fx-k-usd-c">—</div></div>
+      <div><div class="l">EUR/TRY <span class="fxlive" data-fxlive hidden>CANLI</span></div><div class="v" data-draw="fx-k-eur">—</div><div class="c" data-draw="fx-k-eur-c">—</div></div>
       <div><div class="l">BASKET (½ USD + ½ EUR)</div><div class="v" data-draw="fx-k-bsk">—</div><div class="c">TRY</div></div>
       <div><div class="l">USD/TRY 1Y FORWARD</div><div class="v" data-draw="fx-k-1y">—</div><div class="c" data-draw="fx-k-1y-c">—</div></div>
       <div><div class="l">USD/TRY REALISED VOL</div><div class="v" data-draw="fx-k-vol">—</div><div class="c">20-day, annualised</div></div>

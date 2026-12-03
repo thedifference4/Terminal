@@ -96,6 +96,7 @@ def main():
 <script>{read('src/autorefresh.js')}</script>
 <script>{read('src/band.js')}</script>
 <script>{read('src/live.js')}</script>
+<script>{read('src/fxstream.js')}</script>
 <script>{read('src/kapapi.js')}</script>
 <script>{read('src/makro.js')}</script>
 <script>{read('src/pulse.js')}</script>

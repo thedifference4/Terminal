@@ -124,6 +124,7 @@
   kv('fx-k-usd', () => ({ text: N(fxl('USD'), 4) }));
   kv('fx-k-usd-c', () => { const t = W('TRY'); return t && { text: 'TRY ' + PC(t.m1) + ' 1M vs USD', tone: t.m1 }; });
   kv('fx-k-eur', () => ({ text: N(fxl('EUR'), 4) }));
+  kv('fx-k-eur-c', () => { const e = W('EUR'); return e && { text: 'EUR/USD ' + N(e.quote, 4) }; });
   kv('fx-k-bsk', () => { const b = rows('fx_basket')[0]; return b && { text: N(b.basket, 4) }; });
   kv('fx-k-1y', () => { const f = rows('fx_fwdc').find((r) => r.tenor === '1Y'); return f && { text: N(f.fwd, 2) }; });
   kv('fx-k-1y-c', () => { const f = rows('fx_fwdc').find((r) => r.tenor === '1Y'); return f && { text: 'implied ' + PC(f.dep_period, 1) + ' · survey ' + N(f.survey12, 2) }; });
@@ -137,7 +138,7 @@
     tb.replaceChildren();
     rows('try_mon').sort((a, b) => (a.code === 'USD' ? -1 : b.code === 'USD' ? 1 : 0)).forEach((r) => {
       const tr = tb.insertRow(); cell(tr, (r.scale > 1 ? r.scale + ' ' : '') + r.code + '/TRY', r.code === 'USD' || r.code === 'EUR' ? 'yl' : 'hi'); cell(tr, r.name, 'mu');
-      cell(tr, N(r.per, dp(r.per)), 'r');
+      cell(tr, N(r.per, r.scale === 1 && r.per > 5 ? 4 : dp(r.per)), 'r');
       ['w1', 'm1', 'm3', 'm6'].forEach((k) => { const td = cell(tr, PC(r[k]), 'r'); td.style.background = heat(r[k] == null ? null : -r[k], 6); });
     });
   });
