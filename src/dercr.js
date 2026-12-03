@@ -38,6 +38,8 @@
   const thirdFri = (y, m) => { const d = new Date(Date.UTC(y, m, 1)); const off = (5 - d.getUTCDay() + 7) % 7; return new Date(Date.UTC(y, m, 1 + off + 14)); };
   const nextQ = (t) => { for (let k = 0; k < 6; k++) { const y = t.getUTCFullYear() + Math.floor((t.getUTCMonth() + k) / 12), m = (t.getUTCMonth() + k) % 12; if (m % 3 !== 2) continue; const e = thirdFri(y, m); if (e > t) return e; } return null; };
   const fxExp = (e) => new Date(+e - 4 * 864e5); // CME FX futures stop two business days before the third Wednesday, i.e. the Monday before
+  // assumed dividend yields (%, approximate; used only for the fair-basis column)
+  const DIVY = { 'ES=F': 1.2, 'NQ=F': 0.7, 'YM=F': 1.7, 'RTY=F': 1.3, 'NKD=F': 1.6 };
   dash.calc('df_eq', { inputs: ['futq', 'futs_spot', 'wiq1', 'wiq3', 'gq1'], title: 'df_eq', fn: (f, sp, w1, w3, g) => {
     const t = asof(), exp = nextQ(t), d = exp ? Math.max(1, Math.round((exp - t) / 864e5)) : null;
     const q = (rs, s) => ((rs || []).find((r) => r.symbol === s) || {}).current_price;
@@ -45,7 +47,7 @@
     return [['ES=F', 'E-mini S&P 500', '^GSPC', w1], ['NQ=F', 'E-mini Nasdaq 100', '^NDX', sp], ['YM=F', 'E-mini Dow', '^DJI', w1], ['RTY=F', 'E-mini Russell 2000', '^RUT', w1], ['NKD=F', 'Nikkei 225 (USD)', '^N225', w3]].map(([fs, name, ss, src]) => {
       const F = q(f, fs), S = q(src, ss); if (!isN(F) || !isN(S)) return null;
       const basis = F - S, carry = d ? R2((F / S - 1) * 360 / d * 100) : null;
-      return { fut: fs, name, spot: ss, F, S, basis: R2(basis), basis_pct: R2((F / S - 1) * 100), days: d, expiry: exp ? exp.toISOString().slice(0, 10) : null, carry, tbill: tb, div_implied: isN(carry) && isN(tb) ? R2(tb - carry) : null };
+      return { fut: fs, name, spot: ss, F, S, basis: R2(basis), basis_pct: R2((F / S - 1) * 100), days: d, expiry: exp ? exp.toISOString().slice(0, 10) : null, carry, tbill: tb, div_implied: isN(carry) && isN(tb) ? R2(tb - carry) : null, fair: isN(tb) && d ? R2(S * (tb - DIVY[fs]) / 100 * d / 360) : null };
     }).filter(Boolean);
   } });
   dash.calc('df_fx', { inputs: ['futq', 'fxq1', 'fi_policy'], title: 'df_fx', fn: (f, fx, pol) => {
@@ -103,7 +105,7 @@
   kv('dv-k-vix', () => { const r = V('^VIX'); return r && { text: N(r.v, 2) }; });
   kv('dv-k-vix-c', () => { const r = V('^VIX'); return r && { text: SN(r.w1) + ' 1W · ' + N(r.pct52, 0) + '% of 52W range', tone: -(r.w1 || 0) }; });
   kv('dv-k-term', () => { const a = V('^VIX'), b = V('^VIX3M'); return a && b && { text: N(a.v / b.v, 2) }; });
-  kv('dv-k-term-c', () => { const a = V('^VIX'), b = V('^VIX3M'); return a && b && { text: a.v > b.v ? 'VIX/VIX3M · backwardation (stress)' : 'VIX/VIX3M · contango (calm)', tone: b.v - a.v }; });
+  kv('dv-k-term-c', () => { const a = V('^VIX'), b = V('^VIX3M'); const q = a && b ? a.v / b.v : null; return a && b && { text: q >= 1.05 ? 'VIX/VIX3M · backwardation (stress)' : q > 1 ? 'VIX/VIX3M · slightly inverted (watch)' : 'VIX/VIX3M · contango (calm)', tone: b.v - a.v }; });
   kv('dv-k-move', () => { const r = V('^MOVE'); return r && { text: N(r.v, 1) }; });
   kv('dv-k-move-c', () => { const r = V('^MOVE'); return r && { text: SN(r.m1, 1) + ' 1M · bond vol', tone: -(r.m1 || 0) }; });
   kv('dv-k-vvix', () => { const r = V('^VVIX'); return r && { text: N(r.v, 1) }; });
@@ -135,13 +137,13 @@
   // FMON
   dash.draw('df-eq', (tb) => {
     tb.replaceChildren();
-    rows('df_eq').forEach((r) => { const tr = tb.insertRow(); cell(tr, r.fut, 'yl'); cell(tr, r.name, 'hi'); cell(tr, N(r.F, 2), 'r'); cell(tr, r.spot.replace('^', '') + ' ' + N(r.S, 2), 'r mu'); tone(cell(tr, SN(r.basis, 2), 'r'), r.basis); cell(tr, PC(r.basis_pct, 2), 'r'); cell(tr, r.days + 'd', 'r mu'); tone(cell(tr, PC(r.carry, 2), 'r'), r.carry); cell(tr, r.tbill == null ? '—' : N(r.tbill, 2) + '%', 'r mu'); cell(tr, PC(r.div_implied, 2), 'r'); const bad = isN(r.div_implied) && (r.div_implied < -1 || r.div_implied > 5); const f = cell(tr, bad ? 'timing gap?' : 'ok', bad ? 'dn' : 'mu'); f.title = bad ? 'An implied dividend yield this far from normal (0–4%) usually means the futures and cash prices were taken at different times.' : ''; });
+    rows('df_eq').forEach((r) => { const tr = tb.insertRow(); cell(tr, r.fut, 'yl'); cell(tr, r.name, 'hi'); cell(tr, N(r.F, 2), 'r'); cell(tr, r.spot.replace('^', '') + ' ' + N(r.S, 2), 'r mu'); tone(cell(tr, SN(r.basis, 2), 'r'), r.basis); cell(tr, PC(r.basis_pct, 2), 'r'); const fc = cell(tr, SN(r.fair, 1), 'r mu'); fc.title = 'Expected basis in index points: cash × (T-bill − assumed dividend yield) × days/360'; cell(tr, r.days + 'd', 'r mu'); const bad = isN(r.div_implied) && (r.div_implied < -1 || r.div_implied > 5); if (bad) { cell(tr, '—', 'r mu').title = 'Not meaningful: futures and cash prices are from different times'; } else tone(cell(tr, PC(r.carry, 2), 'r'), r.carry); cell(tr, r.tbill == null ? '—' : N(r.tbill, 2) + '%', 'r mu'); if (bad) { cell(tr, '—', 'r mu'); } else cell(tr, PC(r.div_implied, 2), 'r'); const f = cell(tr, bad ? 'timing gap?' : 'ok', bad ? 'dn' : 'mu'); f.title = bad ? 'An implied dividend yield this far from normal (0–4%) usually means the futures and cash prices were taken at different times.' : ''; });
   });
   dash.draw('df-fx', (tb) => {
     tb.replaceChildren();
     rows('df_fx').forEach((r) => { const tr = tb.insertRow(); cell(tr, r.fut, 'yl'); cell(tr, r.name, 'hi'); cell(tr, N(r.F, 4), 'r'); cell(tr, N(r.S, 4), 'r mu'); tone(cell(tr, SN(r.pts, 1), 'r'), r.pts); cell(tr, r.days + 'd', 'r mu'); tone(cell(tr, PC(r.implied, 2), 'r'), r.implied); cell(tr, r.policy == null ? '—' : SN(r.policy, 2) + '%', 'r'); const bad = isN(r.implied) && isN(r.policy) && Math.abs(r.implied - r.policy) > 1.5; const f = cell(tr, r.policy == null ? '—' : bad ? 'timing gap?' : 'ok', bad ? 'dn' : 'mu'); f.title = bad ? 'Implied gap far from the policy-rate gap: spot and futures were probably quoted at different times.' : ''; });
   });
-  dash.draw('df-bars', (el) => { const d = rows('df_eq').concat(rows('df_fx').map((r) => ({ name: r.name + ' (FX)', carry: r.implied }))); TT.hbars(el, d.filter((r) => isN(r.carry)).map((r) => ({ label: r.name, v: r.carry, color: /FX/.test(r.name) ? '#3cc8f0' : '#ffa028' })), { lw: 190, refs: [{ v: (rows('df_eq')[0] || {}).tbill, label: '3M T-bill', color: '#2ee66b' }] }); });
+  dash.draw('df-bars', (el) => { const d = rows('df_eq').filter((r) => !(isN(r.div_implied) && (r.div_implied < -1 || r.div_implied > 5))).concat(rows('df_fx').map((r) => ({ name: r.name + ' (FX)', carry: r.implied }))); TT.hbars(el, d.filter((r) => isN(r.carry)).map((r) => ({ label: r.name, v: r.carry, color: /FX/.test(r.name) ? '#3cc8f0' : '#ffa028' })), { lw: 190, refs: [{ v: (rows('df_eq')[0] || {}).tbill, label: '3M T-bill', color: '#2ee66b' }] }); });
 
   // ===== Credit KPIs =====
   const LR = (id, k) => { const v = rows(id).filter((r) => isN(r[k])); return v.length ? v[v.length - 1] : null; };
