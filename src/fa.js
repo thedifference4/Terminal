@@ -4,7 +4,7 @@
 (function () {
   const P = window.TTparse;
   const opt = (f) => (a) => (typeof a.answer === 'string' && !a.answer.trim()) ? [] : f(a);
-  ['fa_bist', 'fa_ndx'].forEach((id) => dash.loader(id, { description: '', fn: opt(P.tsv) }));
+  ['fa_bist', 'fa_ndx', 'fa_sec_bist', 'fa_sec_ndx'].forEach((id) => dash.loader(id, { description: '', fn: opt(P.tsv) }));
   const isN = (v) => typeof v === 'number' && isFinite(v);
   const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
@@ -13,9 +13,9 @@
   const LABEL = (s) => !isN(s) ? '—' : s > 0.5 ? 'Güçlü pozitif' : s >= 0.1 ? 'Pozitif' : s <= -0.5 ? 'Güçlü negatif' : s <= -0.1 ? 'Negatif' : 'Nötr';
   const COLOR = (s) => !isN(s) ? '#2a2a2a' : s > 0.5 ? '#0f8a3c' : s >= 0.3 ? '#16723a' : s >= 0.1 ? '#22543a' : s > -0.1 ? '#3a3a3a' : s > -0.3 ? '#5c2a2a' : s > -0.5 ? '#8a2626' : '#c42020';
   const UNI = {
-    bist: { heat: 'heat_bist', fa: 'fa_bist', label: 'BIST 100', cur: 'TL' },
-    bistx: { heat: 'heat_bistx', fa: 'fa_bist', label: 'BIST 100 dışı · hacim liderleri', cur: 'TL' },
-    ndx: { heat: 'heat_ndx', fa: 'fa_ndx', label: 'Nasdaq-100', cur: '$' },
+    bist: { heat: 'heat_bist', fa: 'fa_bist', sec: 'fa_sec_bist', label: 'BIST 100', cur: 'TL' },
+    bistx: { heat: 'heat_bistx', fa: 'fa_bist', sec: 'fa_sec_bist', label: 'BIST 100 dışı · hacim liderleri', cur: 'TL' },
+    ndx: { heat: 'heat_ndx', fa: 'fa_ndx', sec: 'fa_sec_ndx', label: 'Nasdaq-100', cur: '$' },
   };
   const st = { uni: 'bist', color: 'comb', sort: 'comb', filter: '' };
   const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
@@ -31,6 +31,7 @@
       const fund = isN(f.fscore) ? (f.fscore - 50) / 50 : null;
       const comb = isN(tech) && isN(fund) ? 0.5 * tech + 0.5 * fund : null;
       return Object.assign({}, f, { symbol: String(h.symbol), name: h.name || f.name || '', price: h.price, chg1d: h.chg1d, chg1w: h.chg1w, chg1m: h.chg1m, rsi: h.rsi, tech, fund, comb,
+        cheap: isN(f.pe_rel) ? -f.pe_rel : null,
         val: isN(f.s_val) ? (f.s_val - 50) / 50 : null, prof: isN(f.s_prof) ? (f.s_prof - 50) / 50 : null, growth: isN(f.s_growth) ? (f.s_growth - 50) / 50 : null, health: isN(f.s_health) ? (f.s_health - 50) / 50 : null });
     });
   }
@@ -40,7 +41,7 @@
     const g = (x) => isN(x[st.sort]) ? x[st.sort] : -1e9;
     return r.sort(st.sort === 'az' ? (a, b) => a.symbol.localeCompare(b.symbol) : (a, b) => g(b) - g(a) || a.symbol.localeCompare(b.symbol));
   }
-  const redraw = () => ['fa-grid', 'fa-tbl', 'fa-scatter', 'fa-ctl'].concat(KPI).forEach((n) => window.TTredraw(n));
+  const redraw = () => ['fa-grid', 'fa-tbl', 'fa-scatter', 'fa-ctl', 'fa-sec', 'fa-sec-bars'].concat(KPI).forEach((n) => window.TTredraw(n));
   const KPI = ['fa-k-n', 'fa-k-n-c', 'fa-k-f', 'fa-k-f-c', 'fa-k-c', 'fa-k-c-c', 'fa-k-top', 'fa-k-top-c', 'fa-k-agr', 'fa-k-agr-c', 'fa-k-bot', 'fa-k-bot-c'];
 
   const kv = (name, fn) => dash.draw(name, (el) => { const r = data(); el.textContent = r.length ? fn(r) : '—'; });
@@ -65,13 +66,15 @@
       b.addEventListener('click', () => { st[key] = val; redraw(); }); el.appendChild(b); };
     lab('Evren:'); mk('BIST 100', 'uni', 'bist'); mk('BIST 100 dışı · hacim', 'uni', 'bistx'); mk('Nasdaq-100', 'uni', 'ndx');
     lab('Renk:'); mk('Birleşik', 'color', 'comb'); mk('Temel', 'color', 'fund'); mk('Teknik', 'color', 'tech');
-    lab('Sırala:'); mk('Birleşik', 'sort', 'comb'); mk('Temel', 'sort', 'fund'); mk('Teknik', 'sort', 'tech'); mk('Değerleme', 'sort', 'val'); mk('Karlılık', 'sort', 'prof'); mk('Büyüme', 'sort', 'growth'); mk('Sağlamlık', 'sort', 'health'); mk('A–Z', 'sort', 'az');
+    lab('Sırala:'); mk('Birleşik', 'sort', 'comb'); mk('Temel', 'sort', 'fund'); mk('Teknik', 'sort', 'tech'); mk('Değerleme', 'sort', 'val'); mk('Karlılık', 'sort', 'prof'); mk('Büyüme', 'sort', 'growth'); mk('Sağlamlık', 'sort', 'health'); mk('Sektöre göre ucuz', 'sort', 'cheap'); mk('A–Z', 'sort', 'az');
     lab('Göster:'); mk('Tümü', 'filter', ''); mk('Birleşik +', 'filter', 'pos'); mk('Birleşik −', 'filter', 'neg'); mk('İkisi de +', 'filter', 'both'); mk('İkisi de −', 'filter', 'bothneg'); mk('Ayrışan', 'filter', 'div');
   });
   const tip = (x) => x.symbol + (x.name ? ' · ' + x.name : '') + (x.sector ? '\n' + x.sector : '') +
     '\nBirleşik ' + S(x.comb) + ' (' + LABEL(x.comb) + ') = ½ teknik ' + S(x.tech) + ' + ½ temel ' + S(x.fund) +
     '\nTemel skor ' + N(x.fscore, 0) + '/100 · değerleme ' + N(x.s_val, 0) + ' · karlılık ' + N(x.s_prof, 0) + ' · büyüme ' + N(x.s_growth, 0) + ' · sağlamlık ' + N(x.s_health, 0) +
     '\nF/K ' + N(x.pe, 1) + ' · PD/DD ' + N(x.pb, 2) + ' · FD/FAVÖK ' + N(x.ev_ebitda, 1) + ' · ROE ' + PC(x.roe) + ' · net marj ' + PC(x.net_margin) +
+    '\nSektör medyanı: F/K ' + N(x.sec_pe, 1) + ' · PD/DD ' + N(x.sec_pb, 2) + ' · FD/FAVÖK ' + N(x.sec_ev, 1) + (isN(x.pe_rel) ? ' · hisse F/K sektöre göre ' + PC(x.pe_rel, 0) : '') +
+    '\nPEG ' + N(x.peg, 2) + ' · F/SNA ' + N(x.p_fcf, 1) + ' · ROIC ' + PC(x.roic) + ' · Piotroski ' + N(x.piotroski, 0) + '/9 · Altman Z ' + N(x.altman, 1) +
     '\nGelir büyümesi ' + PC(x.rev_g) + ' · HBK büyümesi ' + PC(x.eps_g) + ' · borç/özkaynak ' + N(x.de, 2) + ' · temettü ' + PC(x.dy, 2) +
     '\nFiyat ' + N(x.price) + ' · 1G ' + PC(x.chg1d) + ' · 1A ' + PC(x.chg1m);
   dash.draw('fa-grid', (el) => {
@@ -118,11 +121,38 @@
       const te = c(S(x.tech), 'r'); te.style.background = COLOR(x.tech); te.style.color = '#fff';
       const fu = c(S(x.fund), 'r'); fu.style.background = COLOR(x.fund); fu.style.color = '#fff';
       ['s_val', 's_prof', 's_growth', 's_health'].forEach((k) => { const td = c(N(x[k], 0), 'r'); if (isN(x[k])) td.classList.add(x[k] >= 60 ? 'up' : x[k] <= 40 ? 'dn' : 'mu'); });
-      c(isN(x.pe) ? (x.pe > 0 ? N(x.pe, 1) : 'zarar') : '—', 'r mu'); c(N(x.pb, 2), 'r mu'); c(isN(x.ev_ebitda) ? (x.ev_ebitda > 0 ? N(x.ev_ebitda, 1) : 'neg.') : '—', 'r mu');
+      c(isN(x.pe) ? (x.pe > 0 ? N(x.pe, 1) : 'zarar') : '—', 'r mu'); c(N(x.sec_pe, 1), 'r mu');
+      const rel = c(isN(x.pe_rel) ? PC(x.pe_rel, 0) : '—', 'r'); if (isN(x.pe_rel)) rel.classList.add(x.pe_rel <= -20 ? 'up' : x.pe_rel >= 20 ? 'dn' : 'mu');
+      c(N(x.pb, 2), 'r mu'); c(isN(x.ev_ebitda) ? (x.ev_ebitda > 0 ? N(x.ev_ebitda, 1) : 'neg.') : '—', 'r mu');
       ud(c(PC(x.roe), 'r'), x.roe); ud(c(PC(x.net_margin), 'r'), x.net_margin); ud(c(PC(x.rev_g, 0), 'r'), x.rev_g); ud(c(PC(x.eps_g, 0), 'r'), x.eps_g);
-      c(N(x.de, 2), 'r mu'); c(isN(x.dy) ? N(x.dy, 2) + '%' : '—', 'r mu');
+      c(N(x.de, 2), 'r mu'); c(isN(x.dy) ? N(x.dy, 2) + '%' : '—', 'r mu'); c(N(x.peg, 2), 'r mu'); ud(c(PC(x.roic), 'r'), x.roic);
+      const pf = c(isN(x.piotroski) ? N(x.piotroski, 0) : '—', 'r'); if (isN(x.piotroski)) pf.classList.add(x.piotroski >= 7 ? 'up' : x.piotroski <= 3 ? 'dn' : 'mu');
       c(isN(x.mcap) ? N(x.mcap / 1e9, 1) : '—', 'r mu');
       ud(c(PC(x.chg1d), 'r'), x.chg1d);
     });
+  });
+  // Sector view: medians over the whole pool (BIST: ~575 stocks; Nasdaq-100)
+  const SEC = { pe: 'Medyan F/K', pe_w: 'Ağırlıklı F/K', pb: 'Medyan PD/DD', ev_ebitda: 'Medyan FD/FAVÖK', roe: 'Medyan ROE', fscore: 'Temel skor' };
+  st.secm = 'pe';
+  const secRows = () => rows(UNI[st.uni].sec).filter((r) => r.sector);
+  dash.draw('fa-sec', (tb) => {
+    tb.replaceChildren(); const r = secRows();
+    if (!r.length) { const td = tb.insertRow().insertCell(); td.colSpan = 13; td.className = 'mu'; td.textContent = 'Sektör verisi bekleniyor (fundamentals.yml).'; return; }
+    r.forEach((x) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
+      const s0 = c(x.sector, 'hi'); s0.style.fontWeight = 700; c(String(x.n) + (st.uni !== 'ndx' ? ' (' + x.n100 + ')' : ''), 'r mu'); c(isN(x.mcap) ? N(x.mcap / 1e9, 0) : '—', 'r mu');
+      c(N(x.pe, 1), 'r yl'); c(N(x.pe_w, 1), 'r'); c(N(x.pb, 2), 'r'); c(N(x.ev_ebitda, 1), 'r'); c(PC(x.roe), 'r'); c(PC(x.net_margin), 'r'); c(PC(x.rev_g, 0), 'r'); c(isN(x.dy) ? N(x.dy, 2) + '%' : '—', 'r mu');
+      const fs = c(N(x.fscore, 0), 'r'); if (isN(x.fscore)) fs.classList.add(x.fscore >= 55 ? 'up' : x.fscore <= 45 ? 'dn' : 'mu');
+      c((x.cheap ? '↓ ' + x.cheap : '') + (x.rich ? '  ↑ ' + x.rich : ''), 'mu'); });
+  });
+  dash.draw('fa-sec-ctl', (el) => {
+    el.replaceChildren();
+    Object.entries(SEC).forEach(([k, t]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', String(st.secm === k));
+      b.addEventListener('click', () => { st.secm = k; window.TTredraw('fa-sec-ctl'); window.TTredraw('fa-sec-bars'); }); el.appendChild(b); });
+  });
+  dash.draw('fa-sec-bars', (el) => {
+    const k = st.secm, r = secRows().filter((x) => isN(x[k]) && x.sector !== 'Diğer' && x.sector !== 'Miscellaneous' && x.n >= 4).sort((a, b) => a[k] - b[k]);
+    if (!r.length) { el.replaceChildren(); return; }
+    const pct = k === 'roe', d = k === 'pb' ? 2 : k === 'fscore' ? 0 : 1;
+    TT.hbars(el, r.map((x) => ({ label: x.sector, v: x[k], color: k === 'fscore' || k === 'roe' ? (x[k] >= (k === 'roe' ? 0 : 50) ? '#2ee66b' : '#ff4545') : '#ffa028' })), { lw: 170, rh: 20, fmt: (v) => (pct ? '%' : '') + N(v, d) });
   });
 })();
