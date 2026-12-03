@@ -284,8 +284,10 @@
   // ---------- MTGE / futures ----------
   dash.draw('mtge-table', (tb) => {
     tb.replaceChildren(); let grp = null;
-    rows('mtge').forEach((r) => {
-      if (r.group !== grp) { grp = r.group; const tr = tb.insertRow(); const td = cell(tr, grp.toUpperCase(), 'am'); td.colSpan = 8; td.style.fontSize = '10px'; td.style.letterSpacing = '.06em'; td.style.paddingTop = '6px'; }
+    // keep each group together (the source interleaves UST futures rows)
+    const order = []; rows('mtge').forEach((r) => { if (!order.includes(r.group)) order.push(r.group); });
+    rows('mtge').slice().sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)).forEach((r) => {
+      if (r.group !== grp) { grp = r.group; const tr = tb.insertRow(); const td = cell(tr, grp.toUpperCase(), 'am'); td.colSpan = 7; td.style.fontSize = '10px'; td.style.letterSpacing = '.06em'; td.style.paddingTop = '6px'; }
       const tr = tb.insertRow(); cell(tr, r.symbol, 'hi'); cell(tr, r.desc, 'mu'); cell(tr, N(r.px, r.px > 100 && r.group === 'UST futures' ? 4 : 2), 'r');
       rangeBar(tr.insertCell(), r.lo, r.hi, r.px); cell(tr, r.pos == null ? '—' : N(r.pos, 0) + '%', 'r');
       tone(cell(tr, r.from_hi == null ? '—' : N(r.from_hi, 2) + '%', 'r'), r.from_hi);
