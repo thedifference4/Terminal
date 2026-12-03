@@ -1,3 +1,5 @@
+// Inside the main terminal (iframe) the main page already provides the header and the TCMB / BDDK / TBB switch.
+try { if (window.self !== window.top) document.documentElement.classList.add('embed'); } catch (e) { document.documentElement.classList.add('embed'); }
 // Navigation. Three layers: section (HOME · TCMB-EVDS · BDDK) → page tab → function bar.
 // Deep links #page/FUNCTION; keys: 0/H home, E/B sections, 1–9 pages of the current section, [ ] functions, / command line.
 (function () {
@@ -82,4 +84,15 @@
     if (h[0] && PAGES.includes(h[0])) show(h[0], h[1] && h[1].toUpperCase());
     else if (h[0] && go(h[0])) { /* alias */ } else show('home');
   });
+})();
+
+// Function bars show only the function code; the selected function also shows its label (tooltip for the others).
+(function () {
+  const init = () => document.querySelectorAll('.fnbar button').forEach((b) => {
+    if (b.querySelector('.lb')) return;
+    const txt = [...b.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()); if (!txt.length) return;
+    const s = document.createElement('span'); s.className = 'lb'; s.textContent = txt.map((n) => n.textContent).join('').trim();
+    txt.forEach((n) => n.remove()); b.appendChild(s); if (!b.title) b.title = s.textContent;
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
