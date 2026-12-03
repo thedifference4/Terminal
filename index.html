@@ -186,7 +186,7 @@ tr.nw-day td { color: var(--cy); font-weight: 700; padding-top: 8px; border-bott
 
 .fnbar { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 4px; padding: 3px; background: #0b0b0b; border: 1px solid var(--ln); align-items: stretch; }
 .fnbar button { font: inherit; font-size: 10px; background: #141414; color: var(--mu); border: 1px solid #2a2a2a; padding: 2px 7px 2px 3px; cursor: pointer; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
-.fnbar.compact { flex-wrap: nowrap; } .fnbar.compact button:not([aria-selected="true"]) .lb { display: none; } .fnbar.compact button:not([aria-selected="true"]) { padding-right: 3px; }
+.fnbar button:not([aria-selected="true"]) .lb { display: none; } .fnbar button:not([aria-selected="true"]) { padding-right: 3px; }
 .fnbar button b { background: #2a1d05; color: var(--am); padding: 1px 5px; font-weight: 700; letter-spacing: .05em; }
 .fnbar button:hover { color: var(--tx); border-color: #4a4a4a; }
 .fnbar button[aria-selected="true"] { background: var(--am); color: #000; border-color: var(--am); }
@@ -7610,15 +7610,8 @@ window.FI = (function () {
   });
 })();
 
-// Function bars: keep each on one line. Labels sit in .lb; when a bar would wrap, only the selected function keeps its label
-// (the others show their code, with the label as a tooltip). Re-checked whenever a bar is shown or resized.
+// Function bars show only the function code; the selected function also shows its label, the others carry it as a tooltip.
 (function () {
-  const fit = (f) => {
-    if (!f.offsetParent) return;
-    f.classList.remove('compact');
-    const b = f.querySelector('button'); if (!b) return;
-    if (f.scrollHeight > b.offsetHeight * 1.7 + 8) f.classList.add('compact');
-  };
   const init = () => {
     document.querySelectorAll('.fnbar button').forEach((b) => {
       if (b.querySelector('.lb')) return;
@@ -7627,8 +7620,6 @@ window.FI = (function () {
       const s = document.createElement('span'); s.className = 'lb'; s.textContent = txt.map((n) => n.textContent).join('').trim();
       txt.forEach((n) => n.remove()); b.appendChild(s); if (!b.title) b.title = s.textContent;
     });
-    const ro = new ResizeObserver((es) => es.forEach((e) => { if (e.contentRect.width) fit(e.target); }));
-    document.querySelectorAll('.fnbar').forEach((f) => { ro.observe(f); f.addEventListener('click', () => setTimeout(() => fit(f), 0)); });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

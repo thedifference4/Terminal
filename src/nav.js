@@ -93,15 +93,8 @@
   });
 })();
 
-// Function bars: keep each on one line. Labels sit in .lb; when a bar would wrap, only the selected function keeps its label
-// (the others show their code, with the label as a tooltip). Re-checked whenever a bar is shown or resized.
+// Function bars show only the function code; the selected function also shows its label, the others carry it as a tooltip.
 (function () {
-  const fit = (f) => {
-    if (!f.offsetParent) return;
-    f.classList.remove('compact');
-    const b = f.querySelector('button'); if (!b) return;
-    if (f.scrollHeight > b.offsetHeight * 1.7 + 8) f.classList.add('compact');
-  };
   const init = () => {
     document.querySelectorAll('.fnbar button').forEach((b) => {
       if (b.querySelector('.lb')) return;
@@ -110,8 +103,6 @@
       const s = document.createElement('span'); s.className = 'lb'; s.textContent = txt.map((n) => n.textContent).join('').trim();
       txt.forEach((n) => n.remove()); b.appendChild(s); if (!b.title) b.title = s.textContent;
     });
-    const ro = new ResizeObserver((es) => es.forEach((e) => { if (e.contentRect.width) fit(e.target); }));
-    document.querySelectorAll('.fnbar').forEach((f) => { ro.observe(f); f.addEventListener('click', () => setTimeout(() => fit(f), 0)); });
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
