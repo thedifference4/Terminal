@@ -364,7 +364,7 @@ ul.soon li::marker { color: var(--am); }
   </section>
   <!-- 2 FIXED INCOME -->
   <section class="page" id="fixed" hidden>
-<div class="fnbar" role="tablist"><button data-fn="GOVT" aria-selected="true"><b>GOVT</b>TRY curve</button><button data-fn="YAS" aria-selected="false"><b>YAS</b>Screener · analytics</button><button data-fn="WB" aria-selected="false"><b>WB</b>World bonds</button><button data-fn="UST" aria-selected="false"><b>UST</b>US Treasuries</button><button data-fn="NIM" aria-selected="false"><b>NIM</b>Issuance</button><button data-fn="NEWS" aria-selected="false"><b>NEWS</b>News · calendar</button></div>
+<div class="fnbar" role="tablist"><button data-fn="GOVT" aria-selected="true"><b>GOVT</b>TRY curve</button><button data-fn="YAS" aria-selected="false"><b>YAS</b>Screener · analytics</button><button data-fn="WB" aria-selected="false"><b>WB</b>World bonds</button><button data-fn="UST" aria-selected="false"><b>UST</b>US Treasuries</button><button data-fn="SWAP" aria-selected="false"><b>SWAP</b>TL swap-equivalent</button><button data-fn="NIM" aria-selected="false"><b>NIM</b>Issuance</button><button data-fn="NEWS" aria-selected="false"><b>NEWS</b>News · calendar</button></div>
 <p class="news fistat" data-draw="fi-status" style="margin-top:4px;font-size:11px"></p>
 <div class="fsub" data-fn="GOVT">
 <p class="news" data-draw="fi-sum" style="margin-bottom:4px"></p>
@@ -453,6 +453,11 @@ ul.soon li::marker { color: var(--am); }
         <div class="tw" style="margin-top:6px"><table class="tb"><thead><tr><th>Ticker</th><th>Exposure</th><th class="r">Price</th><th class="r">1W</th><th class="r">1M</th><th class="r">3M</th><th class="r">6M</th><th>6M trend</th><th>52W range</th><th class="r">Dist. yld</th></tr></thead><tbody data-draw="g-etf"></tbody></table></div>
         <p class="note">Price returns of listed bond ETFs used as market proxies for each segment (USD). Distribution yield is trailing income, not yield to maturity. Sovereign CDS are not in the connected sources.</p></div></div>
 </div>
+</div>
+<div class="fsub" data-fn="SWAP" hidden>
+    <div style="margin-top:4px"><div class="pn"><h2><span class="n">SWAP</span>TL swap-equivalent curve<span class="s">two independent market-implied TRY rate curves · bills vs USD/TRY futures</span></h2><div class="bd"><div class="tt-chart" data-draw="ois-swap" aria-label="TL swap-equivalent curve"></div>
+      <div class="tw" style="margin-top:6px"><table class="tb"><thead><tr><th>Tenor</th><th class="r">Days</th><th class="r">T-bill</th><th class="r">VİOP-implied</th><th class="r">Gap</th></tr></thead><tbody data-draw="ois-swap-t"></tbody></table></div>
+      <p class="note" data-draw="ois-swap-note"></p></div></div></div>
 </div>
 <div class="fsub" data-fn="NIM" hidden>
 
@@ -653,9 +658,6 @@ ul.soon li::marker { color: var(--am); }
       <div class="pn"><h2><span class="n">OIS 4</span>Track record: what bills priced vs what TLREF did<span class="s">3-month constant maturity · since June 2025</span></h2><div class="bd"><div class="tt-chart" data-draw="ois-hist" aria-label="Bill-implied vs realised overnight rate"></div><div class="tt-chart sm" style="margin-top:6px" data-draw="ois-spread" aria-label="Pricing error"></div><p class="note">Each day the bills imply an average overnight rate for the next three months (interpolated between bills). The white line shows what TLREF actually averaged over those three months. Since mid-2025 bills have priced the overnight rate well below the outcome in every window: partly cuts that did not come (the CBRT tightened in March 2026), partly a persistent richness of bills. The orange dashed line in OIS 1 shows the next three months with the median gap of the latest six months of completed windows removed.</p></div></div>
       <div class="pn"><h2><span class="n">OIS 5</span>What economists expect<span class="s">CBRT Survey of Market Participants vs the actual policy rate · monthly</span></h2><div class="bd"><div class="tt-chart" data-draw="ois-survey" aria-label="Policy rate expectations"></div><p class="note">The year-end expectation switches to the following year every January, so each target year is drawn as its own line.</p></div></div>
     </div>
-    <div style="margin-top:4px"><div class="pn"><h2><span class="n">OIS 6</span>TL swap-equivalent curve<span class="s">two independent market-implied TRY rate curves · bills vs USD/TRY futures</span></h2><div class="bd"><div class="tt-chart" data-draw="ois-swap" aria-label="TL swap-equivalent curve"></div>
-      <div class="tw" style="margin-top:6px"><table class="tb"><thead><tr><th>Tenor</th><th class="r">Days</th><th class="r">T-bill</th><th class="r">VİOP-implied</th><th class="r">Gap</th></tr></thead><tbody data-draw="ois-swap-t"></tbody></table></div>
-      <p class="note" data-draw="ois-swap-note"></p></div></div></div>
 </div>
 <div class="fsub" data-fn="FUT" hidden>
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">WIRP</span>US rate expectations · Fed funds &amp; SOFR futures<span class="s">implied rate = 100 − price</span></h2><div class="bd"><div class="tt-chart" style="min-height:250px" data-draw="wirp-chart" aria-label="Implied US policy rate path"></div><div class="tw" style="margin-top:6px;max-height:260px;overflow:auto"><table class="tb sticky"><thead><tr><th>Contract</th><th>Type</th><th>Month</th><th class="r">Price</th><th class="r">Implied</th><th class="r">vs policy bp</th><th class="r">vs front bp</th><th class="r">25bp moves</th></tr></thead><tbody data-draw="wirp-table"></tbody></table></div><p class="note">CME 30-day Fed funds and 3-month SOFR futures (Yahoo Finance via Borsa). The policy-rate reference is the BIS monthly series, so a decision after its last month is not reflected there; compare the front contract instead.</p></div></div></div>

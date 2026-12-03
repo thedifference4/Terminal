@@ -340,7 +340,7 @@
     TEN.forEach(([lab, d]) => {
       const b = interp(s.b, d), v = interp(s.v, d); if (b == null && v == null) return;
       const tr = tb.insertRow(); cell(tr, lab, 'cy'); cell(tr, N(d, 0), 'r mu'); cell(tr, b == null ? '—' : N(b) + '%', 'r'); cell(tr, v == null ? '—' : N(v) + '%', 'r yl');
-      const g = b != null && v != null ? (v - b) * 100 : null; cell(tr, g == null ? '—' : (g > 0 ? '+' : g < 0 ? '−' : '±') + N(Math.abs(g), 0) + ' bp', 'r' + (g != null && g > 0 ? ' up' : g != null && g < 0 ? ' dn' : ''));
+      const g = b != null && v != null ? (v - b) * 100 : null; cell(tr, g == null ? '—' : (g > 0 ? '+' : g < 0 ? '−' : '±') + N(Math.abs(g), 0) + ' bp', 'r');
     });
   });
   dash.draw('ois-swap-note', (el) => {
