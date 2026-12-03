@@ -143,6 +143,14 @@ def main():
     for metal in sorted({r['metal'] for r in rows}):
         cur = sorted([r for r in rows if r['metal'] == metal and (r['expiry'] - TODAY).days > 0], key=lambda r: r['expiry'])
         venue_spot = spots.get(metal)
+        # the spot feed is a daily close and is often a day stale next to live futures: a front-contract premium that
+        # annualises beyond a plausible carry (USD ≤ 12%, TRY gram ≤ 80%) means the gap is timing, not carry → no spot
+        if venue_spot and cur:
+            d0 = max(1, (cur[0]['expiry'] - TODAY).days)
+            if 0.5 < cur[0]['price'] / venue_spot < 2:
+                lim = 80 if metal.endswith('_try') else 12
+                if abs((cur[0]['price'] / venue_spot - 1) * 100 * 365 / d0) > lim:
+                    venue_spot = None
         # VİOP USD-quoted metals share the CME spot; VİOP TRY gram contracts use gram spot when quoted per gram
         prev = None
         for r in cur:

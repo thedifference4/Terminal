@@ -161,7 +161,7 @@
   });
   dash.draw('cm-goldtry-tbl', (tb) => {
     tb.replaceChildren(); const g = rows('cm_gold_try')[0]; if (!g) return;
-    [['Gram gold (market), TRY', N(g.gram, 2)], ['Gram gold implied by COMEX × USD/TRY', N(g.implied, 2)], ['Local premium / discount', PC(g.premium, 2)], ['Quarter coin (≈1.6065 g, 22k) gold value', N(g.quarter, 0) + ' TRY'], ['Ounce in TRY', N(g.ounce_try, 0)], ['Gram gold, 1 day', PC(g.d1)], ['Gram gold, 1 week', PC(g.w1)], ['Gram gold, 1 month', PC(g.m1)], ['Gram gold, 3 months', PC(g.m3)]].forEach(([a, b]) => { const tr = tb.insertRow(); cell(tr, a, 'hi'); const c = cell(tr, b, 'r'); if (/%$/.test(b)) tone(c, parseFloat(b.replace('−', '-'))); });
+    [['Gram gold (market), TRY', N(g.gram, 2)], ['Gram gold implied by COMEX × USD/TRY', N(g.implied, 2)], ['Local premium / discount', PC(g.premium, 2)], ['Quarter coin (1.6065 g pure gold, 1.75 g 22k) gold value', N(g.quarter, 0) + ' TRY'], ['Ounce in TRY', N(g.ounce_try, 0)], ['Gram gold, 1 day', PC(g.d1)], ['Gram gold, 1 week', PC(g.w1)], ['Gram gold, 1 month', PC(g.m1)], ['Gram gold, 3 months', PC(g.m3)]].forEach(([a, b]) => { const tr = tb.insertRow(); cell(tr, a, 'hi'); const c = cell(tr, b, 'r'); if (/%$/.test(b)) tone(c, parseFloat(b.replace('−', '-'))); });
   });
 
   // AGRI
