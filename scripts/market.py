@@ -183,8 +183,8 @@ def movers():
     return ', '.join(out) + f' / {len(rec)} hisse'
 
 
-def nav_h():
-    txt = read('nav_h')
+def nav_h(name='nav_h'):
+    txt = read(name)
     syms = [x.strip() for x in re.search(r'^symbols: *(.+)$', txt, re.M).group(1).split(',')]
     start = TODAY - dt.timedelta(days=365)
     cl = closes(syms)
@@ -200,7 +200,7 @@ def nav_h():
     if not rows:
         raise RuntimeError('veri yok')
     meta = set_meta(meta_block(txt), timestamp=stamp(), source='yfinance')
-    write('nav_h', tsv_section(meta, 'data', ['symbol', 'start_date', 'end_date', 'data', 'data_points', 'bar_interval'], rows))
+    write(name, tsv_section(meta, 'data', ['symbol', 'start_date', 'end_date', 'data', 'data_points', 'bar_interval'], rows))
     return f'{len(rows)} sembol'
 
 
@@ -310,6 +310,7 @@ def main():
     run('xu100', xu100)
     run('movers', movers)
     run('nav_h', nav_h)
+    run('air_h', lambda: nav_h('air_h'))
     run('returns', returns_tables)
     run('bsa', sector_bases)
 

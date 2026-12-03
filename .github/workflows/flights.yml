@@ -1,0 +1,45 @@
+name: Flight radar
+# FLIGHT RADAR sekmesi: scripts/flights.py → data/flights.txt (adsb.lol canlı trafik, 15 dk; DHMİ aylık istatistik, günde bir).
+# Her gün 07:00–23:45 İstanbul (04:00–20:45 UTC). GitHub zamanlaması geç kalabilir. Elle: Actions › Flight radar › Run workflow.
+on:
+  schedule:
+    - cron: '*/15 4-20 * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['scripts/flights.py', '.github/workflows/flights.yml']
+permissions:
+  contents: write
+concurrency:
+  group: flights
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet requests openpyxl
+      - name: Flights
+        run: python3 scripts/flights.py
+      - name: Build page
+        run: python3 build.py
+      - name: Commit and push
+        run: |
+          git config user.name "flights-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/flights.txt index.html
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Flights $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main || { git rebase --abort; exit 1; }
+            python3 build.py
+            git add index.html
+            git diff --cached --quiet || git commit -m "Rebuild index.html after flights"
+            git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
