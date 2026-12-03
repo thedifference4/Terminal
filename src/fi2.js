@@ -178,10 +178,11 @@
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-iyc]'); if (!b) return; iycSel[b.dataset.iyc] = !iycSel[b.dataset.iyc]; b.setAttribute('aria-pressed', String(iycSel[b.dataset.iyc])); TT.anim = true; dash.draw('iyc'); TT.anim = false; });
 
   dash.draw('wb-age', (el) => {
-    const m = /fetched:\s*(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec((window.TT_RAW && window.TT_RAW.wgb) || '');
+    const raw = (window.TT_RAW && window.TT_RAW.wgb) || '';
+    const m = /(?:snapshot|fetched):\s*(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(raw);
     if (!m) { el.textContent = ''; return; }
     const d = Math.floor((Date.now() - Date.UTC(+m[1], +m[2] - 1, +m[3])) / 864e5);
-    el.textContent = 'Snapshot: ' + m[3] + '.' + m[2] + '.' + m[1] + ' ' + m[4] + ':' + m[5] + (d >= 2 ? ' · ' + d + ' days old, not refreshed by a workflow in this repo ·' : ' ·');
+    el.textContent = 'Snapshot: ' + m[3] + '.' + m[2] + '.' + m[1] + ' ' + m[4] + ':' + m[5] + (d >= 2 ? ' · ' + d + ' days old for most countries; Germany, Canada and Australia refresh automatically from their central banks ·' : ' ·');
     el.style.color = d >= 2 ? '#ffa028' : '';
   });
   // KPIs on the WB page
