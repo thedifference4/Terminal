@@ -1,8 +1,8 @@
 // Funds & ETFs: TEFAS fund monitor, category leaders, fund detail; US ETF monitor and rotation.
 (function () {
   const P = window.TTparse;
-  const ETG = ['1', '2', '3', '4'], ETW = ['1w', '1m', '3m', 'ytd', '1y'];
-  ['fq1', 'fq2', 'fq3', 'fmm', 'fdebt', 'etq1', 'etq2', 'etq3', 'etq4'].concat(ETG.flatMap((g) => ETW.map((w) => `etr${g}_${w}`))).forEach((id) => dash.loader(id, { description: '', fn: P.tsv }));
+  const ETG = ['1', '2', '3', '4', '5', '6'], ETW = ['1w', '1m', '3m', 'ytd', '1y'];
+  ['fq1', 'fq2', 'fq3', 'fmm', 'fdebt'].concat(ETG.map((g) => 'etq' + g), ETG.flatMap((g) => ETW.map((w) => `etr${g}_${w}`))).forEach((id) => dash.loader(id, { description: '', fn: P.tsv }));
   const toText = (a) => typeof a === 'string' ? a : (a && Array.isArray(a.content)) ? a.content.map((c) => c.text || '').join('\n') : (a && a.text) || '';
   // Single-fund answer: "key: value" lines plus the allocation tsv block
   const fdParse = ({ answer }) => {
@@ -68,19 +68,21 @@
   const ENAME = { SPY: 'S&P 500', QQQ: 'Nasdaq 100', IWM: 'Russell 2000', VTI: 'US total market', ACWI: 'All-country world', EFA: 'Developed ex-US (EAFE)', EEM: 'Emerging markets', VEA: 'Developed ex-US', VWO: 'Emerging markets', VXUS: 'World ex-US',
     XLK: 'Technology', XLF: 'Financials', XLE: 'Energy', XLV: 'Health care', XLI: 'Industrials', XLY: 'Consumer discretionary', XLP: 'Consumer staples', XLU: 'Utilities', XLB: 'Materials', XLC: 'Communication services', XLRE: 'Real estate',
     SMH: 'Semiconductors', IBIT: 'Bitcoin (spot)', GLD: 'Gold', SLV: 'Silver', USO: 'WTI crude (futures)', VUG: 'US growth', VTV: 'US value', SCHD: 'US dividend', MTUM: 'US momentum',
-    EWJ: 'Japan', EWG: 'Germany', EWU: 'United Kingdom', FXI: 'China large-cap', INDA: 'India', EWZ: 'Brazil', EWW: 'Mexico', TUR: 'Türkiye', EWY: 'South Korea', EZU: 'Euro area' };
+    EWJ: 'Japan', EWG: 'Germany', EWU: 'United Kingdom', FXI: 'China large-cap', INDA: 'India', EWZ: 'Brazil', EWW: 'Mexico', TUR: 'Türkiye', EWY: 'South Korea', EZU: 'Euro area',
+    ARKK: 'Disruptive innovation (ARK)', XBI: 'Biotech', ITA: 'Aerospace & defence', KRE: 'US regional banks', XHB: 'Homebuilders', TAN: 'Solar', ICLN: 'Clean energy', URA: 'Uranium', LIT: 'Lithium & batteries', COPX: 'Copper miners',
+    EWT: 'Taiwan', EWA: 'Australia', EWC: 'Canada', EWL: 'Switzerland', EWP: 'Spain', EWI: 'Italy', KSA: 'Saudi Arabia', EZA: 'South Africa', EPOL: 'Poland', VNM: 'Vietnam' };
   window.ETNAME = ENAME;
-  dash.calc('et_tbl', { inputs: ['etq1', 'etq2', 'etq3', 'etq4'].concat(ETG.flatMap((g) => ETW.map((w) => `etr${g}_${w}`))), title: 'et_tbl', fn: (...a) => {
+  dash.calc('et_tbl', { inputs: ETG.map((g) => 'etq' + g).concat(ETG.flatMap((g) => ETW.map((w) => `etr${g}_${w}`))), title: 'et_tbl', fn: (...a) => {
     const out = [];
     ETG.forEach((g, gi) => (a[gi] || []).forEach((q) => {
       if (!isN(q.current_price)) return;
       const o = { sym: q.symbol, name: ENAME[q.symbol] || q.name, gi: Number(g), group: EG[g], px: q.current_price, hi: nv(q.week_52_high), lo: nv(q.week_52_low), pe: nv(q.pe_ratio), dy: nv(q.dividend_yield), vol: nv(q.volume), avol: nv(q.avg_volume) };
-      ETW.forEach((w, wi) => { const r = (a[4 + gi * 5 + wi] || []).find((x) => x.asset === q.symbol); o['u_' + w] = r && isN(r.return_usd) ? R2(r.return_usd * 100) : null; o['t_' + w] = r && isN(r.return_try) ? R2(r.return_try * 100) : null; });
+      ETW.forEach((w, wi) => { const r = (a[ETG.length + gi * 5 + wi] || []).find((x) => x.asset === q.symbol); o['u_' + w] = r && isN(r.return_usd) ? R2(r.return_usd * 100) : null; o['t_' + w] = r && isN(r.return_try) ? R2(r.return_try * 100) : null; });
       o.from_hi = o.hi ? R2((o.px / o.hi - 1) * 100) : null;
       out.push(o);
     }));
     // XLRE is quoted in the themes batch but is a sector
-    out.forEach((o) => { if (o.sym === 'XLRE') { o.gi = 2; o.group = EG[2]; } });
+    out.forEach((o) => { if (o.sym === 'XLRE') { o.gi = 2; o.group = EG[2]; } if (o.gi === 5) { o.gi = 3; o.group = EG[3]; } if (o.gi === 6) { o.gi = 4; o.group = EG[4]; } }); // groups 5-6 are extra themes and countries
     return out.sort((x, y) => x.gi - y.gi);
   } });
 })();
