@@ -98,12 +98,6 @@ def main():
 </html>
 '''
     (ROOT / 'index.html').write_text(html, encoding='utf-8')
-    # v2: same page and data, panel workspace instead of category tabs (src/v2.js, src/v2.css)
-    v2 = html.replace('<html lang="en">', '<html lang="en" class="v2">', 1).replace('<title>Ağababa Terminal</title>', '<title>Ağababa Terminal · v2</title>', 1)
-    v2 = v2.replace('data-src="makro/', 'data-src="../makro/').replace('</head>', read('src/v2.css') + '\n</head>', 1)
-    k = v2.rindex('</body>'); v2 = v2[:k] + '<script>' + read('src/v2.js') + '</script>\n' + v2[k:]
-    (ROOT / 'v2').mkdir(exist_ok=True)
-    (ROOT / 'v2' / 'index.html').write_text(v2, encoding='utf-8')
     print('index.html built,', len(html), 'bytes, as of', asof)
 
 
