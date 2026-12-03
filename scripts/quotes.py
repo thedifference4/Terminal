@@ -82,6 +82,33 @@ def crypto_rows(syms):
     return ['symbol', 'pair', 'exchange', 'price', 'bid', 'ask'], rows
 
 
+MCODE = 'FGHJKMNQUVXZ'
+
+
+def roll(f, syms):
+    """Keep the rate-futures strips current: 12 monthly Fed funds (ZQ) contracts from this month, 9 quarterly SOFR
+    (SR3) contracts from the current quarter month; other symbols (e.g. ZT=F) are kept as they are."""
+    if f not in ('futs1', 'futs2'):
+        return syms
+    t = dt.date.today()
+    if f == 'futs1':
+        out = []
+        for k in range(12):
+            y, m = t.year + (t.month - 1 + k) // 12, (t.month - 1 + k) % 12 + 1
+            out.append(f'ZQ{MCODE[m - 1]}{y % 100:02d}.CBT')
+        return out + [x for x in syms if not x.startswith('ZQ')]
+    q = [3, 6, 9, 12]
+    m0 = next(m for m in q if m >= t.month)
+    out, y, m = [], t.year, m0
+    for _ in range(9):
+        out.append(f'SR3{MCODE[m - 1]}{y % 100:02d}.CME')
+        m += 3
+        if m > 12:
+            m -= 12
+            y += 1
+    return out + [x for x in syms if not x.startswith('SR3')]
+
+
 def main():
     only = set(sys.argv[1:]); n = 0
     for f in FILES:
@@ -91,6 +118,7 @@ def main():
             txt = open(p, encoding='utf-8').read()
             market = re.search(r'^market: *(\S+)', txt, re.M).group(1)
             syms = [x.strip() for x in re.search(r'^symbols: *(.+)$', txt, re.M).group(1).split(',') if x.strip()]
+            syms = roll(f, syms)
             if f == 'fx': cols, rows = fx_rows(syms); src = 'yfinance'
             elif f == 'crypto': cols, rows = crypto_rows(syms); src = 'exchange'
             else: cols, rows = stock_rows(market, syms); src = 'yfinance'
