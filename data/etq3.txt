@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLRE, SMH, IBIT, GLD, SLV, USO, VUG, VTV, SCHD, MTUM
-timestamp: 2026-12-03T18:17:28.134233
+timestamp: 2026-12-03T18:32:59.528703
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLRE	State Street Real Estate Select	us	USD	43.765	3581558	29.22		3.34	46.455	39.725	7298411
-SMH	VanEck Semiconductor ETF	us	USD	468.18	4766215	25.28		0.21	671.83	338.06	9763159
-IBIT	iShares Bitcoin Trust ETF	us	USD	29.42	195074302			0	55.6	29.31	46944830
-GLD	SPDR Gold Shares	us	USD	343.03	8532149		2.02	0	509.7	313.96	9269390
-SLV	iShares Silver Trust	us	USD	41.71	15498722			0	109.83	34.48	19449904
-USO	United States Oil Fund	us	USD	141.3699	1964439			0	171.82	65.99	5114430
-VUG	Vanguard Morningstar Growth ETF	us	USD	82.77	3698087	27.87		0.41	93	69.6333	7103858
-VTV	Vanguard Morningstar Value ETF	us	USD	225.335	1100680	19.22	2.97	1.83	231.99	188.87	2941279
-SCHD	Schwab US Dividend Equity ETF	us	USD	35.5	14753062	19.09		2.95	36.38	27.21	24540804
-MTUM	iShares MSCI USA Momentum Facto	us	USD	68.2	2156373	25.28		0.65	86.3975	57.355	4954659
+XLRE	State Street Real Estate Select	us	USD	43.785	3649138	29.24		3.34	46.455	39.725	7298411
+SMH	VanEck Semiconductor ETF	us	USD	466.42	5078017	25.18		0.21	671.83	338.06	9763159
+IBIT	iShares Bitcoin Trust ETF	us	USD	29.195	203753766			0	55.6	29.08	46944830
+GLD	SPDR Gold Shares	us	USD	343.5569	8649183		2.02	0	509.7	313.96	9269390
+SLV	iShares Silver Trust	us	USD	41.7501	15857936		1.96	0	109.83	34.48	19449904
+USO	United States Oil Fund	us	USD	141.35	1985074	42.77	2.05	0	171.82	65.99	5114430
+VUG	Vanguard Morningstar Growth ETF	us	USD	82.595	3875750	27.81	0.38	0.41	93	69.6333	7103858
+VTV	Vanguard Morningstar Value ETF	us	USD	225.2291	1152946	19.21	2.97	1.83	231.99	188.87	2941279
+SCHD	Schwab US Dividend Equity ETF	us	USD	35.505	15318837	19.1		2.95	36.38	27.21	24540804
+MTUM	iShares MSCI USA Momentum Facto	us	USD	68.11	2346748	25.25		0.65	86.3975	57.355	4954659
 ```
