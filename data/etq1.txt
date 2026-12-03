@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: SPY, QQQ, IWM, VTI, ACWI, EFA, EEM, VEA, VWO, VXUS
-timestamp: 2026-12-03T12:03:21.138110
+timestamp: 2026-12-03T12:17:23.987509
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	week_52_high	week_52_low
-SPY	SPY	us	USD	738.86	34357800	781.62	629.28
-QQQ	QQQ	us	USD	666.26	37118600	762.86	555.6
-IWM	IWM	us	USD	276.97	17840400	305.18	238.69
-VTI	VTI	us	USD	364.51	3175900	385.12	310.4
-ACWI	ACWI	us	USD	153.1	2712900	162.8	133.65
-EFA	EFA	us	USD	101.86	22674300	108.89	93.08
-EEM	EEM	us	USD	59.96	22433500	71.57	52.58
-VEA	VEA	us	USD	68.19	10753300	74.04	61.67
-VWO	VWO	us	USD	55.04	14938500	61.54	50.5
-VXUS	VXUS	us	USD	81.06	5286600	88.62	74.3
+symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
+SPY	State Street SPDR S&P 500 ETF T	us	USD	738.86	33774231	23.51	1.72	1	781.62	629.28	49449353
+QQQ	Invesco QQQ Trust, Series 1	us	USD	666.26	35570387	27.44	1.86	0.45	762.86	555.6	44913714
+IWM	iShares Russell 2000 Index Fund	us	USD	276.97	17818769	16.14	1.27	0.98	305.18	238.69	25224980
+VTI	Vanguard Morningstar Total Stoc	us	USD	364.51	3160974	22.37	2.61	1.06	385.12	310.4	3603904
+ACWI	iShares MSCI ACWI ETF	us	USD	153.1	2682945	20.24		1.44	162.8	133.65	2695354
+EFA	iShares MSCI EAFE ETF	us	USD	101.86	22640784	16.92	1.41	3.26	108.89	93.08	15105459
+EEM	iShares MSCI Emerging Index Fun	us	USD	59.96	22420676	14.08	1.14	1.83	71.57	52.58	25440274
+VEA	Vanguard FTSE Developed Markets	us	USD	68.19	10752826	15.37		2.46	74.04	61.67	11248272
+VWO	Vanguard FTSE Emerging Markets 	us	USD	55.04	14938059	13.72	1.14	2.19	61.54	50.5	9492888
+VXUS	Vanguard Total International St	us	USD	81.06	5283194	14.91		2.42	88.62	74.3	6148520
 ```
