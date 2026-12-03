@@ -40,6 +40,8 @@ jobs:
         run: python3 scripts/autodata.py hist bist cal || echo "autodata.py failed"
       - name: VİOP index futures
         run: python3 scripts/viopidx.py || echo "viopidx.py failed"
+      - name: BDDK credit quality (NPL by product and sector)
+        run: python3 scripts/credit_bddk.py || echo "credit_bddk.py failed"
       - name: Headline stories for the ALERT band
         run: python3 scripts/stories.py || echo "stories.py failed"
       - name: Build page
