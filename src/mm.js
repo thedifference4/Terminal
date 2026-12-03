@@ -102,7 +102,12 @@
   kv('mm-k-ib-c', () => { const r = lastOf('ib'), p = pol(); return r && p && { text: BP(Math.round((r.ib - p.policy) * 100)) + ' bp vs policy' }; });
   kv('mm-k-free', () => { const r = lastOf('free'); return r && { text: N(r.free / 1000, 2) + ' tn' }; });
   kv('mm-k-free-c', () => { const r = lastOf('free'); return r && { text: 'banks’ free reserves · ' + dd(r.date) }; });
-  kv('mm-k-auc', () => { const r = lastOf('auc'); return r && { text: N(r.auc, 0) + ' bn' }; });
+  // CBRT funding = 1W repo auctions (policy rate) + O/N lending window (corridor top). Total = APIFON1_TOP; when the window dominates, the effective rate is the corridor top, not the 1W repo quote.
+  const mix = () => { const r = lastOf('quot'); if (!r) return null; const a = typeof r.auc === 'number' ? r.auc : 0, w = r.quot, t = a + w; return { date: r.date, auc: a, win: w, share: t > 0 ? w / t * 100 : null }; };
+  const awfc = () => { const o = rows('ozet')[0]; return o && typeof o.aofm === 'number' ? o.aofm : null; };
+  kv('mm-k-win', () => { const m = mix(); return m && { text: N(m.win, 0) + ' bn' }; });
+  kv('mm-k-win-c', () => { const m = mix(); return m && { text: (m.share != null ? N(m.share, 0) + '% of CBRT funding' : 'O/N window') + ' · 1W repo ' + N(m.auc, 0) + ' bn · ' + dd(m.date) }; });
+  kv('mm-k-cor-c', () => { const p = pol(), a = awfc(), m = mix(); if (!p) return null; const top = a != null && a - p.policy >= 1 && m && m.share != null && m.share >= 50; return { text: top ? 'funding at corridor top · AWFC ' + N(a, 2) + '% (' + BP(Math.round((a - p.policy) * 100)) + ' bp vs 1W repo)' : 'borrowing – lending, %' }; });
 
   // Corridor and market rates
   dash.draw('mm-corridor', (el) => {
@@ -125,7 +130,8 @@
     TT.chart(el, [
       { name: 'Banks’ free reserves, bn TRY', color: '#3cc8f0', values: d.map((r) => ({ x: TT.parseD(r.date), y: r.free })) },
       { name: 'Start-of-day total liquidity, bn TRY', color: '#c86bff', values: d.filter((r) => typeof r.sod === 'number').map((r) => ({ x: TT.parseD(r.date), y: r.sod })) },
-      { name: 'CBRT 1W repo auctions outstanding, bn TRY', color: '#ffa028', width: 2.2, values: d.filter((r) => typeof r.auc === 'number').map((r) => ({ x: TT.parseD(r.date), y: r.auc })) }
+      { name: 'CBRT 1W repo auctions, bn TRY', color: '#ffa028', width: 2.2, values: d.filter((r) => typeof r.auc === 'number').map((r) => ({ x: TT.parseD(r.date), y: r.auc })) },
+      { name: 'CBRT O/N lending window (corridor top), bn TRY', color: '#ff4545', width: 2.2, values: d.filter((r) => typeof r.quot === 'number').map((r) => ({ x: TT.parseD(r.date), y: r.quot })) }
     ], { height: 230, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 0) + ' bn' });
   });
   dash.draw('mm-ibvol', (el) => {
@@ -168,14 +174,14 @@
     tb.replaceChildren(); let g = null;
     rows('mm_us').forEach((r) => {
       if (r.grp !== g) { g = r.grp; const tr = tb.insertRow(); const td = cell(tr, g.toUpperCase(), 'am'); td.colSpan = 5; td.style.fontSize = '10px'; td.style.paddingTop = '6px'; }
-      const tr = tb.insertRow(); cell(tr, r.symbol, 'hi'); cell(tr, r.desc, 'mu'); cell(tr, N(r.px, 2), 'r'); cell(tr, N(r.dy, 2) + '%', 'r yl');
+      const tr = tb.insertRow(); cell(tr, r.symbol, 'hi'); cell(tr, r.desc, 'mu'); cell(tr, N(r.px, 2), 'r'); cell(tr, r.dy == null || isNaN(r.dy) ? '—' : N(r.dy, 2) + '%', 'r yl');
       cell(tr, r.hi ? N((r.px / r.hi - 1) * 100, 2) + '%' : '—', 'r mu');
     });
   });
   dash.draw('mm-global', (tb) => {
     tb.replaceChildren();
     rows('mm_global').forEach((r) => {
-      const tr = tb.insertRow(); cell(tr, r.country, r.country === 'Türkiye' ? 'yl' : 'hi'); cell(tr, r.policy == null ? '—' : N(r.policy, 2) + '%', 'r');
+      const tr = tb.insertRow(); cell(tr, r.country, r.country === 'Türkiye' ? 'yl' : 'hi'); const pc = cell(tr, r.policy == null ? '—' : N(r.policy, 2) + '%', 'r'); { const a = awfc(); if (r.country === 'Türkiye' && a != null && r.policy != null && a - r.policy >= 1) { pc.textContent = N(r.policy, 2) + '% (eff. ' + N(a, 2) + '%)'; pc.title = 'Quoted 1W repo rate; effective funding cost (AWFC) is higher because CBRT funds at the O/N lending window'; } }
       cell(tr, r.y3m == null ? '—' : N(r.y3m, 3) + '%', 'r'); cell(tr, r.y1y == null ? '—' : N(r.y1y, 3) + '%', 'r'); cell(tr, r.y2y == null ? '—' : N(r.y2y, 3) + '%', 'r');
       tone(cell(tr, BP(r.s2_pol), 'r'), r.s2_pol);
     });
