@@ -138,6 +138,16 @@ window.FI = (function () {
     return out;
   } });
 
+  // Daily yield to maturity of each fixed-coupon bond, from CBRT indicative prices (weekdays only), for the bond-selection history panel
+  dash.calc('fi_bhist', { inputs: ['bonds', 'coupons1', 'coupons2'], title: 'fi_bhist', fn: (bonds, c1, c2) => {
+    const cpn = couponMap(c1, c2); const out = [];
+    sortedRows(bonds).forEach((r) => { const t0 = parseT(r.tarih); Object.keys(r).forEach((k) => {
+      if (k === 'tarih' || typeof r[k] !== 'number') return; const c = cpn[k]; if (c == null) return;
+      const fl = FI.flows(k, c, t0); if (!fl.length) return; const y = FI.ytm(r[k], fl, t0); if (y != null && isFinite(y)) out.push({ isin: k, date: r.tarih, y: R2(y * 100) });
+    }); });
+    return out;
+  } });
+
   dash.calc('fi_frn', { inputs: ['frn', 'frn_coupons'], title: 'fi_frn', fn: (frn, fc) => {
     const rows = sortedRows(frn); if (!rows.length) return [];
     const cpn = couponMap(fc, []); const last = rows[rows.length - 1], prev = rows[rows.length - 2];

@@ -423,3 +423,50 @@
     }
   });
 })();
+
+// FI › GOVT 3.3: yield history of each fixed-coupon bond for bond selection (data/bonds.txt, CBRT indicative prices)
+(function () {
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
+  const N = (v, d) => typeof v === 'number' && isFinite(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
+  const isN = (v) => typeof v === 'number' && isFinite(v);
+  const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
+  const BP = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '±') + N(Math.abs(v), 0) : '—';
+  const DAY = 864e5; let sel = null, range = 0;
+  dash.draw('fi-bh', (el) => {
+    const h = rows('fi_bhist'); el.replaceChildren(); if (!h.length) { el.textContent = 'No bond price history.'; return; }
+    const by = {}; h.forEach((r) => { (by[r.isin] = by[r.isin] || []).push({ d: TT.parseD(r.date), y: r.y }); });
+    Object.values(by).forEach((a) => a.sort((x, y) => x.d - y.d));
+    const meta = {}; rows('fi_bonds').forEach((b) => { if (b.type === 'Bond') meta[b.isin] = b; });
+    const isins = Object.keys(by).filter((k) => meta[k]).sort((a, b) => meta[a].years - meta[b].years);
+    if (!isins.length) { el.textContent = 'No bond price history.'; return; }
+    if (!sel || !by[sel]) sel = isins.find((k) => meta[k].years >= 1.8) || isins[0];
+    const bar = document.createElement('div'); bar.className = 'seg'; bar.style.marginBottom = '4px';
+    [['3M', 92], ['6M', 183], ['ALL', 0]].forEach(([lab, d]) => { const b = document.createElement('button'); b.textContent = lab; b.setAttribute('aria-pressed', String(range === d)); b.onclick = () => { range = d; dash.draw && render(); }; bar.appendChild(b); });
+    const ch = document.createElement('div'); ch.className = 'tt-chart'; ch.style.minHeight = '230px';
+    const tw = document.createElement('div'); tw.className = 'tw'; tw.style.marginTop = '6px';
+    el.append(bar, ch, tw);
+    const at = (a, days) => { const lim = a[a.length - 1].d - days * DAY; for (let i = a.length - 1; i >= 0; i--) if (a[i].d <= lim) return a[i].y; return null; };
+    function render() {
+      [...bar.children].forEach((b, i) => b.setAttribute('aria-pressed', String(range === [92, 183, 0][i])));
+      const a = by[sel], cut = range ? a[a.length - 1].d - range * DAY : 0, v = a.filter((x) => x.d >= cut);
+      const avg = v.reduce((s, x) => s + x.y, 0) / v.length;
+      ch.replaceChildren();
+      TT.chart(ch, [{ name: sel + ' yield to maturity (compounded)', color: '#ffa028', width: 2, values: v.map((x) => ({ x: x.d, y: x.y })) },
+        { name: 'Average of window', color: '#8a8a8a', dash: true, width: 1, values: [{ x: v[0].d, y: avg }, { x: v[v.length - 1].d, y: avg }] }],
+      { height: 230, yFmt: (q) => N(q, 1) + '%', tipFmt: (q) => N(q, 2) + '%' });
+      const tb = document.createElement('table'); tb.className = 'tb';
+      tb.innerHTML = '<thead><tr><th>Bond</th><th>Maturity</th><th class="r">Yield</th><th class="r">1M ago</th><th class="r">3M ago</th><th class="r">Δ1M bp</th><th class="r">Δ3M bp</th><th class="r">Low</th><th class="r">High</th><th class="r">Pctile</th><th class="r">Since</th></tr></thead>';
+      const bd = tb.createTBody();
+      isins.forEach((k) => {
+        const s = by[k], last = s[s.length - 1].y, m1 = at(s, 30), m3 = at(s, 91), lo = Math.min(...s.map((x) => x.y)), hi = Math.max(...s.map((x) => x.y));
+        const pc = s.length > 10 ? s.filter((x) => x.y <= last).length / s.length * 100 : null;
+        const tr = bd.insertRow(); tr.style.cursor = 'pointer'; if (k === sel) tr.style.outline = '1px solid #ffa028'; tr.onclick = () => { sel = k; render(); };
+        const c = (t, cl) => { const td = tr.insertCell(); td.textContent = t; if (cl) td.className = cl; };
+        c(k, k === sel ? 'hi' : 'cy'); c(meta[k].maturity, 'mu'); c(N(last) + '%', 'r'); c(m1 == null ? '—' : N(m1) + '%', 'r mu'); c(m3 == null ? '—' : N(m3) + '%', 'r mu');
+        c(m1 == null ? '—' : BP((last - m1) * 100), 'r'); c(m3 == null ? '—' : BP((last - m3) * 100), 'r'); c(N(lo) + '%', 'r mu'); c(N(hi) + '%', 'r mu'); c(pc == null ? '—' : N(pc, 0) + '%', 'r yl'); c((() => { const q = s[0].d.toISOString(); return q.slice(8, 10) + '.' + q.slice(5, 7) + '.' + q.slice(2, 4); })(), 'r mu');
+      });
+      tw.replaceChildren(tb);
+    }
+    render();
+  });
+})();
