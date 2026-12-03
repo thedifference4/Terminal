@@ -1,7 +1,7 @@
 // Commodities: monitor and performance heatmap, energy curves and spreads, metals ratios and gold in TRY, agriculture.
 (function () {
   const P = window.TTparse;
-  ['cmq1', 'cmq2', 'cmh1', 'cmh2', 'cmc_cl', 'cmc_bz', 'cmc_ng'].forEach((id) => dash.loader(id, { description: '', fn: P.tsv }));
+  ['cmq1', 'cmq2', 'cmq3', 'cmh1', 'cmh2', 'cmh3', 'cmc_cl', 'cmc_bz', 'cmc_ng'].forEach((id) => dash.loader(id, { description: '', fn: P.tsv }));
   const R2 = (v) => v == null || isNaN(v) ? null : Math.round(v * 100) / 100;
   const isN = (v) => typeof v === 'number' && !isNaN(v);
   const hist = (h, sym) => { const r = (h || []).find((x) => x.symbol === sym); return r && Array.isArray(r.data) ? r.data.map((d) => ({ date: String(d.date).slice(0, 10), close: d.close })).filter((d) => isN(d.close)).sort((a, b) => a.date < b.date ? -1 : 1) : []; };
@@ -14,11 +14,13 @@
     ['GC=F', 'Gold', 'Precious metals', '$/oz', 1], ['SI=F', 'Silver', 'Precious metals', '$/oz', 1], ['PL=F', 'Platinum', 'Precious metals', '$/oz', 1], ['PA=F', 'Palladium', 'Precious metals', '$/oz', 1],
     ['HG=F', 'Copper', 'Industrial metals', '$/lb', 1], ['ALI=F', 'Aluminium', 'Industrial metals', '$/t', 1],
     ['ZW=F', 'Wheat', 'Agriculture', '¢/bu', 1], ['ZC=F', 'Corn', 'Agriculture', '¢/bu', 1], ['ZS=F', 'Soybeans', 'Agriculture', '¢/bu', 1], ['KC=F', 'Coffee (arabica)', 'Agriculture', '¢/lb', 1],
-    ['SB=F', 'Sugar No.11', 'Agriculture', '¢/lb', 1], ['CC=F', 'Cocoa', 'Agriculture', '$/t', 1], ['CT=F', 'Cotton', 'Agriculture', '¢/lb', 1], ['LE=F', 'Live cattle', 'Agriculture', '¢/lb', 1]];
+    ['SB=F', 'Sugar No.11', 'Agriculture', '¢/lb', 1], ['CC=F', 'Cocoa', 'Agriculture', '$/t', 1], ['CT=F', 'Cotton', 'Agriculture', '¢/lb', 1], ['LE=F', 'Live cattle', 'Agriculture', '¢/lb', 1],
+    ['KE=F', 'Wheat (KC hard red)', 'Agriculture', '¢/bu', 1], ['ZO=F', 'Oats', 'Agriculture', '¢/bu', 1], ['ZR=F', 'Rough rice', 'Agriculture', '$/cwt', 1], ['ZL=F', 'Soybean oil', 'Agriculture', '¢/lb', 1],
+    ['ZM=F', 'Soybean meal', 'Agriculture', '$/short t', 1], ['OJ=F', 'Orange juice', 'Agriculture', '¢/lb', 1], ['GF=F', 'Feeder cattle', 'Agriculture', '¢/lb', 1], ['HE=F', 'Lean hogs', 'Agriculture', '¢/lb', 1]];
   window.CMLIST = CM;
 
-  dash.calc('cm_tbl', { inputs: ['cmq1', 'cmq2', 'cmh1', 'cmh2'], title: 'cm_tbl', fn: (a, b, h1, h2) => {
-    const q = (a || []).concat(b || []), h = (h1 || []).concat(h2 || []);
+  dash.calc('cm_tbl', { inputs: ['cmq1', 'cmq2', 'cmq3', 'cmh1', 'cmh2', 'cmh3'], title: 'cm_tbl', fn: (a, b, c, h1, h2, h3) => {
+    const q = (a || []).concat(b || [], c || []), h = (h1 || []).concat(h2 || [], h3 || []);
     return CM.map(([sym, name, group, unit]) => {
       const r = q.find((x) => x.symbol === sym); if (!r || !isN(r.current_price)) return null;
       const s = hist(h, sym); const px = r.current_price; const back = (n) => s.length > n ? s[s.length - 1 - n].close : null;
@@ -66,9 +68,13 @@
     const gc = ((t || []).find((r) => r.sym === 'GC=F') || {}).px;
     const s = (gh || []).filter((r) => isN(r.close)).sort((a, b) => a.date < b.date ? -1 : 1);
     const last = s.length ? TT.parseD(s[s.length - 1].date) : null;
-    const back = (days) => { if (!last) return null; const t = last - days * 864e5; let v = null; s.forEach((r) => { if (TT.parseD(r.date) <= t) v = r.close; }); return v; };
+    // changes are measured from today (the live gram price), not from the last daily close: anchoring on the history's last
+    // row made the "1 day" change span two sessions
+    const m0 = /(\d{2})\.(\d{2})\.(\d{4})/.exec(String(window.TT_ASOF || '')); const today = m0 ? Date.UTC(+m0[3], +m0[2] - 1, +m0[1]) : null;
+    const anchor = today && last && today > last ? today : last;
+    const back = (days) => { if (!anchor) return null; const t = anchor - days * 864e5; let v = null; s.forEach((r) => { if (TT.parseD(r.date) <= t) v = r.close; }); return v; };
     const implied = isN(gc) && isN(usd) ? gc / 31.1035 * usd : null;
-    return [{ gram, usd, gc, implied: R2(implied), premium: isN(gram) && implied ? R2((gram / implied - 1) * 100) : null, d1: back(1) && isN(gram) ? R2((gram / back(1) - 1) * 100) : null, w1: back(7) && isN(gram) ? R2((gram / back(7) - 1) * 100) : null, m1: back(30) && isN(gram) ? R2((gram / back(30) - 1) * 100) : null, m3: s.length && isN(gram) ? R2((gram / s[0].close - 1) * 100) : null, quarter: isN(gram) ? R2(gram * 1.6065) : null, ounce_try: isN(gc) && isN(usd) ? R2(gc * usd) : null }];
+    return [{ gram, usd, gc, implied: R2(implied), premium: isN(gram) && implied ? R2((gram / implied - 1) * 100) : null, d1: back(1) && isN(gram) ? R2((gram / back(1) - 1) * 100) : null, w1: back(7) && isN(gram) ? R2((gram / back(7) - 1) * 100) : null, m1: back(30) && isN(gram) ? R2((gram / back(30) - 1) * 100) : null, m3: back(91) && isN(gram) ? R2((gram / back(91) - 1) * 100) : null, hist_last: s.length ? s[s.length - 1].close : null, hist_date: s.length ? s[s.length - 1].date : null, quarter: isN(gram) ? R2(gram * 1.6065) : null, ounce_try: isN(gc) && isN(usd) ? R2(gc * usd) : null }];
   } });
 })();
 
@@ -161,7 +167,7 @@
   });
   dash.draw('cm-goldtry-tbl', (tb) => {
     tb.replaceChildren(); const g = rows('cm_gold_try')[0]; if (!g) return;
-    [['Gram gold (market), TRY', N(g.gram, 2)], ['Gram gold implied by COMEX × USD/TRY', N(g.implied, 2)], ['Local premium / discount', PC(g.premium, 2)], ['Quarter coin (1.6065 g pure gold, 1.75 g 22k) gold value', N(g.quarter, 0) + ' TRY'], ['Ounce in TRY', N(g.ounce_try, 0)], ['Gram gold, 1 day', PC(g.d1)], ['Gram gold, 1 week', PC(g.w1)], ['Gram gold, 1 month', PC(g.m1)], ['Gram gold, 3 months', PC(g.m3)]].forEach(([a, b]) => { const tr = tb.insertRow(); cell(tr, a, 'hi'); const c = cell(tr, b, 'r'); if (/%$/.test(b)) tone(c, parseFloat(b.replace('−', '-'))); });
+    [['Gram gold, live (COMEX × USD/TRY), TRY', N(g.gram, 2)], ['Gram gold, Turkish market close ' + (g.hist_date ? g.hist_date.slice(8, 10) + '.' + g.hist_date.slice(5, 7) : ''), N(g.hist_last, 2)], ['Quarter coin (1.6065 g pure gold, 1.75 g 22k) gold value', N(g.quarter, 0) + ' TRY'], ['Ounce in TRY', N(g.ounce_try, 0)], ['Gram gold, 1 day', PC(g.d1)]].forEach(([a, b]) => { const tr = tb.insertRow(); cell(tr, a, 'hi'); const c = cell(tr, b, 'r'); if (/%$/.test(b)) tone(c, parseFloat(b.replace('−', '-'))); });
   });
 
   // AGRI
@@ -188,13 +194,59 @@
   // Rebased (6 months ago = 100) weekly history for a set of front-month contracts
   const PAL = ['#ffa028', '#3cc8f0', '#2ee66b', '#c86bff', '#ffd23c', '#ff6b6b', '#7fd4ff', '#ff9a5c'];
   const rebase = (name, syms) => dash.draw(name, (el) => {
-    const h1 = dash.data('cmh1'), h2 = dash.data('cmh2'); const h = [].concat(h1.data || [], h2.data || []);
+    const h = [].concat(dash.data('cmh1').data || [], dash.data('cmh2').data || [], dash.data('cmh3').data || []);
     const ser = syms.map((sym, i) => { const r = h.find((x) => x.symbol === sym); if (!r || !Array.isArray(r.data) || !r.data.length) return null; const d = r.data.filter((x) => typeof x.close === 'number'); const b = d[0].close; return { name: ((window.CMLIST || []).find((c) => c[0] === sym) || [sym, sym])[1], color: PAL[i % PAL.length], width: 1.8, values: d.map((x) => ({ x: TT.parseD(x.date), y: x.close / b * 100 })) }; }).filter(Boolean);
     if (!ser.length) return;
     TT.chart(el, ser, { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1), refs: [{ y: 100, label: '100' }] });
   });
   rebase('cm-rb-prec', ['GC=F', 'SI=F', 'PL=F', 'PA=F', 'HG=F', 'ALI=F']);
-  rebase('cm-rb-grain', ['ZW=F', 'ZC=F', 'ZS=F', 'LE=F']);
-  rebase('cm-rb-soft', ['KC=F', 'SB=F', 'CC=F', 'CT=F']);
+  rebase('cm-rb-grain', ['ZW=F', 'KE=F', 'ZC=F', 'ZS=F', 'ZL=F', 'ZM=F', 'ZO=F', 'ZR=F']);
+  rebase('cm-rb-soft', ['KC=F', 'SB=F', 'CC=F', 'CT=F', 'OJ=F']);
+  rebase('cm-rb-live', ['LE=F', 'GF=F', 'HE=F']);
   rebase('cm-rb-engy', ['BZ=F', 'CL=F', 'NG=F', 'TTF=F', 'RB=F', 'HO=F']);
+})();
+
+// Commodities additions: gram-gold return split (gold in USD vs USD/TRY), correlation matrix, Brent in TRY
+(function () {
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
+  const N = (v, d) => v == null || isNaN(v) ? '—' : L.format(',.' + (d == null ? 2 : d) + 'f')(v);
+  const PC = (v) => v == null || isNaN(v) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), 2) + '%';
+  const isN = (v) => typeof v === 'number' && isFinite(v);
+  const H = () => [].concat(dash.data('cmh1').data || [], dash.data('cmh2').data || [], dash.data('cmh3').data || [], dash.data('fxh3').data || []);
+  const ser = (h, sym) => { const r = h.find((x) => x.symbol === sym); return r && Array.isArray(r.data) ? r.data.filter((d) => isN(d.close)).map((d) => ({ date: String(d.date).slice(0, 10), close: d.close })) : []; };
+  const byDate = (a) => { const m = {}; a.forEach((d) => { m[d.date] = d.close; }); return m; };
+  dash.draw('cm-goldsplit', (tb) => {
+    tb.replaceChildren(); const h = H(); const g = ser(h, 'GC=F'), u = ser(h, 'USDTRY=X'); if (g.length < 14 || u.length < 14) return;
+    const gu = byDate(u); const d = g.filter((x) => gu[x.date] != null).map((x) => ({ date: x.date, g: x.close, u: gu[x.date] })); if (d.length < 14) return;
+    const last = d[d.length - 1];
+    [['1 week', 1], ['1 month', 4], ['3 months', 13], ['6 months', d.length - 1]].forEach(([lab, n]) => {
+      const b = d[d.length - 1 - n]; if (!b) return; const rg = last.g / b.g - 1, ru = last.u / b.u - 1, rt = (1 + rg) * (1 + ru) - 1;
+      const tr = tb.insertRow(); [[lab, 'cy'], [PC(rt * 100), 'r hi'], [PC(rg * 100), 'r'], [PC(ru * 100), 'r'], [rt ? N(Math.abs(ru) / (Math.abs(rg) + Math.abs(ru)) * 100, 0) + '%' : '—', 'r mu']].forEach(([v, c]) => { const td = tr.insertCell(); td.textContent = v; td.className = c; });
+    });
+  });
+  dash.draw('cm-corr', (el) => {
+    el.replaceChildren(); const h = H(); const list = (window.CMLIST || []).map((c) => [c[0], c[1]]);
+    const S = list.map(([s, n]) => ({ s, n, m: byDate(ser(h, s)) })).filter((x) => Object.keys(x.m).length > 15);
+    const dates = [...new Set(S.flatMap((x) => Object.keys(x.m)))].sort();
+    const ret = (x) => { const r = {}; for (let i = 1; i < dates.length; i++) { const a = x.m[dates[i - 1]], b = x.m[dates[i]]; if (a && b) r[dates[i]] = Math.log(b / a); } return r; };
+    S.forEach((x) => { x.r = ret(x); });
+    const corr = (a, b) => { const k = Object.keys(a.r).filter((d) => b.r[d] != null); if (k.length < 12) return null; const xa = k.map((d) => a.r[d]), xb = k.map((d) => b.r[d]); const ma = d3.mean(xa), mb = d3.mean(xb);
+      let sab = 0, saa = 0, sbb = 0; for (let i = 0; i < k.length; i++) { const p = xa[i] - ma, q = xb[i] - mb; sab += p * q; saa += p * p; sbb += q * q; } return saa && sbb ? sab / Math.sqrt(saa * sbb) : null; };
+    const tb = document.createElement('table'); tb.className = 'tb'; tb.style.fontSize = '10px';
+    const code = (s) => s.replace(/=F|=X/, '').replace('USDTRY', 'TRY');
+    const hr = tb.createTHead().insertRow(); hr.insertCell().textContent = ''; S.forEach((x) => { const th = document.createElement('th'); th.className = 'r'; th.textContent = code(x.s); th.title = x.n; hr.appendChild(th); });
+    const bd = tb.createTBody();
+    S.forEach((a) => { const tr = bd.insertRow(); const th = tr.insertCell(); th.textContent = code(a.s); th.title = a.n; th.className = 'cy';
+      S.forEach((b) => { const td = tr.insertCell(); td.className = 'r'; const c = a === b ? 1 : corr(a, b); td.textContent = c == null ? '' : a === b ? '·' : N(c, 2).replace('-', '−'); td.title = a.n + ' vs ' + b.n;
+        if (c != null && a !== b) td.style.background = c > 0 ? 'rgba(60,200,120,' + (c * 0.75).toFixed(2) + ')' : 'rgba(255,80,80,' + (-c * 0.75).toFixed(2) + ')'; }); });
+    const w = document.createElement('div'); w.className = 'tw'; w.appendChild(tb); el.appendChild(w);
+  });
+  dash.draw('cm-brent-try', (el) => {
+    const h = H(); const b = ser(h, 'BZ=F'), u = byDate(ser(h, 'USDTRY=X')); const d = b.filter((x) => u[x.date] != null); if (d.length < 5) return;
+    const b0 = d[0].close, t0 = d[0].close * u[d[0].date];
+    TT.chart(el, [{ name: 'Brent in USD', color: '#3cc8f0', width: 1.6, values: d.map((x) => ({ x: TT.parseD(x.date), y: x.close / b0 * 100 })) },
+      { name: 'Brent in TRY', color: '#ffa028', width: 2.2, values: d.map((x) => ({ x: TT.parseD(x.date), y: x.close * u[x.date] / t0 * 100 })) }],
+    { height: 230, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1), refs: [{ y: 100, label: '100' }] });
+    const last = d[d.length - 1]; const note = el.parentNode.querySelector('[data-brent-try]'); if (note) note.textContent = 'Last weekly close: ' + N(last.close * u[last.date], 0) + ' TRY/bbl (' + N(last.close, 2) + ' $ × ' + N(u[last.date], 4) + '). Over the window Brent moved ' + PC((last.close / b0 - 1) * 100) + ' in dollars and ' + PC((last.close * u[last.date] / t0 - 1) * 100) + ' in lira: the gap is the lira\'s depreciation, which is what Turkish fuel prices and the energy import bill feel.';
+  });
 })();

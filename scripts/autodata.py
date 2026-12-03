@@ -69,7 +69,7 @@ def weekly(s):
 
 
 def hist():
-    files = ['cmh1', 'cmh2', 'fxh1', 'fxh2', 'fxh3', 'volh', 'us_yh', 'etf_h', 'etf_h2']
+    files = ['cmh1', 'cmh2', 'cmh3', 'fxh1', 'fxh2', 'fxh3', 'volh', 'us_yh', 'etf_h', 'etf_h2']
     plan = {}
     for f in files:
         try:
