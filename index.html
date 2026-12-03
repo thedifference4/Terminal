@@ -5280,8 +5280,8 @@ window.FI = (function () {
       if (!body.length) return;
       const h = document.createElement('h3'); h.className = 'mu'; h.style.margin = '8px 0 2px'; h.textContent = name; el.appendChild(h);
       const w = document.createElement('div'); w.className = 'tw'; const t = document.createElement('table'); t.className = 'tb'; w.appendChild(t); el.appendChild(w);
-      const th = t.createTHead(); hdr.forEach((r) => { const x = th.insertRow(); r.forEach((c) => { const e = document.createElement('th'); e.textContent = c == null ? '' : String(c); x.appendChild(e); }); });
-      const tb = t.createTBody(); body.forEach((r) => { const c = tr(tb); r.forEach((v) => { const td = c(fmtC(v), isN(v) ? 'r' : 'hi'); if (isN(v) && /%|DEĞ/i.test(String((hdr[hdr.length - 1] || [])[r.indexOf(v)] || ''))) tone(td, v); }); });
+      const th = t.createTHead(); hdr.forEach((r) => { const x = th.insertRow(); r.forEach((c) => { const e = document.createElement('th'); e.textContent = c == null ? '' : String(c).replace(/\s+/g, ' ').trim(); x.appendChild(e); }); });
+      const pc = (hdr[0] || []).findIndex((c) => /%/.test(String(c))); const tb = t.createTBody(); body.forEach((r) => { const c = tr(tb); r.forEach((v, i) => { const td = c(fmtC(v), isN(v) ? 'r' : 'hi'); if (isN(v) && pc >= 0 && i >= pc) tone(td, v); }); });
     });
     if (!el.childElementCount) empty(el, 'DHMİ dosyasında havalimanı satırı bulunamadı.');
     const p = document.createElement('p'); p.className = 'note'; p.textContent = 'Kaynak: DHMİ havalimanı istatistikleri (TÜMÜ.xlsx, dosya ' + d.id + '). Rakamlar yılbaşından bu yana kümülatif ve geçicidir.'; el.appendChild(p);
