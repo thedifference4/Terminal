@@ -88,6 +88,7 @@ def main():
 <script>{read('src/mm2.js')}</script>
 <script>{read('src/crnpl.js')}</script>
 <script>{read('src/pmrent.js')}</script>
+<script>{read('src/tick.js')}</script>
 <script>{read('src/reserve.js')}</script>
 <script>{read('src/fxfwd.js')}</script>
 <script>{read('src/bsm.js')}</script>

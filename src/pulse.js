@@ -1,5 +1,5 @@
-// Terminal-style ambient motion: tick flashes on visible numbers, blinking LIVE markers, blinking command cursor.
-// Purely cosmetic: values only change when the data is refreshed (see UPDATED in the header). Off for reduced motion.
+// Terminal-style ambient motion: blinking LIVE markers and command cursor. Value flashes live in src/tick.js and fire
+// only on real changes. Off for reduced motion.
 (function () {
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) return;
@@ -28,12 +28,8 @@
       recent.add(el); setTimeout(() => { el.classList.remove(cls); recent.delete(el); }, 1400);
     }
   };
-  let timer = null;
-  const start = () => { clearInterval(timer); const page = document.querySelector('section.page:not([hidden])'); timer = setInterval(tick, page && page.id === 'piyasa' ? 420 : 750); };
-  window.addEventListener('hashchange', () => setTimeout(start, 50));
-  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-tab]')) setTimeout(start, 50); });
-  document.addEventListener('keydown', () => setTimeout(start, 50));
-  setTimeout(start, 1200);
+  // The random decorative flashes are switched off: numbers now flash only when their value really changes (src/tick.js).
+  void tick;
 
   // blinking block cursor in the command line while it is empty and not focused
   const cmd = document.getElementById('cmd');

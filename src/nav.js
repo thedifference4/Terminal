@@ -25,7 +25,6 @@
   function render(root) {
     animate(root);
     TT.anim = true; if (window.TTrun) window.TTrun(); TT.anim = false;
-    if (root && TT.motion()) root.querySelectorAll('.kv .v, .heat div').forEach((v) => { if (v.offsetParent === null) return; v.classList.remove('flash'); void v.offsetWidth; v.classList.add('flash'); });
   }
   function show(page, fn) {
     const OLD = { evds: 'TCMB', bddk: 'BDDK', tbb: 'TBB' }; if (OLD[page]) { fn = OLD[page]; page = 'eco'; }

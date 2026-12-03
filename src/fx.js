@@ -64,7 +64,7 @@
 
   // CIP forwards: USD/TRY and EUR/TRY
   const TENORS = [['1W', 7], ['1M', 30], ['2M', 61], ['3M', 91], ['6M', 182], ['9M', 273], ['1Y', 365]];
-  dash.calc('fx_fwd', { inputs: ['fx', 'egri', 'fi_curves', 'wgb', 'gq1', 'fi_policy', 'pka', 'ozet'], title: 'fx_fwd', fn: (fx, egri, curves, wgb, g1, pol, pka, oz) => {
+  dash.calc('fx_fwdc', { inputs: ['fx', 'egri', 'fi_curves', 'wgb', 'gq1', 'fi_policy', 'pka', 'ozet'], title: 'fx_fwdc', fn: (fx, egri, curves, wgb, g1, pol, pka, oz) => {
     const S = ((fx || []).find((r) => r.symbol === 'USD') || {}).last, SE = ((fx || []).find((r) => r.symbol === 'EUR') || {}).last;
     if (!isN(S)) return [];
     // TRY simple rate by days: bills (OIS-equivalent, simple) up to the last bill; beyond, fitted government curve converted to simple
@@ -125,8 +125,8 @@
   kv('fx-k-usd-c', () => { const t = W('TRY'); return t && { text: 'TRY ' + PC(t.m1) + ' 1M vs USD', tone: t.m1 }; });
   kv('fx-k-eur', () => ({ text: N(fxl('EUR'), 4) }));
   kv('fx-k-bsk', () => { const b = rows('fx_basket')[0]; return b && { text: N(b.basket, 4) }; });
-  kv('fx-k-1y', () => { const f = rows('fx_fwd').find((r) => r.tenor === '1Y'); return f && { text: N(f.fwd, 2) }; });
-  kv('fx-k-1y-c', () => { const f = rows('fx_fwd').find((r) => r.tenor === '1Y'); return f && { text: 'implied ' + PC(f.dep_period, 1) + ' · survey ' + N(f.survey12, 2) }; });
+  kv('fx-k-1y', () => { const f = rows('fx_fwdc').find((r) => r.tenor === '1Y'); return f && { text: N(f.fwd, 2) }; });
+  kv('fx-k-1y-c', () => { const f = rows('fx_fwdc').find((r) => r.tenor === '1Y'); return f && { text: 'implied ' + PC(f.dep_period, 1) + ' · survey ' + N(f.survey12, 2) }; });
   kv('fx-k-vol', () => { const v = rows('fx_rvol'); const l = v[v.length - 1]; return l && { text: N(l.vol20, 1) + '%' }; });
   kv('fx-k-reer', () => { const r = rows('fx_reer'); const l = r[r.length - 1], y = r[r.length - 13]; return l && { text: N(l.all, 2) }; });
   kv('fx-k-reer-c', () => { const r = rows('fx_reer'); const l = r[r.length - 1], y = r[r.length - 13]; return l && y && { text: PC((l.all / y.all - 1) * 100, 1) + ' y/y · ' + TT.mShort(TT.parseD(l.date)) + (TT.parseD(l.date).getUTCMonth() ? ' ' + l.date.slice(0, 4) : ''), tone: l.all - y.all, inv: true }; });
@@ -145,11 +145,11 @@
     const m = rows('fx_matrix'); const C = m.map((r) => r.ccy);
     const tbl = tb.closest('table'); const head = tbl.tHead; head.replaceChildren(); const hr = head.insertRow(); const th0 = document.createElement('th'); th0.textContent = '1 unit of ↓ in →'; hr.appendChild(th0); C.forEach((c) => { const th = document.createElement('th'); th.className = 'r'; th.textContent = c; hr.appendChild(th); });
     tb.replaceChildren();
-    m.forEach((r) => { const tr = tb.insertRow(); cell(tr, r.ccy, 'hi'); C.forEach((c) => { const v = r[c]; const td = cell(tr, v == null ? '—' : N(v, dp(v)), 'r' + (c === 'TRY' || r.ccy === 'TRY' ? ' yl' : '')); if (v == null) td.style.background = '#1a1a1a'; }); });
+    m.forEach((r) => { const tr = tb.insertRow(); cell(tr, r.ccy, 'hi'); C.forEach((c) => { const v = r[c]; const self = c === r.ccy; const td = cell(tr, self ? '1' : v == null ? '—' : N(v, dp(v)), 'r' + (self ? ' mu' : '') + (c === 'TRY' || r.ccy === 'TRY' ? ' yl' : '')); if (v == null) td.style.background = '#1a1a1a'; }); });
   });
   dash.draw('fx-usdtry', (el) => {
     const u = rows('usd').filter((r) => typeof r.close === 'number').sort((a, b) => a.date < b.date ? -1 : 1); if (!u.length) return;
-    const f = rows('fx_fwd');
+    const f = rows('fx_fwdc');
     TT.chart(el, [{ name: 'USD/TRY, CBRT daily', color: '#ffa028', width: 2.2, area: true, values: u.map((r) => ({ x: TT.parseD(r.date), y: r.close })) }], { height: 230, yFmt: (v) => N(v, 2), tipFmt: (v) => N(v, 4) });
   });
 
@@ -191,13 +191,13 @@
   // FRD: forwards
   dash.draw('fx-fwd', (tb) => {
     tb.replaceChildren();
-    rows('fx_fwd').forEach((r) => {
+    rows('fx_fwdc').forEach((r) => {
       const tr = tb.insertRow(); cell(tr, r.tenor, 'hi'); cell(tr, N(r.days, 0), 'r mu'); cell(tr, N(r.try_rate, 2) + '%', 'r'); cell(tr, N(r.usd_rate, 2) + '%', 'r');
       cell(tr, N(r.fwd, 4), 'r yl'); cell(tr, N(r.points, 0), 'r'); cell(tr, PC(r.dep_period, 2), 'r'); cell(tr, N(r.dep_ann, 2) + '%', 'r'); cell(tr, N(r.fwd_eur, 4), 'r');
     });
   });
   dash.draw('fx-fwd-chart', (el) => {
-    const f = rows('fx_fwd'); if (!f.length) return;
+    const f = rows('fx_fwdc'); if (!f.length) return;
     const s = [{ name: 'USD/TRY CIP forward', color: '#ffa028', dots: true, width: 2.4, values: [{ x: 0, y: f[0].spot }].concat(f.map((r) => ({ x: r.days / 30.4, y: r.fwd }))) }];
     const y12 = f.find((r) => r.survey12 != null);
     if (y12) s.push({ name: 'CBRT survey: USD/TRY 12 months ahead', color: '#3cc8f0', dots: true, width: 0, values: [{ x: 12, y: y12.survey12 }] });

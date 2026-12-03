@@ -45,6 +45,7 @@
         else { if (!el.__m) { el.__m = true; el.__made = d.mount ? d.mount(el) : undefined; } if (d.update) d.update(el, el.__made); }
       } catch (e) { console.error(n, e); }
     }));
+    document.dispatchEvent(new Event('tt-run'));
   }
   window.TTrun = run;
   // live updates: replace raw file texts, forget every parsed / calculated result, redraw

@@ -6,7 +6,8 @@ Runs on GitHub Actions (.github/workflows/feeds.yml).
   * Spot USD/TRY, EUR/TRY and history for realised volatility: Yahoo Finance (yfinance).
   * USD short rate: 13-week T-bill (^IRX).
 Writes data/fx_fwd.txt (curve + metadata) and appends/updates today's row in data/fx_fwd_hist.txt.
-Implied TRY yield (covered interest parity, simple interest): y = ((F/S)·(1 + r_usd·d/360) − 1)·365/d.
+Implied TRY yield (covered interest parity, simple interest): y = ((F/S)·(1 + r_usd·d/360) − 1)·365/d; for EUR/TRY the
+euro leg uses the ECB policy rate.
 The page derives the CBRT path, MPC probabilities and the lognormal USD/TRY distribution from these numbers.
 """
 import calendar
@@ -283,6 +284,8 @@ def main():
         return
     spot = {'USDTRY': float(usd.iloc[-1]), 'EURTRY': float(eur.iloc[-1]) if eur is not None and len(eur) else None}
     r_usd = float(irx.iloc[-1]) / 100 if irx is not None and len(irx) else 0.04
+    xm = _md_last('polrates1', 'TP_BISPOLFAIZ_XM')
+    r_eur = xm / 100 if xm is not None else 0.02
     vu = vols(usd)
     ve = vols(eur) if eur is not None and len(eur) > 60 else {}
     rows = []
@@ -305,6 +308,8 @@ def main():
             iy = None
             if pair == 'USDTRY':
                 iy = ((F / S) * (1 + r_usd * d / 360) - 1) * 365 / d * 100
+            elif pair == 'EURTRY':  # euro leg at the ECB policy rate (BIS series via EVDS) as a €STR proxy
+                iy = ((F / S) * (1 + r_eur * d / 360) - 1) * 365 / d * 100
             ff = None
             if iy is not None:
                 if prev is None:
@@ -320,7 +325,7 @@ def main():
         print('no usable rows; old files kept', file=sys.stderr)
         return
     meta = {'source': 'VİOP döviz vadeli (İş Yatırım, ~15 dk gecikmeli) · spot ve oynaklık Yahoo Finance · USD faizi ^IRX', 'updated': now.strftime('%Y-%m-%d %H:%M') + ' Istanbul',
-            'spot_usdtry': r4(spot['USDTRY']), 'spot_eurtry': r4(spot['EURTRY']), 'usd_rate': r4(r_usd * 100),
+            'spot_usdtry': r4(spot['USDTRY']), 'spot_eurtry': r4(spot['EURTRY']), 'usd_rate': r4(r_usd * 100), 'eur_rate': r4(r_eur * 100),
             'vol30': r4(vu['vol30']), 'vol90': r4(vu['vol90']), 'vol1y': r4(vu['vol1y']), 'vol_ewma': r4(vu['vol_ewma']), 'jump_days_pct': r4(vu['jump_days_pct']),
             'eur_vol90': r4(ve.get('vol90')), 'eur_vol_ewma': r4(ve.get('vol_ewma'))}
     cols = ['code', 'pair', 'expiry', 'days', 'price', 'change', 'volume_tl', 'volume_qty', 'prem_pct', 'ann_dep_pct', 'implied_try_yield', 'fwd_fwd']
