@@ -103,6 +103,13 @@ def main():
 </body>
 </html>
 '''
+    # the embedded makro page (TCMB / BDDK / TBB) is cached by the browser independently of this page: version its URL by content
+    import hashlib
+    try:
+        mv = hashlib.sha1((ROOT / 'makro' / 'index.html').read_bytes()).hexdigest()[:10]
+        html = html.replace('data-src="makro/index.html#', f'data-src="makro/index.html?v={mv}#')
+    except OSError:
+        pass
     (ROOT / 'index.html').write_text(html, encoding='utf-8')
     print('index.html built,', len(html), 'bytes, as of', asof)
 
