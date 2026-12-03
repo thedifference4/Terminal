@@ -323,14 +323,16 @@
   const vmeta = (k) => { const m = new RegExp('^' + k + ':\\s*(.*)$', 'm').exec((window.TT_RAW || {}).fx_fwd || ''); return m ? m[1].trim() : ''; };
   const bills = () => rows('egri').filter((b) => isN(b.gun) && isN(b.ois_esdegeri)).sort((a, b) => a.gun - b.gun);
   const interp = (pts, t) => { if (!pts.length || t < pts[0].x - 0.5 || t > pts[pts.length - 1].x + 0.5) return null; for (let i = 0; i < pts.length; i++) { if (Math.abs(pts[i].x - t) < 0.5) return pts[i].y; if (pts[i].x > t) { const a = pts[i - 1], b = pts[i]; return a ? a.y + (b.y - a.y) * (t - a.x) / (b.x - a.x) : null; } } return null; };
-  const series = () => ({ b: bills().map((r) => ({ x: r.gun, y: r.ois_esdegeri })), v: viop().map((r) => ({ x: r.days, y: r.implied_try_yield })) });
+  const gov = () => rows('fi_curves').filter((c) => c.curve === 'Today' && isN(c.tenor) && isN(c.yield) && c.tenor >= 0.2 && c.tenor <= 1.3).sort((a, b) => a.tenor - b.tenor).map((c) => ({ x: Math.round(c.tenor * 365), y: ((Math.pow(1 + c.yield / 100, c.tenor) - 1) / c.tenor) * 100 }));
+  const series = () => ({ b: bills().map((r) => ({ x: r.gun, y: r.ois_esdegeri })), v: viop().map((r) => ({ x: r.days, y: r.implied_try_yield })), g: gov() });
   const TEN = [['1M', 30], ['2M', 61], ['3M', 91], ['6M', 182], ['9M', 273], ['12M', 365]];
   dash.draw('ois-swap', (el) => {
     const s = series(); if (!s.b.length && !s.v.length) return;
     const tl = (rows('ozet')[0] || {}).tlref;
     const ser = [
       { name: 'USD/TRY futures implied TRY rate (VİOP)', color: '#ffd23c', width: 2, dots: true, values: s.v },
-      { name: 'T-bill simple yield (OIS-equivalent)', color: '#3cc8f0', width: 2, dots: true, values: s.b }];
+      { name: 'Government bond curve, fitted (simple-equivalent)', color: '#ff6b6b', width: 1.6, dash: true, values: s.g },
+      { name: 'T-bills, simple yield (only ~3 months exist)', color: '#3cc8f0', width: 2, dots: true, values: s.b }];
     if (isN(tl)) ser.push({ name: 'TLREF (O/N)', color: '#8a8a8a', dash: true, width: 1, values: [{ x: 0, y: tl }, { x: 365, y: tl }] });
     TT.xy(el, ser, { height: 250, xFmt: (v) => v === 0 ? 'O/N' : Math.round(v / 30.4) + 'M', yFmt: (v) => N(v, 0) + '%', tipX: (v) => N(v, 0) + ' days', tipY: (v) => N(v, 2) + '%' });
   });
@@ -338,13 +340,13 @@
     tb.replaceChildren(); const s = series();
     const cell = (tr, t, c) => { const td = tr.insertCell(); td.textContent = t; if (c) td.className = c; };
     TEN.forEach(([lab, d]) => {
-      const b = interp(s.b, d), v = interp(s.v, d); if (b == null && v == null) return;
-      const tr = tb.insertRow(); cell(tr, lab, 'cy'); cell(tr, N(d, 0), 'r mu'); cell(tr, b == null ? '—' : N(b) + '%', 'r'); cell(tr, v == null ? '—' : N(v) + '%', 'r yl');
-      const g = b != null && v != null ? (v - b) * 100 : null; cell(tr, g == null ? '—' : (g > 0 ? '+' : g < 0 ? '−' : '±') + N(Math.abs(g), 0) + ' bp', 'r');
+      const b = interp(s.b, d), v = interp(s.v, d), gv = interp(s.g, d); if (b == null && v == null && gv == null) return;
+      const tr = tb.insertRow(); cell(tr, lab, 'cy'); cell(tr, N(d, 0), 'r mu'); cell(tr, b == null ? '—' : N(b) + '%', 'r'); cell(tr, gv == null ? '—' : N(gv) + '%', 'r'); cell(tr, v == null ? '—' : N(v) + '%', 'r yl');
+      const ref = b != null ? b : gv; const g = ref != null && v != null ? (v - ref) * 100 : null; cell(tr, g == null ? '—' : (g > 0 ? '+' : g < 0 ? '−' : '±') + N(Math.abs(g), 0) + ' bp', 'r');
     });
   });
   dash.draw('ois-swap-note', (el) => {
     const u = vmeta('updated'), d = vmeta('usd_rate');
-    el.textContent = 'These are market-implied TL rates, not dealer swap quotes (TRY OIS/IRS are quoted over the counter and are not free). Yellow: TRY rate implied by VİOP USD/TRY futures through covered interest parity, ((F/S)(1 + r_USD·d/360) − 1)·365/d, with USD rate ' + (d ? N(parseFloat(d), 2) + '%' : '—') + ' (3M US bill); futures are ~15 minutes delayed, last update ' + (u || 'unknown') + '. Blue: simple yield on the CBRT-priced T-bills. Both are simple ACT/365 rates. The gap is the premium the FX market charges over the bill curve: bills trade rich to policy (bank liquidity demand) while the forward market embeds the cross-currency basis and TRY depreciation expectations, so a positive gap is normal. A real TRY swap would sit between the two lines. Long end: bills stop at ~1 year; see GOVT for the bond curve.';
+    el.textContent = 'These are market-implied TL rates, not dealer swap quotes (TRY OIS/IRS are quoted over the counter and are not free). Yellow: TRY rate implied by VİOP USD/TRY futures through covered interest parity, ((F/S)(1 + r_USD·d/360) − 1)·365/d, with USD rate ' + (d ? N(parseFloat(d), 2) + '%' : '—') + ' (3M US bill); futures are ~15 minutes delayed, last update ' + (u || 'unknown') + '. Blue: simple yield on the CBRT-priced T-bills. Both are simple ACT/365 rates. The gap is the premium the FX market charges over the bill curve: bills trade rich to policy (bank liquidity demand) while the forward market embeds the cross-currency basis and TRY depreciation expectations, so a positive gap is normal. A real TRY swap would sit between the two lines. Bills stop at ~3 months, so the red line (fitted government bond curve, converted to simple rates) fills in 6–12 months; the table gap compares VİOP with the bill where one exists, otherwise with the bond curve.';
   });
 })();
