@@ -85,15 +85,20 @@ window.FI = (function () {
     });
     return out.sort((a, b) => a.t - b.t);
   }
-  const sortedRows = (rs) => (rs || []).filter((r) => Object.keys(r).some((k) => k !== 'tarih' && typeof r[k] === 'number')).sort((a, b) => a.tarih < b.tarih ? -1 : 1);
+  // EVDS also returns Saturday/Sunday rows for DİBS prices; they are Monday's prices less accrued interest (published on
+  // Monday), so they would make 'previous day' compare Monday with itself. Only weekdays are used.
+  const weekday = (r) => { const d = new Date(parseT(r.tarih)).getUTCDay(); return d !== 0 && d !== 6; };
+  const sortedRows = (rs) => (rs || []).filter((r) => weekday(r) && Object.keys(r).some((k) => k !== 'tarih' && typeof r[k] === 'number')).sort((a, b) => a.tarih < b.tarih ? -1 : 1);
+  // index of the last row dated on or before (date of row L) − days; null when the history does not reach that far
+  const backIdx = (rows, L, days) => { const lim = parseT(rows[L].tarih) - days * DAY; for (let i = L - 1; i >= 0; i--) if (parseT(rows[i].tarih) <= lim) return i; return null; };
   const nearestBill = (bills, d) => { const b = sortedRows(bills).filter((r) => r.tarih <= d); return b[b.length - 1] || null; };
 
   dash.calc('fi_bonds', { inputs: ['bonds', 'coupons1', 'coupons2', 'bills'], title: 'fi_bonds', fn: (bonds, c1, c2, bills) => {
     const rows = sortedRows(bonds); if (!rows.length) return [];
     const cpn = couponMap(c1, c2);
     const L = rows.length - 1;
-    const at = (i) => { const r = rows[Math.max(0, i)]; return yieldsOn(r, cpn, nearestBill(bills, r.tarih)); };
-    const now = at(L), d1 = at(L - 1), w1 = at(L - 5), m1 = at(0);
+    const at = (i) => { if (i == null || i < 0) return []; const r = rows[i]; return yieldsOn(r, cpn, nearestBill(bills, r.tarih)); };
+    const now = at(L), d1 = at(L - 1), w1 = at(backIdx(rows, L, 7)), m1 = at(backIdx(rows, L, 30));
     const fit = FI.nsFit(now.map((p) => ({ t: p.t, y: p.y * 100 })));
     const by = (arr, isin) => (arr.find((x) => x.isin === isin) || {}).y;
     return now.map((p) => {
@@ -107,8 +112,8 @@ window.FI = (function () {
   dash.calc('fi_curves', { inputs: ['bonds', 'coupons1', 'coupons2', 'bills'], title: 'fi_curves', fn: (bonds, c1, c2, bills) => {
     const rows = sortedRows(bonds); if (!rows.length) return [];
     const cpn = couponMap(c1, c2); const L = rows.length - 1;
-    const fits = [['Today', L], ['1D ago', L - 1], ['1W ago', L - 5], ['1M ago', 0]].map(([name, i]) => {
-      const r = rows[Math.max(0, i)]; const pts = yieldsOn(r, cpn, nearestBill(bills, r.tarih));
+    const fits = [['Today', L], ['1D ago', L - 1], ['1W ago', backIdx(rows, L, 7)], ['1M ago', backIdx(rows, L, 30)]].filter(([, i]) => i != null && i >= 0).map(([name, i]) => {
+      const r = rows[i]; const pts = yieldsOn(r, cpn, nearestBill(bills, r.tarih));
       return { name, date: r.tarih, fit: FI.nsFit(pts.map((p) => ({ t: p.t, y: p.y * 100 }))), maxT: pts.length ? pts[pts.length - 1].t : 8 };
     });
     const out = [];
@@ -127,8 +132,9 @@ window.FI = (function () {
 
   // Benchmark (fitted) 2Y / 5Y / 7Y history
   dash.calc('fi_hist', { inputs: ['bonds', 'coupons1', 'coupons2', 'bills'], title: 'fi_hist', fn: (bonds, c1, c2, bills) => {
-    const rows = sortedRows(bonds); const cpn = couponMap(c1, c2); const out = [];
-    rows.forEach((r) => { const pts = yieldsOn(r, cpn, nearestBill(bills, r.tarih)); const f = FI.nsFit(pts.map((p) => ({ t: p.t, y: p.y * 100 }))); if (!f) return; [[1, '1Y'], [2, '2Y'], [5, '5Y'], [7, '7Y']].forEach(([t, n]) => out.push({ date: r.tarih, tenor: n, yield: R2(f.y(t)) })); });
+    const all = sortedRows(bonds); const cpn = couponMap(c1, c2); const out = [];
+    const lim = all.length ? parseT(all[all.length - 1].tarih) - 95 * DAY : 0;
+    all.filter((r) => parseT(r.tarih) >= lim).forEach((r) => { const pts = yieldsOn(r, cpn, nearestBill(bills, r.tarih)); const f = FI.nsFit(pts.map((p) => ({ t: p.t, y: p.y * 100 }))); if (!f) return; [[1, '1Y'], [2, '2Y'], [5, '5Y'], [7, '7Y']].forEach(([t, n]) => out.push({ date: r.tarih, tenor: n, yield: R2(f.y(t)) })); });
     return out;
   } });
 
@@ -365,8 +371,10 @@ window.FI = (function () {
 
   // Türkiye sovereign debt monitor: benchmarks, curve spreads, butterfly, real yield with 1M statistics
   dash.calc('tr_sdm', { inputs: ['fi_hist', 'makro_ozet'], title: 'tr_sdm', fn: (h, mk) => {
-    const dates = Array.from(new Set((h || []).map((r) => r.date))).sort();
-    if (!dates.length) return [];
+    const all = Array.from(new Set((h || []).map((r) => r.date))).sort();
+    if (!all.length) return [];
+    const lim = Date.parse(all[all.length - 1] + 'T00:00:00Z') - 31 * 864e5;
+    const dates = all.filter((d) => Date.parse(d + 'T00:00:00Z') >= lim); // statistics over the last month only
     const y = (d, t) => { const r = h.find((x) => x.date === d && x.tenor === t); return r ? r.yield : null; };
     const exp12 = ((mk || [])[0] || {}).tufe_12a;
     const defs = [
@@ -493,23 +501,36 @@ window.FI = (function () {
   const R2 = (v) => v == null || isNaN(v) ? null : Math.round(v * 100) / 100;
   const hist = (h, sym) => { const r = (h || []).find((x) => x.symbol === sym); return r && Array.isArray(r.data) ? r.data.map((d) => ({ date: String(d.date).slice(0, 10), close: d.close })).sort((a, b) => a.date < b.date ? -1 : 1) : []; };
   const back = (s, n) => s.length > n ? s[s.length - 1 - n].close : null;
-  const UST = [['^IRX', '3M', 0.25], ['2YY=F', '2Y', 2], ['^FVX', '5Y', 5], ['^TNX', '10Y', 10], ['^TYX', '30Y', 30]];
-  dash.calc('ust', { inputs: ['gq1', 'gq3', 'us_yh'], title: 'ust', fn: (q1, q3, h) => {
+  // Levels and 1D from CNBC benchmark quotes (data/wgb.txt, hourly); 1W–6M changes, trend and 52W range from Yahoo weekly
+  // history of the matching Cboe index / CME futures, computed on that series itself so different quoting conventions
+  // (e.g. the 13-week bill discount rate vs the 3M bond-equivalent yield) never mix inside one change.
+  const UST = [['1M', 1 / 12], ['3M', 0.25, '^IRX'], ['6M', 0.5], ['1Y', 1], ['2Y', 2, '2YY=F'], ['3Y', 3], ['5Y', 5, '^FVX'], ['7Y', 7], ['10Y', 10, '^TNX'], ['20Y', 20], ['30Y', 30, '^TYX']];
+  dash.calc('ust', { inputs: ['gq1', 'gq3', 'us_yh', 'wgb'], title: 'ust', fn: (q1, q3, h, w) => {
     const q = (q1 || []).concat(q3 || []);
-    return UST.map(([sym, tenor, yrs]) => {
-      const r = q.find((x) => x.symbol === sym); if (!r || typeof r.current_price !== 'number') return null;
-      const s = hist(h, sym); const y = r.current_price; const d = (n) => { const v = back(s, n); return v == null ? null : Math.round((y - v) * 100); };
-      return { sym, tenor, yrs, yield: y, chg_1w: d(1), chg_1m: d(4), chg_3m: d(13), chg_6m: s.length ? Math.round((y - s[0].close) * 100) : null, lo: r.week_52_low, hi: r.week_52_high, spark: s.map((p) => p.close).concat([y]), src: sym === '2YY=F' ? 'CME 2Y yield futures' : 'Cboe/Treasury index' };
+    const fm = /fetched:\s*(\d{4}-\d{2}-\d{2})/.exec((window.TT_RAW && window.TT_RAW.wgb) || ''); const ref = fm ? Date.parse(fm[1] + 'T00:00:00Z') : Date.now();
+    const fresh = (r) => r && /^\d{4}-\d{2}-\d{2}$/.test(String(r.date)) && ref - Date.parse(r.date + 'T00:00:00Z') <= 4 * 864e5;
+    const us = (w || []).filter((r) => r.country === 'United States' && fresh(r));
+    return UST.map(([tenor, yrs, sym]) => {
+      const c = us.find((r) => r.tenor === tenor); const yq = sym ? q.find((x) => x.symbol === sym) : null;
+      const yc = c && typeof c.yield === 'number' ? c.yield : null; const yy = yq && typeof yq.current_price === 'number' ? yq.current_price : null;
+      const y = yc != null ? yc : yy; if (y == null) return null;
+      const s = sym ? hist(h, sym) : []; const base = yy != null ? yy : y;
+      const d = (n) => { const v = back(s, n); return v == null ? null : Math.round((base - v) * 100); };
+      const d1 = c && typeof c.prev === 'number' && Math.abs(c.yield - c.prev) < 1 ? Math.round((c.yield - c.prev) * 100) : null;
+      return { sym, tenor, yrs, yield: y, date: c ? c.date : null, chg_1d: d1, chg_1w: d(1), chg_1m: d(4), chg_3m: d(13), chg_6m: s.length ? Math.round((base - s[0].close) * 100) : null,
+        lo: yq ? yq.week_52_low : null, hi: yq ? yq.week_52_high : null, spark: s.length ? s.map((p) => p.close).concat([base]) : [],
+        src: (yc != null ? 'CNBC benchmark' : sym === '2YY=F' ? 'CME 2Y yield futures' : 'Cboe index') + (sym ? ' · history: ' + sym + ' (Yahoo, weekly)' : '') };
     }).filter(Boolean);
   } });
   dash.calc('ust_spreads', { inputs: ['ust', 'us_yh', 'fi_matrix'], title: 'ust_spreads', fn: (u, h, mx) => {
     const y = (t) => ((u || []).find((r) => r.tenor === t) || {}).yield;
     const s = (sym) => hist(h, sym);
-    const ser = (a, b) => { const A = s(a), B = s(b); return A.map((p, i) => B[i] ? Math.round((p.close - B[i].close) * 100) : null).filter((v) => v != null); };
+    const ser = (a, b) => { const B = new Map(s(b).map((p) => [p.date, p.close])); return s(a).filter((p) => B.has(p.date)).map((p) => Math.round((p.close - B.get(p.date)) * 100)); }; // aligned by week date
     const out = [];
-    const add = (name, now, series, note) => { if (now == null || isNaN(now)) return; const ch = series && series.length > 4 ? now - series[series.length - 5] : null; out.push({ name, bp: Math.round(now), chg_1m: ch == null ? null : Math.round(ch), lo: series && series.length ? Math.min(...series, now) : null, hi: series && series.length ? Math.max(...series, now) : null, note }); };
+    const add = (name, now, series, note) => { if (now == null || isNaN(now)) return; const ch = series && series.length > 4 ? series[series.length - 1] - series[series.length - 5] : null; out.push({ name, bp: Math.round(now), chg_1m: ch == null ? null : Math.round(ch), lo: series && series.length ? Math.min(...series, now) : null, hi: series && series.length ? Math.max(...series, now) : null, note }); };
+    if (y('2Y') != null && y('5Y') != null) add('UST 2s5s', (y('5Y') - y('2Y')) * 100, ser('^FVX', '2YY=F'));
     if (y('3M') != null && y('10Y') != null) add('UST 3M10Y', (y('10Y') - y('3M')) * 100, ser('^TNX', '^IRX'));
-    if (y('2Y') != null && y('10Y') != null) add('UST 2s10s', (y('10Y') - y('2Y')) * 100, null, '2Y from CME yield futures');
+    if (y('2Y') != null && y('10Y') != null) add('UST 2s10s', (y('10Y') - y('2Y')) * 100, ser('^TNX', '2YY=F'));
     if (y('5Y') != null && y('30Y') != null) add('UST 5s30s', (y('30Y') - y('5Y')) * 100, ser('^TYX', '^FVX'));
     if (y('10Y') != null && y('30Y') != null) add('UST 10s30s', (y('30Y') - y('10Y')) * 100, ser('^TYX', '^TNX'));
     const m = (t) => ((mx || []).find((r) => r.tenor === t) || {}).yield;
@@ -548,7 +569,7 @@ window.FI = (function () {
   const kv = (name, fn) => dash.draw(name, (el) => { const r = fn(); el.textContent = r && r.text != null ? r.text : '—'; if (r && 'tone' in r) tone(el, r.tone, r.inv); });
   const u = (t) => rows('ust').find((r) => r.tenor === t);
   kv('g-k-10y', () => { const r = u('10Y'); return r && { text: N(r.yield, 3) + '%' }; });
-  kv('g-k-10y-c', () => { const r = u('10Y'); return r && { text: BP(r.chg_1w) + ' bp 1W · ' + BP(r.chg_1m) + ' bp 1M', tone: r.chg_1w, inv: true }; });
+  kv('g-k-10y-c', () => { const r = u('10Y'); return r && { text: (r.chg_1d == null ? '' : BP(r.chg_1d) + ' bp 1D · ') + BP(r.chg_1w) + ' bp 1W · ' + BP(r.chg_1m) + ' bp 1M', tone: r.chg_1d != null ? r.chg_1d : r.chg_1w, inv: true }; });
   kv('g-k-2s10s', () => { const s = rows('ust_spreads').find((r) => r.name === 'UST 2s10s'); return s && { text: BP(s.bp) + ' bp', tone: s.bp }; });
   kv('g-k-try', () => { const s = rows('ust_spreads').find((r) => r.name === 'TRY 2Y − UST 2Y'); return s && { text: N(s.bp, 0) + ' bp' }; });
   const g = (sym) => rows('gbond_etf').find((r) => r.sym === sym);
@@ -571,7 +592,7 @@ window.FI = (function () {
     rows('ust').forEach((r) => {
       const tr = tb.insertRow(); const c = cell(tr, 'UST ' + r.tenor, 'hi'); c.title = r.src;
       cell(tr, N(r.yield, 3) + '%', 'r yl');
-      ['chg_1w', 'chg_1m', 'chg_3m', 'chg_6m'].forEach((k) => tone(cell(tr, BP(r[k]), 'r'), r[k], true));
+      ['chg_1d', 'chg_1w', 'chg_1m', 'chg_3m', 'chg_6m'].forEach((k) => tone(cell(tr, BP(r[k]), 'r'), r[k], true));
       spark(tr.insertCell(), r.spark); range(tr.insertCell(), r.lo, r.hi, r.yield);
     });
   });
