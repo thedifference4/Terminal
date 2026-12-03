@@ -6,7 +6,7 @@ resolved: ARCC=us, OBDC=us, BXSL=us, FSK=fund, MAIN=us, HTGC=us, GBDC=us, PSEC=u
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-MAIN	us	USD	last	2025-12-31	2026-12-02	56.4111	57.9	0.2153	0.0264
+MAIN	us	USD	last	2025-12-31	2026-12-02	56.411	57.9	0.2153	0.0264
 ARCC	us	USD	last	2025-12-31	2026-12-02	18.7363	19.05	0.2038	0.0167
 GBDC	us	USD	last	2025-12-31	2026-12-02	12.5409	12.39	0.1698	-0.012
 OBDC	us	USD	last	2025-12-31	2026-12-02	11.3088	10.89	0.1402	-0.037
@@ -15,6 +15,6 @@ HTGC	us	USD	last	2025-12-31	2026-12-02	16.7143	15.88	0.1249	-0.0499
 BXSL	us	USD	last	2025-12-31	2026-12-02	23.9094	22.71	0.1246	-0.0502
 PSP	us	USD	last	2025-12-31	2026-12-02	65.1541	59.86	0.0878	-0.0813
 FSK	fund	USD	last	2025-12-31	2026-12-02	12.8437	11.42	0.0528	-0.1109
-PSEC	us	USD	last	2025-12-31	2026-12-02	2.1382	1.24	-0.3133	-0.4201
+PSEC	us	USD	last	2025-12-31	2026-12-02	2.1382	1.24	-0.3134	-0.4201
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.

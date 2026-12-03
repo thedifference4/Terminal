@@ -6,7 +6,7 @@ resolved: ^STOXX50E=us, ^GDAXI=us, ^FTSE=us, ^FCHI=us, ^IBEX=us, FTSEMIB.MI=us, 
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-FTSEMIB.MI	us	USD	last	2026-11-26	2026-12-02	48362	50428.1484	0.0464	0.0427
+FTSEMIB.MI	us	USD	last	2026-11-26	2026-12-02	48362	50428	0.0464	0.0427
 ^STOXX50E	us	USD	last	2026-11-26	2026-12-02	6014.7402	6210.5898	0.0362	0.0326
 ^IBEX	us	USD	last	2026-11-26	2026-12-02	19057.9004	19647.0996	0.0346	0.0309
 ^FCHI	us	USD	last	2026-11-26	2026-12-02	8108.7402	8359.0898	0.0345	0.0309

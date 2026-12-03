@@ -1,6 +1,6 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-03 00:24 Istanbul
+updated: 2026-12-03 11:07 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
@@ -27,16 +27,16 @@ bddk_dep	BDDK	Toplam mevduat 32,79 trilyon lira oldu. Döviz mevduatının payı
 bddk_npl	BDDK	Bankacılıkta takipteki alacakların toplam kredilere oranı haftalık verilerle %3,37'ye ulaştı. Takibe düşen bireysel kredi kartı borcu 221,1 milyar lira.	bddk	eco	BDDK	2	2026-11-20
 bddk_ratios	BANKACILIK	Bankacılık sektörünün özkaynak kârlılığı Ekim'de %21,0 oldu; bir yıl önce %25,5 seviyesindeydi. Sermaye yeterlilik oranı %16,8.	bddk	eco	BDDK	2	2026-10
 bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı Ekim'de %3,24, kredilerin mevduata oranı %92,8 oldu.	bddk	eco	BDDK	1	2026-10
-fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Aralık 2026 vadesinde 52,123'ten, Kasım 2027 vadesinde 66,934'ten işlem görüyor.	piyasa	deriv	VPPK	2	
-metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %5,04 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
-metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %4,10 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
+fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Aralık 2026 vadesinde 52,112'den, Aralık 2027 vadesinde 68,798'den işlem görüyor.	piyasa	deriv	VPPK	2	
+metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %4,39 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
+metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %3,40 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
 vix	OYNAKLIK	Wall Street'in korku endeksi VIX 18,4'te bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
 cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 262 baz puan seviyesinde; son bir aydaki değişim %3,3.	piyasa	credit		2	
-breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %11 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 43, teknik görünümü olumlu hisse sayısı 13.	ısı	heat	BIST	2	
+breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %11 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 43, teknik görünümü olumlu hisse sayısı 14.	ısı	heat	BIST	2	
 breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %50 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
-fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde CCOLA, ALARK ve AHGAZ yer alıyor.	skor	heat	TEMEL	2	
-fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: RGYAS, GRSEL, TRALT, LMKDC. Bu hisselerde temel skor 100 üzerinden 77 puana kadar çıkıyor.	skor	heat	TEMEL	1	
-fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,9 medyan F/K ile Finans, en pahalısı 22,0 F/K ile İmalat oldu.	skor	heat	TEMEL	1	
+fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde CCOLA, ENKAI ve AHGAZ yer alıyor.	skor	heat	TEMEL	2	
+fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: RGYAS, GRSEL, ANSGR, LMKDC. Bu hisselerde temel skor 100 üzerinden 77 puana kadar çıkıyor.	skor	heat	TEMEL	1	
+fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,9 medyan F/K ile Finans, en pahalısı 22,1 F/K ile İmalat oldu.	skor	heat	TEMEL	1	
 funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%70), değişken fonlarında SGT (%55), katılım fonlarında ZA2 (%58), serbest fonlarında PBE (%195).	tefas	funds		1	
 fmm	PARA PİYASASI FONU	Para piyasası fonlarında son bir ayın lideri %3,52 getiriyle PTP oldu; bu tempo yıllık yaklaşık %52'ye denk geliyor.	tefas	funds		1	
 lig	SÜPER LİG	Süper Lig'de Galatasaray 32 puanla zirvede; en yakın takipçisi Trabzonspor 1 puan geride.	haber	news	GNDM	1	
