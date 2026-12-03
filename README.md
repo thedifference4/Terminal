@@ -17,14 +17,16 @@ Canlı sayfa: https://fatiheldes.github.io/tl-terminal/
 - **ALERT şeridi** (`src/ext.js`): kur, BIST, TLREF, rezerv, yabancı akış, boğaz trafiği ve navlun eşiklerini aşan hareketler; isteğe bağlı masaüstü bildirimi.
 - **K · KAAN**: Galatasaray versiyonu.
 
-### Zamanlanmış göreve eklenecek veri dosyaları
+### SHIPPING veri dosyaları
 
-Dosya yoksa ilgili panel "veri bekleniyor" yazar, sayfa bozulmaz.
+Üç dosya da GitHub Actions ile otomatik güncellenir; elle bir şey yapmak gerekmez (ayrıntı: `UPDATE.md` §7). Dosya yoksa ya da bozulursa ilgili panel "veri bekleniyor" yazar, sayfa bozulmaz.
 
-| Dosya | Bağlantı çağrısı | Kullanan panel |
-| --- | --- | --- |
-| `data/nav_q.txt` | Borsa `get_quote` · market `us` · `BDRY, BWET, ZIM, MATX, DAC, SBLK, FRO` (kq.txt ile aynı biçim) | SHIPPING › NAVL |
-| `data/nav_h.txt` | Borsa geçmiş veri · aynı semboller · 1 yıl, günlük ya da haftalık (kh1y.txt ile aynı biçim: `symbol`, `data` JSON) | SHIPPING › NAVL |
-| `data/trade.txt` | EVDS `get_series_data` · aylık · TÜİK toplam ihracat ve ithalat (USD), son 36 ay | SHIPPING › DTIC A/B |
+| Dosya | İçerik | Güncelleyen | Sıklık | Kullanan panel |
+| --- | --- | --- | --- | --- |
+| `data/nav_q.txt` | `BDRY, BWET, ZIM, MATX, DAC, SBLK, FRO` anlık fiyatları (yfinance) | `scripts/quotes.py` | Hafta içi 09:00–22:15, 15 dk'da bir | SHIPPING › NAVL |
+| `data/nav_h.txt` | Aynı sembollerin 1 yıllık geçmişi (yfinance) | `scripts/market.py` (`feeds.yml`) | Hafta içi saat başı | SHIPPING › NAVL |
+| `data/trade.txt` | TÜİK aylık toplam ihracat ve ithalat (bin USD), son 36 ay (EVDS `TP.IHRACATBEC.9999`, `TP.ITHALATBEC.9999`) | `scripts/evds.py` (`daily.yml`) | Hafta içi 10:05 ve 16:05 | SHIPPING › DTIC A/B |
 
-`trade.txt` sütunları adla eşleşir: adında `IHRACAT` geçen sütun ihracat, `ITHALAT` geçen ithalat sayılır (birim değer/miktar endeksleri hariç), birim otomatik ölçeklenir. Önerilen seriler `TP.IHRACATBEC.9999` ve `TP.ITHALATBEC.9999`; EVDS'de `search_series "ihracat BEC"` ile doğrulanmalı.
+`trade.txt` sütunları adla eşleşir: adında `IHRACAT` geçen sütun ihracat, `ITHALAT` geçen ithalat sayılır (birim değer/miktar endeksleri hariç), birim otomatik ölçeklenir. TÜİK bir ayın verisini ertesi ayın sonunda yayımladığı için dosyadaki son ay genellikle iki ay öncesidir.
+
+Elle yeniden üretmek için: `python3 scripts/quotes.py nav_q`, `python3 scripts/market.py nav_h`, `python3 scripts/evds.py trade` (secret `EVDS_API_KEY` gerekir).
