@@ -40,7 +40,7 @@ def main():
         sys.exit('bills.txt looks empty or malformed; not building')
     asof = read('data/asof.txt').strip()
 
-    part = read('src/template.html').replace('__ASOF__', asof)
+    part = read('src/template.html').replace('__ASOFD__', asof.split(' ')[0]).replace('__ASOFT__', asof.split(' ')[-1]).replace('__ASOF__', asof)
     style_start, style_end = part.index('<style>'), part.index('</style>') + len('</style>')
     style, body = part[style_start:style_end], (part[:style_start] + part[style_end:]).strip()
     data_js = 'window.TT_ASOF = ' + json.dumps(asof) + ';\nwindow.TT_RAW = ' + json.dumps(raw, ensure_ascii=False) + ';'
