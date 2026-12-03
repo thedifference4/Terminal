@@ -20,7 +20,6 @@ S.headers['User-Agent'] = 'Mozilla/5.0 (compatible; terminal-bot)'
 errs = []
 T0 = time.time()
 DEADLINE = 240  # s: never let a blocked source hold the runner
-streak = 0
 
 
 def series(sym):
@@ -43,6 +42,7 @@ def main():
     cols = lines[0].split('\t')
     rows = [dict(zip(cols, l.split('\t'))) for l in lines[1:] if l.strip()]
     today = dt.date.today().isoformat()
+    streak = 0
     ok = 0
     for r in rows:
         cc, n = CC.get(r['country']), YR.get(r['tenor'])
