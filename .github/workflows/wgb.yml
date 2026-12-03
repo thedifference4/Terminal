@@ -1,0 +1,44 @@
+name: World bond yields
+# FIXED INCOME › WB: scripts/wgb.py → data/wgb.txt (stooq günlük getiriler). Hafta içi 09:40, 14:40, 19:40 İstanbul. Elle: Actions › Run workflow.
+on:
+  schedule:
+    - cron: '40 6,11,16 * * 1-5'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['scripts/wgb.py', '.github/workflows/wgb.yml']
+permissions:
+  contents: write
+concurrency:
+  group: wgb
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet requests
+      - name: WGB
+        run: python3 scripts/wgb.py
+      - name: Build page
+        run: python3 build.py
+      - name: Commit and push
+        run: |
+          git config user.name "wgb-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/wgb.txt index.html
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "WGB $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main || { git rebase --abort; exit 1; }
+            python3 build.py
+            git add index.html
+            git diff --cached --quiet || git commit -m "Rebuild index.html after wgb"
+            git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
