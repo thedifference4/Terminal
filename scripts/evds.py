@@ -53,7 +53,11 @@ def update(p):
         cells += [''] * (len(cols) - len(cells)); rows[cells[0]] = cells; order.append(cells[0]); ri += 1
     codes = [c.replace('_', '.') for c in cols[1:] if c != 'YEARWEEK']
     today = dt.date.today()
-    start = (today - dt.timedelta(days=lookback(order))).strftime('%d-%m-%Y')
+    lb = lookback(order)
+    if os.path.basename(p) == 'bonds.txt' and order:  # one-off deep backfill so the bond yield-history panel has ~a year of prices
+        ds = [dt.datetime.strptime(x, '%d-%m-%Y').date() for x in order if re.fullmatch(r'\d\d-\d\d-\d{4}', x)]
+        if ds and min(ds) > today - dt.timedelta(days=300): lb = 330
+    start = (today - dt.timedelta(days=lb)).strftime('%d-%m-%Y')
     items = fetch(codes, start, today.strftime('%d-%m-%Y'))
     changed = 0
     for it in items:
@@ -67,6 +71,8 @@ def update(p):
         elif any(new[1:]):
             rows[t] = new; order.append(t); changed += 1
     if not changed: return 0
+    if os.path.basename(p) == 'bonds.txt' and all(re.fullmatch(r'\d\d-\d\d-\d{4}', x) for x in order):
+        order.sort(key=lambda x: dt.datetime.strptime(x, '%d-%m-%Y'))
     body = ['| ' + ' | '.join(rows[t]) + ' |' for t in order]
     out = lines[:hi + 2] + body + lines[ri:]
     out = [f"Bugünün tarihi: {today.strftime('%d-%m-%Y')}" if l.startswith('Bugünün tarihi:') else l for l in out]
