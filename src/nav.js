@@ -1,10 +1,9 @@
 // Navigation: 11 top-level tabs, Bloomberg-style function bars inside each tab, a global command line,
-// deep links (#page/FUNCTION), keyboard shortcuts and monitor mode.
+// deep links (#page/FUNCTION), keyboard shortcuts .
 (function () {
   const PAGES = ['piyasa', 'equity', 'fixed', 'fx', 'cmdty', 'deriv', 'mm', 'eco', 'funds', 'credit', 'private', 'ship', 'heat', 'news'];
   const KEYS = { '0': 'piyasa', '1': 'equity', '2': 'fixed', '3': 'fx', '4': 'cmdty', '5': 'deriv', '6': 'mm', '7': 'eco', '8': 'funds', '9': 'credit', 'p': 'private', 'P': 'private', 't': 'ship', 'T': 'ship', 'n': 'news', 'N': 'news', 'h': 'heat', 'H': 'heat', 'e': ['eco', 'TCMB'], 'E': ['eco', 'TCMB'], 'b': ['eco', 'BDDK'], 'B': ['eco', 'BDDK'], 'k': ['eco', 'TBB'], 'K': ['eco', 'TBB'] };
-  const MON_MS = 15000;
-  let cur = 'piyasa', monTimer = null;
+  let cur = 'piyasa';
   const fnOf = {}; // page -> current function
   try { Object.assign(fnOf, JSON.parse(localStorage.getItem('tlft-fns') || '{}')); } catch (e) { /* storage blocked */ }
 
@@ -49,13 +48,7 @@
     return true;
   }
   function step(dir) { const fns = fnsIn(cur); if (!fns.length) return; const i = fns.indexOf(fnOf[cur]); setFn(fns[(i + dir + fns.length) % fns.length]); }
-  function monitor(on) {
-    const b = document.querySelector('.tabs .mon');
-    clearInterval(monTimer); monTimer = null;
-    if (b) { b.setAttribute('aria-pressed', String(on)); b.style.setProperty('--mon', (MON_MS / 1000) + 's'); b.firstChild.textContent = on ? '■ MONITOR ON' : '▶ MONITOR'; }
-    if (on) monTimer = setInterval(() => show(PAGES[(PAGES.indexOf(cur) + 1) % PAGES.length]), MON_MS);
-    try { localStorage.setItem('tlft-monitor', on ? '1' : '0'); } catch (e) { /* ignore */ }
-  }
+
 
   // Global command line: page names, function codes and common Bloomberg aliases
   const ALIAS = {
@@ -72,15 +65,14 @@
     let t = ALIAS[v];
     if (!t) { for (const p of PAGES) if (fnsIn(p).includes(v)) { t = [p, v]; break; } }
     if (!t) return false;
-    show(t[0], t[1]); if (monTimer) monitor(true);
+    show(t[0], t[1]);
     return true;
   }
   window.TTshow = show; window.TTgo = go; window.FIfn = setFn;
 
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.addEventListener('click', () => { show(b.dataset.tab); if (monTimer) monitor(true); }));
+    document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.addEventListener('click', () => { show(b.dataset.tab); }));
     document.querySelectorAll('.fnbar button[data-fn]').forEach((b) => b.addEventListener('click', () => setFn(b.dataset.fn)));
-    const mb = document.querySelector('.tabs .mon'); if (mb) mb.addEventListener('click', () => monitor(!monTimer));
     const cmd = document.getElementById('cmd');
     if (cmd) cmd.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { cmd.value = ''; cmd.blur(); return; }
@@ -90,8 +82,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (KEYS[e.key]) { const k = KEYS[e.key]; if (Array.isArray(k)) show(k[0], k[1]); else show(k); if (monTimer) monitor(true); return; }
-      if (e.key === 'm' || e.key === 'M') { monitor(!monTimer); return; }
+      if (KEYS[e.key]) { const k = KEYS[e.key]; if (Array.isArray(k)) show(k[0], k[1]); else show(k); return; }
       if (e.key === ']' || e.key === '.') { step(1); return; }
       if (e.key === '[' || e.key === ',') { step(-1); return; }
       if (e.key === '/' && cmd) { e.preventDefault(); cmd.focus(); }
@@ -99,7 +90,6 @@
     const h = (location.hash || '#piyasa').slice(1).split('/');
     const legacy = { faiz: ['deriv', 'OIS'], makro: ['eco', 'ECO'], hisse: ['equity', 'EQS'], takvim: ['eco', 'CAL'], teknik: ['equity', 'TECH'] };
     if (legacy[h[0]]) show(legacy[h[0]][0], legacy[h[0]][1]); else show(h[0], h[1] && h[1].toUpperCase());
-    let saved = null; try { saved = localStorage.getItem('tlft-monitor'); } catch (e) { /* ignore */ }
-    if (saved === '1') monitor(true);
+    try { localStorage.removeItem('tlft-monitor'); } catch (e) { /* ignore */ }
   });
 })();

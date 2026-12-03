@@ -15,7 +15,8 @@ html, body { margin: 0; background: #000; }
 .bt-top h1 { margin: 0; font-size: 14px; font-weight: 700; color: var(--am); letter-spacing: .1em; }
 .bt-top .tag { color: var(--mu); font-size: 11px; letter-spacing: .06em; flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1100px) { .bt-top .tag { display: none; } }
-.bt-top .upd { color: var(--up); font-size: 11px; white-space: nowrap; }
+.bt-top .upd, .tabs .upd { color: var(--up); font-size: 11px; white-space: nowrap; }
+.tabs .upd { margin-left: auto; align-self: center; padding: 0 4px; }
 .bt-top .clk { margin-left: auto; font-size: 12px; white-space: nowrap; }
 .tape { overflow: hidden; border: 1px solid var(--ln); background: #0a0a0a; white-space: nowrap; height: 22px; position: relative; }
 .tape-in { display: inline-block; padding: 3px 0; will-change: transform; }
@@ -98,10 +99,6 @@ html, body { margin: 0; background: #000; }
 @keyframes blink { to { visibility: hidden; } }
 @keyframes flash { 0% { background: rgba(255,160,40,.35); } 100% { background: transparent; } }
 @keyframes enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.tabs .mon { margin-left: auto; font-size: 11px; background: #0d2a14; color: var(--up); border-color: #1f5a2c; position: relative; overflow: hidden; }
-.tabs .mon[aria-pressed="true"] { background: var(--up); color: #000; }
-.tabs .mon i { position: absolute; left: 0; bottom: 0; height: 2px; background: #000; width: 0; }
-.tabs .mon[aria-pressed="true"] i { animation: prog var(--mon, 15s) linear infinite; }
 @keyframes prog { from { width: 0; } to { width: 100%; } }
 .tabs .hint { margin-left: 8px; }
 .al-strip { display: flex; align-items: center; gap: 8px; border: 1px solid var(--ln); background: #0a0a0a; padding: 2px 6px; font-size: 11px; min-height: 22px; overflow: hidden; }
@@ -301,9 +298,7 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 03-12-2026\n\n| Tarih | TP_BISTTLRE
 <div class="bt">
   <header class="bt-top">
     <h1>AĞABABA TERMINAL</h1>
-    <span class="tag">EQUITIES · FIXED INCOME · FX · COMMODITIES · DERIVATIVES · MONEY MARKETS · ECONOMICS · FUNDS · CREDIT · PRIVATE</span>
-    <span class="upd"><span class="blink">●</span> UPDATED: 03.12.2026 22:05 <span id="ar-stat" class="mu" title="Sayfa sunucudaki yeni veriyi 2 dakikada bir kontrol eder ve kendini yeniler; açık sekme ve fonksiyon korunur.">⟳ otomatik</span></span>
-    <span class="clk">ISTANBUL <span data-draw="saat">—</span><span class="csep">│</span>JERUSALEM <span data-draw="saat-jer">—</span></span>
+    <span class="clk">ISTANBUL <span data-draw="saat">—</span><span class="csep">│</span>JERUSALEM <span data-draw="saat-jer">—</span><span class="csep">│</span>NEW YORK <span data-draw="saat-ny">—</span></span>
   </header>
 
   <div class="band" aria-label="Fiyat bandı (günlük değişim)" hidden><div data-draw="band"></div></div>
@@ -323,9 +318,9 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 03-12-2026\n\n| Tarih | TP_BISTTLRE
     <button role="tab" data-tab="ship" class="sh-tab"><span class="k">T</span>LOGISTICS</button>
     <button role="tab" data-tab="heat" class="ht-tab"><span class="k">H</span>ISI HARİTASI</button>
     <button role="tab" data-tab="news" class="nw-tab"><span class="k">N</span>HABER</button>
-    <button class="mon" type="button" aria-pressed="false" title="Rotates through the tabs every 15 seconds">▶ MONITOR<i></i></button>
+    <span class="upd"><span class="blink">●</span> UPDATED: 03.12.2026 22:05 <span id="ar-stat" class="mu" title="Sayfa sunucudaki yeni veriyi 2 dakikada bir kontrol eder ve kendini yeniler; açık sekme ve fonksiyon korunur.">⟳ otomatik</span></span>
   </nav>
-  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, H, N tabs · E, B, K Economics › TCMB/BDDK/TBB · [ ] functions · M monitor )" aria-label="Command line"></div>
+  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, H, N tabs · E, B, K Economics › TCMB/BDDK/TBB · [ ] functions )" aria-label="Command line"></div>
   <div class="al-strip" data-draw="al-strip" aria-live="polite"></div>
 
   <!-- 0 MARKETS -->
@@ -1747,6 +1742,7 @@ C('uyarilar', ['ozet', 'fiyatlama', 'teknik_tablo', 'bist_tablo', 'makro_ozet', 
 
   // ---- clock ----
   dash.draw('saat-jer', { mount: (el) => { const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); const t = () => { el.textContent = f.format(new Date()); }; t(); return setInterval(t, 1000); }, update: () => {}, unmount: (el, id) => clearInterval(id) });
+  dash.draw('saat-ny', { mount: (el) => { const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }); const t = () => { el.textContent = f.format(new Date()); }; t(); return setInterval(t, 1000); }, update: () => {}, unmount: (el, id) => clearInterval(id) });
   dash.draw('saat', { mount: (el) => { const f = new Intl.DateTimeFormat('tr-TR', { timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' }); const t = () => { el.textContent = f.format(new Date()); }; t(); return setInterval(t, 1000); }, update: () => {}, unmount: (el, id) => clearInterval(id) });
 
   // ---- simple value drawings ----
@@ -7417,12 +7413,11 @@ window.FI = (function () {
 })();
 </script>
 <script>// Navigation: 11 top-level tabs, Bloomberg-style function bars inside each tab, a global command line,
-// deep links (#page/FUNCTION), keyboard shortcuts and monitor mode.
+// deep links (#page/FUNCTION), keyboard shortcuts .
 (function () {
   const PAGES = ['piyasa', 'equity', 'fixed', 'fx', 'cmdty', 'deriv', 'mm', 'eco', 'funds', 'credit', 'private', 'ship', 'heat', 'news'];
   const KEYS = { '0': 'piyasa', '1': 'equity', '2': 'fixed', '3': 'fx', '4': 'cmdty', '5': 'deriv', '6': 'mm', '7': 'eco', '8': 'funds', '9': 'credit', 'p': 'private', 'P': 'private', 't': 'ship', 'T': 'ship', 'n': 'news', 'N': 'news', 'h': 'heat', 'H': 'heat', 'e': ['eco', 'TCMB'], 'E': ['eco', 'TCMB'], 'b': ['eco', 'BDDK'], 'B': ['eco', 'BDDK'], 'k': ['eco', 'TBB'], 'K': ['eco', 'TBB'] };
-  const MON_MS = 15000;
-  let cur = 'piyasa', monTimer = null;
+  let cur = 'piyasa';
   const fnOf = {}; // page -> current function
   try { Object.assign(fnOf, JSON.parse(localStorage.getItem('tlft-fns') || '{}')); } catch (e) { /* storage blocked */ }
 
@@ -7467,13 +7462,7 @@ window.FI = (function () {
     return true;
   }
   function step(dir) { const fns = fnsIn(cur); if (!fns.length) return; const i = fns.indexOf(fnOf[cur]); setFn(fns[(i + dir + fns.length) % fns.length]); }
-  function monitor(on) {
-    const b = document.querySelector('.tabs .mon');
-    clearInterval(monTimer); monTimer = null;
-    if (b) { b.setAttribute('aria-pressed', String(on)); b.style.setProperty('--mon', (MON_MS / 1000) + 's'); b.firstChild.textContent = on ? '■ MONITOR ON' : '▶ MONITOR'; }
-    if (on) monTimer = setInterval(() => show(PAGES[(PAGES.indexOf(cur) + 1) % PAGES.length]), MON_MS);
-    try { localStorage.setItem('tlft-monitor', on ? '1' : '0'); } catch (e) { /* ignore */ }
-  }
+
 
   // Global command line: page names, function codes and common Bloomberg aliases
   const ALIAS = {
@@ -7490,15 +7479,14 @@ window.FI = (function () {
     let t = ALIAS[v];
     if (!t) { for (const p of PAGES) if (fnsIn(p).includes(v)) { t = [p, v]; break; } }
     if (!t) return false;
-    show(t[0], t[1]); if (monTimer) monitor(true);
+    show(t[0], t[1]);
     return true;
   }
   window.TTshow = show; window.TTgo = go; window.FIfn = setFn;
 
   document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.addEventListener('click', () => { show(b.dataset.tab); if (monTimer) monitor(true); }));
+    document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.addEventListener('click', () => { show(b.dataset.tab); }));
     document.querySelectorAll('.fnbar button[data-fn]').forEach((b) => b.addEventListener('click', () => setFn(b.dataset.fn)));
-    const mb = document.querySelector('.tabs .mon'); if (mb) mb.addEventListener('click', () => monitor(!monTimer));
     const cmd = document.getElementById('cmd');
     if (cmd) cmd.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { cmd.value = ''; cmd.blur(); return; }
@@ -7508,8 +7496,7 @@ window.FI = (function () {
     document.addEventListener('keydown', (e) => {
       if (e.target && /input|textarea|select/i.test(e.target.tagName)) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (KEYS[e.key]) { const k = KEYS[e.key]; if (Array.isArray(k)) show(k[0], k[1]); else show(k); if (monTimer) monitor(true); return; }
-      if (e.key === 'm' || e.key === 'M') { monitor(!monTimer); return; }
+      if (KEYS[e.key]) { const k = KEYS[e.key]; if (Array.isArray(k)) show(k[0], k[1]); else show(k); return; }
       if (e.key === ']' || e.key === '.') { step(1); return; }
       if (e.key === '[' || e.key === ',') { step(-1); return; }
       if (e.key === '/' && cmd) { e.preventDefault(); cmd.focus(); }
@@ -7517,8 +7504,7 @@ window.FI = (function () {
     const h = (location.hash || '#piyasa').slice(1).split('/');
     const legacy = { faiz: ['deriv', 'OIS'], makro: ['eco', 'ECO'], hisse: ['equity', 'EQS'], takvim: ['eco', 'CAL'], teknik: ['equity', 'TECH'] };
     if (legacy[h[0]]) show(legacy[h[0]][0], legacy[h[0]][1]); else show(h[0], h[1] && h[1].toUpperCase());
-    let saved = null; try { saved = localStorage.getItem('tlft-monitor'); } catch (e) { /* ignore */ }
-    if (saved === '1') monitor(true);
+    try { localStorage.removeItem('tlft-monitor'); } catch (e) { /* ignore */ }
   });
 })();
 </script>
