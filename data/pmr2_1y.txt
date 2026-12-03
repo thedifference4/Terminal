@@ -2,7 +2,7 @@
 window: 2025-12-03 .. 2026-12-03
 base_currency: USD
 fx_series: USD (borsapy/canlidoviz)
-resolved: ARCC=us, OBDC=us, BXSL=us, FSK=fund, MAIN=us, HTGC=us, GBDC=us, PSEC=us, BIZD=us, PSP=us
+resolved: ARCC=us, OBDC=us, BXSL=us, FSK=us, MAIN=us, HTGC=us, GBDC=us, PSEC=us, BIZD=us, PSP=us
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
@@ -14,7 +14,7 @@ HTGC	us	USD	last	2025-12-03	2026-12-03	16.6611	15.785	0.1355	-0.0526
 BIZD	us	USD	last	2025-12-03	2026-12-03	13.1086	12.2399	0.1191	-0.0663
 OBDC	us	USD	last	2025-12-03	2026-12-03	11.8466	10.835	0.0961	-0.0854
 BXSL	us	USD	last	2025-12-03	2026-12-03	24.7855	22.62	0.0938	-0.0874
-FSK	fund	USD	last	2025-12-03	2026-12-03	13.3814	11.385	0.0197	-0.1492
+FSK	us	USD	last	2025-12-03	2026-12-03	13.3814	11.385	0.0197	-0.1492
 PSEC	us	USD	last	2025-12-03	2026-12-03	2.1485	1.265	-0.2944	-0.4112
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.

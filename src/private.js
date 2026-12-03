@@ -52,7 +52,9 @@
   const heat = (v, s) => v == null ? '' : v > 0 ? `rgba(46,230,107,${Math.min(0.7, Math.abs(v) / (s || 10))})` : `rgba(255,69,69,${Math.min(0.7, Math.abs(v) / (s || 10))})`;
   const kv = (name, fn) => dash.draw(name, (el) => { const r = fn(); el.textContent = r && r.text != null ? r.text : '—'; if (r && 'tone' in r) tone(el, r.tone); });
   const rangeBar = (td, lo, hi, v) => { if (!isN(lo) || !isN(hi) || hi <= lo) { td.textContent = '—'; return; } const w = 70; const x = d3.scaleLinear().domain([lo, hi]).range([3, w - 3]).clamp(true); const s = d3.select(td).append('svg').attr('width', w).attr('height', 12).attr('aria-hidden', 'true'); s.append('line').attr('x1', 3).attr('x2', w - 3).attr('y1', 6).attr('y2', 6).style('stroke', '#3a3a3a').style('stroke-width', 2); s.append('circle').attr('cx', x(v)).attr('cy', 6).attr('r', 3.5).style('fill', '#3cc8f0'); };
-  const BN = (v, c) => !isN(v) ? '—' : (c === 'GBp' ? N(v / 100 / 1e9, 1) : N(v / 1e9, 1)) + 'bn';
+  // Yahoo reports market cap in the listing currency's major unit (GBP for pence-quoted London shares)
+  const BN = (v, c) => !isN(v) ? '—' : (c === 'GBp' || c === 'GBP' ? '£' : c === 'CHF' ? 'CHF ' : c === 'EUR' ? '€' : '') + N(v / 1e9, 1) + 'bn';
+  const USDX = { GBp: 1.27, GBP: 1.27, CHF: 1.13, EUR: 1.08 };
   const seg = (attr, init, cb) => { let v = init; document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest(`[${attr}]`); if (!b) return; v = b.getAttribute(attr); document.querySelectorAll(`[${attr}]`).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); TT.anim = true; cb(); TT.anim = false; }); return () => v; };
   const D = (s) => TT.parseD(s);
   const R = (id, s) => rows(id).find((r) => r.sym === s);
@@ -86,7 +88,7 @@
     });
   });
   const X = (d) => (v) => isN(v) ? N(v, d) : '—';
-  table('pm-alts', 'pm1', { style: true, ccy: true, mcap: true, cols: [['pe', X(1)], ['pb', X(1)], ['roe', (v) => isN(v) ? N(v, 1) + '%' : '—'], ['dy', (v) => isN(v) ? N(v, 2) + '%' : '—'], ['beta', X(2)]], sort: (a, b) => (b.mcap || 0) * (b.ccy === 'GBp' ? 0.0127 : 1) - (a.mcap || 0) * (a.ccy === 'GBp' ? 0.0127 : 1) });
+  table('pm-alts', 'pm1', { style: true, ccy: true, mcap: true, cols: [['pe', X(1)], ['pb', X(1)], ['roe', (v) => isN(v) ? N(v, 1) + '%' : '—'], ['dy', (v) => isN(v) ? N(v, 2) + '%' : '—'], ['beta', X(2)]], sort: (a, b) => (b.mcap || 0) * (USDX[b.ccy] || 1) - (a.mcap || 0) * (USDX[a.ccy] || 1) });
   table('pm-bdc', 'pm2', { style: true, mcap: true, navTone: true, cols: [['pb', (v) => isN(v) ? N(v, 2) + '×' : '—'], ['pb', (v) => isN(v) ? PC((v - 1) * 100, 0) : '—'], ['dy', (v) => isN(v) ? N(v, 2) + '%' : '—'], ['roe', (v) => isN(v) ? N(v, 1) + '%' : '—']], sort: (a, b) => (a.where === 'ETF') - (b.where === 'ETF') || (b.mcap || 0) - (a.mcap || 0) });
   table('pm-real', 'pm3', { group: 'where', style: true, cols: [['pe', X(1)], ['dy', (v) => isN(v) ? N(v, 2) + '%' : '—']], sort: (a, b) => ['Real estate', 'Infrastructure', 'Venture & growth'].indexOf(a.where) - ['Real estate', 'Infrastructure', 'Venture & growth'].indexOf(b.where) });
   table('pm-tr', 'pmt', { group: 'where', style: true, mcap: true, navTone: true, rets: ['1m', 'ytd'], cols: [['pb', (v) => isN(v) ? N(v, 2) + '×' : '—'], ['pb', (v) => isN(v) ? PC((v - 1) * 100, 0) : '—'], ['dy', (v) => isN(v) ? N(v, 2) + '%' : '—']], sort: (a, b) => a.where < b.where ? -1 : a.where > b.where ? 1 : (b.mcap || 0) - (a.mcap || 0) });

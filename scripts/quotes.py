@@ -13,6 +13,7 @@ FILES = ('b30q1 b30q2 b30q3 bsq1 bsq2 cmc_bz cmc_cl cmc_ng cmq1 cmq2 cmq3 crypto
          'bist_quotes nav_q').split()
 COLS = ['symbol', 'name', 'market', 'currency', 'current_price', 'volume', 'market_cap', 'pe_ratio', 'pb_ratio',
         'dividend_yield', 'week_52_high', 'week_52_low', 'avg_volume']
+EXTRA = ['roe', 'beta', 'forward_pe']  # only for the PRIVATE tab files (pm*); other files keep their layout
 
 
 def num(v, nd=4):
@@ -30,7 +31,7 @@ def header(market, syms, src, ok, bad):
             f"successful_count: {ok}\nfailed_count: {bad}\n## data\n```tsv\n")
 
 
-def stock_rows(market, syms):
+def stock_rows(market, syms, extra=False):
     rows = []
     for s in syms:
         t = s + '.IS' if market == 'bist' else s
@@ -49,11 +50,12 @@ def stock_rows(market, syms):
                 'pb_ratio': num(info.get('priceToBook'), 2), 'dividend_yield': num(dy, 2),
                 'week_52_high': num(info.get('fiftyTwoWeekHigh') or fi.get('yearHigh')),
                 'week_52_low': num(info.get('fiftyTwoWeekLow') or fi.get('yearLow')),
-                'avg_volume': '' if market == 'bist' else num(info.get('averageVolume'), 0)})
+                'avg_volume': '' if market == 'bist' else num(info.get('averageVolume'), 0),
+                'roe': num(info.get('returnOnEquity'), 4), 'beta': num(info.get('beta'), 2), 'forward_pe': num(info.get('forwardPE'), 2)})
         except Exception as e:
             print('  ', s, e, file=sys.stderr)
         time.sleep(0.3)
-    cols = [c for c in COLS if c in ('symbol', 'name', 'market', 'currency', 'current_price') or any(r[c] for r in rows)]
+    cols = [c for c in COLS + (EXTRA if extra else []) if c in ('symbol', 'name', 'market', 'currency', 'current_price') or any(r.get(c) for r in rows)]
     return cols, rows
 
 
@@ -121,7 +123,7 @@ def main():
             syms = roll(f, syms)
             if f == 'fx': cols, rows = fx_rows(syms); src = 'yfinance'
             elif f == 'crypto': cols, rows = crypto_rows(syms); src = 'exchange'
-            else: cols, rows = stock_rows(market, syms); src = 'yfinance'
+            else: cols, rows = stock_rows(market, syms, extra=f.startswith('pm')); src = 'yfinance'
             if not rows: print(f, 'boş, atlandı'); continue
             out = header(market, syms, src, len(rows), len(syms) - len(rows)) + '\t'.join(cols) + '\n'
             out += ''.join('\t'.join(r.get(c, '') for c in cols) + '\n' for r in rows) + '```\n'

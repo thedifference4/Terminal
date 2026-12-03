@@ -2,11 +2,11 @@
 window: 2026-11-03 .. 2026-12-03
 base_currency: USD
 fx_series: USD (borsapy/canlidoviz)
-resolved: ARCC=us, OBDC=us, BXSL=us, FSK=fund, MAIN=us, HTGC=us, GBDC=us, PSEC=us, BIZD=us, PSP=us
+resolved: ARCC=us, OBDC=us, BXSL=us, FSK=us, MAIN=us, HTGC=us, GBDC=us, PSEC=us, BIZD=us, PSP=us
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-FSK	fund	USD	last	2026-11-03	2026-12-03	10.9376	11.385	0.0594	0.0409
+FSK	us	USD	last	2026-11-03	2026-12-03	10.9376	11.385	0.0594	0.0409
 OBDC	us	USD	last	2026-11-03	2026-12-03	10.4905	10.835	0.0512	0.0328
 MAIN	us	USD	last	2026-11-03	2026-12-03	56.0673	57.75	0.0484	0.03
 PSP	us	USD	last	2026-11-03	2026-12-03	59.45	59.75	0.023	0.005
