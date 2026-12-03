@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """FLIGHT RADAR sekmesi: data/flights.txt (JSON).
 
-live: adsb.lol açık ADS-B API'si (anahtar gerekmez, ODbL). Türkiye'yi kapsayan 3 daire (250 NM) → hex ile tekilleştirilir.
+live: adsb.lol + adsb.fi + adsb.one açık ADS-B API'leri (anahtar gerekmez; hex ile birleştirilir). Türkiye'yi kapsayan 3 daire (250 NM) → hex ile tekilleştirilir.
       Havalimanı başına 25 km içinde yerdeki ve 10.000 ft altındaki (iniş/kalkış) uçaklar; kargo operatörleri; operatör sıralaması.
 hist: her çalıştırmada bir özet satırı, son 14 gün (doluluk = şimdiki sayı / son 7 günde aynı saatin medyanı).
 dhmi: DHMİ aylık havalimanı istatistikleri (TÜMÜ.xlsx), günde bir kez; sayfaların ham satırları.
@@ -35,18 +35,30 @@ def km(a, b, c, d):
     return 12742 * math.asin(math.sqrt(x))
 
 
+SOURCES = {  # ad: URL kalıbı ({lat},{lon},{r} NM). Hepsi anahtarsız, aynı JSON biçimi (ac listesi).
+    'adsb.lol': 'https://api.adsb.lol/v2/lat/{lat}/lon/{lon}/dist/{r}',
+    'adsb.fi': 'https://opendata.adsb.fi/api/v2/lat/{lat}/lon/{lon}/dist/{r}',
+    'adsb.one': 'https://api.adsb.one/v2/point/{lat}/{lon}/{r}'}
+
+
 def live():
-    ac = {}
-    for lat, lon in CIRCLES:
-        for a in range(3):
-            try:
-                r = requests.get(f'https://api.adsb.lol/v2/lat/{lat}/lon/{lon}/dist/250', headers=UA, timeout=30); r.raise_for_status()
-                for x in r.json().get('ac') or []:
-                    if x.get('hex') and isinstance(x.get('lat'), (int, float)): ac[x['hex']] = x
-                break
-            except Exception as e:  # noqa: BLE001
-                print('adsb.lol', lat, lon, e); time.sleep(3 * (a + 1))
-        time.sleep(1.2)
+    ac, per = {}, {}
+    for name, url in SOURCES.items():
+        seen = set()
+        for lat, lon in CIRCLES:
+            for a in range(2):
+                try:
+                    r = requests.get(url.format(lat=lat, lon=lon, r=250), headers=UA, timeout=30); r.raise_for_status()
+                    for x in r.json().get('ac') or []:
+                        if x.get('hex') and isinstance(x.get('lat'), (int, float)):
+                            seen.add(x['hex'])
+                            if x['hex'] not in ac: ac[x['hex']] = x
+                    break
+                except Exception as e:  # noqa: BLE001
+                    print(name, lat, lon, e); time.sleep(3)
+            time.sleep(1.2)
+        per[name] = len(seen)
+    print('kaynak başına uçak:', per, '→ birleşik', len(ac))
     if len(ac) < 20: raise RuntimeError(f'çok az uçak ({len(ac)})')
     inbox = [x for x in ac.values() if BOX[0] <= x['lat'] <= BOX[1] and BOX[2] <= x['lon'] <= BOX[3]]
     gnd = lambda x: x.get('alt_baro') == 'ground'
@@ -69,7 +81,7 @@ def live():
     hi = [x for x in air if (alt(x) or 0) >= 25000]
     return {'updated': dt.datetime.now(TZ).strftime('%Y-%m-%d %H:%M'), 'total': len(inbox), 'airborne': len(air), 'cruise': len(hi),
             'ground': len(inbox) - len(air), 'cargo_n': len(cargo), 'cargo': sorted(cargo, key=lambda z: z['cs'])[:60],
-            'ops': sorted(ops.items(), key=lambda z: -z[1])[:15], 'airports': aps}
+            'ops': sorted(ops.items(), key=lambda z: -z[1])[:15], 'airports': aps, 'sources': per}
 
 
 def dhmi(old):
