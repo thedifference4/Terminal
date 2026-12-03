@@ -246,6 +246,20 @@ ul.soon li::marker { color: var(--am); }
 .tk-reduce .tkf-up, .tk-reduce .tkf-dn { animation: none; }
 .cal-past td { opacity: .55; } .cal-past td.cal-act { opacity: 1; color: var(--am); font-weight: 700; }
 .cal-now td { color: var(--up); font-size: 10px; letter-spacing: .06em; border-top: 1px solid var(--up); padding: 2px 0; }
+.mk-board { columns: 3 340px; column-gap: 8px; }
+.mk-t th:first-child, .mk-t td:first-child { padding-right: 4px; }
+.mk-board section { break-inside: avoid; margin-bottom: 8px; }
+.mk-board h3 { margin: 0 0 2px; font-size: 10px; color: var(--yl); letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid var(--am); padding-bottom: 2px; }
+.mk-t { width: 100%; } .mk-t th { font-size: 9.5px; } .mk-t td { padding-top: 1px; padding-bottom: 1px; height: 20px; } .mk-t td svg { display: block; margin-left: auto; }
+.mk-ch .tt-legend { display: none; }
+.mk-t .mk-n { color: var(--tx); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 118px; } .mk-t .mk-l { color: var(--am); } .mk-t .mk-d { font-weight: 700; }
+.mk-go { cursor: pointer; } .mk-go:hover td { background: #141414; }
+.mk-br { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 11px; color: var(--mu); margin-bottom: 4px; } .mk-br b { color: var(--tx); }
+.mk-ad { display: flex; height: 5px; margin-bottom: 6px; } .mk-ad .u { background: var(--up); } .mk-ad .d { background: var(--dn); }
+.mk-mv { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mk-charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 10px; }
+.mk-chh { display: flex; gap: 8px; align-items: baseline; font-size: 11px; } .mk-chh b { color: var(--yl); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; } .mk-chh .v { color: var(--tx); margin-left: auto; } .mk-chh .c { font-size: 10.5px; }
+.mk-low { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } @media (max-width: 900px) { .mk-low { grid-template-columns: 1fr; } }
 </style>
 
 <div class="bt">
@@ -280,33 +294,30 @@ ul.soon li::marker { color: var(--am); }
   <!-- 0 MARKETS -->
   <section class="page" id="piyasa">
 <div class="kv">
-      <div><div class="l">S&amp;P 500</div><div class="v" data-draw="ov-k-spx">—</div><div class="c" data-draw="ov-k-spx-c">—</div></div>
-      <div><div class="l">BIST 100</div><div class="v" data-draw="ov-k-xu">—</div><div class="c" data-draw="ov-k-xu-c">—</div></div>
-      <div><div class="l">UST 10Y</div><div class="v" data-draw="ov-k-ust">—</div><div class="c" data-draw="ov-k-ust-c">—</div></div>
-      <div><div class="l">TÜRKİYE 2Y</div><div class="v" data-draw="ov-k-tr2">—</div><div class="c" data-draw="ov-k-tr2-c">—</div></div>
-      <div><div class="l">USD/TRY</div><div class="v" data-draw="ov-k-try">—</div><div class="c" data-draw="ov-k-try-c">—</div></div>
-      <div><div class="l">BRENT $/BBL</div><div class="v" data-draw="ov-k-brent">—</div><div class="c" data-draw="ov-k-brent-c">—</div></div>
-      <div><div class="l">GOLD $/OZ</div><div class="v" data-draw="ov-k-gold">—</div><div class="c" data-draw="ov-k-gold-c">—</div></div>
-      <div><div class="l">VIX</div><div class="v" data-draw="ov-k-vix">—</div><div class="c" data-draw="ov-k-vix-c">—</div></div>
+      <div><div class="l">BIST 100</div><div class="v" data-draw="mk-k1">—</div><div class="c" data-draw="mk-k1-c">—</div></div>
+      <div><div class="l">USD/TRY</div><div class="v" data-draw="mk-k2">—</div><div class="c" data-draw="mk-k2-c">—</div></div>
+      <div><div class="l">TÜRKİYE 2Y</div><div class="v" data-draw="mk-k3">—</div><div class="c" data-draw="mk-k3-c">—</div></div>
+      <div><div class="l">S&amp;P 500</div><div class="v" data-draw="mk-k4">—</div><div class="c" data-draw="mk-k4-c">—</div></div>
+      <div><div class="l">UST 10Y</div><div class="v" data-draw="mk-k5">—</div><div class="c" data-draw="mk-k5-c">—</div></div>
+      <div><div class="l">EUR/USD</div><div class="v" data-draw="mk-k6">—</div><div class="c" data-draw="mk-k6-c">—</div></div>
+      <div><div class="l">BRENT $/BBL</div><div class="v" data-draw="mk-k7">—</div><div class="c" data-draw="mk-k7-c">—</div></div>
+      <div><div class="l">GOLD $/OZ</div><div class="v" data-draw="mk-k8">—</div><div class="c" data-draw="mk-k8-c">—</div></div>
     </div>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="MKT" aria-selected="true"><b>MKT</b>Cross-asset overview</button><button data-fn="TRMK" aria-selected="false"><b>TRMK</b>Türkiye snapshot · alerts · charts</button></div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="MKT" aria-selected="true"><b>MKT</b>Market watch</button><button data-fn="TRMK" aria-selected="false"><b>TRMK</b>Türkiye snapshot · alerts · charts</button></div>
 <div class="fsub" data-fn="MKT">
-<div class="g ov-main" style="margin-top:4px">
-<div class="pn"><h2><span class="n">MKT 1</span>Cross-asset monitor<span class="live"><i class="blink">●</i> LIVE</span><span class="s">hover a row for units and sources · range: 52 weeks (Türkiye rates: available history)</span></h2><div class="bd"><div class="tw"><table class="tb sticky"><thead><tr><th>Asset</th><th class="r">Last</th><th class="r">1W</th><th class="r">1M</th><th>Range</th><th class="r">From high</th><th>Trend</th></tr></thead><tbody data-draw="ov-mon"></tbody></table></div>
-<p class="note">Equity indices in local currency; commodities are front-month futures; FX shows the change of the quoted pair (USD/TRY up = lira weaker). Cell colours show the market-friendly direction: green for higher equity and bond prices, lower yields and lower volatility. Trend lines are weekly over six months, daily for Türkiye rates.</p></div></div>
-<div class="ov-side">
-<div class="pn"><h2><span class="n">MKT 2</span>Risk regime<span class="live"><i class="blink">●</i> SIGNAL</span><span class="s">ten rule-based signals · hover for the rule</span></h2><div class="bd"><div data-draw="ov-regime"></div></div></div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">MKT 3</span>Türkiye at a glance<span class="s">click a tile to open its tab</span></h2><div class="bd"><div class="ov-tiles" data-draw="ov-tr"></div></div></div>
-
-<div class="pn" style="margin-top:4px"><h2><span class="n">MKT 4</span>Cross-asset scoreboard<span class="s">USD price return · colour = asset class</span></h2><div class="bd"><div class="seg" style="margin-bottom:4px"><button data-ovp="w1" aria-pressed="false">1W</button><button data-ovp="m1" aria-pressed="true">1M</button><button data-ovp="m3" aria-pressed="false">3M</button></div><div data-draw="ov-score" aria-label="Cross-asset scoreboard"></div></div></div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">MKT 6</span>Week ahead<span class="s">high-importance releases · Istanbul time</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Day</th><th>Time</th><th>Ctry</th><th>Event</th><th class="r">Fcst</th><th class="r">Prev.</th></tr></thead><tbody data-draw="ov-cal"></tbody></table></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">MKT 1</span>Market watch<span class="live"><i class="blink">●</i> LIVE</span><span class="s" data-draw="mk-asof"></span></h2><div class="bd"><div class="mk-board" data-draw="mk-board"></div>
+<p class="note">1D is the change on the previous session's close (today's live price while the market is open). Yields and the Türkiye rows are in % with changes in basis points; FX is the quoted pair, so USD/TRY up means a weaker lira. Green and red follow the market reading: lower yields, a stronger lira and lower volatility are green. Türkiye 2Y/10Y are the fitted benchmark yields; Bund, Gilt and JGB 10Y are the daily close from World bonds.</p></div></div></div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">MKT 2</span>Movers · BIST 100<span class="s">today's leaders and laggards · breadth across the 100 members</span></h2><div class="bd"><div data-draw="mk-mv-bist"></div></div></div>
+<div class="pn"><h2><span class="n">MKT 3</span>Movers · Nasdaq 100<span class="s">today's leaders and laggards · breadth across the 100 members</span></h2><div class="bd"><div data-draw="mk-mv-ndx"></div></div></div>
 </div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">MKT 4</span>Key charts<span class="s">3 months · daily closes</span></h2><div class="bd"><div class="mk-charts" data-draw="mk-charts"></div></div></div></div>
+<div class="g mk-low" style="margin-top:4px">
+<div class="pn"><h2><span class="n">MKT 5</span>Calendar<span class="s">high-importance releases ahead · Istanbul time · full list in ECO › CAL</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Day</th><th>Time</th><th>Ctry</th><th>Event</th><th class="r">Fcst</th><th class="r">Prev.</th></tr></thead><tbody data-draw="ov-cal"></tbody></table></div></div></div>
+<div>
+<div class="pn"><h2><span class="n">MKT 6</span>Headlines<span class="s">markets and Türkiye · full list in NEWS</span></h2><div class="bd"><div class="tw"><table class="tb ov-news"><tbody data-draw="ov-news"></tbody></table></div></div></div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">MKT 7</span>Central banks<span class="s">policy rates, most recent movers first · BIS</span></h2><div class="bd"><div class="tw" style="max-height:420px"><table class="tb sticky"><thead><tr><th>Central bank</th><th class="r">Rate</th><th class="r">Last move</th><th class="r">When</th><th class="r">Hikes / cuts 12M</th><th>Stance</th></tr></thead><tbody data-draw="ov-cb"></tbody></table></div></div></div>
 </div>
-<div class="g" style="margin-top:4px">
-<div class="pn"><h2><span class="n">MKT 5</span>Central banks<span class="s">policy rates, most recent movers first · BIS</span></h2><div class="bd"><div class="tw" style="max-height:420px"><table class="tb sticky"><thead><tr><th>Central bank</th><th class="r">Rate</th><th class="r">Last move</th><th class="r">When</th><th class="r">Hikes / cuts 12M</th><th>Stance</th></tr></thead><tbody data-draw="ov-cb"></tbody></table></div></div></div>
-<div><div class="pn"><h2><span class="n">MKT 7</span>Headlines<span class="s">fixed income &amp; Türkiye · full list in NEWS</span></h2><div class="bd"><div class="tw"><table class="tb ov-news"><tbody data-draw="ov-news"></tbody></table></div></div></div>
-</div>
-<div class="pn"><h2><span class="n">MKT 8</span>Alerts<span class="s">rule-based · Türkiye rates and markets</span></h2><div class="bd"><div class="alerts" style="max-height:372px" data-draw="alerts"></div></div></div>
 </div>
 </div>
 <div class="fsub" data-fn="TRMK" hidden>
