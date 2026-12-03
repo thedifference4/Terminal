@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-03 00:19 Istanbul
+updated: 2026-12-03 09:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-03	TEZOL	Geri alım	Pay Geri Alım Programının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1705746
+2026-12-03	ODINE	Yönetim	Üst Düzey Yönetici Ataması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705738
+2026-12-03	RNPOL	Geri alım	Pay Geri Alım32	KAP	https://www.kap.org.tr/tr/Bildirim/1705737
+2026-12-03	KLGYO	Yönetim	Bağımsız Yönetim Kurulu Üyesinin İstifası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705736
+2026-12-03	QUAGR	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1705735
+2026-12-03	BETAE	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705734
 2026-12-02	SARAE	Yeni iş	Yurt Dışında Yerleşik Bir Müşteri ile Yüksek Gerilim Hattı Çelik Direk Temini Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1705733
 2026-12-02	ARDYZ	Yönetim	Bağımsız Denetim Şirketinin Seçimi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705732
 2026-12-02	ARDYZ	Temettü	2025 Yılı Kar Payı Dağıtımına İlişkin Yönetim Kurul Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1705731
@@ -33,13 +39,10 @@ date	code	type	summary	source	url
 2026-12-02	SOKE	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705671
 2026-12-02	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705670
 2026-12-02	NETAS	Özel durum	Haber ve Söylentilere İlişkin Kamuoyu Açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1705669
-2026-12-02	ULUUN	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705668
-2026-12-02	PCILT	Geri alım	02.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1705667
 2026-12-02	KTLEV	Özel durum	Emlak Konut GYO A.Ş. ile İş Birliği Protokolü Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705665
 2026-12-02	ATSYH	Yatırım	Yatırımcı İlişkileri Bölümü Yöneticisinin Görevinden Ayrılması	KAP	https://www.kap.org.tr/tr/Bildirim/1705664
 2026-12-02	BUCIM	Halka arz	SPK Tarafından Onaylanan İzahname (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705662
 2026-12-02	BUCIM	Sermaye	Şirketimiz Bedelli ve Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705658
-2026-12-02	LXGYO	Geri alım	2 Aralık 2026 Tarihli Pay Geri Alım İşlemleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705657
 2026-12-02	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705655
 2026-12-02	DOAS	Yönetim	Şirketimizce, DGGYO Paylarının Satın Alınmasının İptaline İlişkin Dava Açılması -Güncelleme	KAP	https://www.kap.org.tr/tr/Bildirim/1705652
 2026-12-02	LINK	Yönetim	Bağımsız Denetim Kuruluşu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705650
@@ -144,8 +147,6 @@ date	code	type	summary	source	url
 2026-12-01	DAGI	Özel durum	Kasım 2026 Dönemi Mağaza Sayısı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1704095
 2026-12-01	DCTTR	Yatırım	Bağlı Ortaklık Makine Yatırımı	KAP	https://www.kap.org.tr/tr/Bildirim/1704073
 2026-12-01	ARASE	Satış	Şirketimizin Bağlı Oraklığına Ait Enerji Satış Bildirimidir. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1704067
-2026-11-30	SMART	Yönetim	Yönetim Kurulu Üyelerinin Seçimi ve Görev Dağılımı Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1704024
-2026-11-30	TLMAN	Yönetim	2025 Yılı Olağan Genel Kurul Kararlarının Tescil Tarihi	KAP	https://www.kap.org.tr/tr/Bildirim/1704020
 2026-11-30	BTCIM	Finansal	30.09.2026 Faaliyet Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1704018
 2026-11-30	AKFGY	Yatırım	Aylık Yatırımcı Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1704015
 2026-11-30	ALKLC	Özel durum	Üs Düzey Yönetici Hakkında,	KAP	https://www.kap.org.tr/tr/Bildirim/1704013
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-11-30	TSK	Sermaye	Kayıtlı Sermaye Tavanı Artırımına İlişkin Yönetim Kurulu Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1703970
 2026-11-30	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1703955
 2026-11-30	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1703944
-2026-11-30	PENTA	Özel durum	Logitech Perfomans Ödülü	KAP	https://www.kap.org.tr/tr/Bildirim/1703943
 ```
