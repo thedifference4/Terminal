@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-03 12:04 Istanbul
+updated: 2026-12-03 12:12 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-03	MRBKF	Finansman	TRSMBKFA2719 ISIN Kodlu Tahvil İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1705955
+2026-12-03	VAKVK	Finansman	TRDVVRK32728 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1705954
 2026-12-03	DFKTR	Finansman	Finansman Bonosu İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1705946
 2026-12-03	PBT	Finansman	PASHA Yatırım Bankası Yeşil Bono İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1705933
 2026-12-03	ALBRK	Sermaye	Esas Sözleşme Değişikliğine İlişkin BDDK Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705877
@@ -82,8 +84,6 @@ date	code	type	summary	source	url
 2026-12-02	KPEKS	Yatırım	Özbekistan Üretim Tesisi Yatırımı Kapsamında Ek Arazi Kira Hakkı İhalesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705589
 2026-12-02	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705563
 2026-12-02	ALNUS	Finansman	TRFSRMDA2637 ISIN kodlu borçlanma aracının kupon ve anapara ödemesinin yapılamaması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705561
-2026-12-02	HALKF	Finansman	Nitelikli Yatırımcıya Borçlanma Aracı İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1705552
-2026-12-02	KOCFN	Finansman	TRSKCTFA2711 ISIN Kodlu Tahvil'in 1. Kupon Faiz Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1705550
 2026-12-02	TUCLK	Yönetim	Yönetim Kurulu Görev Dağılımı Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705518
 2026-12-02	TUCLK	Temettü	2.Olağan Genel Kurul Kar Dağıtım Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1705490
 2026-12-02	ALBRK	Sermaye	Esas Sözleşme Değişikliğine İlişkin BDDK ve SPK Başvuruları Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705421
