@@ -167,9 +167,45 @@ def bist():
 
 
 # ---------------------------------------------------------------- economic calendar
+def _fix_calendar_parser(prov):
+    """borsapy reads only the first date header of each calendar block, so every event of the week got the block's first
+    date (CPI of 3 Dec showed as 1 Dec). Walk the block in document order instead and switch date at every header."""
+    from bs4 import BeautifulSoup
+
+    def parse(html_content, country_code):
+        soup = BeautifulSoup(html_content, 'html.parser')
+        events, current = [], None
+        for el in soup.find_all(lambda tag: (tag.name == 'div' and 'text-bold' in (tag.get('class') or []) and 'text-center' in (tag.get('class') or []))
+                                or tag.name == 'tr'):
+            if el.name == 'div':
+                d = prov._parse_turkish_date(el.get_text(strip=True))
+                if d:
+                    current = d
+                continue
+            cells = el.find_all('td')
+            if len(cells) < 7 or current is None:
+                continue
+            name = cells[3].get_text(strip=True)
+            if not name:
+                continue
+            imp = 'low'
+            sp = cells[2].find('span', class_=lambda x: x and 'importance' in str(x))
+            for c in (sp.get('class', []) if sp else []):
+                if c in ('low', 'mid', 'high'):
+                    imp = c
+            events.append({'date': current, 'time': prov._parse_time(cells[0].get_text(strip=True)), 'country_code': country_code,
+                           'country': prov.COUNTRY_MAP.get(country_code, country_code), 'event': name, 'importance': imp,
+                           'period': prov._extract_period(name), 'actual': cells[4].get_text(strip=True) or None,
+                           'forecast': cells[5].get_text(strip=True) or None, 'previous': cells[6].get_text(strip=True) or None})
+        return events
+
+    prov._parse_html = parse
+
+
 def cal():
     from borsapy._providers.dovizcom_calendar import get_calendar_provider
     prov = get_calendar_provider()
+    _fix_calendar_parser(prov)
     today = NOW.date()
     mon = today - dt.timedelta(days=today.weekday())
     weeks = {'this_week': (mon, mon + dt.timedelta(days=6)), 'next_week': (mon + dt.timedelta(days=7), mon + dt.timedelta(days=13))}
@@ -196,7 +232,8 @@ def cal():
 
     cols = ['date', 'time', 'country', 'event', 'importance', 'actual', 'forecast', 'previous']
     jobs = [('cal_this', 'this_week', ['TR'], 'mid', 'TR'), ('cal_next', 'next_week', ['TR'], 'mid', 'TR'),
-            ('cal_global', 'this_week', ['US', 'EU', 'DE', 'GB', 'JP', 'CN'], 'high', 'US, EU, DE, GB, JP, CN')]
+            ('cal_global', 'this_week', ['US', 'EU', 'DE', 'GB', 'JP', 'CN'], 'high', 'US, EU, DE, GB, JP, CN'),
+            ('cal_global_next', 'next_week', ['US', 'EU', 'DE', 'GB', 'JP', 'CN'], 'high', 'US, EU, DE, GB, JP, CN')]
     for name, period, countries, imp, label in jobs:
         try:
             rows = get(period, countries, imp)
