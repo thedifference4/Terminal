@@ -244,6 +244,10 @@ ul.soon li::marker { color: var(--am); }
 /* price ticks (src/tick.js) */
 @keyframes tkUp { 0% { background-color: rgba(46,230,107,.42); box-shadow: inset 0 0 0 1px rgba(46,230,107,.7); } 100% { background-color: transparent; box-shadow: inset 0 0 0 1px transparent; } }
 @keyframes tkDn { 0% { background-color: rgba(255,69,69,.42); box-shadow: inset 0 0 0 1px rgba(255,69,69,.7); } 100% { background-color: transparent; box-shadow: inset 0 0 0 1px transparent; } }
+.fxlive { display:inline-flex; align-items:center; gap:4px; margin-left:6px; padding:0 5px; border:1px solid #2ee66b55; border-radius:3px; color:#2ee66b; font-size:9px; letter-spacing:.06em; }
+.fxlive::before { content:""; width:6px; height:6px; border-radius:50%; background:#2ee66b; animation: fxlv 1.2s ease-in-out infinite; }
+.fxlive[hidden] { display:none; }
+@keyframes fxlv { 0%,100% { opacity:1; box-shadow:0 0 0 0 rgba(46,230,107,.6); } 50% { opacity:.35; box-shadow:0 0 0 4px rgba(46,230,107,0); } }
 .tkf-up { animation: tkUp 1.8s ease-out; } .tkf-dn { animation: tkDn 1.8s ease-out; }
 .tq-up { color: #2ee66b !important; font-weight: 700; text-shadow: 0 0 6px rgba(46,230,107,.55); }
 .tq-dn { color: #ff4545 !important; font-weight: 700; text-shadow: 0 0 6px rgba(255,69,69,.55); }
@@ -306,6 +310,17 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 03-12-2026\n\n| Tarih | TP_BISTTLRE
   window.TTrun = run;
   // live updates: replace raw file texts, forget every parsed / calculated result, redraw
   window.TTupdate = (files) => { Object.keys(files || {}).forEach((k) => { RAW[k] = files[k]; }); Object.keys(cache).forEach((k) => { delete cache[k]; }); run(); };
+  // light live patch (src/fxstream.js): swap raw texts and redraw only the visible tab's tables and KPIs (charts are skipped)
+  window.TTpatch = (files) => {
+    Object.keys(files || {}).forEach((k) => { RAW[k] = files[k]; }); Object.keys(cache).forEach((k) => { delete cache[k]; });
+    const sec = document.querySelector('section.page:not([hidden])');
+    Object.keys(draws).forEach((n) => document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => {
+      if (el.classList.contains('tt-chart') || !(sec && sec.contains(el)) && !el.closest('.kv')) return;
+      drawOne(n, el);
+    }));
+    document.dispatchEvent(new Event('tt-run'));
+  };
+  window.TTraw = (k) => RAW[k];
   document.addEventListener('DOMContentLoaded', () => {
     run();
     let w = window.innerWidth, t;
@@ -589,8 +604,8 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 03-12-2026\n\n| Tarih | TP_BISTTLRE
   <!-- 3 FX -->
   <section class="page" id="fx" hidden>
 <div class="kv">
-      <div><div class="l">USD/TRY</div><div class="v" data-draw="fx-k-usd">—</div><div class="c" data-draw="fx-k-usd-c">—</div></div>
-      <div><div class="l">EUR/TRY</div><div class="v" data-draw="fx-k-eur">—</div><div class="c">CBRT</div></div>
+      <div><div class="l">USD/TRY <span class="fxlive" data-fxlive hidden>CANLI</span></div><div class="v" data-draw="fx-k-usd">—</div><div class="c" data-draw="fx-k-usd-c">—</div></div>
+      <div><div class="l">EUR/TRY <span class="fxlive" data-fxlive hidden>CANLI</span></div><div class="v" data-draw="fx-k-eur">—</div><div class="c" data-draw="fx-k-eur-c">—</div></div>
       <div><div class="l">BASKET (½ USD + ½ EUR)</div><div class="v" data-draw="fx-k-bsk">—</div><div class="c">TRY</div></div>
       <div><div class="l">USD/TRY 1Y FORWARD</div><div class="v" data-draw="fx-k-1y">—</div><div class="c" data-draw="fx-k-1y-c">—</div></div>
       <div><div class="l">USD/TRY REALISED VOL</div><div class="v" data-draw="fx-k-vol">—</div><div class="c">20-day, annualised</div></div>
@@ -3484,6 +3499,7 @@ window.FI = (function () {
   kv('fx-k-usd', () => ({ text: N(fxl('USD'), 4) }));
   kv('fx-k-usd-c', () => { const t = W('TRY'); return t && { text: 'TRY ' + PC(t.m1) + ' 1M vs USD', tone: t.m1 }; });
   kv('fx-k-eur', () => ({ text: N(fxl('EUR'), 4) }));
+  kv('fx-k-eur-c', () => { const e = W('EUR'); return e && { text: 'EUR/USD ' + N(e.quote, 4) }; });
   kv('fx-k-bsk', () => { const b = rows('fx_basket')[0]; return b && { text: N(b.basket, 4) }; });
   kv('fx-k-1y', () => { const f = rows('fx_fwdc').find((r) => r.tenor === '1Y'); return f && { text: N(f.fwd, 2) }; });
   kv('fx-k-1y-c', () => { const f = rows('fx_fwdc').find((r) => r.tenor === '1Y'); return f && { text: 'implied ' + PC(f.dep_period, 1) + ' · survey ' + N(f.survey12, 2) }; });
@@ -3497,7 +3513,7 @@ window.FI = (function () {
     tb.replaceChildren();
     rows('try_mon').sort((a, b) => (a.code === 'USD' ? -1 : b.code === 'USD' ? 1 : 0)).forEach((r) => {
       const tr = tb.insertRow(); cell(tr, (r.scale > 1 ? r.scale + ' ' : '') + r.code + '/TRY', r.code === 'USD' || r.code === 'EUR' ? 'yl' : 'hi'); cell(tr, r.name, 'mu');
-      cell(tr, N(r.per, dp(r.per)), 'r');
+      cell(tr, N(r.per, r.scale === 1 && r.per > 5 ? 4 : dp(r.per)), 'r');
       ['w1', 'm1', 'm3', 'm6'].forEach((k) => { const td = cell(tr, PC(r[k]), 'r'); td.style.background = heat(r[k] == null ? null : -r[k], 6); });
     });
   });
@@ -7360,6 +7376,66 @@ window.FI = (function () {
     } catch (e) { /* offline or rate-limited: try again next minute */ }
   }
   setInterval(poll, 60e3); document.addEventListener('visibilitychange', poll); setTimeout(poll, 2000);
+})();
+</script>
+<script>// Live TRY stream between the 5-minute snapshots: a Binance market-data websocket (USDT/TRY and EUR/USDT, ~1 update per
+// second) moves USD/TRY, EUR/TRY and the other TRY crosses on the page in real time. The stream is used only for the
+// *change* since the latest Yahoo snapshot (anchor), so the levels stay Yahoo's: shown = snapshot × (USDT/TRY now ÷ USDT/TRY
+// when the snapshot arrived). A new snapshot from live.js re-anchors. Redraws are limited to the visible tab, every ≥2 s.
+(function () {
+  if (location.protocol === 'file:' || !window.WebSocket) return;
+  const URLS = ['wss://data-stream.binance.vision/stream?streams=usdttry@miniTicker/eurusdt@miniTicker',
+    'wss://stream.binance.com:9443/stream?streams=usdttry@miniTicker/eurusdt@miniTicker'];
+  const FILES = ['fx', 'fxq1'];
+  let base = null, anc = {}, cur = {}, ws = null, urlI = 0, lastApply = 0, lastF = 1, lastG = 1, timer = null, alive = 0;
+
+  function snap() { base = {}; FILES.forEach((k) => { const t = window.TTraw && window.TTraw(k); if (typeof t === 'string') base[k] = t; }); anc = Object.assign({}, cur); }
+  // scale the price column of a markdown+tsv quote file, row by row
+  function scale(txt, col, fac) {
+    const i = txt.indexOf('```tsv\n'); if (i < 0) return txt;
+    const j = txt.indexOf('```', i + 7); const lines = txt.slice(i + 7, j).split('\n');
+    const h = lines[0].split('\t'), sc = h.indexOf('symbol'), pc = h.indexOf(col); if (sc < 0 || pc < 0) return txt;
+    for (let n = 1; n < lines.length; n++) {
+      const c = lines[n].split('\t'); const f = fac[c[sc]]; const v = parseFloat(c[pc]);
+      if (f && isFinite(v)) { const dp = Math.max(4, (c[pc].split('.')[1] || '').length); c[pc] = (v * f).toFixed(dp); lines[n] = c.join('\t'); }
+    }
+    return txt.slice(0, i + 7) + lines.join('\n') + txt.slice(j);
+  }
+  function apply(force) {
+    if (!base || !anc.USDTTRY || !cur.USDTTRY) return;
+    const f = cur.USDTTRY / anc.USDTTRY, g = anc.EURUSDT && cur.EURUSDT ? cur.EURUSDT / anc.EURUSDT : 1;
+    if (!force && Math.abs(f - lastF) < 2e-6 && Math.abs(g - lastG) < 2e-6) return;
+    if (!force && Date.now() - lastApply < 2000) { clearTimeout(timer); timer = setTimeout(() => apply(true), 2000 - (Date.now() - lastApply)); return; }
+    lastApply = Date.now(); lastF = f; lastG = g;
+    const out = {};
+    if (base.fx) out.fx = scale(base.fx, 'last', { USD: f, EUR: f * g, GBP: f, CHF: f, JPY: f, 'gram-altin': f });
+    if (base.fxq1) out.fxq1 = scale(base.fxq1, 'current_price', { 'USDTRY=X': f, 'EURTRY=X': f * g, 'EURUSD=X': g });
+    if (window.TTpatch) window.TTpatch(out);
+    pill(true);
+  }
+  function pill(on) {
+    document.querySelectorAll('[data-fxlive]').forEach((el) => { el.hidden = !on; });
+  }
+  function connect() {
+    if (ws || document.visibilityState !== 'visible') return;
+    try { ws = new WebSocket(URLS[urlI % URLS.length]); } catch (e) { ws = null; return; }
+    ws.onmessage = (ev) => {
+      try {
+        const d = JSON.parse(ev.data).data; const p = parseFloat(d.c); if (!d || !isFinite(p)) return;
+        cur[d.s] = p; alive = Date.now();
+        if (!anc[d.s]) anc[d.s] = p; // first sighting anchors to the current snapshot
+        if (!base) snap();
+        apply(false);
+      } catch (e) { /* ignore */ }
+    };
+    ws.onclose = () => { ws = null; pill(false); if (!alive) urlI += 1; setTimeout(connect, 5000); };
+    ws.onerror = () => { try { ws.close(); } catch (e) { /* */ } };
+  }
+  // a new Yahoo snapshot (live.js → TTupdate) becomes the new anchor
+  const up = window.TTupdate;
+  if (up) window.TTupdate = (files) => { up(files); if (files && (files.fx || files.fxq1)) { snap(); lastF = 1; lastG = 1; } };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') connect(); else if (ws) { try { ws.close(); } catch (e) { /* */ } } });
+  document.addEventListener('DOMContentLoaded', () => setTimeout(() => { snap(); connect(); }, 1500));
 })();
 </script>
 <script>// N › KAPS: company-level KAP disclosures straight from KAP's own JSON API (data/kap_api.txt, data/kap_cal.txt; scripts/kap.py on GitHub Actions, hourly on weekdays).
