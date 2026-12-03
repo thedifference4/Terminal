@@ -2,63 +2,18 @@
 market: fx
 symbols: calendar
 source: doviz.com ekonomik takvim (borsapy)
-timestamp: 2026-12-03T22:43:07
+timestamp: 2026-12-03T23:05:20
 period: this_week
 country_filter: US, EU, DE, GB, JP, CN
 importance: high ve üstü
 ## events
 ```tsv
 date	time	country	event	importance	actual	forecast	previous
-2026-12-01	2026-12-01 02:30:00	JP	Enflasyon Oranı  (Yıllık) (-)	high			%2,3
-2026-12-01	2026-12-01 02:50:00	JP	Tankan Büyük İmalatçılar Endeksi (-)	high			24
-2026-12-01	2026-12-01 02:50:00	JP	Dış Ticaret Dengesi (-)	high			-476,5
-2026-12-01	2026-12-01 04:30:00	CN	Enflasyon Oranı  (Yıllık) (-)	high			%0,7
 2026-12-01	2026-12-01 04:45:00	CN	RatingDog İmalat PMI (-)	high			
-2026-12-01	2026-12-01 05:00:00	CN	Sanayi Üretimi  (Yıllık) (-)	high			%4,8
-2026-12-01	2026-12-01 05:00:00	CN	Perakende Satışlar  (Yıllık) (-)	high			%0,4
-2026-12-01	2026-12-01 06:00:00	JP	BoJ Gösterge Faiz Oranı (Aralık)	high			
-2026-12-01	2026-12-01 06:00:00	CN	Dış Ticaret Dengesi (-)	high			105,28
-2026-12-01	2026-12-01 06:00:00	CN	İhracat  (Yıllık) (-)	high			%35,2
-2026-12-01	2026-12-01 06:00:00	CN	İthalat  (Yıllık) (-)	high			%41,6
-2026-12-01	2026-12-01 08:00:00	JP	Tüketici Güveni (-)	high	34,5		35
-2026-12-01	2026-12-01 10:00:00	DE	Dış Ticaret Dengesi (-)	high			15,6
-2026-12-01	2026-12-01 10:00:00	GB	GSYH  (Aylık) (-)	high			%0,2
-2026-12-01	2026-12-01 10:00:00	GB	İşsizlik Oranı (-)	high			%4,6
-2026-12-01	2026-12-01 10:00:00	GB	Çekirdek Enflasyon Oranı  (Aylık) (-)	high			%0,3
-2026-12-01	2026-12-01 10:00:00	GB	Enflasyon Oranı  (Yıllık) (-)	high			%3,6
-2026-12-01	2026-12-01 10:00:00	GB	Perakende Satışlar  (Aylık) (-)	high			%0,7
-2026-12-01	2026-12-01 11:30:00	DE	S&P Global İmalat PMI  (Öncü) (-)	high			
-2026-12-01	2026-12-01 12:00:00	DE	Ifo İş Dünyası Güven Endeksi (-)	high			90,6
-2026-12-01	2026-12-01 12:30:00	GB	S&P Global İmalat PMI  (Öncü) (-)	high			
-2026-12-01	2026-12-01 12:30:00	GB	S&P Global Hizmetler PMI  (Öncü) (-)	high			
 2026-12-01	2026-12-01 13:00:00	EU	Enflasyon Oranı  (Yıllık)  (Öncü) (-)	high	%3,7		%4
-2026-12-01	2026-12-01 13:00:00	DE	ZEW Ekonomik Beklenti Endeksi (-)	high			35,6
-2026-12-01	2026-12-01 15:00:00	GB	BoE Gösterge Faiz Oranı (Aralık)	high			
-2026-12-01	2026-12-01 15:00:00	GB	BoE Faizin Düşürülmesi Yönünde Oy Kullanan (Aralık)	high			
-2026-12-01	2026-12-01 15:00:00	GB	BoE Faizin Değiştirilmemesi Yönünde Oy Kullanan (Aralık)	high			
-2026-12-01	2026-12-01 15:00:00	GB	BoE Faizin Artırılması Yönünde Oy Kullanan (Aralık)	high			
-2026-12-01	2026-12-01 16:15:00	EU	ECB Refinansman Operasyon Gösterge Faiz Oranı (Aralık)	high			
-2026-12-01	2026-12-01 16:15:00	EU	ECB Mevduat Faiz Oranı (Aralık)	high			
-2026-12-01	2026-12-01 16:15:00	EU	Mevduat Faiz Oranı (-)	high			
-2026-12-01	2026-12-01 16:15:00	EU	ECB Faiz Kararı (-)	high			
-2026-12-01	2026-12-01 16:30:00	US	Tarım Dışı İstihdam (-)	high			165
-2026-12-01	2026-12-01 16:30:00	US	İşsizlik Oranı (-)	high			%4,1
-2026-12-01	2026-12-01 16:30:00	US	Çekirdek Enflasyon Oranı  (Aylık) (-)	high			%0,3
-2026-12-01	2026-12-01 16:30:00	US	Çekirdek Enflasyon Oranı  (Yıllık) (-)	high			%2,6
-2026-12-01	2026-12-01 16:30:00	US	Enflasyon Oranı  (Aylık) (-)	high			%0,4
-2026-12-01	2026-12-01 16:30:00	US	Enflasyon Oranı  (Yıllık) (-)	high			%3,7
-2026-12-01	2026-12-01 16:30:00	US	ÜFE  (Aylık) (-)	high			%0,3
-2026-12-01	2026-12-01 16:30:00	US	Perakende Satışlar  (Aylık) (-)	high			%0,2
-2026-12-01	2026-12-01 16:30:00	US	Yapı Ruhsatları  (Öncü) (-)	high			1,295
-2026-12-01	2026-12-01 16:30:00	US	Konut Başlangıçları (-)	high			1,309
 2026-12-01	2026-12-01 18:00:00	US	ISM İmalat PMI (-)	high	55,4		55,5
 2026-12-01	2026-12-01 18:00:00	US	JOLTs Açık İş Pozisyonları (-)	high	7,739		7,525
-2026-12-01	2026-12-01 18:00:00	US	ISM Hizmetler PMI (-)	high	55,8		54,5
-2026-12-01	2026-12-01 18:00:00	US	Michigan Tüketici Güveni  (Öncü) (-)	high			51
-2026-12-01	2026-12-01 18:00:00	US	Mevcut Konut Satışları (-)	high			3,75
-2026-12-01	2026-12-01 22:00:00	US	Fed Maksimum Gösterge Faiz Oranı (Aralık)	high			
-2026-12-01	2026-12-01 22:00:00	US	Fed Minimum Gösterge Faiz Oranı (Aralık)	high			
-2026-12-01	2026-12-01 22:00:00	US	Fed İskonto Faiz Oranı (Aralık)	high			
+2026-12-02	2026-12-02 08:00:00	JP	Tüketici Güveni (-)	high	34,5		35
 2026-12-03	2026-12-03 18:00:00	US	ISM Hizmetler PMI (-)	high	55,8		54,5
 2026-12-04	2026-12-04 16:30:00	US	Tarım Dışı İstihdam (-)	high			165
 2026-12-04	2026-12-04 16:30:00	US	İşsizlik Oranı (-)	high			%4,1

@@ -1,21 +1,21 @@
 ## metadata
 source: VİOP USD/TRY ima TL getirileri (forward-forward) + TLREF, scripts/fxfwd.py en küçük kareler
-updated: 2026-12-03 22:38 Istanbul
+updated: 2026-12-03 23:01 Istanbul
 tlref: 38.9944
 tlref_date: 02-12-2026
 policy: 36
 aofm: 39
 basis: 0
 basis_src: varsayılan 0 (TLREF politika faizindeyken ön vade ima getiri ≈ TLREF)
-rmse_bp: 35.6261
+rmse_bp: 33.1205
 n_obs: 5
-free_basis: -2.7783
-free_first: 39.0106
+free_basis: -2.6453
+free_first: 38.9299
 ## data
 ```tsv
 meeting	rate_after	change_bp	cum_bp	vs_policy_bp	policy_step_bp
-2026-12-10	35.9936	-300.0817	-300.0817	-0.6417	-0.6417
-2027-01-21	34.6599	-133.3668	-433.4485	-134.0085	-133.3668
-2027-03-18	32.8038	-185.613	-619.0615	-319.6215	-185.613
-2027-04-22	32.6552	-14.8552	-633.9166	-334.4766	-14.8552
+2026-12-10	36.0572	-293.7164	-293.7164	5.7236	5.7236
+2027-01-21	34.6556	-140.1618	-433.8782	-134.4382	-140.1618
+2027-03-18	32.8043	-185.1299	-619.0082	-319.5682	-185.1299
+2027-04-22	32.6551	-14.9237	-633.9319	-334.4919	-14.9237
 ```
