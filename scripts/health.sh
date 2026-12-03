@@ -23,6 +23,7 @@ chk "Hacim liderleri ABD"     data/heat_usx.txt    45  0930 2240
 chk "FX kurlar"               data/fx.txt          35  0930 2240
 chk "Bant"                    data/band.txt        35  0930 2240
 chk "FX forward/olasılık"     data/fx_fwd.txt      95  1000 1945
+chk "VİOP endeks vadeli"       data/viop_idx.txt    95  1000 1945
 chk "Emtia kontango"          data/metal_curve.txt 95  1000 1945
 chk "Piyasa özeti/kazananlar" data/gainers.txt     95  1000 1945
 chk "Ekonomik takvim"         data/cal_global.txt  95  1000 1945
