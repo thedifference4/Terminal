@@ -83,8 +83,10 @@ def main():
         except Exception as e: print('dhmi', m, str(e)[:80]); continue  # noqa: BLE001
         if not c: continue
         sh = parse(c); mo = month_of(sh)
-        if mo and mo[1] == m:
-            series[str(m)] = pick(sh); print('ay', m, 'tamam')
+        txt = norm(' '.join(str(c) for r in (sh.get('YOLCU') or [])[:4] for c in r if c))
+        found = [i + 1 for i, n in enumerate(MONTHS) if n in txt]
+        if (mo and mo[1] == m) or (not mo and (not found or found == [m])):  # başlık okunamazsa bilinen numaraya güven
+            series[str(m)] = pick(sh); print('ay', m, 'tamam', '' if mo else '(başlık okunamadı)')
             if m >= (latest or 0): latest, latest_sheets = m, sh
         else: print('ay', m, 'dosya', ids[m], 'başlıktan okunan ay:', mo, list(sh)[:6])
     base = max(ids.values()) + 1
