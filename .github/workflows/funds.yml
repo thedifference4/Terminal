@@ -1,0 +1,48 @@
+name: TEFAS funds (10:20)
+# Fast morning refresh of the TEFAS-based Funds & ETFs data only (scripts/tefas.py: fq*, fmm, fdebt, fc_*; fund cards fd1-fd6).
+# Started at 10:20 Istanbul by a dispatch (GitHub's own schedule below is a late best-effort backup).
+# The full fund universe (fundall.py) and EVDS stay in daily.yml.
+on:
+  schedule:
+    - cron: '20 7 * * 1-5'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: funds
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install
+        run: pip install --quiet requests borsapy
+      - name: TEFAS
+        timeout-minutes: 8
+        continue-on-error: true
+        run: python3 scripts/tefas.py || echo "tefas.py failed"
+      - name: Fund cards (fd1-fd6)
+        run: python3 scripts/autodata.py fd || echo "fund cards failed"
+      - name: Build page
+        run: python3 build.py
+      - name: Commit and push
+        run: |
+          git config user.name "funds-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/*.txt index.html
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "TEFAS funds $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          for i in 1 2 3 4; do
+            git pull --rebase -X theirs origin main || { git rebase --abort; exit 1; }
+            python3 build.py
+            git add index.html
+            git diff --cached --quiet || git commit -m "Rebuild index.html after TEFAS update"
+            git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
