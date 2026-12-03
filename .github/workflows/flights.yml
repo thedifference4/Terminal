@@ -1,9 +1,9 @@
-name: Flight radar
-# FLIGHT RADAR sekmesi: scripts/flights.py → data/flights.txt (adsb.lol canlı trafik, 15 dk; DHMİ aylık istatistik, günde bir).
-# Her gün 07:00–23:45 İstanbul (04:00–20:45 UTC). GitHub zamanlaması geç kalabilir. Elle: Actions › Flight radar › Run workflow.
+name: DHMI airports
+# LOGISTICS › HVLM: scripts/flights.py → data/flights.txt (DHMİ aylık havalimanı istatistikleri, günde bir kontrol).
+# Her gün 08:30 İstanbul (05:30 UTC). DHMİ ayda bir yayımlar; script bugün zaten kontrol edildiyse çıkar. Elle: Actions › Flight radar › Run workflow.
 on:
   schedule:
-    - cron: '*/15 4-20 * * *'
+    - cron: '30 5 * * *'
   workflow_dispatch: {}
   push:
     branches: [main]
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

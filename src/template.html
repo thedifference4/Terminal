@@ -234,13 +234,12 @@ ul.soon li::marker { color: var(--am); }
     <button role="tab" data-tab="funds"><span class="k">8</span>FUNDS &amp; ETFs</button>
     <button role="tab" data-tab="credit"><span class="k">9</span>CREDIT</button>
     <button role="tab" data-tab="private"><span class="k">P</span>PRIVATE</button>
-    <button role="tab" data-tab="ship" class="sh-tab"><span class="k">T</span>SHIPPING</button>
-    <button role="tab" data-tab="air" class="sh-tab"><span class="k">U</span>FLIGHT RADAR</button>
+    <button role="tab" data-tab="ship" class="sh-tab"><span class="k">T</span>LOGISTICS</button>
     <button role="tab" data-tab="heat" class="ht-tab"><span class="k">H</span>ISI HARİTASI</button>
     <button role="tab" data-tab="news" class="nw-tab"><span class="k">N</span>HABER</button>
     <button class="mon" type="button" aria-pressed="false" title="Rotates through the tabs every 15 seconds">▶ MONITOR<i></i></button>
   </nav>
-  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, U, H, N tabs · E, B, K Economics › TCMB/BDDK/TBB · [ ] functions · M monitor )" aria-label="Command line"></div>
+  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, H, N tabs · E, B, K Economics › TCMB/BDDK/TBB · [ ] functions · M monitor )" aria-label="Command line"></div>
   <div class="al-strip" data-draw="al-strip" aria-live="polite"></div>
 
   <!-- 0 MARKETS -->
@@ -983,7 +982,7 @@ ul.soon li::marker { color: var(--am); }
       <div><div class="l">İSTANBUL BOĞAZI</div><div class="v" data-draw="sh-k-bos">—</div><div class="c" data-draw="sh-k-bos-c">—</div></div>
       <div><div class="l">SÜVEYŞ</div><div class="v" data-draw="sh-k-suez">—</div><div class="c" data-draw="sh-k-suez-c">—</div></div>
     </div>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="TRPT" aria-selected="true"><b>TRPT</b>Türkiye limanları</button><button data-fn="CHKP" aria-selected="false"><b>CHKP</b>Boğazlar · geçiş noktaları</button><button data-fn="DTIC" aria-selected="false"><b>DTIC</b>Dış ticaret · aylık</button><button data-fn="KARA" aria-selected="false"><b>KARA</b>Karayolu</button><button data-fn="NAVL" aria-selected="false"><b>NAVL</b>Navlun · denizcilik hisseleri</button><button data-fn="AIS" aria-selected="false"><b>AIS</b>Canlı gemi haritası</button></div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="TRPT" aria-selected="true"><b>TRPT</b>Türkiye limanları</button><button data-fn="CHKP" aria-selected="false"><b>CHKP</b>Boğazlar · geçiş noktaları</button><button data-fn="DTIC" aria-selected="false"><b>DTIC</b>Dış ticaret · aylık</button><button data-fn="KARA" aria-selected="false"><b>KARA</b>Karayolu</button><button data-fn="NAVL" aria-selected="false"><b>NAVL</b>Navlun · denizcilik hisseleri</button><button data-fn="AIS" aria-selected="false"><b>AIS</b>Canlı gemi haritası</button><button data-fn="HVLM" aria-selected="false"><b>HVLM</b>Havalimanları · DHMİ</button><button data-fn="HAVA" aria-selected="false"><b>HAVA</b>Canlı uçuş haritası</button></div>
 <div class="fsub" data-fn="TRPT">
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">TRPT 1</span>Deniz yolu ihracat ve ithalat tonajı<span class="s">bin ton/gün · 7 günlük ortalama · AIS tahmini</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-tr-ton" aria-label="Türkiye deniz yolu tonajı"></div></div></div>
@@ -1031,37 +1030,21 @@ ul.soon li::marker { color: var(--am); }
 <div class="pn" style="margin-top:4px"><h2><span class="n">AIS 1</span>Canlı gemi haritası<span class="live"><i class="blink">●</i> CANLI</span><span class="s">VesselFinder · gemiye tıklayınca bayrak, tip, varış limanı</span></h2><div class="bd"><div class="sh-btns" data-draw="sh-ais-btn"></div><div data-draw="sh-ais" aria-label="Canlı AIS haritası"></div>
 <p class="note">Harita VesselFinder'ın ücretsiz gömme aracıdır (kıyı AIS kapsamı). Görünmüyorsa tarayıcı eklentisi üçüncü taraf içeriği engelliyor olabilir.</p></div></div>
 </div>
-<p class="note" style="margin-top:4px">Kaynak: IMF PortWatch (sayfa açılınca tarayıcıdan canlı çekilir), VesselFinder, TCMB EVDS.</p>
+<div class="fsub" data-fn="HVLM" hidden>
+<div class="kv" style="margin-top:4px"><div><div class="l">YOLCU</div><div class="v" data-draw="hv-k-pax">—</div><div class="c" data-draw="hv-k-pax-c">—</div></div><div><div class="l">DIŞ HAT YOLCU</div><div class="v" data-draw="hv-k-int">—</div><div class="c" data-draw="hv-k-int-c">—</div></div><div><div class="l">İÇ HAT YOLCU</div><div class="v" data-draw="hv-k-dom">—</div><div class="c" data-draw="hv-k-dom-c">—</div></div><div><div class="l">KARGO</div><div class="v" data-draw="hv-k-cg">—</div><div class="c" data-draw="hv-k-cg-c">—</div></div><div><div class="l">TİCARİ UÇAK</div><div class="v" data-draw="hv-k-ac">—</div><div class="c" data-draw="hv-k-ac-c">—</div></div><div><div class="l">İSTANBUL (IST)</div><div class="v" data-draw="hv-k-ist">—</div><div class="c" data-draw="hv-k-ist-c">—</div></div></div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn" style="margin-top:4px"><h2><span class="n">HVLM 1</span>Aylık yolcu, Türkiye<span class="s"><span data-draw="hv-asof"></span> · milyon</span></h2><div class="bd"><div class="tt-chart" data-draw="hv-pax" aria-label="Aylık yolcu"></div></div></div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">HVLM 2</span>Yıllık değişim, aylık<span class="s">yolcu (iç/dış hat), kargo ve uçak · geçen yılın aynı ayına göre</span></h2><div class="bd"><div class="tt-chart" data-draw="hv-yoy" aria-label="Yıllık değişim"></div></div></div>
+</div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">HVLM 3</span>Büyük havalimanları, son 3 ay<span class="s">aylık yolcu ve yıllık değişim</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Havalimanı</th></tr></thead><tbody data-draw="hv-ap-m"></tbody></table></div></div></div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">HVLM 4</span>Havalimanı tablosu<span class="s">yılbaşından bu yana · yolcu sırasına göre · çubuk: yolcu payı</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Havalimanı</th><th class="r">Yolcu</th><th class="r">y/y</th><th class="r">Dış hat payı</th><th class="r">y/y dış hat</th><th class="r">Kargo</th><th class="r">y/y</th><th class="r">Ticari uçak</th><th class="r">y/y</th></tr></thead><tbody data-draw="hv-tbl"></tbody></table></div><p class="note" data-draw="hv-src"></p></div></div>
+</div>
+<div class="fsub" data-fn="HAVA" hidden>
+<div class="pn" style="margin-top:4px"><h2><span class="n">HAVA 1</span>Canlı uçuş haritası<span class="s"><span class="live"><i class="blink">●</i> CANLI</span> adsb.lol · uçağa tıklayınca tip, rota, irtifa</span></h2><div class="bd"><div class="sh-btns" data-draw="fl-map-btn"></div><div data-draw="fl-map" aria-label="Canlı uçuş haritası"></div><p class="note">Harita adsb.lol’un açık haritasıdır (gönüllü alıcı ağı; kapsam Türkiye’de sınırlı olabilir). Görünmüyorsa tarayıcı eklentisi üçüncü taraf içeriği engelliyor olabilir.</p></div></div>
+</div>
+<p class="note" style="margin-top:4px">Kaynak: IMF PortWatch (sayfa açılınca tarayıcıdan canlı çekilir), VesselFinder, TCMB EVDS, DHMİ, adsb.lol.</p>
   </section>
 
-  <section class="page" id="air" hidden>
-<div class="kv"><div><div class="l">HAVADA (TR)</div><div class="v" data-draw="fl-k-air">—</div><div class="c" data-draw="fl-k-air-c">—</div></div><div><div class="l">SEYİR İRTİFASI</div><div class="v" data-draw="fl-k-cr">—</div><div class="c" data-draw="fl-k-cr-c">—</div></div><div><div class="l">KARGO UÇUŞU</div><div class="v" data-draw="fl-k-cg">—</div><div class="c" data-draw="fl-k-cg-c">—</div></div><div><div class="l">İSTANBUL (IST)</div><div class="v" data-draw="fl-k-ist">—</div><div class="c" data-draw="fl-k-ist-c">—</div></div><div><div class="l">SON GÜNCELLEME</div><div class="v" data-draw="fl-k-upd">—</div><div class="c" data-draw="fl-k-upd-c">—</div></div></div>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="LIVE" aria-selected="true"><b>LIVE</b>Havalimanı doluluğu</button><button data-fn="KRGO" aria-selected="false"><b>KRGO</b>Kargo · operatörler</button><button data-fn="HVLM" aria-selected="false"><b>HVLM</b>DHMİ · aylık</button><button data-fn="AIRQ" aria-selected="false"><b>AIRQ</b>Havacılık hisseleri</button><button data-fn="RADR" aria-selected="false"><b>RADR</b>Canlı uçuş haritası</button></div>
-<div class="fsub" data-fn="LIVE">
-<div class="g w2" style="margin-top:4px">
-<div class="pn" style="margin-top:4px"><h2><span class="n">LIVE 1</span>Havalimanı monitörü<span class="s"><span class="live"><i class="blink">●</i> CANLI</span> 25 km içi · doluluk = şimdi / son 7 günde aynı saatin medyanı</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Kod</th><th>Havalimanı</th><th class="r">Yerde</th><th class="r">İniş/kalkış</th><th class="r">Toplam</th><th class="r">Normal</th><th class="r">Doluluk</th></tr></thead><tbody data-draw="fl-ap"></tbody></table></div></div></div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">LIVE 2</span>Türkiye üzerindeki trafik<span class="s">15 dakikalık örnekler · son 14 gün</span></h2><div class="bd"><div class="tt-chart" data-draw="fl-hist" aria-label="Uçuş trafiği"></div></div></div>
-</div>
-<p class="note">Kaynak: adsb.lol açık ADS-B verisi (gönüllü alıcılar, ODbL). "Yerde" sayısı havalimanı çevresindeki alıcı kapsamına bağlıdır; mutlak sayıdan çok aynı saatin normaline göre değişime bakın. Seyir irtifasındaki uçakların büyük kısmı Avrupa–Asya/Körfez transitidir (üst geçiş ücreti geliri).</p>
-</div>
-<div class="fsub" data-fn="KRGO" hidden>
-<div class="g w2" style="margin-top:4px">
-<div class="pn" style="margin-top:4px"><h2><span class="n">KRGO 1</span>Türkiye üzerindeki kargo uçuşları<span class="s">çağrı koduna göre kargo operatörleri</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Çağrı</th><th>Operatör</th><th>Tip</th><th class="r">İrtifa</th><th class="r">Konum</th></tr></thead><tbody data-draw="fl-cargo"></tbody></table></div></div></div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">KRGO 2</span>En yoğun operatörler<span class="s">havadaki uçak · ICAO çağrı kodu</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Kod</th><th class="r">Uçak</th></tr></thead><tbody data-draw="fl-ops"></tbody></table></div></div></div>
-</div>
-<p class="note">Hava kargo, Türkiye ihracatının değerce yüksek kısmını (altın, ilaç, elektronik, e-ticaret) taşır. Kargo uçuşlarının normalin üstüne çıkması yüksek değerli ticaretin ve İstanbul aktarma merkezinin canlandığına işaret eder.</p>
-</div>
-<div class="fsub" data-fn="HVLM" hidden>
-<div class="pn" style="margin-top:4px"><h2><span class="n">HVLM 1</span>DHMİ havalimanı istatistikleri<span class="s">aylık · uçak, yolcu, yük · yılbaşından bu yana</span></h2><div class="bd"><div data-draw="fl-dhmi" aria-label="DHMİ istatistikleri"></div></div></div>
-</div>
-<div class="fsub" data-fn="AIRQ" hidden>
-<div class="pn" style="margin-top:4px"><h2><span class="n">AIRQ 1</span>Havacılık ve hava kargo hisseleri<span class="s">BIST: havayolu, havalimanı, yer hizmetleri · yurt dışı: kargo ve havayolu</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Kod</th><th>Şirket</th><th class="r">Son</th><th>Para</th><th class="r">1A</th><th class="r">3A</th><th class="r">1Y</th></tr></thead><tbody data-draw="fl-eq"></tbody></table></div></div></div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">AIRQ 2</span>Son 1 yıl<span class="s">başlangıç = 100 · kalın: BIST, kesikli: yurt dışı</span></h2><div class="bd"><div class="tt-chart" data-draw="fl-eq-chart" aria-label="Havacılık hisseleri"></div></div></div>
-</div>
-<div class="fsub" data-fn="RADR" hidden>
-<div class="pn" style="margin-top:4px"><h2><span class="n">RADR 1</span>Canlı uçuş haritası<span class="s"><span class="live"><i class="blink">●</i> CANLI</span> adsb.lol · uçağa tıklayınca tip, rota, irtifa</span></h2><div class="bd"><div class="sh-btns" data-draw="fl-map-btn"></div><div data-draw="fl-map" aria-label="Canlı uçuş haritası"></div><p class="note">Harita adsb.lol’un açık haritasıdır. Görünmüyorsa tarayıcı eklentisi üçüncü taraf içeriği engelliyor olabilir.</p></div></div>
-</div>
-  </section>
   <section class="page" id="heat" hidden>
 <div class="fnbar" role="tablist"><button data-fn="BIST" aria-selected="true"><b>BIST</b>BIST 100</button><button data-fn="NDX" aria-selected="false"><b>NDX</b>Nasdaq-100</button><button data-fn="BISTX" aria-selected="false"><b>BISTX</b>BIST 100 dışı · hacim</button><button data-fn="USX" aria-selected="false"><b>USX</b>ABD · NDX dışı hacim</button><button data-fn="TEMEL" aria-selected="false"><b>TEMEL</b>Temel + teknik · 50/50</button></div>
 <div class="fsub" data-fn="BIST">
