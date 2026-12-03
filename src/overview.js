@@ -89,10 +89,11 @@
   } });
 
   // Week ahead: Türkiye + global calendar, deduplicated, upcoming first
-  dash.calc('ov_cal', { inputs: ['cal_this', 'cal_next', 'cal_global'], title: 'ov_cal', fn: (a, b, g) => {
+  const nowI = () => { const p = {}; new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).forEach((x) => { p[x.type] = x.value; }); return p.year + '-' + p.month + '-' + p.day + ' ' + (p.hour === '24' ? '00' : p.hour) + ':' + p.minute; };
+  dash.calc('ov_cal', { inputs: ['cal_this', 'cal_next', 'cal_global', 'cal_global_next'], title: 'ov_cal', fn: (a, b, g, g2) => {
     const seen = new Set(), a0 = /(\d\d)\.(\d\d)\.(\d{4})/.exec(String(window.TT_ASOF || '')), now = a0 ? a0[3] + '-' + a0[2] + '-' + a0[1] : '';
-    return [].concat(a || [], b || [], g || []).filter((r) => r && r.event).filter((r) => { const k = r.time + r.country + r.event; if (seen.has(k)) return false; seen.add(k); return true; })
-      .filter((r) => String(r.date || r.time).slice(0, 10) >= now).sort((x, y) => String(x.time) < String(y.time) ? -1 : 1);
+    return [].concat(a || [], b || [], g || [], g2 || []).filter((r) => r && r.event).filter((r) => { const k = r.time + r.country + r.event; if (seen.has(k)) return false; seen.add(k); return true; })
+      .filter((r) => String(r.time || r.date).slice(0, 16) >= nowI()).sort((x, y) => String(x.time) < String(y.time) ? -1 : 1);
   } });
 })();
 
@@ -170,8 +171,8 @@
   // Week ahead
   dash.draw('ov-cal', (tb) => {
     tb.replaceChildren(); const c = rows('ov_cal').slice(0, 14);
-    if (!c.length) { const tr = tb.insertRow(); const td = cell(tr, 'No upcoming events in the calendar feed.', 'mu'); td.colSpan = 5; return; }
-    c.forEach((r) => { const tr = tb.insertRow(); const dt = TT.parseD(String(r.date || r.time).slice(0, 10)); cell(tr, dt ? d3.timeFormat('%a %d %b')(dt) : '—', 'mu'); cell(tr, String(r.time || '').slice(11, 16), 'mu'); cell(tr, r.country || '', 'yl'); const ev = cell(tr, String(r.event).replace(/\s*\(-\)\s*$/, ''), r.importance === 'high' ? 'hi' : ''); ev.title = r.event; cell(tr, r.previous || '—', 'r mu'); });
+    if (!c.length) { const tr = tb.insertRow(); const td = cell(tr, 'No upcoming events in the calendar feed.', 'mu'); td.colSpan = 6; return; }
+    c.forEach((r) => { const tr = tb.insertRow(); const dt = TT.parseD(String(r.date || r.time).slice(0, 10)); cell(tr, dt ? d3.timeFormat('%a %d %b')(dt) : '—', 'mu'); cell(tr, String(r.time || '').slice(11, 16), 'mu'); cell(tr, r.country || '', 'yl'); const ev = cell(tr, String(r.event).replace(/\s*\(-\)\s*$/, ''), r.importance === 'high' ? 'hi' : ''); ev.title = r.event; cell(tr, r.forecast || '—', 'r mu'); cell(tr, r.previous || '—', 'r mu'); });
   });
 
   // Headlines

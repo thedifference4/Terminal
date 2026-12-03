@@ -205,10 +205,31 @@
   // ---- TAKVİM ----
   const imp = (v) => v === 'high' ? 'HIGH' : v === 'medium' ? 'MEDIUM' : v === 'low' ? 'LOW' : String(v || '');
   const when = (r) => { const t = String(r.time || r.date); return TT.dShort(TT.parseD(t)) + (t.length > 10 ? ' ' + t.slice(11, 16) : ''); };
-  dash.draw('t-takvim', (tb) => { tb.replaceChildren(); rows('takvim').forEach((r) => { const tr = tb.insertRow(); cell(tr, when(r), 'hi'); cell(tr, r.event); const c = cell(tr, imp(r.importance)); if (r.importance === 'high') c.className = 'dn'; cell(tr, r.previous == null ? '' : String(r.previous), 'r'); }); });
+  // Economic calendars: released events show the actual figure (amber), are dimmed and sit above a "now" line; events whose
+  // time has passed without a figure yet are marked as awaiting. Times are Istanbul time; "now" is the live clock, not the build time.
+  const calNow = () => { const p = {}; new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).forEach((x) => { p[x.type] = x.value; }); return p.year + '-' + p.month + '-' + p.day + ' ' + (p.hour === '24' ? '00' : p.hour) + ':' + p.minute; };
+  const evName = (s) => String(s || '').replace(/\s*\(-\)\s*$/, '').replace(/\s{2,}/g, ' ').trim();
+  const sv = (v) => v == null ? '' : String(v);
+  const calTable = (tb, list, withCountry) => {
+    tb.replaceChildren(); const now = calNow(); let marked = false;
+    list.forEach((r) => {
+      const t = String(r.time || r.date).slice(0, 16), past = t <= now;
+      if (!past && !marked) { marked = true; const tr = tb.insertRow(); tr.className = 'cal-now'; const td = tr.insertCell(); td.colSpan = withCountry ? 7 : 7; td.textContent = '▶ now · ' + now.slice(11) + ' Istanbul'; }
+      const tr = tb.insertRow(); if (past) tr.className = 'cal-past';
+      cell(tr, when(r), 'hi');
+      if (withCountry) cell(tr, r.country, 'cy');
+      const ev = cell(tr, evName(r.event)); ev.title = sv(r.event);
+      if (!withCountry) { const c = cell(tr, imp(r.importance)); if (r.importance === 'high') c.className = 'dn'; }
+      const a = sv(r.actual);
+      const recent = past && (Date.parse(now.replace(' ', 'T')) - Date.parse(t.replace(' ', 'T'))) < 864e5;
+      cell(tr, a || (recent ? 'awaiting' : past ? '—' : ''), a ? 'r cal-act' : 'r mu');
+      cell(tr, sv(r.forecast), 'r mu'); cell(tr, sv(r.previous), 'r');
+    });
+  };
+  dash.draw('t-takvim', (tb) => calTable(tb, rows('takvim'), false));
+  dash.draw('t-global', (tb) => { const seen = new Set(); calTable(tb, rows('cal_global').concat(rows('cal_global_next')).filter((r) => { const k = r.time + r.country + r.event; if (seen.has(k)) return false; seen.add(k); return true; }).sort((a, b) => String(a.time) < String(b.time) ? -1 : 1), true); });
+  dash.draw('t-global-bos', (el) => { const n = rows('cal_global').length + rows('cal_global_next').length; el.className = ''; el.textContent = n ? '' : 'The source returned no global high-impact releases for these two weeks.'; if (!n) el.className = 'tt-empty'; });
   dash.draw('t-takvim-bos', (el) => { el.className = ''; el.textContent = rows('takvim').length ? '' : 'No Türkiye releases in these two weeks.'; if (!rows('takvim').length) el.className = 'tt-empty'; });
-  dash.draw('t-global', (tb) => { tb.replaceChildren(); rows('cal_global').slice().sort((a, b) => String(a.time) < String(b.time) ? -1 : 1).forEach((r) => { const tr = tb.insertRow(); cell(tr, when(r), 'hi'); cell(tr, r.country, 'cy'); cell(tr, r.event); cell(tr, r.previous == null ? '' : String(r.previous), 'r'); }); });
-  dash.draw('t-global-bos', (el) => { el.className = ''; el.textContent = rows('cal_global').length ? '' : 'The source returned no global high-impact releases this week.'; if (!rows('cal_global').length) el.className = 'tt-empty'; });
 
   // ---- new panels ----
   dash.draw('alerts', (el) => {
