@@ -12,15 +12,19 @@ import xml.etree.ElementTree as ET
 import requests
 
 F = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'news.txt'
+SITES = '(site:reuters.com OR site:bloomberg.com OR site:cnbc.com OR site:ft.com OR site:wsj.com OR site:marketwatch.com OR site:investing.com OR site:fxstreet.com)'
+TR = r'\b(turk|türk)'
+# topic, query, regex the title must match
 TOPICS = [
-    ('Türkiye', '(Turkey OR Türkiye) (bond OR bonds OR yields OR eurobond OR "central bank" OR lira) when:7d'),
-    ('Ratings', '(Turkey OR Türkiye) ("credit rating" OR Moody\'s OR Fitch OR "S&P Global") when:30d'),
-    ('Central banks', '("Federal Reserve" OR ECB OR "Bank of England" OR "Bank of Japan") rate decision when:7d'),
-    ('Treasuries', '"Treasury yields" when:4d'),
-    ('Europe', '(Bund OR gilt OR "euro zone bond") yields when:4d'),
-    ('Credit', '("high-yield" OR "investment-grade" OR "credit spreads") bonds when:7d'),
-    ('Issuance', '("bond sale" OR "debt sale" OR "bond issuance") sovereign when:7d'),
+    ('Türkiye', '(Turkey OR Türkiye) (bond OR bonds OR yields OR eurobond OR "central bank" OR lira OR inflation) when:7d', TR),
+    ('Ratings', '(Turkey OR Türkiye) sovereign (rating OR outlook) (Moody\'s OR Fitch OR "S&P") when:45d', TR + r'.*(rating|outlook|moody|fitch|s&p)|(rating|outlook|moody|fitch|s&p).*' + TR),
+    ('Central banks', '("Federal Reserve" OR Fed OR ECB OR "Bank of England" OR "Bank of Japan") rates ' + SITES + ' when:7d', r'\b(fed|ecb|bank of england|boe|bank of japan|boj|central bank|rate)'),
+    ('Treasuries', '"Treasury yields" ' + SITES + ' when:4d', r'treasur|yield'),
+    ('Europe', '(Bund OR gilt OR "euro zone" OR "euro area") (yields OR bonds) ' + SITES + ' when:5d', r'yield|bond|gilt|bund'),
+    ('Credit', '("credit spreads" OR "junk bonds" OR "high-yield bonds" OR "investment-grade bonds" OR "corporate bonds") ' + SITES + ' when:7d', r'bond|credit|spread|debt'),
+    ('Issuance', '(sovereign OR government) ("bond sale" OR "debt sale" OR eurobond OR "bond issue") ' + SITES + ' when:10d', r'bond|debt|eurobond|sukuk|issu'),
 ]
+NOISE = re.compile(r'seasonal returns|\(0P\d|\([A-Z]{4,5}\)$|price chart|stock price', re.I)
 H = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36'}
 
 
@@ -44,7 +48,7 @@ def search(q):
 def main():
     cutoff = dt.date.today() - dt.timedelta(days=10)
     rows, seen, ok = [], set(), 0
-    for tag, q in TOPICS:
+    for tag, q, must in TOPICS:
         try:
             items = search(q)
             ok += 1
@@ -54,7 +58,7 @@ def main():
         n = 0
         for d, title, src, url in sorted(items, key=lambda x: x[0], reverse=True):
             key = re.sub(r'\W+', ' ', title.lower())[:70]
-            if d < cutoff or not title or key in seen or '\t' in title:
+            if d < cutoff or not title or key in seen or '\t' in title or NOISE.search(title) or not re.search(must, title, re.I):
                 continue
             seen.add(key)
             rows.append((d.isoformat(), title, src, url, tag))
