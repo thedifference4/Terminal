@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-03 22:05 Istanbul
+updated: 2026-12-03 22:38 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-03	KATVK	Finansman	TRDKTLMA2650 Yurtiçi Kira Sertifikası İhracının İtfa ve Kupon Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706440
+2026-12-03	BORLS	Temettü	Kar Payı Dağıtım İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1706437
+2026-12-03	BORLS	Yönetim	2025 yılı Olağan Genel Kurul Daveti ve Bilgilendirme Dokümanı	KAP	https://www.kap.org.tr/tr/Bildirim/1706436
 2026-12-03	TNZTP	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706435
 2026-12-03	KLYPV	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706434
 2026-12-03	KZGYO	Finansman	İlişkili taraf kredi geri ödemesi hk	KAP	https://www.kap.org.tr/tr/Bildirim/1706414
@@ -62,7 +65,6 @@ date	code	type	summary	source	url
 2026-12-03	AFB	Finansman	Sermaye piyasası aracı türünde düzeltme yapılması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706063
 2026-12-03	ALBTN	Yönetim	Genel Kurul Bilgilendirme Dokümanı Güncellemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706062
 2026-12-03	VAKVK	Finansman	TRDVVRKA2626 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının İtfa ve Kupon Ödemesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706053
-2026-12-03	KORTS	Finansman	TRSKORTA2614 ISIN kodlu borçlanma aracının 4. kupon ödeme ve itfa dönemine ilişkin açıklama (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706017
 2026-12-03	BUCIM	Sermaye	Şirketimiz Bedelli ve Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706008
 2026-12-03	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705962
 2026-12-03	TUCLK	Sermaye	Kayıtlı Sermaye Tavanı Kabul Edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1705960
@@ -141,7 +143,6 @@ date	code	type	summary	source	url
 2026-12-02	TAE	Finansal	Finansal Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1704905
 2026-12-01	KZBGY	Satış	Marmaris Sinpaş Kızılbük Thermal Wellness Resort Projemize Ait Güncel Satış Bilgisi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704903
 2026-12-01	BIMAS	Özel durum	Basında Yer Alan Haberlere İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1704896
-2026-12-01	KORDS	Yönetim	Yönetim Kurulu Üyesi İstifası - Yönetim Kurulu Üyesi Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1704891
 2026-12-01	ZGYO	Temettü	Kar Payı Dağıtım İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1704887
 2026-12-01	BRKO	Özel durum	NEVA CAPİTAL ALIMI HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1704885
 2026-12-01	ZOREN	Finansal	Fitch Ratings Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1704884
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-01	BORLS	Özel durum	Borlease Otomotiv A.Ş 30.09.2026 TTK 376 Bilançosu	KAP	https://www.kap.org.tr/tr/Bildirim/1704792
 2026-12-01	SEYKM	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisi Ataması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704782
 2026-12-01	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1704723
-2026-12-01	USAK	Finansal	Sözleşme İptali Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704701
 ```

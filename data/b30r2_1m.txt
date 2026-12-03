@@ -6,15 +6,15 @@ resolved: GUBRF=bist, ISCTR=bist, KCHOL=bist, KRDMD=bist, MGROS=bist, PETKM=bist
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-PGSUS	bist	TRY	last	2026-11-03	2026-12-03	127.2	151.3	0.1895	0.1687
+PGSUS	bist	TRY	last	2026-11-03	2026-12-03	127.2	151.3	0.1895	0.1686
 GUBRF	bist	TRY	last	2026-11-03	2026-12-03	272.75	288	0.0559	0.0374
 ISCTR	bist	TRY	last	2026-11-03	2026-12-03	12.31	11.96	-0.0284	-0.0454
 KCHOL	bist	TRY	last	2026-11-03	2026-12-03	195.5	187	-0.0435	-0.0602
 MGROS	bist	TRY	last	2026-11-03	2026-12-03	429.7438	404.5	-0.0587	-0.0752
 SAHOL	bist	TRY	last	2026-11-03	2026-12-03	82.45	77.3	-0.0625	-0.0789
 KRDMD	bist	TRY	last	2026-11-03	2026-12-03	38.34	35.76	-0.0673	-0.0836
-SASA	bist	TRY	last	2026-11-03	2026-12-03	1.5	1.37	-0.0867	-0.1026
+SASA	bist	TRY	last	2026-11-03	2026-12-03	1.5	1.37	-0.0867	-0.1027
 SISE	bist	TRY	last	2026-11-03	2026-12-03	34.46	31.42	-0.0882	-0.1042
-PETKM	bist	TRY	last	2026-11-03	2026-12-03	17	14.8	-0.1294	-0.1446
+PETKM	bist	TRY	last	2026-11-03	2026-12-03	17	14.8	-0.1294	-0.1447
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.
