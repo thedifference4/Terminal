@@ -7089,7 +7089,7 @@ window.FI = (function () {
       el.querySelector('.v2max').onclick = (e) => { e.stopPropagation(); if (st.l === 'L1' && st.prev) { const pv = st.prev; st.prev = null; layout(pv); } else { st.prev = st.l; if (i !== 0) { const a = st.codes[0]; st.codes[0] = st.codes[i]; st.codes[i] = a; put(0); put(i); } st.act = 0; layout('L1'); } };
       panels.push(p); grid.appendChild(el);
     }
-    const anchor = document.querySelector('section.page'); anchor.parentNode.insertBefore(grid, anchor); document.body.appendChild(dir);
+    const anchor = document.querySelector('section.page'); anchor.parentNode.insertBefore(grid, anchor); (document.querySelector('.bt') || document.body).appendChild(dir);
 
     cmd.addEventListener('input', showList);
     cmd.addEventListener('blur', () => setTimeout(() => { list.hidden = true; }, 120));
