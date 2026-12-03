@@ -160,7 +160,7 @@ window.FI = (function () {
 
   dash.calc('fi_liq', { inputs: ['funding'], title: 'fi_liq', fn: (f) => (f || []).filter((r) => typeof r.APIFON3 === 'number').sort((a, b) => a.tarih < b.tarih ? -1 : 1).map((r) => ({ date: r.tarih, funding_bn: R2(r.APIFON1_TOP / 1000), sterilization_bn: R2(r.APIFON2_TOP / 1000), net_bn: R2(r.APIFON3 / 1000), repo_volume_bn: typeof r.IHBAP === 'number' ? R2(r.IHBAP / 1e9) : null })) });
 
-  const COUNTRY = { TUR: 'Türkiye', USA: 'United States', XM: 'Euro area', GBR: 'United Kingdom', JPN: 'Japan', CHN: 'China', BRA: 'Brazil', MEX: 'Mexico', ZAF: 'South Africa', IND: 'India', CZE: 'Czechia', AUS: 'Australia', POL: 'Poland', HUN: 'Hungary', KOR: 'Korea', IDN: 'Indonesia' };
+  const COUNTRY = { TUR: 'Türkiye', USA: 'United States', XM: 'Euro area', GBR: 'United Kingdom', JPN: 'Japan', CHN: 'China', BRA: 'Brazil', MEX: 'Mexico', ZAF: 'South Africa', IND: 'India', CZE: 'Czechia', AUS: 'Australia', POL: 'Poland', HUN: 'Hungary', KOR: 'Korea', IDN: 'Indonesia', CAN: 'Canada' };
   dash.calc('fi_policy', { inputs: ['polrates1', 'polrates2'], title: 'fi_policy', fn: (a, b) => {
     const rows = {}; [a, b].forEach((rs) => (rs || []).forEach((r) => { Object.keys(r).forEach((k) => { if (k === 'tarih') return; const code = k.replace('BISPOLFAIZ_', ''); (rows[code] = rows[code] || []).push({ d: r.tarih, v: r[k] }); }); }));
     return Object.keys(rows).map((code) => {

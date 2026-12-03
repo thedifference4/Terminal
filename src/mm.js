@@ -70,7 +70,7 @@
   } });
 
   dash.calc('mm_global', { inputs: ['wgb', 'fi_policy'], title: 'mm_global', fn: (w, pol) => {
-    const P2 = { 'United States': 'USA', 'United Kingdom': 'GBR', 'Turkey': 'TUR', 'Germany': 'XM', 'Japan': 'JPN', 'Australia': 'AUS', 'Canada': null };
+    const P2 = { 'United States': 'USA', 'United Kingdom': 'GBR', 'Turkey': 'TUR', 'Germany': 'XM', 'Japan': 'JPN', 'Australia': 'AUS', 'Canada': 'CAN', 'Brazil': 'BRA', 'Mexico': 'MEX', 'South Africa': 'ZAF', 'India': 'IND', 'South Korea': 'KOR', 'Poland': 'POL', 'Hungary': 'HUN', 'Czech Republic': 'CZE', 'Indonesia': 'IDN', 'China': 'CHN' };
     return Object.keys(P2).map((c) => {
       const g = (t) => { const r = (w || []).find((x) => x.country === c && x.tenor === t); return r && isN(r.yield) ? r.yield : null; };
       const p = (pol || []).find((x) => x.code === P2[c]);
