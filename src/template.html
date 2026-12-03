@@ -49,9 +49,18 @@ html, body { margin: 0; background: #000; }
 .tt-chart.sm { min-height: 150px; }
 .tt-chart svg { display: block; overflow: visible; }
 .tt-chart .axis text { fill: var(--mu); font-size: 10px; font-family: inherit; }
+/* one typeface everywhere: d3 axes set font-family="sans-serif" on their <g>, and form controls default to the system font */
+svg text, svg g[font-family] { font-family: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace !important; }
+button, input, select, textarea { font-family: inherit; }
+button { font-size: 11px; }
+input, select { font-size: 11px; background: #111; color: var(--tx); border: 1px solid #333; padding: 2px 5px; }
+input:focus, select:focus { outline: 1px solid var(--am); outline-offset: 0; }
 .tt-chart .axis path, .tt-chart .axis line { stroke: #3a3a3a; }
 .tt-chart .grid line { stroke: #1b1b1b; stroke-dasharray: 2 3; }
 .tt-chart .grid path { display: none; }
+/* the same axis and grid look for hand-drawn d3 charts outside .tt-chart (d3 axes default to currentColor, i.e. bright text colour) */
+svg .domain { stroke: #3a3a3a; } svg .tick line { stroke: #3a3a3a; } svg .tick text { fill: var(--mu); }
+svg .grid line, svg .grid .tick line { stroke: #1b1b1b; stroke-dasharray: 2 3; } svg .grid path, svg .grid .domain { display: none; }
 .tt-tip { position: absolute; pointer-events: none; background: #000; border: 1px solid var(--am); padding: 4px 7px; font-size: 10.5px; white-space: nowrap; z-index: 3; color: var(--tx); }
 .tt-tip .tt-tip-d { color: var(--am); margin-bottom: 2px; }
 .tt-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 10px; color: var(--mu); margin-bottom: 3px; text-transform: uppercase; letter-spacing: .04em; }
@@ -169,7 +178,8 @@ tr.nw-day td { color: var(--cy); font-weight: 700; padding-top: 8px; border-bott
 .cov b { color: var(--am); font-weight: 600; }
 
 .fnbar { display: flex; flex-wrap: wrap; gap: 2px; margin-bottom: 4px; padding: 3px; background: #0b0b0b; border: 1px solid var(--ln); align-items: stretch; }
-.fnbar button { font: inherit; font-size: 10.5px; background: #141414; color: var(--mu); border: 1px solid #2a2a2a; padding: 3px 9px 3px 4px; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.fnbar button { font: inherit; font-size: 10px; background: #141414; color: var(--mu); border: 1px solid #2a2a2a; padding: 2px 7px 2px 3px; cursor: pointer; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.fnbar.compact { flex-wrap: nowrap; } .fnbar.compact button:not([aria-selected="true"]) .lb { display: none; } .fnbar.compact button:not([aria-selected="true"]) { padding-right: 3px; }
 .fnbar button b { background: #2a1d05; color: var(--am); padding: 1px 5px; font-weight: 700; letter-spacing: .05em; }
 .fnbar button:hover { color: var(--tx); border-color: #4a4a4a; }
 .fnbar button[aria-selected="true"] { background: var(--am); color: #000; border-color: var(--am); }
