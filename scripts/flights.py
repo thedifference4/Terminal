@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""FLIGHT RADAR sekmesi: data/flights.txt (JSON).
+
+live: adsb.lol açık ADS-B API'si (anahtar gerekmez, ODbL). Türkiye'yi kapsayan 3 daire (250 NM) → hex ile tekilleştirilir.
+      Havalimanı başına 25 km içinde yerdeki ve 10.000 ft altındaki (iniş/kalkış) uçaklar; kargo operatörleri; operatör sıralaması.
+hist: her çalıştırmada bir özet satırı, son 14 gün (doluluk = şimdiki sayı / son 7 günde aynı saatin medyanı).
+dhmi: DHMİ aylık havalimanı istatistikleri (TÜMÜ.xlsx), günde bir kez; sayfaların ham satırları.
+Bir parça hata verirse o parçanın eski hali korunur.
+"""
+import datetime as dt, json, math, os, re, sys, time, urllib.parse
+import requests
+
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'flights.txt')
+UA = {'User-Agent': 'tl-terminal flight panel (github.com/thedifference4/terminal)'}
+TZ = dt.timezone(dt.timedelta(hours=3))
+CIRCLES = [(39.0, 29.5), (39.0, 35.5), (39.0, 41.5)]
+BOX = (35.8, 42.2, 25.6, 44.9)  # lat min/max, lon min/max (Türkiye hava sahası, yaklaşık)
+AIRPORTS = {  # ICAO: (IATA, ad, lat, lon)
+    'LTFM': ('IST', 'İstanbul', 41.262, 28.742), 'LTFJ': ('SAW', 'Sabiha Gökçen', 40.899, 29.309),
+    'LTAI': ('AYT', 'Antalya', 36.899, 30.800), 'LTAC': ('ESB', 'Ankara Esenboğa', 40.128, 32.995),
+    'LTBJ': ('ADB', 'İzmir Adnan Menderes', 38.292, 27.157), 'LTBS': ('DLM', 'Dalaman', 36.713, 28.793),
+    'LTFE': ('BJV', 'Milas-Bodrum', 37.250, 27.664), 'LTCG': ('TZX', 'Trabzon', 40.995, 39.790),
+    'LTAJ': ('GZT', 'Gaziantep', 36.947, 37.479), 'LTAF': ('ADA', 'Adana', 36.982, 35.280)}
+# Kargo operatörleri (ICAO çağrı kodu öneki)
+CARGO = {'MNB': 'MNG Airlines', 'RUN': 'ACT/MyCargo', 'KZU': 'ULS Cargo', 'FDX': 'FedEx', 'UPS': 'UPS', 'DHK': 'DHL (EAT)',
+         'BCS': 'DHL (EAT Leipzig)', 'DHX': 'DHL Aviation', 'CLX': 'Cargolux', 'GEC': 'Lufthansa Cargo', 'ABW': 'AirBridgeCargo',
+         'CKS': 'Kalitta', 'GTI': 'Atlas Air', 'BOX': 'AeroLogic', 'QAC': 'Qatar Cargo', 'SQC': 'Singapore Cargo',
+         'CAO': 'Air China Cargo', 'CKK': 'China Cargo', 'MPH': 'Martinair', 'SWN': 'West Atlantic', 'TAY': 'ASL Belgium',
+         'ICV': 'Cargolux Italia', 'NCA': 'Nippon Cargo', 'AHK': 'Air Hong Kong', 'SVY': 'Silk Way West', 'AZG': 'Silk Way',
+         'MSX': 'EgyptAir Cargo'}
+
+
+def km(a, b, c, d):
+    r = math.radians; x = math.sin(r(c - a) / 2) ** 2 + math.cos(r(a)) * math.cos(r(c)) * math.sin(r(d - b) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(x))
+
+
+def live():
+    ac = {}
+    for lat, lon in CIRCLES:
+        for a in range(3):
+            try:
+                r = requests.get(f'https://api.adsb.lol/v2/lat/{lat}/lon/{lon}/dist/250', headers=UA, timeout=30); r.raise_for_status()
+                for x in r.json().get('ac') or []:
+                    if x.get('hex') and isinstance(x.get('lat'), (int, float)): ac[x['hex']] = x
+                break
+            except Exception as e:  # noqa: BLE001
+                print('adsb.lol', lat, lon, e); time.sleep(3 * (a + 1))
+        time.sleep(1.2)
+    if len(ac) < 20: raise RuntimeError(f'çok az uçak ({len(ac)})')
+    inbox = [x for x in ac.values() if BOX[0] <= x['lat'] <= BOX[1] and BOX[2] <= x['lon'] <= BOX[3]]
+    gnd = lambda x: x.get('alt_baro') == 'ground'
+    alt = lambda x: x.get('alt_baro') if isinstance(x.get('alt_baro'), (int, float)) else None
+    cs = lambda x: (x.get('flight') or '').strip()
+    air = [x for x in inbox if not gnd(x)]
+    aps = {}
+    for icao, (iata, name, la, lo) in AIRPORTS.items():
+        near = [x for x in inbox if km(la, lo, x['lat'], x['lon']) <= 25]
+        g = [x for x in near if gnd(x)]; low = [x for x in near if not gnd(x) and alt(x) is not None and alt(x) < 10000]
+        aps[iata] = {'icao': icao, 'name': name, 'ground': len(g), 'low': len(low), 'total': len(near)}
+    cargo = []
+    for x in air:
+        c = cs(x)
+        if c[:3] in CARGO: cargo.append({'cs': c, 'op': CARGO[c[:3]], 'type': x.get('t') or '', 'alt': alt(x), 'lat': round(x['lat'], 2), 'lon': round(x['lon'], 2)})
+    ops = {}
+    for x in air:
+        c = cs(x)[:3]
+        if re.fullmatch(r'[A-Z]{3}', c): ops[c] = ops.get(c, 0) + 1
+    hi = [x for x in air if (alt(x) or 0) >= 25000]
+    return {'updated': dt.datetime.now(TZ).strftime('%Y-%m-%d %H:%M'), 'total': len(inbox), 'airborne': len(air), 'cruise': len(hi),
+            'ground': len(inbox) - len(air), 'cargo_n': len(cargo), 'cargo': sorted(cargo, key=lambda z: z['cs'])[:60],
+            'ops': sorted(ops.items(), key=lambda z: -z[1])[:15], 'airports': aps}
+
+
+def dhmi(old):
+    today = dt.date.today().isoformat()
+    if old and old.get('checked') == today: return old
+    page = requests.get('https://www.dhmi.gov.tr/Sayfalar/Istatistikler.aspx', headers=UA, timeout=60).text
+    links = re.findall(r'href="([^"]*Attachments/(\d+)/[^"]*\.xlsx)"', page, re.I)
+    links = [(l, int(i)) for l, i in links if 'T%C3%9CM%C3%9C' in l.upper() or 'TÜMÜ' in urllib.parse.unquote(l).upper()]
+    if not links: raise RuntimeError('TÜMÜ.xlsx bağlantısı bulunamadı')
+    href, aid = max(links, key=lambda z: z[1])
+    if old and old.get('id') == aid: old['checked'] = today; return old
+    url = urllib.parse.urljoin('https://www.dhmi.gov.tr/', href.replace('&amp;', '&'))
+    b = requests.get(url, headers=UA, timeout=120); b.raise_for_status()
+    import io, openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(b.content), data_only=True, read_only=True)
+    sheets = {}
+    for ws in wb.worksheets:
+        rows = []
+        for r in ws.iter_rows(values_only=True):
+            v = [(round(c, 2) if isinstance(c, float) else c if isinstance(c, (int, str)) else (str(c) if c is not None else None)) for c in r]
+            while v and v[-1] in (None, ''): v.pop()
+            if any(c not in (None, '') for c in v): rows.append(v)
+            if len(rows) >= 120: break
+        sheets[ws.title] = rows
+    return {'id': aid, 'url': url, 'checked': today, 'sheets': sheets}
+
+
+def main():
+    try: old = json.load(open(D, encoding='utf-8'))
+    except Exception: old = {}  # noqa: BLE001
+    out = dict(old)
+    try:
+        lv = live(); out['live'] = lv
+        h = [z for z in old.get('hist', []) if z.get('t', '') >= (dt.datetime.now(TZ) - dt.timedelta(days=14)).strftime('%Y-%m-%d %H:%M')]
+        h.append({'t': lv['updated'], 'air': lv['airborne'], 'cr': lv['cruise'], 'cg': lv['cargo_n'],
+                  'ap': {k: [v['ground'], v['low']] for k, v in lv['airports'].items()}})
+        out['hist'] = h
+        print('live', lv['total'], 'uçak,', lv['cargo_n'], 'kargo')
+    except Exception as e:  # noqa: BLE001
+        print('live HATA', e)
+    if 'live' not in sys.argv[1:]:
+        try: out['dhmi'] = dhmi(old.get('dhmi')); print('dhmi', out['dhmi'].get('id'), list(out['dhmi'].get('sheets', {}))[:8])
+        except Exception as e: print('dhmi HATA', e)  # noqa: BLE001
+    if out != old:
+        open(D, 'w', encoding='utf-8').write(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+
+
+if __name__ == '__main__':
+    main()
