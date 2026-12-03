@@ -48,6 +48,67 @@ BAND = [  # label, Yahoo ticker, decimals — the scrolling band at the top of t
     ('TUPRS', 'TUPRS.IS', 2), ('BIMAS', 'BIMAS.IS', 2), ('EREGL', 'EREGL.IS', 2), ('YKBNK', 'YKBNK.IS', 2), ('SISE', 'SISE.IS', 2)]
 
 
+# Market watch board (Markets tab): group, label, Yahoo ticker, decimals, kind (p = price, % changes; y = yield in %, bp changes)
+WATCH = [
+    ('tr', 'BIST 100', 'XU100.IS', 0, 'p'), ('tr', 'BIST 30', 'XU030.IS', 0, 'p'), ('tr', 'BIST Banks', 'XBANK.IS', 0, 'p'),
+    ('tr', 'USD/TRY', 'USDTRY=X', 4, 'p'), ('tr', 'EUR/TRY', 'EURTRY=X', 4, 'p'), ('tr', 'Gram gold, TRY', 'GRAM', 0, 'p'),
+    ('us', 'S&P 500', '^GSPC', 0, 'p'), ('us', 'Nasdaq 100', '^NDX', 0, 'p'), ('us', 'Dow Jones', '^DJI', 0, 'p'), ('us', 'Russell 2000', '^RUT', 0, 'p'),
+    ('us', 'S&P 500 fut.', 'ES=F', 0, 'p'), ('us', 'Nasdaq 100 fut.', 'NQ=F', 0, 'p'),
+    ('eu', 'Euro Stoxx 50', '^STOXX50E', 0, 'p'), ('eu', 'DAX', '^GDAXI', 0, 'p'), ('eu', 'FTSE 100', '^FTSE', 0, 'p'), ('eu', 'CAC 40', '^FCHI', 0, 'p'),
+    ('as', 'Nikkei 225', '^N225', 0, 'p'), ('as', 'Hang Seng', '^HSI', 0, 'p'), ('as', 'Shanghai Comp.', '000001.SS', 0, 'p'), ('as', 'KOSPI', '^KS11', 0, 'p'),
+    ('as', 'Sensex', '^BSESN', 0, 'p'), ('as', 'Bovespa', '^BVSP', 0, 'p'), ('as', 'MSCI EM (EEM)', 'EEM', 2, 'p'),
+    ('rt', 'UST 3M', '^IRX', 3, 'y'), ('rt', 'UST 5Y', '^FVX', 3, 'y'), ('rt', 'UST 10Y', '^TNX', 3, 'y'), ('rt', 'UST 30Y', '^TYX', 3, 'y'),
+    ('fx', 'Dollar index', 'DX-Y.NYB', 2, 'p'), ('fx', 'EUR/USD', 'EURUSD=X', 4, 'p'), ('fx', 'USD/JPY', 'USDJPY=X', 2, 'p'), ('fx', 'GBP/USD', 'GBPUSD=X', 4, 'p'),
+    ('fx', 'USD/CHF', 'USDCHF=X', 4, 'p'), ('fx', 'AUD/USD', 'AUDUSD=X', 4, 'p'), ('fx', 'USD/CNY', 'CNY=X', 4, 'p'), ('fx', 'USD/MXN', 'MXN=X', 3, 'p'),
+    ('cm', 'Brent', 'BZ=F', 2, 'p'), ('cm', 'WTI', 'CL=F', 2, 'p'), ('cm', 'Henry Hub gas', 'NG=F', 3, 'p'), ('cm', 'TTF gas', 'TTF=F', 2, 'p'),
+    ('cm', 'Gold', 'GC=F', 1, 'p'), ('cm', 'Silver', 'SI=F', 2, 'p'), ('cm', 'Copper', 'HG=F', 3, 'p'), ('cm', 'Platinum', 'PL=F', 1, 'p'),
+    ('cm', 'Wheat', 'ZW=F', 2, 'p'), ('cm', 'Corn', 'ZC=F', 2, 'p'),
+    ('vo', 'VIX', '^VIX', 2, 'p'), ('vo', 'MOVE', '^MOVE', 2, 'p'), ('cr', 'Bitcoin', 'BTC-USD', 0, 'p'), ('cr', 'Ether', 'ETH-USD', 0, 'p'),
+]
+
+
+def watch(last, last_day):
+    """Market watch board: last price, change on the previous close (today's live 1-minute price when the market traded today),
+    1-week, 1-month and year-to-date change, and a ~3-month daily close series for the sparkline. One batched daily download."""
+    tick = sorted({w[2] for w in WATCH if w[2] != 'GRAM'} | {'GC=F', 'USDTRY=X'})
+    today = dt.datetime.now(TZ).date()
+    d = yf.download(tick, start=f'{today.year - 1}-12-01', interval='1d', progress=False, group_by='ticker', threads=True, auto_adjust=False)
+    ser = {}
+    for t in tick:
+        try:
+            s = (d[t]['Close'] if isinstance(d.columns, pd.MultiIndex) else d['Close']).dropna()
+            s.index = [ix.date() for ix in s.index]
+            s = s[~pd.Index(s.index).duplicated(keep='last')]
+            day = last_day.get(t)
+            if t in last and day is not None:  # today's live price as today's close
+                s.loc[day] = last[t]
+                s = s.sort_index()
+            if len(s) >= 3:
+                ser[t] = s
+        except Exception:  # noqa: BLE001
+            continue
+    if 'GC=F' in ser and 'USDTRY=X' in ser:
+        j = pd.concat([ser['GC=F'], ser['USDTRY=X']], axis=1, join='inner').dropna()
+        ser['GRAM'] = j.iloc[:, 0] * j.iloc[:, 1] / 31.1035
+    rows = []
+    for g, lab, t, nd, k in WATCH:
+        s = ser.get(t)
+        if s is None or len(s) < 3:
+            continue
+        cur = float(s.iloc[-1])
+        ch = (lambda b: (cur - b) * 100) if k == 'y' else (lambda b: (cur / b - 1) * 100 if b else None)
+        at = lambda n: float(s.iloc[-1 - n]) if len(s) > n else None
+        ye = s[[ix.year < today.year for ix in s.index]]
+        vals = [ch(at(1)), ch(at(5)) if at(5) else None, ch(at(21)) if at(21) else None, ch(float(ye.iloc[-1])) if len(ye) and s.index[-1].year == today.year else None]
+        spark = {'d': [ix.isoformat() for ix in s.index[-66:]], 'v': [round(float(v), 6) for v in s.iloc[-66:]]}
+        rows.append('\t'.join([g, lab, t, str(nd), k, f'{cur:.{nd + 2}f}', f'{at(1):.{nd + 2}f}'] + ['' if v is None else f'{v:.2f}' for v in vals]
+                              + [s.index[-1].isoformat(), json.dumps(spark, separators=(',', ':'))]))
+    stamp = dt.datetime.now(TZ).strftime('%Y-%m-%d %H:%M')
+    return ('## metadata\nsource: Yahoo Finance (scripts/livequotes.py); BIST and US stocks ~15 min delayed, FX and futures near real time\n'
+            f'updated: {stamp} Istanbul\nchanges: d1 vs previous close; w1/m1 vs 5 and 21 sessions earlier; ytd vs last close of previous year; yields in bp\n'
+            '## data\n```tsv\ngrp\tlabel\tsym\tdec\tkind\tlast\tprev\td1\tw1\tm1\tytd\tasof\tspark\n' + '\n'.join(rows) + '\n```\n')
+
+
 def band(last, last_day):
     """Price and change against the previous session's close, from one batched daily download."""
     tick = sorted({t for _, t, _ in BAND if t != 'GRAM'} | {'GC=F', 'USDTRY=X'})
@@ -98,7 +159,7 @@ def main():
             for r in rows:
                 if r and r[0]:
                     need.add(ticker(market, r[0]))
-    need = sorted(need | {t for _, t, _ in BAND if t != 'GRAM'})
+    need = sorted(need | {t for _, t, _ in BAND if t != 'GRAM'} | {w[2] for w in WATCH if w[2] != 'GRAM'})
     df = yf.download(need, period='1d', interval='1m', progress=False, group_by='ticker', threads=True, auto_adjust=False)
     last, last_day = {}, {}
     for t in need:
@@ -149,6 +210,11 @@ def main():
                     r[pi] = num(last[t]); changed += 1
         head = re.sub(r'^timestamp: .*$', 'timestamp: ' + dt.datetime.utcnow().isoformat(), head, flags=re.M)
         out[f] = head + '```tsv\n' + '\t'.join(cols) + '\n' + ''.join('\t'.join(r) + '\n' for r in rows) + '```' + tail
+    try:
+        out['watch'] = watch(last, last_day)
+        open(os.path.join(D, 'watch.txt'), 'w', encoding='utf-8').write(out['watch'])
+    except Exception as e:  # noqa: BLE001
+        print('watch failed:', str(e)[:160])
     try:
         out['band'] = band(last, last_day)
         open(os.path.join(D, 'band.txt'), 'w', encoding='utf-8').write(out['band'])
