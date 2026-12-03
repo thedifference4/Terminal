@@ -196,15 +196,16 @@ C('teknik_tablo', ['tech'], (tech) => (tech || []).map((r) => {
 
 // PPK meetings published by TCMB (Para Politikası Metni / takvim)
 const PPK_DATES = ['2026-12-10', '2027-01-21', '2027-03-18', '2027-04-22', '2027-06-10'];
-C('ppk_takvim', ['egri', 'ozet', 'makro_ozet'], (egri, ozet, mk) => {
-  const pts = egri || [], o = (ozet || [])[0] || {}, m = (mk || [])[0] || {};
-  const t0 = pts.length ? Date.parse(pts[0].tarih + 'T00:00:00Z') : Date.now();
+C('ppk_takvim', ['ois_path', 'makro_ozet'], (op, mk) => {
+  // same bill-richness-adjusted path as the OIS tab (the raw bill forward showed phantom −600 bp cuts)
+  const o = (op || [])[0] || {}, now = o.now, m = (mk || [])[0] || {};
+  if (!now) return [];
+  const t0 = now.t0;
   return PPK_DATES.map((d, idx) => {
     const t = Date.parse(d + 'T00:00:00Z');
-    if (t < t0) return null;
-    const seg = pts.find((p) => Date.parse(p.vade + 'T00:00:00Z') >= t);
-    const ima = seg ? seg.ima_forward_on : null;
-    return { tarih: d, gun: Math.round((t - t0) / 864e5), ima_on: ima, fark_bp: ima != null && o.aofm != null ? Math.round((ima - o.aofm) * 100) : null, anket: idx === 0 ? m.ppk_ilk : null };
+    const x = now.meets.find((q) => q.date === d);
+    if (!x || t < t0) return null;
+    return { tarih: d, gun: Math.round((t - t0) / 864e5), ima_on: x.policy, fark_bp: o.policy != null ? Math.round((x.policy - o.policy) * 100) : x.cum_bp, kaynak: x.src, anket: idx === 0 ? m.ppk_ilk : null };
   }).filter(Boolean);
 });
 

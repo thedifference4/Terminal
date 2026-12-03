@@ -233,15 +233,15 @@
   dash.draw('t-ppk', (tb) => {
     tb.replaceChildren();
     rows('ppk_takvim').forEach((r) => {
-      const tr = tb.insertRow(); cell(tr, TT.dt(r.tarih), 'hi'); cell(tr, N(r.gun, 0), 'r'); cell(tr, r.ima_on == null ? 'no data' : TT.pct(r.ima_on), 'r' + (r.ima_on == null ? ' mu' : ''));
+      const tr = tb.insertRow(); cell(tr, TT.dt(r.tarih), 'hi'); cell(tr, N(r.gun, 0), 'r'); const pc = cell(tr, r.ima_on == null ? 'no data' : TT.pct(r.ima_on) + (r.kaynak === 'bond curve' ? ' ~' : ''), 'r' + (r.ima_on == null ? ' mu' : '')); if (r.kaynak === 'bond curve') pc.title = 'Beyond the last bill: from the fitted bond curve, approximate';
       tone(cell(tr, r.fark_bp == null ? '—' : TT.bp(r.fark_bp) + ' bp', 'r'), r.fark_bp == null ? null : -r.fark_bp);
       cell(tr, r.anket == null ? '—' : TT.pct(r.anket), 'r');
     });
   });
   dash.draw('ch-ppk-bar', (el) => {
     const r = rows('ppk_takvim').filter((x) => x.fark_bp != null);
-    if (!r.length) return fail(el, 'Bill data does not reach any MPC date.');
-    TT.bars(el, r.map((x) => ({ x: TT.parseD(x.tarih), y: x.fark_bp / 100 })), { height: 130, label: 'Implied difference vs CBRT funding cost (pp)', yFmt: (v) => N(v, 1), tipFmt: (v) => N(v, 2) + ' pp', color: C[1] });
+    if (!r.length) return fail(el, 'No market-implied path is available.');
+    TT.bars(el, r.map((x) => ({ x: TT.parseD(x.tarih), y: x.fark_bp / 100 })), { height: 130, label: 'Implied policy rate vs current policy rate (pp)', yFmt: (v) => N(v, 1), tipFmt: (v) => N(v, 2) + ' pp', color: C[1] });
   });
   dash.draw('ch-candle', (el) => {
     const r = rows('xu100_daily').filter((x) => typeof x.close === 'number');
