@@ -1,5 +1,5 @@
 ## metadata
-window: 2025-12-31 .. 2026-12-03
+window: 2025-12-31 .. 2026-12-04
 base_currency: USD
 fx_series: USD (borsapy/canlidoviz)
 resolved: ^STOXX50E=us, ^GDAXI=us, ^FTSE=us, ^FCHI=us, ^IBEX=us, FTSEMIB.MI=us, ^AEX=us, ^SSMI=us
@@ -12,7 +12,7 @@ asset	market	currency	price_basis	start_date	end_date	start_price	end_price	retu
 FTSEMIB.MI	us	USD	last	2025-12-30	2026-12-03	44945	50093.8516	0.3207	0.1146
 ^FTSE	us	USD	last	2025-12-31	2026-12-03	9931.4004	10926.5195	0.3032	0.1002
 ^STOXX50E	us	USD	last	2025-12-30	2026-12-03	5796.2202	6221.0098	0.2718	0.0733
-^GDAXI	us	USD	last	2025-12-30	2026-12-03	24490.4102	25812.6797	0.2489	0.054
+^GDAXI	us	USD	last	2025-12-30	2026-12-03	24490.4102	25812.6797	0.249	0.054
 ^FCHI	us	USD	last	2025-12-31	2026-12-03	8149.5	8365.5898	0.2159	0.0265
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.
