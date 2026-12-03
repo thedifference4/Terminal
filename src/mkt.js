@@ -72,7 +72,7 @@
       sec.appendChild(t); el.appendChild(sec);
     });
   });
-  dash.draw('mk-asof', (el) => { const m = /^updated:\s*(.+)$/m.exec((window.TT_RAW || {}).watch || ''); el.textContent = 'prices ' + (m ? m[1] : '—') + ' · BIST and US stocks ~15 min delayed · click a row to open its tab'; });
+  dash.draw('mk-asof', (el) => { const m = /^updated:\s*(.+)$/m.exec((window.TT_RAW || {}).watch || ''); el.textContent = 'Prices as of ' + (m ? m[1] : '—') + '; BIST and US stocks ~15 min delayed. Click a row to open its tab'; });
 
   // top strip: the eight numbers most desks keep in view, with today's move
   const K = [['mk-k1', 'BIST 100', 'tr'], ['mk-k2', 'USD/TRY', 'tr'], ['mk-k3', 'Türkiye 2Y', 'tr'], ['mk-k4', 'S&P 500', 'us'], ['mk-k5', 'UST 10Y', 'rt'], ['mk-k6', 'EUR/USD', 'fx'], ['mk-k7', 'Brent', 'cm'], ['mk-k8', 'Gold', 'cm']];
