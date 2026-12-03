@@ -46,10 +46,15 @@ METRICS = {
     'de': (['debt_to_equity', 'debt_to_equity_fq'], -1, 'health'),
     'cr': (['current_ratio', 'current_ratio_fq'], 1, 'health'),
     'fcf_m': (['free_cash_flow_margin_ttm', 'free_cash_flow_margin_fy'], 1, 'health'),
+    'p_fcf': (['price_free_cash_flow_ttm'], -1, 'val'),
+    'roic': (['return_on_invested_capital', 'return_on_invested_capital_fq'], 1, 'prof'),
+    'gross_margin': (['gross_margin', 'gross_margin_ttm'], 1, 'prof'),
+    'piotroski': (['piotroski_f_score_ttm', 'piotroski_f_score_fy'], 1, 'health'),
+    'altman': (['altman_z_score_ttm', 'altman_z_score_fy'], 1, 'health'),
 }
 EXTRA = {'name': ['name'], 'desc': ['description'], 'sector': ['sector'], 'mcap': ['market_cap_basic'], 'close': ['close']}
 PILLARS = {'val': 0.3, 'prof': 0.3, 'growth': 0.2, 'health': 0.2}
-LOSS_BOTTOM = {'pe', 'ev_ebitda'}  # a negative multiple means losses: rank it last
+LOSS_BOTTOM = {'pe', 'ev_ebitda', 'p_fcf'}  # a negative multiple means losses: rank it last
 SECTOR_TR = {'Finance': 'Finans', 'Electronic Technology': 'Elektronik teknoloji', 'Technology Services': 'Teknoloji hizmetleri', 'Health Technology': 'Sağlık teknolojisi',
              'Consumer Durables': 'Dayanıklı tüketim', 'Consumer Non-Durables': 'Dayanıksız tüketim', 'Consumer Services': 'Tüketici hizmetleri', 'Retail Trade': 'Perakende',
              'Energy Minerals': 'Enerji hammaddeleri', 'Non-Energy Minerals': 'Metal ve madencilik', 'Process Industries': 'Proses sanayi', 'Producer Manufacturing': 'İmalat',
@@ -186,7 +191,45 @@ def fmt(v):
 
 
 COLS = ['symbol', 'name', 'sector', 'mcap', 'pe', 'pb', 'ev_ebitda', 'ps', 'dy', 'roe', 'roa', 'net_margin', 'op_margin', 'rev_g', 'eps_g', 'de', 'cr', 'fcf_m',
+        'p_fcf', 'roic', 'gross_margin', 'piotroski', 'altman', 'peg', 'sec_pe', 'sec_pb', 'sec_ev', 'pe_rel', 'pb_rel',
         's_val', 's_prof', 's_growth', 's_health', 'fscore', 'in100']
+SCOLS = ['sector', 'n', 'n100', 'mcap', 'pe', 'pe_w', 'pb', 'ev_ebitda', 'roe', 'net_margin', 'rev_g', 'dy', 'de', 'fscore', 'cheap', 'rich']
+
+
+def med(xs):
+    xs = sorted(x for x in xs if x is not None and math.isfinite(x))
+    if not xs:
+        return None
+    n = len(xs)
+    return xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+
+
+def sector_stats(rows):
+    """Per sector: medians of the main ratios (P/E and EV/EBITDA over profitable firms only), market-cap weighted
+    P/E (sum of market caps / sum of earnings) and the cheapest / richest member by P/E relative to the sector."""
+    by = {}
+    for s, r in rows.items():
+        by.setdefault(r.get('sector') or 'Diğer', []).append((s, r))
+    out = []
+    for sec, mem in by.items():
+        pos = [r['pe'] for _, r in mem if r.get('pe') and r['pe'] > 0]
+        ev = [r['ev_ebitda'] for _, r in mem if r.get('ev_ebitda') and r['ev_ebitda'] > 0]
+        earn = sum(r['mcap'] / r['pe'] for _, r in mem if r.get('pe') and r['pe'] > 0 and r.get('mcap'))
+        cap = sum(r['mcap'] for _, r in mem if r.get('pe') and r['pe'] > 0 and r.get('mcap'))
+        st = {'sector': sec, 'n': len(mem), 'n100': sum(1 for _, r in mem if r.get('in100')), 'mcap': sum(r.get('mcap') or 0 for _, r in mem),
+              'pe': med(pos), 'pe_w': cap / earn if earn else None, 'pb': med([r.get('pb') for _, r in mem if r.get('pb') and r['pb'] > 0]), 'ev_ebitda': med(ev),
+              'roe': med([r.get('roe') for _, r in mem]), 'net_margin': med([r.get('net_margin') for _, r in mem]), 'rev_g': med([r.get('rev_g') for _, r in mem]),
+              'dy': med([r.get('dy') for _, r in mem]), 'de': med([r.get('de') for _, r in mem]), 'fscore': med([r.get('fscore') for _, r in mem])}
+        for s, r in mem:
+            r['sec_pe'], r['sec_pb'], r['sec_ev'] = st['pe'], st['pb'], st['ev_ebitda']
+            r['pe_rel'] = (r['pe'] / st['pe'] - 1) * 100 if r.get('pe') and r['pe'] > 0 and st['pe'] else None
+            r['pb_rel'] = (r['pb'] / st['pb'] - 1) * 100 if r.get('pb') and r['pb'] > 0 and st['pb'] else None
+            r['peg'] = r['pe'] / r['eps_g'] if r.get('pe') and r['pe'] > 0 and r.get('eps_g') and r['eps_g'] > 0 else None
+        rel = sorted((r['pe_rel'], s) for s, r in mem if r.get('pe_rel') is not None)
+        st['cheap'] = ', '.join(s for _, s in rel[:3])
+        st['rich'] = ', '.join(s for _, s in rel[-3:][::-1]) if len(rel) > 3 else ''
+        out.append(st)
+    return sorted(out, key=lambda x: -(x['mcap'] or 0))
 
 
 def build(market, prefix, uni, in100, fname, label):
@@ -204,6 +247,7 @@ def build(market, prefix, uni, in100, fname, label):
         r['in100'] = 1 if s in in100 else 0
         rows[s] = r
     score(rows)
+    secs = sector_stats(rows)
     now = dt.datetime.now(TZ)
     lines = ['## metadata', f'source: TradingView scanner ({market}); skorlar scripts/fundamentals.py', f'universe: {label}',
              f'updated: {now:%Y-%m-%d %H:%M} Istanbul', '## data', '```tsv', '\t'.join(COLS)]
@@ -212,6 +256,9 @@ def build(market, prefix, uni, in100, fname, label):
         lines.append('\t'.join(fmt(r.get(c)) for c in COLS))
     lines.append('```')
     (D / fname).write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    sl = ['## metadata', f'source: TradingView scanner ({market}); sektör medyanları scripts/fundamentals.py', f'universe: {label}', f'updated: {now:%Y-%m-%d %H:%M} Istanbul',
+          '## data', '```tsv', '\t'.join(SCOLS)] + ['\t'.join(fmt(st.get(c)) for c in SCOLS) for st in secs] + ['```']
+    (D / fname.replace('fa_', 'fa_sec_')).write_text('\n'.join(sl) + '\n', encoding='utf-8')
     have = sum(1 for r in rows.values() if r['fscore'] is not None)
     print(f'{fname}: {len(rows)} rows, {have} with a score')
     return True
