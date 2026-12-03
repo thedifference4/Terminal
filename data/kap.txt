@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-03 19:06 Istanbul
+updated: 2026-12-03 20:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-03	SMRTG	Özel durum	Yönetici Sorumluluk Sigortası Yenileme	KAP	https://www.kap.org.tr/tr/Bildirim/1706403
+2026-12-03	AAGYO	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1706402
+2026-12-03	ULUFA	Özel durum	Sat-Geri Kirala Yöntemi İle Gayrimenkul Satılması	KAP	https://www.kap.org.tr/tr/Bildirim/1706401
+2026-12-03	ORGE	Geri alım	03.12.2026 Tarihli Pay Geri Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1706372
+2026-12-03	VKING	Sermaye	Tahsisli Sermaye Artırımına İlişkin SPK Başvurusu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706369
+2026-12-03	ALFAS	Satış	AKİ Güç ve Enerji Sistemleri A.Ş. Paylarının Devredilmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706368
+2026-12-03	KZGYO	Geri alım	03.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706312
 2026-12-03	GEREL	Yeni iş	Sipariş Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1706307
 2026-12-03	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706306
 2026-12-03	EGEGY	Geri alım	Pay Geri Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1706304
@@ -26,11 +33,8 @@ date	code	type	summary	source	url
 2026-12-03	ICUGS	Satış	Danista A.Ş. nin Pay Devri Başvurusunun Sermaye Piyasası Kurulu Başkanlığı Yatırım Ortaklıkları Dairesi tarafından İşlemden Kaldırılması Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1706284
 2026-12-03	KRSTL	Geri alım	03.12.2026 Tarihli Pay Geri Alım İşlemleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706281
 2026-12-03	BESTE	Yatırım	Bağlı Ortaklık Satın Alımı: Slov Energy Georgia LTD	KAP	https://www.kap.org.tr/tr/Bildirim/1706278
-2026-12-03	CITAS	Geri alım	03.12.2026 Tarihli Geri Alım İşlemi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706277
-2026-12-03	ARSAN	Geri alım	03 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706276
 2026-12-03	BJKAS	Satış	Pay Satış Bilgi Formu SPK Başvurusu Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706275
 2026-12-03	MTRYO	Yönetim	Müfettiş Ataması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706273
-2026-12-03	RNPOL	Geri alım	Pay Geri Alım33 (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706272
 2026-12-03	HLVKS	Finansman	Yurtiçi Kira Sertifikası İhracı Nitelikli Yatırımcıya Satışın Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706264
 2026-12-03	INFO	Özel durum	İrtibat Bürosu Kapanışı	KAP	https://www.kap.org.tr/tr/Bildirim/1706261
 2026-12-03	EKT	Özel durum	Pay Alım Teklifinde Bulunma Zorunluluğundan Muafiyet Tanınması	KAP	https://www.kap.org.tr/tr/Bildirim/1706260
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-12-01	SEYKM	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisi Ataması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704782
 2026-12-01	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1704723
 2026-12-01	USAK	Finansal	Sözleşme İptali Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704701
-2026-12-01	KRDMA	Özel durum	İş birliği hk	KAP	https://www.kap.org.tr/tr/Bildirim/1704681
-2026-12-01	MEGMT	Yatırım	Yatırımcı İlişkileri Bölümü Yapılanması	KAP	https://www.kap.org.tr/tr/Bildirim/1704649
-2026-12-01	QYHOL	Özel durum	Adli Sürece İlişkin Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1704595
-2026-12-01	FONET	Yeni iş	Hatay İl Sağlık Müdürlüğü ile İmzalanan Sözleşme Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1704585
 ```
