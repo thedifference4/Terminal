@@ -49,7 +49,7 @@ def live():
             for a in range(2):
                 try:
                     r = requests.get(url.format(lat=lat, lon=lon, r=250), headers=UA, timeout=30); r.raise_for_status()
-                    for x in r.json().get('ac') or []:
+                    for x in (lambda j: j.get('ac') or j.get('aircraft') or [])(r.json()):
                         if x.get('hex') and isinstance(x.get('lat'), (int, float)):
                             seen.add(x['hex'])
                             if x['hex'] not in ac: ac[x['hex']] = x
@@ -91,13 +91,23 @@ def dhmi(old):
     page = r.text.replace('\\u002f', '/').replace('\\/', '/')
     links = re.findall(r'([^"\'<>\s]*Attachments/(\d+)/[^"\'<>]*?\.xlsx)', page, re.I)
     links = [(l, int(i)) for l, i in links if any(k in urllib.parse.unquote(l).upper() for k in ('TÜMÜ', 'TUMU'))]
-    if not links:
-        print('dhmi sayfa', r.status_code, len(page), re.findall(r'.{80}xlsx.{20}', page, re.I)[:2])
-        raise RuntimeError('TÜMÜ.xlsx bağlantısı bulunamadı')
-    href, aid = max(links, key=lambda z: z[1])
+    BR = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36'}
+    pre = 'https://www.dhmi.gov.tr/Lists/Istatislikler/Attachments/%d/' + urllib.parse.quote('TÜMÜ.xlsx')
+    if links:
+        href, aid = max(links, key=lambda z: z[1]); url = urllib.parse.urljoin('https://www.dhmi.gov.tr/', href.replace('&amp;', '&')); b = None
+    else:  # sayfa bağlantıları vermiyorsa (bot filtresi): bilinen son numaradan (444) yukarı numaraları dene
+        print('dhmi sayfa bağlantısız:', r.status_code, len(page), '→ numara taraması')
+        base = max(444, (old or {}).get('id') or 0); aid = url = b = None
+        for i in range(base, base + 14):
+            try:
+                x = requests.get(pre % i, headers=BR, timeout=60)
+                if x.status_code == 200 and x.content[:2] == b'PK': aid, url, b = i, pre % i, x
+                elif i > base and aid and x.status_code == 404: continue
+            except Exception as e: print('dhmi', i, str(e)[:80])  # noqa: BLE001
+        if not aid: raise RuntimeError('TÜMÜ.xlsx indirilemedi (sayfa ve numara taraması)')
     if old and old.get('id') == aid: old['checked'] = today; return old
-    url = urllib.parse.urljoin('https://www.dhmi.gov.tr/', href.replace('&amp;', '&'))
-    b = requests.get(url, headers=UA, timeout=120); b.raise_for_status()
+    if b is None:
+        b = requests.get(url, headers=BR, timeout=120); b.raise_for_status()
     import io, openpyxl
     wb = openpyxl.load_workbook(io.BytesIO(b.content), data_only=True, read_only=True)
     sheets = {}
