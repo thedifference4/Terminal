@@ -297,6 +297,8 @@ html.v2 .cmdline { position: relative; }
 .v2-grid.L2 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
 .v2-grid.L3 { grid-template-columns: 3fr 2fr; grid-template-rows: 1fr 1fr; }
 .v2-grid.L3 > .v2p:first-child { grid-row: 1 / 3; }
+.v2p[hidden] { display: none !important; }
+.v2-grid.L1 .v2bd { overflow: visible; }
 .v2p { display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid var(--ln); background: #000; }
 .v2p.act { border-color: var(--am); box-shadow: 0 0 0 1px #4a3208 inset; }
 .v2p > header { display: flex; align-items: center; gap: 8px; padding: 2px 6px; background: #0e0e0e; border-bottom: 1px solid var(--ln); font-size: 10.5px; white-space: nowrap; overflow: hidden; }
@@ -7027,7 +7029,7 @@ window.FI = (function () {
     setAct(st.act); size(); redraw();
   }
   function size() {
-    if (innerWidth < 800) { grid.style.height = ''; return; }
+    if (innerWidth < 800 || st.l === 'L1') { grid.style.height = ''; return; } // one panel: the page itself scrolls
     grid.style.height = Math.max(420, innerHeight - grid.getBoundingClientRect().top - 6) + 'px';
   }
   function resolve(v) {
