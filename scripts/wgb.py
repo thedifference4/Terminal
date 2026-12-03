@@ -18,10 +18,13 @@ YR = {'1Y': '1', '2Y': '2', '5Y': '5', '10Y': '10', '30Y': '30'}
 S = requests.Session()
 S.headers['User-Agent'] = 'Mozilla/5.0 (compatible; terminal-bot)'
 errs = []
+T0 = time.time()
+DEADLINE = 240  # s: never let a blocked source hold the runner
+streak = 0
 
 
 def series(sym):
-    r = S.get('https://stooq.com/q/d/l/', params={'s': sym, 'i': 'd'}, timeout=20)
+    r = S.get('https://stooq.com/q/d/l/', params={'s': sym, 'i': 'd'}, timeout=(5, 8))
     if r.status_code != 200 or 'Date' not in r.text[:40]:
         errs.append(f'{sym}: HTTP {r.status_code} {r.text[:60]!r}')
         return None
@@ -45,11 +48,15 @@ def main():
         cc, n = CC.get(r['country']), YR.get(r['tenor'])
         if not (cc and n):
             continue
+        if time.time() - T0 > DEADLINE or (streak >= 8 and ok == 0):
+            errs.append('durduruldu: kaynak yanıt vermiyor / süre doldu')
+            break
         try:
             s = series(f'{n}{cc}y.b')
         except Exception as e:  # noqa: BLE001
             errs.append(f'{n}{cc}y.b: {str(e)[:80]}')
             s = None
+        streak = 0 if s else streak + 1
         time.sleep(0.15)
         if not s:
             continue
