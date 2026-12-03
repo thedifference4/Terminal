@@ -356,7 +356,7 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 03-12-2026\n\n| Tarih | TP_BISTTLRE
   <div class="band" aria-label="Fiyat bandı (günlük değişim)" hidden><div data-draw="band"></div></div>
 
   <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="piyasa"><span class="k">0</span>MARKET WATCH</button>
+    <button role="tab" data-tab="piyasa"><span class="k">0</span>MARKETS</button>
     <button role="tab" data-tab="equity"><span class="k">1</span>EQUITIES</button>
     <button role="tab" data-tab="fixed"><span class="k">2</span>FIXED INCOME</button>
     <button role="tab" data-tab="fx"><span class="k">3</span>FX</button>
@@ -388,8 +388,8 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 03-12-2026\n\n| Tarih | TP_BISTTLRE
       <div><div class="l">GOLD $/OZ</div><div class="v" data-draw="mk-k8">—</div><div class="c" data-draw="mk-k8-c">—</div></div>
     </div>
 <div class="fsub" data-fn="MKT">
-<div style="margin-top:4px"><div class="pn"><h2><span class="n">MKT 1</span>Market watch<span class="live"><i class="blink">●</i> LIVE</span><span class="s" data-draw="mk-asof"></span></h2><div class="bd"><div class="mk-board" data-draw="mk-board"></div>
-<p class="note">1D is the change on the previous session's close (today's live price while the market is open). Yields and the Türkiye rows are in % with changes in basis points; FX is the quoted pair, so USD/TRY up means a weaker lira. Green and red follow the market reading: lower yields, a stronger lira and lower volatility are green. Türkiye 2Y/10Y are the fitted benchmark yields; Bund, Gilt and JGB 10Y are the daily close from World bonds.</p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><div class="bd"><div class="mk-board" data-draw="mk-board"></div>
+<p class="note">1D is the change on the previous session's close (today's live price while the market is open). Yields and the Türkiye rows are in % with changes in basis points; FX is the quoted pair, so USD/TRY up means a weaker lira. Green and red follow the market reading: lower yields, a stronger lira and lower volatility are green. Türkiye 2Y/10Y are the fitted benchmark yields; Bund, Gilt and JGB 10Y are the daily close from World bonds. <span data-draw="mk-asof"></span>.</p></div></div></div>
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">MKT 2</span>Movers · BIST 100<span class="s">today's leaders and laggards · breadth across the 100 members</span></h2><div class="bd"><div data-draw="mk-mv-bist"></div></div></div>
 <div class="pn"><h2><span class="n">MKT 3</span>Movers · Nasdaq 100<span class="s">today's leaders and laggards · breadth across the 100 members</span></h2><div class="bd"><div data-draw="mk-mv-ndx"></div></div></div>
@@ -5594,7 +5594,7 @@ window.FI = (function () {
       sec.appendChild(t); el.appendChild(sec);
     });
   });
-  dash.draw('mk-asof', (el) => { const m = /^updated:\s*(.+)$/m.exec((window.TT_RAW || {}).watch || ''); el.textContent = 'prices ' + (m ? m[1] : '—') + ' · BIST and US stocks ~15 min delayed · click a row to open its tab'; });
+  dash.draw('mk-asof', (el) => { const m = /^updated:\s*(.+)$/m.exec((window.TT_RAW || {}).watch || ''); el.textContent = 'Prices as of ' + (m ? m[1] : '—') + '; BIST and US stocks ~15 min delayed. Click a row to open its tab'; });
 
   // top strip: the eight numbers most desks keep in view, with today's move
   const K = [['mk-k1', 'BIST 100', 'tr'], ['mk-k2', 'USD/TRY', 'tr'], ['mk-k3', 'Türkiye 2Y', 'tr'], ['mk-k4', 'S&P 500', 'us'], ['mk-k5', 'UST 10Y', 'rt'], ['mk-k6', 'EUR/USD', 'fx'], ['mk-k7', 'Brent', 'cm'], ['mk-k8', 'Gold', 'cm']];
