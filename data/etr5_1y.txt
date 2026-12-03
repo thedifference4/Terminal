@@ -6,5 +6,15 @@ resolved: ARKK=us, XBI=us, ITA=us, KRE=us, XHB=us, TAN=us, ICLN=us, URA=us, LIT=
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
+XBI	us	USD	last	2025-12-03	2026-12-03	121.3092	164.31	0.6233	0.3545
+ITA	us	USD	last	2025-12-03	2026-12-03	67.0382	73.68	0.3172	0.0991
+KRE	us	USD	last	2025-12-03	2026-12-03	63.1461	66.98	0.2712	0.0607
+COPX	us	USD	last	2025-12-03	2026-12-03	65.701	64.57	0.1778	-0.0172
+XHB	us	USD	last	2025-12-03	2026-12-03	108.3911	102.455	0.1328	-0.0548
+ICLN	us	USD	last	2025-12-03	2026-12-03	16.4673	15.4767	0.1264	-0.0602
+ARKK	us	USD	last	2025-12-03	2026-12-03	80.75	74.63	0.1076	-0.0758
+LIT	us	USD	last	2025-12-03	2026-12-03	62.6399	57.28	0.0959	-0.0856
+TAN	us	USD	last	2025-12-03	2026-12-03	47.38	39.425	-0.0028	-0.1679
+URA	us	USD	last	2025-12-03	2026-12-03	44.4959	31.29	-0.1572	-0.2968
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.

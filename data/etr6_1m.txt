@@ -6,5 +6,15 @@ resolved: EWT=us, EWA=us, EWC=us, EWL=us, EWP=us, EWI=us, KSA=us, EZA=us, EPOL=u
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
+KSA	us	USD	last	2026-11-03	2026-12-03	34.31	35.8	0.062	0.0434
+EWP	us	USD	last	2026-11-03	2026-12-03	56.91	57.175	0.0225	0.0047
+EWL	us	USD	last	2026-11-03	2026-12-03	64.31	63.6	0.0066	-0.011
+EWI	us	USD	last	2026-11-03	2026-12-03	56.37	55.7101	0.0059	-0.0117
+EWA	us	USD	last	2026-11-03	2026-12-03	29.08	28.665	0.0033	-0.0143
+EZA	us	USD	last	2026-11-03	2026-12-03	62.98	61.395	-0.0078	-0.0252
+EPOL	us	USD	last	2026-11-03	2026-12-03	42.67	41.585	-0.0081	-0.0254
+EWC	us	USD	last	2026-11-03	2026-12-03	60.21	58.655	-0.0085	-0.0258
+VNM	us	USD	last	2026-11-03	2026-12-03	16.46	15.7326	-0.0272	-0.0442
+EWT	us	USD	last	2026-11-03	2026-12-03	98.27	93.51	-0.0315	-0.0484
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.
