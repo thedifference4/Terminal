@@ -1,9 +1,17 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-04 19:06 Istanbul
+updated: 2026-12-04 20:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-04	ULUUN	Geri alım	04.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707027
+2026-12-04	GUBRF	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1707026
+2026-12-04	DOFER	Geri alım	Payların Geri Alınması İşlemi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707025
+2026-12-04	ALBTN	Yönetim	2025 Yılı Olağan Genel Kurul Toplantı Tutanağına ilişkin düzeltme. (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707024
+2026-12-04	PGSUS	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1707023
+2026-12-04	TTKOM	Finansman	Eurobond İşlemleri Hakkında Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1707022
+2026-12-04	AAGYO	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1707021
+2026-12-04	BETAE	Geri alım	04.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1707020
 2026-12-04	GSDHO	Özel durum	GSD Varlık Yönetimi A.Ş. tarafından Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1707019
 2026-12-04	DAGI	Geri alım	04 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1707017
 2026-12-04	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1707016
@@ -18,22 +26,15 @@ date	code	type	summary	source	url
 2026-12-04	ENERY	Geri alım	04.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706979
 2026-12-04	ORGE	Geri alım	04.12.2026 Tarihli Pay Geri Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1706978
 2026-12-04	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706976
-2026-12-04	QUICK	Geri alım	Pay Geri Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706975
-2026-12-04	AHGAZ	Geri alım	04.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706974
 2026-12-04	AVGYO	Yatırım	İstanbul İli Arnavutköy ilçesi, Deliyunus Mahallesinde bulunan 944 -261 nolu parsellerin kiraya verilmesi hk	KAP	https://www.kap.org.tr/tr/Bildirim/1706973
 2026-12-04	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706972
 2026-12-04	UMPAS	Finansal	Faaliyet Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706968
 2026-12-04	GARAN	Finansman	Yurtdışı Piyasalara Tahvil İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1706966
-2026-12-04	KRSTL	Geri alım	Pay Geri Alım Programının Sonlandırılması	KAP	https://www.kap.org.tr/tr/Bildirim/1706964
-2026-12-04	PCILT	Geri alım	04.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706963
 2026-12-04	KZGYO	Özel durum	Bağlı ortaklığa sermaye taahhütü ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706960
-2026-12-04	GLYHO	Geri alım	04.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706958
 2026-12-04	RNPOL	Yatırım	İlişkili Taraf Şirketi Devir Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1706955
-2026-12-04	KPEKS	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1706953
 2026-12-04	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ	KAP	https://www.kap.org.tr/tr/Bildirim/1706948
 2026-12-04	MNDTR	Özel durum	Bağlı Ortaklığımız Doğal Kağıt Hammaddeleri Sanayi ve Ticaret Ltd. Şti.'nin Adana Şubesi ' nin Kapatılmasının Tescili Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706947
 2026-12-04	OTKAR	Finansman	TRSOTKR62714 ISIN kodlu 1.000.000.000 TL tutarındaki tahvilin 2. kupon ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706941
-2026-12-04	ALBTN	Yönetim	Bağımsız denetim kuruluşu seçiminin genel kurulca onaylanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706936
 2026-12-04	ALBTN	Temettü	2025 Yılı Kâr Dağıtımı ile ilgili Genel Kurul Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1706934
 2026-12-04	FONET	Yeni iş	Denizli İl Sağlık Müdürlüğü Tarafından Yapılan İhalenin Sonucu Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1706901
 2026-12-04	SMRFA	Finansman	TRFSUMFA2614 ISIN Kodlu Değişken Faizli Finansman Bonosunun 2.Kupon Ödemesinin Yapılması, Anapara Ödemesinin Yapılamaması Hakkında (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706899
@@ -54,7 +55,6 @@ date	code	type	summary	source	url
 2026-12-04	OTOSR	Finansman	TRFOTSRA2629 ISIN Kodlu Finansman Bonosunun İtfası (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706764
 2026-12-04	KTSVK	Finansman	TRDKTSKA2630 ISIN Kodlu Kira Sertifikası İtfa ve Kupon Ödemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706761
 2026-12-04	HDFFL	Finansman	TRSHDAK32810 ISIN kodlu Tahvilin 3. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706758
-2026-12-04	TVB	Finansman	TRFVKFBA2614 ISIN kodlu T. Vakıflar Bankası T.A.O. Finansman Bonolarının İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1706757
 2026-12-04	BESLR	Sermaye	Kayıtlı Sermaye Tavanı Artırımı ve Şirket Esas Sözleşme Tadili Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706751
 2026-12-04	IEYHO	Yönetim	2025 Yılı Olağan Genel Kurul Toplantısı Yeterli Çoğunluk Sağlanamaması Nedeni ile Ertelendi	KAP	https://www.kap.org.tr/tr/Bildirim/1706715
 2026-12-04	EUREN	Yatırım	Romanya Fabrika Binası Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1706714
