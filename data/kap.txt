@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-04 00:16 Istanbul
+updated: 2026-12-04 09:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-04	TCKRC	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1706448
+2026-12-04	LIDFA	Finansman	TRFLDFKA2614 ISIN Kodlu Bono Kupon ve İtfa Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706447
+2026-12-04	NTHOL	Özel durum	Tespit davası hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706446
+2026-12-04	AZTEK	Geri alım	03.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706445
+2026-12-04	SUNTK	Geri alım	03.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706444
 2026-12-03	SARAE	Yeni iş	Yurt İçinde Yerleşik Bir Müşteri ile Yüksek Gerilim Hattı Çelik Direk Temini Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1706442
 2026-12-03	ULUUN	Geri alım	03.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706441
 2026-12-03	KATVK	Finansman	TRDKTLMA2650 Yurtiçi Kira Sertifikası İhracının İtfa ve Kupon Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706440
@@ -28,13 +33,10 @@ date	code	type	summary	source	url
 2026-12-03	MIATK	Yönetim	Yönetim Kurulu Görev Değişiklikleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706302
 2026-12-03	BOBET	Geri alım	03.12.2026 Tarihli Pay Geri Alım işlemleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706301
 2026-12-03	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1706298
-2026-12-03	PCILT	Geri alım	03.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706297
-2026-12-03	TTKOM	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706296
 2026-12-03	TTKOM	Finansman	Eurobond İşlemleri Hakkında Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1706295
 2026-12-03	VESTL	Satış	Türkiye'nin Otomobili Girişim Grubu Sanayi ve Ticaret AŞ paylarının satışının tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1706294
 2026-12-03	IMASM	Yeni iş	Yeni Siparişin Alınması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706292
 2026-12-03	AGHOL	Satış	Türkiye'nin Otomobili Girişim Grubu Sanayi ve Ticaret A.Ş. paylarının satışının tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1706291
-2026-12-03	EUREN	Geri alım	03.12.2026 Pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706290
 2026-12-03	TCELL	Yatırım	TOGG-Pay Devir İşlemlerinin Tamamlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706288
 2026-12-03	ICUGS	Satış	Danista A.Ş. nin Pay Devri Başvurusunun Sermaye Piyasası Kurulu Başkanlığı Yatırım Ortaklıkları Dairesi tarafından İşlemden Kaldırılması Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1706284
 2026-12-03	BESTE	Yatırım	Bağlı Ortaklık Satın Alımı: Slov Energy Georgia LTD	KAP	https://www.kap.org.tr/tr/Bildirim/1706278
@@ -65,7 +67,6 @@ date	code	type	summary	source	url
 2026-12-03	ONRYT	Yatırım	Yatırımlar İle İlgili Gelişmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1706113
 2026-12-03	AFB	Finansman	Sermaye piyasası aracı türünde düzeltme yapılması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706063
 2026-12-03	ALBTN	Yönetim	Genel Kurul Bilgilendirme Dokümanı Güncellemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706062
-2026-12-03	VAKVK	Finansman	TRDVVRKA2626 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının İtfa ve Kupon Ödemesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706053
 2026-12-03	BUCIM	Sermaye	Şirketimiz Bedelli ve Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706008
 2026-12-03	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705962
 2026-12-03	TUCLK	Sermaye	Kayıtlı Sermaye Tavanı Kabul Edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1705960
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-01	HTTBT	Yeni iş	CEIBA Intercontinental?ın Hitit Bilgisayar Hizmetleri A.Ş.?nin yazılım çözümlerini kullanmaya başlaması	KAP	https://www.kap.org.tr/tr/Bildirim/1704815
 2026-12-01	SUMAS	Yatırım	Edremit Fabrikası Ana Dağıtım Panoları Modernizasyon Yatırımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704814
 2026-12-01	BORLS	Özel durum	Borlease Otomotiv A.Ş 30.09.2026 TTK 376 Bilançosu	KAP	https://www.kap.org.tr/tr/Bildirim/1704792
-2026-12-01	SEYKM	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisi Ataması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704782
 ```
