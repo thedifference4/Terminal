@@ -1,4 +1,4 @@
-// PRIVATE › KIRA: Türkiye residential rental yield (CBRT valuation rents ÷ unit prices), commercial property index,
+// PRIVATE › TRPM: Türkiye residential rental yield (CBRT valuation rents ÷ unit prices), commercial property index,
 // and a housing-investment scorecard against mortgage and deposit rates. Data: data/pm_rent.txt (EVDS, quarterly),
 // cr_r (weekly loan/deposit rates), pm_hs (monthly KFE), inflation.
 (function () {

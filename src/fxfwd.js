@@ -1,4 +1,4 @@
-// FX › FWDP: market forwards from VİOP USD/TRY futures (data/fx_fwd.txt, fx_path.txt, fx_fwd_hist.txt; written by scripts/fxfwd.py on GitHub Actions).
+// FX › FRD: market forwards from VİOP USD/TRY futures (data/fx_fwd.txt, fx_path.txt, fx_fwd_hist.txt; written by scripts/fxfwd.py on GitHub Actions).
 // 1) curve: premium, implied annual depreciation, implied TRY yield by covered interest parity, forward-forward yields
 // 2) CBRT path: piecewise-constant overnight rate fitted to the forward-forward yields; FedWatch-style meeting probabilities
 // 3) lognormal USD/TRY distribution: P(S_T > K) = N(d2), d2 = (ln(F/K) − σ²T/2) / (σ√T), F = VİOP forward, σ = chosen volatility

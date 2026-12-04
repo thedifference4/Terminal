@@ -1,4 +1,4 @@
-// CREDIT › NPL (BDDK monthly: NPL ratio by product and by economic sector) and CREDIT › LOAN real growth panel
+// CREDIT › LOAN (BDDK monthly: NPL ratio by product and by economic sector) and CREDIT › LOAN real growth panel
 (function () {
   const P = window.TTparse;
   const opt = (f) => (a) => (typeof a.answer === 'string' && !a.answer.trim()) ? [] : f(a);

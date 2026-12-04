@@ -1,4 +1,4 @@
-// Stock card (modal): opens when a stock is clicked in Isı haritası › BIST, NDX, BISTX, USX and TEMEL (tiles and table codes).
+// Stock card (modal): opens when a stock is clicked in Isı haritası › HMAP, NDX, BISTX, USX and TEMEL (tiles and table codes).
 // Joins the technical row (data/heat_*.txt), the fundamental row (data/fa_bist / fa_ndx, BIST statements from KAP) and,
 // for BIST, the fund ownership from data/fund_hold_top.txt. Same look as the fund card (src/fundx.js, .fu-card).
 (function () {

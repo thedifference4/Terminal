@@ -1,4 +1,4 @@
-// TLREF OIS & MPC pricing (Derivatives › OIS).
+// TLREF OIS & MPC pricing (Money Markets › PPK / TLC).
 // Market-implied policy path: piecewise-constant overnight rate between MPC meetings, fitted by least squares to
 // T-bill discount factors (exact, high weight) and, beyond the last bill, to the fitted government bond curve.
 // Everything is compared on the same basis: overnight rates are daily-compounded (like TLREF); policy-rate

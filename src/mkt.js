@@ -15,7 +15,7 @@
   const tone = (td, v, inv) => { if (!isN(v) || Math.abs(v) < 0.005) return; td.classList.add((inv ? -v : v) > 0 ? 'up' : 'dn'); };
 
   // where a row leads when clicked
-  const GO = { tr: ['equity'], us: ['equity', 'WEI'], eu: ['equity', 'WEI'], as: ['equity', 'WEI'], rt: ['fixed', 'UST'], fx: ['fx', 'WCRS'], cm: ['cmdty', 'GLCO'], vo: ['deriv', 'VOL'], cr: ['fx'] };
+  const GO = { tr: ['equity'], us: ['equity', 'WEI'], eu: ['equity', 'WEI'], as: ['equity', 'WEI'], rt: ['fixed', 'WB'], fx: ['fx', 'WCRS'], cm: ['cmdty', 'GLCO'], vo: ['deriv', 'VOL'], cr: ['fx'] };
   const GO_LAB = { 'USD/TRY': ['fx', 'FXC'], 'EUR/TRY': ['fx', 'FXC'], 'Gram gold, TRY': ['cmdty', 'METL'], 'Türkiye 2Y': ['fixed', 'GOVT'], 'Türkiye 10Y': ['fixed', 'GOVT'],
     'TLREF O/N': ['mm', 'BTMM'], 'Türkiye 5Y CDS': ['credit', 'WCDS'], 'Bund 10Y': ['fixed', 'WB'], 'Gilt 10Y': ['fixed', 'WB'], 'JGB 10Y': ['fixed', 'WB'] };
   const SEC = [['tr', 'Türkiye'], ['us', 'US equities'], ['eu', 'Europe'], ['as', 'Asia & EM'], ['rt', 'Rates · yields %, changes bp'], ['fx', 'FX'], ['cm', 'Commodities · front month'], ['vo', 'Volatility'], ['cr', 'Crypto · USD']];

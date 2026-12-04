@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Market USD/TRY and EUR/TRY forwards from VİOP for the FX › FWDP panel.
+"""Market USD/TRY and EUR/TRY forwards from VİOP for the FX › FRD panel.
 
 Runs on GitHub Actions (.github/workflows/feeds.yml).
   * VİOP currency futures (F_USDTRYmmyy, F_EURTRYmmyy): İş Yatırım VİOP page (≈15 min delayed), the same source borsapy uses.
