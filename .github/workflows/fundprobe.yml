@@ -1,12 +1,15 @@
 name: fundprobe (temporary)
 on: workflow_dispatch
+permissions:
+  contents: write
 jobs:
   p:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet requests && python3 scripts/fundprobe.py
-      - uses: actions/upload-artifact@v4
-        with:
-          name: probe
-          path: probe/
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd probe && git init -q && git config user.name p && git config user.email p@p && git add . && git commit -qm probe
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:probe
