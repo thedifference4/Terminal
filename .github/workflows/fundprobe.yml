@@ -5,4 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install --quiet requests pdfplumber openpyxl xlrd && python3 scripts/fundprobe.py
+      - run: pip install --quiet requests && python3 scripts/fundprobe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: probe/
