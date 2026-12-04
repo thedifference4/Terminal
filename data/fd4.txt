@@ -1,7 +1,7 @@
 ## metadata
 market: fund
 symbols: TCD
-timestamp: 2026-12-03T23:54:33
+timestamp: 2026-12-04T11:50:18
 source: TEFAS (tefas.gov.tr)
 successful_count: 1
 failed_count: 0
@@ -10,21 +10,21 @@ code: TCD
 name: TACİRLER PORTFÖY DEĞIŞKEN FON
 category: Değişken Fon
 company: 
-price: 42.145898
-total_assets: 1090898178.52
-investor_count: 9853
-daily_return: -0.168
-weekly_return: 3.6517
-return_1m: -0.1217
-return_3m: -12.3649
-return_6m: -11.3385
-return_ytd: 13.3819
-return_1y: 16.755
-return_3y: 56.6838
-return_5y: 598.2557
-category_rank: 102
+price: 41.66709
+total_assets: 1078446501.46
+investor_count: 9839
+daily_return: -1.1361
+weekly_return: 2.1332
+return_1m: 
+return_3m: 
+return_6m: 
+return_ytd: 
+return_1y: 
+return_3y: 
+return_5y: 
+category_rank: 104
 category_fund_count: 19
-market_share: 1.3
+market_share: 1.29
 isin: TRMTCDWWWWW8
 kap_link: https://www.kap.org.tr/tr/fon-bilgileri/genel/tcd-tacirler-portfoy-degisken-fon
 order_cutoff_time: 17:30
@@ -32,30 +32,30 @@ order_open_time: 09:00
 buy_valor_days: 1
 sell_valor_days: 2
 ## portfolio
-date: 2026-12-03
+date: 2026-12-04
 ### allocation
 ```tsv
 code	label	weight
-hs	Hisse Senedi	80.2
-yyf	Yatırım Fonları Katılma Payları	6.06
-yhs	Yabancı Hisse Senedi	4.55
-tr	Ters-Repo	3.33
-byf	Borsa Yatırım Fonları Katılma Payları	1.94
-vint	Vadeli İşlemler Nakit Teminatları	1.8
-osdb	Özel Sektör Dış Borçlanma Araçları	1.08
-ybyf	Yabancı Borsa Yatırım Fonları	0.98
+hs	Hisse Senedi	80.12
+yyf	Yatırım Fonları Katılma Payları	6.21
+yhs	Yabancı Hisse Senedi	4.8
+tr	Ters-Repo	3.08
+byf	Borsa Yatırım Fonları Katılma Payları	1.96
+vint	Vadeli İşlemler Nakit Teminatları	1.65
+osdb	Özel Sektör Dış Borçlanma Araçları	1.11
+ybyf	Yabancı Borsa Yatırım Fonları	0.99
+tpp	Takasbank Para Piyasası	0.04
 dt	Devlet Tahvili	0.02
-tpp	Takasbank Para Piyasası	0.02
 vmtl	Mevduat (TL)	0.02
 ```
 ## recent_prices
 ```tsv
 date	price
+2026-12-04	41.66709
 2026-12-03	42.145898
 2026-12-02	42.216839
 2026-12-01	41.518382
 2026-11-30	41.705948
 2026-11-27	40.796801
 2026-11-26	40.661066
-2026-11-25	41.695455
 ```
