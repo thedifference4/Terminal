@@ -1,16 +1,16 @@
 ## metadata
 market: us
 symbols: ZQ=F, SR3=F, ZF=F, UB=F, MBB, VMBS, JAAA, CMBS, BKLN, FLOT
-timestamp: 2026-12-04T12:35:01.645906
+timestamp: 2026-12-04T12:34:41.801920
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	dividend_yield	week_52_high	week_52_low	avg_volume
-ZQ=F	30 Day Federal Funds Futures,Ja	us	USD	95.65	37079		96.3825	95.82	69887
+ZQ=F	30 Day Federal Funds Futures,Ja	us	USD	95.65	36979		96.3825	95.82	69887
 SR3=F	Three-Month SOFR Futures,Dec-20	us	USD	95.6875	140898		99.98	95.685	37
-ZF=F	5-Year T-Note Futures,Mar-2027	us	USD	103.9609	338730		110.2188	103.0312	1354839
+ZF=F	5-Year T-Note Futures,Mar-2027	us	USD	103.9688	338728		110.2188	103.0312	1354839
 UB=F	Ultra U.S. Treasury Bond Future	us	USD	107.2188	87002		122.9062	102.0312	444498
 MBB	iShares MBS ETF	us	USD	90.54	4176731	4.44	96.97	88.58	5852416
 VMBS	Vanguard Mortgage-Backed Securi	us	USD	44.89	1902682	4.33	47.9	43.95	2342353
