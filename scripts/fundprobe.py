@@ -1,43 +1,40 @@
-"""Temporary probe: KAP fund disclosures and portfolio reports."""
-import collections, datetime as dt, json, re, sys
+"""Temporary probe: portfolio report attachments (names, types, text)."""
+import collections, datetime as dt, io, json, re, sys
 sys.path.insert(0, 'scripts')
-import kap
+import kap, pdfplumber
 S = kap.S
 now = dt.datetime.now(kap.TZ)
-frm, to = (now - dt.timedelta(days=6)).strftime('%Y-%m-%d'), now.strftime('%Y-%m-%d')
-bodies = [
-    {'fromDate': frm, 'toDate': to, 'fundTypeList': [], 'fundOidList': [], 'disclosureClass': '', 'subjectList': [], 'isLate': '', 'mkkMemberOidList': [], 'year': '', 'term': '', 'ruleType': '', 'period': '', 'fromSrc': False, 'srcCategory': '', 'disclosureIndexList': []},
-    {'fromDate': frm, 'toDate': to},
-    {'fromDate': frm, 'toDate': to, 'memberType': 'FON', 'mkkMemberOidList': [], 'inactiveMkkMemberOidList': [], 'disclosureClass': '', 'subjectList': [], 'isLate': '', 'mainSector': '', 'sector': '', 'subSector': '', 'marketOid': '', 'index': '', 'bdkReview': '', 'bdkMemberOidList': [], 'year': '', 'term': '', 'ruleType': '', 'period': '', 'fromSrc': False, 'srcCategory': '', 'disclosureIndexList': []},
-]
-rows = None
-for b in bodies:
-    try:
-        r = S.post(kap.BASE + '/tr/api/disclosure/funds/byCriteria', json=b, timeout=60)
-        print('BODY', list(b)[:4], r.status_code, r.text[:300].replace('\n', ' '))
-        if r.status_code == 200:
-            d = r.json(); rows = d if isinstance(d, list) else (d.get('data') or d.get('list') or [])
-            if rows: break
-    except Exception as e:
-        print('ERR', e)
-rows = rows or []
-c = collections.Counter(); ex = {}
-for r in rows:
-    b = r.get('disclosureBasic') if isinstance(r.get('disclosureBasic'), dict) else r
-    c[b.get('subject') or b.get('title')] += 1; ex.setdefault(b.get('subject') or b.get('title'), b)
-print('N', len(rows))
-for k, v in c.most_common(30): print(f'  {v:5d} {k}')
-cand = [b for k, b in ex.items() if k and 'Portföy' in k]
-for b in cand[:1]:
-    print('EXAMPLE', json.dumps(b, ensure_ascii=False)[:2000])
-    idx = b.get('disclosureIndex')
-    for u in [f'/tr/api/notification/attachment-detail/{idx}', f'/tr/Bildirim/{idx}', f'/tr/api/BildirimPdf/{idx}']:
-        r = S.get(kap.BASE + u, timeout=60)
-        ct = r.headers.get('content-type'); print('URL', u, r.status_code, ct, len(r.content))
-        if 'json' in (ct or ''):
-            print('  JSON', r.text[:2500])
-        elif 'html' in (ct or ''):
-            t = r.text
-            for m in re.findall(r'(api/file/download/[A-Za-z0-9\-]+|ISIN.{0,600})', t)[:6]: print('  M', m[:600])
-            txt = re.sub(r'<[^>]+>', ' ', re.sub(r'<script.*?</script>', '', t, flags=re.S)); txt = re.sub(r'\s+', ' ', txt)
-            i = txt.find('Portföy'); print('  TXT', txt[i:i + 2500])
+b = {'fromDate': (now - dt.timedelta(days=6)).strftime('%Y-%m-%d'), 'toDate': now.strftime('%Y-%m-%d'), 'fundTypeList': [], 'fundOidList': [], 'disclosureClass': '', 'subjectList': [], 'isLate': '', 'mkkMemberOidList': [], 'year': '', 'term': '', 'ruleType': '', 'period': '', 'fromSrc': False, 'srcCategory': '', 'disclosureIndexList': []}
+rows = S.post(kap.BASE + '/tr/api/disclosure/funds/byCriteria', json=b, timeout=60).json()
+pr = [r for r in rows if r.get('subject') == 'Portföy Dağılım Raporu']
+print('reports', len(pr), 'types', collections.Counter((r.get('fundCode') or '')[:1] for r in pr).most_common(5))
+seen = set(); ext = collections.Counter(); shown = 0
+for r in pr[:400]:
+    t = (r.get('kapTitle') or '').split(' PORTFÖY')[0]
+    if t in seen: continue
+    seen.add(t)
+    d = S.get(f"{kap.BASE}/tr/api/notification/attachment-detail/{r['disclosureIndex']}", timeout=60).json()
+    att = []
+    def walk(o):
+        if isinstance(o, dict):
+            if any(k in o for k in ('fileName', 'attachmentName', 'objId', 'fileId')): att.append(o)
+            for v in o.values(): walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(d)
+    names = [(a.get('fileName') or a.get('attachmentName') or a.get('name'), a.get('objId') or a.get('fileId') or a.get('id')) for a in att]
+    print('FUND', r.get('fundCode'), t[:40], names[:3], json.dumps(att[:1], ensure_ascii=False)[:300])
+    for n, oid in names:
+        e = (n or '').rsplit('.', 1)[-1].lower(); ext[e] += 1
+        if shown < 6 and oid and e in ('pdf', 'xls', 'xlsx'):
+            f = S.get(f'{kap.BASE}/tr/api/file/download/{oid}', timeout=60)
+            print('  DL', n, f.status_code, f.headers.get('content-type'), len(f.content))
+            if e == 'pdf' and f.content[:4] == b'%PDF':
+                with pdfplumber.open(io.BytesIO(f.content)) as p:
+                    print('  PAGES', len(p.pages))
+                    txt = '\n'.join((pg.extract_text() or '') for pg in p.pages[:2])
+                    print('  TEXT>>>', txt[:3500].replace('\n', ' ⏎ '))
+                shown += 1
+            elif e in ('xls', 'xlsx'):
+                print('  XLS head', f.content[:8]); shown += 1
+print('EXT', ext)
