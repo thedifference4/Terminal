@@ -1,5 +1,5 @@
 // FX › REZV (CBRT reserves: gross, net, net ex-swap, composition, where the weekly change came from),
-// FX › LIKT (TL liquidity: CBRT net funding = deficit/surplus, bank liquidity, BDDK/FSR ratios) and SHIPPING › KARA (road transport).
+// MONEY MARKETS › LIQ (TL liquidity: CBRT net funding = deficit/surplus, bank liquidity, BDDK/FSR ratios) and SHIPPING › KARA (road transport).
 // Data: EVDS analytic balance sheet (cb_bs, TL thousand, weekly Friday), USD/TRY buying rate (usd_w), reserve liquidity table (res_liq, $ m, monthly),
 // CBRT funding (liq_w, TL m), money market (mm_daily), road freight PPI + vehicle production (karayolu), FSR/BDDK ratios (bddk_liq).
 (function () {
