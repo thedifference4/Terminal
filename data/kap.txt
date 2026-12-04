@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-04 12:05 Istanbul
+updated: 2026-12-04 12:35 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-04	HLGYO	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1706633
+2026-12-04	HLVKS	Finansman	Emlak Konut GYO 16.Tertip İhraç Belgesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706622
 2026-12-04	OTOSR	Finansman	TRFOTSRK2718 ISIN Kodlu Finansman Bonosunun Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1706602
 2026-12-04	EMVAR	Finansman	Şirketimiz Tarafından İhraç Edilmiş Olan TRDEMVKA2655 ISIN Kodlu Kira Sertifikasının İtfası Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706599
 2026-12-04	PBT	Finansman	PASHA Yatırım Bankası A.Ş. VDMK İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1706597
@@ -15,7 +17,6 @@ date	code	type	summary	source	url
 2026-12-04	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1706579
 2026-12-04	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1706568
 2026-12-04	TCKRC	Yeni iş	Bulgaristan'da Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1706558
-2026-12-04	HLVKS	Finansman	Yurtiçi Kira Sertifikası İtfa ve Getiri Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706548
 2026-12-04	OSVKS	Finansman	TRDOSMV32719 ISIN Kodlu İhracın Kupon Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706542
 2026-12-04	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1706514
 2026-12-04	HUZFA	Finansal	Kredi Derecelendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706503
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-01	IZMDC	Finansal	Kredi Derecelendirme Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1704878
 2026-12-01	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1704876
 2026-12-01	ISVEA	Halka arz	Halka Arz Fiyatının Belirlenmesinde Esas Alınan Varsayımlara İlişkin Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1704874
-2026-12-01	ISVEA	Sermaye	Sermaye Artırımından Elde Edilen Fonun Kullanımına İlişkin Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1704873
 ```
