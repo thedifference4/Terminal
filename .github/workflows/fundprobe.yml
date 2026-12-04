@@ -1,0 +1,8 @@
+name: fundprobe (temporary)
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet requests && python3 scripts/fundprobe.py
