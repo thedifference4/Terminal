@@ -1,26 +1,26 @@
 139 periods, 25365 items, groups [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13]
 65 jobs, budget 2400s
-fin k18 2026-06: 27 bank rows, 9 group rows
 fin k18 2026-03: 27 bank rows, 9 group rows
+fin k18 2026-06: 27 bank rows, 9 group rows
 job failed regional_job KeyError(1)
 regional 2025: 2382 values
 risk merkezi Bireysel Kredi ve Kredi Kart? Borcunu Ödememi? Gerçek Ki?i S: 639 values, 195 months
-risk merkezi Kar??l?ks?z ??lemi Yap?lan Çeklerin ?llere Göre Da??l?m?: 17328 values, 195 months
 risk merkezi Çek Yasa?? Karar? ve Bu Yasaklar?n Kald?r?lmas?na ?li?kin Ka: 690 values, 106 months
+risk merkezi Kar??l?ks?z ??lemi Yap?lan Çeklerin ?llere Göre Da??l?m?: 17328 values, 195 months
 risk merkezi Çek Yasa?? ve Bu Yasaklar?n Kald?r?lmas?na ?li?kin Bilgileri: 8511 values, 106 months
 risk merkezi Bankalara ?braz Edilen Çeklerin ?llere Göre Da??l?m?: 17488 values, 196 months
 risk merkezi Protesto Edilen Senetler: 190 values, 174 months
-fin s18 2026-06: 56 bank rows, 72 group rows
-fin s18 2026-03: 56 bank rows, 72 group rows
 risk merkezi Protesto Edilen Senetlerin ?l Baz?nda Da??l?m?: 15468 values, 174 months
 risk merkezi Bankalara ?braz Edilen ve Kar??l?ks?z ??lemi Yap?lan Çek Bil: 640 values, 196 months
 risk merkezi Bireysel Kredi ve Kredi Kart? Borcunu Ödememi? Gerçek Ki?ile: 733 values, 195 months
+fin s18 2026-06: 56 bank rows, 72 group rows
 risk merkezi ?braz?nda Ödenen Çek Say?lar?n?n Bölgelere Göre Da??l?m?: 2658 values, 196 months
+fin s18 2026-03: 56 bank rows, 72 group rows
 risk merkezi Protesto Edildikten Sonra Ödenen Senetler: 190 values, 174 months
 risk merkezi Bankalara ?braz Edilen Çeklerin Bölgelere Göre Da??l?m?: 2722 values, 196 months
 risk merkezi Finansman ?irketlerince Kulland?r?lan Kredilerin Finansman K: 5081 values, 109 months
-risk merkezi Protesto Edilen Senetlerin Bölge Baz?nda Da??l?m?: 2358 values, 174 months
 risk merkezi Finansal Kiralama ?irketleri Taraf?ndan Kulland?r?lan Kredil: 10396 values, 109 months
+risk merkezi Protesto Edilen Senetlerin Bölge Baz?nda Da??l?m?: 2358 values, 174 months
 risk merkezi ?braz?nda Ödenen Çeklerin ?llere Göre Da??l?m?: 17423 values, 196 months
 risk merkezi Kar??l?ks?z ??lemi Yap?lan Çeklerin Bölgelere Göre Da??l?m?: 2662 values, 195 months
 risk merkezi Nakdi Kredilerin ?llere ve Bölgelere Göre Da??l?m?: 19277 values, 109 months
@@ -28,4 +28,4 @@ risk merkezi Faktoring ?irketleri Taraf?ndan Kulland?r?lan Kredilerin Sek: 10160
 risk merkezi ?braz?nda Ödenen Çek Bilgileri: 214 values, 196 months
 risk merkezi Bankalarca Kulland?r?lan Kredilerin Sektörel Da??l?m?: 11298 values, 109 months
 risk merkezi Çek Yasa?? ve Bu Yasaklar?n Kald?r?lmas?na ?li?kin Bilgileri: 39987 values, 106 months
-done: 15 files written, {'req': 56, 'err': 0}, 87s
+done: 16 files written, {'req': 56, 'err': 0}, 80s
