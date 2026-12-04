@@ -2,7 +2,7 @@
 market: fx
 symbols: calendar
 source: doviz.com ekonomik takvim (borsapy)
-timestamp: 2026-12-04T15:36:12
+timestamp: 2026-12-04T16:47:50
 period: this_week
 country_filter: US, EU, DE, GB, JP, CN
 importance: high ve üstü
@@ -15,8 +15,8 @@ date	time	country	event	importance	actual	forecast	previous
 2026-12-01	2026-12-01 18:00:00	US	JOLTs Açık İş Pozisyonları (-)	high	7,739		7,525
 2026-12-02	2026-12-02 08:00:00	JP	Tüketici Güveni (-)	high	34,5		35
 2026-12-03	2026-12-03 18:00:00	US	ISM Hizmetler PMI (-)	high	55,8		54,5
-2026-12-04	2026-12-04 16:30:00	US	Tarım Dışı İstihdam (-)	high			165
-2026-12-04	2026-12-04 16:30:00	US	İşsizlik Oranı (-)	high			%4,1
+2026-12-04	2026-12-04 16:30:00	US	Tarım Dışı İstihdam (-)	high	-6		144
+2026-12-04	2026-12-04 16:30:00	US	İşsizlik Oranı (-)	high	%4		%4,1
 2026-12-04	2026-12-04 18:00:00	US	Michigan Tüketici Güveni  (Öncü) (-)	high			51
 ```
 period: this_week

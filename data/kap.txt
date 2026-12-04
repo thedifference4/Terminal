@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-04 16:14 Istanbul
+updated: 2026-12-04 16:42 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-04	KPEKS	Yeni iş	İhale Sonucu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706826
+2026-12-04	GGBVK	Finansman	TRDGLVKA2613 Kira sertifikasının 150.000.000,00 TL kısmının geri alınması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706816
+2026-12-04	ISFAK	Finansman	TRFISFAA2614 ISIN Kodlu Finansman Bonosu Kupon Oranı Açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1706809
+2026-12-04	AAGYO	Yönetim	Bağımsız Yönetim Kurulu Üyesi Ataması ve Komite Görevlendirmeleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706807
+2026-12-04	AKM	Finansman	Nitelikli Yatırımcıya Borçlanma Aracı İtfa ve Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706806
+2026-12-04	LUKSK	Birleşme	Maddi Duran Varlık Satın Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706805
 2026-12-04	SDTTR	Yeni iş	Yeni İş İlişkisi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706791
 2026-12-04	BLCYT	Geri alım	04.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706790
 2026-12-04	EKTVK	Finansman	Tertip İhraç Belgeleri (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706783
@@ -26,9 +32,6 @@ date	code	type	summary	source	url
 2026-12-04	KATVK	Finansman	TRDKTLM62713 Yurtiçi Kira Sertifikası İhracının 2.Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706639
 2026-12-04	VKING	Sermaye	Tahsisli Sermaye Artırımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1706636
 2026-12-04	HLGYO	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1706633
-2026-12-04	HLVKS	Finansman	Emlak Konut GYO 16.Tertip İhraç Belgesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706622
-2026-12-04	EMVAR	Finansman	Şirketimiz Tarafından İhraç Edilmiş Olan TRDEMVKA2655 ISIN Kodlu Kira Sertifikasının İtfası Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706599
-2026-12-04	PBT	Finansman	PASHA Yatırım Bankası A.Ş. VDMK İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1706597
 2026-12-04	MILKS	Geri alım	TRDGLVKA2613 Kira sertifikasının 150.000.000,00 TL kısmının geri alınması Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1706592
 2026-12-04	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1706585
 2026-12-04	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1706583
@@ -145,7 +148,6 @@ date	code	type	summary	source	url
 2026-12-02	ALBRK	Sermaye	Esas Sözleşme Değişikliğine İlişkin BDDK ve SPK Başvuruları Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705421
 2026-12-02	BETAE	Özel durum	İstanbul Şubesi Açılışı	KAP	https://www.kap.org.tr/tr/Bildirim/1705393
 2026-12-02	DURDO	Özel durum	BOBST EXPERTCUT 145 Kesim Makinesi Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1705355
-2026-12-02	TDGYO	Yönetim	2025 yılı Olağan Genel Kurul 2.Toplantı Çağrısı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705289
 2026-12-02	KARTN	Özel durum	Ticari Faaliyetler Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705278
 2026-12-02	MOGAN	Özel durum	GÜRİŞ İnşaat ve Mühendislik A.Ş. Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1705184
 2026-12-02	QUICK	Özel durum	Sürdürülebilirlik Denetim Kuruluşu Seçimi	KAP	https://www.kap.org.tr/tr/Bildirim/1705177
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-02	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1704923
 2026-12-02	TAE	Finansal	Finansal Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1704905
 2026-12-01	KZBGY	Satış	Marmaris Sinpaş Kızılbük Thermal Wellness Resort Projemize Ait Güncel Satış Bilgisi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704903
-2026-12-01	BIMAS	Özel durum	Basında Yer Alan Haberlere İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1704896
-2026-12-01	ZGYO	Temettü	Kar Payı Dağıtım İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1704887
 ```
