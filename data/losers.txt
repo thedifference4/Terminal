@@ -1,7 +1,7 @@
 ## metadata
 market: bist
 symbols: XU100
-timestamp: 2026-12-04T13:46:52.569550
+timestamp: 2026-12-04T15:28:39.978903
 source: yfinance
 successful_count: 1
 failed_count: 0
@@ -11,8 +11,10 @@ timeframe: 1d
 ## stocks
 ```tsv
 symbol	name	close	change	volume	additional_indicators
-BINHO	BINHO	3.07	-9.97	32269629	{}
-ALBRK	ALBRK	7.11	-3.4	13233040	{}
-ODAS	ODAS	3.73	-3.12	19249116	{}
+BINHO	BINHO	3.07	-9.97	33884612	{}
+ALBRK	ALBRK	7.09	-3.67	17516073	{}
+ODAS	ODAS	3.72	-3.38	25662894	{}
+YKBNK	YKBNK	31.64	-3.3	219248356	{}
+BTCIM	BTCIM	1.59	-3.05	60333790	{}
 ```
-total_count: 3
+total_count: 5
