@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: SPY, QQQ, IWM, VTI, ACWI, EFA, EEM, VEA, VWO, VXUS
-timestamp: 2026-12-04T14:32:54.544642
+timestamp: 2026-12-04T14:48:01.788224
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-SPY	State Street SPDR S&P 500 ETF T	us	USD	735.18	3058001	22.3	1.71	1.03	781.62	629.28	49493440
-QQQ	Invesco QQQ Trust, Series 1	us	USD	662.7201	4857109	24.89	1.85	0.47	762.86	555.6	45028264
-IWM	iShares Russell 2000 Index Fund	us	USD	278.13	1805518	14.57	1.27	1	305.18	238.69	25299500
-VTI	Vanguard Morningstar Total Stoc	us	USD	363.335	155003	22.3		1.09	385.12	310.4	3623877
-ACWI	iShares MSCI ACWI ETF	us	USD	152.62	51340	19.16		1.48	162.8	133.65	2722220
-EFA	iShares MSCI EAFE ETF	us	USD	102.1	375331	17.01	1.41	3.35	108.89	93.08	15211130
-EEM	iShares MSCI Emerging Index Fun	us	USD	59.315	753806	4.35		1.86	71.57	52.58	25462851
-VEA	Vanguard FTSE Developed Markets	us	USD	68.3	585302	15.39		2.54	74.04	61.67	11270035
-VWO	Vanguard FTSE Emerging Markets 	us	USD	54.44	289622	13.57	1.13	2.21	61.54	50.5	9597474
-VXUS	Vanguard Total International St	us	USD	80.92	853901	14.89		2.48	88.62	74.3	6129498
+SPY	State Street SPDR S&P 500 ETF T	us	USD	732.43	5581189	22.22	1.71	1.03	781.62	629.28	49493440
+QQQ	Invesco QQQ Trust, Series 1	us	USD	658.13	7991177	24.72	1.84	0.47	762.86	555.6	45028264
+IWM	iShares Russell 2000 Index Fund	us	USD	277.47	3318205	14.54	1.27	1	305.18	238.69	25299500
+VTI	Vanguard Morningstar Total Stoc	us	USD	361.8701	289308	22.21	2.59	1.09	385.12	310.4	3623877
+ACWI	iShares MSCI ACWI ETF	us	USD	152.1	1086082	19.1		1.48	162.8	133.65	2722220
+EFA	iShares MSCI EAFE ETF	us	USD	102.03	880419	16.99	1.41	3.35	108.89	93.08	15211130
+EEM	iShares MSCI Emerging Index Fun	us	USD	59.12	2072959	4.34	1.12	1.86	71.57	52.58	25462851
+VEA	Vanguard FTSE Developed Markets	us	USD	68.225	916796	15.38		2.54	74.04	61.67	11270035
+VWO	Vanguard FTSE Emerging Markets 	us	USD	54.325	588011	13.54	1.13	2.21	61.54	50.5	9597474
+VXUS	Vanguard Total International St	us	USD	80.81	1195891	14.87		2.48	88.62	74.3	6129498
 ```
