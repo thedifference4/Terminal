@@ -1,0 +1,44 @@
+name: Fund portfolios (KAP)
+# Holdings of every TEFAS fund from its latest KAP "Portföy Dağılım Raporu" (scripts/fundhold.py):
+# data/fund_hold.json (loaded by the page on demand) and data/fund_hold_top.txt.
+# Only reports newer than the stored ones are downloaded; the first run reads ~2,000 PDFs (time budget 100 min,
+# the rest continues on the next run). Weekdays 12:40 and 19:40 Istanbul, plus manual runs.
+on:
+  schedule:
+    - cron: '40 9,16 * * 1-5'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: fundhold
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet requests pdfplumber
+      - name: Fund portfolios
+        run: python3 scripts/fundhold.py
+      - name: Build page
+        run: python3 build.py
+      - name: Commit and push
+        run: |
+          git config user.name "fundhold-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fund_hold.json data/fund_hold_top.txt index.html
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Fund portfolios $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          for i in 1 2 3 4; do
+            git pull --rebase -X theirs origin main || { git rebase --abort; exit 1; }
+            python3 build.py
+            git add index.html
+            git diff --cached --quiet || git commit -m "Rebuild index.html after fund portfolios"
+            git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
