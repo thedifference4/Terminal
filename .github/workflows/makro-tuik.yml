@@ -1,13 +1,13 @@
 # TÜİK · HMB section (makro/tuik, copied from efeust96-star/tl-terminal): TÜİK SDMX tables fetched on GitHub's runners.
-# Daily 11:29 Istanbul (TÜİK publishes at 10:00) plus catch-up runs that finish the remaining tables; harmless once all are fresh.
+# Once a day at 10:30 Istanbul (TÜİK publishes at 10:00). A run stops itself after 45 min; tables it did not reach are fetched
+# by the next run (or a manual run: Actions › Run workflow).
 # Secret TUIK_API_KEY. The page reads makro/tuik/ at view time, so no rebuild is needed. No model involved. Manual: Actions › Run workflow.
 name: Makro TUIK (TÜİK · HMB section)
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '29 8 * * *'
-    - cron: '29 1,4,14,18,22 * * *'
+    - cron: '30 7 * * *'
   push:
     branches: [main]
     paths: ['.github/workflows/makro-tuik.yml', 'makro/scripts/tuik*.py']
