@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-04 10:08 Istanbul
+updated: 2026-12-04 10:41 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-04	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1706514
+2026-12-04	HUZFA	Finansal	Kredi Derecelendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706503
+2026-12-04	SDTTR	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706494
 2026-12-04	TRATE	Finansal	Kredi Derecelendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706486
 2026-12-04	MEYSU	Geri alım	03.12.2026 Tarihli Pay Alım İşlemleri hk	KAP	https://www.kap.org.tr/tr/Bildirim/1706471
 2026-12-04	AFB	Finansman	Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706470
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-01	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1704843
 2026-12-01	POLHO	Özel durum	Zorunlu Pay Alım Teklifi Sürecine İlişkin SPK Başvurusu Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1704836
 2026-12-01	GWIND	Özel durum	Sustainable Fitch Kurumsal Derecelendirme (Entity Rating)	KAP	https://www.kap.org.tr/tr/Bildirim/1704834
-2026-12-01	ZGYO	Özel durum	Bilgilendirme, Ücretlendirme, Kâr Dağıtım, Bağış ve Yardım Politikalarının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1704833
-2026-12-01	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1704818
-2026-12-01	ARCLK	Satış	Arçelik Hitachi Home Appliances B.V. Payının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1704817
 ```
