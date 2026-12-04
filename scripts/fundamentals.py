@@ -13,6 +13,9 @@ sector (when the sector has ≥ 8 members), so a bank is compared with banks as 
 fscore 0–100 = 30 % value + 30 % profitability + 20 % growth + 20 % health (pillars without data drop out and the
 weights are re-normalised; at least two pillars are needed). The page turns it into −1…+1 and averages it 50/50 with
 the technical rating of data/heat_*.txt. Negative P/E or EV/EBITDA (losses) rank at the bottom of their metric.
+BIST: the financial-statement ratios are recomputed from the KAP filings in data/fin_bist.txt (scripts/kapfin.py:
+trailing-12-month flows and the latest balance sheet) with TradingView's market cap; TradingView stays as the fallback
+for stocks or items without a KAP row, and for dividend yield, Piotroski and Altman. Column fsrc: K = KAP, T = TradingView.
 Writes data/fa_bist.txt and data/fa_ndx.txt (tsv). Runs daily on GitHub Actions (fundamentals.yml).
 """
 import datetime as dt
@@ -170,6 +173,82 @@ def score(rows):
         r['fscore'] = tot / wsum if used >= 2 else None
 
 
+def read_fin():
+    """data/fin_bist.txt (scripts/kapfin.py) -> {symbol: {col: float|str}}"""
+    p = D / 'fin_bist.txt'
+    if not p.exists():
+        return {}
+    lines = p.read_text(encoding='utf-8').splitlines()
+    try:
+        i = lines.index('```tsv')
+    except ValueError:
+        return {}
+    head = lines[i + 1].split('\t')
+    out = {}
+    for l in lines[i + 2:]:
+        if l.startswith('```'):
+            break
+        c = dict(zip(head, l.split('\t')))
+        if not c.get('grp') or not c.get('period'):
+            continue
+        out[c['symbol']] = {k: (v if k in ('symbol', 'grp', 'period', 'fetched') else num(v)) for k, v in c.items()}
+    return out
+
+
+def kap_overlay(rows, fin):
+    """Replace TradingView's statement-based ratios with ones computed from the KAP filings (same units: %, ratios)."""
+    today = dt.date.today()
+    n = 0
+    for s, r in rows.items():
+        f = fin.get(s)
+        r['fsrc'] = 'T'
+        if not f:
+            continue
+        y, m = (int(x) for x in f['period'].split('/'))
+        if (today - dt.date(y, m, 28)).days > 300:  # older than ~3 quarters: not trustworthy any more
+            continue
+        mc = r.get('mcap')
+        net, eq, sales = f.get('net'), f.get('equity'), f.get('sales')
+        div = lambda a, b, k=1.0: a / b * k if a is not None and b not in (None, 0) else None  # noqa: E731
+        new = {}
+        if mc:
+            new['pe'] = div(mc, net)
+            new['pb'] = div(mc, eq) if eq and eq > 0 else None
+            new['ps'] = div(mc, sales) if sales and sales > 0 else None
+        avg_eq = (eq + f['equity_prev']) / 2 if eq and f.get('equity_prev') and f['equity_prev'] > 0 else eq
+        new['roe'] = div(net, avg_eq, 100) if avg_eq and avg_eq > 0 else None
+        new['roa'] = div(net, f.get('assets'), 100)
+        new['rev_g'] = f.get('sales_g')
+        new['eps_g'] = f.get('net_g')
+        if f['grp'] == 'XI_29':
+            debt, cash = f.get('fin_debt') or 0, f.get('cash') or 0
+            ebitda, ebit = f.get('ebitda'), f.get('ebit')
+            r['net_debt'] = debt - cash
+            if mc and ebitda:
+                new['ev_ebitda'] = (mc + debt - cash) / ebitda
+            new['net_margin'] = div(net, sales, 100) if sales and sales > 0 else None
+            new['op_margin'] = div(ebit, sales, 100) if sales and sales > 0 else None
+            new['gross_margin'] = div(f.get('gross'), sales, 100) if sales and sales > 0 else None
+            new['de'] = div(debt, eq) if eq and eq > 0 else None
+            new['cr'] = div(f.get('cur_a'), f.get('cur_l'))
+            new['fcf_m'] = div(f.get('fcf'), sales, 100) if sales and sales > 0 else None
+            new['p_fcf'] = div(mc, f.get('fcf')) if mc else None
+            ic = (eq or 0) + debt - cash
+            new['roic'] = div(ebit * 0.75, ic, 100) if ebit is not None and ic > 0 else None
+            r['fxpos'] = div(f.get('fxpos'), eq, 100) if eq and eq > 0 else None
+            r['exp_share'] = f.get('exp_share')
+            r['ebitda_ttm'] = ebitda
+        else:
+            for k in ('ev_ebitda', 'net_margin', 'op_margin', 'gross_margin', 'de', 'cr', 'fcf_m', 'p_fcf', 'roic'):
+                new[k] = None  # not meaningful for banks and insurers
+        for k, v in new.items():
+            r[k] = v
+        r['net_ttm'], r['sales_ttm'], r['equity'], r['q_net'] = net, sales, eq, f.get('q_net')
+        r['fsrc'], r['fper'] = 'K', f['period']
+        n += 1
+    print(f'KAP overlay: {n}/{len(rows)} BIST stocks from KAP filings')
+
+
 def read_uni(name):
     p = D / name
     if not p.exists():
@@ -192,7 +271,7 @@ def fmt(v):
 
 COLS = ['symbol', 'name', 'sector', 'mcap', 'pe', 'pb', 'ev_ebitda', 'ps', 'dy', 'roe', 'roa', 'net_margin', 'op_margin', 'rev_g', 'eps_g', 'de', 'cr', 'fcf_m',
         'p_fcf', 'roic', 'gross_margin', 'piotroski', 'altman', 'peg', 'sec_pe', 'sec_pb', 'sec_ev', 'pe_rel', 'pb_rel',
-        's_val', 's_prof', 's_growth', 's_health', 'fscore', 'in100']
+        's_val', 's_prof', 's_growth', 's_health', 'fscore', 'in100', 'fsrc', 'fper', 'fxpos', 'exp_share', 'net_ttm', 'sales_ttm', 'ebitda_ttm', 'equity', 'net_debt', 'q_net']
 SCOLS = ['sector', 'n', 'n100', 'mcap', 'pe', 'pe_w', 'pb', 'ev_ebitda', 'roe', 'net_margin', 'rev_g', 'dy', 'de', 'fscore', 'cheap', 'rich']
 
 
@@ -246,6 +325,8 @@ def build(market, prefix, uni, in100, fname, label):
         r['name'] = uni.get(s) or d.get('desc') or ''
         r['in100'] = 1 if s in in100 else 0
         rows[s] = r
+    if market == 'turkey':
+        kap_overlay(rows, read_fin())
     score(rows)
     secs = sector_stats(rows)
     now = dt.datetime.now(TZ)

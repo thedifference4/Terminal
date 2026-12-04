@@ -42,6 +42,14 @@ jobs:
         run: python3 scripts/viopidx.py || echo "viopidx.py failed"
       - name: BDDK credit quality (NPL by product and sector)
         run: python3 scripts/credit_bddk.py || echo "credit_bddk.py failed"
+      - name: New KAP financial reports → statements and TEMEL scores
+        timeout-minutes: 8
+        continue-on-error: true
+        run: |
+          before=$(md5sum data/fin_bist.txt 2>/dev/null | cut -d' ' -f1)
+          python3 scripts/kapfin.py update || echo "kapfin.py failed"
+          after=$(md5sum data/fin_bist.txt 2>/dev/null | cut -d' ' -f1)
+          if [ "$before" != "$after" ]; then python3 scripts/fundamentals.py || echo "fundamentals.py failed"; fi
       - name: Headline stories for the ALERT band
         run: python3 scripts/stories.py || echo "stories.py failed"
       - name: Build page

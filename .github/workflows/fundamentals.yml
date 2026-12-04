@@ -1,12 +1,14 @@
 name: Fundamentals (TEMEL tab)
-# Daily fundamental scores for BIST and Nasdaq-100 from TradingView's scanner: data/fa_bist.txt, data/fa_ndx.txt.
+# Daily fundamental scores for BIST and Nasdaq-100: data/fa_bist.txt, data/fa_ndx.txt.
+# BIST statements from KAP filings (scripts/kapfin.py full → data/fin_bist.txt, ~10 min), market data from TradingView's scanner.
+# feeds.yml refreshes stocks that file a new financial report during the day (kapfin.py update).
 on:
   schedule:
     - cron: '30 4 * * 1-5'   # 07:30 Istanbul, weekdays
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['scripts/fundamentals.py', '.github/workflows/fundamentals.yml']
+    paths: ['scripts/fundamentals.py', 'scripts/kapfin.py', '.github/workflows/fundamentals.yml']
 permissions:
   contents: write
 concurrency:
@@ -15,13 +17,17 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: pip install --quiet requests
+      - name: KAP financial statements (all BIST stocks)
+        timeout-minutes: 30
+        continue-on-error: true
+        run: python3 scripts/kapfin.py full
       - name: Fundamentals
         run: python3 scripts/fundamentals.py
       - name: Build page
@@ -30,7 +36,7 @@ jobs:
         run: |
           git config user.name "fundamentals-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fa_*.txt index.html
+          git add data/fa_*.txt data/fin_bist.txt index.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Fundamentals $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
           for i in 1 2 3; do
