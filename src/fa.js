@@ -69,6 +69,8 @@
     lab('Sırala:'); mk('Birleşik', 'sort', 'comb'); mk('Temel', 'sort', 'fund'); mk('Teknik', 'sort', 'tech'); mk('Değerleme', 'sort', 'val'); mk('Karlılık', 'sort', 'prof'); mk('Büyüme', 'sort', 'growth'); mk('Sağlamlık', 'sort', 'health'); mk('Sektöre göre ucuz', 'sort', 'cheap'); mk('A–Z', 'sort', 'az');
     lab('Göster:'); mk('Tümü', 'filter', ''); mk('Birleşik +', 'filter', 'pos'); mk('Birleşik −', 'filter', 'neg'); mk('İkisi de +', 'filter', 'both'); mk('İkisi de −', 'filter', 'bothneg'); mk('Ayrışan', 'filter', 'div');
   });
+  const PER = (p) => { const m = /^(\d{4})\/(\d{2})$/.exec(String(p || '')); return m ? m[1] + '/' + ({ '03': 'Ç1', '06': 'Ç2', '09': 'Ç3', '12': 'Ç4' }[m[2]] || m[2]) : '—'; };
+  const BN = (v) => isN(v) ? (Math.abs(v) >= 1e9 ? N(v / 1e9, 1) + ' mr TL' : N(v / 1e6, 0) + ' mn TL') : '—';
   const tip = (x) => x.symbol + (x.name ? ' · ' + x.name : '') + (x.sector ? '\n' + x.sector : '') +
     '\nBirleşik ' + S(x.comb) + ' (' + LABEL(x.comb) + ') = ½ teknik ' + S(x.tech) + ' + ½ temel ' + S(x.fund) +
     '\nTemel skor ' + N(x.fscore, 0) + '/100 · değerleme ' + N(x.s_val, 0) + ' · karlılık ' + N(x.s_prof, 0) + ' · büyüme ' + N(x.s_growth, 0) + ' · sağlamlık ' + N(x.s_health, 0) +
@@ -76,6 +78,7 @@
     '\nSektör medyanı: F/K ' + N(x.sec_pe, 1) + ' · PD/DD ' + N(x.sec_pb, 2) + ' · FD/FAVÖK ' + N(x.sec_ev, 1) + (isN(x.pe_rel) ? ' · hisse F/K sektöre göre ' + PC(x.pe_rel, 0) : '') +
     '\nPEG ' + N(x.peg, 2) + ' · F/SNA ' + N(x.p_fcf, 1) + ' · ROIC ' + PC(x.roic) + ' · Piotroski ' + N(x.piotroski, 0) + '/9 · Altman Z ' + N(x.altman, 1) +
     '\nGelir büyümesi ' + PC(x.rev_g) + ' · HBK büyümesi ' + PC(x.eps_g) + ' · borç/özkaynak ' + N(x.de, 2) + ' · temettü ' + PC(x.dy, 2) +
+    (x.fsrc === 'K' ? '\nKAP ' + PER(x.fper) + ' · son 12 ay net kâr ' + BN(x.net_ttm) + ' · satış ' + BN(x.sales_ttm) + (isN(x.ebitda_ttm) ? ' · FAVÖK ' + BN(x.ebitda_ttm) : '') + ' · özkaynak ' + BN(x.equity) + (isN(x.net_debt) ? ' · net borç ' + BN(x.net_debt) : '') + (isN(x.q_net) ? ' · son çeyrek net kâr ' + BN(x.q_net) : '') + (isN(x.fxpos) ? ' · net YP poz./öz. ' + PC(x.fxpos, 0) : '') : '\nFinansallar: TradingView (KAP verisi yok)') +
     '\nFiyat ' + N(x.price) + ' · 1G ' + PC(x.chg1d) + ' · 1A ' + PC(x.chg1m);
   dash.draw('fa-grid', (el) => {
     el.replaceChildren(); const r = view();
@@ -127,6 +130,9 @@
       ud(c(PC(x.roe), 'r'), x.roe); ud(c(PC(x.net_margin), 'r'), x.net_margin); ud(c(PC(x.rev_g, 0), 'r'), x.rev_g); ud(c(PC(x.eps_g, 0), 'r'), x.eps_g);
       c(N(x.de, 2), 'r mu'); c(isN(x.dy) ? N(x.dy, 2) + '%' : '—', 'r mu'); c(N(x.peg, 2), 'r mu'); ud(c(PC(x.roic), 'r'), x.roic);
       const pf = c(isN(x.piotroski) ? N(x.piotroski, 0) : '—', 'r'); if (isN(x.piotroski)) pf.classList.add(x.piotroski >= 7 ? 'up' : x.piotroski <= 3 ? 'dn' : 'mu');
+      const fx = c(isN(x.fxpos) ? PC(x.fxpos, 0) : '—', 'r'); if (isN(x.fxpos)) fx.classList.add(x.fxpos <= -50 ? 'dn' : x.fxpos >= 20 ? 'up' : 'mu');
+      c(isN(x.exp_share) ? N(x.exp_share, 0) + '%' : '—', 'r mu');
+      const pr = c(x.fsrc === 'K' ? PER(x.fper) : x.fsrc === 'T' ? 'TV' : '—', x.fsrc === 'K' ? 'mu' : 'dn'); pr.title = x.fsrc === 'K' ? 'KAP finansal raporu, ' + PER(x.fper) + ' dönemi (son 12 ay)' : 'KAP verisi yok: TradingView';
       c(isN(x.mcap) ? N(x.mcap / 1e9, 1) : '—', 'r mu');
       ud(c(PC(x.chg1d), 'r'), x.chg1d);
     });
