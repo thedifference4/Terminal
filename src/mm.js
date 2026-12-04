@@ -44,7 +44,6 @@
     add('CBRT', 'Avg funding cost (AWFC)', ser(rr, 'aofm'));
     add('Market', 'BIST-TLREF', ser(rr, 'tlref'), 'O/N reference rate');
     add('Market', 'BIST O/N repo, wtd avg', ser(rr, 'repo'));
-    add('Market', 'CBRT interbank market O/N, wtd avg (trades at CBRT quotes)', ser(d, 'ib'));
     (egri || []).slice(0, 1).concat((egri || []).slice(-1)).forEach((b, i) => out.push({ grp: 'T-bills', name: 'T-bill ' + b.kod.replace('TRB', '').slice(0, 6).replace(/(\d\d)(\d\d)(\d\d)/, '$1.$2.$3') + ' (' + b.gun + 'd), simple', value: b.ois_esdegeri, date: b.tarih, c1: null, c5: null, c21: null, note: 'CBRT indicative price', freq: 'daily', spark: [] }));
     add('Bank funding', 'TRY deposits ≤1M (new business)', ser(w, 'd1m'), null, 'w');
     add('Bank funding', 'TRY deposits ≤3M', ser(w, 'd3m'), null, 'w');
@@ -123,13 +122,14 @@
     TT.chart(el, [S('O/N lending (top)', 'hi', '#ff4545', { dash: true, step: true }), S('1W repo (policy)', 'policy', '#ffd23c', { step: true, width: 2.4 }), S('O/N borrowing (floor)', 'lo', '#2ee66b', { dash: true, step: true }), S('TLREF', 'tlref', '#ffa028'), S('AWFC', 'aofm', '#3cc8f0'), S('BIST O/N repo', 'repo', '#c86bff')], { height: 260, yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => N(v, 2) + '%' });
   });
   dash.draw('mm-table', (tb) => {
-    tb.replaceChildren(); let g = null;
+    tb.replaceChildren(); let g = null; const pr = (rows('mm_tbl').find((x) => /policy rate/.test(x.name)) || {}).value;
     rows('mm_tbl').forEach((r) => {
       if (r.grp !== g) { g = r.grp; const tr = tb.insertRow(); const td = cell(tr, g.toUpperCase(), 'am'); td.colSpan = 8; td.style.fontSize = '10px'; td.style.letterSpacing = '.06em'; td.style.paddingTop = '6px'; }
       const tr = tb.insertRow(); const c = cell(tr, r.name, 'hi'); if (r.note) c.title = r.note;
       cell(tr, N(r.value, 2) + '%', 'r yl');
+      const vp = typeof pr === 'number' && !/policy rate/.test(r.name) ? Math.round((r.value - pr) * 100) : null; cell(tr, vp == null ? '—' : BP(vp), 'r mu');
       ['c1', 'c5', 'c21'].forEach((k) => tone(cell(tr, r[k] == null ? '—' : BP(r[k]), 'r'), r[k], true));
-      spark(tr.insertCell(), r.spark); cell(tr, r.date ? dd(r.date) : '—', 'r mu'); cell(tr, r.freq, 'mu');
+      spark(tr.insertCell(), r.spark); cell(tr, r.date ? dd(r.date) + (r.freq === 'weekly' ? ' · w' : '') : '—', 'r mu');
     });
   });
   dash.draw('mm-liq', (el) => {

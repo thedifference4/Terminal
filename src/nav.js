@@ -11,6 +11,7 @@
     'deriv/STRC': ['credit', 'CORP'], 'deriv/FUT': ['mm', 'USMM'], 'deriv/LIKT': ['mm', 'LIQ'], 'eco/ECO': ['eco', 'INFL'],
     'funds/FSRT': ['funds', 'FSCR'], 'funds/FCAT': ['funds', 'FSCR'], 'funds/FDES': ['funds', 'FSCR'], 'funds/BETF': ['fixed', 'WB'],
     'credit/NPL': ['credit', 'LOAN'], 'private/KIRA': ['private', 'TRPM'],
+    'mm/TLC': ['mm', 'BTMM'], 'mm/REAL': ['mm', 'BTMM'], 'mm/CP': ['mm', 'LIQ'],
     'heat/BIST': ['heat', 'HMAP', 'BIST'], 'heat/BISTX': ['heat', 'HMAP', 'BISTX'], 'heat/NDX': ['heat', 'HMAP', 'NDX'], 'heat/USX': ['heat', 'HMAP', 'USX']
   };
   // heat map universe (one technical tab, four universes)
@@ -81,7 +82,7 @@
   // codes of merged functions keep working from the command line
   Object.keys(ALIAS).forEach((k) => { const t = ALIAS[k]; const mv = t[1] && MOVED[t[0] + '/' + t[1]]; if (mv) ALIAS[k] = mv; });
   Object.keys(MOVED).forEach((k) => { const c = k.split('/')[1]; if (!ALIAS[c] || MOVED[ALIAS[c][0] + '/' + ALIAS[c][1]]) ALIAS[c] = MOVED[k]; });
-  ALIAS.BETF = MOVED['funds/BETF']; ALIAS.HMAP = ['heat', 'HMAP']; ALIAS.TOP = ['news', 'TOP'];
+  ALIAS.BETF = MOVED['funds/BETF']; ALIAS.CARRY = ['fx', 'FRD']; ALIAS.HMAP = ['heat', 'HMAP']; ALIAS.TOP = ['news', 'TOP'];
   function go(text) {
     const v = String(text || '').trim().toUpperCase().replace(/\s*<?GO>?$/, '');
     if (!v) return false;
