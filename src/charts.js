@@ -101,7 +101,8 @@
     svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(3).tickSize(-(W - m.l - m.r)).tickFormat(''));
     svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(3).tickFormat(yF).tickSizeOuter(0));
     const every = Math.max(1, Math.ceil(data.length / Math.max(2, Math.floor((W - m.l - m.r) / 60))));
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(x.domain().filter((d, i) => i % every === 0)).tickFormat((d) => xF(new Date(d))).tickSizeOuter(0));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues((() => { const dom = x.domain(), n = dom.length - 1; // always label the latest bar
+      const v = dom.filter((d, i) => i % every === 0 && n - i >= Math.ceil(every * 0.6)); v.push(dom[n]); return v; })()).tickFormat((d) => xF(new Date(d))).tickSizeOuter(0));
     const tip = d3.select(el).append('div').attr('class', 'tt-tip').style('display', 'none');
     svg.append('g').selectAll('rect').data(data).join('rect')
       .attr('x', (d) => x(+d.x)).attr('width', x.bandwidth())
