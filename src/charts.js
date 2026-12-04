@@ -109,7 +109,7 @@
       .style('fill', (d) => o.signColor ? (d.y >= 0 ? '#22d160' : '#ff3b3b') : (o.color || '#3cc8f0'))
       .on('pointerenter', (ev, d) => { tip.selectAll('*').remove(); tip.append('div').attr('class', 'tt-tip-d').text(TT.dt(d.x)); tip.append('div').text(tF(d.y)); const px = x(+d.x); tip.style('display', null).style('top', '20px').style('left', Math.min(px + 10, W - 140) + 'px'); })
       .on('pointerleave', () => tip.style('display', 'none'));
-    if (TT.anim && TT.motion()) svg.selectAll('rect').filter((d) => d && d.x).transition().delay((d, i) => i * 35).duration(600).ease(d3.easeCubicOut).attr('y', (d) => y(Math.max(0, d.y))).attr('height', (d) => Math.abs(y(d.y) - y(0)));
+    if (TT.anim && TT.motion()) svg.selectAll('rect').filter((d) => d && d.x).transition().delay((d, i) => i * Math.min(35, 800 / data.length)).duration(600).ease(d3.easeCubicOut).attr('y', (d) => y(Math.max(0, d.y))).attr('height', (d) => Math.abs(y(d.y) - y(0)));
   };
 
   // Numeric x-axis chart (yield curve). series: [{name,color,dash,dots,width,values:[{x,y}]}]
