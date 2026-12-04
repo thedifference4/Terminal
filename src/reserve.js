@@ -106,12 +106,21 @@
       tone(c(SG(x.d_net, 2), 'r'), x.d_net); COMP.forEach(([k]) => tone(c(SG(x[k], 2), 'r mu'), x[k])); }); });
 
   // ---------- LIKT ----------
-  dash.calc('lq_w', { inputs: ['liq_w'], title: 'lq_w', fn: (r) => byT(A(r).filter((x) => isN(x.APIFON3))).map((x) => ({ date: x.tarih, fund: x.APIFON1_TOP / 1000, absorb: x.APIFON2_TOP / 1000, net: x.APIFON3 / 1000 })) });
+  // the file holds weekly rows (dated by the week's Friday, with YEARWEEK) and, for recent weeks, daily rows: use the daily
+  // rows where they exist so a week is not counted twice and the latest point is the latest business day
+  dash.calc('lq_w', { inputs: ['liq_w'], title: 'lq_w', fn: (r) => {
+    const all = byT(A(r).filter((x) => isN(x.APIFON3))); const daily = all.filter((x) => !x.YEARWEEK);
+    const d0 = daily.length ? Date.parse(daily[0].tarih) - 6 * 864e5 : Infinity;
+    return all.filter((x) => !x.YEARWEEK || Date.parse(x.tarih) < d0).map((x) => ({ date: x.tarih, fund: x.APIFON1_TOP / 1000, absorb: x.APIFON2_TOP / 1000, net: x.APIFON3 / 1000 }));
+  } });
   const LQ = () => rows('lq_w'), LQL = () => { const r = LQ(); return r[r.length - 1]; };
   kv('lq-k-net', () => { const x = LQL(); return x && { text: (x.net > 0 ? 'Açık ' : 'Fazla ') + N(Math.abs(x.net), 0) + ' mr TL', tone: -x.net }; });
   kv('lq-k-net-c', () => { const x = LQL(); return x && { text: (x.net > 0 ? 'LİKİDİTE AÇIĞI · TCMB net fonluyor' : 'LİKİDİTE FAZLASI · TCMB net likidite çekiyor') + ' · ' + dlab(x.date) }; });
-  kv('lq-k-4w', () => { const r = LQ().slice(-4); if (!r.length) return null; const m = d3.mean(r, (x) => x.net); return { text: (m > 0 ? 'Açık ' : 'Fazla ') + N(Math.abs(m), 0) + ' mr TL', tone: -m }; });
-  kv('lq-k-4w-c', () => { const r = LQ().slice(-13); return r.length && { text: '4 haftalık ortalama · 3 ay önce ' + (r[0].net > 0 ? 'açık ' : 'fazla ') + N(Math.abs(r[0].net), 0) + ' mr TL' }; });
+  // by calendar, not by row count: recent weeks are daily rows, older ones weekly
+  const since = (days) => { const r = LQ(); if (!r.length) return []; const t = Date.parse(r[r.length - 1].date) - days * 864e5; return r.filter((x) => Date.parse(x.date) > t); };
+  const at = (days) => { const r = LQ(); if (!r.length) return null; const t = Date.parse(r[r.length - 1].date) - days * 864e5; return r.slice().reverse().find((x) => Date.parse(x.date) <= t) || null; };
+  kv('lq-k-4w', () => { const r = since(28); if (!r.length) return null; const m = d3.mean(r, (x) => x.net); return { text: (m > 0 ? 'Açık ' : 'Fazla ') + N(Math.abs(m), 0) + ' mr TL', tone: -m }; });
+  kv('lq-k-4w-c', () => { const x = at(91); return x && { text: '4 haftalık ortalama · 3 ay önce ' + (x.net > 0 ? 'açık ' : 'fazla ') + N(Math.abs(x.net), 0) + ' mr TL' }; });
   kv('lq-k-fund', () => { const x = LQL(); return x && { text: N(x.fund, 0) + ' / ' + N(x.absorb, 0) }; });
   kv('lq-k-fund-c', () => ({ text: 'TCMB fonlaması / çekilen likidite, mr TL' }));
   const MM = () => byT(rows('mm_daily').filter((x) => isN(x.PPIBSM) || isN(x.PPIGBTL)));
@@ -119,8 +128,9 @@
   kv('lq-k-free-c', () => { const r = MM().filter((x) => isN(x.PPIGBTL)); const x = r[r.length - 1]; return x && { text: 'bankaların serbest mevduatı · gün başı toplam likidite ' + N(x.PPIGBTL / 1e6, 2) + ' trn (' + dlab(x.tarih) + ')' }; });
   dash.draw('lq-net', (el) => { const r = LQ(); if (!r.length) return empty(el, 'Likidite verisi yok (data/liq_w.txt).');
     // the series turns from weekly to daily: average per week so every bar has the same width
-    const wk = new Map(); r.forEach((x) => { const d = D(x.date); if (!d) return; const m = new Date(d); m.setDate(d.getDate() - ((d.getDay() + 6) % 7)); m.setHours(0, 0, 0, 0); const k = +m; const o = wk.get(k) || { s: 0, n: 0 }; o.s += x.net; o.n += 1; wk.set(k, o); });
-    TT.bars(el, [...wk.entries()].sort((p, q) => p[0] - q[0]).map(([k, o]) => ({ x: new Date(k), y: -o.s / o.n })), { label: 'Net market liquidity, bn TRY, weekly average · up = surplus, down = deficit', signColor: true, height: 150, yFmt: (v) => N(v, 0), tipFmt: (v) => (v >= 0 ? 'surplus ' : 'deficit ') + N(Math.abs(v), 0) + ' bn TRY' }); });
+    // weeks Monday–Sunday in UTC (the chart formats dates in UTC); each bar is dated by the week's latest observation
+    const wk = new Map(); r.forEach((x) => { const d = D(x.date); if (!d) return; const k = Math.floor((+d / 864e5 + 3) / 7); const o = wk.get(k) || { s: 0, n: 0, last: d }; o.s += x.net; o.n += 1; if (+d > +o.last) o.last = d; wk.set(k, o); });
+    TT.bars(el, [...wk.entries()].sort((p, q) => p[0] - q[0]).map(([, o]) => ({ x: o.last, y: -o.s / o.n })), { label: 'Net market liquidity, bn TRY, weekly average · up = surplus, down = deficit', signColor: true, height: 150, yFmt: (v) => N(v, 0), tipFmt: (v) => (v >= 0 ? 'surplus ' : 'deficit ') + N(Math.abs(v), 0) + ' bn TRY' }); });
   dash.draw('lq-ops', (el) => { const r = LQ(); if (!r.length) return empty(el, 'Veri yok.');
     TT.chart(el, [{ name: 'CBRT funding (repo + O/N window), bn TRY', color: '#ff6b6b', width: 2, values: r.map((x) => ({ x: D(x.date), y: x.fund })) }, { name: 'Absorbed (deposits + liquidity bills), bn TRY', color: '#2ee66b', width: 2, values: r.map((x) => ({ x: D(x.date), y: x.absorb })) }], { height: 190, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 0) + ' bn TRY' }); });
   dash.draw('lq-mm', (el) => { const r = MM(); if (!r.length) return empty(el, 'Veri yok.');
