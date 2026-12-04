@@ -30,18 +30,18 @@
   dash.calc('mm_tlc', { inputs: ['rates', 'mm_w', 'egri', 'fx_fwd', 'mm_policy'], title: 'mm_tlc', fn: () => {
     const t0 = today(), r = lastRate(), w = lastW(), p = pol(), out = [];
     const pt = (src, label, days, v) => { if (isN(v) && days > 0) out.push({ src, label, days, x: t0 + days * DAY, v }); };
-    if (r) { pt('O/N', 'TLREF', 1, r.tlref); pt('O/N', 'TCMB ortalama fonlama', 1, r.aofm); pt('O/N', 'BIST O/N repo', 1, r.bist_repo); }
-    if (isN(p)) pt('TCMB', '1 hafta repo (politika)', 7, p);
-    if (w) { pt('Mevduat', 'Mevduat ≤1A', 30, w.d1m); pt('Mevduat', 'Mevduat ≤3A', 91, w.d3m); pt('Mevduat', 'Mevduat ≤6A', 182, w.d6m); pt('Mevduat', 'Mevduat ≤1Y', 365, w.d1y); }
-    rows('egri').forEach((b) => pt('Hazine bonosu', b.kod, b.gun, b.ois_esdegeri));
-    rows('fx_fwd').filter((x) => x.pair === 'USDTRY').forEach((x) => pt('VİOP ima', x.code, x.days, x.implied_try_yield));
+    // market rates only: deposit rates are bank funding costs, not points on a risk-free curve (they are in LIQ)
+    if (r) { pt('O/N', 'TLREF', 1, r.tlref); pt('O/N', 'CBRT avg funding', 1, r.aofm); pt('O/N', 'BIST O/N repo', 1, r.bist_repo); }
+    if (isN(p)) pt('CBRT 1W repo', '1W repo (policy)', 7, p);
+    rows('egri').forEach((b) => pt('T-bills', b.kod, b.gun, b.ois_esdegeri));
+    rows('fx_fwd').filter((x) => x.pair === 'USDTRY').forEach((x) => pt('VİOP-implied', x.code, x.days, x.implied_try_yield));
     return out.sort((a, b) => a.days - b.days);
   } });
   dash.draw('tlc-chart', (el) => {
     const r = rows('mm_tlc'); const p = pol();
-    const COL = { 'O/N': '#ffa028', TCMB: '#ffd23c', Mevduat: '#4fc3f7', 'Hazine bonosu': '#2ee66b', 'VİOP ima': '#c792ea' };
-    const S = Object.keys(COL).filter((s) => r.some((x) => x.src === s)).map((s) => ({ name: s, color: COL[s], width: s === 'O/N' || s === 'TCMB' ? 0 : 1.8, dots: true, values: r.filter((x) => x.src === s).map((x) => ({ x: x.x, y: x.v })) }));
-    TT.chart(el, S, { height: 280, yFmt: (v) => '%' + N(v, 0), tipFmt: (v) => '%' + N(v, 2), refs: isN(p) ? [{ y: p, label: 'politika %' + N(p, 2) }] : [], empty: 'Veri yok.' });
+    const COL = { 'O/N': '#ffa028', 'CBRT 1W repo': '#ffd23c', 'T-bills': '#2ee66b', 'VİOP-implied': '#c792ea' };
+    const S = Object.keys(COL).filter((s) => r.some((x) => x.src === s)).map((s) => ({ name: s, color: COL[s], width: s === 'O/N' || s === 'CBRT 1W repo' ? 0 : 1.8, dots: true, values: r.filter((x) => x.src === s).map((x) => ({ x: x.x, y: x.v })) }));
+    TT.chart(el, S, { height: 280, yFmt: (v) => '%' + N(v, 0), tipFmt: (v) => '%' + N(v, 2), refs: isN(p) ? [{ y: p, label: 'policy ' + N(p, 2) + '%' }] : [], empty: 'No data.' });
   });
   dash.draw('tlc-tbl', (tb) => {
     tb.replaceChildren(); const p = pol();
