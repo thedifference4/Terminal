@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-04 13:05 Istanbul
+updated: 2026-12-04 14:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-04	SMRFA	Finansman	TRFSUMF32714 ISIN Kodlu Değişken Faizli Finansman Bonosunun 3.Kupon Ödemesinin Yapılamaması Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706690
+2026-12-04	BRISA	Finansman	TRFBRSA12716 ISIN kodlu finansman bonosunun 2.kupon ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706666
+2026-12-04	BUCIM	Sermaye	Bedelli ve Bedelsiz Sermaye Artırımına İlişkin Rüçhan Hakkı Kullanım Tarihleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706661
 2026-12-04	KATVK	Finansman	TRDKTLM62713 Yurtiçi Kira Sertifikası İhracının 2.Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706639
 2026-12-04	VKING	Sermaye	Tahsisli Sermaye Artırımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1706636
 2026-12-04	HLGYO	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1706633
@@ -65,11 +68,9 @@ date	code	type	summary	source	url
 2026-12-03	BESTE	Yatırım	Bağlı Ortaklık Satın Alımı: Slov Energy Georgia LTD	KAP	https://www.kap.org.tr/tr/Bildirim/1706278
 2026-12-03	BJKAS	Satış	Pay Satış Bilgi Formu SPK Başvurusu Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706275
 2026-12-03	MTRYO	Yönetim	Müfettiş Ataması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706273
-2026-12-03	HLVKS	Finansman	Yurtiçi Kira Sertifikası İhracı Nitelikli Yatırımcıya Satışın Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706264
 2026-12-03	INFO	Özel durum	İrtibat Bürosu Kapanışı	KAP	https://www.kap.org.tr/tr/Bildirim/1706261
 2026-12-03	EKT	Özel durum	Pay Alım Teklifinde Bulunma Zorunluluğundan Muafiyet Tanınması	KAP	https://www.kap.org.tr/tr/Bildirim/1706260
 2026-12-03	ZGYO	Özel durum	Bilgilendirme Politikasının Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706257
-2026-12-03	PSDTC	Finansman	İhraç Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706227
 2026-12-03	HKTM	Yönetim	Yönetim Kurulu Görev Dagılımı (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706219
 2026-12-03	REEDR	Özel durum	E-Ticaret Yapılanması ve Kasım 2026 Faaliyet Verileri	KAP	https://www.kap.org.tr/tr/Bildirim/1706218
 2026-12-03	PA1	Ortak işlemi	Pay Alım Satım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706190
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-01	BRKO	Özel durum	NEVA CAPİTAL ALIMI HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1704885
 2026-12-01	ZOREN	Finansal	Fitch Ratings Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1704884
 2026-12-01	IZMDC	Finansal	Kredi Derecelendirme Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1704878
-2026-12-01	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1704876
 ```
