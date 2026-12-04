@@ -197,7 +197,7 @@ C('teknik_tablo', ['tech'], (tech) => (tech || []).map((r) => {
 // PPK meetings published by TCMB (Para Politikası Metni / takvim)
 const PPK_DATES = ['2026-12-10', '2027-01-21', '2027-03-18', '2027-04-22', '2027-06-10'];
 C('ppk_takvim', ['ois_path', 'makro_ozet'], (op, mk) => {
-  // same bill-richness-adjusted path as the OIS tab (the raw bill forward showed phantom −600 bp cuts)
+  // same bill-richness-adjusted path as the OIS path (MM › PPK) (the raw bill forward showed phantom −600 bp cuts)
   const o = (op || [])[0] || {}, now = o.now, m = (mk || [])[0] || {};
   if (!now) return [];
   const t0 = now.t0;

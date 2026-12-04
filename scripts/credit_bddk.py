@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Credit-quality detail from the BDDK monthly bulletin (makro/bddk/m, sector totals) for CREDIT › NPL:
+"""Credit-quality detail from the BDDK monthly bulletin (makro/bddk/m, sector totals) for CREDIT › LOAN:
 
   data/cr_npl_type.txt    NPL ratio by product (mortgage, auto, general-purpose, cards, SME, installment commercial…),
                           monthly, last 25 months

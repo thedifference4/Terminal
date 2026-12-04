@@ -1,4 +1,4 @@
-// DERIVATIVES › VIDX: VİOP index futures vs cash index (data/viop_idx.txt from scripts/viopidx.py)
+// DERIVATIVES › FMON: VİOP index futures vs cash index (data/viop_idx.txt from scripts/viopidx.py)
 (function () {
   const P = window.TTparse;
   dash.loader('viop_idx', { description: '', fn: (a) => (typeof a.answer === 'string' && !a.answer.trim()) ? [] : P.tsv(a) });

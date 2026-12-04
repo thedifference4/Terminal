@@ -1,4 +1,4 @@
-// FUNDS › FCAT: TEFAS categories side by side (Borsa MCP screen_funds, top funds by 1-year return per category).
+// FUNDS (retired FCAT): TEFAS categories side by side (Borsa MCP screen_funds, top funds by 1-year return per category).
 // Files: fc_hisse, fc_degisken, fc_katilim, fc_sepet, fc_serbest, fc_bes (+ existing fmm, fdebt). Small funds can be hidden.
 (function () {
   const P = window.TTparse;

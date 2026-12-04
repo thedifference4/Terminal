@@ -92,6 +92,9 @@
   const COLS = [['code', 'Code'], ['name', 'Fund'], ['category', 'Category'], ['risk', 'Risk', 'r'], ['r1m', '1M', 'r'], ['r3m', '3M', 'r'], ['r6m', '6M', 'r'], ['ytd', 'YTD', 'r'], ['r1y', '1Y', 'r'], ['r3y', '3Y', 'r'],
     ['size', 'Size TRY', 'r'], ['investors', 'Investors', 'r'], ['eq', 'Equity %', 'r'], ['gold', 'Gold %', 'r'], ['fx', 'FX %', 'r']];
   const TILT = { '': 'any portfolio', eq: 'equity ≥ 50%', gold: 'gold & metals ≥ 50%', fx: 'FX-linked ≥ 50%', cash: 'cash & money market ≥ 50%', gov: 'government debt ≥ 50%' };
+  const PRESETS = [['Largest', { sort: 'size' }], ['Money market · 1M', { cat: 'Para Piyasası Şemsiye Fonu', sort: 'r1m' }], ['Debt · 1M', { cat: 'Borçlanma Araçları Şemsiye Fonu', sort: 'r1m' }],
+    ['Equity · 1Y', { cat: 'Hisse Senedi Şemsiye Fonu', sort: 'r1y' }], ['Precious metals · 1Y', { cat: 'Kıymetli Madenler Şemsiye Fonu', sort: 'r1y' }], ['Participation · 1Y', { cat: 'Katılım Şemsiye Fonu', sort: 'r1y' }],
+    ['Pension · 1Y', { kind: 'EMK', sort: 'r1y' }], ['ETFs · 1Y', { kind: 'BYF', sort: 'r1y' }]];
   function filtered() {
     const D = db(); if (!D) return [];
     const q = S.q.trim().toLocaleUpperCase('tr');
@@ -110,6 +113,11 @@
     const mins = sel([['0', 'any size'], ['1e8', '≥ 100m TRY'], ['1e9', '≥ 1bn TRY'], ['1e10', '≥ 10bn TRY']], String(S.min || 0), (v) => { S.min = +v; render(); });
     const tilt = sel(Object.entries(TILT), S.tilt, (v) => { S.tilt = v; render(); });
     const cnt = document.createElement('span'); cnt.className = 'mu';
+    // presets (replace the old FSRT category-leader tables)
+    const pre = document.createElement('div'); pre.className = 'seg'; pre.style.margin = '0 0 4px';
+    PRESETS.forEach(([t, o]) => { const b = document.createElement('button'); b.textContent = t; const full = Object.assign({ kind: 'YAT', cat: '', sort: 'size' }, o); b.setAttribute('aria-pressed', String(['kind', 'cat', 'sort'].every((k) => S[k] === full[k]) && !S.q && !S.min && !S.tilt));
+      b.onclick = () => { Object.assign(S, { q: '', kind: 'YAT', cat: '', sort: 'size', dir: -1, min: 0, tilt: '' }, o); dash.draw('fu-scr'); }; pre.appendChild(b); });
+    el.append(pre);
     bar.append(inp, kinds, catSel, mins, tilt, cnt);
     const tw = document.createElement('div'); tw.className = 'tw'; tw.style.maxHeight = '70vh';
     el.append(bar, tw);
@@ -147,6 +155,8 @@
       const wsum = a.reduce((s, o) => s + (isN(o.size) && o.al.length ? o.size : 0), 0);
       const mix = (g) => wsum ? a.reduce((s, o) => s + (isN(o.size) && o.al.length ? o.size * (o.grp[g] || 0) : 0), 0) / wsum : null;
       const tr = tb.insertRow(); const c = (t, cl) => { const td = tr.insertCell(); td.textContent = t; if (cl) td.className = cl; return td; };
+      tr.classList.add('mk-go'); tr.title = 'Show these funds in the screener';
+      tr.onclick = () => { Object.assign(S, { q: '', kind, cat, sort: 'r1y', dir: -1, min: 0, tilt: '' }); dash.draw('fu-scr'); const h = document.querySelector('[data-draw="fu-scr"]'); if (h) h.closest('.pn').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
       c(cat.replace(/ Şemsiye Fonu$| Fonu$/, ''), 'cy'); c(kind, 'mu'); c(String(a.length), 'r'); c(tot > 0 ? BN(tot) : '—', 'r');
       ['r1m', 'r3m', 'ytd', 'r1y', 'r3y'].forEach((p) => { const v = med(a.map((o) => o[p])); tone(c(PC(v), 'r'), v); });
       ['Equity', 'Government debt', 'Corporate debt', 'Cash & money market', 'Gold & metals', 'Funds'].forEach((g) => c(N(mix(g), 0), 'r mu'));
