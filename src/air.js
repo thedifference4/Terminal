@@ -39,7 +39,7 @@
   K('hv-k-ac', AC, (v) => N(v / 1000, 0) + ' bin', 'ticari uçak');
   kv('hv-k-ist', () => { const t = find(PX(), 'İstanbul (*)'); return t && { text: mil(t.b[2]) }; });
   kv('hv-k-ist-c', () => { const t = find(PX(), 'İstanbul (*)'); return t && { text: 'İstanbul (IST) · y/y ' + PC(t.p[2]), tone: t.p[2] }; });
-  dash.draw('hv-asof', (el) => { el.textContent = DH() ? label() + ' · yılbaşından bu yana' : ''; });
+  dash.draw('hv-asof', (el) => { el.textContent = DH() ? label() + ' · year to date' : ''; });
 
   // ---------- monthly series (differenced cumulative) ----------
   // returns [{m, a:[iç,dış,top 2025], b:[... 2026]}] for months whose predecessor is present
