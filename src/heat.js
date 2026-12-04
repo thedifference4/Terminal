@@ -77,6 +77,7 @@
           '\nRSI ' + N(x.rsi, 1) + (x.zone ? ' (' + x.zone + ')' : '') + (isN(x.stoch_k) ? ' · Stok %K ' + N(x.stoch_k, 0) : '') + (isN(x.cci) ? ' · CCI ' + N(x.cci, 0) : '') + (isN(x.adx) ? ' · ADX ' + N(x.adx, 0) : '') + (isN(x.mfi) ? ' · MFI ' + N(x.mfi, 0) : '') +
           (isN(x.ichimoku) ? '\nIchimoku: ' + (x.ichimoku > 0 ? 'bulutun üstünde' : x.ichimoku < 0 ? 'bulutun altında' : 'bulutun içinde') + (isN(x.psar) ? ' · SAR ' + N(x.psar) + (x.price > x.psar ? ' (altta, yükseliş)' : ' (üstte, düşüş)') : '') : '') + (x.cross ? '\n' + (x.cross === 'golden' ? 'Golden cross: SMA50 son 10 günde SMA200\'ü yukarı kesti' : 'Death cross: SMA50 son 10 günde SMA200\'ü aşağı kesti') : '') +
           '\n20G ' + PC(x.vs20) + ' · 50G ' + PC(x.vs50) + (isN(x.vs200) ? ' · 200G ' + PC(x.vs200) : '') + (isN(x.turnover) ? '\nCiro ' + N(x.turnover / 1e6, 0) + ' mn ' + (id === 'heat_usx' ? '$' : 'TL') + (isN(x.relvol_adj) ? ' · seansa göre hacim ' + N(x.relvol_adj, 1) + '× ort.' : '') : '') + (isN(x.relvol) ? '\nHacim ' + N(x.relvol, 1) + '× ort. · 52H zirveden ' + PC(x.hi52) + ' · ATR %' + N(x.atrp, 1) : '') + (votes ? '\n' + votes : '');
+        t.title = x.symbol + (x.name ? ' · ' + x.name : '') + ' · ' + LABEL(x.score) + ' ' + N(x.score, 2) + ' · RSI ' + N(x.rsi, 0) + '\nTıkla: hisse kartı';
         const s = document.createElement('b'); s.textContent = x.symbol;
         const v = document.createElement('span'); v.textContent = st.color === 'score' ? (x.full ? LABEL(x.score).replace('Güçlü ', 'G.') : 'RSI ' + N(x.rsi, 0)) : PC(x[st.color]);
         const z = document.createElement('i'); z.textContent = 'RSI ' + N(x.rsi, 0) + (isN(x.chg1d) && st.color === 'score' ? ' · ' + PC(x.chg1d) : '');
@@ -91,7 +92,7 @@
       tb.replaceChildren();
       view().forEach((x) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
         const ud = (td, v) => { td.classList.toggle('up', isN(v) && v > 0); td.classList.toggle('dn', isN(v) && v < 0); return td; };
-        const s = c(x.symbol, 'hi'); s.style.fontWeight = 700; s.title = x.name || ''; c(N(x.price), 'r yl');
+        const s = c(x.symbol, 'hi'); s.style.fontWeight = 700; s.title = (x.name || '') + ' · tıkla: hisse kartı'; c(N(x.price), 'r yl');
         ud(c(PC(x.chg1d), 'r'), x.chg1d); ud(c(PC(x.chg1w), 'r'), x.chg1w); ud(c(PC(x.chg1m), 'r'), x.chg1m);
         const sc = c(isN(x.score) ? (x.score > 0 ? '+' : '') + N(x.score, 2) : '—', 'r'); sc.style.background = COLOR(x.score); sc.style.color = '#fff'; sc.title = LABEL(x.score);
         const rs = c(N(x.rsi, 0), 'r'); if (isN(x.rsi)) rs.classList.add(x.rsi >= 70 ? 'dn' : x.rsi <= 30 ? 'up' : 'x');

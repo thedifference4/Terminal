@@ -229,6 +229,20 @@ ul.soon li::marker { color: var(--am); }
 .fu-bar { display: flex; height: 16px; border: 1px solid var(--ln); margin: 4px 0; } .fu-bar span { display: block; min-width: 2px; }
 .fu-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 6px; color: var(--tx); } .fu-leg i { display: inline-block; width: 9px; height: 9px; margin-right: 4px; vertical-align: -1px; }
 .fu-in a { color: var(--am); }
+.sc-card .fu-in { width: min(1040px, 100%); }
+#heat .ht-tile, #heat tbody td.hi { cursor: pointer; }
+#heat tbody tr > td:first-child { cursor: pointer; }
+.sc-top { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; margin: 8px 0 4px; }
+.sc-px { font-size: 22px; color: var(--yl); font-weight: 700; } .sc-px small { font-size: 11px; color: var(--mu); font-weight: 400; }
+.sc-ch { display: flex; flex-direction: column; } .sc-ch span { color: var(--mu); font-size: 10px; letter-spacing: .05em; } .sc-ch b { font-size: 13px; }
+.sc-gs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 8px 0 2px; } @media (max-width: 700px) { .sc-gs { grid-template-columns: 1fr; } }
+.sc-g { border: 1px solid var(--ln); padding: 6px 8px; background: #0b0b0b; } .sc-gl { color: var(--mu); font-size: 10px; letter-spacing: .05em; text-transform: uppercase; }
+.sc-gb { position: relative; height: 8px; margin: 7px 0 5px; background: linear-gradient(90deg, #c42020, #8a2626 25%, #3a3a3a 45%, #3a3a3a 55%, #16723a 75%, #0f8a3c); }
+.sc-gb span { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; border: 1px solid #fff; box-shadow: 0 0 6px rgba(255,255,255,.5); }
+.sc-gv { font-size: 15px; font-weight: 700; } .sc-gv small { font-size: 10.5px; font-weight: 400; color: var(--mu); margin-left: 4px; }
+.sc-votes { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 6px; } .sc-votes span { border: 1px solid var(--ln); padding: 1px 6px; font-size: 10.5px; background: #0d0d0d; }
+.sc-ps { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; margin: 2px 0 6px; }
+.sc-p { display: grid; grid-template-columns: 74px 1fr 26px; gap: 6px; align-items: center; font-size: 11px; } .sc-p span { color: var(--mu); } .sc-p div { height: 7px; background: #1a1a1a; } .sc-p i { display: block; height: 100%; } .sc-p b { text-align: right; }
 .fu-w { height: 8px; background: var(--am); opacity: .75; }
 .fu-ctl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
 .fu-ctl input, .fu-ctl select { font: inherit; font-size: 11px; background: #111; color: var(--tx); border: 1px solid #333; padding: 2px 5px; } .fu-ctl input { width: 220px; }

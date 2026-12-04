@@ -18,6 +18,7 @@
     ndx: { heat: 'heat_ndx', fa: 'fa_ndx', sec: 'fa_sec_ndx', label: 'Nasdaq-100', cur: '$' },
   };
   const st = { uni: 'bist', color: 'comb', sort: 'comb', filter: '' };
+  window.FAuni = () => st.uni;
   const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
   const meta = (id) => { const t = (window.TT_RAW && window.TT_RAW[id]) || ''; const m = /updated:\s*(.*)/.exec(t); return m ? m[1] : ''; };
   const legacy = (r) => { let s = 0, n = 0; const add = (v) => { s += v; n += 1; }; const px = r.price;
@@ -85,7 +86,7 @@
     if (!data().length) return el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: 'Veri yok (data/' + UNI[st.uni].heat + '.txt, data/' + UNI[st.uni].fa + '.txt).' }));
     if (!r.length) return el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: 'Bu filtreye uyan hisse yok.' }));
     r.forEach((x) => {
-      const t = document.createElement('div'); t.className = 'ht-tile'; t.style.background = COLOR(x[st.color]); t.title = tip(x);
+      const t = document.createElement('div'); t.className = 'ht-tile'; t.style.background = COLOR(x[st.color]); t.title = x.symbol + (x.name ? ' · ' + x.name : '') + ' · birleşik ' + S(x.comb) + '\nTıkla: hisse kartı';
       const b = document.createElement('b'); b.textContent = x.symbol;
       const v = document.createElement('span'); v.textContent = S(x[st.color]);
       const i = document.createElement('i'); i.textContent = 'T ' + S(x.tech) + ' · F ' + S(x.fund);
