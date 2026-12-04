@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-04 14:14 Istanbul
+updated: 2026-12-04 15:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-04	BESLR	Sermaye	Kayıtlı Sermaye Tavanı Artırımı ve Şirket Esas Sözleşme Tadili Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706751
+2026-12-04	HKTM	Yönetim	1.01.2025-31.12.2025 hesap dönemine ait Olağan Genel Kurul Tescil Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706748
+2026-12-04	ZOREN	Finansman	TRSZORN72714 ISIN Kodlu Tahvilin 5. Kupon Dönemine İlişkin Faiz Ödemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706717
+2026-12-04	IEYHO	Yönetim	2025 Yılı Olağan Genel Kurul Toplantısı Yeterli Çoğunluk Sağlanamaması Nedeni ile Ertelendi	KAP	https://www.kap.org.tr/tr/Bildirim/1706715
+2026-12-04	EUREN	Yatırım	Romanya Fabrika Binası Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1706714
+2026-12-04	FIN	Finansman	QNB Bank A.Ş Bono İtfasına İlişkin Kamuoyuna Duyuru (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706710
+2026-12-04	HDFVK	Finansman	Yurt İçi Kira Sertifikası İtfa ve Getiri Ödemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706698
 2026-12-04	EMIRV	Finansman	TRFEMIRA2612 ISIN Kodlu Finansman Bonosunun Kupon Ödemesi ve İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1706697
 2026-12-04	SMRFA	Finansman	TRFSUMF32714 ISIN Kodlu Değişken Faizli Finansman Bonosunun 3.Kupon Ödemesinin Yapılamaması Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706690
 2026-12-04	BRISA	Finansman	TRFBRSA12716 ISIN kodlu finansman bonosunun 2.kupon ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706666
@@ -34,18 +41,15 @@ date	code	type	summary	source	url
 2026-12-04	OBASE	Yeni iş	Bir teknoloji hizmetleri şirketi ile sözleşme imzalanması hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706468
 2026-12-04	OTKAR	Finansman	TRSOTKR62714 ISIN Kodlu Tahvilin 2.Kupon Faiz Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706466
 2026-12-04	TCKRC	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1706448
-2026-12-04	LIDFA	Finansman	TRFLDFKA2614 ISIN Kodlu Bono Kupon ve İtfa Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706447
 2026-12-04	NTHOL	Özel durum	Tespit davası hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706446
 2026-12-04	AZTEK	Geri alım	03.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706445
 2026-12-04	SUNTK	Geri alım	03.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706444
 2026-12-03	SARAE	Yeni iş	Yurt İçinde Yerleşik Bir Müşteri ile Yüksek Gerilim Hattı Çelik Direk Temini Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1706442
 2026-12-03	ULUUN	Geri alım	03.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706441
-2026-12-03	KATVK	Finansman	TRDKTLMA2650 Yurtiçi Kira Sertifikası İhracının İtfa ve Kupon Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706440
 2026-12-03	BORLS	Temettü	Kar Payı Dağıtım İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1706437
 2026-12-03	BORLS	Yönetim	2025 yılı Olağan Genel Kurul Daveti ve Bilgilendirme Dokümanı	KAP	https://www.kap.org.tr/tr/Bildirim/1706436
 2026-12-03	TNZTP	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706435
 2026-12-03	KLYPV	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706434
-2026-12-03	KZGYO	Finansman	İlişkili taraf kredi geri ödemesi hk	KAP	https://www.kap.org.tr/tr/Bildirim/1706414
 2026-12-03	MERKO	Geri alım	Pay Geri Alım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706405
 2026-12-03	EKIM	Geri alım	3 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706404
 2026-12-03	SMRTG	Özel durum	Yönetici Sorumluluk Sigortası Yenileme	KAP	https://www.kap.org.tr/tr/Bildirim/1706403
@@ -143,8 +147,6 @@ date	code	type	summary	source	url
 2026-12-02	TDGYO	Yönetim	2025 yılı Olağan Genel Kurul 2.Toplantı Çağrısı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705289
 2026-12-02	KARTN	Özel durum	Ticari Faaliyetler Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705278
 2026-12-02	MOGAN	Özel durum	GÜRİŞ İnşaat ve Mühendislik A.Ş. Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1705184
-2026-12-02	TRYKI	Yönetim	Olağanüstü Genel Kurul Toplantı Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705179
-2026-12-02	QUICK	Yönetim	Bağımsız Yönetim Kurulu Üyesi Seçimi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705178
 2026-12-02	QUICK	Özel durum	Sürdürülebilirlik Denetim Kuruluşu Seçimi	KAP	https://www.kap.org.tr/tr/Bildirim/1705177
 2026-12-02	PCILT	Yatırım	Genel Yatırımcı Sunumu ve Yatırımcı Webinarı	KAP	https://www.kap.org.tr/tr/Bildirim/1705163
 2026-12-02	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1705068
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-01	BIMAS	Özel durum	Basında Yer Alan Haberlere İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1704896
 2026-12-01	ZGYO	Temettü	Kar Payı Dağıtım İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1704887
 2026-12-01	BRKO	Özel durum	NEVA CAPİTAL ALIMI HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1704885
-2026-12-01	ZOREN	Finansal	Fitch Ratings Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1704884
-2026-12-01	IZMDC	Finansal	Kredi Derecelendirme Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1704878
 ```
