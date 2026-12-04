@@ -1,10 +1,22 @@
 ## metadata
 source: KAP www.kap.org.tr (disclosure/members/byCriteria, BIST şirketleri)
 window: son 7 gün
-updated: 2026-12-04 17:05 Istanbul
+updated: 2026-12-04 18:04 Istanbul
 ## data
 ```tsv
 time	code	company	subject	summary	class	category	period	late	corrective	attach	index
+2026-12-04 18:03	ALBTN	ALBAYRAK HAZIR BETON SANAYİ VE TİCARET A.Ş.	Bağımsız Denetim Kuruluşunun Belirlenmesi	Bağımsız denetim kuruluşu seçiminin genel kurulca onaylanması	Özel durum	ODA	-				1706936
+2026-12-04 18:02	ALBTN	ALBAYRAK HAZIR BETON SANAYİ VE TİCARET A.Ş.	Kar Payı Dağıtım İşlemlerine İlişkin Bildirim	2025 Yılı Kâr Dağıtımı ile ilgili Genel Kurul Kararı	Özel durum	STT	-			1	1706934
+2026-12-04 17:54		MERKEZİ KAYIT KURULUŞU A.Ş.	Merkezi Kayıt Kuruluşu A.Ş. Duyurusu	Gerçekleşmeyen İtfa/Kupon/Getiri Ödemesi	Borsa/kurum	ODA	-				1706928
+2026-12-04 17:53		MERKEZİ KAYIT KURULUŞU A.Ş.	Borçlanma Araçları, Yatırım Fonları ve Varant İtfa/Kupon/Getiri/ Nakdi Uzlaşı Ödeme İşlemleri	Borçlanma Araçları, Yatırım Fonları ve Varant İtfa/Kupon/Getiri/Nakdi Uzlaşı Ödeme İşlemleri	Borsa/kurum	STT	-				1706925
+2026-12-04 17:44	YKR,YKYAT	YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.	İhraç Tavanına İlişkin Bildirim	Borçlanma Aracı İhracına Yönelik Yönetim Kurulu Kararı Hakkında	Özel durum	STT	-				1706903
+2026-12-04 17:40	FONET	FONET BİLGİ TEKNOLOJİLERİ A.Ş.	İhale Süreci / Sonucu	Denizli İl Sağlık Müdürlüğü Tarafından Yapılan İhalenin Sonucu Hakkında.	Özel durum	ODA	-				1706901
+2026-12-04 17:39	ALBTN	ALBAYRAK HAZIR BETON SANAYİ VE TİCARET A.Ş.	Genel Kurul İşlemlerine İlişkin Bildirim	2025 Yılı Olağan Genel Kurul Toplantı Sonucu	Özel durum	STT	-			6	1706900
+2026-12-04 17:39	SMRFA	SÜMER FAKTORİNG A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	TRFSUMFA2614 ISIN Kodlu Değişken Faizli Finansman Bonosunun 2.Kupon Ödemesinin Yapılması, Anapara Ödemesinin Yapılamaması Hakkında	Özel durum	STT	-				1706899
+2026-12-04 17:38		BORSA İSTANBUL A.Ş.	Borçlanma Araçlarının / Kira Sertifikalarının İşlem Görmeye Başlaması	Borçlanma Araçlarının / Kira Sertifikalarının İşlem Görmeye Başlaması	Borsa/kurum	ODA	-				1706898
+2026-12-04 17:30	SMRFA	SÜMER FAKTORİNG A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	TRFSUMF32714 ISIN Kodlu Değişken Faizli Finansman Bonosunun 3.Kupon Ödemesinin Yapılması Hakkında	Özel durum	STT	-				1706892
+2026-12-04 17:16	MRBAS,MRS	MARBAŞ MENKUL DEĞERLER A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	Finansman Bonosu Kupon Faiz Oranı Belirlenmesi Hakkında	Özel durum	STT	-				1706885
+2026-12-04 17:14	YKR,YKYAT	YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	Borçlanma Aracının İtfası	Özel durum	STT	-				1706864
 2026-12-04 17:02		MERKEZİ KAYIT KURULUŞU A.Ş.	Borsada İşlem Gören Tipe Dönüşüm Duyurusu	DÖNÜŞÜM	Borsa/kurum	STT	-				1706852
 2026-12-04 17:02	ALBRK,ALK	ALBARAKA TÜRK KATILIM BANKASI A.Ş.	Şirket Genel Bilgi Formu		Diğer	STT	-				1706851
 2026-12-04 17:00		BORSA İSTANBUL A.Ş.	Hak Kullanımı		Borsa/kurum	STT	-				1706849
@@ -1025,39 +1037,4 @@ time	code	company	subject	summary	class	category	period	late	corrective	attach	i
 2026-11-27 18:17	KOCMT	KOÇ METALURJİ A.Ş.	Özel Durum Açıklaması (Genel)	Konsolide Finansal Raporlamaya Geçiş Hk.	Özel durum	ODA	-				1703397
 2026-11-27 18:17	KRDMA,KRDMB,KRDMD	KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş.	Özel Durum Açıklaması (Genel)	Görevden Ayrılma ve Atama hk.	Özel durum	ODA	-			2	1703396
 2026-11-27 18:17	SELVA	SELVA GIDA SANAYİ A.Ş.	Kredi Derecelendirmesi	JCR-ER Kredi Derecelendirme Notu	Özel durum	ODA	-			1	1703395
-2026-11-27 18:17	GOODY	GOODYEAR LASTİKLERİ T.A.Ş.	Özel Durum Açıklaması (Genel)	Rekabet Kurumu gerekçeli karar	Özel durum	ODA	-				1703394
-2026-11-27 18:16	KCAER	KOCAER ÇELİK SANAYİ VE TİCARET A.Ş.	Şirket Genel Bilgi Formu		Diğer	STT	-				1703393
-2026-11-27 18:16	JCRAV	JCR AVRASYA DERECELENDİRME A.Ş.	Kredi Derecelendirmesi	KREDİ DERECELENDİRME BİLDİRİMİ	Özel durum	ODA	-			1	1703392
-2026-11-27 18:16	JCRAV	JCR AVRASYA DERECELENDİRME A.Ş.	Kredi Derecelendirmesi	KREDİ DERECELENDİRME BİLDİRİMİ	Özel durum	ODA	-			1	1703391
-2026-11-27 18:16	NTHOL	NET HOLDİNG A.Ş.	Kredi Derecelendirmesi	JCR Eurasia Rating Kredi Derecelendirme Raporu Hk.	Özel durum	ODA	-				1703390
-2026-11-27 18:16	KCAER	KOCAER ÇELİK SANAYİ VE TİCARET A.Ş.	Finansal Duran Varlık Edinimi	KCR Yüksek Teknoloji A.Ş.'nin Kuruluşu Hakkında	Özel durum	ODA	-				1703389
-2026-11-27 18:16	JCRAV	JCR AVRASYA DERECELENDİRME A.Ş.	Kredi Derecelendirmesi	KREDİ DERECELENDİRME BİLDİRİMİ	Özel durum	ODA	-			1	1703388
-2026-11-27 18:15	JCRAV	JCR AVRASYA DERECELENDİRME A.Ş.	Kredi Derecelendirmesi	KREDİ DERECELENDİRME BİLDİRİMİ	Özel durum	ODA	-			1	1703387
-2026-11-27 18:15	JCRAV	JCR AVRASYA DERECELENDİRME A.Ş.	Kredi Derecelendirmesi	KREDİ DERECELENDİRME BİLDİRİMİ	Özel durum	ODA	-			1	1703386
-2026-11-27 18:13	BRKVY	BİRİKİM VARLIK YÖNETİM A.Ş.	Şirket Genel Bilgi Formu		Diğer	STT	-				1703385
-2026-11-27 18:13	BRKVY	BİRİKİM VARLIK YÖNETİM A.Ş.	Özel Durum Açıklaması (Genel)	KAYYIM ATANMASI HAKKINDA	Özel durum	ODA	-				1703384
-2026-11-27 18:12	GENIL	GEN İLAÇ VE SAĞLIK ÜRÜNLERİ SANAYİ VE TİCARET A.Ş.	Finansal Duran Varlık Edinimi	Seleda Biyogaz Paylarının Satın Alınması	Özel durum	ODA	-			1	1703383
-2026-11-27 18:12	UNLU	ÜNLÜ YATIRIM HOLDİNG A.Ş.	Payların Geri Alınmasına İlişkin Bildirim	27.11.2026 Tarihli Pay Geri Alım İşlemleri	Özel durum	STT	-				1703382
-2026-11-27 18:11	BNTAS	BANTAŞ BANDIRMA AMBALAJ SANAYİ VE TİCARET A.Ş.	Payların Geri Alınmasına İlişkin Bildirim	Payların Geri Alınmasına İlişkin Bildirim	Özel durum	STT	-				1703381
-2026-11-27 18:10	PIT	PİRAMİT MENKUL KIYMETLER A.Ş.	Likidite Sağlayıcılık Kapsamındaki İşlemler	MEDTR TIBBİ MALZEME SANAYİ VE TİCARET A.Ş. Paylarında Likidite Sağlayıcılık Kapsamında Gerçekleştirilen İşlemler	Diğer	ODA	-			1	1703380
-2026-11-27 18:10	PIT	PİRAMİT MENKUL KIYMETLER A.Ş.	Likidite Sağlayıcılık Kapsamındaki İşlemler	LUXERA GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş. Paylarında Likidite Sağlayıcılık Kapsamında Gerçekleştirilen İşlemler	Diğer	ODA	-				1703379
-2026-11-27 18:07	TABGD	TAB GIDA SANAYİ VE TİCARET A.Ş.	Payların Geri Alınmasına İlişkin Bildirim	Pay Geri Alım İşlemleri	Özel durum	STT	-				1703378
-2026-11-27 18:03	TEBCE	TEB FİNANSMAN A.Ş.	Özel Durum Açıklaması (Genel)	TEB Finansman Anonim Şirketi?nin 27 Kasım 2026 Tarihinde yapılan Olağanüstü Genel Kurul Toplantısı Hk.	Özel durum	ODA	-				1703376
-2026-11-27 18:02	HALKB,THL	TÜRKİYE HALK BANKASI A.Ş.	Şirket Genel Bilgi Formu		Diğer	STT	-				1703375
-2026-11-27 17:50	GLRMK	GÜLERMAK AĞIR SANAYİ İNŞAAT VE TAAHHÜT A.Ş.	Halka Arz Fiyatının Belirlenmesinde Esas Alınan Varsayımlara İlişkin Değerlendirme Raporu	Halka Arz Fiyatının Belirlenmesinde Esas Alınan Varsayımlara İlişkin Değerlendirme Raporu	Diğer	ODA	-			1	1703373
-2026-11-27 17:50	ISMEN,IYM	İŞ YATIRIM MENKUL DEĞERLER A.Ş.	Piyasa Yapıcılığı Kapsamında Gerçekleştirilen İşlemler Bildirimi	Borsa Yatırım Fonu Piyasa Yapıcılığı İşlemleri	Diğer	ODA	-			1	1703372
-2026-11-27 17:49	ISMEN,IYM	İŞ YATIRIM MENKUL DEĞERLER A.Ş.	Piyasa Yapıcılığı Kapsamında Gerçekleştirilen İşlemler Bildirimi	Borsa Yatırım Fonu Piyasa Yapıcılığı İşlemleri	Diğer	ODA	-				1703371
-2026-11-27 17:49	ISMEN,IYM	İŞ YATIRIM MENKUL DEĞERLER A.Ş.	Piyasa Yapıcılığı Kapsamında Gerçekleştirilen İşlemler Bildirimi	Borsa Yatırım Fonu Piyasa Yapıcılığı İşlemleri	Diğer	ODA	-			1	1703370
-2026-11-27 17:43	ISMEN,IYM	İŞ YATIRIM MENKUL DEĞERLER A.Ş.	Yatırım Kuruluşu Varant - Sertifika - Senetlerine İlişkin Bildirim	İş Yatırım Sertifika ve Varant Alım Satım İşlemleri	Özel durum	ODA	-			1	1703368
-2026-11-27 17:42		KAMUYU AYDINLATMA PLATFORMU	Pay Alım Satım Bildirimi	Pay Alım Satım Bildirimi	Borsa/kurum	ODA	-			1	1703366
-2026-11-27 17:40		MERKEZİ KAYIT KURULUŞU A.Ş.	Borçlanma Araçları, Yatırım Fonları ve Varant İtfa/Kupon/Getiri/ Nakdi Uzlaşı Ödeme İşlemleri	Borçlanma Araçları, Yatırım Fonları ve Varant İtfa/Kupon/Getiri/ Nakdi Uzlaşı Ödeme İşlemleri	Borsa/kurum	STT	-				1703364
-2026-11-27 17:35		BORSA İSTANBUL A.Ş.	Borçlanma Araçlarının / Kira Sertifikalarının İşlem Görmeye Başlaması	Borçlanma Araçlarının / Kira Sertifikalarının İşlem Görmeye Başlaması	Borsa/kurum	ODA	-				1703362
-2026-11-27 17:33	TUCLK	TUĞÇELİK ALÜMİNYUM VE METAL MAMÜLLERİ SANAYİ VE TİCARET A.Ş.	Özel Durum Açıklaması (Genel)	Konkordato-Geçici Süre Alınması	Özel durum	ODA	-				1703361
-2026-11-27 17:31	VAKVK	VAKIF VARLIK KİRALAMA A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faizsiz)	TRDVVRK32710 Dağıtım Listesi KAP Duyurusu Hk.	Özel durum	STT	-			1	1703360
-2026-11-27 17:23		MERKEZİ KAYIT KURULUŞU A.Ş.	Borsada İşlem Gören Tipe Dönüşüm Duyurusu	DÖNÜŞÜM	Borsa/kurum	STT	-				1703359
-2026-11-27 17:14	KAYSE	KAYSERİ ŞEKER FABRİKASI A.Ş.	Şirket Genel Bilgi Formu		Diğer	STT	-				1703356
-2026-11-27 17:14	KAYSE	KAYSERİ ŞEKER FABRİKASI A.Ş.	Özel Durum Açıklaması (Genel)	Bağlı Ortaklığımızın Sermaye Artırımının Tescili	Özel durum	ODA	-				1703355
-2026-11-27 17:06		MERKEZİ KAYIT KURULUŞU A.Ş.	Pay Mali Hak Kullanım İşlemi - Nakit Ödeme	Hak Kullanım İşlemleri	Borsa/kurum	STT	-				1703354
-2026-11-27 17:06	HUZFA	HUZUR FAKTORİNG A.Ş.	Özel Durum Açıklaması (Genel)	İstanbul İkitelli Şube Kapanış Hakkında	Özel durum	ODA	-			1	1703353
-2026-11-27 17:03	VAKVK	VAKIF VARLIK KİRALAMA A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faizsiz)	TRDVVRKK2616 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının İtfa ve Kupon Ödemesi	Özel durum	STT	-			1	1703351
 ```

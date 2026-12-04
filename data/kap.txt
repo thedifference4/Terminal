@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-04 17:06 Istanbul
+updated: 2026-12-04 18:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-04	ALBTN	Yönetim	Bağımsız denetim kuruluşu seçiminin genel kurulca onaylanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706936
+2026-12-04	ALBTN	Temettü	2025 Yılı Kâr Dağıtımı ile ilgili Genel Kurul Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1706934
+2026-12-04	FONET	Yeni iş	Denizli İl Sağlık Müdürlüğü Tarafından Yapılan İhalenin Sonucu Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1706901
+2026-12-04	SMRFA	Finansman	TRFSUMFA2614 ISIN Kodlu Değişken Faizli Finansman Bonosunun 2.Kupon Ödemesinin Yapılması, Anapara Ödemesinin Yapılamaması Hakkında (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706899
+2026-12-04	MRBAS	Finansman	Finansman Bonosu Kupon Faiz Oranı Belirlenmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706885
+2026-12-04	YKR	Finansman	Borçlanma Aracının İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1706864
 2026-12-04	BIENY	Finansman	TRSBNYPK2718 ısın Kodlu Tahvilin 1. Kupon Ödemesinin Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1706842
 2026-12-04	BLKOM	Finansman	TRFBLKMA2617 ISIN Kodlu Kodlu Tahvilin 2. Kupon ve İtfa Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706838
 2026-12-04	KPEKS	Yeni iş	İhale Sonucu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706826
@@ -26,9 +32,6 @@ date	code	type	summary	source	url
 2026-12-04	IEYHO	Yönetim	2025 Yılı Olağan Genel Kurul Toplantısı Yeterli Çoğunluk Sağlanamaması Nedeni ile Ertelendi	KAP	https://www.kap.org.tr/tr/Bildirim/1706715
 2026-12-04	EUREN	Yatırım	Romanya Fabrika Binası Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1706714
 2026-12-04	FIN	Finansman	QNB Bank A.Ş Bono İtfasına İlişkin Kamuoyuna Duyuru (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706710
-2026-12-04	HDFVK	Finansman	Yurt İçi Kira Sertifikası İtfa ve Getiri Ödemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706698
-2026-12-04	EMIRV	Finansman	TRFEMIRA2612 ISIN Kodlu Finansman Bonosunun Kupon Ödemesi ve İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1706697
-2026-12-04	SMRFA	Finansman	TRFSUMF32714 ISIN Kodlu Değişken Faizli Finansman Bonosunun 3.Kupon Ödemesinin Yapılamaması Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706690
 2026-12-04	BUCIM	Sermaye	Bedelli ve Bedelsiz Sermaye Artırımına İlişkin Rüçhan Hakkı Kullanım Tarihleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706661
 2026-12-04	VKING	Sermaye	Tahsisli Sermaye Artırımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1706636
 2026-12-04	HLGYO	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1706633
@@ -143,7 +146,6 @@ date	code	type	summary	source	url
 2026-12-02	A1CAP	Özel durum	Organizasyonel Yapılanma Kapsamında Çalışan Sayısındaki Değişim	KAP	https://www.kap.org.tr/tr/Bildirim/1705591
 2026-12-02	KPEKS	Yatırım	Özbekistan Üretim Tesisi Yatırımı Kapsamında Ek Arazi Kira Hakkı İhalesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705589
 2026-12-02	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705563
-2026-12-02	TUCLK	Yönetim	Yönetim Kurulu Görev Dağılımı Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705518
 2026-12-02	TUCLK	Temettü	2.Olağan Genel Kurul Kar Dağıtım Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1705490
 2026-12-02	ALBRK	Sermaye	Esas Sözleşme Değişikliğine İlişkin BDDK ve SPK Başvuruları Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705421
 2026-12-02	BETAE	Özel durum	İstanbul Şubesi Açılışı	KAP	https://www.kap.org.tr/tr/Bildirim/1705393
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-02	VAKFN	Finansal	Kredi Derecelendirme Notu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1704989
 2026-12-02	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1704982
 2026-12-02	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1704923
-2026-12-02	TAE	Finansal	Finansal Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1704905
-2026-12-01	KZBGY	Satış	Marmaris Sinpaş Kızılbük Thermal Wellness Resort Projemize Ait Güncel Satış Bilgisi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704903
 ```
