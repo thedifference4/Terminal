@@ -60,8 +60,27 @@
   L('bills', md(null));
   L('pka', md({ TP_PKAUO_S01_D_U: 'tufe_ys', TP_PKAUO_S01_E_U: 'tufe_12a', TP_PKAUO_S04_C_U: 'ppk_ilk', TP_PKAUO_S04_H_U: 'ppk_ys', TP_PKAUO_S04_D_U: 'ppk_12a', TP_PKAUO_S05_C_U: 'usd_12a' }));
   L('reserves', md({ TP_AB_TOPLAM: 'toplam', TP_AB_C1: 'altin', TP_AB_C2: 'doviz' }));
-  ['fx', 'usd', 'gold_hist', 'xu100_hist', 'xu100_daily', 'tech', 'gainers', 'losers', 'crypto', 'bist_quotes', 'bist_hist', 'us_quotes', 'inflation', 'cal_this', 'cal_next', 'cal_global'].forEach((id) => L(id, tsv));
+  ['fx', 'usd', 'gold_hist', 'xu100_hist', 'xu100_daily', 'tech', 'gainers', 'losers', 'crypto', 'bist_quotes', 'bist_hist', 'us_quotes', 'cal_this', 'cal_next', 'cal_global'].forEach((id) => L(id, tsv));
   L('bist', kv);
+  // CPI y/y: data/inflation.txt is a static snapshot, so months after it are computed from the EVDS CPI index
+  // (data/eco_cpi.txt, TP.TUKFIY2025.GENEL, refreshed every weekday) — same figures as TÜİK's headline rate
+  L('inflation', (a) => {
+    const out = tsv(a); const rows = Array.isArray(out) ? out : out.rows;
+    const raw = (window.TTraw && window.TTraw('eco_cpi')) || '';
+    const lines = raw.split('\n'); const h = lines.find((l) => /^\|\s*Tarih/.test(l));
+    if (!h) return out;
+    const col = h.split('|').map((x) => x.trim()).indexOf('TP_TUKFIY2025_GENEL'); if (col < 0) return out;
+    const idx = {}; lines.forEach((l) => { const c = l.split('|').map((x) => x.trim()); if (/^\d{4}-\d{2}$/.test(c[1] || '') && c[col] !== '' && !isNaN(+c[col])) idx[c[1]] = +c[col]; });
+    const have = new Set(rows.map((r) => String(r.date).slice(0, 7)));
+    const back = (ym, n) => { const d = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1 - n, 1)); return d.toISOString().slice(0, 7); };
+    Object.keys(idx).sort().forEach((ym) => {
+      if (have.has(ym) || !idx[back(ym, 12)]) return;
+      const r = { date: ym + '-01', rate: Math.round((idx[ym] / idx[back(ym, 12)] - 1) * 10000) / 100 };
+      if (idx[back(ym, 1)]) r.change = Math.round((idx[ym] / idx[back(ym, 1)] - 1) * 10000) / 100;
+      rows.push(r);
+    });
+    return out;
+  });
 })();
 
 // ---- Calculations ----

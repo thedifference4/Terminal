@@ -722,7 +722,7 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 04-12-2026\n\n| Tarih | TP_BISTTLRE
       <div><div class="l">O/N CORRIDOR</div><div class="v" data-draw="mm-k-cor">—</div><div class="c" data-draw="mm-k-cor-c">borrowing – lending, %</div></div>
       <div><div class="l">TLREF O/N</div><div class="v" data-draw="k-tlref">—</div><div class="c"><span data-draw="k-chg">—</span> bp</div></div>
       <div><div class="l">CBRT AWFC</div><div class="v" data-draw="k-aofm">—</div><div class="c">avg funding cost</div></div>
-      <div><div class="l">INTERBANK O/N</div><div class="v" data-draw="mm-k-ib">—</div><div class="c" data-draw="mm-k-ib-c">—</div></div>
+      <div><div class="l">O/N DEPOSIT AUCTION</div><div class="v" data-draw="mm-k-ib">—</div><div class="c" data-draw="mm-k-ib-c">—</div></div>
       <div><div class="l">FREE RESERVES</div><div class="v" data-draw="mm-k-free">—</div><div class="c" data-draw="mm-k-free-c">—</div></div>
       <div><div class="l">O/N WINDOW FUNDING</div><div class="v" data-draw="mm-k-win">—</div><div class="c" data-draw="mm-k-win-c">CBRT lending at the corridor top, TRY</div></div>
     </div>
@@ -764,7 +764,7 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 04-12-2026\n\n| Tarih | TP_BISTTLRE
 <div class="pn"><h2><span class="n">USMM 1</span>US policy path priced by futures<span class="s">Fed funds (1M) and SOFR (3M) futures</span></h2><div class="bd"><div class="tt-chart" style="min-height:250px" data-draw="wirp-chart" aria-label="US policy path"></div><div class="tw" style="margin-top:6px;max-height:260px;overflow:auto"><table class="tb sticky"><thead><tr><th>Contract</th><th>Type</th><th>Month</th><th class="r">Price</th><th class="r">Implied</th><th class="r">vs policy bp</th><th class="r">vs front bp</th><th class="r">25bp moves</th></tr></thead><tbody data-draw="wirp-table"></tbody></table></div><p class="note">CME 30-day Fed funds and 3-month SOFR futures; implied rate = 100 − price. The policy-rate reference is the BIS monthly series, so a decision after its last month is not reflected there; compare the front contract instead.</p></div></div>
 <div class="pn"><h2><span class="n">USMM 2</span>US cash &amp; T-bill funds<span class="s">trailing distribution yield · price vs 52-week high</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Ticker</th><th>Exposure</th><th class="r">Price</th><th class="r">Yield</th><th class="r">vs 52W high</th></tr></thead><tbody data-draw="mm-us"></tbody></table></div><p class="note">Money-market and T-bill ETFs used as proxies for US cash rates; commercial paper and repo rates themselves are not in the connected sources.</p></div></div>
 </div>
-<div style="margin-top:4px"><div class="pn"><h2><span class="n">USMM 3</span>Global short rates<span class="s">policy rate vs 3M / 1Y / 2Y government yields</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Market</th><th class="r">Policy</th><th class="r">3M</th><th class="r">1Y</th><th class="r">2Y</th><th class="r">2Y − policy bp</th></tr></thead><tbody data-draw="mm-global"></tbody></table></div><p class="note">Policy rates: BIS monthly (EVDS); yields: CNBC benchmark quotes, Bundesbank / Bank of Canada / RBA / Bank of England where CNBC has none. A positive 2Y − policy spread means the market prices hikes (or a term premium), negative means cuts.</p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">USMM 3</span>Global short rates<span class="s">policy rate vs 3M / 1Y / 2Y government yields</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Market</th><th class="r">Policy</th><th class="r">3M</th><th class="r">1Y</th><th class="r">2Y</th><th class="r">2Y − policy bp</th></tr></thead><tbody data-draw="mm-global"></tbody></table></div><p class="note">Policy rates: BIS monthly (EVDS); yields: CNBC benchmark quotes, Bundesbank / Bank of Canada / RBA / Bank of England where CNBC has none; grey values marked * are a weekly snapshot (hover for the date). Türkiye 3M comes from CBRT T-bill prices (simple yield at 91 days). CNBC quotes 2Y yields on a semi-annual bond-equivalent basis; Fixed Income › GOVT uses the Turkish annual-compounding convention, so its 2Y reads about 4 points higher for the same bonds. A positive 2Y − policy spread means the market prices hikes (or a term premium), negative means cuts.</p></div></div></div>
 </div>
 <div class="fsub" data-fn="TLC" hidden>
 <div class="g w2" style="margin-top:4px"><div class="pn"><h2><span class="n">TLC 1</span>TRY short-end yield curve<span class="s">all sources in one chart · x: maturity date</span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="tlc-chart" aria-label="TL kısa vade getiri eğrisi"></div><details class="nt"><summary>Method &amp; sources</summary><p class="note">O/N: TLREF, TCMB ortalama fonlama maliyeti, BIST gecelik repo. Mevduat: yeni açılan TL mevduat faizleri (haftalık). Hazine bonosu: TCMB gösterge fiyatlarından gecelik eşdeğer faiz. VİOP ima: dolar/TL vadeli kontratlarından faiz paritesiyle çıkan TL getirisi. Kaynaklar aynı eğrinin farklı parçalarını farklı risk ve likidite primleriyle fiyatlar; aradaki farklar fonlama koşulları hakkında bilgi verir.</p></details></div></div>
@@ -1481,8 +1481,27 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 04-12-2026\n\n| Tarih | TP_BISTTLRE
   L('bills', md(null));
   L('pka', md({ TP_PKAUO_S01_D_U: 'tufe_ys', TP_PKAUO_S01_E_U: 'tufe_12a', TP_PKAUO_S04_C_U: 'ppk_ilk', TP_PKAUO_S04_H_U: 'ppk_ys', TP_PKAUO_S04_D_U: 'ppk_12a', TP_PKAUO_S05_C_U: 'usd_12a' }));
   L('reserves', md({ TP_AB_TOPLAM: 'toplam', TP_AB_C1: 'altin', TP_AB_C2: 'doviz' }));
-  ['fx', 'usd', 'gold_hist', 'xu100_hist', 'xu100_daily', 'tech', 'gainers', 'losers', 'crypto', 'bist_quotes', 'bist_hist', 'us_quotes', 'inflation', 'cal_this', 'cal_next', 'cal_global'].forEach((id) => L(id, tsv));
+  ['fx', 'usd', 'gold_hist', 'xu100_hist', 'xu100_daily', 'tech', 'gainers', 'losers', 'crypto', 'bist_quotes', 'bist_hist', 'us_quotes', 'cal_this', 'cal_next', 'cal_global'].forEach((id) => L(id, tsv));
   L('bist', kv);
+  // CPI y/y: data/inflation.txt is a static snapshot, so months after it are computed from the EVDS CPI index
+  // (data/eco_cpi.txt, TP.TUKFIY2025.GENEL, refreshed every weekday) — same figures as TÜİK's headline rate
+  L('inflation', (a) => {
+    const out = tsv(a); const rows = Array.isArray(out) ? out : out.rows;
+    const raw = (window.TTraw && window.TTraw('eco_cpi')) || '';
+    const lines = raw.split('\n'); const h = lines.find((l) => /^\|\s*Tarih/.test(l));
+    if (!h) return out;
+    const col = h.split('|').map((x) => x.trim()).indexOf('TP_TUKFIY2025_GENEL'); if (col < 0) return out;
+    const idx = {}; lines.forEach((l) => { const c = l.split('|').map((x) => x.trim()); if (/^\d{4}-\d{2}$/.test(c[1] || '') && c[col] !== '' && !isNaN(+c[col])) idx[c[1]] = +c[col]; });
+    const have = new Set(rows.map((r) => String(r.date).slice(0, 7)));
+    const back = (ym, n) => { const d = new Date(Date.UTC(+ym.slice(0, 4), +ym.slice(5, 7) - 1 - n, 1)); return d.toISOString().slice(0, 7); };
+    Object.keys(idx).sort().forEach((ym) => {
+      if (have.has(ym) || !idx[back(ym, 12)]) return;
+      const r = { date: ym + '-01', rate: Math.round((idx[ym] / idx[back(ym, 12)] - 1) * 10000) / 100 };
+      if (idx[back(ym, 1)]) r.change = Math.round((idx[ym] / idx[back(ym, 1)] - 1) * 10000) / 100;
+      rows.push(r);
+    });
+    return out;
+  });
 })();
 
 // ---- Calculations ----
@@ -3138,7 +3157,7 @@ window.FI = (function () {
     add('CBRT', 'Avg funding cost (AWFC)', ser(rr, 'aofm'));
     add('Market', 'BIST-TLREF', ser(rr, 'tlref'), 'O/N reference rate');
     add('Market', 'BIST O/N repo, wtd avg', ser(rr, 'repo'));
-    add('Market', 'Interbank O/N (CBRT market), wtd avg', ser(d, 'ib'));
+    add('Market', 'CBRT interbank market O/N, wtd avg (trades at CBRT quotes)', ser(d, 'ib'));
     (egri || []).slice(0, 1).concat((egri || []).slice(-1)).forEach((b, i) => out.push({ grp: 'T-bills', name: 'T-bill ' + b.kod.replace('TRB', '').slice(0, 6).replace(/(\d\d)(\d\d)(\d\d)/, '$1.$2.$3') + ' (' + b.gun + 'd), simple', value: b.ois_esdegeri, date: b.tarih, c1: null, c5: null, c21: null, note: 'CBRT indicative price', freq: 'daily', spark: [] }));
     add('Bank funding', 'TRY deposits ≤1M (new business)', ser(w, 'd1m'), null, 'w');
     add('Bank funding', 'TRY deposits ≤3M', ser(w, 'd3m'), null, 'w');
@@ -3163,13 +3182,20 @@ window.FI = (function () {
     return (u || []).filter((r) => D[r.symbol]).map((r) => ({ symbol: r.symbol, desc: D[r.symbol][0], grp: D[r.symbol][1], px: r.current_price, dy: r.dividend_yield, lo: r.week_52_low, hi: r.week_52_high, aum_vol: r.avg_volume })).sort((a, b) => ['T-bill', 'FRN', 'Ultra-short'].indexOf(a.grp) - ['T-bill', 'FRN', 'Ultra-short'].indexOf(b.grp));
   } });
 
-  dash.calc('mm_global', { inputs: ['wgb', 'fi_policy'], title: 'mm_global', fn: (w, pol) => {
+  dash.calc('mm_global', { inputs: ['wgb', 'fi_policy', 'egri'], title: 'mm_global', fn: (w, pol, bills) => {
+    // Türkiye 3M: CBRT T-bill prices (simple yield, interpolated at 91 days) instead of a weekly snapshot
+    const tr3m = (() => { const b = (bills || []).filter((x) => isN(x.gun) && isN(x.ois_esdegeri)).sort((x, y) => x.gun - y.gun); if (!b.length) return null;
+      const hi = b.find((x) => x.gun >= 91), lo = b.slice().reverse().find((x) => x.gun <= 91);
+      if (lo && hi && hi.gun !== lo.gun) return lo.ois_esdegeri + (hi.ois_esdegeri - lo.ois_esdegeri) * (91 - lo.gun) / (hi.gun - lo.gun);
+      return (hi || lo).ois_esdegeri; })();
     const P2 = { 'United States': 'USA', 'United Kingdom': 'GBR', 'Turkey': 'TUR', 'Germany': 'XM', 'Japan': 'JPN', 'Australia': 'AUS', 'Canada': 'CAN', 'Brazil': 'BRA', 'Mexico': 'MEX', 'South Africa': 'ZAF', 'India': 'IND', 'South Korea': 'KOR', 'Poland': 'POL', 'Hungary': 'HUN', 'Czech Republic': 'CZE', 'Indonesia': 'IDN', 'China': 'CHN' };
     return Object.keys(P2).map((c) => {
-      const g = (t) => { const r = (w || []).find((x) => x.country === c && x.tenor === t); return r && isN(r.yield) ? r.yield : null; };
+      const snap = {};
+      const g = (t) => { const r = (w || []).find((x) => x.country === c && x.tenor === t); if (!r || !isN(r.yield)) return null; if (r.src === 'snapshot') snap[t] = r.date; return r.yield; };
       const p = (pol || []).find((x) => x.code === P2[c]);
-      const y3 = g('3M'), y1 = g('1Y'), y2 = g('2Y');
-      return { country: c === 'Turkey' ? 'Türkiye' : c === 'Germany' ? 'Euro area (Germany)' : c, policy: p ? p.rate : null, as_of: p ? p.as_of : null, y3m: y3, y1y: y1, y2y: y2, s2_pol: y2 != null && p ? Math.round((y2 - p.rate) * 100) : null };
+      let y3 = g('3M'); const y1 = g('1Y'), y2 = g('2Y');
+      if (c === 'Turkey' && tr3m != null) { y3 = Math.round(tr3m * 1000) / 1000; delete snap['3M']; }
+      return { country: c === 'Turkey' ? 'Türkiye' : c === 'Germany' ? 'Euro area (Germany)' : c, policy: p ? p.rate : null, as_of: p ? p.as_of : null, y3m: y3, y1y: y1, y2y: y2, s2_pol: y2 != null && p ? Math.round((y2 - p.rate) * 100) : null, snap };
     }).filter((r) => r.y2y != null || r.y3m != null);
   } });
 })();
@@ -3192,8 +3218,8 @@ window.FI = (function () {
   kv('mm-k-pol', () => { const p = pol(); return p && { text: N(p.policy, 2) + '%' }; });
   kv('mm-k-pol-c', () => { const p = pol(); return p && { text: p.last_date ? 'last move ' + BP(p.last_bp) + ' bp · ' + dd(p.last_date) : 'unchanged in window', tone: p.last_bp, inv: true }; });
   kv('mm-k-cor', () => { const p = pol(); return p && { text: N(p.lo, 2) + ' – ' + N(p.hi, 2) }; });
-  kv('mm-k-ib', () => { const r = lastOf('ib'); return r && { text: N(r.ib, 2) + '%' }; });
-  kv('mm-k-ib-c', () => { const r = lastOf('ib'), p = pol(); return r && p && { text: BP(Math.round((r.ib - p.policy) * 100)) + ' bp vs policy' }; });
+  kv('mm-k-ib', () => { const r = lastOf('ondep'); return r && { text: N(r.ondep, 2) + '%' }; });
+  kv('mm-k-ib-c', () => { const r = lastOf('ondep'), p = pol(); return r && p && { text: BP(Math.round((r.ondep - p.policy) * 100)) + ' bp vs policy · CBRT absorbing rate' }; });
   kv('mm-k-free', () => { const r = lastOf('free'); return r && { text: N(r.free / 1000, 2) + ' tn' }; });
   kv('mm-k-free-c', () => { const r = lastOf('free'); return r && { text: 'banks’ free reserves · ' + dd(r.date) }; });
   // CBRT funding = 1W repo auctions (policy rate) + O/N lending window (corridor top). Total = APIFON1_TOP; when the window dominates, the effective rate is the corridor top, not the 1W repo quote.
@@ -3255,7 +3281,7 @@ window.FI = (function () {
     const p = pol(); const w = rows('mm_w').filter((r) => typeof r.d1m === 'number'); const L = w[w.length - 1]; const d = rows('mm_d'); const li = lastOf('ib');
     const rr = rows('ozet')[0] || {};
     if (!p || !L) return;
-    [['TLREF − policy', rr.tlref], ['AWFC − policy', rr.aofm], ['Interbank O/N − policy', li && li.ib], ['Deposits ≤1M − policy', L.d1m], ['Deposits ≤3M − policy', L.d3m], ['Commercial loans − policy', L.loan], ['Commercial loans − deposits ≤3M', L.loan != null && L.d3m != null ? p.policy + (L.loan - L.d3m) : null]].forEach(([n, v]) => {
+    [['TLREF − policy', rr.tlref], ['AWFC − policy', rr.aofm], ['O/N deposit auction − policy', lastOf('ondep') && lastOf('ondep').ondep], ['Deposits ≤1M − policy', L.d1m], ['Deposits ≤3M − policy', L.d3m], ['Commercial loans − policy', L.loan], ['Commercial loans − deposits ≤3M', L.loan != null && L.d3m != null ? p.policy + (L.loan - L.d3m) : null]].forEach(([n, v]) => {
       if (v == null) return; const bp = Math.round((v - p.policy) * 100);
       const tr = tb.insertRow(); cell(tr, n, 'hi'); tone(cell(tr, BP(bp) + ' bp', 'r'), bp);
       const td = tr.insertCell(); const W = 120; const x = d3.scaleLinear().domain([-500, 1500]).range([0, W]).clamp(true);
@@ -3276,7 +3302,7 @@ window.FI = (function () {
     tb.replaceChildren();
     rows('mm_global').forEach((r) => {
       const tr = tb.insertRow(); cell(tr, r.country, r.country === 'Türkiye' ? 'yl' : 'hi'); const pc = cell(tr, r.policy == null ? '—' : N(r.policy, 2) + '%', 'r'); { const a = awfc(); if (r.country === 'Türkiye' && a != null && r.policy != null && a - r.policy >= 1) { pc.textContent = N(r.policy, 2) + '% (eff. ' + N(a, 2) + '%)'; pc.title = 'Quoted 1W repo rate; effective funding cost (AWFC) is higher because CBRT funds at the O/N lending window'; } }
-      cell(tr, r.y3m == null ? '—' : N(r.y3m, 3) + '%', 'r'); cell(tr, r.y1y == null ? '—' : N(r.y1y, 3) + '%', 'r'); cell(tr, r.y2y == null ? '—' : N(r.y2y, 3) + '%', 'r');
+      [['y3m', '3M'], ['y1y', '1Y'], ['y2y', '2Y']].forEach(([k, t]) => { const sd = r.snap && r.snap[t]; const td = cell(tr, r[k] == null ? '—' : N(r[k], 3) + '%' + (sd ? '*' : ''), sd ? 'r mu' : 'r'); if (sd) td.title = 'Weekly snapshot, ' + sd + ' (no daily quote in the connected sources)'; });
       tone(cell(tr, BP(r.s2_pol), 'r'), r.s2_pol);
     });
   });
