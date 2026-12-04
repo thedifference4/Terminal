@@ -107,7 +107,7 @@
     svg.append('g').selectAll('rect').data(data).join('rect')
       .attr('x', (d) => x(+d.x)).attr('width', x.bandwidth())
       .attr('y', (d) => TT.anim && TT.motion() ? y(0) : y(Math.max(0, d.y))).attr('height', (d) => TT.anim && TT.motion() ? 0 : Math.abs(y(d.y) - y(0)))
-      .style('fill', (d) => o.signColor ? (d.y >= 0 ? '#22d160' : '#ff3b3b') : (o.color || '#3cc8f0'))
+      .style('fill', (d) => o.signColor ? ((d.y >= 0) !== !!o.signInvert ? '#22d160' : '#ff3b3b') : (o.color || '#3cc8f0'))
       .on('pointerenter', (ev, d) => { tip.selectAll('*').remove(); tip.append('div').attr('class', 'tt-tip-d').text(TT.dt(d.x)); tip.append('div').text(tF(d.y)); const px = x(+d.x); tip.style('display', null).style('top', '20px').style('left', Math.min(px + 10, W - 140) + 'px'); })
       .on('pointerleave', () => tip.style('display', 'none'));
     if (TT.anim && TT.motion()) svg.selectAll('rect').filter((d) => d && d.x).transition().delay((d, i) => i * Math.min(35, 800 / data.length)).duration(600).ease(d3.easeCubicOut).attr('y', (d) => y(Math.max(0, d.y))).attr('height', (d) => Math.abs(y(d.y) - y(0)));

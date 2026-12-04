@@ -1262,7 +1262,7 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 04-12-2026\n\n| Tarih | TP_BISTTLRE
     svg.append('g').selectAll('rect').data(data).join('rect')
       .attr('x', (d) => x(+d.x)).attr('width', x.bandwidth())
       .attr('y', (d) => TT.anim && TT.motion() ? y(0) : y(Math.max(0, d.y))).attr('height', (d) => TT.anim && TT.motion() ? 0 : Math.abs(y(d.y) - y(0)))
-      .style('fill', (d) => o.signColor ? (d.y >= 0 ? '#22d160' : '#ff3b3b') : (o.color || '#3cc8f0'))
+      .style('fill', (d) => o.signColor ? ((d.y >= 0) !== !!o.signInvert ? '#22d160' : '#ff3b3b') : (o.color || '#3cc8f0'))
       .on('pointerenter', (ev, d) => { tip.selectAll('*').remove(); tip.append('div').attr('class', 'tt-tip-d').text(TT.dt(d.x)); tip.append('div').text(tF(d.y)); const px = x(+d.x); tip.style('display', null).style('top', '20px').style('left', Math.min(px + 10, W - 140) + 'px'); })
       .on('pointerleave', () => tip.style('display', 'none'));
     if (TT.anim && TT.motion()) svg.selectAll('rect').filter((d) => d && d.x).transition().delay((d, i) => i * Math.min(35, 800 / data.length)).duration(600).ease(d3.easeCubicOut).attr('y', (d) => y(Math.max(0, d.y))).attr('height', (d) => Math.abs(y(d.y) - y(0)));
@@ -7274,7 +7274,7 @@ window.FI = (function () {
     // the series turns from weekly to daily: average per week so every bar has the same width
     // weeks Monday–Sunday in UTC (the chart formats dates in UTC); each bar is dated by the week's latest observation
     const wk = new Map(); r.forEach((x) => { const d = D(x.date); if (!d) return; const k = Math.floor((+d / 864e5 + 3) / 7); const o = wk.get(k) || { s: 0, n: 0, last: d }; o.s += x.net; o.n += 1; if (+d > +o.last) o.last = d; wk.set(k, o); });
-    TT.bars(el, [...wk.entries()].sort((p, q) => p[0] - q[0]).map(([, o]) => ({ x: o.last, y: -o.s / o.n })), { label: 'Net market liquidity, bn TRY, weekly average · up = surplus, down = deficit', signColor: true, height: 150, yFmt: (v) => N(v, 0), tipFmt: (v) => (v >= 0 ? 'surplus ' : 'deficit ') + N(Math.abs(v), 0) + ' bn TRY' }); });
+    TT.bars(el, [...wk.entries()].sort((p, q) => p[0] - q[0]).map(([, o]) => ({ x: o.last, y: o.s / o.n })), { label: 'Net market liquidity, bn TRY, weekly average · up = deficit (CBRT funds), down = surplus', signColor: true, signInvert: true, height: 150, yFmt: (v) => N(v, 0), tipFmt: (v) => (v >= 0 ? 'deficit ' : 'surplus ') + N(Math.abs(v), 0) + ' bn TRY' }); });
   dash.draw('lq-ops', (el) => { const r = LQ(); if (!r.length) return empty(el, 'Veri yok.');
     TT.chart(el, [{ name: 'CBRT funding (repo + O/N window), bn TRY', color: '#ff6b6b', width: 2, values: r.map((x) => ({ x: D(x.date), y: x.fund })) }, { name: 'Absorbed (deposits + liquidity bills), bn TRY', color: '#2ee66b', width: 2, values: r.map((x) => ({ x: D(x.date), y: x.absorb })) }], { height: 190, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 0) + ' bn TRY' }); });
   dash.draw('lq-mm', (el) => { const r = MM(); if (!r.length) return empty(el, 'Veri yok.');
