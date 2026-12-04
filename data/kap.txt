@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-04 16:42 Istanbul
+updated: 2026-12-04 17:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-04	BIENY	Finansman	TRSBNYPK2718 ısın Kodlu Tahvilin 1. Kupon Ödemesinin Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1706842
+2026-12-04	BLKOM	Finansman	TRFBLKMA2617 ISIN Kodlu Kodlu Tahvilin 2. Kupon ve İtfa Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706838
 2026-12-04	KPEKS	Yeni iş	İhale Sonucu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706826
 2026-12-04	GGBVK	Finansman	TRDGLVKA2613 Kira sertifikasının 150.000.000,00 TL kısmının geri alınması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706816
 2026-12-04	ISFAK	Finansman	TRFISFAA2614 ISIN Kodlu Finansman Bonosu Kupon Oranı Açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1706809
@@ -27,9 +29,7 @@ date	code	type	summary	source	url
 2026-12-04	HDFVK	Finansman	Yurt İçi Kira Sertifikası İtfa ve Getiri Ödemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706698
 2026-12-04	EMIRV	Finansman	TRFEMIRA2612 ISIN Kodlu Finansman Bonosunun Kupon Ödemesi ve İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1706697
 2026-12-04	SMRFA	Finansman	TRFSUMF32714 ISIN Kodlu Değişken Faizli Finansman Bonosunun 3.Kupon Ödemesinin Yapılamaması Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706690
-2026-12-04	BRISA	Finansman	TRFBRSA12716 ISIN kodlu finansman bonosunun 2.kupon ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706666
 2026-12-04	BUCIM	Sermaye	Bedelli ve Bedelsiz Sermaye Artırımına İlişkin Rüçhan Hakkı Kullanım Tarihleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706661
-2026-12-04	KATVK	Finansman	TRDKTLM62713 Yurtiçi Kira Sertifikası İhracının 2.Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706639
 2026-12-04	VKING	Sermaye	Tahsisli Sermaye Artırımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1706636
 2026-12-04	HLGYO	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1706633
 2026-12-04	MILKS	Geri alım	TRDGLVKA2613 Kira sertifikasının 150.000.000,00 TL kısmının geri alınması Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1706592
