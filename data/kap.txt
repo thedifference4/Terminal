@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-04 09:05 Istanbul
+updated: 2026-12-04 10:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-04	MEYSU	Geri alım	03.12.2026 Tarihli Pay Alım İşlemleri hk	KAP	https://www.kap.org.tr/tr/Bildirim/1706471
+2026-12-04	AFB	Finansman	Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706470
+2026-12-04	MIATK	Özel durum	Tripy Mobility ile CalmCar Arasında Münhasırlık (Exclusivity) Sözleşmesi İmzalanması Hak.	KAP	https://www.kap.org.tr/tr/Bildirim/1706469
+2026-12-04	OBASE	Yeni iş	Bir teknoloji hizmetleri şirketi ile sözleşme imzalanması hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706468
+2026-12-04	OTKAR	Finansman	TRSOTKR62714 ISIN Kodlu Tahvilin 2.Kupon Faiz Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706466
 2026-12-04	TCKRC	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1706448
 2026-12-04	LIDFA	Finansman	TRFLDFKA2614 ISIN Kodlu Bono Kupon ve İtfa Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706447
 2026-12-04	NTHOL	Özel durum	Tespit davası hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706446
@@ -32,7 +37,6 @@ date	code	type	summary	source	url
 2026-12-03	GUBRF	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1706303
 2026-12-03	MIATK	Yönetim	Yönetim Kurulu Görev Değişiklikleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706302
 2026-12-03	BOBET	Geri alım	03.12.2026 Tarihli Pay Geri Alım işlemleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706301
-2026-12-03	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1706298
 2026-12-03	TTKOM	Finansman	Eurobond İşlemleri Hakkında Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1706295
 2026-12-03	VESTL	Satış	Türkiye'nin Otomobili Girişim Grubu Sanayi ve Ticaret AŞ paylarının satışının tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1706294
 2026-12-03	IMASM	Yeni iş	Yeni Siparişin Alınması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706292
@@ -63,9 +67,7 @@ date	code	type	summary	source	url
 2026-12-03	EMIRV	Finansman	TRFEMIRA2612 ISIN Kodlu Finansman Bonosunun 2. Kupon Oranına İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1706148
 2026-12-03	SAHAR	Finansal	TMKŞ Fair Finansman İkinci Varlık Finansmanı Fonu İhraç Kredi Derecelendirme Not Güncellemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706131
 2026-12-03	HUNER	Özel durum	Yurt Dışı Güneş Enerjisi ve Batarya Projelerimizin Finansmanına İlişkin Gelişmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1706126
-2026-12-03	LIDFA	Finansman	TRFLDFKA2614 ISIN Kodlu Bono Kupon Oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1706115
 2026-12-03	ONRYT	Yatırım	Yatırımlar İle İlgili Gelişmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1706113
-2026-12-03	AFB	Finansman	Sermaye piyasası aracı türünde düzeltme yapılması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706063
 2026-12-03	ALBTN	Yönetim	Genel Kurul Bilgilendirme Dokümanı Güncellemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706062
 2026-12-03	BUCIM	Sermaye	Şirketimiz Bedelli ve Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706008
 2026-12-03	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705962
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-01	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1704818
 2026-12-01	ARCLK	Satış	Arçelik Hitachi Home Appliances B.V. Payının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1704817
 2026-12-01	HTTBT	Yeni iş	CEIBA Intercontinental?ın Hitit Bilgisayar Hizmetleri A.Ş.?nin yazılım çözümlerini kullanmaya başlaması	KAP	https://www.kap.org.tr/tr/Bildirim/1704815
-2026-12-01	SUMAS	Yatırım	Edremit Fabrikası Ana Dağıtım Panoları Modernizasyon Yatırımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1704814
-2026-12-01	BORLS	Özel durum	Borlease Otomotiv A.Ş 30.09.2026 TTK 376 Bilançosu	KAP	https://www.kap.org.tr/tr/Bildirim/1704792
 ```
