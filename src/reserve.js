@@ -130,7 +130,7 @@
     // the series turns from weekly to daily: average per week so every bar has the same width
     // weeks Monday–Sunday in UTC (the chart formats dates in UTC); each bar is dated by the week's latest observation
     const wk = new Map(); r.forEach((x) => { const d = D(x.date); if (!d) return; const k = Math.floor((+d / 864e5 + 3) / 7); const o = wk.get(k) || { s: 0, n: 0, last: d }; o.s += x.net; o.n += 1; if (+d > +o.last) o.last = d; wk.set(k, o); });
-    TT.bars(el, [...wk.entries()].sort((p, q) => p[0] - q[0]).map(([, o]) => ({ x: o.last, y: -o.s / o.n })), { label: 'Net market liquidity, bn TRY, weekly average · up = surplus, down = deficit', signColor: true, height: 150, yFmt: (v) => N(v, 0), tipFmt: (v) => (v >= 0 ? 'surplus ' : 'deficit ') + N(Math.abs(v), 0) + ' bn TRY' }); });
+    TT.bars(el, [...wk.entries()].sort((p, q) => p[0] - q[0]).map(([, o]) => ({ x: o.last, y: o.s / o.n })), { label: 'Net market liquidity, bn TRY, weekly average · up = deficit (CBRT funds), down = surplus', signColor: true, signInvert: true, height: 150, yFmt: (v) => N(v, 0), tipFmt: (v) => (v >= 0 ? 'deficit ' : 'surplus ') + N(Math.abs(v), 0) + ' bn TRY' }); });
   dash.draw('lq-ops', (el) => { const r = LQ(); if (!r.length) return empty(el, 'Veri yok.');
     TT.chart(el, [{ name: 'CBRT funding (repo + O/N window), bn TRY', color: '#ff6b6b', width: 2, values: r.map((x) => ({ x: D(x.date), y: x.fund })) }, { name: 'Absorbed (deposits + liquidity bills), bn TRY', color: '#2ee66b', width: 2, values: r.map((x) => ({ x: D(x.date), y: x.absorb })) }], { height: 190, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 0) + ' bn TRY' }); });
   dash.draw('lq-mm', (el) => { const r = MM(); if (!r.length) return empty(el, 'Veri yok.');
