@@ -73,6 +73,7 @@ def main():
 <script>{read('src/funds.js')}</script>
 <script>{read('src/fundcat.js')}</script>
 <script>{read('src/fundx.js')}</script>
+<script>{read('src/fundhold.js')}</script>
 <script>{read('src/eqeco.js')}</script>
 <script>{read('src/dercr.js')}</script>
 <script>{read('src/ois.js')}</script>

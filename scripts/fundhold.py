@@ -291,15 +291,23 @@ def universe():
 
 
 def top_holdings(store, tefas, known):
+    """Direct equity positions only (class Hisse), netted per fund (long − short / lent)."""
     agg = {}
     for code, f in store.items():
+        per = {}
         for cls, c, isin, name, w, val in f.get('rows') or []:
-            if known.get(c) != 'stock' or not w or w <= 0:
+            if cls != 'Hisse' or known.get(c) != 'stock' or w is None:
+                continue
+            a = per.setdefault(c, [0.0, 0.0])
+            a[0] += w
+            a[1] += val or 0
+        for c, (w, v) in per.items():
+            if w <= 0:
                 continue
             a = agg.setdefault(c, {'value': 0.0, 'funds': 0, 'holders': []})
-            a['value'] += val or 0
+            a['value'] += v
             a['funds'] += 1
-            a['holders'].append((w, code))
+            a['holders'].append((round(w, 2), code))
     lines = ['## metadata', 'source: KAP Portföy Dağılım Raporları (scripts/fundhold.py)', 'value: TRY, son raporlara göre; holders: en yüksek ağırlıkla tutan 5 fon (kod:ağırlık %)',
              f'updated: {dt.datetime.now(TZ):%Y-%m-%d %H:%M} Istanbul', '## data', '```tsv', 'symbol\tvalue\tfunds\tholders']
     for c, a in sorted(agg.items(), key=lambda kv: -kv[1]['value']):

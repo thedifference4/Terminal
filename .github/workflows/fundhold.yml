@@ -24,6 +24,9 @@ jobs:
       - run: pip install --quiet requests pdfplumber
       - name: Fund portfolios
         run: python3 scripts/fundhold.py
+      - name: Remove the temporary probe branch
+        continue-on-error: true
+        run: git push origin --delete probe || true
       - name: Build page
         run: python3 build.py
       - name: Commit and push
