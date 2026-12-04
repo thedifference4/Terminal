@@ -1,4 +1,4 @@
-// Economics › TCMB · BDDK · TBB: the makro/ site (copied from efeust96-star/tl-terminal) in a frame, loaded the first time its sub-tab is shown.
+// Economics › TCMB · BDDK · TBB · TÜİK: the makro/ site (copied from efeust96-star/tl-terminal) in a frame, loaded the first time its sub-tab is shown.
 (function () {
   const init = () => {
     const eco = document.getElementById('eco'); if (!eco) return;

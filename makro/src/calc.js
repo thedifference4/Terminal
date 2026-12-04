@@ -4,7 +4,7 @@
 (function () {
   const F = window.F45, B = window.BDDK; if (!F || !B) return;
   const { store, ld, N, SG, ML, QL, MY, QY, LN, ln, C, PAL, isN, msg, hidden, PD } = F;
-  const SRC = { tbb: 'TBB', bddk: 'BDDK', tcmb: 'TCMB-EVDS' }, PFX = { tbb: 't:', bddk: 'b:', tcmb: 'e:' };
+  const SRC = { tbb: 'TBB', bddk: 'BDDK', tcmb: 'TCMB-EVDS', tuik: 'TÜİK' }, PFX = { tbb: 't:', bddk: 'b:', tcmb: 'e:', tuik: 'k:' };
   const LET = ['A', 'B', 'C', 'D'];
   // ---------- expression engine ----------
   // values are arrays aligned on ctx.d (dates); scalars are numbers
@@ -130,7 +130,7 @@
   }
   function fileLabel(src, f) {
     if (src === 'tbb' && f.p.startsWith('m/')) { const id = f.p.split('/').pop().replace('.json', ''); return (id[0] === 'g' ? '◆ ' : '') + (f.group || id); }
-    if (src === 'tbb' || src === 'tcmb') return f.title || f.p;
+    if (src === 'tbb' || src === 'tcmb' || src === 'tuik') return f.title || f.p;
     return f.group || f.p.split('/').pop();
   }
   let el0Cat = null;
@@ -138,6 +138,7 @@
     if (el.__files[src]) return Promise.resolve();
     return B.idx(src).then((ix) => {
       let fs = ix.files.slice();
+      if (src === 'tuik') fs.sort((a, b) => a.cat.localeCompare(b.cat, 'tr') || a.title.localeCompare(b.title, 'tr'));
       if (src === 'tcmb') { el0Cat = ix.cat; fs.sort((a, b) => a.cat.localeCompare(b.cat) || a.title.localeCompare(b.title, 'tr')); }
       if (src === 'tbb') fs.sort((a, b) => { const ga = a.p.includes('/g') ? 0 : 1, gb = b.p.includes('/g') ? 0 : 1; return a.p.split('/').slice(0, -1).join('/').localeCompare(b.p.split('/').slice(0, -1).join('/')) || ga - gb || String(a.group || a.title).localeCompare(String(b.group || b.title), 'tr'); });
       el.__files[src] = fs;
@@ -225,7 +226,7 @@
       if (el.__ready) return run(el);
       el.__ready = true; const srcs = Array.from(new Set(LET.map((L) => el.__st.s[L].src || 'tbb')));
       msg(el.__ui.ch, 'Loading the file lists…');
-      Promise.all(srcs.concat(['tbb', 'bddk', 'tcmb']).map((s) => ensureIdx(el, s))).then(() => {
+      Promise.all(srcs.concat(['tbb', 'bddk', 'tcmb', 'tuik']).map((s) => ensureIdx(el, s).catch(() => null))).then(() => {
         el.__ui.slotUI = LET.map((L) => { el.__st.s[L] = Object.assign({ on: false, src: 'tbb', dir: '', p: '', i: 0, k: null }, el.__st.s[L]); return slotUI(el, L); });
         el.__ui.slots.replaceChildren(...el.__ui.slotUI.map((u) => u.row));
         el.__ui.slotUI.forEach((u) => u.refresh()); run(el);
@@ -241,7 +242,7 @@
       const g = PFX[q.src || 'tbb'] + q.p.replace(/\.json$/, '');
       return ld(g).then(() => { const j = store[g]; const re = new RegExp(q.item || '.', 'i'); let i = j.items.findIndex((x) => re.test(B.fold(x.n))); if (i < 0) i = 0; const k = q.col == null ? j.cols.length - 1 : Math.max(0, j.cols.findIndex((c) => B.fold(c) === B.fold(q.col))); Object.assign(st.s[L], { on: true, src: q.src || 'tbb', dir: q.p.split('/').slice(0, -1).join('/'), p: q.p, i, k }); }).catch(() => { st.s[L].on = false; });
     });
-    Promise.all(jobs.concat(['tbb', 'bddk', 'tcmb'].map((s) => ensureIdx(el, s)))).then(() => {
+    Promise.all(jobs.concat(['tbb', 'bddk', 'tcmb', 'tuik'].map((s) => ensureIdx(el, s).catch(() => null)))).then(() => {
       if (el.__ui.inputs) el.__ui.inputs.forEach((x, i) => { x.value = st.f[i] || ''; });
       if (el.__ui.slotUI) el.__ui.slotUI.forEach((u) => u.refresh());
       run(el); el.scrollIntoView({ behavior: 'smooth', block: 'start' });

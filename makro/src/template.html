@@ -270,7 +270,8 @@ button, input, select, textarea { font-family: inherit; }
     <button role="tab" data-sec="evds"><span class="k">E</span>TCMB · EVDS</button>
     <button role="tab" data-sec="bddk"><span class="k">B</span>BDDK</button>
     <button role="tab" data-sec="tbb"><span class="k">T</span>TBB</button>
-    <span class="sechint">0 home · E / B / T sections · 1–9 pages · [ ] screens · / command</span>
+    <button role="tab" data-sec="tuik"><span class="k">U</span>TÜİK · HMB</button>
+    <span class="sechint">0 home · E / B / T / U sections · 1–9 pages · [ ] screens · / command</span>
   </nav>
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="tcmb"><span class="k">1</span>LİKİDİTE VE REZERV</button>
@@ -290,6 +291,13 @@ button, input, select, textarea { font-family: inherit; }
     <button role="tab" data-tab="tl" hidden><span class="k">2</span>İLLER VE BÖLGELER</button>
     <button role="tab" data-tab="tr" hidden><span class="k">3</span>RİSK MERKEZİ</button>
     <button role="tab" data-tab="tx" hidden><span class="k">4</span>SERİ HESAPLAMA</button>
+    <button role="tab" data-tab="ue" hidden><span class="k">1</span>ENFLASYON</button>
+    <button role="tab" data-tab="ua" hidden><span class="k">2</span>ÜRETİM · CİRO · İNŞAAT</button>
+    <button role="tab" data-tab="ul" hidden><span class="k">3</span>İŞGÜCÜ</button>
+    <button role="tab" data-tab="ut" hidden><span class="k">4</span>DIŞ TİCARET · GÜVEN</button>
+    <button role="tab" data-tab="ui" hidden><span class="k">5</span>İLLER · BÖLGELER</button>
+    <button role="tab" data-tab="uk" hidden><span class="k">6</span>KAMU MALİYESİ (HMB)</button>
+    <button role="tab" data-tab="ub" hidden><span class="k">7</span>VERİ TARAYICISI</button>
   </nav>
   <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: CBLQ, CBBS, CBRS, ANB, MKT, WVZ, MBS, CLI, FIS, DEBT, LAB, GDP, GDPA, PRV, BOP, TRD, FDI, EXD, TOU, IIP, RES, MNY, WKLY, SEC, NBFI, RATE, RRQ, FINA, CARD, FXP, KKO, HOUS, BS09, BS25, ACT, PRDV   ( / to focus · 1–5 pages · [ ] functions )" aria-label="Command line"></div>
 
@@ -299,6 +307,7 @@ button, input, select, textarea { font-family: inherit; }
 <div class="hs"><h2 data-go="evds"><span class="k">E</span>TCMB · EVDS<span class="s">Central Bank data: liquidity, reserves, macro, external, money, real sector</span></h2><div data-home="evds"></div></div>
 <div class="hs"><h2 data-go="bddk"><span class="k">B</span>BDDK<span class="s">Banking regulator bulletins: monthly, weekly, daily, provinces, non-banks, cards</span></h2><div data-home="bddk"></div></div>
 <div class="hs"><h2 data-go="tbb"><span class="k">T</span>TBB<span class="s">Banks Association: every bank’s statements, provinces, Risk Merkezi, series calculator</span></h2><div data-home="tbb"></div></div>
+<div class="hs"><h2 data-go="tuik"><span class="k">U</span>TÜİK · HMB<span class="s">Statistics institute and Treasury: prices, production, jobs, trade, provinces, public finance, every SDMX table</span></h2><div data-home="tuik"></div></div>
 </div>
 <div class="home-g" style="margin-top:4px">
 <div class="hs"><h2>GÜNLÜK HABERLER<span class="s">daily news</span></h2><div class="soon"><b>Coming next.</b> A daily feed of market and economy headlines will appear here.</div></div>
@@ -355,7 +364,7 @@ button, input, select, textarea { font-family: inherit; }
 <div class="fsub" data-fn="CBRS" hidden>
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">CBRS 1</span>Gross reserves: gold and FX<span class="s">weekly, $ bn · line: net reserves</span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="cb-rs-stack" aria-label="Gross reserves"></div></div></div>
-<div class="pn"><h2><span class="n">CBRS 2</span>Gross, net and net excluding swaps<span class="s">weekly, $ bn</span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="cb-rs-net" aria-label="Net reserves"></div><p class="note">Net reserves follow the CBRT’s own definition, the figure quoted in the press: net international reserves (item 2A of the stand-by balance sheet) = gross FX reserves − banks’ FX and gold deposits − IMF/SDR allocation − other FX liabilities. The programme balance sheet appears a week after the analytical one, so the latest week is an estimate: last week’s figure plus the week’s change in the analytical measure. The dashed green line is the stricter analytical-balance-sheet measure (foreign assets − all FX liabilities), which also nets the Treasury’s and other public FX deposits. Weekly figures use Friday’s balance sheet and Friday’s USD/TRY. “Excl. CBRT market swaps” subtracts the net swap stock with market counterparties (buy-direction − sell-direction, TL and gold swaps). The red dots go further: month-end net reserves plus the IRFCL net short position in FX forwards and swaps (item 2.2), which also covers swap lines with other central banks. This is the strictest measure.</p></div></div>
+<div class="pn"><h2><span class="n">CBRS 2</span>Gross, net and net excluding swaps<span class="s">weekly, $ bn</span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="cb-rs-net" aria-label="Net reserves"></div><p class="note">Net reserves follow the CBRT’s own definition, the figure quoted in the press: net international reserves (item 2A of the stand-by balance sheet) = gross FX reserves − banks’ FX and gold deposits − IMF/SDR allocation − other FX liabilities. The programme balance sheet appears a week after the analytical one, so the latest week is an estimate: last week’s figure plus the week’s change in the analytical measure. The dashed green line is the stricter analytical-balance-sheet measure (foreign assets − all FX liabilities), which also nets the Treasury’s and other public FX deposits. Weekly figures use Friday’s balance sheet and Friday’s USD/TRY. “Excl. swaps” (solid pink), the figure quoted in the press, subtracts the net swap stock with market counterparties (buy-direction − sell-direction, TL and gold swaps, weekly) and the CBRT’s swap lines with other central banks. Those lines are not in the weekly statistics: they are the month-end IRFCL net short position in FX forwards and swaps (item 2.2) minus the buy-direction market stock that month-end, and the latest month is held until the next IRFCL. The dashed pink line removes market swaps only. The red dots are month-end net reserves plus the IRFCL item 2.2 as published.</p></div></div>
 </div>
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">CBRS 3</span>Weekly change in net reserves<span class="s">$ bn</span></h2><div class="bd"><div class="tt-chart" style="min-height:170px" data-draw="cb-rs-chg" aria-label="Net reserve change"></div></div></div>
@@ -367,7 +376,7 @@ button, input, select, textarea { font-family: inherit; }
 </div>
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">CBRS 7</span>Daily change in the net FX position<span class="s">last 30 business days, $ bn · excl. swaps · gold price effect removed <a class="src" href="#" data-open="abanlbil:">abanlbil</a><a class="src" href="#" data-open="swaptektarf:">swaptektarf</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="c-r-day" aria-label="Daily change in the net FX position"></div><p class="note">Built from the daily analytical balance sheet: (foreign assets − FX liabilities) at the day’s USD/TRY, minus the change in the value of the CBRT’s own gold (own gold × change in the dollar gold price; the balance sheet values gold during the day, so the price used is the average of that day’s and the previous day’s Borsa İstanbul close), minus any increase in the CBRT’s market swaps (FX borrowed through swaps is not the CBRT’s own). A large negative bar is FX sold to the market. Balance-sheet entries carry the value date, so a sale done on one day usually shows on the next business day (T+1). Moves in EUR/USD are not removed.</p></div></div></div>
 <div class="g w2" style="margin-top:4px">
-<div class="pn"><h2><span class="n">CBRS 8</span>Net FX position excluding all swaps<span class="s">daily, $ bn</span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="c-r-lvl" aria-label="Net FX position excluding swaps"></div><p class="note">Net international reserves (CBRT definition, carried daily with the analytical balance sheet) − the CBRT’s net market swap stock − its other FX swaps and forwards (IRFCL item 2.2, latest month-end). Close to the “swap-excluded net reserves” quoted in the market; the result differs from analysts’ figures by their own assumptions for swap lines with other central banks.</p></div></div>
+<div class="pn"><h2><span class="n">CBRS 8</span>Net FX position excluding all swaps<span class="s">daily, $ bn</span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="c-r-lvl" aria-label="Net FX position excluding swaps"></div><p class="note">Net international reserves (CBRT definition, carried daily with the analytical balance sheet) − the CBRT’s net market swap stock − its swap lines with other central banks (IRFCL item 2.2 at the latest month-end minus the buy-direction market swaps in it). The same measure as the solid pink line in CBRS 2 and the “swap-excluded net reserves” quoted in the press, carried daily.</p></div></div>
 <div class="pn"><h2><span class="n">CBRS 9</span>Daily breakdown<span class="s">last 15 business days</span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb"><thead><tr><th>Date</th><th class="r">USD/TRY</th><th class="r">Δ net FA</th><th class="r">Gold price</th><th class="r">Δ swaps</th><th class="r">Δ excl. gold</th><th class="r">Level</th></tr></thead><tbody data-draw="c-r-dtb"></tbody></table></div></div></div>
 </div>
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">CARRY</span>Carry trade monitor<span class="s">foreigners’ TL positions: derivatives, bonds, repo · weekly</span></h2><div class="bd"><div data-draw="c-c-story"></div><p class="note" style="margin:4px 0 0">Method after <i>Monetary Reflections, “Carry trade tartışmasına son”</i>. The headline carry figure is banks’ off-balance-sheet FX position (BDDK weekly bulletin, table “Yabancı Para Pozisyonu”) in dollars: when a foreign investor buys TL forward through a swap, the domestic bank ends up long FX off the balance sheet. That headline also contains banks’ swaps and forwards with the CBRT, which are not foreign carry, so the <b>adjusted</b> series removes them: adjusted = headline − CBRT buy-direction swap stock + CBRT sell-direction swap stock − CBRT TL-settled FX forward sales. Cash carry comes from the CBRT’s weekly securities statistics: non-residents’ government bonds (outright), reverse repo and private-sector bonds held in Türkiye. Equities are shown for reference only.</p></div></div></div>
@@ -1636,27 +1645,32 @@ button, input, select, textarea { font-family: inherit; }
     </div>
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>Banking by province<span class="s">written from the latest year</span></h2><div class="bd"><div data-draw="l-story"></div><p class="note" data-draw="tl-asof"></p></div></div></div>
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How to read this page<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0"><b>TBB’s regional statistics</b> give, for every province and the statistical regions, year-end deposits by type (savings, commercial, public, banks, FX, gold), loans (general and specialised: agriculture, housing, tradesmen, shipping, tourism) and the size of the network (staff, ATMs, POS and merchants). They start in 1988, so they show the long shifts in where Türkiye banks. Amounts in million TL.</p></div></div></div>
-<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="LMAP" aria-selected="true"><b>LMAP</b>Sıralama</button><button data-fn="LIL" aria-selected="false"><b>LIL</b>İl detayı</button><button data-fn="LREG" aria-selected="false"><b>LREG</b>Bölgeler</button><button data-fn="LTAB" aria-selected="false"><b>LTAB</b>Tüm veriler</button></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">VIEW</span>Totals or per person · nominal or real<span class="s">per person: TÜİK province populations (ADNKS); real: December CPI</span></h2><div class="bd"><div data-draw="l-pc"></div></div></div></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="LMAP" aria-selected="true"><b>LMAP</b>Sıralama</button><button data-fn="LIL" aria-selected="false"><b>LIL</b>İl detayı</button><button data-fn="LREG" aria-selected="false"><b>LREG</b>Bölgeler</button><button data-fn="LTRD" aria-selected="false"><b>LTRD</b>Yıllara göre</button><button data-fn="LTAB" aria-selected="false"><b>LTAB</b>Tüm veriler</button></div>
 <div class="fsub" data-fn="LMAP">
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">LMAP 1</span>Rank the provinces<span class="s">any measure, any year </span></h2><div class="bd"><div data-draw="l-rank"></div><p class="note">Click a province to open it.</p></div></div></div>
-<div style="margin-top:4px"><div class="pn"><h2><span class="n">LMAP 2</span>Every province<span class="s">latest year </span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb hm"><thead><tr><th>Province</th><th class="r">Deposits</th><th class="r">Share</th><th class="r">y/y</th><th class="r">Savings</th><th class="r">FX dep.</th><th class="r">Loans</th><th class="r">Staff</th><th class="r">Loans / dep.</th><th class="r">ATMs</th><th class="r">POS</th></tr></thead><tbody data-draw="l-tbl"></tbody></table></div></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">LMAP 2</span>Every province<span class="s">latest year </span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb hm"><thead><tr><th>Province</th><th class="r">Population</th><th class="r">Deposits</th><th class="r">Share</th><th class="r">y/y</th><th class="r">Savings</th><th class="r">FX dep.</th><th class="r">Loans</th><th class="r">Staff</th><th class="r">Loans / dep.</th><th class="r">ATMs</th><th class="r">POS</th></tr></thead><tbody data-draw="l-tbl"></tbody></table></div></div></div></div>
 </div>
 <div class="fsub" data-fn="LIL" hidden>
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">LIL 1</span>Province<span class="s">pick a province </span></h2><div class="bd"><div data-draw="l-pick"></div></div></div></div>
 <div class="g w2" style="margin-top:4px">
-<div class="pn"><h2><span class="n">LIL 2</span>Deposits by type<span class="s">TL bn </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="l-c-dep" aria-label="Deposits by type"></div></div></div>
+<div class="pn"><h2><span class="n">LIL 2</span>Deposits by type<span class="s">TL bn, or TL thousand per person </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="l-c-dep" aria-label="Deposits by type"></div></div></div>
 <div class="pn"><h2><span class="n">LIL 3</span>Share of Türkiye<span class="s">% </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="l-c-shr" aria-label="Share of Türkiye"></div></div></div>
 </div>
 <div class="g w2" style="margin-top:4px">
-<div class="pn"><h2><span class="n">LIL 4</span>Network<span class="s">bank staff and ATMs </span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="l-c-net" aria-label="Network"></div></div></div>
-<div class="pn"><h2><span class="n">LIL 5</span>Card acceptance<span class="s">POS terminals and merchants (thousand) </span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="l-c-pos" aria-label="Card acceptance"></div></div></div>
+<div class="pn"><h2><span class="n">LIL 4</span>Network<span class="s">bank staff and ATMs (per 10,000 people in per-person view) </span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="l-c-net" aria-label="Network"></div></div></div>
+<div class="pn"><h2><span class="n">LIL 5</span>Card acceptance<span class="s">POS terminals and merchants (thousand, or per 1,000 people) </span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="l-c-pos" aria-label="Card acceptance"></div></div></div>
 </div>
 </div>
 <div class="fsub" data-fn="LREG" hidden>
 <div class="g w2" style="margin-top:4px">
-<div class="pn"><h2><span class="n">LREG 1</span>Deposits by region<span class="s">share of Türkiye, % </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="l-r-dep" aria-label="Deposits by region"></div></div></div>
-<div class="pn"><h2><span class="n">LREG 2</span>Loans by region<span class="s">share of Türkiye, % </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="l-r-br" aria-label="Loans by region"></div></div></div>
+<div class="pn"><h2><span class="n">LREG 1</span>Deposits by region<span class="s">share of Türkiye, %, or TL thousand per person </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="l-r-dep" aria-label="Deposits by region"></div></div></div>
+<div class="pn"><h2><span class="n">LREG 2</span>Loans by region<span class="s">share of Türkiye, %, or TL thousand per person </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="l-r-br" aria-label="Loans by region"></div></div></div>
 </div>
+</div>
+<div class="fsub" data-fn="LTRD" hidden>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">LTRD 1</span>Over the years<span class="s">any measure · pick provinces and regions to compare </span></h2><div class="bd"><div data-draw="l-trd"></div></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">LTRD 2</span>Every province, year by year<span class="s">the same measure, last 15 years </span></h2><div class="bd"><div data-draw="l-hm"></div></div></div></div>
 </div>
 <div class="fsub" data-fn="LTAB" hidden>
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">LTAB DATA</span>Every regional series<span class="s">every bank / group, item and column · level, growth or change · CSV</span></h2><div class="bd"><div data-draw="b-br" data-src="tbb" data-ds="b/"></div></div></div></div>
@@ -1710,6 +1724,247 @@ button, input, select, textarea { font-family: inherit; }
 </div>
   </section>
 <!-- TBB:END -->
+<!-- TUIK:BEGIN -->
+  <!-- TÜİK: CONSUMER AND PRODUCER PRICES (tuik/d/, loaded on demand) -->
+  <section class="page" id="ue" hidden>
+<div class="kv">
+      <div><div class="l">CPI Y/Y</div><div class="v" data-kv="1" data-draw="ue-k-yy">—</div><div class="c" data-kv="1" data-draw="ue-k-yy-c">—</div></div>
+      <div><div class="l">CPI M/M</div><div class="v" data-kv="1" data-draw="ue-k-mm">—</div><div class="c" data-kv="1" data-draw="ue-k-mm-c">—</div></div>
+      <div><div class="l">CPI SA 3M ANN.</div><div class="v" data-kv="1" data-draw="ue-k-sa">—</div><div class="c" data-kv="1" data-draw="ue-k-sa-c">—</div></div>
+      <div><div class="l">CORE C Y/Y</div><div class="v" data-kv="1" data-draw="ue-k-c">—</div><div class="c" data-kv="1" data-draw="ue-k-c-c">—</div></div>
+      <div><div class="l">CORE C SA 3M ANN.</div><div class="v" data-kv="1" data-draw="ue-k-cs">—</div><div class="c" data-kv="1" data-draw="ue-k-cs-c">—</div></div>
+      <div><div class="l">SERVICES Y/Y</div><div class="v" data-kv="1" data-draw="ue-k-sv">—</div><div class="c" data-kv="1" data-draw="ue-k-sv-c">—</div></div>
+    </div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>Prices<span class="s">written from the latest data on this page</span></h2><div class="bd"><div data-draw="ue-story"></div><p class="note" data-draw="ue-asof"></p></div></div></div>
+
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How to read this page<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0">The <b>CPI</b> measures the price of a fixed basket of about 400 goods and services (2025 = 100, 13 groups, 199 subclasses). <b>Weights</b> are households’ spending shares. A group’s <b>contribution</b> is its weight times its price change, so the contributions add up to headline inflation. <b>Core</b> measures leave out volatile items; <b>seasonally adjusted</b> three-month rates show the current pace.</p></div></div></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="CPI" aria-selected="true"><b>CPI</b>Tüketici fiyatları</button><button data-fn="PPI" aria-selected="false"><b>PPI</b>Üretici fiyatları</button></div>
+<div class="fsub" data-fn="CPI">
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">CPI 1</span>Inflation and its parts<span class="s">annual % change · DF_TUFE_SDMX_TT01, DF_TUFE_SDMX_TT06 </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ue-c-yy" aria-label="Inflation and its parts"></div><p class="note">Core C leaves out energy, food, alcohol, tobacco and gold; B also keeps processed food.</p></div></div>
+<div class="pn"><h2><span class="n">CPI 2</span>Underlying momentum<span class="s">seasonally adjusted, 3-month change at an annual rate, % · DF_TUFE_SDMX_TT05 </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ue-c-sa" aria-label="Underlying momentum"></div><p class="note">The quickest read on where inflation is heading: compare it with the annual rate.</p></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">CPI 3</span>Inflation by expenditure group, month by month<span class="s">annual % change · shading: above (red) or below (green) headline inflation · DF_TUFE_SDMX_TT01, DF_TUFE_SDMX_TT08 </span></h2><div class="bd"><div data-draw="ue-c-grp"></div><p class="note">Weights are 2026 spending shares, %.</p></div></div></div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">CPI 4</span>What makes up annual inflation<span class="s">contribution of each group, percentage points · DF_TUFE_SDMX_TT03 </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ue-c-ctb" aria-label="What makes up annual inflation"></div><p class="note">The bars add up to the annual CPI rate.</p></div></div>
+<div class="pn"><h2><span class="n">CPI 5</span>This month’s biggest movers<span class="s">contribution to the monthly change, pp · DF_TUFE_SDMX_TT02, DF_TUFE_SDMX_TT04 </span></h2><div class="bd"><div data-draw="ue-c-top"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">CPI 6</span>How broad is inflation?<span class="s">share of the basket by annual price change · DF_TUFE_SDMX_TT02, DF_TUFE_SDMX_TT04 </span></h2><div class="bd"><div data-draw="ue-c-dist"></div></div></div>
+<div class="pn"><h2><span class="n">CPI 7</span>Every item in the basket<span class="s">199 subclasses · DF_TUFE_SDMX_TT02 </span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb hm"><thead><tr><th>Item</th><th class="r">Weight</th><th class="r">m/m</th><th class="r">y/y</th><th class="r">Contrib. m/m</th></tr></thead><tbody data-draw="ue-c-sub"></tbody></table></div></div></div>
+</div>
+</div>
+<div class="fsub" data-fn="PPI" hidden>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">PPI 1</span>Consumer and producer prices<span class="s">annual % change · DF_HUFE_EDO_V1, DF_TARIM_URUNLERI_UFE_DEGISIM_V1, EVDS tufe1yi </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ue-p-all" aria-label="Consumer and producer prices"></div><p class="note">Producer prices lead consumer goods prices by a few months; services PPI tracks wages and rents.</p></div></div></div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">PPI 2</span>Services producer prices by sector<span class="s">annual % change · DF_HUFE_EDO_V1 </span></h2><div class="bd"><div data-draw="ue-p-hufe"></div></div></div>
+<div class="pn"><h2><span class="n">PPI 3</span>Farm-gate prices by product group<span class="s">annual % change · DF_TARIM_URUNLERI_UFE_DEGISIM_V1 </span></h2><div class="bd"><div data-draw="ue-p-agr"></div></div></div>
+</div>
+</div>
+  </section>
+  <!-- TÜİK: PRODUCTION, TURNOVER AND CONSTRUCTION (tuik/d/, loaded on demand) -->
+  <section class="page" id="ua" hidden>
+<div class="kv">
+      <div><div class="l">INDUSTRIAL PROD. Y/Y</div><div class="v" data-kv="1" data-draw="ua-k-ip">—</div><div class="c" data-kv="1" data-draw="ua-k-ip-c">—</div></div>
+      <div><div class="l">MANUFACTURING 3M</div><div class="v" data-kv="1" data-draw="ua-k-mf">—</div><div class="c" data-kv="1" data-draw="ua-k-mf-c">—</div></div>
+      <div><div class="l">CAPITAL GOODS Y/Y</div><div class="v" data-kv="1" data-draw="ua-k-cap">—</div><div class="c" data-kv="1" data-draw="ua-k-cap-c">—</div></div>
+      <div><div class="l">HIGH-TECH Y/Y</div><div class="v" data-kv="1" data-draw="ua-k-ht">—</div><div class="c" data-kv="1" data-draw="ua-k-ht-c">—</div></div>
+      <div><div class="l">TURNOVER Y/Y</div><div class="v" data-kv="1" data-draw="ua-k-trn">—</div><div class="c" data-kv="1" data-draw="ua-k-trn-c">—</div></div>
+      <div><div class="l">CONSTRUCTION Y/Y</div><div class="v" data-kv="1" data-draw="ua-k-ins">—</div><div class="c" data-kv="1" data-draw="ua-k-ins-c">—</div></div>
+    </div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>Activity<span class="s">written from the latest data on this page</span></h2><div class="bd"><div data-draw="ua-story"></div><p class="note" data-draw="ua-asof"></p></div></div></div>
+
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How to read this page<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0">TÜİK’s short-term business statistics. <b>Production</b> indices measure volume (real output); <b>turnover</b> indices measure sales in current lira, so with high inflation they rise mostly because of prices. “Calendar adjusted” removes the effect of working days and holidays; “seasonally adjusted” also removes the usual pattern of the year.</p></div></div></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="IPI" aria-selected="true"><b>IPI</b>Sanayi üretimi</button><button data-fn="TRN" aria-selected="false"><b>TRN</b>Ciro endeksleri</button><button data-fn="INS" aria-selected="false"><b>INS</b>İnşaat üretimi</button></div>
+<div class="fsub" data-fn="IPI">
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">IPI 1</span>Industrial production<span class="s">2021 = 100, calendar and seasonally adjusted · DF_SANAYI_URETIM_ENDEKS_ANA_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ua-p-main" aria-label="Industrial production"></div></div></div>
+<div class="pn"><h2><span class="n">IPI 2</span>By type of goods<span class="s">% y/y, 3-month average, calendar adjusted · DF_SANAYI_URETIM_ENDEKS_ANA_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ua-p-mig" aria-label="By type of goods"></div><p class="note">Capital goods signal investment; durable consumer goods signal household demand.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">IPI 3</span>Which industries grow and shrink<span class="s">% y/y, 3-month average · DF_SANAYI_URETIM_ENDEKS_ANA_C </span></h2><div class="bd"><div data-draw="ua-p-sec"></div></div></div>
+<div class="pn"><h2><span class="n">IPI 4</span>By technology level<span class="s">2021 = 100, seasonally adjusted · DF_SANAYI_URETIM_ENDEKS_ANA_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="ua-p-tech" aria-label="By technology level"></div></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">IPI 5</span>Every industry<span class="s">latest month · DF_SANAYI_URETIM_ENDEKS_ANA_C </span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb hm"><thead><tr><th>Indicator</th><th class="r">Latest</th><th class="r">Date</th><th class="r">Δ prev.</th><th class="r">Δ 1 year</th></tr></thead><tbody data-draw="ua-p-tbl"></tbody></table></div></div></div></div>
+</div>
+<div class="fsub" data-fn="TRN" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">TRN 1</span>Turnover across the economy<span class="s">2021 = 100, calendar and seasonally adjusted, nominal, since 2021 · DF_CIRO_ENDEKS_DEGISIM_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ua-c-main" aria-label="Turnover across the economy"></div><p class="note">Turnover is in current prices: with high inflation it mostly shows prices. Compare the sectors with each other, or deflate them in the calculator.</p></div></div>
+<div class="pn"><h2><span class="n">TRN 2</span>Manufacturers’ sales at home and abroad<span class="s">% y/y, calendar adjusted · DF_CIRO_ENDEKS_DEGISIM_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="ua-c-dom" aria-label="Manufacturers’ sales at home and abroad"></div><p class="note">Foreign turnover tracks the lira’s exchange rate and export demand; domestic turnover tracks prices and home demand.</p></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">TRN 3</span>Retail turnover by product<span class="s">% y/y, calendar adjusted · DF_CIRO_ENDEKS_DEGISIM_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="ua-c-ret" aria-label="Retail turnover by product"></div></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">TRN 4</span>Every sector’s turnover<span class="s">latest month · DF_CIRO_ENDEKS_DEGISIM_C </span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb hm"><thead><tr><th>Indicator</th><th class="r">Latest</th><th class="r">Date</th><th class="r">Δ prev.</th><th class="r">Δ 1 year</th></tr></thead><tbody data-draw="ua-c-tbl"></tbody></table></div></div></div></div>
+</div>
+<div class="fsub" data-fn="INS" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">INS 1</span>Construction output<span class="s">2021 = 100, calendar and seasonally adjusted · DF_INSAAT_URETIM_ENDEKS_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="ua-i-ins" aria-label="Construction output"></div></div></div>
+<div class="pn"><h2><span class="n">INS 2</span>Construction output growth<span class="s">% y/y, calendar adjusted · DF_INSAAT_URETIM_ENDEKS_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="ua-i-yy" aria-label="Construction output growth"></div></div></div>
+</div>
+</div>
+  </section>
+  <!-- TÜİK: LABOUR FORCE SURVEY (tuik/d/, loaded on demand) -->
+  <section class="page" id="ul" hidden>
+<div class="kv">
+      <div><div class="l">UNEMPLOYMENT</div><div class="v" data-kv="1" data-draw="ul-k-ur">—</div><div class="c" data-kv="1" data-draw="ul-k-ur-c">—</div></div>
+      <div><div class="l">BROAD SLACK</div><div class="v" data-kv="1" data-draw="ul-k-u3">—</div><div class="c" data-kv="1" data-draw="ul-k-u3-c">—</div></div>
+      <div><div class="l">PARTICIPATION</div><div class="v" data-kv="1" data-draw="ul-k-pr">—</div><div class="c" data-kv="1" data-draw="ul-k-pr-c">—</div></div>
+      <div><div class="l">EMPLOYMENT RATE</div><div class="v" data-kv="1" data-draw="ul-k-er">—</div><div class="c" data-kv="1" data-draw="ul-k-er-c">—</div></div>
+      <div><div class="l">YOUTH UNEMPLOYMENT</div><div class="v" data-kv="1" data-draw="ul-k-yu">—</div><div class="c" data-kv="1" data-draw="ul-k-yu-c">—</div></div>
+      <div><div class="l">EMPLOYED</div><div class="v" data-kv="1" data-draw="ul-k-emp">—</div><div class="c" data-kv="1" data-draw="ul-k-emp-c">—</div></div>
+    </div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>Jobs<span class="s">written from the latest data on this page</span></h2><div class="bd"><div data-draw="ul-story"></div><p class="note" data-draw="ul-asof"></p></div></div></div>
+
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How to read this page<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0">The Household Labour Force Survey asks about 150,000 people a quarter what they did in the reference week. <b>Unemployed</b> = without work, looking and available. The <b>participation rate</b> is the share of people 15+ working or looking. Because many discouraged people stop looking, the <b>broad underutilisation</b> rate is the better measure of slack.</p></div></div></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="LFS" aria-selected="true"><b>LFS</b>İşgücü (aylık)</button><button data-fn="LFQ" aria-selected="false"><b>LFQ</b>İşgücü (çeyreklik ayrıntı)</button></div>
+<div class="fsub" data-fn="LFS">
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">LFS 1</span>Unemployment and slack<span class="s">%, seasonally adjusted · DF_ISGUCU_AYLIK_TEMEL_ISGUCU_C, DF_ISGUCU_AYLIK_TAMAMLAYICI_GOSTERGE_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ul-l-ur" aria-label="Unemployment and slack"></div><p class="note">The broad measure adds people working fewer hours than they want and people who want a job but are not looking (the potential labour force).</p></div></div>
+<div class="pn"><h2><span class="n">LFS 2</span>Labour force and employment<span class="s">million people, seasonally adjusted · DF_ISGUCU_AYLIK_TEMEL_ISGUCU_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ul-l-emp" aria-label="Labour force and employment"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">LFS 3</span>Participation and employment rates<span class="s">% of the population aged 15+, seasonally adjusted · DF_ISGUCU_AYLIK_TEMEL_ISGUCU_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="ul-l-part" aria-label="Participation and employment rates"></div><p class="note">Women’s participation is the lowest in the OECD and the main reason the overall rate is near 50%.</p></div></div>
+<div class="pn"><h2><span class="n">LFS 4</span>Youth unemployment<span class="s">% of the 15–24 labour force, seasonally adjusted · DF_ISGUCU_AYLIK_TEMEL_ISGUCU_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="ul-l-youth" aria-label="Youth unemployment"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">LFS 5</span>Hours worked<span class="s">average actual weekly hours, seasonally adjusted · DF_ISGUCU_AYLIK_FIIL_CALISMA_SURE_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="ul-l-hrs" aria-label="Hours worked"></div></div></div>
+<div class="pn"><h2><span class="n">LFS 6</span>Total hours vs headcount<span class="s">index, 2021 = 100 · DF_ISGUCU_AYLIK_FIIL_CALISMA_SURE_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="ul-l-tot" aria-label="Total hours vs headcount"></div><p class="note">When hours fall while employment holds, firms are hoarding labour: an early sign of weakness.</p></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">LFS 7</span>The labour market in one table<span class="s">latest month · DF_ISGUCU_AYLIK_TEMEL_ISGUCU_C </span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb hm"><thead><tr><th>Indicator</th><th class="r">Latest</th><th class="r">Date</th><th class="r">Δ prev.</th><th class="r">Δ 1 year</th></tr></thead><tbody data-draw="ul-l-tbl"></tbody></table></div></div></div></div>
+</div>
+<div class="fsub" data-fn="LFQ" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">LFQ 1</span>Where people work<span class="s">employment by sector, latest quarter · DF_ISGUCU_CEYREK_NACE_2_1_ISTIHDAM_C </span></h2><div class="bd"><div data-draw="ul-l-sec"></div></div></div>
+<div class="pn"><h2><span class="n">LFQ 2</span>Why people are outside the labour force<span class="s">million people, quarterly · DF_ISGUCU_CEYREK_IDO_NEDEN_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="ul-l-why" aria-label="Why people are outside the labour force"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">LFQ 3</span>Long-term unemployment<span class="s">unemployed one year or longer, % of all unemployed · DF_ISGUCU_CEYREK_ISARAMA_SURE_ISSIZ_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="ul-l-dur" aria-label="Long-term unemployment"></div></div></div>
+<div class="pn"><h2><span class="n">LFQ 4</span>Unemployment by education<span class="s">%, quarterly · DF_ISGUCU_CEYREK_EGITIM_DURUM_C </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="ul-l-edu" aria-label="Unemployment by education"></div></div></div>
+</div>
+</div>
+  </section>
+  <!-- TÜİK: FOREIGN TRADE INDICES AND SECTORAL CONFIDENCE (tuik/d/, loaded on demand) -->
+  <section class="page" id="ut" hidden>
+<div class="kv">
+      <div><div class="l">EXPORT VOLUME Y/Y</div><div class="v" data-kv="1" data-draw="ut-k-xv">—</div><div class="c" data-kv="1" data-draw="ut-k-xv-c">—</div></div>
+      <div><div class="l">IMPORT VOLUME Y/Y</div><div class="v" data-kv="1" data-draw="ut-k-mv">—</div><div class="c" data-kv="1" data-draw="ut-k-mv-c">—</div></div>
+      <div><div class="l">TERMS OF TRADE</div><div class="v" data-kv="1" data-draw="ut-k-tot">—</div><div class="c" data-kv="1" data-draw="ut-k-tot-c">—</div></div>
+      <div><div class="l">ECONOMIC CONFIDENCE</div><div class="v" data-kv="1" data-draw="ut-k-eko">—</div><div class="c" data-kv="1" data-draw="ut-k-eko-c">—</div></div>
+      <div><div class="l">SERVICES CONFIDENCE</div><div class="v" data-kv="1" data-draw="ut-k-ser">—</div><div class="c" data-kv="1" data-draw="ut-k-ser-c">—</div></div>
+      <div><div class="l">RETAIL CONFIDENCE</div><div class="v" data-kv="1" data-draw="ut-k-ret">—</div><div class="c" data-kv="1" data-draw="ut-k-ret-c">—</div></div>
+    </div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>Trade and sentiment<span class="s">written from the latest data on this page</span></h2><div class="bd"><div data-draw="ut-story"></div><p class="note" data-draw="ut-asof"></p></div></div></div>
+
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How to read this page<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0">TÜİK splits the value of trade into <b>volume</b> (quantity) and <b>unit value</b> (price) indices, with versions that leave out gold and energy, whose prices and flows swing for reasons of their own. The <b>terms of trade</b> divide export by import prices. The confidence surveys ask services, retail and construction firms about their business; trade values in dollars are on the TCMB external sector page.</p></div></div></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="XTR" aria-selected="true"><b>XTR</b>Dış ticaret endeksleri</button><button data-fn="CNF" aria-selected="false"><b>CNF</b>Sektörel güven</button></div>
+<div class="fsub" data-fn="XTR">
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">XTR 1</span>Trade volumes<span class="s">2015 = 100, 3-month average · DF_ALTINSIZ_IME, DF_ALTINSIZ_ITHALAT_ME </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ut-t-vol" aria-label="Trade volumes"></div><p class="note">Volumes strip out price changes: they show how much is shipped. Gold is left out because its swings are driven by savings, not trade.</p></div></div>
+<div class="pn"><h2><span class="n">XTR 2</span>Trade prices (unit values)<span class="s">2015 = 100, in dollars · DF_ALTINSIZ_IHRACAT_BDE, DF_ALTINSIZ_ITHALAT_BDE </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ut-t-uv" aria-label="Trade prices (unit values)"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">XTR 3</span>Terms of trade<span class="s">export prices ÷ import prices × 100 · DF_DIS_TICARET_HADLERI_V1, DF_ALTINSIZ_ENERJISIZ_DTH </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="ut-t-tot" aria-label="Terms of trade"></div><p class="note">Above 100: a unit of exports buys more imports than in 2015. Energy prices drive most of the swings.</p></div></div>
+<div class="pn"><h2><span class="n">XTR 4</span>By product group<span class="s">y/y, 3-month average · DF_ALTINSIZ_* </span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb hm"><thead><tr><th>Section</th><th class="r">Export volume</th><th class="r">Export price</th><th class="r">Import volume</th><th class="r">Import price</th></tr></thead><tbody data-draw="ut-t-sec"></tbody></table></div></div></div>
+</div>
+</div>
+<div class="fsub" data-fn="CNF" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">CNF 1</span>Confidence<span class="s">indices, seasonally adjusted (economic confidence unadjusted) · DF_EKONOMIK_GUVEN_SDMX_C, DF_GUVEN_ENDEKS_SEKTOREL_EGILIM_SDMX </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ut-g-all" aria-label="Confidence"></div><p class="note">100 = long-run average for the economic confidence index; the sector indices are balances + 100.</p></div></div>
+<div class="pn"><h2><span class="n">CNF 2</span>Price expectations, next 3 months<span class="s">seasonally adjusted · DF_GUVEN_ENDEKS_SEKTOREL_EGILIM_SDMX </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ut-g-px" aria-label="Price expectations, next 3 months"></div><p class="note">Firms’ plans to raise prices: a lead on services and goods inflation.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">CNF 3</span>Demand and hiring plans<span class="s">seasonally adjusted · DF_GUVEN_ENDEKS_SEKTOREL_EGILIM_SDMX </span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="ut-g-dem" aria-label="Demand and hiring plans"></div></div></div>
+<div class="pn"><h2><span class="n">CNF 4</span>What holds firms back<span class="s">latest month · DF_GUVEN_ENDEKS_FAALIYET_KISITLAMA_SDMX </span></h2><div class="bd"><div data-draw="ut-g-lim"></div></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">CNF 5</span>Every survey question<span class="s">latest month · DF_GUVEN_ENDEKS_SEKTOREL_EGILIM_SDMX </span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb hm"><thead><tr><th>Indicator</th><th class="r">Latest</th><th class="r">Date</th><th class="r">Δ prev.</th><th class="r">Δ 1 year</th></tr></thead><tbody data-draw="ut-g-tbl"></tbody></table></div></div></div></div>
+</div>
+  </section>
+  <!-- TÜİK: PROVINCES AND REGIONS (tuik/d/, loaded on demand) -->
+  <section class="page" id="ui" hidden>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>Provinces<span class="s">written from the latest data on this page</span></h2><div class="bd"><div data-draw="ui-story"></div><p class="note" data-draw="ui-asof"></p></div></div></div>
+
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How to read this page<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0">TÜİK’s <b>regional accounts</b> split GDP across 12 regions (NUTS-1), 26 sub-regions and 81 provinces, with a lag of about a year. Population comes from the <b>address-based register</b> (ADNKS), updated every year at the end of December. For bank deposits, loans and branches by province see the BDDK FinTürk and TBB pages.</p></div></div></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="REG" aria-selected="true"><b>REG</b>İller ve bölgeler</button></div>
+<div class="fsub" data-fn="REG">
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">REG 1</span>All 81 provinces<span class="s">ranked by population · DF_ADNKS_T30, DF_ADNKS_T29, DF_ADNKS_T23, DF_UH_BH_KISI_BASI </span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb hm"><thead><tr><th>#</th><th class="r">Province</th><th class="r">Population</th><th class="r">Since 2015</th><th class="r">Growth ‰</th><th class="r">Density</th><th class="r">Median age</th><th class="r">GDP per head</th></tr></thead><tbody data-draw="ui-r-tbl"></tbody></table></div></div></div></div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">REG 2</span>Richest and poorest provinces<span class="s">GDP per head, US dollars · DF_UH_BH_KISI_BASI </span></h2><div class="bd"><div data-draw="ui-r-gdp"></div></div></div>
+<div class="pn"><h2><span class="n">REG 3</span>Growing and shrinking provinces<span class="s">annual population growth, ‰ · DF_ADNKS_T29 </span></h2><div class="bd"><div data-draw="ui-r-pop"></div></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">REG 4</span>Regional income gaps<span class="s">GDP per head, Türkiye = 100, 12 NUTS-1 regions · DF_UH_BH_KISI_BASI </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ui-r-reg" aria-label="Regional income gaps"></div></div></div>
+<div class="pn"><h2><span class="n">REG 5</span>Who drives growth<span class="s">contribution of each region to GDP growth, pp · DF_UH_BH_KATKI </span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="ui-r-ctb" aria-label="Who drives growth"></div></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">REG 6</span>What each region produces<span class="s">sector shares of gross value added · DF_UH_BH_PAY_SEKTOREL </span></h2><div class="bd"><div data-draw="ui-r-sec"></div></div></div></div>
+</div>
+  </section>
+  <!-- TÜİK · HMB: PUBLIC FINANCE (Treasury and Finance Ministry statistics via EVDS; data loaded on demand from data45/) -->
+  <section class="page" id="uk" hidden>
+<div class="kv">
+      <div><div class="l">BUDGET BAL. 12M % GDP</div><div class="v" data-kv="1" data-draw="uk-k-bal">—</div><div class="c" data-kv="1" data-draw="uk-k-bal-c">—</div></div>
+      <div><div class="l">PRIMARY BAL. 12M % GDP</div><div class="v" data-kv="1" data-draw="uk-k-pb">—</div><div class="c" data-kv="1" data-draw="uk-k-pb-c">—</div></div>
+      <div><div class="l">BUDGET BAL. MONTH</div><div class="v" data-kv="1" data-draw="uk-k-m">—</div><div class="c" data-kv="1" data-draw="uk-k-m-c">—</div></div>
+      <div><div class="l">TAX REVENUE YTD REAL</div><div class="v" data-kv="1" data-draw="uk-k-tax">—</div><div class="c" data-kv="1" data-draw="uk-k-tax-c">—</div></div>
+      <div><div class="l">DOMESTIC DEBT STOCK</div><div class="v" data-kv="1" data-draw="uk-k-dbt">—</div><div class="c" data-kv="1" data-draw="uk-k-dbt-c">—</div></div>
+      <div><div class="l">NON-RES. DİBS SHARE</div><div class="v" data-kv="1" data-draw="uk-k-nr">—</div><div class="c" data-kv="1" data-draw="uk-k-nr-c">—</div></div>
+    </div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">STORY</span>The public finances<span class="s">written from the latest data on this page</span></h2><div class="bd"><div data-draw="uk-story"></div><p class="note" data-draw="uk-asof"></p></div></div></div>
+
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How to read this page<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0">The central government budget is the state’s cash account: <b>revenue</b> (mostly taxes) minus <b>spending</b>. The <b>primary balance</b> leaves out interest and shows the fiscal stance the government controls. Debt is shown at home (<b>DİBS</b>, TL bonds and bills) and abroad (<b>external debt</b>, in dollars). HMB’s website is not reachable by automated download, so these come from the CBRT’s EVDS, which republishes them.</p></div></div></div>
+<div class="fnbar" style="margin-top:4px" role="tablist"><button data-fn="BUD" aria-selected="true"><b>BUD</b>Merkezi yönetim bütçesi</button><button data-fn="TAX" aria-selected="false"><b>TAX</b>Vergiler</button><button data-fn="DBT" aria-selected="false"><b>DBT</b>İç borç ve DİBS sahipliği</button><button data-fn="XDB" aria-selected="false"><b>XDB</b>Dış borç</button></div>
+<div class="fsub" data-fn="BUD">
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">BUD 1</span>Revenue and spending<span class="s">central government budget, 12-month sums, tn TL <a class="src" href="#" data-open="kbmgel:" title="Open this EVDS group in the data browser">kbmgel</a><a class="src" href="#" data-open="kbmgid:" title="Open this EVDS group in the data browser">kbmgid</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="uk-b-flow" aria-label="Revenue and spending"></div><p class="note">Interest is shown apart from the rest of spending: it is the item that moves with monetary policy.</p></div></div>
+<div class="pn"><h2><span class="n">BUD 2</span>Budget and primary balance, % of GDP<span class="s">12-month sums ÷ the latest four quarters of nominal GDP <a class="src" href="#" data-open="kbmgel:" title="Open this EVDS group in the data browser">kbmgel</a><a class="src" href="#" data-open="kbmgid:" title="Open this EVDS group in the data browser">kbmgid</a><a class="src" href="#" data-open="gsyhhrccar:" title="Open this EVDS group in the data browser">gsyhhrccar</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="uk-b-gdp" aria-label="Budget and primary balance, % of GDP"></div><p class="note">Primary balance = revenue − non-interest spending. Months after the last GDP release use the latest GDP.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">BUD 3</span>Year-to-date balance, this year and the three before<span class="s">cumulative budget balance from January, bn TL <a class="src" href="#" data-open="kbmgel:" title="Open this EVDS group in the data browser">kbmgel</a><a class="src" href="#" data-open="kbmgid:" title="Open this EVDS group in the data browser">kbmgid</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="uk-b-ytd" aria-label="Year-to-date balance, this year and the three before"></div><p class="note">Where the thick line sits below the others, this year’s deficit is running ahead of earlier years.</p></div></div>
+<div class="pn"><h2><span class="n">BUD 4</span>How much of the tax take goes to interest<span class="s">12-month sums, % <a class="src" href="#" data-open="kbmgel:" title="Open this EVDS group in the data browser">kbmgel</a><a class="src" href="#" data-open="kbmgid:" title="Open this EVDS group in the data browser">kbmgid</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="uk-b-int" aria-label="How much of the tax take goes to interest"></div></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">BUD 5</span>Revenue, item by item<span class="s">latest month and year to date <a class="src" href="#" data-open="kbmgel:" title="Open this EVDS group in the data browser">kbmgel</a></span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb hm"><thead><tr><th>Item</th><th class="r">Month, bn TL</th><th class="r">y/y</th><th class="r">YTD, bn TL</th><th class="r">YTD y/y</th><th class="r">YTD real</th><th class="r">12m % GDP</th></tr></thead><tbody data-draw="uk-b-rev"></tbody></table></div></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">BUD 6</span>Spending, item by item<span class="s">latest month and year to date <a class="src" href="#" data-open="kbmgid:" title="Open this EVDS group in the data browser">kbmgid</a></span></h2><div class="bd"><p class="note" data-cap="1" style="margin:0 0 4px"></p><div class="tw"><table class="tb hm"><thead><tr><th>Item</th><th class="r">Month, bn TL</th><th class="r">y/y</th><th class="r">YTD, bn TL</th><th class="r">YTD y/y</th><th class="r">YTD real</th><th class="r">12m % GDP</th></tr></thead><tbody data-draw="uk-b-exp"></tbody></table></div></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">BUD DATA</span>All HMB public finance series on EVDS (budget, general budget, financing)<span class="s">pick any group and series · level, growth or change · CSV download</span></h2><div class="bd"><div data-draw="f-br" data-cats="1503"></div></div></div></div>
+</div>
+<div class="fsub" data-fn="TAX" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">TAX 1</span>Where tax revenue comes from<span class="s">12-month sums, % of GDP <a class="src" href="#" data-open="kbmgel:" title="Open this EVDS group in the data browser">kbmgel</a><a class="src" href="#" data-open="gsyhhrccar:" title="Open this EVDS group in the data browser">gsyhhrccar</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="uk-t-mix" aria-label="Where tax revenue comes from"></div><p class="note">VAT (domestic and on imports) and ÖTV, the consumption taxes, carry the budget.</p></div></div>
+<div class="pn"><h2><span class="n">TAX 2</span>Real growth of the main taxes<span class="s">12-month sums, % y/y deflated by CPI <a class="src" href="#" data-open="kbmgel:" title="Open this EVDS group in the data browser">kbmgel</a><a class="src" href="#" data-open="tukfiy2003:" title="Open this EVDS group in the data browser">tukfiy2003</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="uk-t-real" aria-label="Real growth of the main taxes"></div><p class="note">Above zero: the tax is growing faster than prices.</p></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">TAX 3</span>Every budget item, month by month<span class="s">real % change on the same month a year earlier <a class="src" href="#" data-open="kbmgel:" title="Open this EVDS group in the data browser">kbmgel</a><a class="src" href="#" data-open="kbmgid:" title="Open this EVDS group in the data browser">kbmgid</a></span></h2><div class="bd"><div data-draw="uk-t-heat"></div><p class="note">Green: revenue growing or spending shrinking in real terms; red: the reverse. Single months are noisy (payment calendars, holidays).</p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">TAX 4</span>General budget: direct, indirect and non-tax revenue<span class="s">12-month sums, % of GDP <a class="src" href="#" data-open="kbgen:" title="Open this EVDS group in the data browser">kbgen</a><a class="src" href="#" data-open="gsyhhrccar:" title="Open this EVDS group in the data browser">gsyhhrccar</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:280px" data-draw="uk-t-gen" aria-label="General budget: direct, indirect and non-tax revenue"></div></div></div></div>
+</div>
+<div class="fsub" data-fn="DBT" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">DBT 1</span>Domestic debt stock<span class="s">central government, tn TL · bonds, bills and other <a class="src" href="#" data-open="kbicborc:" title="Open this EVDS group in the data browser">kbicborc</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="uk-d-stk" aria-label="Domestic debt stock"></div></div></div>
+<div class="pn"><h2><span class="n">DBT 2</span>Who holds TL government bonds<span class="s">% of the stock at market value, weekly <a class="src" href="#" data-open="dibspiydeg:" title="Open this EVDS group in the data browser">dibspiydeg</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="uk-d-hold" aria-label="Who holds TL government bonds"></div><p class="note">Banks hold most of the stock; the share of non-residents is the carry-trade barometer of the bond market.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">DBT 3</span>Non-residents in TL bonds and Eurobonds<span class="s">TL bonds in bn TL · Eurobonds in $ bn × 10 <a class="src" href="#" data-open="dibspiydeg:" title="Open this EVDS group in the data browser">dibspiydeg</a><a class="src" href="#" data-open="ebondpiydeg:" title="Open this EVDS group in the data browser">ebondpiydeg</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="uk-d-nr" aria-label="Non-residents in TL bonds and Eurobonds"></div></div></div>
+<div class="pn"><h2><span class="n">DBT 4</span>How short the stock is<span class="s">share of TL government bonds that are short-term, % <a class="src" href="#" data-open="dibsvade:" title="Open this EVDS group in the data browser">dibsvade</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="uk-d-mat" aria-label="How short the stock is"></div><p class="note">Short = up to one year. Remaining maturity is what must be rolled over in the next twelve months.</p></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">DBT 5</span>Who holds Türkiye’s Eurobonds<span class="s">$ bn, market value, weekly <a class="src" href="#" data-open="ebondpiydeg:" title="Open this EVDS group in the data browser">ebondpiydeg</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="uk-d-eb" aria-label="Who holds Türkiye’s Eurobonds"></div></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">DBT DATA</span>All domestic debt and bond-holder series<span class="s">pick any group and series · level, growth or change · CSV download</span></h2><div class="bd"><div data-draw="f-br" data-cats="1505,450302,450303"></div></div></div></div>
+</div>
+<div class="fsub" data-fn="XDB" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">XDB 1</span>Gross external debt by borrower<span class="s">$ bn, quarterly <a class="src" href="#" data-open="brutdbborclu:" title="Open this EVDS group in the data browser">brutdbborclu</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="uk-x-brw" aria-label="Gross external debt by borrower"></div><p class="note">Public sector (general government, public banks, SOEs), the central bank and the private sector.</p></div></div>
+<div class="pn"><h2><span class="n">XDB 2</span>Net external debt<span class="s">$ bn: gross debt minus external assets, by sector <a class="src" href="#" data-open="netdisborc:" title="Open this EVDS group in the data browser">netdisborc</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:320px" data-draw="uk-x-net" aria-label="Net external debt"></div><p class="note">Below zero: the sector holds more foreign assets than it owes.</p></div></div>
+</div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">XDB 3</span>Currency composition of gross external debt<span class="s">% of the total <a class="src" href="#" data-open="brutdbdovkomp:" title="Open this EVDS group in the data browser">brutdbdovkomp</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="uk-x-cur" aria-label="Currency composition of gross external debt"></div></div></div>
+<div class="pn"><h2><span class="n">XDB 4</span>Short-term external debt<span class="s">$ bn, original maturity up to one year <a class="src" href="#" data-open="brutdbborclu:" title="Open this EVDS group in the data browser">brutdbborclu</a></span></h2><div class="bd"><div class="tt-chart" style="min-height:300px" data-draw="uk-x-st" aria-label="Short-term external debt"></div></div></div>
+</div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">XDB DATA</span>All external debt series<span class="s">pick any group and series · level, growth or change · CSV download</span></h2><div class="bd"><div data-draw="f-br" data-cats="400403"></div></div></div></div>
+</div>
+  </section>
+  <!-- TÜİK DATA BROWSER (every SDMX dataflow, tuik/d/) -->
+  <section class="page" id="ub" hidden>
+<div class="fnbar" role="tablist"><button data-fn="UDAT" aria-selected="true"><b>UDAT</b>Tüm TÜİK tabloları</button></div>
+<div class="fsub" data-fn="UDAT">
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">UDAT</span>Every TÜİK table<span class="s">539 SDMX dataflows · pick a theme or search, filter by any dimension, chart, CSV, send to the calculator</span></h2><div class="bd"><div data-draw="ub-br"></div><p class="note" data-draw="ub-stat"></p></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">GUIDE</span>How this works<span class="s">one minute primer</span></h2><div class="bd"><p class="note" style="margin:0">TÜİK publishes its tables through an SDMX web service that needs a personal key. A scheduled job on GitHub downloads them every morning with the site’s key, refreshes the main tables (prices, production, labour, trade, confidence) daily and the rest weekly, and stores each one as a file the page reads. A table has <b>dimensions</b> (item, region, sex, unit…): the drop-downs filter on them. A few tables (quarterly GDP, house sales, consumer confidence, the old 2003-based PPI) are not offered as SDMX: those come from EVDS on the TCMB pages.</p></div></div></div>
+</div>
+  </section>
+<!-- TUIK:END -->
 
   <details class="foot">
     <summary>SOURCES &amp; METHODOLOGY</summary>

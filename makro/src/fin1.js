@@ -122,7 +122,7 @@
     if (/^sekbila?[cy]\d/.test(g)) return [1, 'idx'];
     if (/^sekbila?[abd]\d/.test(g)) return [1, '%'];
     if (/^sekbil/.test(g)) return [1e3, 'TL'];
-    if (g === 'fdvy') return [1e6, '$'];
+    if (g === 'fdvy' || /^(brutdb|netdisborc|kvdbs)/.test(g)) return [1e6, '$'];
     if (/^kko/.test(g)) return [1, '%'];
     if (/^(tsanay|ciroend|hue|insaatur|isgucgrd|urkisi|ursaat)/.test(g)) return [1, 'idx'];
     if (/^(akonutsat|uroto|elektuketim)/.test(g)) return [1, 'n'];

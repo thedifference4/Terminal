@@ -18,14 +18,21 @@
     ta: 'Every bank’s balance sheet, income statement and off-balance sheet, quarterly since 1988; rankings and comparisons',
     tl: 'Deposits, specialised loans, branches, staff, ATMs and POS by province and region, yearly since 1988',
     tr: 'Risk Merkezi: unpaid loans, bounced cheques, protested bills, loans by sector and province, monthly since 2009',
-    tx: 'Series calculator: divide, subtract, difference, annualise any TBB, BDDK or TCMB-EVDS series',
+    ue: 'Consumer prices by item and group, contributions, core measures; producer prices',
+    ua: 'Industrial production by sector, turnover, construction output',
+    ul: 'Labour force survey: unemployment, participation, hours, labour cost',
+    ut: 'Foreign trade volume and unit values with and without gold and energy, terms of trade, sectoral confidence',
+    ui: 'Provinces and regions: GDP per head, population, births and deaths',
+    uk: 'Treasury and Finance: budget revenue and spending, taxes, domestic and external debt, bond holders',
+    ub: 'Every TÜİK dataflow (539 tables): browse by theme, search, chart, CSV',
+    tx: 'Series calculator: divide, subtract, difference, annualise any TBB, BDDK, TCMB-EVDS or TÜİK series',
   };
   function build() {
     document.querySelectorAll('[data-home]').forEach((box) => {
       const sec = box.dataset.home; let html = '';
       document.querySelectorAll('.tabs button[data-tab]').forEach((b) => {
         const id = b.dataset.tab, page = document.getElementById(id);
-        const isSec = ({ evds: ['tcmb', 'macro', 'ext', 'fin', 'real', 'fxm', 'svy'], bddk: ['bm', 'bw', 'bd', 'bf', 'bn', 'bk'], tbb: ['ta', 'tl', 'tr', 'tx'] }[sec] || []).includes(id);
+        const isSec = ({ evds: ['tcmb', 'macro', 'ext', 'fin', 'real', 'fxm', 'svy'], bddk: ['bm', 'bw', 'bd', 'bf', 'bn', 'bk'], tbb: ['ta', 'tl', 'tr', 'tx'], tuik: ['ue', 'ua', 'ul', 'ut', 'ui', 'uk', 'ub'] }[sec] || []).includes(id);
         if (!isSec || !page) return;
         const k = b.querySelector('.k') ? b.querySelector('.k').textContent : '';
         const name = b.textContent.replace(k, '').trim();

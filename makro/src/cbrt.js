@@ -31,10 +31,10 @@
   ];
   window.CB_COMP = COMP;
 
-  dash.calc('cb_w', { inputs: ['cb_ab', 'cb_res'], title: 'cb_w', fn: (ab, res) => {
+  dash.calc('cb_w', { inputs: ['cb_ab', 'cb_res', 'cb_irf'], title: 'cb_w', fn: (ab, res, irf) => {
     const rs = {}; (res || []).forEach((r) => { rs[r.tarih] = r; });
     let prev = null;
-    return (ab || []).filter((r) => isN(r.AB_A02) && isN(r.AB_A24)).sort((a, b) => a.tarih < b.tarih ? -1 : 1).map((r) => {
+    const out = (ab || []).filter((r) => isN(r.AB_A02) && isN(r.AB_A24)).sort((a, b) => a.tarih < b.tarih ? -1 : 1).map((r) => {
       const o = { date: r.tarih, usd: r.DK_USD_A_YTL, liq: tn(r.AB_A24) };
       COMP.forEach(([k, , , f]) => { o[k] = tn(f(r)); });
       const usd = r.DK_USD_A_YTL;
@@ -60,10 +60,23 @@
         o.sw_buy = isN(s.SWAPTEKTAR_TOTALSTOKALIMYONLU) ? s.SWAPTEKTAR_TOTALSTOKALIMYONLU / 1000 : 0;
         o.sw_sell = isN(s.SWAPTEKTAR_TOTALSTOKSATIMYONLU) ? s.SWAPTEKTAR_TOTALSTOKSATIMYONLU / 1000 : 0;
         o.sw_net = o.sw_buy - o.sw_sell;
-        o.nir_xs = o.nir != null ? o.nir - o.sw_net : null;
+        o.nir_xm = o.nir != null ? o.nir - o.sw_net : null;
       }
       return o;
     });
+    // Swaps outside the market book: the CBRT's swap lines with other central banks (Qatar, China, UAE, Korea…).
+    // They are not in the weekly swap statistics; the month-end IRFCL (item 2.2, short positions in FX forwards and
+    // swaps against TRY) holds them together with the buy-direction market swaps, so lines = IRFCL 2.2 − buy-direction
+    // stock at that month-end. Weeks after the latest IRFCL keep the latest figure. Net reserves excluding swaps, the
+    // figure quoted in the press and by bank economists, = net reserves − net market swaps − central-bank swap lines.
+    const lines = {};
+    (irf || []).forEach((m) => { if (!isN(m.fwd)) return; const ym = m.date.slice(0, 7); const w = out.filter((o) => o.date.slice(0, 7) === ym && o.sw_buy != null).pop(); if (w) lines[ym] = -m.fwd - w.sw_buy; });
+    const ks = Object.keys(lines).sort(); let k = 0, cur = null;
+    out.forEach((o) => { const ym = o.date.slice(0, 7); while (k < ks.length && ks[k] < ym) cur = lines[ks[k++]]; const same = lines[ym];
+      // for a month whose IRFCL is out, the previous month-end figure applies within the month (the line can change at month-end)
+      o.sw_cb = cur != null ? Math.max(0, cur) : (same != null ? Math.max(0, same) : null); o.sw_cb_m = cur != null ? ks[k - 1] : null;
+      o.nir_xs = o.nir_xm != null ? o.nir_xm - (o.sw_cb || 0) : null; });
+    return out;
   } });
 
   // Gross reserves can be a week ahead of / behind the balance sheet: keep its own series
@@ -179,7 +192,7 @@
   kv('cb-k-nir', () => { const r = last('cb_w', 'nir'); return r && { text: '$' + N(r.nir, 1) + ' bn' }; });
   kv('cb-k-nir-c', () => { const w = W().filter((x) => x.nir != null); const l = w[w.length - 1], p = w[w.length - 2]; return l && p && { text: S(l.nir - p.nir, 1) + ' bn w/w · ' + TT.dShort(PD(l.date)) + (l.nir_est ? ' · estimate' : ''), tone: l.nir - p.nir }; });
   kv('cb-k-nxs', () => { const r = last('cb_w', 'nir_xs'); return r && { text: '$' + N(r.nir_xs, 1) + ' bn' }; });
-  kv('cb-k-nxs-c', () => { const r = last('cb_w', 'nir_xs'); return r && { text: 'net swap stock ' + S(r.sw_net, 1) + ' bn' }; });
+  kv('cb-k-nxs-c', () => { const r = last('cb_w', 'nir_xs'); return r && { text: 'market swaps net ' + S(r.sw_net, 1) + ' · central-bank swap lines ' + N(r.sw_cb, 1) + ' bn' }; });
   kv('cb-k-gold', () => { const r = last('cb_gross', 'gold'); return r && { text: N(r.gold / r.gross * 100, 1) + '%' }; });
   kv('cb-k-gold-c', () => { const r = last('cb_gross', 'gold'); return r && { text: 'gold $' + N(r.gold, 1) + ' bn · FX $' + N(r.fx, 1) + ' bn' }; });
 
@@ -286,7 +299,8 @@
       { name: 'Gross reserves', color: '#e8e8e8', values: g.map((r) => ({ x: PD(r.date), y: r.gross })) },
       { name: 'Net reserves', color: '#2ee66b', width: 2.4, values: w.map((r) => ({ x: PD(r.date), y: r.nir })) },
       { name: 'Net reserves, analytical balance sheet (also nets public FX deposits)', color: '#2ee66b', dash: true, values: w.map((r) => ({ x: PD(r.date), y: r.nir_ab })) },
-      { name: 'Net reserves excl. CBRT market swaps', color: '#ff6b9a', values: w.map((r) => ({ x: PD(r.date), y: r.nir_xs })) },
+      { name: 'Net reserves excl. swaps (market + central-bank swap lines)', color: '#ff6b9a', width: 2.2, values: w.filter((r) => r.nir_xs != null).map((r) => ({ x: PD(r.date), y: r.nir_xs })) },
+      { name: 'Net reserves excl. market swaps only', color: '#ff6b9a', dash: true, values: w.map((r) => ({ x: PD(r.date), y: r.nir_xm })) },
       { name: 'Net reserves excl. all swaps & forwards (month-end, IRFCL)', color: '#ff4545', dash: true, dots: true, values: rows('cb_mend').filter((r) => r.nir_all != null && r.date >= w[0].date.slice(0, 7)).map((r) => { const d = PD(r.date); return { x: new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)), y: r.nir_all }; }) }
     ], { height: 280, yFmt: (v) => '$' + N(v, 0), tipFmt: (v) => '$' + N(v, 1) + ' bn', refs: [{ y: 0, label: '' }] });
   });
@@ -310,7 +324,7 @@
     const back = (s, n) => s[Math.max(0, s.length - 1 - n)];
     const ye = (s) => s.filter((r) => r.date < s[s.length - 1].date.slice(0, 4) + '-01-01').pop() || s[0];
     const me = rows('cb_mend').filter((r) => r.nir_all != null);
-    [['Gross reserves', g, 'gross'], ['  Gold', g, 'gold'], ['  FX', g, 'fx'], ['Net reserves', w, 'nir'], ['  Analytical balance sheet measure', w, 'nir_ab'], ['Net CBRT market swap stock', w, 'sw_net'], ['Net reserves excl. CBRT market swaps', w, 'nir_xs'], ['Net reserves excl. all swaps & forwards (month-end)', me, 'nir_all'], ['Banks’ FX deposits at CBRT', w, 'fxl_bank']].forEach(([lbl, s, k]) => {
+    [['Gross reserves', g, 'gross'], ['  Gold', g, 'gold'], ['  FX', g, 'fx'], ['Net reserves', w, 'nir'], ['  Analytical balance sheet measure', w, 'nir_ab'], ['Net CBRT market swap stock', w, 'sw_net'], ['Central-bank swap lines (IRFCL)', w, 'sw_cb'], ['Net reserves excl. market swaps', w, 'nir_xm'], ['Net reserves excl. swaps', w, 'nir_xs'], ['Net reserves excl. all swaps & forwards (month-end)', me, 'nir_all'], ['Banks’ FX deposits at CBRT', w, 'fxl_bank']].forEach(([lbl, s, k]) => {
       if (!s.length) return;
       const L = s[s.length - 1]; const tr = tb.insertRow();
       cell(tr, lbl, lbl.startsWith('  ') ? 'mu' : 'hi'); cell(tr, '$' + N(L[k], 1), 'r yl');

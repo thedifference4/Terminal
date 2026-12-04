@@ -29,7 +29,7 @@
   LOADERS['t:'] = (g) => fetch('tbb/' + g.slice(2) + '.json?v=' + BV).then((r) => { if (r.status === 404) throw new Error('not downloaded yet: the TBB history is still being fetched'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((raw) => prep(raw, g));
   // whole EVDS datagroups (data45/, page 4's files) as tables with one column: groups 'e:<category>/<datagroup>'
   const EVF = { 'AYLIK': 'monthly', 'ÜÇ AYLIK': 'quarterly', 'YILLIK': 'yearly', 'ALTI AYLIK': 'half-yearly' };
-  LOADERS['e:'] = (g) => fetch('data45/' + g.split('/').pop() + '.json?v=' + encodeURIComponent(window.TT_ASOF || '')).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((x) => {
+  LOADERS['e:'] = (g) => fetch((g.startsWith('tuik:') ? 'tuik/d/' + g.slice(5) : 'data45/' + g.split('/').pop()) + '.json?v=' + encodeURIComponent(window.TT_ASOF || '')).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((x) => {
     const qe = x.f === 'ÜÇ AYLIK';   // EVDS dates a quarter by its first month, the bank statements by the last: use the last
     const rows = {}; x.d.forEach((d, t) => { const m = +d.slice(5, 7); rows[qe && m % 3 === 1 ? d.slice(0, 5) + String(m + 2).padStart(2, '0') + '-01' : d] = x.v.map((v) => v[t]); });
     const j = prep({ items: x.n.map((n, i) => ({ n: n || x.c[i], code: x.c[i] })), cols: ['Değer'], rows, title: x.t, group: x.t, unit: '', evds: true }, g);
@@ -39,15 +39,25 @@
     const cat = {}; (window.TT_CAT || []).forEach(([c, n]) => { cat[c] = n; });
     return { asof: window.TT_ASOF || '', cat, files: (window.TT_G45 || []).map(([dg, c, t, f, f0]) => ({ p: c + '/' + dg + '.json', title: t, group: t, freq: f, first: f0, cat: c })) };
   }
+  // TÜİK dataflows (tuik/d/, the same shape as data45/): groups 'k:<theme>/<file>'
+  LOADERS['k:'] = (g) => LOADERS['e:']('tuik:' + g.split('/').pop());
+  function tuikIdx() {
+    return fetch('tuik/meta/dataflows.json?v=' + BV).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((fl) => {
+      const FQ = { 'AYLIK': 'monthly', 'ÜÇ AYLIK': 'quarterly', 'YILLIK': 'yearly', 'ALTI AYLIK': 'half-yearly', 'HAFTALIK': 'weekly', 'GÜNLÜK': 'daily' };
+      const files = []; fl.forEach((f) => (f.files || []).forEach((x) => { const th = (f.theme && f.theme[0]) || 'Diğer'; files.push({ p: th + '/' + x.p.split('/').pop(), title: f.tr + ((f.files.length > 1) ? ' · ' + (FQ[x.f] || x.f) : ''), group: f.tr, cat: th, first: x.first, last: x.last }); }));
+      return { asof: '', files };
+    });
+  }
   const IDX = {}, idxP = {};
   function idx(src) {
     src = src || 'bddk';
     if (src === 'tcmb' && !IDX.tcmb) IDX.tcmb = evdsIdx();
     if (IDX[src]) return Promise.resolve(IDX[src]);
+    if (src === 'tuik' && !idxP.tuik) idxP.tuik = tuikIdx().then((j) => (IDX.tuik = j)).catch((e) => { idxP.tuik = null; throw e; });
     if (!idxP[src]) idxP[src] = fetch(src + '/index.json?v=' + BV).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((j) => (IDX[src] = j)).catch((e) => { idxP[src] = null; throw e; });
     return idxP[src];
   }
-  const PFX = { bddk: 'b:', tbb: 't:', tcmb: 'e:' };
+  const PFX = { bddk: 'b:', tbb: 't:', tcmb: 'e:', tuik: 'k:' };
   const gOf = (el, p) => PFX[(el && el.dataset.src) || 'bddk'] + p.replace(/\.json$/, '');
   // ---- access by name ----
   // item: index, or a regexp / string matched against the folded item names (first match wins; '^…$' for exact)

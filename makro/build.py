@@ -78,6 +78,9 @@ def main():
 <script>{read('src/bddk2.js')}</script>
 <script>{read('src/tbb.js')}</script>
 <script>{read('src/calc.js')}</script>
+<script>{read('src/tuik.js')}</script>
+<script>{read('src/tuik2.js')}</script>
+<script>{read('src/hmb.js')}</script>
 <script>{read('src/home.js')}</script>
 <script>{read('src/nav.js')}</script>
 </body>

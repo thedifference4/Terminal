@@ -1,0 +1,57 @@
+# TÜİK · HMB section (makro/tuik, copied from efeust96-star/tl-terminal): TÜİK SDMX tables fetched on GitHub's runners.
+# Daily 11:29 Istanbul (TÜİK publishes at 10:00) plus catch-up runs that finish the remaining tables; harmless once all are fresh.
+# Secret TUIK_API_KEY. The page reads makro/tuik/ at view time, so no rebuild is needed. No model involved. Manual: Actions › Run workflow.
+name: Makro TUIK (TÜİK · HMB section)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '29 8 * * *'
+    - cron: '29 1,4,14,18,22 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/makro-tuik.yml', 'makro/scripts/tuik*.py']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: makro-tuik
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: makro
+
+jobs:
+  tuik:
+    runs-on: ubuntu-latest
+    timeout-minutes: 58
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch
+        continue-on-error: true
+        timeout-minutes: 50   # the script stops itself at 45; this guarantees the commit step still runs
+        env:
+          PYTHONUNBUFFERED: '1'
+          TUIK_API_KEY: ${{ secrets.TUIK_API_KEY }}
+        run: python3 scripts/tuik.py
+      - name: Commit and push
+        if: always()
+        run: |
+          git config user.name "makro-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # only this workflow writes makro/tuik, so this run's copy wins: move onto the newest main and put it back
+          for i in 1 2 3 4 5; do
+            rm -rf /tmp/tuik && cp -a tuik /tmp/tuik 2>/dev/null || exit 0
+            git fetch -q origin main && git reset -q --hard origin/main
+            rm -rf tuik && cp -a /tmp/tuik tuik
+            git add -A tuik
+            if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+            git commit -q -m "Makro TUIK data $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1

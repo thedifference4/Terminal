@@ -3,7 +3,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('em
 // Navigation. Three layers: section (HOME · TCMB-EVDS · BDDK) → page tab → function bar.
 // Deep links #page/FUNCTION; keys: 0/H home, E/B sections, 1–9 pages of the current section, [ ] functions, / command line.
 (function () {
-  const SECTIONS = { home: ['home'], evds: ['tcmb', 'macro', 'ext', 'fin', 'real', 'fxm', 'svy'], bddk: ['bm', 'bw', 'bd', 'bf', 'bn', 'bk'], tbb: ['ta', 'tl', 'tr', 'tx'] };
+  const SECTIONS = { home: ['home'], evds: ['tcmb', 'macro', 'ext', 'fin', 'real', 'fxm', 'svy'], bddk: ['bm', 'bw', 'bd', 'bf', 'bn', 'bk'], tbb: ['ta', 'tl', 'tr', 'tx'], tuik: ['ue', 'ua', 'ul', 'ut', 'ui', 'uk', 'ub'] };
   const PAGES = [].concat(...Object.values(SECTIONS));
   const secOf = (p) => Object.keys(SECTIONS).find((s) => SECTIONS[s].includes(p)) || 'home';
   const ALIAS = { TCMB: ['tcmb', 'CBLQ'], CBRT: ['tcmb', 'CBLQ'], LIQ: ['tcmb', 'CBLQ'], LIKIT: ['tcmb', 'CBLQ'], ABS: ['tcmb', 'CBBS'], RES: ['tcmb', 'CBRS'], NIR: ['tcmb', 'CBRS'], SWAP: ['tcmb', 'CBRS'],
@@ -18,7 +18,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('em
     HOME: ['home'], ANA: ['home'], ANASAYFA: ['home'], MAIN: ['home'], EVDS: ['tcmb', 'CBLQ'],
     BDDK: ['bm', 'BSUM'], BANKA: ['bm', 'BSUM'], BANK: ['bm', 'BSUM'], BANKS: ['bm', 'BSUM'], AYLIK: ['bm', 'BSUM'], BILANCO: ['bm', 'BBAL'], KARZARAR: ['bm', 'BPNL'], KAR: ['bm', 'BPNL'], PROFIT: ['bm', 'BPNL'], KREDI: ['bm', 'BLON'], NPL: ['bm', 'BLON'], MEVDUAT: ['bm', 'BDEP'], SERMAYE: ['bm', 'BCAP'], CAR: ['bm', 'BCAP'], RASYO: ['bm', 'BRAT'], GRUP: ['bm', 'BGRP'],
     HAFTA: ['bw', 'WSUM'], BWEEK: ['bw', 'WSUM'], GUNLUK: ['bd', 'DSUM'], DAILY: ['bd', 'DSUM'], FINTURK: ['bf', 'FMAP'], IL: ['bf', 'FMAP'], ILLER: ['bf', 'FMAP'], PROVINCE: ['bf', 'FMAP'], BDMK: ['bn', 'NSUM'], LEASING: ['bn', 'NLEA'], KIRALAMA: ['bn', 'NLEA'], FAKTORING: ['bn', 'NFAC'], FACTORING: ['bn', 'NFAC'], VYS: ['bn', 'NVYS'], KART: ['bk', 'KCRD'], KREDIKARTI: ['bk', 'KCRD'],
-    TBB: ['ta', 'TRNK'], BANKALAR: ['ta', 'TRNK'], SIRALAMA: ['ta', 'TRNK'], RANK: ['ta', 'TRNK'], MALI: ['ta', 'TBNK'], BANKADETAY: ['ta', 'TBNK'], KARSILASTIR: ['ta', 'TCMP'], COMPARE: ['ta', 'TCMP'], BOLGE: ['tl', 'LMAP'], BOLGELER: ['tl', 'LMAP'], RISK: ['tr', 'RSUM'], RISKMERKEZI: ['tr', 'RSUM'], CEK: ['tr', 'RCHK'], SENET: ['tr', 'RCHK'], HESAPLA: ['tx', 'XCAL'], CALC: ['tx', 'XCAL'], FORMULA: ['tx', 'XCAL'] };
+    TBB: ['ta', 'TRNK'], BANKALAR: ['ta', 'TRNK'], SIRALAMA: ['ta', 'TRNK'], RANK: ['ta', 'TRNK'], MALI: ['ta', 'TBNK'], BANKADETAY: ['ta', 'TBNK'], KARSILASTIR: ['ta', 'TCMP'], COMPARE: ['ta', 'TCMP'], BOLGE: ['tl', 'LMAP'], BOLGELER: ['tl', 'LMAP'], RISK: ['tr', 'RSUM'], RISKMERKEZI: ['tr', 'RSUM'], CEK: ['tr', 'RCHK'], SENET: ['tr', 'RCHK'], TUIK: ['ue', 'CPI'], TUFE: ['ue', 'CPI'], CPI: ['ue', 'CPI'], ENFLASYON: ['ue', 'CPI'], INFLATION: ['ue', 'CPI'], UFE: ['ue', 'PPI'], PPI: ['ue', 'PPI'], SANAYIURETIM: ['ua', 'IPI'], IPI: ['ua', 'IPI'], CIRO: ['ua', 'TRN'], TURNOVER: ['ua', 'TRN'], ISGUCU: ['ul', 'LFS'], LFS: ['ul', 'LFS'], ISSIZLIK: ['ul', 'LFS'], DISTICARET: ['ut', 'XTR'], HADLER: ['ut', 'TOT'], ILLERTUIK: ['ui', 'REG'], BOLGESEL: ['ui', 'REG'], NUFUS: ['ui', 'POP'], HMB: ['uk', 'BUD'], HAZINE: ['uk', 'BUD'], KAMU: ['uk', 'BUD'], VERGI: ['uk', 'TAX'], TAX: ['uk', 'TAX'], BORC: ['uk', 'DBT'], DISBORCHMB: ['uk', 'XDB'], TUIKVERI: ['ub', 'UDAT'], VERITARAYICI: ['ub', 'UDAT'], SDMX: ['ub', 'UDAT'], HESAPLA: ['tx', 'XCAL'], CALC: ['tx', 'XCAL'], FORMULA: ['tx', 'XCAL'] };
   let cur = 'home';
   const fnOf = {}; const lastOf = {};
   try { Object.assign(fnOf, JSON.parse(localStorage.getItem('tlft-fns2') || '{}')); Object.assign(lastOf, JSON.parse(localStorage.getItem('tlft-secs') || '{}')); } catch (e) { /* storage blocked */ }
@@ -75,7 +75,8 @@ try { if (window.self !== window.top) document.documentElement.classList.add('em
       if (k === 'e' || k === 'E') return showSec('evds');
       if (k === 'b' || k === 'B') return showSec('bddk');
       if (k === 't' || k === 'T') return showSec('tbb');
-      if (/^[1-9]$/.test(k)) { const list = SECTIONS[secOf(cur)]; const p = list[+k - 1]; if (p && secOf(cur) !== 'home') return show(p); if (secOf(cur) === 'home') return showSec(['home', 'evds', 'bddk', 'tbb'][+k] || 'home'); return; }
+      if (k === 'u' || k === 'U') return showSec('tuik');
+      if (/^[1-9]$/.test(k)) { const list = SECTIONS[secOf(cur)]; const p = list[+k - 1]; if (p && secOf(cur) !== 'home') return show(p); if (secOf(cur) === 'home') return showSec(['home', 'evds', 'bddk', 'tbb', 'tuik'][+k] || 'home'); return; }
       if (k === ']' || k === '.') return step(1);
       if (k === '[' || k === ',') return step(-1);
       if (k === '/' && cmd) { e.preventDefault(); cmd.focus(); }

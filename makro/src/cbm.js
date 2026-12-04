@@ -162,8 +162,11 @@
     const j = store.mbblnch; const gi = (k) => j.I[k];
     const own = j.d.map((d, t) => { const tot = z(j.v[gi('BL0021')][t]) + z(j.v[gi('BL0451')][t]); const owe = GL.reduce((a, k) => a + (gi(k) != null ? z(j.v[gi(k)][t]) : 0), 0); return { x: PD(d), y: j.v[gi('BL0021')][t] == null ? null : (tot - owe) / OZ }; }).filter((p) => p.y != null);
     const off = w.filter((r) => !r.nir_est && r.nir != null && r.nir_ab != null).map((r) => ({ x: PD(r.date), r }));
-    // swaps outside the CBRT's market book (swap lines with other central banks etc.): IRFCL 2.2 net of the market book at month-end
-    const nd = irf.filter((r) => isN(r.fwd)).map((r) => { const d = PD(r.date); const me = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)); const s = swAt(+me); return { x: me, y: isN(s) ? r.fwd + s : null }; }).filter((p) => p.y != null);
+    // swaps outside the CBRT's market book (swap lines with other central banks): IRFCL 2.2 holds the short positions,
+    // i.e. these lines plus the buy-direction market swaps, so take out the buy-direction stock at that month-end
+    // (sell-direction swaps are long positions and are not in 2.2). Same measure as CBRS 2.
+    const buyAt = (t) => { const a = last(sb, t); return a ? a.y / 1e3 : 0; };
+    const nd = irf.filter((r) => isN(r.fwd)).map((r) => { const d = PD(r.date); const me = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)); return { x: me, y: Math.min(0, r.fwd + buyAt(+me)) }; });
     const out = [];
     A02.filter((p) => p.d >= '2025-01-01').forEach((p) => {
       const u = last(usd, +p.x), l = A10.get(p.d); if (!u || !isN(l)) return;

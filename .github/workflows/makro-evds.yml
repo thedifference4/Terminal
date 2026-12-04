@@ -5,6 +5,8 @@ name: Makro EVDS (TCMB section)
 on:
   schedule:
     - cron: '15 5 * * 1-5'
+    - cron: '17 12 * * 1-5'   # 15:17 Istanbul: CBRT publishes the previous day's analytical balance sheet at 14:30
+    - cron: '43 14 * * 1-5'   # 17:43 Istanbul: late publications
   workflow_dispatch:
   push:
     branches: [main]
