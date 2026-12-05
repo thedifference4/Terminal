@@ -74,11 +74,11 @@
   kv('mm2-k-post-c', () => { const x = lr(); return x ? 'TLREF − yıllık TÜFE %' + N(x.cpi, 2) : null; });
 
   // ---------- CARRY: TL vs USD ----------
-  dash.calc('mm_carry', { inputs: ['rates', 'fx_fwd', 'pka', 'gq1'], title: 'mm_carry', fn: () => {
+  dash.calc('mm_carry', { inputs: ['rates', 'fx_fwd', 'pka', 'gq1', 'wcrs'], title: 'mm_carry', fn: () => {
     const r = lastRate(), s = spot(), sv = survey().pop(), us = isN(fxMeta('usd_rate')) ? fxMeta('usd_rate') : usRate();
     if (!r || !isN(us)) return [];
     const carry = r.tlref - us;
-    const v90 = fxMeta('vol90'), ve = fxMeta('vol_ewma');
+    const v90 = fxMeta('vol90'), tw = rows('wcrs').find((x) => x.code === 'TRY'), ve = tw && isN(tw.vol) ? tw.vol : fxMeta('vol_ewma');
     const u = rows('fx_fwd').filter((x) => x.pair === 'USDTRY' && isN(x.ann_dep_pct)).sort((a, b) => Math.abs(a.days - 365) - Math.abs(b.days - 365))[0];
     const exp = sv && isN(sv.usd_12a) && isN(s) ? (sv.usd_12a / s - 1) * 100 : null;
     return [{ tlref: r.tlref, us, carry, vol: isN(ve) ? ve : v90, v90, ratio: isN(ve || v90) && (ve || v90) > 0 ? carry / (ve || v90) : null, fwd_dep: u ? u.ann_dep_pct : null, fwd_days: u ? u.days : null,
@@ -91,18 +91,23 @@
   kv('mm2-k-be-c', () => { const c = cr(); return c ? '1 yıllık başabaş dolar/TL (spot ' + N(c.spot, 4) + ') · anket 12 ay ' + N(c.usd12, 2) : null; });
   dash.draw('carry-tbl', (tb) => {
     tb.replaceChildren(); const c = cr();
-    if (!c) { const td = tb.insertRow().insertCell(); td.colSpan = 3; td.className = 'mu'; td.textContent = 'Veri yok.'; return; }
+    const LE = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
+    const N = (v, d) => isN(v) ? LE.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
+    const P = (v, d) => isN(v) ? N(v, d == null ? 2 : d) + '%' : '—';
+    const PP = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 2 : d) : '—';
+    if (!c) { const td = tb.insertRow().insertCell(); td.colSpan = 3; td.className = 'mu'; td.textContent = 'No data.'; return; }
     const line = (a, b, note, tone) => { const tr = tb.insertRow(); const x = tr.insertCell(); x.textContent = a; x.className = 'hi'; const y = tr.insertCell(); y.textContent = b; y.className = 'r' + (tone > 0 ? ' up' : tone < 0 ? ' dn' : ''); const z = tr.insertCell(); z.textContent = note || ''; z.className = 'mu'; };
-    line('TL gecelik getiri (TLREF)', P(c.tlref), 'yatırımcının TL\'de aldığı faiz');
-    line('Dolar 3 aylık getiri (ABD hazine bonosu)', P(c.us), 'fonlama / alternatif');
-    line('Nominal taşıma farkı', PP(c.carry) + ' puan', 'TL lehine', c.carry);
-    line('VİOP\'un fiyatladığı yıllık değer kaybı', P(c.fwd_dep), c.fwd_days ? c.fwd_days + ' günlük kontrat · faiz farkını büyük ölçüde yansıtır' : '');
-    line('Anketteki 12 aylık değer kaybı beklentisi', P(c.exp_dep), 'TCMB Piyasa Katılımcıları Anketi · ' + N(c.usd12, 2));
-    line('Ankete göre dolar bazında net getiri', isN(c.exp_dep) ? PP(((1 + c.tlref / 100) / (1 + c.exp_dep / 100) - 1) * 100 - c.us) + ' puan' : '—', 'kur anket beklentisi kadar artarsa', isN(c.exp_dep) ? ((1 + c.tlref / 100) / (1 + c.exp_dep / 100) - 1) * 100 - c.us : 0);
-    line('USD/TRY oynaklığı (yıllık)', P(c.vol, 1), 'EWMA (90 gün ' + P(c.v90, 1) + ')');
-    line('Taşıma / oynaklık oranı', N(c.ratio, 1), '1\'in üstü cazip kabul edilir; kur kontrollü seyrettiği için gerçekleşen oynaklık düşük, oran bu yüzden çok yüksek çıkar', c.ratio >= 1 ? 1 : 0);
-    line('1 yıllık başabaş kur', N(c.be, 4), 'kur bunun altında kalırsa TL\'de durmak kazandırır');
+    line('TRY overnight yield (TLREF)', P(c.tlref), 'what the investor earns in TRY');
+    line('USD 3-month yield (US T-bill)', P(c.us), 'funding / alternative');
+    line('Nominal carry', PP(c.carry) + ' pp', 'in favour of TRY', c.carry);
+    line('Annual depreciation priced by VİOP', P(c.fwd_dep), c.fwd_days ? c.fwd_days + '-day contract · largely mirrors the rate gap' : '');
+    line('Survey 12-month depreciation expectation', P(c.exp_dep), 'CBRT Survey of Market Participants · ' + N(c.usd12, 2));
+    line('Net USD return if the survey is right', isN(c.exp_dep) ? PP(((1 + c.tlref / 100) / (1 + c.exp_dep / 100) - 1) * 100 - c.us) + ' pp' : '—', 'if USD/TRY rises as much as the survey expects', isN(c.exp_dep) ? ((1 + c.tlref / 100) / (1 + c.exp_dep / 100) - 1) * 100 - c.us : 0);
+    line('USD/TRY volatility (annualised)', P(c.vol, 1), '6M realised, weekly returns: same measure as FRD 6 and FXV 2');
+    line('Carry-to-volatility', N(c.ratio, 1), 'above 1 is usually seen as attractive. TLREF-based here; FRD 6 uses the policy rate. Realised volatility is low because the lira is managed, so the ratio comes out very high', c.ratio >= 1 ? 1 : 0);
+    line('1-year breakeven USD/TRY', N(c.be, 4), 'staying in TRY pays as long as USD/TRY stays below this');
   });
+
 
   // ---------- PPK: meeting calendar with every implied path ----------
   dash.calc('mm_ppk', { inputs: ['ois_path', 'fx_path', 'pka', 'mm_policy'], title: 'mm_ppk', fn: () => {

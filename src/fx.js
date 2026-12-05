@@ -102,7 +102,10 @@
 
   dash.calc('fx_reer', { inputs: ['reer'], title: 'fx_reer', fn: (r) => (r || []).filter((x) => isN(x.RK_T1_Y)).sort((a, b) => a.tarih < b.tarih ? -1 : 1).map((x) => ({ date: x.tarih, all: x.RK_T1_Y, em: x.RK_T2_Y, dm: x.RK_T3_Y })) });
   const todayISO = () => { const a = /(\d\d)\.(\d\d)\.(\d{4})/.exec(window.TT_ASOF || ''); return a ? a[3] + '-' + a[2] + '-' + a[1] : new Date().toISOString().slice(0, 10); };
-  dash.calc('fx_ops', { inputs: ['fxops'], title: 'fx_ops', fn: (r) => (r || []).filter((x) => isN(x.SWAPTEKTAR_TOTALSTOKSATIMYONLU) && x.tarih <= todayISO()).sort((a, b) => a.tarih < b.tarih ? -1 : 1).map((x) => ({ date: x.tarih, swap_sell: x.SWAPTEKTAR_TOTALSTOKSATIMYONLU / 1000, swap_buy: x.SWAPTEKTAR_TOTALSTOKALIMYONLU / 1000, fwd_total: x.TLUZVADDOV_S3 / 1000, fwd_cbrt: x.TLUZVADDOV_S2 / 1000 })) });
+  dash.calc('fx_ops', { inputs: ['fxops'], title: 'fx_ops', fn: (r) => { const all = (r || []).filter((x) => isN(x.SWAPTEKTAR_TOTALSTOKSATIMYONLU) && x.tarih <= todayISO()).sort((a, b) => a.tarih < b.tarih ? -1 : 1);
+    // weekly rows (with YEARWEEK) and, for recent weeks, daily rows: keep the daily ones where they exist
+    const dl = all.filter((x) => !x.YEARWEEK); const d0 = dl.length ? Date.parse(dl[0].tarih) - 6 * 864e5 : Infinity;
+    return all.filter((x) => !x.YEARWEEK || Date.parse(x.tarih) < d0).map((x) => ({ date: x.tarih, swap_sell: x.SWAPTEKTAR_TOTALSTOKSATIMYONLU / 1000, swap_buy: x.SWAPTEKTAR_TOTALSTOKALIMYONLU / 1000, fwd_total: x.TLUZVADDOV_S3 / 1000, fwd_cbrt: x.TLUZVADDOV_S2 / 1000 })); } });
 })();
 
 (function () {
@@ -110,7 +113,7 @@
   const N = (v, d) => v == null || isNaN(v) ? '—' : L.format(',.' + (d == null ? 2 : d) + 'f')(v);
   const sgn = (v) => v > 0 ? '+' : v < 0 ? '−' : '';
   const PC = (v, d) => v == null || isNaN(v) ? '—' : (Math.abs(v) < 0.005 ? '0.00' : sgn(v) + N(Math.abs(v), d == null ? 2 : d)) + '%';
-  const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
+  const rows = (id) => { const d = dash.data(id); if (d.status !== 'ok') return []; const x = d.data; return Array.isArray(x) ? x : (x && Array.isArray(x.rows) ? x.rows : []); };
   const tone = (el, v, inv) => { const x = inv ? -v : v; el.classList.toggle('up', typeof v === 'number' && x > 0.004); el.classList.toggle('dn', typeof v === 'number' && x < -0.004); };
   const cell = (tr, text, cls) => { const td = tr.insertCell(); td.textContent = text; if (cls) td.className = cls; return td; };
   const heat = (v, s) => v == null ? '' : v > 0 ? `rgba(46,230,107,${Math.min(0.7, Math.abs(v) / (s || 4))})` : `rgba(255,69,69,${Math.min(0.7, Math.abs(v) / (s || 4))})`;
@@ -128,6 +131,8 @@
   kv('fx-k-bsk', () => { const b = rows('fx_basket')[0]; return b && { text: N(b.basket, 4) }; });
   kv('fx-k-1y', () => { const f = rows('fx_fwdc').find((r) => r.tenor === '1Y'); return f && { text: N(f.fwd, 2) }; });
   kv('fx-k-1y-c', () => { const f = rows('fx_fwdc').find((r) => r.tenor === '1Y'); return f && { text: 'implied ' + PC(f.dep_period, 1) + ' · survey ' + N(f.survey12, 2) }; });
+  kv('fx-k-vol-c', () => { const t = rows('wcrs').find((r) => r.code === 'TRY'); const m = /^vol1y:\s*([\d.]+)/m.exec((window.TT_RAW && window.TT_RAW.fx_fwd) || '');
+    return { text: '20-day, annualised · 6M weekly ' + (t && t.vol != null ? N(t.vol, 1) + '%' : '—') + ' · 1Y daily ' + (m ? N(+m[1], 1) + '%' : '—') }; });
   kv('fx-k-vol', () => { const v = rows('fx_rvol'); const l = v[v.length - 1]; return l && { text: N(l.vol20, 1) + '%' }; });
   kv('fx-k-reer', () => { const r = rows('fx_reer'); const l = r[r.length - 1], y = r[r.length - 13]; return l && { text: N(l.all, 2) }; });
   kv('fx-k-reer-c', () => { const r = rows('fx_reer'); const l = r[r.length - 1], y = r[r.length - 13]; return l && y && { text: PC((l.all / y.all - 1) * 100, 1) + ' y/y · ' + TT.mShort(TT.parseD(l.date)) + (TT.parseD(l.date).getUTCMonth() ? ' ' + l.date.slice(0, 4) : ''), tone: l.all - y.all, inv: true }; });
@@ -148,10 +153,14 @@
     tb.replaceChildren();
     m.forEach((r) => { const tr = tb.insertRow(); cell(tr, r.ccy, 'hi'); C.forEach((c) => { const v = r[c]; const self = c === r.ccy; const td = cell(tr, self ? '1' : v == null ? '—' : N(v, dp(v)), 'r' + (self ? ' mu' : '') + (c === 'TRY' || r.ccy === 'TRY' ? ' yl' : '')); if (v == null) td.style.background = '#1a1a1a'; }); });
   });
+  let fxRng = 92;
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-fxrng]'); if (!b) return; fxRng = +b.dataset.fxrng; document.querySelectorAll('[data-fxrng]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); dash.draw('fx-usdtry'); });
   dash.draw('fx-usdtry', (el) => {
-    const u = rows('usd').filter((r) => typeof r.close === 'number').sort((a, b) => a.date < b.date ? -1 : 1); if (!u.length) return;
-    const f = rows('fx_fwdc');
-    TT.chart(el, [{ name: 'USD/TRY, CBRT daily', color: '#ffa028', width: 2.2, area: true, values: u.map((r) => ({ x: TT.parseD(r.date), y: r.close })) }], { height: 230, yFmt: (v) => N(v, 2), tipFmt: (v) => N(v, 4) });
+    const u = rows('usd').filter((r) => typeof r.close === 'number').map((r) => ({ x: TT.parseD(r.date), y: r.close })).filter((p) => p.x).sort((a, b) => a.x - b.x); if (!u.length) return;
+    // older history from the CBRT weekly/daily file (data/usd_w.txt), before the 3-month daily file starts
+    const w = rows('usd_w').filter((r) => typeof r.DK_USD_A_YTL === 'number').map((r) => ({ x: TT.parseD(r.tarih), y: r.DK_USD_A_YTL })).filter((p) => p.x && p.x < u[0].x).sort((a, b) => a.x - b.x);
+    const all = w.concat(u), t0 = fxRng ? +all[all.length - 1].x - fxRng * 864e5 : -Infinity;
+    TT.chart(el, [{ name: 'USD/TRY, CBRT', color: '#ffa028', width: 2.2, area: true, values: all.filter((p) => +p.x >= t0) }], { height: 230, yFmt: (v) => N(v, 2), tipFmt: (v) => N(v, 4) });
   });
 
   // WCRS: world currencies
@@ -160,9 +169,10 @@
     d3.select(el).selectAll('*').remove();
     const d = rows('wcrs').filter((r) => wReg === 'ALL' || r.region === wReg).filter((r) => r[wPer] != null).sort((a, b) => b[wPer] - a[wPer]);
     if (!d.length) return;
-    const Wd = Math.max(300, el.clientWidth), rowH = 16, m = { t: 6, r: 56, b: 22, l: 128 }, H = m.t + m.b + d.length * rowH;
+    const Wd = Math.max(300, el.clientWidth), rowH = 16, m = { t: 6, r: 12, b: 22, l: 172 }, H = m.t + m.b + d.length * rowH;
     const ext = d3.max(d, (r) => Math.abs(r[wPer])) || 1;
-    const x = d3.scaleLinear().domain([-ext, ext]).range([m.l, Wd - m.r]).nice();
+    // 25% headroom each side so the value label of the longest bar never runs into the currency names
+    const x = d3.scaleLinear().domain([-ext * 1.25, ext * 1.25]).range([m.l, Wd - m.r]);
     const svg = d3.select(el).append('svg').attr('width', Wd).attr('height', H).attr('role', 'img').attr('aria-label', 'Currency performance versus the US dollar');
     svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSize(-(H - m.t - m.b)).tickFormat(''));
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat((v) => v + '%').tickSizeOuter(0));
@@ -206,10 +216,10 @@
   });
   let cSort = { k: 'carry_vol', dir: -1 };
   dash.draw('fx-carry', (tb) => {
-    tb.replaceChildren();
+    tb.replaceChildren(); const cvMax = Math.max(0.3, d3.max(rows('wcrs').filter((r) => r.code !== 'TRY' && r.carry_vol != null), (r) => Math.abs(r.carry_vol)) || 1);
     rows('wcrs').filter((r) => r.carry != null).sort((a, b) => ((a[cSort.k] ?? -1e9) > (b[cSort.k] ?? -1e9) ? 1 : -1) * cSort.dir).forEach((r) => {
       const tr = tb.insertRow(); cell(tr, r.code, r.code === 'TRY' ? 'yl' : 'hi'); cell(tr, r.name, 'mu'); cell(tr, N(r.policy, 2) + '%', 'r'); tone(cell(tr, sgn(r.carry) + N(Math.abs(r.carry), 2) + ' pp', 'r'), r.carry);
-      cell(tr, r.vol == null ? '—' : N(r.vol, 1) + '%', 'r'); const c = cell(tr, r.carry_vol == null ? '—' : N(r.carry_vol, 2), 'r yl'); c.style.background = heat(r.carry_vol, 3);
+      cell(tr, r.vol == null ? '—' : N(r.vol, 1) + '%', 'r'); const c = cell(tr, r.carry_vol == null ? '—' : N(r.carry_vol, 2), 'r yl'); c.style.background = heat(r.carry_vol, cvMax); if (r.code === 'TRY') c.title = 'TRY is off the scale: managed-float volatility is very low, so the colours are scaled to the other currencies';
       const td = cell(tr, PC(r.m6), 'r'); tone(td, r.m6);
       const tot = r.m6 != null && r.carry != null ? r.m6 + r.carry / 2 : null; tone(cell(tr, PC(tot), 'r'), tot);
     });
@@ -248,7 +258,8 @@
     TT.chart(el, [{ name: 'CBRT swaps outstanding, sell-side, $ bn', color: '#ffa028', width: 2.2, values: r.map((x) => ({ x: TT.parseD(x.date), y: x.swap_sell })) }, { name: 'buy-side, $ bn', color: '#3cc8f0', values: r.map((x) => ({ x: TT.parseD(x.date), y: x.swap_buy })) }, { name: 'TRY-settled FX forwards sold, $ bn', color: '#c86bff', values: r.map((x) => ({ x: TT.parseD(x.date), y: x.fwd_total })) }], { height: 240, yFmt: (v) => N(v, 1), tipFmt: (v) => '$' + N(v, 2) + ' bn' });
   });
   dash.draw('fx-ops-table', (tb) => {
-    tb.replaceChildren(); const r = rows('fx_ops'); if (!r.length) return; const L = r[r.length - 1], B4 = r[r.length - 5], B0 = r[0];
+    tb.replaceChildren(); const r = rows('fx_ops'); if (!r.length) return; const L = r[r.length - 1], t4 = Date.parse(L.date) - 28 * 864e5, t6 = Date.parse(L.date) - 182 * 864e5;
+    const B4 = r.slice().reverse().find((x) => Date.parse(x.date) <= t4), B0 = r.slice().reverse().find((x) => Date.parse(x.date) <= t6) || r[0];
     [['CBRT FX/TRY & gold swaps, sell-side stock', 'swap_sell'], ['CBRT swaps, buy-side stock', 'swap_buy'], ['TRY-settled FX forwards sold (BIST + CBRT)', 'fwd_total'], ['  of which at the CBRT', 'fwd_cbrt']].forEach(([n, k]) => {
       const tr = tb.insertRow(); cell(tr, n, n.startsWith('  ') ? 'mu' : 'hi'); cell(tr, '$' + N(L[k], 2) + ' bn', 'r');
       const c4 = B4 ? L[k] - B4[k] : null, c0 = L[k] - B0[k]; tone(cell(tr, c4 == null ? '—' : sgn(c4) + N(Math.abs(c4), 2), 'r'), c4, true); tone(cell(tr, sgn(c0) + N(Math.abs(c0), 2), 'r'), c0, true);

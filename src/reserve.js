@@ -28,7 +28,7 @@
     const W = el.clientWidth || 600, H = o.height || 230, m = { t: 10, r: 10, b: 24, l: 44 };
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H + 22).style('display', 'block');
     const lg = svg.append('g').attr('transform', 'translate(' + m.l + ',' + (H + 6) + ')'); let lx = 0;
-    keys.forEach(([k, n, c]) => { const g = lg.append('g').attr('transform', 'translate(' + lx + ',0)'); g.append('rect').attr('width', 10).attr('height', 10).attr('fill', c); const t = g.append('text').attr('x', 14).attr('y', 9).attr('fill', '#9a9a9a').style('font-size', '10.5px').text(n); lx += 24 + t.node().getComputedTextLength(); });
+    let ly = 0; keys.forEach(([k, n, c]) => { const g = lg.append('g').attr('transform', 'translate(' + lx + ',' + ly + ')'); g.append('rect').attr('width', 10).attr('height', 10).attr('fill', c); const t = g.append('text').attr('x', 14).attr('y', 9).attr('fill', '#9a9a9a').style('font-size', '10.5px').text(n); const wd = 24 + t.node().getComputedTextLength(); if (lx && lx + wd > W - m.l - m.r) { lx = 0; ly += 15; g.attr('transform', 'translate(0,' + ly + ')'); } lx += wd; }); if (ly) svg.attr('height', H + 22 + ly);
     const pos = data.map((d) => d3.sum(keys, ([k]) => Math.max(0, d.v[k] || 0))), neg = data.map((d) => d3.sum(keys, ([k]) => Math.min(0, d.v[k] || 0)));
     const y = d3.scaleLinear().domain([Math.min(0, d3.min(neg)), Math.max(0, d3.max(pos))]).nice().range([H - m.b, m.t]);
     const x = d3.scaleBand().domain(data.map((d) => d.x)).range([m.l, W - m.r]).padding(0.18);
@@ -36,7 +36,7 @@
     const every = Math.ceil(data.length / 10);
     svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickValues(data.filter((d, i) => i % every === 0).map((d) => d.x)).tickFormat(o.xFmt || ((v) => v))).call((g) => g.selectAll('text').attr('fill', '#9a9a9a').style('font-size', '10px')).call((g) => g.selectAll('line,path').attr('stroke', '#333'));
     svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', '#666');
-    const tip = (d) => (o.xFmt ? o.xFmt(d.x) : d.x) + '\n' + keys.map(([k, n]) => n + ': ' + (o.tipFmt || N)(d.v[k])).join('\n') + (o.total ? '\nToplam: ' + (o.tipFmt || N)(d3.sum(keys, ([k]) => d.v[k] || 0)) : '');
+    const tip = (d) => (o.xFmt ? o.xFmt(d.x) : d.x) + '\n' + keys.map(([k, n]) => n + ': ' + (o.tipFmt || N)(d.v[k])).join('\n') + (o.total ? '\nTotal: ' + (o.tipFmt || N)(d3.sum(keys, ([k]) => d.v[k] || 0)) : '');
     data.forEach((d) => { let up = 0, dn = 0; keys.forEach(([k, n, c]) => { const v = d.v[k] || 0; if (!v) return; const a = v > 0 ? up : dn, b = a + v; if (v > 0) up = b; else dn = b;
       svg.append('rect').attr('x', x(d.x)).attr('width', x.bandwidth()).attr('y', y(Math.max(a, b))).attr('height', Math.max(1, Math.abs(y(a) - y(b)))).attr('fill', c).append('title').text(tip(d)); });
       if (o.total) { const t = d3.sum(keys, ([k]) => d.v[k] || 0); svg.append('circle').attr('cx', x(d.x) + x.bandwidth() / 2).attr('cy', y(t)).attr('r', 2.6).attr('fill', '#fff').append('title').text(tip(d)); } });
@@ -44,13 +44,26 @@
   const mlab = (iso) => { const M = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']; return M[+iso.slice(5, 7) - 1] + ' ' + iso.slice(2, 4); };
   const dlab = (iso) => iso.slice(8, 10) + '.' + iso.slice(5, 7);
 
+  const LE = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
+  const NE = (v, d) => isN(v) ? LE.format(',.' + (d == null ? 1 : d) + 'f')(v) : '—';
+  const SGE = (v, d, u) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + NE(Math.abs(v), d) + (u || '') : '—';
+  const PCE = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + NE(Math.abs(v), 1) + '%' : '—';
+  const MONE = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const mlabE = (iso) => MONE[+iso.slice(5, 7) - 1] + ' ' + iso.slice(2, 4);
+  const dlabE = (iso) => +iso.slice(8, 10) + ' ' + MONE[+iso.slice(5, 7) - 1];
+
   // ---------- REZV ----------
   dash.calc('rz_w', { inputs: ['cb_bs', 'usd_w', 'res_liq', 'fx_ops'], title: 'rz_w', fn: (bs, uw, rl, ops) => {
     const U = new Map(A(uw).map((r) => [r.tarih, r.DK_USD_A_YTL]));
     const K = byT(A(rl).filter((r) => isN(r.DOVVARNC_K14)));
     const O = A(ops).slice();
     let prev = null;
-    return byT(A(bs).filter((r) => isN(r.AB_A02) && isN(r.AB_A10))).map((r) => {
+    // the file holds weekly rows (Friday, with YEARWEEK) and, from Nov 2026, daily rows: keep the daily rows where they exist,
+    // then take the last observation of each week (UTC, Mon–Sun) so every change below is week-on-week; the latest week is week-to-date
+    const all = byT(A(bs).filter((r) => isN(r.AB_A02) && isN(r.AB_A10))); const dl = all.filter((r) => !r.YEARWEEK);
+    const d0 = dl.length ? Date.parse(dl[0].tarih) - 6 * 864e5 : Infinity; const wk = new Map();
+    all.filter((r) => !r.YEARWEEK || Date.parse(r.tarih) < d0).forEach((r) => wk.set(Math.floor((Date.parse(r.tarih) / 864e5 + 3) / 7), r));
+    return [...wk.values()].map((r) => {
       const u = U.get(r.tarih); if (!isN(u)) return null;
       const f = (v) => isN(v) ? v / u / 1e6 : null; // TL thousand → $ bn
       const o = { date: r.tarih, assets: f(r.AB_A02), fxl: f(r.AB_A10), ext: f(r.AB_A11), kamu: f(r.AB_A13), banks: f(r.AB_A14), usd: u };
@@ -64,46 +77,46 @@
     }).filter(Boolean);
   } });
   const RZ = () => rows('rz_w'), RZL = () => { const r = RZ(); return r[r.length - 1]; };
-  const COMP = [['c_assets', 'Dış varlıklar (brüt)', '#3cc8f0'], ['c_banks', 'Bankaların döviz mevduatı (ZK)', '#ffa028'], ['c_kamu', 'Hazine/kamu döviz mevduatı', '#c86bff'], ['c_ext', 'Dış yükümlülükler', '#ff6b9a'], ['c_other', 'Diğer döviz yükümlülükleri', '#8a8a8a']];
+  const COMP = [['c_assets', 'Foreign assets (gross)', '#3cc8f0'], ['c_banks', 'Banks’ FX deposits', '#ffa028'], ['c_kamu', 'Public FX deposits', '#c86bff'], ['c_ext', 'External liabilities', '#ff6b9a'], ['c_other', 'Other FX liabilities', '#8a8a8a']];
   const sumN = (k, n) => d3.sum(RZ().slice(-n), (x) => x[k] || 0);
-  kv('rz-k-gross', () => { const x = RZL(); return x && { text: '$' + N(x.assets, 1) + 'mr' }; });
-  kv('rz-k-gross-c', () => { const x = RZL(); return x && { text: 'brüt (TCMB dış varlıkları) · haftalık ' + SG(x.c_assets, 1), tone: x.c_assets }; });
-  kv('rz-k-net', () => { const x = RZL(); return x && { text: '$' + N(x.net, 1) + 'mr' }; });
-  kv('rz-k-net-c', () => { const x = RZL(); return x && { text: 'net rezerv · haftalık ' + SG(x.d_net, 1) + ' · 4H ' + SG(sumN('d_net', 4), 1), tone: x.d_net }; });
-  kv('rz-k-ex', () => { const x = RZL(); return x && isN(x.exswap) && { text: SG(x.exswap, 1) + ' mr $', tone: x.exswap }; });
-  kv('rz-k-ex-c', () => { const x = RZL(); return x && { text: 'swap hariç net · swap/forward kısa poz. $' + N(Math.abs(x.swapfwd || 0), 1) + 'mr (' + (x.swapMonth ? mlab(x.swapMonth) : '—') + ')' }; });
-  kv('rz-k-peak', () => { const r = RZ().filter((x) => x.date >= RZL().date.slice(0, 4) + '-01-01'); if (!r.length) return null; const pk = d3.max(r, (x) => x.net); return { text: SG(RZL().net - pk, 1) + ' mr $', tone: RZL().net - pk }; });
-  kv('rz-k-peak-c', () => { const r = RZ().filter((x) => x.date >= RZL().date.slice(0, 4) + '-01-01'); if (!r.length) return null; const p = r.reduce((a, b) => (b.net > a.net ? b : a)); return { text: 'net rezervde yıl içi zirveden (' + dlab(p.date) + ', $' + N(p.net, 1) + 'mr)' }; });
-  kv('rz-k-src', () => { const x = RZL(); if (!x || !isN(x.d_net)) return null; const c = COMP.map(([k, n]) => [n, x[k]]).sort((a, b) => a[1] - b[1])[0]; return { text: c[1] < 0 ? c[0].split(' (')[0] : 'artış', tone: c[1] }; });
-  kv('rz-k-src-c', () => { const x = RZL(); if (!x) return null; const c = COMP.map(([k, n]) => [n, x[k]]).sort((a, b) => a[1] - b[1])[0]; return { text: 'son haftada net rezervi en çok düşüren kalem · ' + SG(c[1], 1) + ' mr $' }; });
+  kv('rz-k-gross', () => { const x = RZL(); return x && { text: '$' + NE(x.assets, 1) + 'bn' }; });
+  kv('rz-k-gross-c', () => { const x = RZL(); return x && { text: 'CBRT foreign assets, analytical BS · w/w ' + SGE(x.c_assets, 1), tone: x.c_assets }; });
+  kv('rz-k-net', () => { const x = RZL(); return x && { text: '$' + NE(x.net, 1) + 'bn' }; });
+  kv('rz-k-net-c', () => { const x = RZL(); return x && { text: 'net reserves · w/w ' + SGE(x.d_net, 1) + ' · 4W ' + SGE(sumN('d_net', 4), 1), tone: x.d_net }; });
+  kv('rz-k-ex', () => { const x = RZL(); return x && isN(x.exswap) && { text: SGE(x.exswap, 1) + ' bn $', tone: x.exswap }; });
+  kv('rz-k-ex-c', () => { const x = RZL(); return x && { text: 'net ex-swaps · swap/forward short position $' + NE(Math.abs(x.swapfwd || 0), 1) + 'bn (' + (x.swapMonth ? mlabE(x.swapMonth) : '—') + ')' }; });
+  kv('rz-k-peak', () => { const r = RZ().filter((x) => x.date >= RZL().date.slice(0, 4) + '-01-01'); if (!r.length) return null; const pk = d3.max(r, (x) => x.net); return { text: SGE(RZL().net - pk, 1) + ' bn $', tone: RZL().net - pk }; });
+  kv('rz-k-peak-c', () => { const r = RZ().filter((x) => x.date >= RZL().date.slice(0, 4) + '-01-01'); if (!r.length) return null; const p = r.reduce((a, b) => (b.net > a.net ? b : a)); return { text: 'net reserves vs year high (' + dlabE(p.date) + ', $' + NE(p.net, 1) + 'bn)' }; });
+  kv('rz-k-src', () => { const x = RZL(); if (!x || !isN(x.d_net)) return null; const c = COMP.map(([k, n]) => [n, x[k]]).sort((a, b) => a[1] - b[1])[0]; const SH = { 'Foreign assets (gross)': 'Foreign assets', 'Banks’ FX deposits': 'Banks’ FX dep.', 'Public FX deposits': 'Public FX dep.', 'External liabilities': 'External liab.', 'Other FX liabilities': 'Other liab.' }; return { text: c[1] < 0 ? SH[c[0]] || c[0] : 'rise', tone: c[1] }; });
+  kv('rz-k-src-c', () => { const x = RZL(); if (!x) return null; const c = COMP.map(([k, n]) => [n, x[k]]).sort((a, b) => a[1] - b[1])[0]; return { text: 'item that cut net reserves most this week · ' + SGE(c[1], 1) + ' bn $' }; });
 
-  dash.draw('rz-lines', (el) => { const r = RZ(); if (!r.length) return empty(el, 'Analitik bilanço verisi yok (data/cb_bs.txt).');
+  dash.draw('rz-lines', (el) => { const r = RZ(); if (!r.length) return empty(el, 'No analytical balance sheet data (data/cb_bs.txt).');
     const s = (k, n, c, w, ds) => ({ name: n, color: c, width: w, dash: ds, values: r.filter((x) => isN(x[k])).map((x) => ({ x: D(x.date), y: x[k] })) });
-    TT.chart(el, [s('assets', 'Brüt (dış varlıklar)', '#3cc8f0', 2), s('net', 'Net rezerv', '#ffd23c', 2.6), s('exswap', 'Swap hariç net', '#ff4545', 2.2, true)], { height: 250, yFmt: (v) => '$' + N(v, 0), tipFmt: (v) => '$' + N(v, 1) + 'mr', refs: [{ y: 0, label: '0' }] }); });
-  dash.draw('rz-src', (el) => { const r = RZ().filter((x) => isN(x.d_net)).slice(-26); if (!r.length) return empty(el, 'Veri yok.');
-    stack(el, r.map((x) => ({ x: x.date, v: Object.fromEntries(COMP.map(([k]) => [k, x[k]])) })), COMP, { height: 240, xFmt: dlab, yFmt: (v) => N(v, 0), tipFmt: (v) => SG(v, 2, ' mr $'), total: true }); });
-  dash.draw('rz-src-last', (el) => { const x = RZL(); if (!x || !isN(x.d_net)) return empty(el, 'Veri yok.');
-    const rowsH = COMP.map(([k, n, c]) => ({ label: n, v: x[k], color: c })).concat([{ label: 'NET DEĞİŞİM', v: x.d_net, hl: true }]);
-    TT.hbars(el, rowsH, { lw: 200, rh: 22, fmt: (v) => SG(v, 2, ' mr $') }); });
-  dash.draw('rz-src-4w', (el) => { const r = RZ().slice(-4); if (r.length < 4) return empty(el, 'Veri yok.');
-    TT.hbars(el, COMP.map(([k, n, c]) => ({ label: n, v: d3.sum(r, (x) => x[k] || 0), color: c })).concat([{ label: 'NET DEĞİŞİM (4H)', v: d3.sum(r, (x) => x.d_net || 0), hl: true }]), { lw: 200, rh: 22, fmt: (v) => SG(v, 2, ' mr $') }); });
-  dash.draw('rz-liab', (el) => { const r = RZ(); if (!r.length) return empty(el, 'Veri yok.');
+    TT.chart(el, [s('assets', 'Gross (foreign assets)', '#3cc8f0', 2), s('net', 'Net reserves', '#ffd23c', 2.6), s('exswap', 'Net ex-swaps', '#ff4545', 2.2, true)], { height: 250, yFmt: (v) => '$' + NE(v, 0), tipFmt: (v) => '$' + NE(v, 1) + 'bn', refs: [{ y: 0, label: '0' }] }); });
+  dash.draw('rz-src', (el) => { const r = RZ().filter((x) => isN(x.d_net)).slice(-26); if (!r.length) return empty(el, 'No data.');
+    stack(el, r.map((x) => ({ x: x.date, v: Object.fromEntries(COMP.map(([k]) => [k, x[k]])) })), COMP, { height: 240, xFmt: dlabE, yFmt: (v) => NE(v, 0), tipFmt: (v) => SGE(v, 2, ' bn $'), total: true }); });
+  dash.draw('rz-src-last', (el) => { const x = RZL(); if (!x || !isN(x.d_net)) return empty(el, 'No data.');
+    const rowsH = COMP.map(([k, n, c]) => ({ label: n, v: x[k], color: c })).concat([{ label: 'NET CHANGE', v: x.d_net, hl: true }]);
+    TT.hbars(el, rowsH, { lw: 160, rh: 22, fmt: (v) => SGE(v, 2, ' bn $'), tickFmt: (v) => NE(v, 0) }); });
+  dash.draw('rz-src-4w', (el) => { const r = RZ().slice(-4); if (r.length < 4) return empty(el, 'No data.');
+    TT.hbars(el, COMP.map(([k, n, c]) => ({ label: n, v: d3.sum(r, (x) => x[k] || 0), color: c })).concat([{ label: 'NET CHANGE (4W)', v: d3.sum(r, (x) => x.d_net || 0), hl: true }]), { lw: 160, rh: 22, fmt: (v) => SGE(v, 2, ' bn $'), tickFmt: (v) => NE(v, 0) }); });
+  dash.draw('rz-liab', (el) => { const r = RZ(); if (!r.length) return empty(el, 'No data.');
     const s = (k, n, c, w) => ({ name: n, color: c, width: w, values: r.filter((x) => isN(x[k])).map((x) => ({ x: D(x.date), y: x[k] })) });
-    TT.chart(el, [s('fxl', 'Toplam döviz yükümlülükleri', '#e8e8e8', 2.2), s('banks', 'Bankaların döviz mevduatı (ZK)', '#ffa028', 1.8), s('ext', 'Dış yükümlülükler', '#ff6b9a', 1.6), s('kamu', 'Hazine/kamu döviz mevduatı', '#c86bff', 1.6)], { height: 230, yFmt: (v) => '$' + N(v, 0), tipFmt: (v) => '$' + N(v, 1) + 'mr' }); });
+    TT.chart(el, [s('fxl', 'Total FX liabilities', '#e8e8e8', 2.2), s('banks', 'Banks’ FX deposits', '#ffa028', 1.8), s('ext', 'External liabilities', '#ff6b9a', 1.6), s('kamu', 'Public FX deposits', '#c86bff', 1.6)], { height: 230, yFmt: (v) => '$' + NE(v, 0), tipFmt: (v) => '$' + NE(v, 1) + 'bn' }); });
   dash.calc('rz_mix', { inputs: ['res_liq'], title: 'rz_mix', fn: (rl) => byT(A(rl).filter((r) => isN(r.REZVARPD_K1))).map((r) => {
     const g = (r.REZVARPD_K10 || 0) / 1000, se = (r.REZVARPD_K3 || 0) / 1000, ca = (r.REZVARPD_K4 || 0) / 1000, imf = (r.REZVARPD_K8 || 0) / 1000, tot = r.REZVARPD_K1 / 1000;
     return { date: r.tarih, total: tot, gold: g, sec: se, cash: ca, imf, other: Math.max(0, tot - g - se - ca - imf), swapfwd: isN(r.DOVVARNC_K14) ? r.DOVVARNC_K14 / 1000 : null, goldShare: tot ? g / tot * 100 : null };
   }) });
-  const MIX = [['gold', 'Altın', '#ffd23c'], ['sec', 'Menkul kıymetler', '#3cc8f0'], ['cash', 'Nakit ve mevduat', '#2ee66b'], ['imf', 'IMF/SDR', '#c86bff'], ['other', 'Diğer', '#8a8a8a']];
-  dash.draw('rz-mix', (el) => { const r = rows('rz_mix').slice(-24); if (!r.length) return empty(el, 'Rezerv likiditesi tablosu yok (data/res_liq.txt).');
-    stack(el, r.map((x) => ({ x: x.date, v: Object.fromEntries(MIX.map(([k]) => [k, x[k]])) })), MIX, { height: 240, xFmt: mlab, yFmt: (v) => N(v, 0), tipFmt: (v) => '$' + N(v, 1) + 'mr', total: true }); });
-  kv('rz-k-gold', () => { const r = rows('rz_mix'); const x = r[r.length - 1]; return x && { text: '%' + N(x.goldShare, 0) }; });
-  kv('rz-k-gold-c', () => { const r = rows('rz_mix'); const x = r[r.length - 1]; return x && { text: 'altının resmi rezervlerdeki payı · $' + N(x.gold, 1) + 'mr / $' + N(x.total, 1) + 'mr (' + mlab(x.date) + ')' }; });
-  dash.draw('rz-swap', (el) => { const r = rows('rz_mix').filter((x) => isN(x.swapfwd)).slice(-36); if (!r.length) return empty(el, 'Veri yok.');
-    TT.bars(el, r.map((x) => ({ x: D(x.date), y: x.swapfwd })), { label: 'Swap + forward net kısa pozisyon, mr $ (negatif = TCMB vadede döviz verecek)', signColor: true, height: 170, yFmt: (v) => N(v, 0), tipFmt: (v) => SG(v, 1, ' mr $') }); });
+  const MIX = [['gold', 'Gold', '#ffd23c'], ['sec', 'Securities', '#3cc8f0'], ['cash', 'Cash and deposits', '#2ee66b'], ['imf', 'IMF/SDR', '#c86bff'], ['other', 'Other', '#8a8a8a']];
+  dash.draw('rz-mix', (el) => { const r = rows('rz_mix').slice(-24); if (!r.length) return empty(el, 'No reserve-template data (data/res_liq.txt).');
+    stack(el, r.map((x) => ({ x: x.date, v: Object.fromEntries(MIX.map(([k]) => [k, x[k]])) })), MIX, { height: 240, xFmt: mlabE, yFmt: (v) => NE(v, 0), tipFmt: (v) => '$' + NE(v, 1) + 'bn', total: true }); });
+  kv('rz-k-gold', () => { const r = rows('rz_mix'); const x = r[r.length - 1]; return x && { text: NE(x.goldShare, 0) + '%' }; });
+  kv('rz-k-gold-c', () => { const r = rows('rz_mix'); const x = r[r.length - 1]; return x && { text: 'gold share of official reserves · $' + NE(x.gold, 1) + 'bn / $' + NE(x.total, 1) + 'bn (' + mlabE(x.date) + ')' }; });
+  dash.draw('rz-swap', (el) => { const r = rows('rz_mix').filter((x) => isN(x.swapfwd)).slice(-36); if (!r.length) return empty(el, 'No data.');
+    TT.bars(el, r.map((x) => ({ x: D(x.date), y: x.swapfwd })), { label: 'Swap + forward net short position, $ bn (negative = CBRT owes FX at maturity)', signColor: true, height: 170, yFmt: (v) => NE(v, 0), tipFmt: (v) => SGE(v, 1, ' bn $') }); });
   dash.draw('rz-tbl', (tb) => { tb.replaceChildren();
-    RZ().slice().reverse().slice(0, 12).forEach((x) => { const c = trow(tb); c(dlab(x.date) + '.' + x.date.slice(0, 4), 'hi'); c(N(x.assets, 1), 'r'); c(N(x.fxl, 1), 'r'); c(N(x.net, 1), 'r yl'); c(isN(x.exswap) ? SG(x.exswap, 1) : '—', 'r');
-      tone(c(SG(x.d_net, 2), 'r'), x.d_net); COMP.forEach(([k]) => tone(c(SG(x[k], 2), 'r mu'), x[k])); }); });
+    RZ().slice().reverse().slice(0, 12).forEach((x) => { const c = trow(tb); c(dlabE(x.date) + ' ' + x.date.slice(0, 4), 'hi'); c(NE(x.assets, 1), 'r'); c(NE(x.fxl, 1), 'r'); c(NE(x.net, 1), 'r yl'); c(isN(x.exswap) ? SGE(x.exswap, 1) : '—', 'r');
+      tone(c(SGE(x.d_net, 2), 'r'), x.d_net); COMP.forEach(([k]) => tone(c(SGE(x[k], 2), 'r mu'), x[k])); }); });
 
   // ---------- LIKT ----------
   // the file holds weekly rows (dated by the week's Friday, with YEARWEEK) and, for recent weeks, daily rows: use the daily

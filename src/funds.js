@@ -113,7 +113,7 @@
     const x = d3.scaleLinear().domain(d3.extent(vals)).nice().range([m.l, W - m.r]);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', el.getAttribute('aria-label') || 'Bar chart');
     svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${m.t})`).call(d3.axisTop(x).ticks(6).tickSize(-(H - m.t - m.b)).tickFormat(''));
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat((v) => o.fmt ? o.fmt(v) : v + '%'));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat((v) => o.tickFmt ? o.tickFmt(v) : o.fmt ? o.fmt(v) : v + '%'));
     const an = TT.anim && TT.motion();
     const g = svg.append('g').selectAll('g').data(data).join('g').attr('transform', (d, i) => `translate(0,${m.t + i * rh})`);
     g.append('text').attr('x', m.l - 6).attr('y', rh / 2 + 3.5).attr('text-anchor', 'end').style('fill', (d) => d.hl ? '#ffd23c' : '#d8d8d8').style('font-size', '10.5px').text((d) => d.label);

@@ -74,6 +74,14 @@
   kv('dt-k-last', () => { const t = rows('dt_trade'); const x = t[t.length - 1]; return x && { text: '$' + N(x.exp, 1) + 'mr' }; });
   kv('dt-k-last-c', () => { const t = rows('dt_trade'); const x = t[t.length - 1]; return x && { text: 'ihracat ' + x.m + ' · yıllık ' + PC(x.exp_y), tone: x.exp_y }; });
 
+  const LE = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
+  const NE = (v, d) => isN(v) ? LE.format(',.' + (d == null ? 1 : d) + 'f')(v) : '—';
+  const SGE = (v, d, u) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + NE(Math.abs(v), d) + (u || '') : '—';
+  const PCE = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + NE(Math.abs(v), 1) + '%' : '—';
+  const MONE = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const mlabE = (iso) => MONE[+iso.slice(5, 7) - 1] + ' ' + iso.slice(2, 4);
+  const dlabE = (iso) => +iso.slice(8, 10) + ' ' + MONE[+iso.slice(5, 7) - 1];
+
   // ---------- 3–4. FLOW: foreign flows + reserves ----------
   const nearest = (arr, date) => { let b = null; for (const x of arr) { if (x.date <= date) b = x; else break; } return b; };
   dash.calc('fl_week', { inputs: ['nonres', 'reserves', 'fx_ops', 'usd', 'xu100_hist'], title: 'fl_week', fn: (nr, rz, ops, usd, xu) => {
@@ -100,34 +108,34 @@
   } });
   const FL = () => rows('fl_week'), FLL = () => { const f = FL(); return f[f.length - 1]; };
   const sumN = (k, n) => d3.sum(FL().slice(-n), (x) => x[k] || 0);
-  kv('fl-k-bond', () => { const x = FLL(); return x && isN(x.bond_flow) && { text: SG(x.bond_flow * 1000, 0, ' mn $') }; });
-  kv('fl-k-bond-c', () => { const x = FLL(); return x && { text: 'yabancı DİBS, hafta ' + TT.dt(x.date) + ' · 4H ' + SG(sumN('bond_flow', 4), 2, ' mr $'), tone: x.bond_flow }; });
-  kv('fl-k-eq', () => { const x = FL().filter((r) => isN(r.eq_flow)).pop(); return x && { text: SG(x.eq_flow * 1000, 0, ' mn $') }; });
-  kv('fl-k-eq-c', () => { const x = FL().filter((r) => isN(r.eq_flow)).pop(); return x && { text: 'yabancı hisse, fiyat etkisi hariç (tahmin) · 4H ' + SG(sumN('eq_flow', 4), 2, ' mr $'), tone: x.eq_flow }; });
-  kv('fl-k-res', () => { const x = FL().filter((r) => isN(r.gross)).pop(); return x && { text: '$' + N(x.gross, 1) + 'mr' }; });
-  kv('fl-k-res-c', () => { const x = FL().filter((r) => isN(r.gross)).pop(); return x && { text: 'brüt rezerv · haftalık ' + SG(x.d_gross, 1, ' mr $') + ' · 4H ' + SG(sumN('d_gross', 4), 1), tone: x.d_gross }; });
-  kv('fl-k-ex', () => { const x = FL().filter((r) => isN(r.ex_swap)).pop(); return x && { text: '$' + N(x.ex_swap, 1) + 'mr' }; });
-  kv('fl-k-ex-c', () => { const x = FL().filter((r) => isN(r.ex_swap)).pop(); return x && { text: 'brüt − TCMB alım yönlü swap stoku ($' + N(x.swap || 0, 1) + 'mr)' }; });
+  kv('fl-k-bond', () => { const x = FLL(); return x && isN(x.bond_flow) && { text: SGE(x.bond_flow * 1000, 0, ' mn $') }; });
+  kv('fl-k-bond-c', () => { const x = FLL(); return x && { text: 'non-resident T-bonds, week of ' + TT.dt(x.date) + ' · 4W ' + SGE(sumN('bond_flow', 4), 2, ' bn $'), tone: x.bond_flow }; });
+  kv('fl-k-eq', () => { const x = FL().filter((r) => isN(r.eq_flow)).pop(); return x && { text: SGE(x.eq_flow * 1000, 0, ' mn $') }; });
+  kv('fl-k-eq-c', () => { const x = FL().filter((r) => isN(r.eq_flow)).pop(); return x && { text: 'non-resident equities, ex price effect (estimate) · 4W ' + SGE(sumN('eq_flow', 4), 2, ' bn $'), tone: x.eq_flow }; });
+  kv('fl-k-res', () => { const x = FL().filter((r) => isN(r.gross)).pop(); return x && { text: '$' + NE(x.gross, 1) + 'bn' }; });
+  kv('fl-k-res-c', () => { const x = FL().filter((r) => isN(r.gross)).pop(); return x && { text: 'official reserves · w/w ' + SGE(x.d_gross, 1, ' bn $') + ' · 4W ' + SGE(sumN('d_gross', 4), 1), tone: x.d_gross }; });
+  kv('fl-k-ex', () => { const x = FL().filter((r) => isN(r.ex_swap)).pop(); return x && { text: '$' + NE(x.ex_swap, 1) + 'bn' }; });
+  kv('fl-k-ex-c', () => { const x = FL().filter((r) => isN(r.ex_swap)).pop(); return x && { text: 'official reserves − CBRT buy-side swap stock ($' + NE(x.swap || 0, 1) + 'bn)' }; });
   dash.draw('fl-flows', (el) => {
-    const f = FL().filter((x) => isN(x.bond_flow) || isN(x.eq_flow)); if (!f.length) return empty(el, 'Veri yok.');
-    TT.chart(el, [{ name: 'DİBS akışı, mr $', color: '#3cc8f0', width: 2.2, dots: true, values: f.map((x) => ({ x: D(x.date), y: x.bond_flow })) }, { name: 'Hisse akışı (fiyat etkisi hariç), mr $', color: '#ffa028', width: 2.2, dots: true, values: f.map((x) => ({ x: D(x.date), y: isN(x.eq_flow) ? x.eq_flow : null })) }],
-      { height: 230, yFmt: (v) => N(v, 1), tipFmt: (v) => SG(v, 2, ' mr $'), refs: [{ y: 0, label: '0' }] });
+    const f = FL().filter((x) => isN(x.bond_flow) || isN(x.eq_flow)); if (!f.length) return empty(el, 'No data.');
+    TT.chart(el, [{ name: 'T-bond flow, $ bn', color: '#3cc8f0', width: 2.2, dots: true, values: f.map((x) => ({ x: D(x.date), y: x.bond_flow })) }, { name: 'Equity flow (ex price effect), $ bn', color: '#ffa028', width: 2.2, dots: true, values: f.map((x) => ({ x: D(x.date), y: isN(x.eq_flow) ? x.eq_flow : null })) }],
+      { height: 230, yFmt: (v) => NE(v, 1), tipFmt: (v) => SGE(v, 2, ' bn $'), refs: [{ y: 0, label: '0' }] });
   });
   dash.draw('fl-stocks', (el) => {
-    const f = FL().filter((x) => isN(x.bond_stock)); if (!f.length) return empty(el, 'Veri yok.');
+    const f = FL().filter((x) => isN(x.bond_stock)); if (!f.length) return empty(el, 'No data.');
     const s = (k, n, c, w) => ({ name: n, color: c, width: w, values: f.filter((x) => isN(x[k])).map((x) => ({ x: D(x.date), y: x[k] })) });
-    TT.chart(el, [s('eq_stock', 'Hisse', '#ffa028', 2), s('eb_stock', 'Eurobond', '#c86bff', 1.6), s('bond_stock', 'DİBS', '#3cc8f0', 2)], { height: 230, yFmt: (v) => '$' + N(v, 0), tipFmt: (v) => '$' + N(v, 2) + 'mr' });
+    TT.chart(el, [s('eq_stock', 'Equities', '#ffa028', 2), s('eb_stock', 'Eurobond', '#c86bff', 1.6), s('bond_stock', 'T-bonds', '#3cc8f0', 2)], { height: 230, yFmt: (v) => '$' + NE(v, 0), tipFmt: (v) => '$' + NE(v, 2) + 'bn' });
   });
   dash.draw('fl-res', (el) => {
-    const f = FL().filter((x) => isN(x.gross)); if (!f.length) return empty(el, 'Veri yok.');
+    const f = FL().filter((x) => isN(x.gross)); if (!f.length) return empty(el, 'No data.');
     const s = (k, n, c, w, ds) => ({ name: n, color: c, width: w, dash: ds, values: f.filter((x) => isN(x[k])).map((x) => ({ x: D(x.date), y: x[k] })) });
-    TT.chart(el, [s('gross', 'Brüt rezerv', '#ffd23c', 2.4), s('ex_swap', 'Swap hariç (yaklaşık)', '#2ee66b', 1.8, true), s('fx', 'Döviz', '#3cc8f0', 1.4), s('gold', 'Altın', '#ffa028', 1.4)], { height: 230, yFmt: (v) => '$' + N(v, 0), tipFmt: (v) => '$' + N(v, 1) + 'mr' });
+    TT.chart(el, [s('gross', 'Official reserves', '#ffd23c', 2.4), s('ex_swap', 'Ex-swaps (approx.)', '#2ee66b', 1.8, true), s('fx', 'FX', '#3cc8f0', 1.4), s('gold', 'Gold', '#ffa028', 1.4)], { height: 230, yFmt: (v) => '$' + NE(v, 0), tipFmt: (v) => '$' + NE(v, 1) + 'bn' });
   });
   dash.draw('fl-tbl', (tb) => {
     tb.replaceChildren();
     FL().slice().reverse().slice(0, 12).forEach((x) => { const c = tr(tb);
-      c(TT.dt(x.date), 'hi'); tone(c(SG(isN(x.bond_flow) ? x.bond_flow * 1000 : null, 0), 'r'), x.bond_flow); tone(c(SG(isN(x.eq_flow) ? x.eq_flow * 1000 : null, 0), 'r'), x.eq_flow); tone(c(PC(x.xu_usd), 'r mu'), x.xu_usd);
-      c(isN(x.gross) ? N(x.gross, 1) : '—', 'r yl'); tone(c(SG(x.d_gross, 2), 'r'), x.d_gross); tone(c(SG(x.d_gold, 2), 'r mu'), x.d_gold); tone(c(SG(x.d_fx, 2), 'r mu'), x.d_fx); c(isN(x.ex_swap) ? N(x.ex_swap, 1) : '—', 'r'); });
+      c(TT.dt(x.date), 'hi'); tone(c(SGE(isN(x.bond_flow) ? x.bond_flow * 1000 : null, 0), 'r'), x.bond_flow); tone(c(SGE(isN(x.eq_flow) ? x.eq_flow * 1000 : null, 0), 'r'), x.eq_flow); tone(c(PCE(x.xu_usd), 'r mu'), x.xu_usd);
+      c(isN(x.gross) ? NE(x.gross, 1) : '—', 'r yl'); tone(c(SGE(x.d_gross, 2), 'r'), x.d_gross); tone(c(SGE(x.d_gold, 2), 'r mu'), x.d_gold); tone(c(SGE(x.d_fx, 2), 'r mu'), x.d_fx); c(isN(x.ex_swap) ? NE(x.ex_swap, 1) : '—', 'r'); });
   });
 
   // ---------- 5. ALERT strip (global) ----------
