@@ -3,7 +3,7 @@
 (function () {
   const P = window.TTparse;
   const opt = (f) => (a) => (typeof a.answer === 'string' && !a.answer.trim()) ? [] : f(a);
-  ['kap', 'gundem', 'lig'].forEach((id) => dash.loader(id, { description: '', fn: opt(P.tsv) }));
+  ['kap', 'gundem'].forEach((id) => dash.loader(id, { description: '', fn: opt(P.tsv) }));
   const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
   const byDateDesc = (a) => a.slice().sort((x, y) => (String(y.date) > String(x.date) ? 1 : String(y.date) < String(x.date) ? -1 : 0));
   const MON = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
@@ -46,6 +46,13 @@
       b.addEventListener('click', () => { kapType = t; el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); window.TTredraw('nw-kap'); }); el.appendChild(b); });
     const inp = document.createElement('input'); inp.type = 'search'; inp.placeholder = 'Kod ya da kelime ara (ör. THYAO, sipariş)'; inp.className = 'nw-search'; inp.setAttribute('aria-label', 'KAP bildirimlerinde ara');
     inp.addEventListener('input', () => { kapFilter = inp.value.trim().toLocaleUpperCase('tr'); window.TTredraw('nw-kap'); }); el.appendChild(inp);
+  });
+  // MARKETS › MKT: the latest KAP disclosures (full list in EQUITIES › KAP)
+  dash.draw('ov-kap', (tb) => {
+    tb.replaceChildren(); const r = byDateDesc(rows('kap')).slice(0, 6);
+    if (!r.length) { const td = tb.insertRow().insertCell(); td.className = 'mu'; td.textContent = 'No KAP data yet.'; return; }
+    r.forEach((x) => { const tr = tb.insertRow(); const d = tr.insertCell(); d.className = 'mu'; d.textContent = dt(x.date).split(' ').slice(0, 2).join(' ');
+      const c = tr.insertCell(); c.className = 'nw-code'; c.textContent = x.code; const s = tr.insertCell(); s.appendChild(link(x.summary || x.title || '', x.url)); });
   });
   dash.draw('nw-kap', (tb) => {
     tb.replaceChildren(); const pm = priceMap();
