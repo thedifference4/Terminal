@@ -538,7 +538,7 @@ def kap_calendar():
     up = [x for x in tsv('kap_cal') if str(x.get('date', ''))[:10] >= NOW.strftime('%Y-%m-%d')]
     if up:
         first = sorted(up, key=lambda x: str(x.get('date')))[:4]
-        add('kapcal', 'KAP TAKVİM', f"KAP'ta önümüzdeki günlerde {len(up)} şirketin bildirim yapması bekleniyor; ilk sırada {', '.join(str(x.get('code')) for x in first)} var.", 'kap', 'equity', 'KAPS', 1)
+        add('kapcal', 'KAP TAKVİM', f"KAP'ta önümüzdeki günlerde {len(up)} şirketin bildirim yapması bekleniyor; ilk sırada {', '.join(str(x.get('code')) for x in first)} var.", 'kap', 'equity', 'KAP', 1)
 
 
 def main():
