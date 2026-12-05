@@ -346,7 +346,7 @@ def housing():
         t = f"Konut satışları {ayek(a['key'])} geçen yılın aynı ayına göre {pct(abs(yoy))} {'artarak' if yoy > 0 else 'azalarak'} {tr(a['AKONUTSAT1_KTRTOPLAM'], 0)} adet oldu."
         if isn(a.get('AKONUTSAT2_KTRTOPLAM')):
             t += f" İpotekli satışların payı {pct(a['AKONUTSAT2_KTRTOPLAM'] / a['AKONUTSAT1_KTRTOPLAM'] * 100)}."
-        add('house', 'KONUT', t, 'evds', 'private', 'TRPM', 1, a['key'])
+        add('house', 'KONUT', t, 'evds', 'eco', 'HOUS', 1, a['key'])
     k = [x for x in r if isn(x.get('KFE_TR'))]
     if len(k) >= 13:
         a = k[-1]
