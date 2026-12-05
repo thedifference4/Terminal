@@ -285,6 +285,7 @@ ul.soon li::marker { color: var(--am); }
 .mk-charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 10px; }
 .mk-chh { display: flex; gap: 8px; align-items: baseline; font-size: 11px; } .mk-chh b { color: var(--yl); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; } .mk-chh .v { color: var(--tx); margin-left: auto; } .mk-chh .c { font-size: 10.5px; }
 .mk-low { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } @media (max-width: 900px) { .mk-low { grid-template-columns: 1fr; } }
+p.dd a { color: var(--am); text-decoration: none; } p.dd a:hover { text-decoration: underline; }
 </style>
 
 <div class="bt">
@@ -305,6 +306,7 @@ ul.soon li::marker { color: var(--am); }
     <button role="tab" data-tab="deriv"><span class="k">5</span>DERIVATIVES</button>
     <button role="tab" data-tab="mm"><span class="k">6</span>MONEY MKTS</button>
     <button role="tab" data-tab="eco"><span class="k">7</span>ECONOMICS</button>
+    <button role="tab" data-tab="data"><span class="k">D</span>DATA</button>
     <button role="tab" data-tab="funds"><span class="k">8</span>FUNDS &amp; ETFs</button>
     <button role="tab" data-tab="credit"><span class="k">9</span>CREDIT</button>
     <button role="tab" data-tab="private"><span class="k">P</span>PRIVATE</button>
@@ -696,12 +698,13 @@ ul.soon li::marker { color: var(--am); }
       <div><div class="l">CURRENT ACCOUNT</div><div class="v" data-draw="ec-k-ca">—</div><div class="c" data-draw="ec-k-ca-c">—</div></div>
       <div><div class="l">BUDGET BALANCE</div><div class="v" data-draw="ec-k-bud">—</div><div class="c" data-draw="ec-k-bud-c">—</div></div>
     </div>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="ECST" aria-selected="true"><b>ECST</b>Scorecard</button><button data-fn="INFL" aria-selected="false"><b>INFL</b>Inflation</button><button data-fn="GDP" aria-selected="false"><b>GDP</b>Growth</button><button data-fn="ACT" aria-selected="false"><b>ACT</b>Activity</button><button data-fn="BOP" aria-selected="false"><b>BOP</b>External · budget</button><button data-fn="CB" aria-selected="false"><b>CB</b>Central banks</button><button data-fn="CAL" aria-selected="false"><b>CAL</b>Calendar</button><button data-fn="TCMB" aria-selected="false" class="mk-fn"><b>TCMB</b>EVDS</button><button data-fn="BDDK" aria-selected="false" class="mk-fn"><b>BDDK</b>BDDK</button><button data-fn="TBB" aria-selected="false" class="mk-fn"><b>TBB</b>Banks</button><button data-fn="TUIK" aria-selected="false" class="mk-fn"><b>TUIK</b>TÜİK · HMB</button></div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="ECST" aria-selected="true"><b>ECST</b>Scorecard</button><button data-fn="INFL" aria-selected="false"><b>INFL</b>Inflation</button><button data-fn="GDP" aria-selected="false"><b>GDP</b>Growth</button><button data-fn="ACT" aria-selected="false"><b>ACT</b>Activity</button><button data-fn="BOP" aria-selected="false"><b>BOP</b>External · budget</button><button data-fn="CB" aria-selected="false"><b>CB</b>Central banks</button><button data-fn="CAL" aria-selected="false"><b>CAL</b>Calendar</button></div>
 <div class="fsub" data-fn="ECST">
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">ECST 1</span>Türkiye economic scorecard<span class="s">latest print · previous · a year earlier · 2-year trend</span></h2><div class="bd"><div class="tw"><table class="tb sticky"><thead><tr><th>Indicator</th><th class="r">Latest</th><th class="r">Previous</th><th class="r">Year ago</th><th class="r">Change</th><th>Period</th><th>Trend</th></tr></thead><tbody data-draw="ec-score"></tbody></table></div>
 <details class="nt"><summary>Method &amp; sources</summary><p class="note">CBRT EVDS series (TÜİK, CBRT and Treasury data). Change is latest minus previous; green means a move in the favourable direction. GDP previous and year-ago are one and four quarters back. Current account as % of GDP uses the IMF estimate of annual dollar GDP. "s.a." = seasonally adjusted.</p></details></div></div></div>
 </div>
 <div class="fsub" data-fn="INFL" hidden>
+<p class="note dd" style="margin:4px 0 0">Deep dive in DATA: <a href="#" data-dd="TUIK/ue/CPI">TÜİK › CPI</a> · <a href="#" data-dd="TUIK/ue/PPI">TÜİK › PPI</a> · <a href="#" data-dd="TCMB/svy/PKA">EVDS › survey of market participants</a></p>
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">INFL 1</span>Headline, core and producer prices<span class="s">y/y %</span></h2><div class="bd"><div class="tt-chart" data-draw="in-main" aria-label="CPI and core"></div></div></div>
 <div class="pn"><h2><span class="n">INFL 2</span>By component<span class="s">y/y % · services, rent, goods, food, energy</span></h2><div class="bd"><div class="tt-chart" data-draw="in-groups" aria-label="CPI components"></div></div></div>
@@ -713,6 +716,7 @@ ul.soon li::marker { color: var(--am); }
         <div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Indicator</th><th class="r">Previous</th><th class="r">Latest</th><th class="r">Change</th></tr></thead><tbody data-draw="t-anket"></tbody></table></div></div></div></div>
 </div>
 <div class="fsub" data-fn="GDP" hidden>
+<p class="note dd" style="margin:4px 0 0">Deep dive in DATA: <a href="#" data-dd="TCMB/macro/GDP">EVDS › quarterly GDP</a> · <a href="#" data-dd="TCMB/macro/GDPA">EVDS › annual GDP</a></p>
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">GDP 1</span>Quarterly growth<span class="s">q/q %, seasonally and calendar adjusted chained volume</span></h2><div class="bd"><div class="tt-chart" data-draw="gd-qq" aria-label="GDP q/q"></div></div></div>
 <div class="pn"><h2><span class="n">GDP 2</span>Annual growth by expenditure<span class="s">y/y % of the adjusted volume index</span></h2><div class="bd"><div class="tt-chart" data-draw="gd-yy" aria-label="GDP y/y by component"></div></div></div>
@@ -720,6 +724,7 @@ ul.soon li::marker { color: var(--am); }
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">GDP 3</span>Expenditure breakdown<span class="s">last six quarters</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Component</th></tr></thead><tbody data-draw="gd-table"></tbody></table></div><p class="note">TÜİK GDP by expenditure, chained volume index (2009 = 100), seasonally and calendar adjusted, via EVDS. Annual rates here are on the adjusted series, so they can differ slightly from the unadjusted headline TÜİK publishes.</p></div></div></div>
 </div>
 <div class="fsub" data-fn="ACT" hidden>
+<p class="note dd" style="margin:4px 0 0">Deep dive in DATA: <a href="#" data-dd="TUIK/ua/IPI">TÜİK › industrial production</a> · <a href="#" data-dd="TCMB/real/KKO">EVDS › capacity utilisation</a> · <a href="#" data-dd="TUIK/ul/LFS">TÜİK › labour force</a></p>
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">ACT 1</span>Industrial production<span class="s">y/y % of the seasonally and calendar adjusted index</span></h2><div class="bd"><div class="tt-chart" data-draw="ac-ip" aria-label="Industrial production"></div></div></div>
 <div class="pn"><h2><span class="n">ACT 2</span>Confidence<span class="s">CBRT real sector (s.a.) and TÜİK/CBRT consumer confidence</span></h2><div class="bd"><div class="tt-chart" data-draw="ac-conf" aria-label="Confidence indices"></div></div></div>
@@ -728,6 +733,7 @@ ul.soon li::marker { color: var(--am); }
 </div>
 </div>
 <div class="fsub" data-fn="BOP" hidden>
+<p class="note dd" style="margin:4px 0 0">Deep dive in DATA: <a href="#" data-dd="TCMB/ext/BOP">EVDS › balance of payments (14 panels)</a> · <a href="#" data-dd="TCMB/ext/TRD">EVDS › foreign trade</a> · <a href="#" data-dd="TUIK/uk/BUD">HMB › central government budget</a></p>
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">BOP 1</span>Current account<span class="s">12-month rolling sum, $bn</span></h2><div class="bd"><div class="tt-chart" data-draw="bp-ca" aria-label="Current account"></div><div class="tt-chart sm" style="margin-top:6px" data-draw="bp-cam" aria-label="Monthly current account"></div><p class="note">CBRT balance of payments. Core = excluding non-monetary gold and energy (chapter 27) trade.</p></div></div>
 <div class="pn"><h2><span class="n">BOP 2</span>Central government budget<span class="s">12-month rolling sum, TRY tn</span></h2><div class="bd"><div class="tt-chart" data-draw="fs-bal" aria-label="Budget balance"></div><div class="tt-chart sm" style="margin-top:6px" data-draw="fs-g" aria-label="Revenue and spending growth"></div><p class="note">Treasury and Finance Ministry general budget via EVDS. Primary balance excludes interest; growth rates compare the latest 12 months with the 12 months before.</p></div></div>
@@ -754,6 +760,14 @@ ul.soon li::marker { color: var(--am); }
     </div>
   
 </div>
+
+
+
+
+  </section>
+  <!-- D DATA -->
+  <section class="page" id="data" hidden>
+<div class="fnbar" role="tablist"><button data-fn="TCMB" aria-selected="true" class="mk-fn"><b>TCMB</b>CBRT · EVDS</button><button data-fn="BDDK" aria-selected="false" class="mk-fn"><b>BDDK</b>BDDK</button><button data-fn="TBB" aria-selected="false" class="mk-fn"><b>TBB</b>Banks</button><button data-fn="TUIK" aria-selected="false" class="mk-fn"><b>TUIK</b>TÜİK · HMB</button></div>
 <div class="fsub" data-fn="TCMB" hidden>
 <iframe class="mk-frame" data-src="makro/index.html#tcmb" title="TCMB·EVDS" loading="lazy"></iframe>
 <details class="nt"><summary>Method &amp; sources</summary><p class="note">TCMB · EVDS: likidite ve rezerv, büyüme · istihdam · maliye, ödemeler dengesi, parasal ve finansal, reel sektör (5 sayfa). EVDS verisi GitHub Actions ile her iş günü sabah (08:15'te başlar, 09:00'a kadar biter) yenilenir. Bölüm efeust96-star/tl-terminal çalışmasından aktarıldı ve bu repoda <code>makro/</code> klasöründe kendi başına çalışır; çerçevenin içindeki düğmeler ve tuşlar yalnız çerçeve içinde geçerlidir. <a class="hi" href="makro/index.html#tcmb" target="_blank" rel="noopener">Tam ekran aç →</a></p></details>

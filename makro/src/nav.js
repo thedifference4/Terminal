@@ -42,7 +42,27 @@ try { if (window.self !== window.top) document.documentElement.classList.add('em
     el.querySelectorAll(':scope > .fnbar button[data-fn]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.fn === fnOf[page])));
     document.documentElement.dataset.sec = sec;
     try { history.replaceState(null, '', '#' + page + (fns.length ? '/' + fnOf[page] : '')); } catch (e) { /* file:// */ }
-    save(); render(el); window.scrollTo(0, 0);
+    side(sec, page); save(); render(el); window.scrollTo(0, 0);
+  }
+  // side menu: one tree per section (page headers, each with its functions); replaces the page tabs and function bars
+  const lbl = (b) => [...b.childNodes].filter((n) => !(n.classList && n.classList.contains('k'))).map((n) => n.textContent).join('').trim();
+  function side(sec, page) {
+    const bt = document.querySelector('.bt'); if (!bt) return;
+    let sd = bt.querySelector(':scope > .mk-side');
+    if (sec === 'home') { bt.classList.remove('side'); if (sd) sd.hidden = true; return; }
+    if (!sd) { sd = document.createElement('nav'); sd.className = 'mk-side'; sd.setAttribute('aria-label', 'Pages and functions'); const first = bt.querySelector(':scope > section.page'); bt.insertBefore(sd, first);
+      sd.addEventListener('click', (e) => { const li = e.target.closest('li[data-p]'); if (li) return show(li.dataset.p, li.dataset.f); const h = e.target.closest('h3[data-p]'); if (h) show(h.dataset.p); }); }
+    sd.hidden = false; bt.classList.add('side'); sd.replaceChildren();
+    SECTIONS[sec].forEach((p) => {
+      const tb = document.querySelector('.tabs button[data-tab="' + p + '"]'); if (!tb || !document.getElementById(p)) return;
+      const h = document.createElement('h3'); h.dataset.p = p; h.textContent = lbl(tb); h.setAttribute('aria-current', String(p === page)); sd.appendChild(h);
+      if (p !== page) return;
+      const ul = document.createElement('ul');
+      document.querySelectorAll('#' + p + ' > .fnbar button[data-fn]').forEach((b) => { const li = document.createElement('li'); li.dataset.p = p; li.dataset.f = b.dataset.fn;
+        const k = document.createElement('b'); k.textContent = b.dataset.fn; const t = document.createElement('span'); t.textContent = b.title || lbl(b).replace(b.dataset.fn, '').trim();
+        li.append(k, t); li.setAttribute('aria-current', String(b.dataset.fn === fnOf[p])); ul.appendChild(li); });
+      if (ul.childElementCount) sd.appendChild(ul);
+    });
   }
   const showSec = (sec) => show(sec === 'home' ? 'home' : (lastOf[sec] && SECTIONS[sec].includes(lastOf[sec]) ? lastOf[sec] : SECTIONS[sec][0]));
   const setFn = (fn) => { show(cur, fn); return true; };
@@ -57,6 +77,7 @@ try { if (window.self !== window.top) document.documentElement.classList.add('em
     document.querySelectorAll('.secbar button[data-sec]').forEach((b) => b.addEventListener('click', () => showSec(b.dataset.sec)));
     document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
     document.querySelectorAll('.fnbar button[data-fn]').forEach((b) => b.addEventListener('click', () => { const pg = b.closest('section.page').id; show(pg, b.dataset.fn); }));
+    document.addEventListener('click', (e) => { const t = e.target.closest('[data-top]'); if (!t) return; e.preventDefault(); const [p, f] = t.dataset.top.split('/'); try { if (window.top !== window && window.top.TTshow) window.top.TTshow(p, f); else location.href = '../index.html#' + p + '/' + f; } catch (x) { location.href = '../index.html#' + p + '/' + f; } });
     document.addEventListener('click', (e) => {
       const a = e.target.closest('[data-go]'); if (!a) return;
       e.preventDefault(); const [p, f] = a.dataset.go.split('/'); if (SECTIONS[p]) showSec(p); else show(p, f);
