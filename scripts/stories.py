@@ -381,14 +381,14 @@ def bddk_weekly():
         t = f"BDDK haftalık bültenine göre bankacılık sektörünün kredi hacmi {dlabel(ks[-1])} haftasında {pct(abs(wk), 2)} {'artarak' if wk > 0 else 'azalarak'} {tr(tot / 1e6, 2)} trilyon liraya {'yükseldi' if wk > 0 else 'geriledi'}."
         if y:
             t += f" Yıllık büyüme {pct((tot / y[0][2] - 1) * 100)}."
-        add('bddk_loans', 'BDDK', t, 'bddk', 'eco', 'BDDK', 2, ks[-1])
+        add('bddk_loans', 'BDDK', t, 'bddk', 'data', 'BDDK', 2, ks[-1])
     M = bddk('w/p10001/t292.json')
     if M:
         ks = sorted(M['rows'])
         a, w = M['rows'][ks[-1]], M['rows'][ks[-5]]
         fx, fx4 = a[0][1] / a[0][2] * 100, w[0][1] / w[0][2] * 100
         add('bddk_dep', 'BDDK', f"Toplam mevduat {tr(a[0][2] / 1e6, 2)} trilyon lira oldu. Döviz mevduatının payı dört haftada {ek(pct(fx4), 'den')} {ek(pct(fx), 'e')} {'çıktı' if fx > fx4 else 'indi'}.",
-            'bddk', 'eco', 'BDDK', 2, ks[-1])
+            'bddk', 'data', 'BDDK', 2, ks[-1])
     N = bddk('w/p10001/t290.json')
     if N and L:
         ks = sorted(N['rows'])
@@ -399,7 +399,7 @@ def bddk_weekly():
             t = f"Bankacılıkta takipteki alacakların toplam kredilere oranı haftalık verilerle {ek(pct(npl, 2), 'e')} ulaştı."
             if isn(card):
                 t += f" Takibe düşen bireysel kredi kartı borcu {tr(card / 1e3, 1)} milyar lira."
-            add('bddk_npl', 'BDDK', t, 'bddk', 'eco', 'BDDK', 2, k)
+            add('bddk_npl', 'BDDK', t, 'bddk', 'data', 'BDDK', 2, k)
 
 
 @story
@@ -420,10 +420,10 @@ def bddk_ratios():
         t += '.'
         if isn(car):
             t += f" Sermaye yeterlilik oranı {pct(car)}."
-        add('bddk_ratios', 'BANKACILIK', t, 'bddk', 'eco', 'BDDK', 2, ks[-1])
+        add('bddk_ratios', 'BANKACILIK', t, 'bddk', 'data', 'BDDK', 2, ks[-1])
     npl, ltd = g(a, 'Takipteki Alacaklar (Brüt)'), g(a, 'Toplam Nakdi Krediler / Toplam Mevduat (%)')
     if isn(npl) and isn(ltd):
-        add('bddk_ltd', 'BANKACILIK', f"BDDK verilerine göre takipteki kredi oranı {ayek(ks[-1])} {pct(npl, 2)}, kredilerin mevduata oranı {pct(ltd)} oldu.", 'bddk', 'eco', 'BDDK', 1, ks[-1])
+        add('bddk_ltd', 'BANKACILIK', f"BDDK verilerine göre takipteki kredi oranı {ayek(ks[-1])} {pct(npl, 2)}, kredilerin mevduata oranı {pct(ltd)} oldu.", 'bddk', 'data', 'BDDK', 1, ks[-1])
 
 
 # ------------------------------------------------------------------ markets
