@@ -538,15 +538,7 @@ def kap_calendar():
     up = [x for x in tsv('kap_cal') if str(x.get('date', ''))[:10] >= NOW.strftime('%Y-%m-%d')]
     if up:
         first = sorted(up, key=lambda x: str(x.get('date')))[:4]
-        add('kapcal', 'KAP TAKVİM', f"KAP'ta önümüzdeki günlerde {len(up)} şirketin bildirim yapması bekleniyor; ilk sırada {', '.join(str(x.get('code')) for x in first)} var.", 'kap', 'news', 'KAPS', 1)
-
-
-@story
-def league():
-    top = sorted((x for x in tsv('lig') if isn(x.get('rank'))), key=lambda x: x['rank'])[:2]
-    if len(top) == 2 and isn(top[0].get('points')):
-        d = top[0]['points'] - top[1]['points']
-        add('lig', 'SÜPER LİG', f"Süper Lig'de {top[0].get('team')} {tr(top[0]['points'], 0)} puanla zirvede; en yakın takipçisi {top[1].get('team')} {tr(d, 0)} puan geride.", 'haber', 'news', 'GNDM', 1)
+        add('kapcal', 'KAP TAKVİM', f"KAP'ta önümüzdeki günlerde {len(up)} şirketin bildirim yapması bekleniyor; ilk sırada {', '.join(str(x.get('code')) for x in first)} var.", 'kap', 'equity', 'KAPS', 1)
 
 
 def main():

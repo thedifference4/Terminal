@@ -286,6 +286,7 @@ ul.soon li::marker { color: var(--am); }
 .mk-chh { display: flex; gap: 8px; align-items: baseline; font-size: 11px; } .mk-chh b { color: var(--yl); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; } .mk-chh .v { color: var(--tx); margin-left: auto; } .mk-chh .c { font-size: 10.5px; }
 .mk-low { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } @media (max-width: 900px) { .mk-low { grid-template-columns: 1fr; } }
 p.dd a { color: var(--am); text-decoration: none; } p.dd a:hover { text-decoration: underline; }
+.pn h2 .s a { color: var(--am); text-decoration: none; } .pn h2 .s a:hover { text-decoration: underline; }
 </style>
 
 <div class="bt">
@@ -312,7 +313,6 @@ p.dd a { color: var(--am); text-decoration: none; } p.dd a:hover { text-decorati
     <button role="tab" data-tab="private"><span class="k">P</span>PRIVATE</button>
     <button role="tab" data-tab="ship" class="sh-tab"><span class="k">T</span>LOGISTICS</button>
     <button role="tab" data-tab="heat" class="ht-tab"><span class="k">H</span>HEAT MAP</button>
-    <button role="tab" data-tab="news" class="nw-tab"><span class="k">N</span>NEWS</button>
     <span class="upd"><span class="blink">●</span> <span class="ud">UPDATED: __ASOFD__ </span>__ASOFT__ <span id="ar-stat" class="mu" title="Sayfa sunucudaki yeni veriyi 2 dakikada bir kontrol eder ve kendini yeniler; açık sekme ve fonksiyon korunur.">⟳<span class="ud"> otomatik</span></span></span>
   </nav>
   <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, H, N tabs · E, B, K, U Economics › TCMB/BDDK/TBB/TÜİK · [ ] functions )" aria-label="Command line"></div>
@@ -330,6 +330,8 @@ p.dd a { color: var(--am); text-decoration: none; } p.dd a:hover { text-decorati
       <div><div class="l">BRENT $/BBL</div><div class="v" data-draw="mk-k7">—</div><div class="c" data-draw="mk-k7-c">—</div></div>
       <div><div class="l">GOLD $/OZ</div><div class="v" data-draw="mk-k8">—</div><div class="c" data-draw="mk-k8-c">—</div></div>
     </div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="MKT" aria-selected="true"><b>MKT</b>Overview</button><button data-fn="NEWS" aria-selected="false"><b>NEWS</b>News &amp; headlines</button></div>
+<div class="fsub" data-fn="MKT">
 <div class="fsub" data-fn="MKT">
 <div style="margin-top:4px"><div class="pn"><div class="bd"><div class="mk-board" data-draw="mk-board"></div>
 <p class="note">1D is the change on the previous session's close (today's live price while the market is open). Yields and the Türkiye rows are in % with changes in basis points; FX is the quoted pair, so USD/TRY up means a weaker lira. Green and red follow the market reading: lower yields, a stronger lira and lower volatility are green. Türkiye 2Y/10Y are the fitted benchmark yields; Bund, Gilt and JGB 10Y are the daily close from World bonds. <span data-draw="mk-asof"></span>.</p></div></div></div>
@@ -341,10 +343,16 @@ p.dd a { color: var(--am); text-decoration: none; } p.dd a:hover { text-decorati
 <div class="g mk-low" style="margin-top:4px">
 <div class="pn"><h2>Calendar<span class="s">high-importance releases ahead · Istanbul time · full list in ECO › CAL</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Day</th><th>Time</th><th>Ctry</th><th>Event</th><th class="r">Fcst</th><th class="r">Prev.</th></tr></thead><tbody data-draw="ov-cal"></tbody></table></div></div></div>
 <div>
-<div class="pn"><h2>Headlines<span class="s">markets and Türkiye · full list in NEWS</span></h2><div class="bd"><div class="tw"><table class="tb ov-news"><tbody data-draw="ov-news"></tbody></table></div></div></div>
+<div class="pn"><h2>Headlines<span class="s">markets and Türkiye · <a href="#" data-gofn="piyasa/NEWS">all news →</a></span></h2><div class="bd"><div class="tw"><table class="tb ov-news"><tbody data-draw="ov-news"></tbody></table></div></div></div>
+<div class="pn" style="margin-top:4px"><h2>KAP · latest<span class="s">company disclosures · <a href="#" data-gofn="equity/KAP">all →</a></span></h2><div class="bd"><div class="tw"><table class="tb ov-news"><tbody data-draw="ov-kap"></tbody></table></div></div></div>
 <div class="pn" style="margin-top:4px"><h2>Central banks<span class="s">policy rates, most recent movers first · BIS</span></h2><div class="bd"><div class="tw" style="max-height:420px"><table class="tb sticky"><thead><tr><th>Central bank</th><th class="r">Rate</th><th class="r">Last move</th><th class="r">When</th><th class="r">Hikes / cuts 12M</th><th>Stance</th></tr></thead><tbody data-draw="ov-cb"></tbody></table></div></div></div>
 </div>
 </div>
+</div>
+</div>
+<div class="fsub" data-fn="NEWS" hidden>
+<div class="kv" style="margin-top:4px"><div><div class="l">HEADLINES</div><div class="v" data-draw="nw-k-gnd">—</div><div class="c" data-draw="nw-k-gnd-c">—</div></div><div><div class="l">KAP DISCLOSURES</div><div class="v" data-draw="nw-k-kap">—</div><div class="c" data-draw="nw-k-kap-c">—</div></div></div>
+<div class="g w2" style="margin-top:4px"><div class="pn"><h2><span class="n">NEWS 1</span>Headlines<span class="s">Türkiye and world · publishers' RSS headlines · click to open</span></h2><div class="bd"><div class="nw-bar" data-draw="nw-cats"></div><div class="nw-list" data-draw="nw-gnd"></div></div></div><div class="pn"><h2><span class="n">NEWS 2</span>Markets &amp; fixed income news<span class="s">central banks · Treasuries · credit · ratings · headlines link to the source</span></h2><div class="bd"><div class="seg" data-draw="news-tags" style="margin-bottom:5px;flex-wrap:wrap"></div><div class="tw"><table class="tb"><thead><tr><th>Date</th><th>Topic</th><th>Headline</th><th>Source</th></tr></thead><tbody data-draw="news-list"></tbody></table></div><p class="note">Headlines from a web search at each refresh; titles only, open the link for the article.</p></div></div></div>
 </div>
 </section>
   <!-- 1 EQUITIES -->
@@ -357,7 +365,7 @@ p.dd a { color: var(--am); text-decoration: none; } p.dd a:hover { text-decorati
       <div><div class="l">BIST 30 MARKET CAP</div><div class="v" data-draw="eq-k-b30">—</div><div class="c" data-draw="eq-k-b30-c">—</div></div>
       <div><div class="l">BIST 30 BREADTH</div><div class="v" data-draw="eq-k-br">—</div><div class="c" data-draw="eq-k-br-c">—</div></div>
     </div>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="WEI" aria-selected="true"><b>WEI</b>World equity indices</button><button data-fn="IMAP" aria-selected="false"><b>IMAP</b>BIST 30 market map</button><button data-fn="BSEC" aria-selected="false"><b>BSEC</b>BIST sectors</button><button data-fn="TECH" aria-selected="false"><b>TECH</b>Technicals</button></div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="WEI" aria-selected="true"><b>WEI</b>World equity indices</button><button data-fn="IMAP" aria-selected="false"><b>IMAP</b>BIST 30 market map</button><button data-fn="BSEC" aria-selected="false"><b>BSEC</b>BIST sectors</button><button data-fn="TECH" aria-selected="false"><b>TECH</b>Technicals</button><button data-fn="KAP" aria-selected="false"><b>KAP</b>KAP disclosures</button><button data-fn="KAPS" aria-selected="false"><b>KAPS</b>KAP by company</button></div>
 <div class="fsub" data-fn="WEI">
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">WEI 1</span>World equity indices<span class="s">24 benchmarks · price returns in local currency</span></h2><div class="bd"><div class="tw"><table class="tb sticky"><thead><tr><th>Index</th><th>Market</th><th class="r">Last</th><th>Ccy</th><th class="r">1W</th><th class="r">1M</th><th class="r">YTD</th><th class="r">1Y</th><th>52W range</th><th class="r">From high</th></tr></thead><tbody data-draw="wei-table"></tbody></table></div>
 <details class="nt"><summary>Method &amp; sources</summary><p class="note">Index levels from Yahoo Finance via Borsa. Returns are in each index's own currency (not converted to USD) and exclude dividends; windows end at the last close and start at the first session on or after the start date, so holidays shift a few start dates. BIST 100 is shown in TRY.</p></details></div></div></div>
@@ -389,6 +397,19 @@ p.dd a { color: var(--am); text-decoration: none; } p.dd a:hover { text-decorati
     <div class="pn" style="margin-top:4px"><h2><span class="n">TECH 3</span>Technical scan<span class="s">daily · moving averages and MACD</span></h2>
       <div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Ticker</th><th class="r">Last</th><th>RSI</th><th class="r">RSI</th><th class="r">vs SMA20</th><th class="r">vs EMA50</th><th class="r">MACD hist.</th><th>Signal</th></tr></thead><tbody data-draw="t-teknik"></tbody></table></div></div></div>
 <p class="note">Top gainers and losers of the BIST 100: Markets › Movers.</p>
+</div>
+<div class="fsub" data-fn="KAP" hidden>
+<div class="kv" style="margin-top:4px"><div><div class="l">KAP DISCLOSURES</div><div class="v" data-draw="nw-k-kap">—</div><div class="c" data-draw="nw-k-kap-c">—</div></div><div><div class="l">TOP SUBJECT</div><div class="v" data-draw="nw-k-type">—</div><div class="c" data-draw="nw-k-type-c">—</div></div></div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">KAP 1</span>Company disclosures<span class="live"><i class="blink">●</i> CANLI</span><span class="s" data-draw="nw-upd">—</span></h2><div class="bd"><div class="nw-bar" data-draw="nw-kap-types"></div><div class="tw"><table class="tb"><thead><tr><th>Kod</th><th>Headline</th><th>Summary</th><th class="r">Last TRY</th><th class="r">Days</th><th>Source</th></tr></thead><tbody data-draw="nw-kap"></tbody></table></div>
+<details class="nt"><summary>Method &amp; sources</summary><p class="note">Bildirimler doğrudan KAP'tan (kap.org.tr) gelir: şirket haberi niteliğindeki bildirimler (iş ilişkisi, geri alım, sermaye, temettü, finansman, yönetim, halka arz, sonuçlar) türlerine ayrılır; rutin formlar ve devre kesici duyuruları atlanır. Aynı şirketin aynı gün aynı türdeki bildirimleri tek satırda toplanır; özet KAP'taki bildirim özetidir, bağlantı bildirimi açar. Saatte bir yenilenir. Fiyat, kod sayfadaki BIST listelerinde varsa gösterilir. Yatırım tavsiyesi değildir.</p></details></div></div>
+</div>
+<div class="fsub" data-fn="KAPS" hidden>
+<div class="kv" style="margin-top:4px"><div><div class="l">DISCLOSURES</div><div class="v" data-draw="kp-k-n">—</div><div class="c" data-draw="kp-k-n-c">—</div></div><div><div class="l">TODAY</div><div class="v" data-draw="kp-k-today">—</div><div class="c" data-draw="kp-k-today-c">—</div></div><div><div class="l">MOST ACTIVE</div><div class="v" data-draw="kp-k-top">—</div><div class="c" data-draw="kp-k-top-c">—</div></div><div><div class="l">EXPECTED DISCLOSURES</div><div class="v" data-draw="kp-k-cal">—</div><div class="c" data-draw="kp-k-cal-c">—</div></div></div>
+<div class="seg" data-draw="kp-ctl" style="margin:6px 0;flex-wrap:wrap"></div>
+<div class="g w2"><div class="pn"><h2><span class="n">KAPS 1</span>Company card<span class="s">disclosures · expected reports · technical view</span></h2><div class="bd" data-draw="kp-card" style="line-height:1.7"></div></div><div class="pn"><h2><span class="n">KAPS 2</span>Most active companies<span class="s">disclosures in the window · click to select</span></h2><div class="bd"><div class="seg" data-draw="kp-top" style="flex-wrap:wrap"></div></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">KAPS 3</span>Disclosures<span class="s">newest first · up to 400 rows · click a code to select the company</span></h2><div class="bd"><div class="tw" style="max-height:560px;overflow:auto"><table class="tb sticky"><thead><tr><th>Zaman</th><th>Kod</th><th>Konu</th><th>Summary</th><th>Type</th><th></th></tr></thead><tbody data-draw="kp-tbl"></tbody></table></div></div></div></div>
+<div class="g w2" style="margin-top:4px"><div class="pn"><h2><span class="n">KAPS 4</span>By subject<span class="s">for the selected filter</span></h2><div class="bd"><div data-draw="kp-subj" aria-label="Bildirim konuları"></div></div></div><div class="pn"><h2><span class="n">KAPS 5</span>Expected disclosures<span class="s">KAP calendar · by deadline</span></h2><div class="bd"><div class="tw" style="max-height:420px;overflow:auto"><table class="tb sticky"><thead><tr><th>Deadline</th><th>Kod</th><th>Company</th><th>Konu</th><th>Period</th></tr></thead><tbody data-draw="kp-cal"></tbody></table></div></div></div></div>
+<details class="nt"><summary>Method &amp; sources</summary><p class="note">Kaynak: KAP'ın (kap.org.tr) kendi sitesinin kullandığı herkese açık JSON servisleri. Bildirim sorgusu, beklenen bildirimler ve şirket listesi GitHub Actions ile hafta içi 09:20–19:20 arası her saat ve 22:20'de çekilir. Pencere son 7 gün; hisse bazında devre kesici duyuruları gürültü olduğu için atlanır. Bildirim metinleri KAP'taki "aç" bağlantısında.</p></details>
 </div>
   </section>
   <!-- 2 FIXED INCOME -->
@@ -1045,37 +1066,7 @@ p.dd a { color: var(--am); text-decoration: none; } p.dd a:hover { text-decorati
 <details class="nt" style="margin-top:4px"><summary>Method &amp; sources</summary><p class="note">Derece −1…+1 = (trend grubunun ortalama oyu + osilatör grubunun ortalama oyu) / 2; her gösterge TradingView Technical Ratings kurallarıyla al (+1), sat (−1) ya da nötr (0) oy verir. Bilgi amaçlı ek metrikler: SMA50/SMA200 golden/death cross (son 10 gün), Bollinger %B(20,2), göreli hacim (20G ortalamaya oran), 52 haftalık zirveden uzaklık, ATR(14) %, 1 gün / 1 hafta / 1 ay getiri. Hisse listesi: BIST 100 için Borsa İstanbul'un güncel endeks bileşimi, Nasdaq-100 için güncel bileşen listesi; her gün yenilenir, veri gelmeyen hisse listeden düşmez. Veri: Yahoo Finance günlük OHLCV; hesaplama iş günleri 15 dakikada bir GitHub Actions'ta (BIST 100 seans boyunca 10:00–18:15, Nasdaq-100 09:00–22:15; günün barı o anki fiyatla güncellenir). Al-sat önerisi değildir.</p></details>
   </section>
 
-  <section class="page" id="news" hidden>
-<div class="kv">
-      <div><div class="l">KAP DISCLOSURES</div><div class="v" data-draw="nw-k-kap">—</div><div class="c" data-draw="nw-k-kap-c">—</div></div>
-      <div><div class="l">TOP SUBJECT</div><div class="v" data-draw="nw-k-type">—</div><div class="c" data-draw="nw-k-type-c">—</div></div>
-      <div><div class="l">HEADLINES</div><div class="v" data-draw="nw-k-gnd">—</div><div class="c" data-draw="nw-k-gnd-c">—</div></div>
-      <div><div class="l">SÜPER LIG LEADER</div><div class="v kn-y" data-draw="nw-k-lig">—</div><div class="c" data-draw="nw-k-lig-c">—</div></div>
-    </div>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="KAP" aria-selected="true"><b>KAP</b>KAP disclosures</button><button data-fn="KAPS" aria-selected="false"><b>KAPS</b>KAP by company</button><button data-fn="TOP" aria-selected="false"><b>TOP</b>Markets news</button><button data-fn="GNDM" aria-selected="false"><b>GNDM</b>Headlines · sport</button></div>
-<div class="fsub" data-fn="KAP">
-<div class="pn" style="margin-top:4px"><h2><span class="n">KAP 1</span>Company disclosures<span class="live"><i class="blink">●</i> CANLI</span><span class="s" data-draw="nw-upd">—</span></h2><div class="bd"><div class="nw-bar" data-draw="nw-kap-types"></div><div class="tw"><table class="tb"><thead><tr><th>Kod</th><th>Headline</th><th>Summary</th><th class="r">Last TRY</th><th class="r">Days</th><th>Source</th></tr></thead><tbody data-draw="nw-kap"></tbody></table></div>
-<details class="nt"><summary>Method &amp; sources</summary><p class="note">Bildirimler doğrudan KAP'tan (kap.org.tr) gelir: şirket haberi niteliğindeki bildirimler (iş ilişkisi, geri alım, sermaye, temettü, finansman, yönetim, halka arz, sonuçlar) türlerine ayrılır; rutin formlar ve devre kesici duyuruları atlanır. Aynı şirketin aynı gün aynı türdeki bildirimleri tek satırda toplanır; özet KAP'taki bildirim özetidir, bağlantı bildirimi açar. Saatte bir yenilenir. Fiyat, kod sayfadaki BIST listelerinde varsa gösterilir. Yatırım tavsiyesi değildir.</p></details></div></div>
-</div>
-<div class="fsub" data-fn="KAPS" hidden>
-<div class="kv" style="margin-top:4px"><div><div class="l">DISCLOSURES</div><div class="v" data-draw="kp-k-n">—</div><div class="c" data-draw="kp-k-n-c">—</div></div><div><div class="l">TODAY</div><div class="v" data-draw="kp-k-today">—</div><div class="c" data-draw="kp-k-today-c">—</div></div><div><div class="l">MOST ACTIVE</div><div class="v" data-draw="kp-k-top">—</div><div class="c" data-draw="kp-k-top-c">—</div></div><div><div class="l">EXPECTED DISCLOSURES</div><div class="v" data-draw="kp-k-cal">—</div><div class="c" data-draw="kp-k-cal-c">—</div></div></div>
-<div class="seg" data-draw="kp-ctl" style="margin:6px 0;flex-wrap:wrap"></div>
-<div class="g w2"><div class="pn"><h2><span class="n">KAPS 1</span>Company card<span class="s">disclosures · expected reports · technical view</span></h2><div class="bd" data-draw="kp-card" style="line-height:1.7"></div></div><div class="pn"><h2><span class="n">KAPS 2</span>Most active companies<span class="s">disclosures in the window · click to select</span></h2><div class="bd"><div class="seg" data-draw="kp-top" style="flex-wrap:wrap"></div></div></div></div>
-<div style="margin-top:4px"><div class="pn"><h2><span class="n">KAPS 3</span>Disclosures<span class="s">newest first · up to 400 rows · click a code to select the company</span></h2><div class="bd"><div class="tw" style="max-height:560px;overflow:auto"><table class="tb sticky"><thead><tr><th>Zaman</th><th>Kod</th><th>Konu</th><th>Summary</th><th>Type</th><th></th></tr></thead><tbody data-draw="kp-tbl"></tbody></table></div></div></div></div>
-<div class="g w2" style="margin-top:4px"><div class="pn"><h2><span class="n">KAPS 4</span>By subject<span class="s">for the selected filter</span></h2><div class="bd"><div data-draw="kp-subj" aria-label="Bildirim konuları"></div></div></div><div class="pn"><h2><span class="n">KAPS 5</span>Expected disclosures<span class="s">KAP calendar · by deadline</span></h2><div class="bd"><div class="tw" style="max-height:420px;overflow:auto"><table class="tb sticky"><thead><tr><th>Deadline</th><th>Kod</th><th>Company</th><th>Konu</th><th>Period</th></tr></thead><tbody data-draw="kp-cal"></tbody></table></div></div></div></div>
-<details class="nt"><summary>Method &amp; sources</summary><p class="note">Kaynak: KAP'ın (kap.org.tr) kendi sitesinin kullandığı herkese açık JSON servisleri. Bildirim sorgusu, beklenen bildirimler ve şirket listesi GitHub Actions ile hafta içi 09:20–19:20 arası her saat ve 22:20'de çekilir. Pencere son 7 gün; hisse bazında devre kesici duyuruları gürültü olduğu için atlanır. Bildirim metinleri KAP'taki "aç" bağlantısında.</p></details>
-</div>
-<div class="fsub" data-fn="TOP" hidden>
-<div style="margin-top:4px"><div class="pn"><h2><span class="n">TOP 1</span>Fixed income news<span class="s">central banks · Treasuries · credit · ratings · headlines link to the source</span></h2><div class="bd"><div class="seg" data-draw="news-tags" style="margin-bottom:5px;flex-wrap:wrap"></div><div class="tw"><table class="tb"><thead><tr><th>Date</th><th>Topic</th><th>Headline</th><th>Source</th></tr></thead><tbody data-draw="news-list"></tbody></table></div><p class="note">Headlines from a web search at each refresh; titles only, open the link for the article.</p></div></div></div>
-</div>
-<div class="fsub" data-fn="GNDM" hidden>
-<div class="g ov-main" style="margin-top:4px">
-<div class="pn"><h2><span class="n">GNDM 1</span>Headlines<span class="s">publishers' RSS headlines · click to open</span></h2><div class="bd"><div class="nw-bar" data-draw="nw-cats"></div><div class="nw-list" data-draw="nw-gnd"></div></div></div>
-<div class="ov-side"><div class="pn"><h2><span class="n">GNDM 2</span>Süper Lig table<span class="s">top 10</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>#</th><th>Team</th><th class="r">Pl</th><th class="r">Pts</th><th class="r">GD</th></tr></thead><tbody data-draw="nw-lig"></tbody></table></div></div></div></div>
-</div>
-</div>
-<details class="nt" style="margin-top:4px"><summary>Method &amp; sources</summary><p class="note">Gündem: AA, NTV, TRT Haber ve BBC Türkçe RSS akışları (son 48 saat, her kategoride en fazla 6 başlık); Süper Lig puan durumu TFF sitesinden (yedek: ESPN). İkisi de GitHub Actions ile hafta içi 09:20–19:20 arası her saat ve 22:20'de yenilenir. KAP sekmesindeki derleme haber sitelerinden elle hazırlanır; şirket bazında canlı bildirimler KAPS'tadır.</p></details>
-  </section>
+  
 
 
   <details class="foot">

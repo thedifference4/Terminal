@@ -232,7 +232,7 @@ def lig():
 
 def main():
     only = set(sys.argv[1:])
-    for name, fn in (('gundem', gundem), ('lig', lig)):
+    for name, fn in (('gundem', gundem),):
         if only and name not in only:
             continue
         try:
