@@ -115,5 +115,142 @@ window.Q = (function () {
   }
   const bsIV = (pv, S, K, T, r, q, call) => solve((v) => bs(S, K, T, v, r, q, call).pv - pv, 0.001, 5);
 
-  return { DAY, Y, isN, npdf, ncdf, ninv, brent, solve, Curve, schedule, black, bachelier, sabr, lnToNormal, bs, bsIV };
+
+  // ---------- complex numbers (for Heston) ----------
+  const cx = (re, im = 0) => ({ re, im });
+  const cadd = (a, b) => cx(a.re + b.re, a.im + b.im), csub = (a, b) => cx(a.re - b.re, a.im - b.im);
+  const cmul = (a, b) => cx(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+  const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+  const cexp = (a) => { const e = Math.exp(a.re); return cx(e * Math.cos(a.im), e * Math.sin(a.im)); };
+  const clog = (a) => cx(Math.log(Math.hypot(a.re, a.im)), Math.atan2(a.im, a.re));
+  const csqrt = (a) => { const r = Math.hypot(a.re, a.im), m = Math.sqrt((r + a.re) / 2), n = Math.sqrt(Math.max(0, (r - a.re) / 2)); return cx(m, a.im < 0 ? -n : n); };
+  const csc = (a, k) => cx(a.re * k, a.im * k);
+
+  // ---------- Cox-Ross-Rubinstein binomial tree (European or American) ----------
+  function crr(S, K, T, vol, r, q, call, american, n = 400) {
+    if (!(S > 0 && K > 0 && T > 0 && vol > 0)) return null;
+    const dt = T / n, u = Math.exp(vol * Math.sqrt(dt)), d = 1 / u, p = (Math.exp((r - q) * dt) - d) / (u - d), disc = Math.exp(-r * dt);
+    if (!(p > 0 && p < 1)) return null;
+    const v = new Float64Array(n + 1);
+    for (let j = 0; j <= n; j++) { const st = S * Math.pow(u, j) * Math.pow(d, n - j); v[j] = Math.max(call ? st - K : K - st, 0); }
+    for (let i = n - 1; i >= 0; i--) for (let j = 0; j <= i; j++) { let x = disc * (p * v[j + 1] + (1 - p) * v[j]); if (american) { const st = S * Math.pow(u, j) * Math.pow(d, i - j); x = Math.max(x, call ? st - K : K - st); } v[j] = x; }
+    return { pv: v[0] };
+  }
+
+  // ---------- Heston (1993), Lewis (2001) single-integral form, "little trap" characteristic function ----------
+  // phi(u): characteristic function of ln(S_T / F_T); params v0, kappa, theta, sigma (vol of variance), rho
+  function hestonPhi(u, T, h) {
+    const { v0, kappa: k, theta: th, sigma: s, rho } = h;
+    const iu = cmul(cx(0, 1), u), a = csub(cx(k), csc(iu, rho * s));
+    const d = csqrt(cadd(cmul(a, a), csc(cadd(iu, cmul(u, u)), s * s)));
+    const g = cdiv(csub(a, d), cadd(a, d)), e = cexp(csc(d, -T));
+    const C = csc(csub(csc(csub(a, d), T), csc(clog(cdiv(csub(cx(1), cmul(g, e)), csub(cx(1), g))), 2)), k * th / (s * s));
+    const D = cmul(csc(csub(a, d), 1 / (s * s)), cdiv(csub(cx(1), e), csub(cx(1), cmul(g, e))));
+    return cexp(cadd(C, csc(D, v0)));
+  }
+  function heston(S, K, T, r, q, h, call) {
+    if (!(S > 0 && K > 0 && T > 0 && h.v0 > 0 && h.sigma > 0)) return null;
+    const F = S * Math.exp((r - q) * T), df = Math.exp(-r * T), kk = Math.log(F / K);
+    let I = 0; const U = 200, n = 4000, du = U / n;
+    for (let j = 0; j <= n; j++) { const u = j * du + 1e-9, ph = hestonPhi(cx(u, -0.5), T, h), e = cexp(cx(0, u * kk)), z = cmul(e, ph); const w = j === 0 || j === n ? 0.5 : 1; I += w * z.re / (u * u + 0.25); }
+    I *= du;
+    const C = df * (F - Math.sqrt(F * K) / Math.PI * I);
+    return { pv: call ? C : C - df * (F - K) };
+  }
+
+  // ---------- Monte Carlo (GBM exact steps or Heston full-truncation Euler), antithetic, seeded ----------
+  function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function gauss(u) { let s = 0, z; do { const a = u() * 2 - 1, b = u() * 2 - 1; s = a * a + b * b; if (s > 0 && s < 1) { z = a * Math.sqrt(-2 * Math.log(s) / s); return z; } } while (true); }
+  // o: { S, K, T, r, q, vol, call, payoff: 'vanilla'|'digital'|'barrier'|'asian', barrier: { type: 'uo'|'ui'|'do'|'di', H }, rebate, paths, steps, heston, seed }
+  function mc(o) {
+    const n = Math.max(1000, o.paths || 20000), m = Math.max(1, o.steps || 100), dt = o.T / m, df = Math.exp(-o.r * o.T), U = rng(o.seed || 12345), h = o.heston;
+    const pay = (path, avg, hit) => {
+      const ST = path; let x;
+      if (o.payoff === 'digital') x = (o.call ? ST > o.K : ST < o.K) ? (o.cash || 1) : 0;
+      else if (o.payoff === 'asian') x = Math.max(o.call ? avg - o.K : o.K - avg, 0);
+      else x = Math.max(o.call ? ST - o.K : o.K - ST, 0);
+      if (o.payoff === 'barrier') { const t = o.barrier.type; const knocked = hit; if ((t === 'uo' || t === 'do') && knocked) x = o.rebate || 0; if ((t === 'ui' || t === 'di') && !knocked) x = o.rebate || 0; }
+      return x;
+    };
+    let sum = 0, sum2 = 0;
+    for (let i = 0; i < n / 2; i++) {
+      const zs = new Float64Array(m), zv = h ? new Float64Array(m) : null;
+      for (let k = 0; k < m; k++) { zs[k] = gauss(U); if (h) zv[k] = gauss(U); }
+      let pair = 0;
+      for (const sg of [1, -1]) {
+        let S = o.S, v = h ? h.v0 : 0, A = 0, hit = false; const H = o.barrier && o.barrier.H, up = o.barrier && (o.barrier.type === 'uo' || o.barrier.type === 'ui');
+        for (let k = 0; k < m; k++) {
+          if (h) { const vp = Math.max(v, 0), z1 = sg * zv[k], z2 = sg * (h.rho * zv[k] + Math.sqrt(1 - h.rho * h.rho) * zs[k]); S *= Math.exp((o.r - o.q - 0.5 * vp) * dt + Math.sqrt(vp * dt) * z2); v += h.kappa * (h.theta - vp) * dt + h.sigma * Math.sqrt(vp * dt) * z1; }
+          else S *= Math.exp((o.r - o.q - 0.5 * o.vol * o.vol) * dt + o.vol * Math.sqrt(dt) * sg * zs[k]);
+          A += S; if (H && ((up && S >= H) || (!up && S <= H))) hit = true;
+        }
+        const x = pay(S, A / m, hit); pair += x / 2;
+      }
+      sum += pair; sum2 += pair * pair;
+    }
+    const k = n / 2, mean = sum / k, se = Math.sqrt(Math.max(0, sum2 / k - mean * mean) / k);
+    return { pv: df * mean, se: df * se, paths: n };
+  }
+
+  // ---------- Hull-White one-factor trinomial tree (Hull & White 1994), fitted to a discount curve ----------
+  // returns a tree object; price(cfAt, exercise) helpers are built by the callers (callable bonds, Bermudan swaptions)
+  function hwTree(curve, T, a, sigma, n) {
+    n = n || Math.max(60, Math.min(400, Math.round(T * 50)));
+    const dt = T / n, dx = sigma * Math.sqrt(3 * dt), jmax = Math.max(1, Math.ceil(0.1835 / (a * dt))), M = -a * dt;
+    const pr = (j) => { // [pu, pm, pd, shift] with branching type
+      const x = j * M; if (j >= jmax) return [7 / 6 + (x * x + 3 * x) / 2, -1 / 3 - x * x - 2 * x, 1 / 6 + (x * x + x) / 2, -1];
+      if (j <= -jmax) return [1 / 6 + (x * x - x) / 2, -1 / 3 - x * x + 2 * x, 7 / 6 + (x * x - 3 * x) / 2, 1];
+      return [1 / 6 + (x * x + x) / 2, 2 / 3 - x * x, 1 / 6 + (x * x - x) / 2, 0];
+    };
+    const P = Array.from({ length: 2 * jmax + 1 }, (_, k) => pr(k - jmax));
+    const alpha = new Float64Array(n); let Qd = new Map([[0, 1]]); const width = [];
+    for (let i = 0; i < n; i++) {
+      const w = Math.min(i, jmax); width.push(w);
+      let s = 0; for (let j = -w; j <= w; j++) s += (Qd.get(j) || 0) * Math.exp(-j * dx * dt);
+      alpha[i] = (Math.log(s) - Math.log(curve.df((i + 1) * dt))) / dt;
+      const nq = new Map();
+      for (let j = -w; j <= w; j++) { const q = Qd.get(j) || 0; if (!q) continue; const [pu, pm, pd, sh] = P[j + jmax], dd = Math.exp(-(alpha[i] + j * dx) * dt), c = j + sh;
+        [[c + 1, pu], [c, pm], [c - 1, pd]].forEach(([k, p]) => nq.set(k, (nq.get(k) || 0) + q * p * dd)); }
+      Qd = nq;
+    }
+    width.push(Math.min(n, jmax));
+    // backward induction: vals at step i+1 (array over j in [-w, w]) -> step i, with optional spread
+    function back(i, next, spread) {
+      const w = width[i], w1 = width[i + 1], out = new Float64Array(2 * w + 1);
+      for (let j = -w; j <= w; j++) { const [pu, pm, pd, sh] = P[j + jmax], c = j + sh, g = (k) => next[Math.max(-w1, Math.min(w1, k)) + w1];
+        out[j + w] = Math.exp(-(alpha[i] + j * dx + (spread || 0)) * dt) * (pu * g(c + 1) + pm * g(c) + pd * g(c - 1)); }
+      return out;
+    }
+    return { n, dt, dx, jmax, alpha, width, back, rate: (i, j) => alpha[i] + j * dx };
+  }
+  // bond price on the tree at every node of step i (pays cashflows [{t, cf}] after step i): used for exercise values
+  function hwCallable(curve, o) {
+    // o: { T, cfs: [{t, cf}], calls: [{t, px}] (holder pays px to call, issuer option), puts: [{t, px}], a, sigma, spread }
+    const tr = hwTree(curve, o.T, o.a, o.sigma, o.n); const n = tr.n, dt = tr.dt;
+    const at = (t) => Math.min(n, Math.max(0, Math.round(t / dt)));
+    const cfBy = new Map(); o.cfs.forEach((c) => { const k = at(c.t); cfBy.set(k, (cfBy.get(k) || 0) + c.cf); });
+    const callBy = new Map((o.calls || []).map((c) => [at(c.t), c.px])), putBy = new Map((o.puts || []).map((c) => [at(c.t), c.px]));
+    let v = new Float64Array(2 * tr.width[n] + 1).fill(cfBy.get(n) || 0), vs = new Float64Array(v); // vs: straight bond
+    for (let i = n - 1; i >= 0; i--) {
+      v = tr.back(i, v, o.spread); vs = tr.back(i, vs, o.spread);
+      const c = cfBy.get(i) || 0, cp = callBy.get(i), pp = putBy.get(i);
+      for (let k = 0; k < v.length; k++) { let x = v[k]; if (i > 0) { if (cp != null) x = Math.min(x, cp); if (pp != null) x = Math.max(x, pp); } v[k] = x + (i > 0 ? c : 0); vs[k] += i > 0 ? c : 0; }
+    }
+    return { pv: v[0], straight: vs[0], tree: tr };
+  }
+  // Bermudan swaption: right to enter a swap (fixed K, freq) ending at Tend on each exercise time
+  function hwBermudan(curve, o) {
+    // o: { ex: [t...], Tend, K, freq, payer, a, sigma }
+    const T = o.Tend, tr = hwTree(curve, T, o.a, o.sigma, o.n), n = tr.n, dt = tr.dt, at = (t) => Math.min(n, Math.max(0, Math.round(t / dt)));
+    const sch = schedule(Math.min(...o.ex), T, o.freq), cpn = new Map(); sch.forEach((p) => { const k = at(p.t2); cpn.set(k, (cpn.get(k) || 0) + o.K * p.tau); });
+    const exs = new Set(o.ex.map(at)); let B = new Float64Array(2 * tr.width[n] + 1).fill(1 + (cpn.get(n) || 0)), V = new Float64Array(B.length);
+    for (let i = n - 1; i >= 0; i--) {
+      B = tr.back(i, B); V = tr.back(i, V);
+      if (exs.has(i)) for (let k = 0; k < V.length; k++) V[k] = Math.max(V[k], o.payer ? 1 - B[k] : B[k] - 1);
+      const c = cpn.get(i) || 0; if (c) for (let k = 0; k < B.length; k++) B[k] += c;
+    }
+    return { pv: V[0] };
+  }
+
+  return { crr, heston, mc, hwTree, hwCallable, hwBermudan, DAY, Y, isN, npdf, ncdf, ninv, brent, solve, Curve, schedule, black, bachelier, sabr, lnToNormal, bs, bsIV };
 })();

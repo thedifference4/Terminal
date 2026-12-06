@@ -226,6 +226,6 @@
     const ks = d3.range(-0.4, 0.4001, 0.02).map((m) => s.F * (1 + m)).filter((k) => k > 0);
     TT.xy(el2, [{ name: 'SABR lognormal vol, %', color: '#ffa028', width: 2, values: ks.map((k) => ({ x: k * 100, y: Q.sabr(s.F, k, s.Te, a, b, r, n) * 100 })) },
       { name: 'ATM forward', color: '#3cc8f0', dots: true, width: 0, values: [{ x: s.F * 100, y: Q.sabr(s.F, s.F, s.Te, a, b, r, n) * 100 }] }],
-    { height: 220, xFmt: (v) => N(v, 1) + '%', yFmt: (v) => N(v, 0) + '%', tipX: (v) => 'strike ' + N(v, 2) + '%', tipY: (v) => N(v, 2) + '%' });
+    { height: 220, xFit: true, xFmt: (v) => N(v, 1) + '%', yFmt: (v) => N(v, 0) + '%', tipX: (v) => 'strike ' + N(v, 2) + '%', tipY: (v) => N(v, 2) + '%' });
   });
 })();
