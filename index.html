@@ -539,7 +539,7 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 04-12-2026\n\n| Tarih | TP_BISTTLRE
   </section>
   <!-- 2 FIXED INCOME -->
   <section class="page" id="fixed" hidden>
-<div class="fnbar" role="tablist"><button data-fn="GOVT" aria-selected="true"><b>GOVT</b>TRY curve · swap</button><button data-fn="YAS" aria-selected="false"><b>YAS</b>Screener · analytics</button><button data-fn="WB" aria-selected="false"><b>WB</b>World bonds</button><button data-fn="NIM" aria-selected="false"><b>NIM</b>Issuance</button></div>
+<div class="fnbar" role="tablist"><button data-fn="GOVT" aria-selected="true"><b>GOVT</b>TRY curve · swap</button><button data-fn="YAS" aria-selected="false"><b>YAS</b>Screener · analytics</button><button data-fn="OAS1" aria-selected="false"><b>OAS1</b>Callables · OAS</button><button data-fn="WB" aria-selected="false"><b>WB</b>World bonds</button><button data-fn="NIM" aria-selected="false"><b>NIM</b>Issuance</button></div>
 <p class="news fistat" data-draw="fi-status" style="margin-top:4px;font-size:11px"></p>
 <div class="fsub" data-fn="GOVT">
 <p class="news" data-draw="fi-sum" style="margin-bottom:4px"></p>
@@ -595,6 +595,13 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 04-12-2026\n\n| Tarih | TP_BISTTLRE
 <div style="margin-top:4px"><div class="pn"><h2><span class="n">YAS 4</span>Floating-rate bonds (TLREF-linked)<span class="s">price only · coupon resets each period</span></h2>
         <div class="bd"><div class="tw"><table class="tb"><thead><tr><th>ISIN</th><th>Maturity</th><th class="r">Yrs</th><th class="r">Dirty px</th><th class="r">1D</th><th class="r">Current cpn (ann.)</th><th class="r">Next coupon</th></tr></thead><tbody data-draw="fi-frn"></tbody></table></div>
         <p class="note">These pay a coupon that resets with TLREF, so a fixed-rate yield or duration would be misleading; they are kept out of the curve, screener and scenarios.</p></div></div></div>
+</div>
+<div class="fsub" data-fn="OAS1" hidden>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">OAS1 1</span>Option-adjusted spread<span class="s">callable / putable bond on a Hull-White tree</span></h2><div class="bd"><div class="bs-form" data-draw="oas-ctl"></div><div class="kv kv-grid" style="margin-top:6px" data-draw="oas-out"></div>
+<details class="nt"><summary>Method</summary><p class="note">Hull-White one-factor trinomial tree fitted to the discount curve (ICVS). The OAS is the constant spread added to every tree rate that reprices the bond with its embedded option; Z-spread is the same spread with no option, so Z − OAS is the option cost. Option-adjusted duration and convexity come from ±10 bp curve shifts at constant OAS. Exercise is Bermudan on coupon dates from the first exercise date. Turkish government bonds carry no embedded options, so the bond list only fills in coupon, maturity and price as a starting point. Black-Derman-Toy is not offered.</p></details></div></div>
+<div class="pn"><h2><span class="n">OAS1 2</span>Price vs parallel curve shift<span class="s">negative convexity of a callable at constant OAS</span></h2><div class="bd"><div class="tt-chart" data-draw="oas-chart" aria-label="Callable price vs rates"></div></div></div>
+</div>
 </div>
 <div class="fsub" data-fn="WB" hidden>
 <div class="kv" style="margin-top:4px"><div><div class="l">UST 10Y</div><div class="v" data-draw="g-k-10y">—</div><div class="c" data-draw="g-k-10y-c">—</div></div><div><div class="l">UST 2s10s</div><div class="v" data-draw="g-k-2s10s">—</div><div class="c">10Y − 2Y</div></div><div><div class="l">BUND 10Y</div><div class="v" data-draw="wb-k-de">—</div><div class="c" data-draw="wb-k-de-c">—</div></div><div><div class="l">GILT 10Y</div><div class="v" data-draw="wb-k-uk">—</div><div class="c" data-draw="wb-k-uk-c">—</div></div><div><div class="l">OAT 10Y</div><div class="v" data-draw="wb-k-fr">—</div><div class="c" data-draw="wb-k-fr-c">—</div></div><div><div class="l">BTP 10Y</div><div class="v" data-draw="wb-k-it">—</div><div class="c" data-draw="wb-k-it-c">—</div></div><div><div class="l">JGB 10Y</div><div class="v" data-draw="wb-k-jp">—</div><div class="c" data-draw="wb-k-jp-c">—</div></div><div><div class="l">TRY 2Y − UST 2Y</div><div class="v" data-draw="g-k-try">—</div><div class="c">local-currency differential</div></div></div>
@@ -754,7 +761,7 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 04-12-2026\n\n| Tarih | TP_BISTTLRE
       <div><div class="l">S&amp;P REALISED VOL</div><div class="v" data-draw="dv-k-rv">—</div><div class="c" data-draw="dv-k-rv-c">—</div></div>
       <div><div class="l">OIL VOL (OVX)</div><div class="v" data-draw="dv-k-ovx">—</div><div class="c" data-draw="dv-k-ovx-c">—</div></div>
     </div>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="VOL" aria-selected="true"><b>VOL</b>Volatility monitor</button><button data-fn="FMON" aria-selected="false"><b>FMON</b>Futures basis</button><button data-fn="BSM" aria-selected="false"><b>BSM</b>Black-Scholes · Greeks</button><button data-fn="SWPM" aria-selected="false"><b>SWPM</b>Swap manager</button><button data-fn="ICVS" aria-selected="false"><b>ICVS</b>Curves</button></div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="VOL" aria-selected="true"><b>VOL</b>Volatility monitor</button><button data-fn="FMON" aria-selected="false"><b>FMON</b>Futures basis</button><button data-fn="OVME" aria-selected="false"><b>OVME</b>Option valuation</button><button data-fn="SWPM" aria-selected="false"><b>SWPM</b>Swap manager</button><button data-fn="ICVS" aria-selected="false"><b>ICVS</b>Curves</button></div>
 <div class="fsub" data-fn="VOL">
 <div class="g w2" style="margin-top:4px">
 <div class="pn"><h2><span class="n">VOL 1</span>VIX term structure<span class="s">S&amp;P 500 implied vol by horizon, today</span></h2><div class="bd"><div data-draw="dv-term" style="min-height:220px" aria-label="VIX term structure"></div><div class="tt-chart sm" style="margin-top:6px" data-draw="dv-ratio" aria-label="VIX to VIX3M ratio"></div><p class="note">An upward-sloping curve (short-dated below long-dated) is the normal, calm state; an inverted curve means the market pays more for near-term protection.</p></div></div>
@@ -777,10 +784,15 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 04-12-2026\n\n| Tarih | TP_BISTTLRE
 <div class="pn"><h2><span class="n">FMON 5</span>Implied carry by expiry<span class="s">annual %, with TLREF</span></h2><div class="bd"><div class="tt-chart" data-draw="vx-chart" aria-label="Endeks vadeli ima taşıma eğrisi"></div></div></div></div>
 <details class="nt" style="margin-top:4px"><summary>Method &amp; sources</summary><p class="note">Vadeli fiyat teorik olarak spot × (1 + fonlama − temettü) olmalı. İma taşıma TLREF'in altındaysa vadeliler ucuz (beklenen temettü ya da satış baskısı), üstündeyse pahalı (alım talebi). Spot fiyat günlük kapanış olabileceğinden seans içinde baz yaklaşık okunmalı. Kaynak: İş Yatırım VİOP sayfası (~15 dk gecikmeli), endeks Yahoo Finance; saatlik güncellenir.</p></details>
 </div>
-<div class="fsub" data-fn="BSM" hidden>
-<div class="kv" style="margin-top:4px"><div><div class="l">UNDERLYING</div><div class="v" data-draw="bs-k-s">—</div><div class="c" data-draw="bs-k-s-c">—</div></div><div><div class="l">CALL</div><div class="v" data-draw="bs-k-c">—</div><div class="c" data-draw="bs-k-c-c">—</div></div><div><div class="l">PUT</div><div class="v" data-draw="bs-k-p">—</div><div class="c" data-draw="bs-k-p-c">—</div></div><div><div class="l">DELTA (C / P)</div><div class="v" data-draw="bs-k-d">—</div><div class="c" data-draw="bs-k-d-c">—</div></div><div><div class="l">VEGA</div><div class="v" data-draw="bs-k-v">—</div><div class="c" data-draw="bs-k-v-c">—</div></div><div><div class="l">PUT-CALL PARITY</div><div class="v" data-draw="bs-k-pcp">—</div><div class="c" data-draw="bs-k-pcp-c">—</div></div></div>
-<div class="g w2" style="margin-top:4px"><div class="pn"><h2><span class="n">BSM 1</span>Option pricer<span class="s">Black-Scholes · Garman-Kohlhagen for FX · European</span></h2><div class="bd"><div data-draw="bs-form" class="bs-form"></div><div class="tw" style="margin-top:6px"><table class="tb"><thead><tr><th>Measure</th><th class="r">Call</th><th class="r">Put</th><th>Meaning</th></tr></thead><tbody data-draw="bs-greeks"></tbody></table></div></div></div><div class="pn"><h2><span class="n">BSM 2</span>Price and Greeks vs the underlying<span class="s">payoff at expiry and value today · selected measure</span></h2><div class="bd"><div class="seg" data-draw="bs-ctl" style="margin-bottom:6px;flex-wrap:wrap"></div><div class="tt-chart" style="min-height:260px" data-draw="bs-chart" aria-label="Opsiyon değeri ve Greeks"></div><details class="nt"><summary>Method &amp; sources</summary><p class="note">Model: C = S·e<sup>−qT</sup>·N(d<sub>1</sub>) − K·e<sup>−rT</sup>·N(d<sub>2</sub>), P = K·e<sup>−rT</sup>·N(−d<sub>2</sub>) − S·e<sup>−qT</sup>·N(−d<sub>1</sub>); d<sub>1</sub> = (ln(S/K) + (r − q + σ²/2)T)/(σ√T), d<sub>2</sub> = d<sub>1</sub> − σ√T. Dövizde q yabancı para faizi (Garman-Kohlhagen), endekste temettü verimi, altında 0. Put-call paritesi: C − P = S·e<sup>−qT</sup> − K·e<sup>−rT</sup> = (F − K)·e<sup>−rT</sup>; F = S·e<sup>(r−q)T</sup> forward. Delta: dayanak 1 birim değişince opsiyonun değişimi; gamma: deltanın değişimi; vega: oynaklık 1 puan artınca; theta: 1 gün geçince; rho: faiz 1 puan artınca. Varsayılan değerler sayfadaki son verilerden gelir: USD/TRY spot ve VİOP ima TL faizi (FX › FRD), ABD faizi, gerçekleşen oynaklık. Piyasa opsiyon fiyatı değil, model değeridir; yatırım tavsiyesi değildir.</p></details></div></div></div>
-<div style="margin-top:4px"><div class="pn"><h2><span class="n">BSM 3</span>USD/TRY probability distribution<span class="s">forward = expected value · lognormal · P(rate &gt; K) = N(d<sub>2</sub>)</span></h2><div class="bd"><div class="seg" data-draw="fp-pctl" style="margin-bottom:6px;flex-wrap:wrap"></div><div class="tt-chart" style="min-height:260px" data-draw="fp-fan" aria-label="USD/TRY olasılık yelpazesi"></div><div class="tw" style="margin-top:6px"><table class="tb sticky"><thead><tr></tr></thead><tbody data-draw="fp-prob"></tbody></table></div><details class="nt"><summary>Method &amp; sources</summary><p class="note">Yöntem. (1) VİOP USD/TRY vadeli fiyatı piyasanın forward kurudur; spot ile oranı, faiz paritesi üzerinden vadeye kadar ima edilen TL faizini verir (USD faizi 3 aylık ABD hazine bonosu). Ardışık vadeler arasındaki forward-forward oranlar, o dönem için piyasanın fiyatladığı ortalama gecelik TL faizidir. (2) PPK patikası: gecelik faizin her PPK toplantısında değişip sonra sabit kaldığı varsayılır; bugünkü düzey son TLREF'tir. Toplantı sonrası düzeyler ve sabit bir baz (döviz-swap piyasası ile TLREF arasındaki fark), forward-forward oranlara hacim ağırlıklı en küçük kareler ile uydurulur. Olasılık, CME FedWatch mantığıyla ima değişimin seçili adıma bölünmesiyle bulunur: örneğin −130 bp, 100 bp adımda %30 olasılıkla −200 bp, %70 olasılıkla −100 bp demektir. Bu oran politika faizi değil etkin fonlama/TLREF patikasıdır; koridor ya da fonlama yöntemi değişiklikleri de buraya yansır. Az işlem gören uzak vadeler gürültü katar; uyum hatası notta yazılı. (3) Dağılım: kurun forward etrafında lognormal dağıldığı varsayılır; P(kur &gt; K) = N(d<sub>2</sub>), d<sub>2</sub> = (ln(F/K) − σ²T/2)/(σ√T). Gerçek bir put-call paritesi / opsiyon ima oynaklığı için VİOP USD/TRY opsiyon fiyatları gerekir; bunlar ücretsiz kaynaklarda yok. Bu yüzden σ gerçekleşen oynaklıktır. Kontrollü değer kaybı döneminde bu oynaklık çok düşüktür (%1–2) ve 2018, 2021 ya da Mart 2023 gibi ani sıçramaları içermez. Kuyruk riski için "Stres %15" ya da özel değerle karşılaştırın. Veri: VİOP kapanış/son fiyatları İş Yatırım sayfasından (~15 dk gecikmeli), spot ve oynaklık Yahoo Finance; GitHub Actions hafta içi her saat günceller. Yatırım tavsiyesi değildir.</p></details></div></div></div>
+<div class="fsub" data-fn="OVME" hidden>
+<div class="pn" style="margin-top:4px"><h2><span class="n">OVME 1</span>Option valuation<span class="s">equity (OVME) and FX (OVML) · Black-Scholes, binomial, Heston, Monte Carlo · vanilla, American, digital, barrier, Asian</span></h2><div class="bd"><div class="bs-form" data-draw="ovme-ctl"></div><div class="kv kv-grid" style="margin-top:6px" data-draw="ovme-out"></div>
+<details class="nt"><summary>Models</summary><p class="note">Black-Scholes-Merton (Garman-Kohlhagen for FX: q = foreign rate) for European options; Cox-Ross-Rubinstein binomial tree (600 steps) for American exercise; Heston stochastic volatility priced with the Lewis (2001) Fourier integral (European); Monte Carlo with antithetic paths, daily steps and discrete barrier monitoring, under GBM or Heston (full-truncation Euler), for digital, barrier and Asian payoffs. Greeks are bump-and-reprice (spot ±1%, vol +1 point, 1 day). Defaults come from the page: spots, the TRY-TLREF and USD-SOFR curves (ICVS) at the option’s expiry, and realised volatility. Local and stochastic-local volatility need a calibrated surface and are not offered. Model values, not market quotes.</p></details></div></div>
+<div class="g w2" style="margin-top:4px">
+<div class="pn"><h2><span class="n">OVME 2</span>Model comparison<span class="s">same inputs, every model</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Model</th><th class="r">Value</th><th class="r">Std. error</th><th>Notes</th></tr></thead><tbody data-draw="ovme-cmp"></tbody></table></div></div></div>
+<div class="pn"><h2><span class="n">OVME 3</span>Value vs spot<span class="s">today and at expiry</span></h2><div class="bd"><div class="tt-chart" data-draw="ovme-chart" aria-label="Option value vs spot"></div></div></div>
+</div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">OVME 4</span>Scenario analysis (OVSM)<span class="s">P&amp;L against today’s value · spot shift × vol shift</span></h2><div class="bd"><div class="bs-form" data-draw="ovsm-ctl"></div><div class="tw" style="margin-top:6px"><table class="tb"><tbody data-draw="ovsm-grid"></tbody></table></div></div></div>
+<div style="margin-top:4px"><div class="pn"><h2><span class="n">OVME 5</span>USD/TRY probability distribution<span class="s">forward = expected value · lognormal · P(rate &gt; K) = N(d<sub>2</sub>)</span></h2><div class="bd"><div class="seg" data-draw="fp-pctl" style="margin-bottom:6px;flex-wrap:wrap"></div><div class="tt-chart" style="min-height:260px" data-draw="fp-fan" aria-label="USD/TRY olasılık yelpazesi"></div><div class="tw" style="margin-top:6px"><table class="tb sticky"><thead><tr></tr></thead><tbody data-draw="fp-prob"></tbody></table></div><details class="nt"><summary>Method &amp; sources</summary><p class="note">Yöntem. (1) VİOP USD/TRY vadeli fiyatı piyasanın forward kurudur; spot ile oranı, faiz paritesi üzerinden vadeye kadar ima edilen TL faizini verir (USD faizi 3 aylık ABD hazine bonosu). Ardışık vadeler arasındaki forward-forward oranlar, o dönem için piyasanın fiyatladığı ortalama gecelik TL faizidir. (2) PPK patikası: gecelik faizin her PPK toplantısında değişip sonra sabit kaldığı varsayılır; bugünkü düzey son TLREF'tir. Toplantı sonrası düzeyler ve sabit bir baz (döviz-swap piyasası ile TLREF arasındaki fark), forward-forward oranlara hacim ağırlıklı en küçük kareler ile uydurulur. Olasılık, CME FedWatch mantığıyla ima değişimin seçili adıma bölünmesiyle bulunur: örneğin −130 bp, 100 bp adımda %30 olasılıkla −200 bp, %70 olasılıkla −100 bp demektir. Bu oran politika faizi değil etkin fonlama/TLREF patikasıdır; koridor ya da fonlama yöntemi değişiklikleri de buraya yansır. Az işlem gören uzak vadeler gürültü katar; uyum hatası notta yazılı. (3) Dağılım: kurun forward etrafında lognormal dağıldığı varsayılır; P(kur &gt; K) = N(d<sub>2</sub>), d<sub>2</sub> = (ln(F/K) − σ²T/2)/(σ√T). Gerçek bir put-call paritesi / opsiyon ima oynaklığı için VİOP USD/TRY opsiyon fiyatları gerekir; bunlar ücretsiz kaynaklarda yok. Bu yüzden σ gerçekleşen oynaklıktır. Kontrollü değer kaybı döneminde bu oynaklık çok düşüktür (%1–2) ve 2018, 2021 ya da Mart 2023 gibi ani sıçramaları içermez. Kuyruk riski için "Stres %15" ya da özel değerle karşılaştırın. Veri: VİOP kapanış/son fiyatları İş Yatırım sayfasından (~15 dk gecikmeli), spot ve oynaklık Yahoo Finance; GitHub Actions hafta içi her saat günceller. Yatırım tavsiyesi değildir.</p></details></div></div></div>
 </div>
 <div class="fsub" data-fn="SWPM" hidden>
 <div class="pn" style="margin-top:4px"><h2><span class="n">SWPM 1</span>Interest-rate swap<span class="s">fixed vs float · OIS discounting, separate projection curve · curves from ICVS</span></h2><div class="bd"><div class="bs-form" data-draw="swpm-ctl"></div><div class="kv kv-grid" style="margin-top:6px" data-draw="swpm-out"></div>
@@ -793,6 +805,7 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 04-12-2026\n\n| Tarih | TP_BISTTLRE
 <div class="tt-chart" style="margin-top:6px" data-draw="swpm-smile" aria-label="SABR smile"></div>
 <details class="nt"><summary>Method</summary><p class="note">Forward swap rate and annuity come from the curves above. Black: lognormal vol; Bachelier: normal vol in bp; SABR (Hagan 2002): α is calibrated so the at-the-money vol equals the input, β, ρ and ν shape the smile. There are no free swaption or cap vol quotes, so vols are inputs (blank = a rough default). The first caplet is already fixed and left out.</p></details></div></div>
 </div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">SWPM 4</span>Bermudan swaption<span class="s">Hull-White one-factor trinomial tree fitted to the curve</span></h2><div class="bd"><div class="bs-form" data-draw="swpm-bctl"></div><div class="kv kv-grid" style="margin-top:6px" data-draw="swpm-berm"></div><details class="nt"><summary>Method</summary><p class="note">Hull-White (1994) trinomial tree, fitted exactly to the selected discount curve; exercise on the first date and every fixed-leg date after it into a swap ending at the final maturity. The European line is the same tree with only the first date. σ is the HW normal short-rate vol; with no free swaption quotes it is an input (blank = 25% of the forward rate). LMM is not offered.</p></details></div></div>
 </div>
 <div class="fsub" data-fn="ICVS" hidden>
 <div class="pn" style="margin-top:4px"><h2><span class="n">ICVS 1</span>Curve builder<span class="s">bootstrapped discount curves used by SWPM and YAS</span></h2><div class="bd"><div class="bs-form" data-draw="icvs-ctl"></div><div class="tt-chart" style="margin-top:6px" data-draw="icvs-chart" aria-label="Curve"></div>
@@ -1327,7 +1340,9 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 04-12-2026\n\n| Tarih | TP_BISTTLRE
     const lg = d3.select(el).append('div').attr('class', 'tt-legend');
     series.forEach((s) => lg.append('span').attr('class', s.dash ? 'dash' : null).style('--sw', s.color).text(s.name));
     const W = Math.max(280, el.clientWidth), H = o.height || 260, m = { t: 8, r: 16, b: 24, l: 44 };
-    const x = d3.scaleLinear().domain([0, d3.max(all, (d) => d.x) * 1.03]).range([m.l, W - m.r]);
+    // x starts at 0 for maturity curves; series with negative x or o.xFit use their own extent
+    const xe = d3.extent(all, (d) => d.x), xFit = o.xFit || xe[0] < 0;
+    const x = d3.scaleLinear().domain(xFit ? [xe[0], xe[1]] : [0, xe[1] * 1.03]).range([m.l, W - m.r]);
     const ye = d3.extent(all, (d) => d.y); const pad = Math.max(0.3, (ye[1] - ye[0]) * 0.1);
     const y = d3.scaleLinear().domain([ye[0] - pad, ye[1] + pad]).nice().range([H - m.b, m.t]);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', el.getAttribute('aria-label') || 'Chart');
@@ -8046,131 +8061,6 @@ window.FI = (function () {
   });
 })();
 </script>
-<script>// DERIVATIVES › BSM: Black-Scholes / Garman-Kohlhagen option pricer with Greeks, implied volatility and put-call parity.
-// Defaults come from data already on the page: USD/TRY and EUR/TRY spot and the VİOP-implied TRY yield (fx_fwd), the US
-// short rate, realised volatility, gram gold (cm_gold_try) and the BIST 100 level (bist). Everything else is computed here.
-(function () {
-  const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
-  const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 4 : d) + 'f')(v) : '—';
-  const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
-  const meta = (id, k) => { const t = (window.TT_RAW && window.TT_RAW[id]) || ''; const m = new RegExp('^' + k + ':\\s*([-\\d.]+)\\s*$', 'm').exec(t); return m ? parseFloat(m[1]) : null; };
-  const npdf = (x) => Math.exp(-x * x / 2) / Math.sqrt(2 * Math.PI);
-  const ncdf = (x) => { const t = 1 / (1 + 0.2316419 * Math.abs(x)); const p = npdf(x) * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return x >= 0 ? 1 - p : p; };
-  const simpleToCont = (y, days) => isN(y) && days > 0 ? Math.log(1 + y / 100 * days / 365) * 365 / days * 100 : null;
-
-  function price(o) {  // o: S, K, T (years), sig (%), r (%), q (%), all continuous
-    const S = o.S, K = o.K, T = Math.max(o.T, 1e-6), s = o.sig / 100, r = o.r / 100, q = o.q / 100;
-    if (!(S > 0 && K > 0 && s > 0)) return null;
-    const sq = s * Math.sqrt(T), d1 = (Math.log(S / K) + (r - q + s * s / 2) * T) / sq, d2 = d1 - sq;
-    const dq = Math.exp(-q * T), dr = Math.exp(-r * T);
-    const C = S * dq * ncdf(d1) - K * dr * ncdf(d2), P = K * dr * ncdf(-d2) - S * dq * ncdf(-d1);
-    const g = dq * npdf(d1) / (S * sq), vega = S * dq * npdf(d1) * Math.sqrt(T) / 100;
-    const thC = (-S * dq * npdf(d1) * s / (2 * Math.sqrt(T)) - r * K * dr * ncdf(d2) + q * S * dq * ncdf(d1)) / 365;
-    const thP = (-S * dq * npdf(d1) * s / (2 * Math.sqrt(T)) + r * K * dr * ncdf(-d2) - q * S * dq * ncdf(-d1)) / 365;
-    return { d1, d2, C, P, dC: dq * ncdf(d1), dP: dq * (ncdf(d1) - 1), g, vega, thC, thP, rhoC: K * T * dr * ncdf(d2) / 100, rhoP: -K * T * dr * ncdf(-d2) / 100,
-      pC: ncdf(d2), pP: ncdf(-d2), F: S * Math.exp((r - q) * T), dr, dq };
-  }
-  function impliedVol(o, mkt, call) {
-    if (!(mkt > 0)) return null; let lo = 0.01, hi = 400;
-    for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; const p = price(Object.assign({}, o, { sig: m })); const v = call ? p.C : p.P; if (v > mkt) hi = m; else lo = m; }
-    const v = (lo + hi) / 2; return v > 399 || v < 0.02 ? null : v;
-  }
-
-  // underlyings and their defaults
-  const front = () => rows('fx_fwd').filter((r) => r.pair === 'USDTRY' && isN(r.implied_try_yield)).sort((a, b) => a.days - b.days)[0];
-  const tryRate = (days) => { const f = front(); return f ? simpleToCont(f.implied_try_yield, f.days) : 38; };
-  const usdRate = () => { const v = meta('fx_fwd', 'usd_rate'); return isN(v) ? v : 4; };
-  const fxVol = () => { const v = meta('fx_fwd', 'vol1y'); return Math.max(isN(v) ? v : 0, 8); };
-  const UND = {
-    usdtry: { name: 'USD/TRY (Garman-Kohlhagen)', S: () => meta('fx_fwd', 'spot_usdtry'), r: tryRate, q: usdRate, sig: fxVol, qLab: 'USD faizi %' },
-    eurtry: { name: 'EUR/TRY (Garman-Kohlhagen)', S: () => meta('fx_fwd', 'spot_eurtry'), r: tryRate, q: () => 2, sig: () => Math.max(meta('fx_fwd', 'eur_vol90') || 0, 9), qLab: 'EUR faizi %' },
-    gram: { name: 'Gram altın (TRY)', S: () => { const g = rows('cm_gold_try')[0]; return g ? g.gram : null; }, r: tryRate, q: () => 0, sig: () => 18, qLab: 'Kira / getiri %' },
-    xu100: { name: 'BIST 100 endeksi', S: () => { const b = dash.data('bist'); const v = b.status === 'ok' && b.data ? parseFloat(b.data.value) : null; return isN(v) ? v : meta('bist', 'value'); }, r: tryRate, q: () => 2.5, sig: () => 30, qLab: 'Temettü verimi %' },
-    custom: { name: 'Özel', S: () => 100, r: () => 38, q: () => 0, sig: () => 25, qLab: 'q (temettü / yabancı faiz) %' },
-  };
-  const st = { und: 'usdtry', S: null, K: null, days: 30, sig: null, r: null, q: null, mkt: null, mktType: 'call', view: 'value', init: false };
-  const setDefaults = (keepK) => {
-    const u = UND[st.und]; const S = u.S(); st.S = isN(S) ? +S.toFixed(4) : 100;
-    if (!keepK) { const F = st.S * Math.exp(((u.r(st.days) || 0) - (u.q() || 0)) / 100 * st.days / 365); const step = st.S > 1000 ? 100 : st.S > 100 ? 1 : st.S > 10 ? 0.5 : 0.01; st.K = Math.round(F / step) * step; }
-    st.r = +(u.r(st.days) || 0).toFixed(2); st.q = +(u.q() || 0).toFixed(2); st.sig = +(u.sig() || 20).toFixed(1);
-  };
-  const cur = () => price({ S: st.S, K: st.K, T: st.days / 365, sig: st.sig, r: st.r, q: st.q });
-  const redraw = () => ['bs-greeks', 'bs-chart', 'bs-k-s', 'bs-k-s-c', 'bs-k-c', 'bs-k-c-c', 'bs-k-p', 'bs-k-p-c', 'bs-k-d', 'bs-k-d-c', 'bs-k-v', 'bs-k-v-c', 'bs-k-pcp', 'bs-k-pcp-c'].forEach((n) => window.TTredraw(n));
-  const kv = (name, fn) => dash.draw(name, (el) => { if (!st.init) { setDefaults(); st.init = true; } let r = null; try { r = fn(); } catch (e) { r = null; } el.textContent = r == null ? '—' : r; });
-  const dp = () => st.S > 1000 ? 2 : 4;
-
-  kv('bs-k-s', () => N(st.S, dp()));
-  kv('bs-k-s-c', () => UND[st.und].name + ' · K ' + N(st.K, dp()) + ' · ' + st.days + ' gün · σ %' + N(st.sig, 1));
-  kv('bs-k-c', () => { const p = cur(); return p ? N(p.C, dp()) : null; });
-  kv('bs-k-c-c', () => { const p = cur(); return p ? 'kârda bitme olasılığı %' + N(p.pC * 100, 0) + ' (risk-nötr)' : null; });
-  kv('bs-k-p', () => { const p = cur(); return p ? N(p.P, dp()) : null; });
-  kv('bs-k-p-c', () => { const p = cur(); return p ? 'kârda bitme olasılığı %' + N(p.pP * 100, 0) : null; });
-  kv('bs-k-d', () => { const p = cur(); return p ? N(p.dC, 3) + ' / ' + N(p.dP, 3) : null; });
-  kv('bs-k-d-c', () => { const p = cur(); return p ? 'gamma ' + N(p.g, 5) + ' · dayanak +1 → call ' + (p.dC >= 0 ? '+' : '') + N(p.dC, 3) : null; });
-  kv('bs-k-v', () => { const p = cur(); return p ? N(p.vega, dp()) : null; });
-  kv('bs-k-v-c', () => { const p = cur(); return p ? 'oynaklık +1 puan → değer +' + N(p.vega, dp()) + ' · theta/gün ' + N(p.thC, dp()) : null; });
-  kv('bs-k-pcp', () => { const p = cur(); return p ? N(p.C - p.P, dp()) : null; });
-  kv('bs-k-pcp-c', () => { const p = cur(); return p ? 'C − P = (F − K)·e^(−rT) = ' + N((p.F - st.K) * p.dr, dp()) + ' · F ' + N(p.F, dp()) : null; });
-
-  dash.draw('bs-form', (el) => {
-    if (el.childElementCount) return;
-    if (!st.init) { setDefaults(); st.init = true; }
-    const field = (lab, key, step, opts) => { const l = document.createElement('label'); l.textContent = lab; let inp;
-      if (opts) { inp = document.createElement('select'); opts.forEach(([v, t]) => { const o = document.createElement('option'); o.value = v; o.textContent = t; inp.appendChild(o); }); inp.value = st[key]; }
-      else { inp = document.createElement('input'); inp.type = 'number'; inp.step = step; inp.value = st[key] == null ? '' : st[key]; }
-      inp.dataset.k = key; l.appendChild(inp); el.appendChild(l); return inp; };
-    const und = field('Dayanak', 'und', null, Object.entries(UND).map(([k, u]) => [k, u.name]));
-    const inputs = [field('Spot (S)', 'S', 'any'), field('Kullanım fiyatı (K)', 'K', 'any'), field('Vadeye gün', 'days', '1'), field('Oynaklık σ %', 'sig', '0.5'),
-      field('TL faizi r % (sürekli)', 'r', '0.1'), field('q %', 'q', '0.1'), field('Piyasa prim (IV için)', 'mkt', 'any'), field('Prim türü', 'mktType', null, [['call', 'Alım'], ['put', 'Satım']])];
-    const qLab = inputs[5].parentNode; const setQ = () => { qLab.firstChild.textContent = UND[st.und].qLab; };
-    const iv = document.createElement('div'); iv.className = 'mu'; iv.style.gridColumn = '1 / -1'; iv.style.fontSize = '11px'; el.appendChild(iv);
-    const showIV = () => { const v = impliedVol({ S: st.S, K: st.K, T: st.days / 365, r: st.r, q: st.q }, st.mkt, st.mktType === 'call');
-      iv.textContent = st.mkt ? (v ? 'İma oynaklık: %' + N(v, 2) + ' (piyasa primini veren σ) · ' : 'Bu prim modelle uyuşmuyor (arbitraj sınırı dışında) · ') : 'Bir piyasa primi girerseniz ima oynaklığı hesaplanır · ';
-      iv.textContent += 'r varsayılanı VİOP ön vadeden çıkan ima TL faizi, sürekli bileşik.'; };
-    const sync = () => inputs.forEach((i) => { i.value = st[i.dataset.k] == null ? '' : st[i.dataset.k]; });
-    und.addEventListener('change', () => { st.und = und.value; setDefaults(); sync(); setQ(); showIV(); redraw(); });
-    inputs.forEach((i) => i.addEventListener(i.tagName === 'SELECT' ? 'change' : 'input', () => { const k = i.dataset.k; st[k] = i.tagName === 'SELECT' ? i.value : (i.value === '' ? null : parseFloat(i.value)); showIV(); redraw(); }));
-    const rs = document.createElement('button'); rs.type = 'button'; rs.textContent = 'Varsayılanlara dön'; rs.style.alignSelf = 'end'; rs.addEventListener('click', () => { setDefaults(); st.mkt = null; sync(); showIV(); redraw(); }); el.appendChild(rs);
-    setQ(); showIV();
-  });
-  dash.draw('bs-greeks', (tb) => {
-    tb.replaceChildren(); if (!st.init) { setDefaults(); st.init = true; } const p = cur(); if (!p) return;
-    const d = dp();
-    [['Değer', N(p.C, d), N(p.P, d), 'Model fiyatı, dayanak birimi başına'], ['Delta', N(p.dC, 4), N(p.dP, 4), 'Dayanak 1 birim artınca değer değişimi; korunma oranı'],
-      ['Gamma', N(p.g, 6), N(p.g, 6), 'Dayanak 1 birim artınca deltanın değişimi'], ['Vega', N(p.vega, d), N(p.vega, d), 'Oynaklık 1 puan artınca değer değişimi'],
-      ['Theta (gün)', N(p.thC, d), N(p.thP, d), '1 gün geçince değer değişimi'], ['Rho', N(p.rhoC, d), N(p.rhoP, d), 'TL faizi 1 puan artınca değer değişimi'],
-      ['Kârda bitme olasılığı', '%' + N(p.pC * 100, 1), '%' + N(p.pP * 100, 1), 'N(d₂) ve N(−d₂), risk-nötr'], ['d₁ / d₂', N(p.d1, 4), N(p.d2, 4), 'Formüldeki ara değerler'],
-      ['Forward', N(p.F, d), N(p.F, d), 'F = S·e^((r−q)T); başabaş vade fiyatı']].forEach((r) => {
-      const tr = tb.insertRow(); r.forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; td.className = i === 0 ? 'hi' : i === 3 ? 'mu' : 'r'; }); });
-  });
-  dash.draw('bs-ctl', (el) => {
-    if (el.childElementCount) return;
-    [['value', 'Değer'], ['delta', 'Delta'], ['gamma', 'Gamma'], ['vega', 'Vega'], ['theta', 'Theta']].forEach(([k, t]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', String(st.view === k));
-      b.addEventListener('click', () => { st.view = k; el.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); window.TTredraw('bs-chart'); }); el.appendChild(b); });
-  });
-  dash.draw('bs-chart', (el) => {
-    el.replaceChildren(); if (!st.init) { setDefaults(); st.init = true; } const p0 = cur(); if (!p0) return;
-    const spread = Math.max(st.sig / 100 * Math.sqrt(Math.max(st.days, 1) / 365) * 3, 0.05);
-    const xs = d3.range(0, 121).map((i) => st.K * (1 - spread + 2 * spread * i / 120));
-    const at = (S) => price({ S, K: st.K, T: st.days / 365, sig: st.sig, r: st.r, q: st.q });
-    const pick = { value: (p) => [p.C, p.P], delta: (p) => [p.dC, p.dP], gamma: (p) => [p.g, null], vega: (p) => [p.vega, null], theta: (p) => [p.thC, p.thP] }[st.view];
-    const series = [{ name: st.view === 'value' ? 'Alım (bugün)' : 'Alım', color: '#2ee66b', pts: xs.map((S) => [S, pick(at(S))[0]]) }];
-    if (pick(p0)[1] != null) series.push({ name: st.view === 'value' ? 'Satım (bugün)' : 'Satım', color: '#ff6b6b', pts: xs.map((S) => [S, pick(at(S))[1]]) });
-    if (st.view === 'value') { series.push({ name: 'Alım vade sonu', color: '#2ee66b', dash: true, pts: xs.map((S) => [S, Math.max(S - st.K, 0)]) }); series.push({ name: 'Satım vade sonu', color: '#ff6b6b', dash: true, pts: xs.map((S) => [S, Math.max(st.K - S, 0)]) }); }
-    const lg = d3.select(el).append('div').attr('class', 'tt-legend'); series.forEach((s) => lg.append('span').attr('class', s.dash ? 'dash' : null).style('--sw', s.color).text(s.name));
-    const W = Math.max(320, el.clientWidth), H = 250, m = { t: 12, r: 14, b: 28, l: 58 };
-    const all = series.flatMap((s) => s.pts.map((q) => q[1])).filter(isN);
-    const x = d3.scaleLinear().domain(d3.extent(xs)).range([m.l, W - m.r]), y = d3.scaleLinear().domain(d3.extent(all)).nice().range([H - m.b, m.t]);
-    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H);
-    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat(''));
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => N(v, Math.abs(v) < 0.1 ? 4 : 2)));
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat((v) => N(v, st.K > 1000 ? 0 : 2)));
-    [[st.K, 'K'], [st.S, 'S']].forEach(([v, t]) => { if (v >= x.domain()[0] && v <= x.domain()[1]) { svg.append('line').attr('x1', x(v)).attr('x2', x(v)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', t === 'K' ? '#ffa028' : '#e8e8e8').style('stroke-dasharray', '3,3').style('opacity', 0.6); svg.append('text').attr('x', x(v) + 3).attr('y', m.t + 10).style('fill', '#8a8a8a').style('font-size', '10px').text(t); } });
-    series.forEach((s) => svg.append('path').datum(s.pts.filter((q) => isN(q[1]))).attr('d', d3.line().x((q) => x(q[0])).y((q) => y(q[1]))).style('fill', 'none').style('stroke', s.color).style('stroke-width', s.dash ? 1.2 : 2).style('stroke-dasharray', s.dash ? '4,3' : null));
-  });
-})();
-</script>
 <script>// COMMODITIES › KMCV: precious-metal futures curves — contango or backwardation, carry and implied lease rate.
 // Data: data/metal_curve.txt (scripts/metals.py on GitHub Actions: COMEX/NYMEX via Yahoo, VİOP via İş Yatırım, spot via borsapy).
 (function () {
@@ -9547,7 +9437,144 @@ window.Q = (function () {
   }
   const bsIV = (pv, S, K, T, r, q, call) => solve((v) => bs(S, K, T, v, r, q, call).pv - pv, 0.001, 5);
 
-  return { DAY, Y, isN, npdf, ncdf, ninv, brent, solve, Curve, schedule, black, bachelier, sabr, lnToNormal, bs, bsIV };
+
+  // ---------- complex numbers (for Heston) ----------
+  const cx = (re, im = 0) => ({ re, im });
+  const cadd = (a, b) => cx(a.re + b.re, a.im + b.im), csub = (a, b) => cx(a.re - b.re, a.im - b.im);
+  const cmul = (a, b) => cx(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+  const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+  const cexp = (a) => { const e = Math.exp(a.re); return cx(e * Math.cos(a.im), e * Math.sin(a.im)); };
+  const clog = (a) => cx(Math.log(Math.hypot(a.re, a.im)), Math.atan2(a.im, a.re));
+  const csqrt = (a) => { const r = Math.hypot(a.re, a.im), m = Math.sqrt((r + a.re) / 2), n = Math.sqrt(Math.max(0, (r - a.re) / 2)); return cx(m, a.im < 0 ? -n : n); };
+  const csc = (a, k) => cx(a.re * k, a.im * k);
+
+  // ---------- Cox-Ross-Rubinstein binomial tree (European or American) ----------
+  function crr(S, K, T, vol, r, q, call, american, n = 400) {
+    if (!(S > 0 && K > 0 && T > 0 && vol > 0)) return null;
+    const dt = T / n, u = Math.exp(vol * Math.sqrt(dt)), d = 1 / u, p = (Math.exp((r - q) * dt) - d) / (u - d), disc = Math.exp(-r * dt);
+    if (!(p > 0 && p < 1)) return null;
+    const v = new Float64Array(n + 1);
+    for (let j = 0; j <= n; j++) { const st = S * Math.pow(u, j) * Math.pow(d, n - j); v[j] = Math.max(call ? st - K : K - st, 0); }
+    for (let i = n - 1; i >= 0; i--) for (let j = 0; j <= i; j++) { let x = disc * (p * v[j + 1] + (1 - p) * v[j]); if (american) { const st = S * Math.pow(u, j) * Math.pow(d, i - j); x = Math.max(x, call ? st - K : K - st); } v[j] = x; }
+    return { pv: v[0] };
+  }
+
+  // ---------- Heston (1993), Lewis (2001) single-integral form, "little trap" characteristic function ----------
+  // phi(u): characteristic function of ln(S_T / F_T); params v0, kappa, theta, sigma (vol of variance), rho
+  function hestonPhi(u, T, h) {
+    const { v0, kappa: k, theta: th, sigma: s, rho } = h;
+    const iu = cmul(cx(0, 1), u), a = csub(cx(k), csc(iu, rho * s));
+    const d = csqrt(cadd(cmul(a, a), csc(cadd(iu, cmul(u, u)), s * s)));
+    const g = cdiv(csub(a, d), cadd(a, d)), e = cexp(csc(d, -T));
+    const C = csc(csub(csc(csub(a, d), T), csc(clog(cdiv(csub(cx(1), cmul(g, e)), csub(cx(1), g))), 2)), k * th / (s * s));
+    const D = cmul(csc(csub(a, d), 1 / (s * s)), cdiv(csub(cx(1), e), csub(cx(1), cmul(g, e))));
+    return cexp(cadd(C, csc(D, v0)));
+  }
+  function heston(S, K, T, r, q, h, call) {
+    if (!(S > 0 && K > 0 && T > 0 && h.v0 > 0 && h.sigma > 0)) return null;
+    const F = S * Math.exp((r - q) * T), df = Math.exp(-r * T), kk = Math.log(F / K);
+    let I = 0; const U = 200, n = 4000, du = U / n;
+    for (let j = 0; j <= n; j++) { const u = j * du + 1e-9, ph = hestonPhi(cx(u, -0.5), T, h), e = cexp(cx(0, u * kk)), z = cmul(e, ph); const w = j === 0 || j === n ? 0.5 : 1; I += w * z.re / (u * u + 0.25); }
+    I *= du;
+    const C = df * (F - Math.sqrt(F * K) / Math.PI * I);
+    return { pv: call ? C : C - df * (F - K) };
+  }
+
+  // ---------- Monte Carlo (GBM exact steps or Heston full-truncation Euler), antithetic, seeded ----------
+  function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function gauss(u) { let s = 0, z; do { const a = u() * 2 - 1, b = u() * 2 - 1; s = a * a + b * b; if (s > 0 && s < 1) { z = a * Math.sqrt(-2 * Math.log(s) / s); return z; } } while (true); }
+  // o: { S, K, T, r, q, vol, call, payoff: 'vanilla'|'digital'|'barrier'|'asian', barrier: { type: 'uo'|'ui'|'do'|'di', H }, rebate, paths, steps, heston, seed }
+  function mc(o) {
+    const n = Math.max(1000, o.paths || 20000), m = Math.max(1, o.steps || 100), dt = o.T / m, df = Math.exp(-o.r * o.T), U = rng(o.seed || 12345), h = o.heston;
+    const pay = (path, avg, hit) => {
+      const ST = path; let x;
+      if (o.payoff === 'digital') x = (o.call ? ST > o.K : ST < o.K) ? (o.cash || 1) : 0;
+      else if (o.payoff === 'asian') x = Math.max(o.call ? avg - o.K : o.K - avg, 0);
+      else x = Math.max(o.call ? ST - o.K : o.K - ST, 0);
+      if (o.payoff === 'barrier') { const t = o.barrier.type; const knocked = hit; if ((t === 'uo' || t === 'do') && knocked) x = o.rebate || 0; if ((t === 'ui' || t === 'di') && !knocked) x = o.rebate || 0; }
+      return x;
+    };
+    let sum = 0, sum2 = 0;
+    for (let i = 0; i < n / 2; i++) {
+      const zs = new Float64Array(m), zv = h ? new Float64Array(m) : null;
+      for (let k = 0; k < m; k++) { zs[k] = gauss(U); if (h) zv[k] = gauss(U); }
+      let pair = 0;
+      for (const sg of [1, -1]) {
+        let S = o.S, v = h ? h.v0 : 0, A = 0, hit = false; const H = o.barrier && o.barrier.H, up = o.barrier && (o.barrier.type === 'uo' || o.barrier.type === 'ui');
+        for (let k = 0; k < m; k++) {
+          if (h) { const vp = Math.max(v, 0), z1 = sg * zv[k], z2 = sg * (h.rho * zv[k] + Math.sqrt(1 - h.rho * h.rho) * zs[k]); S *= Math.exp((o.r - o.q - 0.5 * vp) * dt + Math.sqrt(vp * dt) * z2); v += h.kappa * (h.theta - vp) * dt + h.sigma * Math.sqrt(vp * dt) * z1; }
+          else S *= Math.exp((o.r - o.q - 0.5 * o.vol * o.vol) * dt + o.vol * Math.sqrt(dt) * sg * zs[k]);
+          A += S; if (H && ((up && S >= H) || (!up && S <= H))) hit = true;
+        }
+        const x = pay(S, A / m, hit); pair += x / 2;
+      }
+      sum += pair; sum2 += pair * pair;
+    }
+    const k = n / 2, mean = sum / k, se = Math.sqrt(Math.max(0, sum2 / k - mean * mean) / k);
+    return { pv: df * mean, se: df * se, paths: n };
+  }
+
+  // ---------- Hull-White one-factor trinomial tree (Hull & White 1994), fitted to a discount curve ----------
+  // returns a tree object; price(cfAt, exercise) helpers are built by the callers (callable bonds, Bermudan swaptions)
+  function hwTree(curve, T, a, sigma, n) {
+    n = n || Math.max(60, Math.min(400, Math.round(T * 50)));
+    const dt = T / n, dx = sigma * Math.sqrt(3 * dt), jmax = Math.max(1, Math.ceil(0.1835 / (a * dt))), M = -a * dt;
+    const pr = (j) => { // [pu, pm, pd, shift] with branching type
+      const x = j * M; if (j >= jmax) return [7 / 6 + (x * x + 3 * x) / 2, -1 / 3 - x * x - 2 * x, 1 / 6 + (x * x + x) / 2, -1];
+      if (j <= -jmax) return [1 / 6 + (x * x - x) / 2, -1 / 3 - x * x + 2 * x, 7 / 6 + (x * x - 3 * x) / 2, 1];
+      return [1 / 6 + (x * x + x) / 2, 2 / 3 - x * x, 1 / 6 + (x * x - x) / 2, 0];
+    };
+    const P = Array.from({ length: 2 * jmax + 1 }, (_, k) => pr(k - jmax));
+    const alpha = new Float64Array(n); let Qd = new Map([[0, 1]]); const width = [];
+    for (let i = 0; i < n; i++) {
+      const w = Math.min(i, jmax); width.push(w);
+      let s = 0; for (let j = -w; j <= w; j++) s += (Qd.get(j) || 0) * Math.exp(-j * dx * dt);
+      alpha[i] = (Math.log(s) - Math.log(curve.df((i + 1) * dt))) / dt;
+      const nq = new Map();
+      for (let j = -w; j <= w; j++) { const q = Qd.get(j) || 0; if (!q) continue; const [pu, pm, pd, sh] = P[j + jmax], dd = Math.exp(-(alpha[i] + j * dx) * dt), c = j + sh;
+        [[c + 1, pu], [c, pm], [c - 1, pd]].forEach(([k, p]) => nq.set(k, (nq.get(k) || 0) + q * p * dd)); }
+      Qd = nq;
+    }
+    width.push(Math.min(n, jmax));
+    // backward induction: vals at step i+1 (array over j in [-w, w]) -> step i, with optional spread
+    function back(i, next, spread) {
+      const w = width[i], w1 = width[i + 1], out = new Float64Array(2 * w + 1);
+      for (let j = -w; j <= w; j++) { const [pu, pm, pd, sh] = P[j + jmax], c = j + sh, g = (k) => next[Math.max(-w1, Math.min(w1, k)) + w1];
+        out[j + w] = Math.exp(-(alpha[i] + j * dx + (spread || 0)) * dt) * (pu * g(c + 1) + pm * g(c) + pd * g(c - 1)); }
+      return out;
+    }
+    return { n, dt, dx, jmax, alpha, width, back, rate: (i, j) => alpha[i] + j * dx };
+  }
+  // bond price on the tree at every node of step i (pays cashflows [{t, cf}] after step i): used for exercise values
+  function hwCallable(curve, o) {
+    // o: { T, cfs: [{t, cf}], calls: [{t, px}] (holder pays px to call, issuer option), puts: [{t, px}], a, sigma, spread }
+    const tr = hwTree(curve, o.T, o.a, o.sigma, o.n); const n = tr.n, dt = tr.dt;
+    const at = (t) => Math.min(n, Math.max(0, Math.round(t / dt)));
+    const cfBy = new Map(); o.cfs.forEach((c) => { const k = at(c.t); cfBy.set(k, (cfBy.get(k) || 0) + c.cf); });
+    const callBy = new Map((o.calls || []).map((c) => [at(c.t), c.px])), putBy = new Map((o.puts || []).map((c) => [at(c.t), c.px]));
+    let v = new Float64Array(2 * tr.width[n] + 1).fill(cfBy.get(n) || 0), vs = new Float64Array(v); // vs: straight bond
+    for (let i = n - 1; i >= 0; i--) {
+      v = tr.back(i, v, o.spread); vs = tr.back(i, vs, o.spread);
+      const c = cfBy.get(i) || 0, cp = callBy.get(i), pp = putBy.get(i);
+      for (let k = 0; k < v.length; k++) { let x = v[k]; if (i > 0) { if (cp != null) x = Math.min(x, cp); if (pp != null) x = Math.max(x, pp); } v[k] = x + (i > 0 ? c : 0); vs[k] += i > 0 ? c : 0; }
+    }
+    return { pv: v[0], straight: vs[0], tree: tr };
+  }
+  // Bermudan swaption: right to enter a swap (fixed K, freq) ending at Tend on each exercise time
+  function hwBermudan(curve, o) {
+    // o: { ex: [t...], Tend, K, freq, payer, a, sigma }
+    const T = o.Tend, tr = hwTree(curve, T, o.a, o.sigma, o.n), n = tr.n, dt = tr.dt, at = (t) => Math.min(n, Math.max(0, Math.round(t / dt)));
+    const sch = schedule(Math.min(...o.ex), T, o.freq), cpn = new Map(); sch.forEach((p) => { const k = at(p.t2); cpn.set(k, (cpn.get(k) || 0) + o.K * p.tau); });
+    const exs = new Set(o.ex.map(at)); let B = new Float64Array(2 * tr.width[n] + 1).fill(1 + (cpn.get(n) || 0)), V = new Float64Array(B.length);
+    for (let i = n - 1; i >= 0; i--) {
+      B = tr.back(i, B); V = tr.back(i, V);
+      if (exs.has(i)) for (let k = 0; k < V.length; k++) V[k] = Math.max(V[k], o.payer ? 1 - B[k] : B[k] - 1);
+      const c = cpn.get(i) || 0; if (c) for (let k = 0; k < B.length; k++) B[k] += c;
+    }
+    return { pv: V[0] };
+  }
+
+  return { crr, heston, mc, hwTree, hwCallable, hwBermudan, DAY, Y, isN, npdf, ncdf, ninv, brent, solve, Curve, schedule, black, bachelier, sabr, lnToNormal, bs, bsIV };
 })();
 </script>
 <script>// Pricing functions built on window.Q (src/qlib.js):
@@ -9778,7 +9805,180 @@ window.Q = (function () {
     const ks = d3.range(-0.4, 0.4001, 0.02).map((m) => s.F * (1 + m)).filter((k) => k > 0);
     TT.xy(el2, [{ name: 'SABR lognormal vol, %', color: '#ffa028', width: 2, values: ks.map((k) => ({ x: k * 100, y: Q.sabr(s.F, k, s.Te, a, b, r, n) * 100 })) },
       { name: 'ATM forward', color: '#3cc8f0', dots: true, width: 0, values: [{ x: s.F * 100, y: Q.sabr(s.F, s.F, s.Te, a, b, r, n) * 100 }] }],
-    { height: 220, xFmt: (v) => N(v, 1) + '%', yFmt: (v) => N(v, 0) + '%', tipX: (v) => 'strike ' + N(v, 2) + '%', tipY: (v) => N(v, 2) + '%' });
+    { height: 220, xFit: true, xFmt: (v) => N(v, 1) + '%', yFmt: (v) => N(v, 0) + '%', tipX: (v) => 'strike ' + N(v, 2) + '%', tipY: (v) => N(v, 2) + '%' });
+  });
+})();
+</script>
+<script>// DERIVATIVES › OVME (equity / FX option valuation: Black-Scholes, CRR binomial, Heston, Monte Carlo; vanilla, American,
+// digital, barrier, Asian) with OVSM scenario grid; DERIVATIVES › SWPM 4 Bermudan swaption on a Hull-White tree;
+// FIXED INCOME › OAS1 callable / putable bond OAS on a Hull-White trinomial tree.
+(function () {
+  const Q = window.Q, isN = Q.isN;
+  const LC = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
+  const N = (v, d) => isN(v) ? LC.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
+  const rows = (id) => { const d = dash.data(id); const x = d.status === 'ok' ? d.data : []; return Array.isArray(x) ? x : []; };
+  const meta = (id, k) => { const t = (window.TT_RAW && window.TT_RAW[id]) || ''; const m = new RegExp('^' + k + ':\\s*([-\\d.]+)\\s*$', 'm').exec(t); return m ? parseFloat(m[1]) : null; };
+  const el = (tag, attrs, kids) => { const e = document.createElement(tag); Object.entries(attrs || {}).forEach(([k, v]) => { if (k === 'text') e.textContent = v; else if (k === 'cls') e.className = v; else e.setAttribute(k, v); }); (kids || []).forEach((c) => e.appendChild(c)); return e; };
+  const cell = (tr, t, c) => { const td = tr.insertCell(); td.textContent = t; if (c) td.className = c; return td; };
+  const num = (v, d) => { const x = parseFloat(String(v).replace(',', '.')); return isN(x) ? x : d; };
+  const kvGrid = (box, items) => box.replaceChildren(...items.map(([a, b, t]) => el('div', {}, [el('div', { cls: 'l', text: a }), el('div', { cls: 'v' + (t > 0 ? ' up' : t < 0 ? ' dn' : ''), text: b })])));
+  const curveFor = (k) => window.PRC && window.PRC.curve(k);
+  const tryZero = (T) => { const c = curveFor('TRY-TLREF'); return c ? c.zero(Math.max(T, 1 / 365)) * 100 : 38; };
+  const usdZero = (T) => { const c = curveFor('USD-SOFR'); return c ? c.zero(Math.max(T, 1 / 365)) * 100 : 4; };
+  const etPx = (s) => { const r = rows('et_tbl').find((x) => x.sym === s); return r ? r.px : null; };
+  const etVol = (s) => { const r = rows('et_tbl').find((x) => x.sym === s); return r && isN(r.vol) ? r.vol : null; };
+
+  // ---------- OVME ----------
+  const UND = {
+    usdtry: { n: 'USD/TRY (OVML · Garman-Kohlhagen)', S: () => meta('fx_fwd', 'spot_usdtry'), r: tryZero, q: usdZero, vol: () => Math.max(meta('fx_fwd', 'vol1y') || 0, 8), qn: 'USD rate %' },
+    eurtry: { n: 'EUR/TRY (OVML)', S: () => meta('fx_fwd', 'spot_eurtry'), r: tryZero, q: () => 2, vol: () => Math.max(meta('fx_fwd', 'eur_vol90') || 0, 9), qn: 'EUR rate %' },
+    eurusd: { n: 'EUR/USD (OVML)', S: () => { const r = rows('fx_tbl').find((x) => /EUR\/USD/.test(x.name || x.pair || '')); return r ? (r.px || r.last) : 1.08; }, r: usdZero, q: () => 2, vol: () => 7, qn: 'EUR rate %' },
+    gram: { n: 'Gram gold (TRY)', S: () => { const g = rows('cm_gold_try')[0]; return g ? g.gram : null; }, r: tryZero, q: () => 0, vol: () => 18, qn: 'lease rate %' },
+    xu100: { n: 'BIST 100', S: () => { const b = dash.data('bist'); const v = b.status === 'ok' && b.data ? parseFloat(b.data.value) : null; return isN(v) ? v : null; }, r: tryZero, q: () => 2, vol: () => 30, qn: 'dividend yield %' },
+    spy: { n: 'SPY (S&P 500 ETF)', S: () => etPx('SPY'), r: usdZero, q: () => 1.2, vol: () => etVol('SPY') || 18, qn: 'dividend yield %' },
+    qqq: { n: 'QQQ (Nasdaq-100 ETF)', S: () => etPx('QQQ'), r: usdZero, q: () => 0.6, vol: () => etVol('QQQ') || 22, qn: 'dividend yield %' },
+    gld: { n: 'GLD (gold ETF)', S: () => etPx('GLD'), r: usdZero, q: () => 0, vol: () => etVol('GLD') || 16, qn: 'lease rate %' },
+    custom: { n: 'Custom', S: () => 100, r: () => 5, q: () => 0, vol: () => 20, qn: 'q %' },
+  };
+  const O = { und: 'usdtry', S: null, K: null, days: 90, vol: null, r: null, q: null, cp: 'call', ex: 'european', pay: 'vanilla', btype: 'uo', H: '', model: 'bs',
+    v0: '', kappa: 2, theta: '', sv: 0.3, rho: -0.5, paths: 20000, init: false };
+  const def = (keepK) => {
+    const u = UND[O.und], T = O.days / 365, S = u.S(); O.S = isN(S) ? +S.toFixed(S > 1000 ? 2 : 4) : 100;
+    O.r = +(u.r(T) || 0).toFixed(3); O.q = +(u.q(T) || 0).toFixed(3); O.vol = +(u.vol() || 20).toFixed(2);
+    if (!keepK) { const F = O.S * Math.exp((O.r - O.q) / 100 * T); const st = O.S > 1000 ? 100 : O.S > 100 ? 1 : O.S > 10 ? 0.5 : 0.005; O.K = +(Math.round(F / st) * st).toFixed(4); }
+  };
+  const hp = () => { const v = O.vol / 100; return { v0: num(O.v0, v * v), kappa: num(O.kappa, 2), theta: num(O.theta, v * v), sigma: Math.max(num(O.sv, 0.5), 1e-4), rho: Math.max(-0.999, Math.min(0.999, num(O.rho, -0.5))) }; };
+  // one valuation; s = { S, vol, T } overrides for Greeks / scenarios
+  function value(s, model, fast) {
+    const S = s.S, K = O.K, T = Math.max(s.T, 1 / 3650), vol = s.vol / 100, r = O.r / 100, q = O.q / 100, call = O.cp === 'call';
+    const exotic = O.pay !== 'vanilla', am = O.ex === 'american';
+    if (model === 'bs') { if (exotic || am) return null; const x = Q.bs(S, K, T, vol, r, q, call); return x && { pv: x.pv }; }
+    if (model === 'crr') { if (exotic) return null; return Q.crr(S, K, T, vol, r, q, call, am, fast ? 200 : 600); }
+    if (model === 'heston') { if (exotic || am) return null; const h = hp(); return Q.heston(S, K, T, r, q, Object.assign({}, h, s.vol !== O.vol ? { v0: Math.pow(s.vol / 100, 2) * h.v0 / Math.pow(O.vol / 100, 2), theta: h.theta * Math.pow(s.vol / O.vol, 2) } : {}), call); }
+    if (model === 'mc' || model === 'mch') {
+      if (am) return null;
+      const H = num(O.H, O.S * (O.btype[0] === 'u' ? 1.1 : 0.9));
+      return Q.mc({ S, K, T, r, q, vol, call, payoff: O.pay, barrier: { type: O.btype, H }, paths: fast ? 6000 : num(O.paths, 20000), steps: Math.max(20, Math.min(252, Math.round(T * 252))), heston: model === 'mch' ? hp() : null, seed: 7 });
+    }
+    return null;
+  }
+  const greeks = (model) => {
+    const T = O.days / 365, b = { S: O.S, vol: O.vol, T }, v0 = value(b, model); if (!v0) return null;
+    const h = O.S * 0.01, up = value(Object.assign({}, b, { S: O.S + h }), model), dn = value(Object.assign({}, b, { S: O.S - h }), model);
+    const vu = value(Object.assign({}, b, { vol: O.vol + 1 }), model), th = value(Object.assign({}, b, { T: T - 1 / 365 }), model);
+    return { pv: v0.pv, se: v0.se, delta: up && dn ? (up.pv - dn.pv) / (2 * h) : null, gamma: up && dn ? (up.pv - 2 * v0.pv + dn.pv) / (h * h) : null, vega: vu ? vu.pv - v0.pv : null, theta: th ? th.pv - v0.pv : null };
+  };
+  const MODELS = [['bs', 'Black-Scholes(-Merton)'], ['crr', 'Binomial (CRR)'], ['heston', 'Heston'], ['mc', 'Monte Carlo (GBM)'], ['mch', 'Monte Carlo (Heston)']];
+  const redraw = () => ['ovme-out', 'ovme-cmp', 'ovme-chart', 'ovsm-grid', 'ovme-k'].forEach((n) => dash.draw(n));
+  dash.draw('ovme-ctl', (box) => {
+    if (box.dataset.built) return; box.dataset.built = '1'; if (!O.init) { def(); O.init = true; }
+    const inputs = {};
+    const f = (lbl, key, ch, ph) => { let inp; if (ch) { inp = el('select'); ch.forEach(([v, t]) => inp.appendChild(el('option', { value: v, text: t }))); } else inp = el('input', { type: 'text', placeholder: ph || '' });
+      inp.value = O[key] == null ? '' : O[key]; inputs[key] = inp; const lab = el('label', { text: lbl }, [inp]);
+      inp.addEventListener('change', () => { O[key] = ch ? inp.value : (inp.value === '' ? '' : num(inp.value, O[key])); if (key === 'und' || key === 'days') { def(key === 'days'); ['S', 'K', 'r', 'q', 'vol'].forEach((k) => { inputs[k].value = O[k]; }); qL(); } redraw(); });
+      box.appendChild(lab); return lab; };
+    f('Underlying', 'und', Object.entries(UND).map(([k, u]) => [k, u.n])); f('Spot', 'S'); f('Strike', 'K'); f('Days to expiry', 'days'); f('Vol % (BS/CRR/MC; Heston ATM)', 'vol');
+    f('Domestic rate % (cont.)', 'r'); const ql = f('q %', 'q'); const qL = () => { ql.firstChild.textContent = UND[O.und].qn + ' (cont.)'; }; qL();
+    f('Call / put', 'cp', [['call', 'Call'], ['put', 'Put']]); f('Exercise', 'ex', [['european', 'European'], ['american', 'American']]);
+    f('Payoff', 'pay', [['vanilla', 'Vanilla'], ['digital', 'Digital (cash-or-nothing, 1)'], ['barrier', 'Barrier'], ['asian', 'Asian (arithmetic average)']]);
+    f('Barrier type', 'btype', [['uo', 'Up-and-out'], ['ui', 'Up-and-in'], ['do', 'Down-and-out'], ['di', 'Down-and-in']]); f('Barrier level', 'H', null, 'auto ±10%');
+    f('Model', 'model', MODELS); f('Heston v0 (variance)', 'v0', null, 'vol²'); f('Heston κ', 'kappa'); f('Heston θ', 'theta', null, 'vol²'); f('Heston σ (vol of var)', 'sv'); f('Heston ρ', 'rho'); f('MC paths', 'paths');
+  });
+  const dp = () => O.S > 1000 ? 2 : 4;
+  dash.draw('ovme-out', (box) => {
+    if (!O.init) { def(); O.init = true; }
+    const g = greeks(O.model); const note = O.pay !== 'vanilla' && !/^mc/.test(O.model) ? 'Exotic payoffs need Monte Carlo.' : O.ex === 'american' && O.model !== 'crr' ? 'American exercise needs the binomial tree.' : null;
+    if (!g) { box.textContent = note || 'Check the inputs.'; return; }
+    kvGrid(box, [['Value', N(g.pv, dp()) + (isN(g.se) ? ' ± ' + N(g.se, dp()) : '')], ['% of spot', N(g.pv / O.S * 100, 3) + '%'], ['Delta', N(g.delta, 4)], ['Gamma', N(g.gamma, 6)], ['Vega (1 vol pt)', N(g.vega, dp())], ['Theta (1 day)', N(g.theta, dp())],
+      ['Forward', N(O.S * Math.exp((O.r - O.q) / 100 * O.days / 365), dp())], ['Model', (MODELS.find((m) => m[0] === O.model) || [])[1]]]);
+  });
+  dash.draw('ovme-cmp', (tb) => {
+    tb.replaceChildren(); if (!O.init) return; const T = O.days / 365, b = { S: O.S, vol: O.vol, T };
+    MODELS.forEach(([k, n]) => { const v = value(b, k); const tr = tb.insertRow(); cell(tr, n, k === O.model ? 'yl' : 'hi'); cell(tr, v ? N(v.pv, dp()) : '—', 'r'); cell(tr, v && isN(v.se) ? '± ' + N(v.se, dp()) : '', 'r mu');
+      cell(tr, !v ? (O.pay !== 'vanilla' && !/^mc/.test(k) ? 'vanilla only' : O.ex === 'american' ? 'European only' : '') : k === 'bs' ? 'closed form' : k === 'crr' ? '600 steps' : k === 'heston' ? 'Fourier (Lewis), ν=' + N(hp().sigma, 2) + ', ρ=' + N(hp().rho, 2) : num(O.paths, 20000) + ' paths, antithetic', 'mu'); });
+  });
+  dash.draw('ovme-chart', (el2) => {
+    if (!O.init) return; const T = O.days / 365, xs = d3.range(-0.25, 0.2501, 0.025).map((m) => O.S * (1 + m)), mdl = O.model === 'mc' || O.model === 'mch' ? O.model : O.model;
+    const pay = (S) => O.pay === 'digital' ? ((O.cp === 'call' ? S > O.K : S < O.K) ? 1 : 0) : Math.max(O.cp === 'call' ? S - O.K : O.K - S, 0);
+    TT.xy(el2, [{ name: 'Value today (' + (MODELS.find((m) => m[0] === mdl) || [])[1] + ')', color: '#ffa028', width: 2, values: xs.map((S) => { const v = value({ S, vol: O.vol, T }, mdl, true); return { x: S, y: v ? v.pv : null }; }).filter((p) => isN(p.y)) },
+      { name: 'Payoff at expiry' + (O.pay === 'barrier' || O.pay === 'asian' ? ' (vanilla)' : ''), color: '#8a8a8a', dash: true, width: 1.2, values: xs.map((S) => ({ x: S, y: pay(S) })) }],
+    { height: 230, xFit: true, xFmt: (v) => N(v, O.S > 1000 ? 0 : 2), yFmt: (v) => N(v, O.S > 1000 ? 0 : 2), tipX: (v) => 'spot ' + N(v, dp()), tipY: (v) => N(v, dp()) });
+  });
+  // OVSM: P&L grid, spot shift x vol shift, at a horizon
+  const OS = { hz: 0 };
+  dash.draw('ovsm-ctl', (box) => {
+    if (box.dataset.built) return; box.dataset.built = '1';
+    const s = el('select'); [[0, 'Today'], [7, '+1 week'], [30, '+1 month']].forEach(([v, t]) => s.appendChild(el('option', { value: v, text: t }))); s.addEventListener('change', () => { OS.hz = +s.value; dash.draw('ovsm-grid'); });
+    box.appendChild(el('label', { text: 'Horizon' }, [s]));
+  });
+  dash.draw('ovsm-grid', (tb) => {
+    tb.replaceChildren(); if (!O.init) return; const T = O.days / 365, mdl = O.model === 'heston' || O.model === 'mch' ? (O.ex === 'american' ? 'crr' : 'heston') : O.model;
+    const base = value({ S: O.S, vol: O.vol, T }, mdl, true); if (!base) return;
+    const sh = [-20, -10, -5, -2, 0, 2, 5, 10, 20], vs = [-10, -5, 0, 5, 10];
+    const hd = tb.insertRow(); cell(hd, 'Vol ↓ · Spot →', 'mu'); sh.forEach((x) => cell(hd, (x > 0 ? '+' : '') + x + '%', 'r mu'));
+    vs.forEach((dv) => { const tr = tb.insertRow(); cell(tr, (dv > 0 ? '+' : '') + dv + ' vol', 'hi');
+      sh.forEach((x) => { const v = value({ S: O.S * (1 + x / 100), vol: Math.max(1, O.vol + dv), T: Math.max(T - OS.hz / 365, 1 / 3650) }, mdl, true); const pl = v ? v.pv - base.pv : null;
+        const c = cell(tr, isN(pl) ? N(pl, dp()) : '—', 'r'); if (isN(pl)) { c.style.background = pl > 0 ? 'rgba(46,230,107,' + Math.min(0.45, Math.abs(pl) / base.pv * 0.4) + ')' : 'rgba(255,59,59,' + Math.min(0.45, Math.abs(pl) / base.pv * 0.4) + ')'; } }); });
+  });
+
+  // ---------- SWPM 4: Bermudan swaption (Hull-White) ----------
+  const BM = { exFirst: 1, ten: 3, K: '', payer: 'payer', a: 0.05, sig: '', curve: 'TRY-TLREF', freq: 1 };
+  dash.draw('swpm-bctl', (box) => {
+    if (box.dataset.built) return; box.dataset.built = '1';
+    const f = (lbl, key, ch, ph) => { let inp; if (ch) { inp = el('select'); ch.forEach(([v, t]) => inp.appendChild(el('option', { value: v, text: t }))); } else inp = el('input', { type: 'text', placeholder: ph || '' }); inp.value = BM[key];
+      inp.addEventListener('change', () => { BM[key] = inp.value; dash.draw('swpm-berm'); }); box.appendChild(el('label', { text: lbl }, [inp])); };
+    f('Curve', 'curve', Object.keys(window.PRC.LABEL).map((k) => [k, window.PRC.LABEL[k]])); f('Type', 'payer', [['payer', 'Payer'], ['receiver', 'Receiver']]); f('First exercise (years)', 'exFirst'); f('Final maturity (years)', 'ten');
+    f('Fixed payments / year', 'freq', [['1', 'Annual'], ['2', 'Semi-annual']]); f('Strike % (blank = ATM)', 'K', null, 'ATM'); f('HW mean reversion a', 'a'); f('HW normal vol σ (bp)', 'sig', null, 'auto');
+  });
+  dash.draw('swpm-berm', (box) => {
+    const c = curveFor(BM.curve); if (!c) { box.textContent = 'Curve not loaded yet.'; return; }
+    const t1 = Math.max(0.25, num(BM.exFirst, 1)), T = Math.max(t1 + 0.5, num(BM.ten, 3)), fq = +BM.freq || 1;
+    const sch = Q.schedule(t1, T, fq), ann = sch.reduce((a, p) => a + p.tau * c.df(p.t2), 0), F = (c.df(t1) - c.df(T)) / ann;
+    const K = BM.K === '' ? F : num(BM.K, F * 100) / 100, a = Math.max(0.001, num(BM.a, 0.05)), sig = BM.sig === '' ? Math.max(0.005, F * 0.25) : num(BM.sig, 100) / 1e4;
+    const ex = [t1].concat(sch.slice(0, -1).map((p) => p.t2)), payer = BM.payer === 'payer';
+    const berm = Q.hwBermudan(c, { ex, Tend: T, K, freq: fq, payer, a, sigma: sig }), euro = Q.hwBermudan(c, { ex: [t1], Tend: T, K, freq: fq, payer, a, sigma: sig });
+    kvGrid(box, [['Bermudan (bp of notional)', N(berm.pv * 1e4, 1)], ['European, first date only', N(euro.pv * 1e4, 1)], ['Switch option value', N((berm.pv - euro.pv) * 1e4, 1) + ' bp'], ['Forward swap rate (first date)', N(F * 100, 3) + '%'],
+      ['Strike', N(K * 100, 3) + '%'], ['Exercise dates', String(ex.length)], ['HW a / σ', N(a, 3) + ' / ' + N(sig * 1e4, 0) + ' bp'], ['Curve', c.name]]);
+  });
+
+  // ---------- FIXED INCOME › OAS1 ----------
+  const OA = { curve: 'TRY-TLREF', cpn: '', freq: 2, mat: 5, px: '', callFirst: 2, callPx: 100, kind: 'call', a: 0.05, sig: '', bond: '' };
+  const bondList = () => rows('fi_bonds').filter((b) => b.type === 'Bond');
+  dash.draw('oas-ctl', (box) => {
+    if (box.dataset.built) return; box.dataset.built = '1';
+    const f = (lbl, key, ch, ph) => { let inp; if (ch) { inp = el('select'); ch.forEach(([v, t]) => inp.appendChild(el('option', { value: v, text: t }))); } else inp = el('input', { type: 'text', placeholder: ph || '' }); inp.value = OA[key];
+      inp.addEventListener('change', () => { OA[key] = inp.value; if (key === 'bond') { const b = bondList().find((x) => x.isin === inp.value); if (b) { OA.cpn = b.coupon; OA.mat = b.years; OA.px = b.price; OA.freq = 2; box.querySelectorAll('input,select').forEach((x) => { if (x.dataset.k && OA[x.dataset.k] != null) x.value = OA[x.dataset.k]; }); } } ['oas-out', 'oas-chart'].forEach((n) => dash.draw(n)); });
+      inp.dataset.k = key; box.appendChild(el('label', { text: lbl }, [inp])); };
+    f('Start from a TRY bond (optional)', 'bond', [['', '— hypothetical bond —']].concat(bondList().map((b) => [b.isin, b.isin + ' · ' + N(b.coupon, 2) + '% · ' + N(b.years, 1) + 'Y'])));
+    f('Discount curve', 'curve', Object.keys(window.PRC.LABEL).map((k) => [k, window.PRC.LABEL[k]])); f('Coupon % (annual)', 'cpn', null, 'par'); f('Coupons / year', 'freq', [['1', '1'], ['2', '2'], ['4', '4']]); f('Maturity (years)', 'mat');
+    f('Dirty price (blank = no-option fair value)', 'px', null, 'fair'); f('Embedded option', 'kind', [['call', 'Callable (issuer)'], ['put', 'Putable (holder)'], ['none', 'None (straight)']]); f('First exercise (years)', 'callFirst'); f('Exercise price', 'callPx');
+    f('HW mean reversion a', 'a'); f('HW normal vol σ (bp)', 'sig', null, 'auto');
+  });
+  function oas() {
+    const c = curveFor(OA.curve); if (!c) return null;
+    const fq = +OA.freq || 2, T = Math.max(0.5, num(OA.mat, 5)), sch = Q.schedule(0, T, fq), parC = (1 - c.df(T)) / sch.reduce((a, p) => a + p.tau * c.df(p.t2), 0);
+    const cp = OA.cpn === '' ? parC : num(OA.cpn, parC * 100) / 100, cfs = sch.map((p, i) => ({ t: p.t2, cf: 100 * cp * p.tau + (i === sch.length - 1 ? 100 : 0) }));
+    const a = Math.max(0.001, num(OA.a, 0.05)), sig = OA.sig === '' ? Math.max(0.005, c.zero(Math.min(T, 2)) * 0.25) : num(OA.sig, 100) / 1e4, t1 = num(OA.callFirst, 2), xp = num(OA.callPx, 100);
+    const ex = sch.filter((p) => p.t2 >= t1 - 1e-9 && p.t2 < T - 1e-9).map((p) => ({ t: p.t2, px: xp }));
+    const opt = OA.kind === 'call' ? { calls: ex } : OA.kind === 'put' ? { puts: ex } : {};
+    const run = (s, crv) => Q.hwCallable(crv || c, Object.assign({ T, cfs, a, sigma: sig, spread: s, n: Math.max(80, Math.min(300, Math.round(T * 40))) }, opt));
+    const base = run(0), px = OA.px === '' ? base.pv : num(OA.px, base.pv);
+    const s = Q.solve((x) => run(x).pv - px, -0.3, 0.3); if (!isN(s)) return { c, err: 'No OAS fits this price.' };
+    const at = run(s), up = run(s, c.shift(10)), dn = run(s, c.shift(-10));
+    const oad = (dn.pv - up.pv) / (2 * px * 0.001), oac = (up.pv + dn.pv - 2 * at.pv) / (px * 0.001 * 0.001);
+    const zs = Q.solve((x) => cfs.reduce((acc, f) => acc + f.cf * c.df(f.t) * Math.exp(-x * f.t), 0) - px, -0.3, 0.3);
+    return { c, T, cp, cfs, a, sig, px, oas: s, z: zs, opt: at.straight - at.pv, straight: at.straight, oad, oac, ex: ex.length };
+  }
+  dash.draw('oas-out', (box) => {
+    const r = oas(); if (!r) { box.textContent = 'Curve not loaded yet.'; return; } if (r.err) { box.textContent = r.err; return; }
+    kvGrid(box, [['OAS', N(r.oas * 1e4, 1) + ' bp'], ['Z-spread (no option)', N(r.z * 1e4, 1) + ' bp'], ['Option cost (Z − OAS)', N((r.z - r.oas) * 1e4, 1) + ' bp'], ['Option value (per 100)', N(OA.kind === 'put' ? -r.opt : r.opt, 3)],
+      ['Option-adjusted duration', N(r.oad, 3)], ['Option-adjusted convexity', N(r.oac, 2)], ['Price used', N(r.px, 3)], ['Coupon', N(r.cp * 100, 3) + '%'], ['Exercise dates', String(r.ex)], ['HW a / σ', N(r.a, 3) + ' / ' + N(r.sig * 1e4, 0) + ' bp']]);
+  });
+  dash.draw('oas-chart', (el2) => {
+    const r = oas(); if (!r || r.err) return; const pts = d3.range(-300, 301, 50);
+    const val = (bp, opt) => { const c2 = r.c.shift(bp); return Q.hwCallable(c2, Object.assign({ T: r.T, cfs: r.cfs, a: r.a, sigma: r.sig, spread: r.oas, n: 100 }, opt ? (OA.kind === 'call' ? { calls: r.cfs.filter((f) => f.t >= num(OA.callFirst, 2) - 1e-9 && f.t < r.T - 1e-9).map((f) => ({ t: f.t, px: num(OA.callPx, 100) })) } : OA.kind === 'put' ? { puts: r.cfs.filter((f) => f.t >= num(OA.callFirst, 2) - 1e-9 && f.t < r.T - 1e-9).map((f) => ({ t: f.t, px: num(OA.callPx, 100) })) } : {}) : {})).pv; };
+    TT.xy(el2, [{ name: 'With the option', color: '#ffa028', width: 2, values: pts.map((b) => ({ x: b, y: val(b, true) })) }, { name: 'Straight bond', color: '#8a8a8a', dash: true, width: 1.4, values: pts.map((b) => ({ x: b, y: val(b, false) })) }],
+      { height: 220, xFit: true, xFmt: (v) => (v > 0 ? '+' : '') + v + ' bp', yFmt: (v) => N(v, 0), tipX: (v) => 'curve ' + (v > 0 ? '+' : '') + v + ' bp', tipY: (v) => N(v, 3) });
   });
 })();
 </script>
@@ -9796,7 +9996,7 @@ window.Q = (function () {
     'funds/FSRT': ['funds', 'FSCR'], 'funds/FCAT': ['funds', 'FSCR'], 'funds/FDES': ['funds', 'FSCR'], 'funds/BETF': ['fixed', 'WB'],
     'credit/NPL': ['credit', 'LOAN'], 'private/KIRA': ['eco', 'HOUS'], 'private/TRPM': ['eco', 'HOUS'], 'private/ALTS': ['funds', 'ALTS'], 'private/RLAS': ['funds', 'ALTS'], 'private/PCRD': ['credit', 'CORP'],
     'mm/TLC': ['mm', 'BTMM'], 'mm/REAL': ['mm', 'BTMM'], 'mm/CP': ['mm', 'LIQ'],
-    'ship/TRPT': ['ship', 'SEA'], 'ship/CHKP': ['ship', 'SEA'], 'ship/HVLM': ['ship', 'AIR'], 'ship/KARA': ['ship', 'AIR'], 'ship/AIS': ['ship', 'LIVE', 'SEA'], 'ship/HAVA': ['ship', 'LIVE', 'AIR'], 'ship/DTIC': ['eco', 'BOP'], 'heat/HMAP': ['equity', 'HMAP'], 'heat/TEMEL': ['equity', 'HMAP', 'TT'], 'heat/BIST': ['equity', 'HMAP', 'BIST'], 'heat/BISTX': ['equity', 'HMAP', 'BISTX'], 'heat/NDX': ['equity', 'HMAP', 'NDX'], 'heat/USX': ['equity', 'HMAP', 'USX']
+    'ship/TRPT': ['ship', 'SEA'], 'ship/CHKP': ['ship', 'SEA'], 'ship/HVLM': ['ship', 'AIR'], 'ship/KARA': ['ship', 'AIR'], 'ship/AIS': ['ship', 'LIVE', 'SEA'], 'ship/HAVA': ['ship', 'LIVE', 'AIR'], 'ship/DTIC': ['eco', 'BOP'], 'deriv/BSM': ['deriv', 'OVME'], 'heat/HMAP': ['equity', 'HMAP'], 'heat/TEMEL': ['equity', 'HMAP', 'TT'], 'heat/BIST': ['equity', 'HMAP', 'BIST'], 'heat/BISTX': ['equity', 'HMAP', 'BISTX'], 'heat/NDX': ['equity', 'HMAP', 'NDX'], 'heat/USX': ['equity', 'HMAP', 'USX']
   };
   // Logistics › LIVE: vessels or flights
   function setLive(u) {
@@ -9872,7 +10072,7 @@ window.Q = (function () {
     MM: ['mm'], MONEY: ['mm'], BTMM: ['mm', 'BTMM'], MMR: ['mm', 'BTMM'], LIQ: ['mm', 'LIQ'], CP: ['mm', 'CP'], USMM: ['mm', 'USMM'], WIRP: ['mm', 'USMM'], FEDS: ['mm', 'USMM'],
     ECO: ['eco', 'ECO'], ECST: ['eco', 'ECST'], ECFC: ['eco', 'ECST'], INFL: ['eco', 'INFL'], CPI: ['eco', 'INFL'], GDP: ['eco', 'GDP'], ACT: ['eco', 'ACT'], IP: ['eco', 'ACT'], BOP: ['eco', 'BOP'], CA: ['eco', 'BOP'], BUDG: ['eco', 'BOP'], ECON: ['eco'], ECFC: ['eco', 'ECO'], CAL: ['eco', 'CAL'], ECOC: ['eco', 'CAL'], CB: ['eco', 'CB'], WIR: ['eco', 'CB'], CENB: ['eco', 'CB'],
     FUNDS: ['funds'], FUND: ['funds', 'FUND'], TEFAS: ['funds', 'FUND'], FSRC: ['funds', 'FSRT'], FSRT: ['funds', 'FSRT'], FDES: ['funds', 'FDES'], FHLD: ['funds', 'FHLD'], HOLD: ['funds', 'FHLD'], PDR: ['funds', 'FHLD'], FCAT: ['funds', 'FCAT'], KATEGORI: ['funds', 'FCAT'], ETF: ['funds', 'ETF'], BETF: ['fixed', 'UST'], ETFS: ['funds', 'ETF'], ETFR: ['funds', 'ETFR'], RRG: ['funds', 'ETFR'], CREDIT: ['credit'], TRCR: ['credit', 'TRCR'], LOANR: ['credit', 'TRCR'], LOAN: ['credit', 'LOAN'], NPLW: ['credit', 'LOAN'], CRPR: ['credit', 'CRPR'], WCDS: ['credit', 'CRPR'], SOVR: ['credit', 'CRPR'], RATC: ['credit', 'CRPR'], CDSW: ['credit', 'CRPR'], CORP: ['credit', 'CORP'], IGHY: ['credit', 'CORP'],
-    PRIVATE: ['funds', 'ALTS'], SWDF: ['deriv', 'ICVS'], CURVE: ['deriv', 'ICVS'], SWAP: ['deriv', 'SWPM'], SWAPTION: ['deriv', 'SWPM'], MAKRO: ['data', 'TCMB'], TCMBEVDS: ['data', 'TCMB'], EVDS: ['data', 'TCMB'], TCMB: ['data', 'TCMB'], BDDK: ['data', 'BDDK'], BANKA: ['data', 'BDDK'], TBB: ['data', 'TBB'], TUIK: ['data', 'TUIK'], UDAT: ['data', 'UDAT'], XPLR: ['data', 'UDAT'], EXPLORER: ['data', 'UDAT'], VERIGEZGINI: ['data', 'UDAT'], BROWSER: ['data', 'UDAT'], TUIKDATA: ['data', 'UDAT'], VERI: ['data', 'UDAT'], SDMX: ['data', 'UDAT'], TUIKHMB: ['data', 'TUIK'], HMB: ['data', 'TUIK'], BANKALAR: ['data', 'TBB'], SHIP: ['ship'], AIR: ['ship', 'AIR'], LIVE: ['ship', 'LIVE'], SEA: ['ship', 'SEA'], FLIGHT: ['ship', 'LIVE', 'AIR'], FLIGHTS: ['ship', 'LIVE', 'AIR'], UCUS: ['ship', 'LIVE', 'AIR'], RADAR: ['ship', 'LIVE', 'AIR'], RADR: ['ship', 'LIVE', 'AIR'], HAVA: ['ship', 'LIVE', 'AIR'], HVLM: ['ship', 'AIR'], DHMI: ['ship', 'AIR'], HAVALIMANI: ['ship', 'AIR'], HABER: ['piyasa', 'NEWS'], HEAT: ['equity', 'HMAP'], ISI: ['equity', 'HMAP'], HMAP: ['equity', 'HMAP'], NDX: ['equity', 'HMAP', 'NDX'], BISTX: ['equity', 'HMAP', 'BISTX'], TEMEL: ['equity', 'HMAP', 'TT'], FA: ['equity', 'HMAP', 'TT'], SKOR: ['equity', 'HMAP', 'TT'], TT: ['equity', 'HMAP', 'TT'], SCRN: ['equity', 'SCRN'], SCREEN: ['equity', 'SCRN'], IDEAS: ['equity', 'SCRN'], TARAMA: ['equity', 'SCRN'], TMAP: ['equity', 'TMAP'], TREEMAP: ['equity', 'TMAP'], BT: ['equity', 'BT'], BACKTEST: ['equity', 'BT'], STRAT: ['equity', 'BT'], USX: ['equity', 'HMAP', 'USX'], HACIM: ['equity', 'HMAP', 'BISTX'], NASDAQ: ['equity', 'HMAP', 'NDX'], BISTHEAT: ['equity', 'HMAP', 'BIST'], NEWSN: ['piyasa', 'NEWS'], KAP: ['equity', 'KAP'], KAPS: ['equity', 'KAP'], GNDM: ['piyasa', 'NEWS'], GUNDEM: ['piyasa', 'NEWS'], SPOR: ['piyasa', 'NEWS'], LIG: ['piyasa', 'NEWS'], NAVL: ['ship', 'NAVL'], FRGT: ['ship', 'NAVL'], BDI: ['ship', 'NAVL'], BDRY: ['ship', 'NAVL'], FLOW: ['fx', 'FLOW'], REZV: ['fx', 'REZV'], FWDP: ['fx', 'FWDP'], VIOP: ['fx', 'FWDP'], PPK: ['deriv', 'VPPK'], VPPK: ['deriv', 'VPPK'], BSM: ['deriv', 'BSM'], TLC: ['mm', 'TLC'], KIRA: ['eco', 'HOUS'], RENT: ['eco', 'HOUS'], NPL: ['credit', 'NPL'], TAKIP: ['credit', 'NPL'], REAL: ['mm', 'REAL'], CARRY: ['mm', 'REAL'], MMPPK: ['mm', 'PPK'], MPC: ['mm', 'PPK'], VIDX: ['deriv', 'VIDX'], BAZ: ['deriv', 'VIDX'], VIDX: ['deriv', 'VIDX'], BAZ: ['deriv', 'VIDX'], KMCV: ['cmdty', 'KMCV'], CONTANGO: ['cmdty', 'KMCV'], VADE: ['cmdty', 'KMCV'], BS: ['deriv', 'BSM'], BLACK: ['deriv', 'BSM'], GREEKS: ['deriv', 'BSM'], NETREZ: ['fx', 'REZV'], SWAP: ['fx', 'REZV'], LIKT: ['mm', 'LIQ'], LIKIDITE: ['mm', 'LIQ'], KARA: ['ship', 'AIR'], KARAYOLU: ['ship', 'AIR'], FUND_FLOW: ['fx', 'FLOW'], REZERV: ['fx', 'FLOW'], AKIS: ['fx', 'FLOW'], ALERT: ['piyasa'], SHIPPING: ['ship'], GEMI: ['ship'], TRADE: ['eco', 'BOP'], PORT: ['ship', 'SEA'], PORTS: ['ship', 'SEA'], LIMAN: ['ship', 'SEA'], BOGAZ: ['ship', 'SEA'], SUEZ: ['ship', 'SEA'], HORMUZ: ['ship', 'SEA'], MAP: ['ship', 'LIVE', 'SEA'], VSL: ['ship', 'LIVE', 'SEA'], PE: ['funds', 'ALTS'], PREQ: ['funds', 'ALTS'], ALTS: ['funds', 'ALTS'], PCRD: ['credit', 'CORP'], BDC: ['credit', 'CORP'], RLAS: ['funds', 'ALTS'], REIT: ['funds', 'ALTS'], TRPM: ['eco', 'HOUS'], GYO: ['eco', 'HOUS'], HOUS: ['eco', 'HOUS'], TECH: ['equity', 'BIST'], EQS: ['equity', 'EQS'], NIM: ['fixed', 'NIM'], NEWS: ['fixed', 'NEWS'], TOP: ['fixed', 'NEWS'], UST: ['fixed', 'UST'], WB: ['fixed', 'WB'], YAS: ['fixed', 'YAS'], STRC: ['deriv', 'STRC'], MTGE: ['deriv', 'STRC']
+    PRIVATE: ['funds', 'ALTS'], SWDF: ['deriv', 'ICVS'], BSM: ['deriv', 'OVME'], OVML: ['deriv', 'OVME'], OVSM: ['deriv', 'OVME'], OPTION: ['deriv', 'OVME'], OAS: ['fixed', 'OAS1'], CALLABLE: ['fixed', 'OAS1'], CURVE: ['deriv', 'ICVS'], SWAP: ['deriv', 'SWPM'], SWAPTION: ['deriv', 'SWPM'], MAKRO: ['data', 'TCMB'], TCMBEVDS: ['data', 'TCMB'], EVDS: ['data', 'TCMB'], TCMB: ['data', 'TCMB'], BDDK: ['data', 'BDDK'], BANKA: ['data', 'BDDK'], TBB: ['data', 'TBB'], TUIK: ['data', 'TUIK'], UDAT: ['data', 'UDAT'], XPLR: ['data', 'UDAT'], EXPLORER: ['data', 'UDAT'], VERIGEZGINI: ['data', 'UDAT'], BROWSER: ['data', 'UDAT'], TUIKDATA: ['data', 'UDAT'], VERI: ['data', 'UDAT'], SDMX: ['data', 'UDAT'], TUIKHMB: ['data', 'TUIK'], HMB: ['data', 'TUIK'], BANKALAR: ['data', 'TBB'], SHIP: ['ship'], AIR: ['ship', 'AIR'], LIVE: ['ship', 'LIVE'], SEA: ['ship', 'SEA'], FLIGHT: ['ship', 'LIVE', 'AIR'], FLIGHTS: ['ship', 'LIVE', 'AIR'], UCUS: ['ship', 'LIVE', 'AIR'], RADAR: ['ship', 'LIVE', 'AIR'], RADR: ['ship', 'LIVE', 'AIR'], HAVA: ['ship', 'LIVE', 'AIR'], HVLM: ['ship', 'AIR'], DHMI: ['ship', 'AIR'], HAVALIMANI: ['ship', 'AIR'], HABER: ['piyasa', 'NEWS'], HEAT: ['equity', 'HMAP'], ISI: ['equity', 'HMAP'], HMAP: ['equity', 'HMAP'], NDX: ['equity', 'HMAP', 'NDX'], BISTX: ['equity', 'HMAP', 'BISTX'], TEMEL: ['equity', 'HMAP', 'TT'], FA: ['equity', 'HMAP', 'TT'], SKOR: ['equity', 'HMAP', 'TT'], TT: ['equity', 'HMAP', 'TT'], SCRN: ['equity', 'SCRN'], SCREEN: ['equity', 'SCRN'], IDEAS: ['equity', 'SCRN'], TARAMA: ['equity', 'SCRN'], TMAP: ['equity', 'TMAP'], TREEMAP: ['equity', 'TMAP'], BT: ['equity', 'BT'], BACKTEST: ['equity', 'BT'], STRAT: ['equity', 'BT'], USX: ['equity', 'HMAP', 'USX'], HACIM: ['equity', 'HMAP', 'BISTX'], NASDAQ: ['equity', 'HMAP', 'NDX'], BISTHEAT: ['equity', 'HMAP', 'BIST'], NEWSN: ['piyasa', 'NEWS'], KAP: ['equity', 'KAP'], KAPS: ['equity', 'KAP'], GNDM: ['piyasa', 'NEWS'], GUNDEM: ['piyasa', 'NEWS'], SPOR: ['piyasa', 'NEWS'], LIG: ['piyasa', 'NEWS'], NAVL: ['ship', 'NAVL'], FRGT: ['ship', 'NAVL'], BDI: ['ship', 'NAVL'], BDRY: ['ship', 'NAVL'], FLOW: ['fx', 'FLOW'], REZV: ['fx', 'REZV'], FWDP: ['fx', 'FWDP'], VIOP: ['fx', 'FWDP'], PPK: ['deriv', 'VPPK'], VPPK: ['deriv', 'VPPK'], BSM2: ['deriv', 'OVME'], TLC: ['mm', 'TLC'], KIRA: ['eco', 'HOUS'], RENT: ['eco', 'HOUS'], NPL: ['credit', 'NPL'], TAKIP: ['credit', 'NPL'], REAL: ['mm', 'REAL'], CARRY: ['mm', 'REAL'], MMPPK: ['mm', 'PPK'], MPC: ['mm', 'PPK'], VIDX: ['deriv', 'VIDX'], BAZ: ['deriv', 'VIDX'], VIDX: ['deriv', 'VIDX'], BAZ: ['deriv', 'VIDX'], KMCV: ['cmdty', 'KMCV'], CONTANGO: ['cmdty', 'KMCV'], VADE: ['cmdty', 'KMCV'], BS: ['deriv', 'BSM'], BLACK: ['deriv', 'BSM'], GREEKS: ['deriv', 'BSM'], NETREZ: ['fx', 'REZV'], SWAP: ['fx', 'REZV'], LIKT: ['mm', 'LIQ'], LIKIDITE: ['mm', 'LIQ'], KARA: ['ship', 'AIR'], KARAYOLU: ['ship', 'AIR'], FUND_FLOW: ['fx', 'FLOW'], REZERV: ['fx', 'FLOW'], AKIS: ['fx', 'FLOW'], ALERT: ['piyasa'], SHIPPING: ['ship'], GEMI: ['ship'], TRADE: ['eco', 'BOP'], PORT: ['ship', 'SEA'], PORTS: ['ship', 'SEA'], LIMAN: ['ship', 'SEA'], BOGAZ: ['ship', 'SEA'], SUEZ: ['ship', 'SEA'], HORMUZ: ['ship', 'SEA'], MAP: ['ship', 'LIVE', 'SEA'], VSL: ['ship', 'LIVE', 'SEA'], PE: ['funds', 'ALTS'], PREQ: ['funds', 'ALTS'], ALTS: ['funds', 'ALTS'], PCRD: ['credit', 'CORP'], BDC: ['credit', 'CORP'], RLAS: ['funds', 'ALTS'], REIT: ['funds', 'ALTS'], TRPM: ['eco', 'HOUS'], GYO: ['eco', 'HOUS'], HOUS: ['eco', 'HOUS'], TECH: ['equity', 'BIST'], EQS: ['equity', 'EQS'], NIM: ['fixed', 'NIM'], NEWS: ['fixed', 'NEWS'], TOP: ['fixed', 'NEWS'], UST: ['fixed', 'UST'], WB: ['fixed', 'WB'], YAS: ['fixed', 'YAS'], STRC: ['deriv', 'STRC'], MTGE: ['deriv', 'STRC']
   };
   // codes of merged functions keep working from the command line
   Object.keys(ALIAS).forEach((k) => { const t = ALIAS[k]; const mv = t[1] && MOVED[t[0] + '/' + t[1]]; if (mv) ALIAS[k] = mv; });

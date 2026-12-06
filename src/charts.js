@@ -124,7 +124,9 @@
     const lg = d3.select(el).append('div').attr('class', 'tt-legend');
     series.forEach((s) => lg.append('span').attr('class', s.dash ? 'dash' : null).style('--sw', s.color).text(s.name));
     const W = Math.max(280, el.clientWidth), H = o.height || 260, m = { t: 8, r: 16, b: 24, l: 44 };
-    const x = d3.scaleLinear().domain([0, d3.max(all, (d) => d.x) * 1.03]).range([m.l, W - m.r]);
+    // x starts at 0 for maturity curves; series with negative x or o.xFit use their own extent
+    const xe = d3.extent(all, (d) => d.x), xFit = o.xFit || xe[0] < 0;
+    const x = d3.scaleLinear().domain(xFit ? [xe[0], xe[1]] : [0, xe[1] * 1.03]).range([m.l, W - m.r]);
     const ye = d3.extent(all, (d) => d.y); const pad = Math.max(0.3, (ye[1] - ye[0]) * 0.1);
     const y = d3.scaleLinear().domain([ye[0] - pad, ye[1] + pad]).nice().range([H - m.b, m.t]);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', el.getAttribute('aria-label') || 'Chart');

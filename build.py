@@ -97,7 +97,6 @@ def main():
 <script>{read('src/tick.js')}</script>
 <script>{read('src/reserve.js')}</script>
 <script>{read('src/fxfwd.js')}</script>
-<script>{read('src/bsm.js')}</script>
 <script>{read('src/metals.js')}</script>
 <script>{read('src/autorefresh.js')}</script>
 <script>{read('src/band.js')}</script>
@@ -109,6 +108,7 @@ def main():
 <script>{read('src/analiz.js')}</script>
 <script>{read('src/qlib.js')}</script>
 <script>{read('src/pricing.js')}</script>
+<script>{read('src/pricing2.js')}</script>
 <script>{read('src/nav.js')}</script>
 </body>
 </html>
