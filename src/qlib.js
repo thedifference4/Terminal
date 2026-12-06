@@ -113,7 +113,14 @@ window.Q = (function () {
       theta: (-S * dq * npdf(d1) * vol / (2 * Math.sqrt(T)) + (call ? -r * K * dr * ncdf(d2) + q * S * dq * ncdf(d1) : r * K * dr * ncdf(-d2) - q * S * dq * ncdf(-d1))),
       rho: call ? K * T * dr * ncdf(d2) : -K * T * dr * ncdf(-d2), d1, d2 };
   }
-  const bsIV = (pv, S, K, T, r, q, call) => solve((v) => bs(S, K, T, v, r, q, call).pv - pv, 0.001, 5);
+  // implied vol; null when the price is outside the no-arbitrage bounds (below intrinsic or above the spot/strike cap)
+  const bsIV = (pv, S, K, T, r, q, call) => {
+    if (!(pv > 0 && S > 0 && K > 0 && T > 0)) return null;
+    const lo = Math.max(0, call ? S * Math.exp(-q * T) - K * Math.exp(-r * T) : K * Math.exp(-r * T) - S * Math.exp(-q * T)), hi = call ? S * Math.exp(-q * T) : K * Math.exp(-r * T);
+    if (pv <= lo + 1e-10 || pv >= hi) return null;
+    const f = (v) => bs(S, K, T, Math.max(v, 1e-4), r, q, call).pv - pv; if (f(0.001) > 0 || f(5) < 0) return null;
+    try { const v = solve(f, 0.001, 5); return isN(v) && v > 0.0011 && v < 4.99 ? v : null; } catch (e) { return null; }
+  };
 
 
   // ---------- complex numbers (for Heston) ----------
