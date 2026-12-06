@@ -204,7 +204,7 @@
     const r = rows('wirp'); if (!r.length) return;
     const pol = rows('fi_policy').find((p) => p.code === 'USA');
     const s = [['Fed funds (1M)', '#ffa028'], ['SOFR (3M)', '#3cc8f0']].map(([k, color]) => ({ name: k + ' futures, implied', color, width: 2.2, values: r.filter((x) => x.kind === k).map((x) => ({ x: TT.parseD(x.date), y: x.rate })) }));
-    TT.chart(el, s, { height: 250, yFmt: (v) => N(v, 2) + '%', tipFmt: (v) => N(v, 3) + '%', refs: pol ? [{ y: pol.rate, label: 'Fed policy rate (BIS, ' + TT.mShort(TT.parseD(pol.as_of)) + ') ' + N(pol.rate, 3) + '%' }] : [] });
+    TT.chart(el, s, { height: 250, yFmt: (v) => N(v, 2) + '%', tipFmt: (v) => N(v, 3) + '%', refs: pol ? [{ y: pol.rate, label: 'Fed target midpoint ' + N(pol.rate, 3) + '% (range ' + N(pol.rate - 0.125, 2) + '–' + N(pol.rate + 0.125, 2) + '%)' }] : [] });
   });
   dash.draw('wirp-table', (tb) => {
     tb.replaceChildren();

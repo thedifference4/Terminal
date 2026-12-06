@@ -185,12 +185,12 @@ def implied_basis(pol):
                     diffs.append(y1 - tl[d])
     if len(diffs) >= 5:
         diffs.sort()
-        return diffs[len(diffs) // 2], f'{len(diffs)} normal fonlama gününün medyanı'
-    return BASIS_DEFAULT, 'varsayılan 0 (TLREF politika faizindeyken ön vade ima getiri ≈ TLREF)'
+        return diffs[len(diffs) // 2], f'median of {len(diffs)} days with normal funding'
+    return BASIS_DEFAULT, 'default 0 (with TLREF at the policy rate, the front implied yield ≈ TLREF)'
 
 
 MIN_VOL_TL = 2e7  # min daily TL volume for a contract to enter the path fit
-RIDGE = 0.5  # penalty weight on squared rate changes (percentage points)
+RIDGE = 5.0  # penalty weight on squared rate changes (percentage points); 0.5 let single noisy contracts set ±300 bp steps
 
 
 def fit_path(today, usd_rows, l0, basis=None):
@@ -340,7 +340,7 @@ def main():
     free = fit_path(today, usd_rows, tl[1]) if tl else None  # old method (basis fitted freely), kept for reference
     if path:
         aofm = funding_cost()
-        pm = ['## metadata', 'source: VİOP USD/TRY ima TL getirileri (forward-forward) + TLREF, scripts/fxfwd.py en küçük kareler', f'updated: {meta["updated"]}',
+        pm = ['## metadata', 'source: VİOP USD/TRY implied TRY yields (forward-forward) + TLREF, scripts/fxfwd.py least squares', f'updated: {meta["updated"]}',
               f'tlref: {r4(tl[1])}', f'tlref_date: {tl[0]}', f'policy: {r4(pol)}', f'aofm: {r4(aofm)}', f'basis: {r4(path["basis"])}', f'basis_src: {basis_src}',
               f'rmse_bp: {r4(path["rmse_bp"])}', f'n_obs: {path["n_obs"]}', f'free_basis: {r4(free["basis"]) if free else ""}',
               f'free_first: {r4(free["meetings"][0]["rate_after"]) if free else ""}',

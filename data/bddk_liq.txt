@@ -1,13 +1,13 @@
 ## metadata
-source: TCMB Finansal İstikrar Raporu ve BDDK düzenlemeleri (elle derlendi)
+source: CBRT Financial Stability Report and BDDK regulations (compiled by hand)
 updated: 2026-11-30 21:00 Istanbul
 ## data
 ```tsv
 metric	value	limit	period	source	url
-YP likit aktif / kısa vadeli YP dış borç (ZK dahil)	182.8		Eylül 2026	TCMB FİR Kasım 2026	https://finansgundem.com.tr/tcmb-bankalarin-likidite-ve-sermaye-tamponlari-yeterli
-YP likit aktif / 1 yıl içinde vadesi dolacak YP dış borç	181		Şubat 2026	TCMB FİR Mayıs 2026	https://petrolandeco.com/2026/05/tcmb-finansal-istikrar-raporu-22-mays.html
-Yabancı para likidite karşılama oranı (sektör)	300	80	FİR 2026-I	TCMB FİR Mayıs 2026	https://petrolandeco.com/2026/05/tcmb-finansal-istikrar-raporu-22-mays.html
-Toplam likidite karşılama oranı yasal alt sınırı	—	100	2026	BDDK yönetmeliği (banka raporu)	https://country.db.com/turkey/documents/deutsche-bank-konsolide-olmayan-finansal-bagimsiz-denetim-raporu-31.03.2026.pdf?language_id=1
-Dış borcun toplam fonlamadaki payı	15.8		FİR 2026-I	TCMB FİR Mayıs 2026	https://petrolandeco.com/2026/05/tcmb-finansal-istikrar-raporu-22-mays.html
-Uzun vadeli dış borç yenileme oranı	189	100	FİR 2026-I	TCMB FİR Mayıs 2026	https://petrolandeco.com/2026/05/tcmb-finansal-istikrar-raporu-22-mays.html
+FX liquid assets / short-term FX external debt (incl. reserve req.)	182.8		Sep 2026	CBRT FSR Nov 2026	https://finansgundem.com.tr/tcmb-bankalarin-likidite-ve-sermaye-tamponlari-yeterli
+FX liquid assets / FX external debt due within 1 year	181		Feb 2026	CBRT FSR May 2026	https://petrolandeco.com/2026/05/tcmb-finansal-istikrar-raporu-22-mays.html
+FX liquidity coverage ratio (sector)	300	80	FSR 2026-I	CBRT FSR May 2026	https://petrolandeco.com/2026/05/tcmb-finansal-istikrar-raporu-22-mays.html
+Total liquidity coverage ratio, legal minimum	—	100	2026	BDDK regulation (bank report)	https://country.db.com/turkey/documents/deutsche-bank-konsolide-olmayan-finansal-bagimsiz-denetim-raporu-31.03.2026.pdf?language_id=1
+External debt as a share of total funding	15.8		FSR 2026-I	CBRT FSR May 2026	https://petrolandeco.com/2026/05/tcmb-finansal-istikrar-raporu-22-mays.html
+Long-term external debt rollover ratio	189	100	FSR 2026-I	CBRT FSR May 2026	https://petrolandeco.com/2026/05/tcmb-finansal-istikrar-raporu-22-mays.html
 ```
