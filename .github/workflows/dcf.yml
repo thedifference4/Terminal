@@ -1,0 +1,61 @@
+# A · ANALYSIS › EQ: statements, stock list and market inputs for the equity analysis / DCF page (scripts/dcfdata.py → data/dcf/).
+# BIST statements from İş Yatırım's MaliTablo (KAP filings), US from SEC XBRL frames, list from TradingView's scanner,
+# beta from Yahoo index history and data/px, market inputs from files already in the repo. No model involved.
+# update: daily (only stocks with a newly filed quarter); full: Sundays. Manual: Actions › DCF data › Run workflow.
+name: DCF data
+
+on:
+  schedule:
+    - cron: '13 5 * * 1-5'    # 08:13 Istanbul, after Fundamentals (07:30)
+    - cron: '13 15 * * 1-5'   # 18:13 Istanbul, filings during the day
+    - cron: '47 3 * * 0'      # Sunday 06:47 Istanbul, full refresh
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full | update | market'
+        default: 'update'
+      only:
+        description: 'comma-separated BIST symbols (optional, for a quick test)'
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dcfdata
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet requests
+      - name: Fetch
+        env:
+          PYTHONUNBUFFERED: '1'
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            if [ "${{ github.event.schedule }}" = "47 3 * * 0" ]; then MODE=full; else MODE=update; fi
+          fi
+          python3 scripts/dcfdata.py "$MODE" ${{ github.event.inputs.only }}
+      - name: Commit and push
+        run: |
+          git config user.name "dcf-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dcf
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "DCF data $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase -X theirs origin main || { git rebase --abort; exit 1; }
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1
