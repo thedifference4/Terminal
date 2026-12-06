@@ -109,6 +109,7 @@ def main():
 <script>{read('src/qlib.js')}</script>
 <script>{read('src/pricing.js')}</script>
 <script>{read('src/pricing2.js')}</script>
+<script>{read('src/pricing3.js')}</script>
 <script>{read('src/nav.js')}</script>
 </body>
 </html>
