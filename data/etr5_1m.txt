@@ -1,20 +1,20 @@
 ## metadata
-window: 2026-11-04 .. 2026-12-04
+window: 2026-11-06 .. 2026-12-06
 base_currency: USD
 fx_series: USD (borsapy/canlidoviz)
 resolved: ARKK=us, XBI=us, ITA=us, KRE=us, XHB=us, TAN=us, ICLN=us, URA=us, LIT=us, COPX=us
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-XBI	us	USD	last	2026-11-04	2026-12-04	159.1	164.5	0.0541	0.0339
-ITA	us	USD	last	2026-11-04	2026-12-04	70.9467	73.0375	0.0496	0.0295
-XHB	us	USD	last	2026-11-04	2026-12-04	107.52	102.75	-0.0257	-0.0444
-URA	us	USD	last	2026-11-04	2026-12-04	32.7	29.96	-0.0659	-0.0838
-ICLN	us	USD	last	2026-11-04	2026-12-04	16.6	15.12	-0.0714	-0.0892
-LIT	us	USD	last	2026-11-04	2026-12-04	61.88	55.6	-0.084	-0.1015
-KRE	us	USD	last	2026-11-04	2026-12-04	74.13	66.56	-0.0846	-0.1021
-ARKK	us	USD	last	2026-11-04	2026-12-04	80.37	71.6	-0.0917	-0.1091
-COPX	us	USD	last	2026-11-04	2026-12-04	74.56	63.4	-0.1331	-0.1497
-TAN	us	USD	last	2026-11-04	2026-12-04	45.79	38.16	-0.1504	-0.1666
+XBI	us	USD	last	2026-11-06	2026-12-04	152.21	164.49	0.0986	0.0807
+ITA	us	USD	last	2026-11-06	2026-12-04	68.98	73.17	0.0783	0.0607
+XHB	us	USD	last	2026-11-06	2026-12-04	102.29	102.99	0.0235	0.0068
+ARKK	us	USD	last	2026-11-06	2026-12-04	75.46	71.99	-0.0302	-0.046
+URA	us	USD	last	2026-11-06	2026-12-04	32.34	30.13	-0.0529	-0.0683
+KRE	us	USD	last	2026-11-06	2026-12-04	72.2	66.77	-0.0599	-0.0752
+ICLN	us	USD	last	2026-11-06	2026-12-04	16.45	15.17	-0.0625	-0.0778
+LIT	us	USD	last	2026-11-06	2026-12-04	60.91	55.74	-0.0697	-0.0849
+COPX	us	USD	last	2026-11-06	2026-12-04	71.25	63.53	-0.0936	-0.1084
+TAN	us	USD	last	2026-11-06	2026-12-04	45.58	38.32	-0.1454	-0.1593
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.

@@ -1,6 +1,6 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-04 23:24 Istanbul
+updated: 2026-12-06 23:16 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
@@ -22,21 +22,21 @@ lgrow	KREDİ HACMİ	Toplam kredi hacmi bir yılda %34,5 büyüdü. Bireysel kred
 house	KONUT	Konut satışları Ekim'de geçen yılın aynı ayına göre %23,3 azalarak 131.072 adet oldu. İpotekli satışların payı %17,8.	evds	eco	HOUS	1	2026-10
 kfe	KONUT FİYATI	Konut fiyatları Ekim'de yıllık %21,1 arttı.	evds	eco	INFL	1	2026-10
 reer	REEL KUR	TÜFE bazlı reel efektif döviz kuru Kasım'da 107,3'e yükseldi; TL bir yılda reel olarak 7,5 puan değer kazandı.	evds	fx		1	2026-11
-bddk_loans	BDDK	BDDK haftalık bültenine göre bankacılık sektörünün kredi hacmi 27 Kasım haftasında %1,06 artarak 29,60 trilyon liraya yükseldi. Yıllık büyüme %34,0.	bddk	eco	BDDK	2	2026-11-27
-bddk_dep	BDDK	Toplam mevduat 33,08 trilyon lira oldu. Döviz mevduatının payı dört haftada %38,2'den %38,4'e çıktı.	bddk	eco	BDDK	2	2026-11-27
-bddk_npl	BDDK	Bankacılıkta takipteki alacakların toplam kredilere oranı haftalık verilerle %3,36'ya ulaştı. Takibe düşen bireysel kredi kartı borcu 220,6 milyar lira.	bddk	eco	BDDK	2	2026-11-27
-bddk_ratios	BANKACILIK	Bankacılık sektörünün özkaynak kârlılığı Ekim'de %21,0 oldu; bir yıl önce %25,5 seviyesindeydi. Sermaye yeterlilik oranı %16,8.	bddk	eco	BDDK	2	2026-10
-bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı Ekim'de %3,24, kredilerin mevduata oranı %92,8 oldu.	bddk	eco	BDDK	1	2026-10
+bddk_loans	BDDK	BDDK haftalık bültenine göre bankacılık sektörünün kredi hacmi 27 Kasım haftasında %1,06 artarak 29,60 trilyon liraya yükseldi. Yıllık büyüme %34,0.	bddk	data	BDDK	2	2026-11-27
+bddk_dep	BDDK	Toplam mevduat 33,08 trilyon lira oldu. Döviz mevduatının payı dört haftada %38,2'den %38,4'e çıktı.	bddk	data	BDDK	2	2026-11-27
+bddk_npl	BDDK	Bankacılıkta takipteki alacakların toplam kredilere oranı haftalık verilerle %3,36'ya ulaştı. Takibe düşen bireysel kredi kartı borcu 220,6 milyar lira.	bddk	data	BDDK	2	2026-11-27
+bddk_ratios	BANKACILIK	Bankacılık sektörünün özkaynak kârlılığı Ekim'de %21,0 oldu; bir yıl önce %25,5 seviyesindeydi. Sermaye yeterlilik oranı %16,8.	bddk	data	BDDK	2	2026-10
+bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı Ekim'de %3,24, kredilerin mevduata oranı %92,8 oldu.	bddk	data	BDDK	1	2026-10
 fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Aralık 2026 vadesinde 52,061'den, Kasım 2027 vadesinde 67,594'ten işlem görüyor.	piyasa	deriv	VPPK	2	
-metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %4,58 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
-metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %5,38 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
+metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %5,15 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
+metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %4,96 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
 vix	OYNAKLIK	Wall Street'in korku endeksi VIX 21,7'de bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
 cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 262 baz puan seviyesinde; son bir aydaki değişim %3,3.	piyasa	credit		2	
 breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %10 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 41, teknik görünümü olumlu hisse sayısı 9.	ısı	heat	BIST	2	
 breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %49 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
 fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde AHGAZ, ALARK ve CCOLA yer alıyor.	skor	heat	TEMEL	2	
 fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: ANSGR, GRSEL, ANHYT, LMKDC. Bu hisselerde temel skor 100 üzerinden 80 puana kadar çıkıyor.	skor	heat	TEMEL	1	
-fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,9 medyan F/K ile Finans, en pahalısı 22,5 F/K ile Metal ve madencilik oldu.	skor	heat	TEMEL	1	
+fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,7 medyan F/K ile Finans, en pahalısı 22,2 F/K ile Metal ve madencilik oldu.	skor	heat	TEMEL	1	
 funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%69), değişken fonlarında SGT (%63), katılım fonlarında ZA2 (%58), serbest fonlarında TMH (%3.347).	tefas	funds		1	
 fmm	PARA PİYASASI FONU	Para piyasası fonlarında son bir ayın lideri %3,44 getiriyle PTP oldu; bu tempo yıllık yaklaşık %50'ye denk geliyor.	tefas	funds		1	
 ```
