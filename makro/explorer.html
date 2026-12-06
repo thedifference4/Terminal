@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data explorer · Ağababa Terminal</title>
+<style>
+:root { --bg:#000; --pn:#050505; --hd:#121212; --ln:#242424; --am:#ffa028; --yl:#ffd23c; --tx:#e8e8e8; --mu:#8a8a8a; --up:#2ee66b; --dn:#ff4545; --cy:#3cc8f0; }
+* { box-sizing: border-box; }
+html, body { margin:0; background:var(--bg); color:var(--tx); font: 12px/1.45 "IBM Plex Mono","JetBrains Mono","SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace; }
+button, input, select, textarea { font-family: inherit; font-size: 11px; color: var(--tx); }
+a { color: var(--cy); }
+.app { display:grid; grid-template-columns: 340px 1fr; gap:6px; padding:6px; min-height:100vh; }
+@media (max-width: 900px) { .app { grid-template-columns: 1fr; } }
+.pn { background:var(--pn); border:1px solid var(--ln); }
+.pn > h2 { margin:0; padding:4px 8px; background:var(--hd); border-bottom:1px solid var(--ln); font-size:11px; letter-spacing:.05em; color:var(--am); text-transform:uppercase; display:flex; gap:8px; align-items:center; }
+.pn > h2 .n { background:var(--am); color:#000; padding:0 5px; font-weight:700; }
+.pn > h2 .s { margin-left:auto; color:var(--mu); text-transform:none; letter-spacing:0; font-weight:400; }
+.bd { padding:8px; }
+.lbl { color:var(--mu); font-size:10px; text-transform:uppercase; letter-spacing:.06em; margin:8px 0 3px; display:flex; justify-content:space-between; }
+.lbl:first-child { margin-top:0; }
+select, input[type=text], input[type=date], input[type=number], textarea { background:#0b0b0b; border:1px solid var(--ln); padding:4px 6px; width:100%; outline:none; }
+select:focus, input:focus, textarea:focus { border-color:var(--am); }
+.src { display:grid; grid-template-columns: repeat(5, 1fr); gap:3px; }
+.chip { background:#0b0b0b; border:1px solid var(--ln); padding:4px 2px; cursor:pointer; text-align:center; line-height:1.2; }
+.chip b { display:block; color:var(--am); font-size:11px; }
+.chip span { color:var(--mu); font-size:9.5px; }
+.chip[aria-pressed=true] { background:var(--am); border-color:var(--am); }
+.chip[aria-pressed=true] b, .chip[aria-pressed=true] span { color:#000; }
+.list { border:1px solid var(--ln); max-height:260px; overflow:auto; background:#030303; }
+.list .it { padding:4px 6px; border-bottom:1px solid #141414; cursor:pointer; display:grid; grid-template-columns: 1fr auto; gap:6px; }
+.list .it:hover { background:#141414; }
+.list .it[aria-selected=true] { background:#2a1a00; box-shadow: inset 2px 0 0 var(--am); }
+.list .it .t { overflow:hidden; text-overflow:ellipsis; }
+.list .it .m { color:var(--mu); font-size:10px; white-space:nowrap; }
+.list .it .p { grid-column: 1 / -1; color:var(--mu); font-size:9.5px; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.fq { display:inline-block; min-width:14px; text-align:center; background:#1e1e1e; color:var(--yl); font-size:9.5px; padding:0 3px; margin-right:4px; }
+.ser .it { grid-template-columns: 18px 1fr auto; align-items:center; }
+.ser .add { color:var(--up); font-weight:700; text-align:center; }
+.ser .it.on .add { color:var(--mu); }
+.facets { display:grid; grid-template-columns: 1fr 1fr; gap:3px; margin-bottom:3px; }
+.row { display:flex; gap:4px; align-items:center; flex-wrap:wrap; }
+.btn { background:#0b0b0b; border:1px solid var(--ln); padding:3px 8px; cursor:pointer; white-space:nowrap; }
+.btn:hover { border-color:var(--am); }
+.btn[aria-pressed=true] { background:var(--am); color:#000; border-color:var(--am); }
+.btn.go { color:var(--up); border-color:#1d4d2d; }
+.btn.warn { color:var(--dn); }
+.seg { display:inline-flex; }
+.seg .btn { border-right-width:0; }
+.seg .btn:last-child { border-right-width:1px; }
+.muted { color:var(--mu); }
+.note { color:var(--mu); font-size:10.5px; margin:6px 0 0; }
+.main { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.toolbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.toolbar .grp { display:flex; gap:4px; align-items:center; }
+.toolbar .grp > .k { color:var(--mu); font-size:10px; text-transform:uppercase; }
+.basket { display:flex; flex-direction:column; gap:3px; }
+.bk { display:grid; grid-template-columns: 26px minmax(160px,1fr) 150px 92px 80px 58px 44px 22px; gap:4px; align-items:center; background:#080808; border:1px solid #1a1a1a; padding:3px 4px; }
+.bk.off { opacity:.45; }
+.bk .let { font-weight:700; text-align:center; color:#000; cursor:pointer; }
+.bk .nm { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.bk .nm small { color:var(--mu); }
+.bk select { padding:2px 3px; }
+.bk .x { cursor:pointer; color:var(--mu); text-align:center; }
+.bk .x:hover { color:var(--dn); }
+.fx { display:grid; grid-template-columns: 40px 1fr 160px auto; gap:4px; align-items:center; }
+.fx input.e { color:var(--yl); }
+.help { color:var(--mu); font-size:10.5px; margin-top:4px; }
+.help code { color:var(--cy); }
+#chart { position:relative; min-height:430px; }
+#chart svg { display:block; }
+.axis text { fill:var(--mu); font-size:10px; }
+.axis path, .axis line { stroke:#3a3a3a; }
+.grid line { stroke:#1b1b1b; stroke-dasharray:2 3; }
+.grid path { display:none; }
+.tip { position:absolute; pointer-events:none; background:rgba(8,8,8,.96); border:1px solid var(--ln); padding:5px 7px; font-size:11px; min-width:180px; z-index:5; }
+.tip .d { color:var(--am); margin-bottom:3px; }
+.tip .r { display:flex; gap:8px; justify-content:space-between; }
+.tip .r i { display:inline-block; width:8px; height:8px; margin-right:5px; }
+.legend { display:flex; flex-wrap:wrap; gap:4px 12px; padding:2px 2px 6px; font-size:10.5px; }
+.legend span { cursor:pointer; display:inline-flex; align-items:center; gap:5px; }
+.legend span i { width:12px; height:3px; display:inline-block; }
+.legend span.off { opacity:.35; }
+.empty { color:var(--mu); padding:60px 20px; text-align:center; line-height:1.8; }
+.empty b { color:var(--am); }
+table.tb { border-collapse:collapse; width:100%; font-size:11px; }
+table.tb th { position:sticky; top:0; background:var(--hd); color:var(--am); text-align:right; padding:3px 6px; font-weight:600; white-space:nowrap; border-bottom:1px solid var(--ln); }
+table.tb th:first-child, table.tb td:first-child { text-align:left; }
+table.tb td { padding:2px 6px; text-align:right; border-bottom:1px solid #121212; white-space:nowrap; }
+table.tb tr:hover td { background:#101010; }
+.tw { max-height:360px; overflow:auto; }
+.up { color:var(--up); } .dn { color:var(--dn); }
+.stats td.nm { max-width:340px; overflow:hidden; text-overflow:ellipsis; }
+.status { color:var(--mu); font-size:10.5px; }
+.status.err { color:var(--dn); }
+.kbd { color:var(--am); }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- ================= LEFT: find data ================= -->
+  <aside class="pn" aria-label="Find data">
+    <h2><span class="n">XPLR</span>Find data<span class="s" id="cat-asof"></span></h2>
+    <div class="bd">
+      <div class="lbl">1 · Source</div>
+      <div class="src" id="src" role="tablist"></div>
+      <div class="lbl">2 · Section</div>
+      <select id="l1" aria-label="Section"></select>
+      <div class="lbl" id="l2-lbl">3 · Subsection</div>
+      <select id="l2" aria-label="Subsection"></select>
+      <div id="l3-wrap"><div class="lbl">4 · Group</div><select id="l3" aria-label="Group"></select></div>
+      <div class="lbl"><span>Tables</span><span id="tcount"></span></div>
+      <input type="text" id="tq" placeholder="Search table titles, e.g. kredi, mevduat, TÜFE, işsizlik …" aria-label="Search tables">
+      <div class="row" style="margin:3px 0"><span class="muted" style="font-size:10px">Frequency</span><span class="seg" id="ffq"></span></div>
+      <div class="list" id="tables" role="listbox" aria-label="Tables"></div>
+      <div class="lbl"><span>Series <span class="muted" id="tsel"></span></span><span id="scount"></span></div>
+      <div class="facets" id="facets"></div>
+      <input type="text" id="sq" placeholder="Filter series in this table" aria-label="Filter series">
+      <div class="list ser" id="series" role="listbox" aria-label="Series" style="max-height:300px;margin-top:3px"></div>
+      <div class="row" style="margin-top:4px"><button class="btn go" id="addall" title="Add the filtered series (up to 12)">+ add filtered (≤12)</button><span class="status" id="lstatus"></span></div>
+      <p class="note">Click a series to add it to the chart as A, B, C … Mix any sources and frequencies. Everything here is read from the data the terminal already stores; GitHub Actions keeps it fresh.</p>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <section class="main">
+    <div class="pn">
+      <h2><span class="n">1</span>Selected series &amp; formulas<span class="s">transform · moving average · chart type · axis</span></h2>
+      <div class="bd">
+        <div class="basket" id="basket"></div>
+        <div class="row" style="margin-top:6px"><span class="muted" style="font-size:10px;text-transform:uppercase">All series →</span><span class="seg" id="tfall"></span><span class="seg" id="maall"></span></div>
+        <div class="lbl" style="margin-top:8px"><span>Formula</span><span>letters = levels of the series above (after the frequency setting)</span></div>
+        <div class="fx">
+          <input type="text" id="fxname" placeholder="name" aria-label="Formula name">
+          <input type="text" class="e" id="fxexpr" placeholder="e.g.  A/B*100    yoy(A)-yoy(B)    ma(pct(A),3)    sum(q(A),4)/avg(B)*100" aria-label="Formula">
+          <select id="fxtpl" aria-label="Formula templates">
+            <option value="">templates …</option>
+            <option value="A/B*100">ratio A/B ×100</option>
+            <option value="A-B">spread A−B</option>
+            <option value="(A/lag(A,1)-1)*100">% vs previous obs</option>
+            <option value="yoy(A)">y/y % of A</option>
+            <option value="yoy(A)-yoy(B)">y/y gap A−B</option>
+            <option value="A/sum(A,12)*100">share of 12-obs sum</option>
+            <option value="idx(A)">index, first = 100</option>
+            <option value="((1+A/100)/(1+B/100)-1)*100">real rate: A deflated by B</option>
+            <option value="ann(A)">last-12-months sum of a YTD figure</option>
+            <option value="q(A)">single period from a YTD figure</option>
+          </select>
+          <button class="btn go" id="fxadd">+ add formula</button>
+        </div>
+        <div class="help">Operators <code>+ − * / ^ ( )</code>. Functions: <code>d(x)</code> change · <code>pct(x)</code> % change · <code>yoy(x)</code> % vs a year earlier · <code>dy(x)</code> change vs a year earlier · <code>mom(x)</code>/<code>qoq(x)</code> % vs a month/quarter earlier · <code>lag(x,k)</code> · <code>ma(x,k)</code> · <code>sum(x,k)</code> · <code>cum(x)</code> · <code>idx(x)</code> · <code>log(x)</code> · <code>abs(x)</code> · <code>min(x,y)</code> · <code>max(x,y)</code> · <code>q(x)</code>/<code>ann(x)</code> for year-to-date figures (bank income statements). Series of different frequencies are converted to the coarsest one (average) automatically. <span id="fxerr" class="status err"></span></div>
+      </div>
+    </div>
+
+    <div class="pn">
+      <h2><span class="n">2</span>Chart<span class="s" id="chart-sub"></span></h2>
+      <div class="bd">
+        <div class="toolbar">
+          <div class="grp"><span class="k">Range</span><span class="seg" id="rng"></span></div>
+          <div class="grp"><input type="date" id="d0" style="width:128px" aria-label="From"><span class="muted">→</span><input type="date" id="d1" style="width:128px" aria-label="To"></div>
+          <div class="grp"><span class="k">Frequency</span><select id="freq" style="width:auto"><option value="N">native</option><option value="W">weekly</option><option value="M">monthly</option><option value="Q">quarterly</option><option value="A">annual</option></select>
+            <select id="agg" style="width:auto" title="How a period is summarised"><option value="avg">average</option><option value="last">end of period</option><option value="sum">sum</option><option value="first">start of period</option></select></div>
+          <div class="grp"><span class="k">Chart</span><span class="seg" id="ctype"></span></div>
+          <div class="grp"><button class="btn" id="rebase" aria-pressed="false" title="Each line = 100 at the start of the range">=100</button><button class="btn" id="logy" aria-pressed="false" title="Log scale (left axis)">log</button><button class="btn" id="zero" aria-pressed="false" title="Left axis includes zero">0-axis</button><button class="btn" id="stack" aria-pressed="false" title="Stack bar series">stack</button></div>
+          <div class="grp" style="margin-left:auto"><button class="btn" id="csv">CSV ↓</button><button class="btn" id="svgdl">SVG ↓</button><button class="btn" id="link" title="Copy a link to this view">link</button><button class="btn" id="save" title="Save this view in this browser">save</button><select id="views" style="width:auto" aria-label="Saved views"><option value="">views …</option></select><button class="btn warn" id="clear">clear</button></div>
+        </div>
+        <div class="legend" id="legend"></div>
+        <div id="chart"></div>
+        <div class="note">Drag across the chart to zoom, double-click to reset. Click a legend entry to hide it. <span id="cstatus" class="status"></span></div>
+      </div>
+    </div>
+
+    <div class="pn">
+      <h2><span class="n">3</span>Numbers<span class="s"><span class="seg" id="tview"></span></span></h2>
+      <div class="bd" id="numbers"></div>
+    </div>
+  </section>
+</div>
+
+<script src="vendor/d3.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  // ======================================================================= helpers
+  const $ = (id) => document.getElementById(id);
+  const isN = (v) => typeof v === 'number' && isFinite(v);
+  const PAL = ['#ffd23c', '#3cc8f0', '#2ee66b', '#c86bff', '#ff6b6b', '#ffa028', '#7fd4ff', '#ff9a5c', '#e8e8e8', '#9be564', '#f78fb3', '#a0a0ff'];
+  const LET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const SRC = { evds: ['TCMB', 'EVDS'], bddk: ['BDDK', 'banks'], tbb: ['TBB', 'banks'], tuik: ['TÜİK', 'statistics'], all: ['ALL', 'search'] };
+  const FQ = { D: 'daily', W: 'weekly', M: 'monthly', Q: 'quarterly', S: 'semi-annual', A: 'annual', '?': '' };
+  const FRANK = { D: 0, W: 1, M: 2, Q: 3, S: 4, A: 5, '?': 2 };
+  const LOC = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''], minus: '−' });
+  const fmt = (v, d) => { if (!isN(v)) return '—'; const a = Math.abs(v); const dd = d != null ? d : a >= 1e4 ? 0 : a >= 100 ? 1 : a >= 1 ? 2 : 3; return LOC.format(',.' + dd + 'f')(v); };
+  const SI = { k: 'k', M: 'M', G: 'B', T: 'T', P: 'P' };
+  const short = (v) => { if (!isN(v)) return '—'; const a = Math.abs(v); if (a >= 1e5) return d3.format('.3~s')(v).replace(/[kMGTP]$/, (c) => SI[c]).replace('−', '−').replace('-', '−'); return fmt(v, a >= 100 ? 0 : a >= 10 ? 1 : 2); };
+  const sgn = (v) => !isN(v) ? '' : v > 0 ? '+' : '';
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const UTC = (y, m, d) => Date.UTC(y, m, d || 1);
+  function parseDate(s) {
+    s = String(s).trim(); let m;
+    if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})/))) return UTC(+m[1], +m[2] - 1, +m[3]);
+    if ((m = s.match(/^(\d{4})-Q(\d)$/))) return UTC(+m[1], (+m[2] - 1) * 3, 1);
+    if ((m = s.match(/^(\d{4})-(\d{1,2})$/))) return +m[2] === 0 ? UTC(+m[1], 11, 1) : UTC(+m[1], +m[2] - 1, 1);
+    if ((m = s.match(/^(\d{2})-(\d{2})-(\d{4})$/))) return UTC(+m[3], +m[2] - 1, +m[1]);
+    if ((m = s.match(/^(\d{4})$/))) return UTC(+m[1], 11, 1);
+    return NaN;
+  }
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function dlabel(t, f) {
+    const d = new Date(t), y = d.getUTCFullYear(), m = d.getUTCMonth();
+    if (f === 'A') return String(y);
+    if (f === 'Q') return y + ' Q' + (Math.floor(m / 3) + 1);
+    if (f === 'M' || f === 'S') return MON[m] + ' ' + y;
+    return String(d.getUTCDate()).padStart(2, '0') + ' ' + MON[m] + ' ' + y;
+  }
+  const iso = (t) => new Date(t).toISOString().slice(0, 10);
+  function addMonths(t, k) { const d = new Date(t); return UTC(d.getUTCFullYear(), d.getUTCMonth() + k, d.getUTCDate()); }
+  function pkey(t, f) { // period start for frequency f
+    const d = new Date(t), y = d.getUTCFullYear(), m = d.getUTCMonth();
+    if (f === 'A') return UTC(y, 0, 1);
+    if (f === 'Q') return UTC(y, m - (m % 3), 1);
+    if (f === 'M') return UTC(y, m, 1);
+    if (f === 'W') { const dow = (d.getUTCDay() + 6) % 7; return t - dow * 864e5 - (t % 864e5); }
+    return t;
+  }
+  function bsearch(T, x) { let lo = 0, hi = T.length - 1, r = -1; while (lo <= hi) { const mid = (lo + hi) >> 1; if (T[mid] <= x) { r = mid; lo = mid + 1; } else hi = mid - 1; } return r; }
+  function status(id, txt, err) { const e = $(id); e.textContent = txt || ''; e.classList.toggle('err', !!err); }
+
+  // ======================================================================= state
+  const S = { src: 'evds', l1: '', l2: '', l3: '', tq: '', ffq: '', table: null, sq: '', facet: {},
+    series: [], formulas: [], range: '10Y', d0: '', d1: '', freq: 'N', agg: 'avg', ctype: 'mixed', rebase: false, logy: false, zero: false, stack: false, hidden: {}, zoom: null, tview: 'stats' };
+  let CAT = [], BYID = {};
+  const FILES = {}; // file path -> Promise<{list:[{sid,name,parts,T,V}]}>
+
+  // ======================================================================= loading & normalising files
+  function loadTable(tb) {
+    if (FILES[tb.file]) return FILES[tb.file];
+    const p = fetch(tb.file + '?v=' + encodeURIComponent(CATV)).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + tb.file); return tb.k === 'md' ? r.text() : r.json(); }).then((d) => norm(tb, d));
+    FILES[tb.file] = p; p.catch(() => { delete FILES[tb.file]; });
+    return p;
+  }
+  function mk(sid, name, T, V) { const idx = T.map((_, i) => i).filter((i) => isN(T[i])).sort((a, b) => T[a] - T[b]); return { sid, name, parts: String(name).split(' · '), T: idx.map((i) => T[i]), V: idx.map((i) => isN(V[i]) ? V[i] : null) }; }
+  function norm(tb, d) {
+    const list = [];
+    if (tb.k === 'cv') {
+      const T = d.d.map(parseDate);
+      d.c.forEach((c, i) => { const v = d.v[i]; if (v && v.some(isN)) list.push(mk(c, d.n ? d.n[i] : c, T, v)); });
+    } else if (tb.k === 'md') {
+      const lines = d.split('\n').filter((l) => l.startsWith('|'));
+      const head = lines[0].split('|').slice(1, -1).map((x) => x.trim());
+      const rows = lines.slice(2).map((l) => l.split('|').slice(1, -1).map((x) => x.trim()));
+      const T = rows.map((r) => parseDate(r[0]));
+      head.slice(1).forEach((h, j) => { const code = h.replace(/_/g, '.'); const v = rows.map((r) => { const x = parseFloat(r[j + 1]); return isFinite(x) ? x : null; }); if (v.some(isN)) list.push(mk(code, (tb.names && tb.names[code]) || code, T, v)); });
+    } else if (tb.k === 'rows') {
+      const dates = Object.keys(d.rows || {}); const T = dates.map(parseDate); const cols = d.cols && d.cols.length ? d.cols : [''];
+      (d.items || []).forEach((it, i) => cols.forEach((c, j) => {
+        const v = dates.map((k) => { const row = d.rows[k]; const x = row ? row[i] : null; return Array.isArray(x) ? x[j] : (j === 0 ? x : null); });
+        if (v.some(isN)) list.push(mk(i + ':' + j, (it.n || it.id || ('item ' + (i + 1))).trim() + (c ? ' · ' + c : ''), T, v));
+      }));
+    }
+    return { list };
+  }
+
+  // ======================================================================= catalogue & finder
+  let CATV = '';
+  fetch('explorer/catalog.json?v=' + Date.now()).then((r) => r.json()).then((c) => {
+    CAT = c.tables; CATV = c.asof; CAT.forEach((t) => { BYID[t.id] = t; }); $('cat-asof').textContent = 'catalogue ' + c.asof;
+    readHash(); buildSrc(); buildFinder(); restoreSeries();
+  }).catch((e) => { $('tables').innerHTML = '<div class="empty">Catalogue not found (' + esc(e.message) + ').<br>It is built by GitHub Actions: <b>scripts/catalog.py</b>.</div>'; });
+
+  function buildSrc() {
+    const cnt = { all: CAT.length }; CAT.forEach((t) => { cnt[t.s] = (cnt[t.s] || 0) + 1; });
+    $('src').innerHTML = ['evds', 'bddk', 'tbb', 'tuik', 'all'].map((s) => `<div class="chip" role="tab" data-s="${s}" aria-pressed="${S.src === s}"><b>${SRC[s][0]}</b><span>${cnt[s] || 0} tables</span></div>`).join('');
+    $('src').onclick = (e) => { const c = e.target.closest('.chip'); if (!c) return; S.src = c.dataset.s; S.l1 = S.l2 = S.l3 = ''; buildSrc(); buildFinder(); };
+    $('ffq').innerHTML = [['', 'all'], ['D', 'D'], ['W', 'W'], ['M', 'M'], ['Q', 'Q'], ['A', 'A']].map(([v, l]) => `<button class="btn" data-f="${v}" aria-pressed="${S.ffq === v}" title="${FQ[v] || 'all frequencies'}">${l}</button>`).join('');
+    $('ffq').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.ffq = b.dataset.f; buildSrc(); buildTables(); };
+  }
+  const inSrc = () => CAT.filter((t) => S.src === 'all' || t.s === S.src);
+  function opts(sel, vals, cur, all) {
+    sel.innerHTML = `<option value="">${all}</option>` + vals.map(([v, n]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(v)}  (${n})</option>`).join('');
+  }
+  function count(arr, f) { const m = new Map(); arr.forEach((t) => { const k = f(t); if (k) m.set(k, (m.get(k) || 0) + 1); }); return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], 'tr')); }
+  function buildFinder() {
+    const base = inSrc();
+    opts($('l1'), count(base, (t) => t.p[0]), S.l1, 'all sections');
+    const b1 = base.filter((t) => !S.l1 || t.p[0] === S.l1);
+    const lab2 = { evds: 'Subsection', bddk: 'Bank group', tbb: S.l1 === 'Bank financial statements' ? 'Bank' : 'Group', tuik: 'Subject', all: 'Subsection' }[S.src];
+    $('l2-lbl').textContent = '3 · ' + lab2;
+    opts($('l2'), count(b1, (t) => t.p[1]), S.l2, 'all');
+    const b2 = b1.filter((t) => !S.l2 || t.p[1] === S.l2);
+    const l3 = count(b2, (t) => t.p[2]);
+    $('l3-wrap').style.display = l3.length ? '' : 'none';
+    opts($('l3'), l3, S.l3, 'all');
+    buildTables();
+  }
+  $('l1').onchange = (e) => { S.l1 = e.target.value; S.l2 = S.l3 = ''; buildFinder(); };
+  $('l2').onchange = (e) => { S.l2 = e.target.value; S.l3 = ''; buildFinder(); };
+  $('l3').onchange = (e) => { S.l3 = e.target.value; buildTables(); };
+  $('tq').oninput = (e) => { S.tq = e.target.value; buildTables(); };
+  const fold = (s) => String(s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+  function buildTables() {
+    const words = fold(S.tq).split(/\s+/).filter(Boolean);
+    let arr = inSrc().filter((t) => (!S.l1 || t.p[0] === S.l1) && (!S.l2 || t.p[1] === S.l2) && (!S.l3 || t.p[2] === S.l3) && (!S.ffq || t.f === S.ffq));
+    if (words.length) arr = arr.filter((t) => { const h = fold(t.t + ' ' + t.p.join(' ') + ' ' + t.id); return words.every((w) => h.includes(w)); });
+    $('tcount').textContent = arr.length + ' tables';
+    const show = arr.slice(0, 400);
+    $('tables').innerHTML = show.length ? show.map((t) => `<div class="it" role="option" data-id="${esc(t.id)}" aria-selected="${S.table && S.table.id === t.id}"><span class="t" title="${esc(t.t)}"><span class="fq">${t.f}</span>${esc(t.t)}</span><span class="m">${t.n} · ${esc(String(t.z).slice(0, 7))}</span>${(S.src === 'all' || S.tq) ? `<span class="p">${SRC[t.s][0]} › ${esc(t.p.filter(Boolean).join(' › '))}</span>` : (t.p[1] && !S.l2 ? `<span class="p">${esc(t.p.slice(1).filter(Boolean).join(' › '))}</span>` : '')}</div>`).join('') + (arr.length > show.length ? `<div class="it muted">… ${arr.length - show.length} more · narrow the search</div>` : '') : '<div class="empty" style="padding:20px">No tables match.</div>';
+  }
+  $('tables').onclick = (e) => { const it = e.target.closest('.it[data-id]'); if (!it) return; openTable(BYID[it.dataset.id]); };
+  function openTable(tb) {
+    S.table = tb; S.facet = {}; S.sq = ''; $('sq').value = '';
+    [...$('tables').querySelectorAll('.it')].forEach((x) => x.setAttribute('aria-selected', x.dataset.id === tb.id));
+    $('tsel').textContent = '· ' + tb.t.slice(0, 40);
+    $('series').innerHTML = `<div class="empty" style="padding:20px">loading ${esc(tb.file)}${tb.kb > 3000 ? ' · ' + Math.round(tb.kb / 1024) + ' MB, may take a few seconds' : ''} …</div>`;
+    $('facets').innerHTML = '';
+    loadTable(tb).then((f) => { if (S.table === tb) buildSeries(f); }).catch((e) => { $('series').innerHTML = `<div class="empty" style="padding:20px">Could not load: ${esc(e.message)}</div>`; });
+  }
+  function facetDefs(list) {
+    const maxP = Math.min(5, d3.max(list, (s) => s.parts.length) || 0); const defs = [];
+    for (let i = 0; i < maxP; i++) { const vals = count(list, (s) => s.parts[i]); if (vals.length > 1 && vals.length <= 600 && vals.length < list.length) defs.push({ i, vals }); }
+    return defs;
+  }
+  function buildSeries(f) {
+    const tb = S.table; const defs = facetDefs(f.list);
+    $('facets').innerHTML = defs.map((d) => `<select data-i="${d.i}" title="Breakdown ${d.i + 1}"><option value="">${['all', 'all', 'all', 'all', 'all'][d.i]} · ${d.vals.length}</option>${d.vals.map(([v, n]) => `<option value="${esc(v)}"${S.facet[d.i] === v ? ' selected' : ''}>${esc(v.length > 60 ? v.slice(0, 58) + '…' : v)} (${n})</option>`).join('')}</select>`).join('');
+    $('facets').onchange = (e) => { const s = e.target.closest('select'); S.facet[s.dataset.i] = s.value; renderSeries(f); };
+    renderSeries(f);
+  }
+  let FILTERED = [];
+  function renderSeries(f) {
+    const tb = S.table; const words = fold(S.sq).split(/\s+/).filter(Boolean);
+    FILTERED = f.list.filter((s) => Object.entries(S.facet).every(([i, v]) => !v || s.parts[i] === v) && (!words.length || words.every((w) => fold(s.name + ' ' + s.sid).includes(w))));
+    $('scount').textContent = FILTERED.length + ' / ' + f.list.length;
+    const on = new Set(S.series.filter((x) => x.tid === tb.id).map((x) => x.sid));
+    const show = FILTERED.slice(0, 500);
+    $('series').innerHTML = show.map((s) => { const last = s.V.length ? s.V[s.V.length - 1] : null; return `<div class="it${on.has(s.sid) ? ' on' : ''}" data-sid="${esc(s.sid)}" title="${esc(s.name)} · ${esc(s.sid)}"><span class="add">${on.has(s.sid) ? '✓' : '+'}</span><span class="t">${esc(s.name)}</span><span class="m">${fmt(last)}</span></div>`; }).join('') + (FILTERED.length > show.length ? `<div class="it muted">… ${FILTERED.length - show.length} more · use the breakdown filters</div>` : '') || '<div class="empty" style="padding:20px">No series.</div>';
+  }
+  $('sq').oninput = (e) => { S.sq = e.target.value; if (S.table) loadTable(S.table).then(renderSeries); };
+  $('series').onclick = (e) => { const it = e.target.closest('.it[data-sid]'); if (!it || !S.table) return; toggleSeries(S.table, it.dataset.sid); };
+  $('addall').onclick = () => { if (!S.table) return; const tb = S.table; FILTERED.slice(0, 12).forEach((s) => { if (!S.series.some((x) => x.tid === tb.id && x.sid === s.sid)) addSeries(tb, s, true); }); afterChange(); };
+
+  function nextLetter() { const used = new Set(S.series.map((s) => s.letter)); return LET.find((l) => !used.has(l)); }
+  function nextColor() { const used = new Set(S.series.map((s) => s.color).concat(S.formulas.map((f) => f.color))); return PAL.find((c) => !used.has(c)) || PAL[(S.series.length + S.formulas.length) % PAL.length]; }
+  function addSeries(tb, s, quiet) {
+    const L = nextLetter(); if (!L) { status('lstatus', 'up to 26 series', true); return; }
+    // put a series on the right axis when its size is far from what is already on the left (helps comparing levels)
+    const lastAbs = (x) => { const v = x.V.filter(isN); return v.length ? Math.abs(v[v.length - 1]) : null; };
+    let axis = 'L'; const mine = lastAbs(s);
+    const left = S.series.filter((x) => x.axis === 'L' && x.tf === 'lvl' && isN(x.mag)).map((x) => x.mag);
+    if (isN(mine) && mine > 0 && left.length) { const med = d3.median(left); if (med > 0 && (mine / med > 30 || med / mine > 30)) axis = 'R'; }
+    S.series.push({ letter: L, tid: tb.id, sid: s.sid, name: s.name, tname: tb.t, src: tb.s, f: tb.f, color: nextColor(), tf: 'lvl', ma: 0, type: tb.f === 'A' ? 'bar' : 'line', axis, mag: mine });
+    if (axis === 'R') status('lstatus', s.name.slice(0, 30) + '… → right axis (different scale)');
+    if (!quiet) afterChange();
+  }
+  function toggleSeries(tb, sid) {
+    const i = S.series.findIndex((x) => x.tid === tb.id && x.sid === sid);
+    if (i >= 0) S.series.splice(i, 1); else loadTable(tb).then((f) => { const s = f.list.find((x) => x.sid === sid); if (s) addSeries(tb, s); });
+    if (i >= 0) afterChange();
+  }
+  function afterChange() { if (S.table) loadTable(S.table).then(renderSeries); buildBasket(); draw(); writeHash(); }
+
+  // ======================================================================= basket (series + formulas)
+  const TF = [['lvl', 'level'], ['d1', 'Δ previous obs'], ['p1', '% previous obs'], ['pD', '% vs a day earlier'], ['pW', '% vs a week earlier'], ['pM', '% vs a month earlier'], ['pQ', '% vs a quarter earlier'], ['pY', '% vs a year earlier (y/y)'],
+    ['dM', 'Δ vs a month earlier'], ['dQ', 'Δ vs a quarter earlier'], ['dY', 'Δ vs a year earlier'], ['aQ', '% q/q annualised'], ['cum', 'cumulative sum'], ['sh', '% of first series']];
+  const TFLBL = Object.fromEntries(TF);
+  const MA = [[0, 'no MA'], [3, 'MA 3'], [4, 'MA 4'], [6, 'MA 6'], [12, 'MA 12'], [13, 'MA 13'], [20, 'MA 20'], [26, 'MA 26'], [52, 'MA 52'], [-1, 'MA …']];
+  function buildBasket() {
+    const items = S.series.map((s) => ({ s, kind: 'ser' })).concat(S.formulas.map((s) => ({ s, kind: 'fx' })));
+    if (!items.length) { $('basket').innerHTML = '<div class="empty" style="padding:14px">Nothing selected yet. Pick a <b>source</b>, a <b>section</b> and a <b>table</b> on the left, then click series to add them.</div>'; return; }
+    $('basket').innerHTML = items.map(({ s, kind }, i) => {
+      const id = kind + ':' + (kind === 'ser' ? s.letter : s.id);
+      const maOpt = MA.map(([v, l]) => `<option value="${v}"${(+s.ma === v || (v === -1 && ![0, 3, 4, 6, 12, 13, 20, 26, 52].includes(+s.ma))) ? ' selected' : ''}>${v === -1 && ![0, 3, 4, 6, 12, 13, 20, 26, 52].includes(+s.ma) ? 'MA ' + s.ma : l}</option>`).join('');
+      return `<div class="bk${S.hidden[id] ? ' off' : ''}" data-id="${id}">
+        <span class="let" style="background:${s.color}" title="show / hide">${kind === 'ser' ? s.letter : 'ƒ'}</span>
+        <span class="nm" title="${esc(kind === 'ser' ? s.name + ' — ' + s.tname : s.expr)}">${esc(kind === 'ser' ? s.name : (s.name || s.expr))} <small>${kind === 'ser' ? esc(SRC[s.src][0] + ' · ' + FQ[s.f] + ' · ' + s.tname) : '= ' + esc(s.expr)}</small></span>
+        <select data-k="tf" title="Transform">${TF.map(([v, l]) => `<option value="${v}"${s.tf === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
+        <select data-k="ma" title="Moving average (observations)">${maOpt}</select>
+        <select data-k="type" title="Chart type"><option value="line"${s.type === 'line' ? ' selected' : ''}>line</option><option value="bar"${s.type === 'bar' ? ' selected' : ''}>bars</option><option value="area"${s.type === 'area' ? ' selected' : ''}>area</option><option value="dots"${s.type === 'dots' ? ' selected' : ''}>dots</option></select>
+        <select data-k="axis" title="Axis"><option value="L"${s.axis === 'L' ? ' selected' : ''}>left</option><option value="R"${s.axis === 'R' ? ' selected' : ''}>right</option></select>
+        <input type="color" data-k="color" value="${s.color}" title="Colour" style="width:44px;height:22px;padding:0;border:1px solid var(--ln);background:#000">
+        <span class="x" title="remove">✕</span></div>`;
+    }).join('');
+  }
+  function bkItem(el) { const id = el.closest('.bk').dataset.id; const [k, v] = [id.slice(0, id.indexOf(':')), id.slice(id.indexOf(':') + 1)]; return { id, list: k === 'ser' ? S.series : S.formulas, obj: k === 'ser' ? S.series.find((x) => x.letter === v) : S.formulas.find((x) => x.id === v) }; }
+  $('basket').addEventListener('change', (e) => {
+    const k = e.target.dataset.k; if (!k) return; const { obj } = bkItem(e.target);
+    if (k === 'ma' && e.target.value === '-1') { const n = parseInt(prompt('Moving average over how many observations?', '9'), 10); obj.ma = n > 1 ? n : 0; }
+    else obj[k] = k === 'ma' ? +e.target.value : e.target.value;
+    if (k === 'type') S.ctype = 'mixed';
+    buildBasket(); buildCtype(); draw(); writeHash();
+  });
+  $('basket').addEventListener('click', (e) => {
+    if (e.target.classList.contains('x')) { const { list, obj } = bkItem(e.target); list.splice(list.indexOf(obj), 1); afterChange(); }
+    else if (e.target.classList.contains('let')) { const { id } = bkItem(e.target); S.hidden[id] = !S.hidden[id]; buildBasket(); draw(); }
+  });
+  $('tfall').innerHTML = [['lvl', 'level'], ['d1', 'Δ prev'], ['p1', '% prev'], ['pD', '% d/d'], ['pM', '% m/m'], ['pQ', '% q/q'], ['pY', '% y/y'], ['dY', 'Δ y/y']].map(([v, l]) => `<button class="btn" data-v="${v}" title="${TFLBL[v]}">${l}</button>`).join('');
+  $('maall').innerHTML = [[0, 'no MA'], [3, 'MA3'], [6, 'MA6'], [12, 'MA12']].map(([v, l]) => `<button class="btn" data-m="${v}">${l}</button>`).join('');
+  $('tfall').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.series.concat(S.formulas).forEach((x) => { x.tf = b.dataset.v; }); buildBasket(); draw(); writeHash(); };
+  $('maall').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.series.concat(S.formulas).forEach((x) => { x.ma = +b.dataset.m; }); buildBasket(); draw(); writeHash(); };
+  let FXN = 1;
+  $('fxtpl').onchange = (e) => { if (e.target.value) { $('fxexpr').value = e.target.value; $('fxexpr').focus(); } e.target.value = ''; };
+  $('fxadd').onclick = addFormula;
+  $('fxexpr').addEventListener('keydown', (e) => { if (e.key === 'Enter') addFormula(); });
+  function addFormula() {
+    const expr = $('fxexpr').value.trim(); if (!expr) return;
+    try { parse(expr); } catch (err) { status('fxerr', '✕ ' + err.message, true); return; }
+    const missing = [...new Set((expr.match(/\b[A-Z]\b/g) || []))].filter((L) => !S.series.some((s) => s.letter === L));
+    if (missing.length) { status('fxerr', '✕ no series ' + missing.join(', ') + ' in the list', true); return; }
+    status('fxerr', '');
+    while (S.formulas.some((f) => f.id === 'F' + FXN)) FXN++;
+    S.formulas.push({ id: 'F' + FXN, name: $('fxname').value.trim() || ('F' + FXN), expr, color: nextColor(), tf: 'lvl', ma: 0, type: 'line', axis: 'L' }); FXN++;
+    $('fxexpr').value = ''; $('fxname').value = '';
+    buildBasket(); draw(); writeHash();
+  }
+
+  // ======================================================================= expression engine
+  function tokenize(s) {
+    const out = []; let i = 0;
+    while (i < s.length) {
+      const c = s[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (/[0-9.]/.test(c)) { let j = i; while (j < s.length && /[0-9.eE]/.test(s[j])) j++; out.push({ t: 'n', v: parseFloat(s.slice(i, j).replace(',', '.')) }); i = j; continue; }
+      if (/[A-Za-z_]/.test(c)) { let j = i; while (j < s.length && /[A-Za-z0-9_]/.test(s[j])) j++; const w = s.slice(i, j); out.push(/^[A-Z]$/.test(w) ? { t: 's', v: w } : { t: 'f', v: w.toLowerCase() }); i = j; continue; }
+      if ('+-*/^(),'.includes(c)) { out.push({ t: c }); i++; continue; }
+      if (c === '−') { out.push({ t: '-' }); i++; continue; }
+      throw new Error('unexpected “' + c + '”');
+    }
+    return out;
+  }
+  function parse(src) {
+    const tk = tokenize(src); let p = 0;
+    const peek = () => tk[p], eat = (t) => { if (!tk[p] || tk[p].t !== t) throw new Error('expected “' + t + '”'); return tk[p++]; };
+    function expr() { let a = term(); while (peek() && (peek().t === '+' || peek().t === '-')) { const o = tk[p++].t; a = { o, a, b: term() }; } return a; }
+    function term() { let a = pow(); while (peek() && (peek().t === '*' || peek().t === '/')) { const o = tk[p++].t; a = { o, a, b: pow() }; } return a; }
+    function pow() { const a = un(); if (peek() && peek().t === '^') { p++; return { o: '^', a, b: pow() }; } return a; }
+    function un() { if (peek() && peek().t === '-') { p++; return { o: 'neg', a: un() }; } if (peek() && peek().t === '+') { p++; return un(); } return prim(); }
+    function prim() {
+      const t = tk[p++]; if (!t) throw new Error('formula ends too early');
+      if (t.t === 'n') return { n: t.v };
+      if (t.t === 's') return { s: t.v };
+      if (t.t === '(') { const e = expr(); eat(')'); return e; }
+      if (t.t === 'f') { if (!FN[t.v]) throw new Error('unknown function ' + t.v + '()'); eat('('); const args = [expr()]; while (peek() && peek().t === ',') { p++; args.push(expr()); } eat(')'); if (FN[t.v].n !== args.length && !(FN[t.v].opt && args.length === 1)) throw new Error(t.v + '() takes ' + FN[t.v].n + ' argument(s)'); return { f: t.v, args }; }
+      throw new Error('unexpected “' + t.t + '”');
+    }
+    const e = expr(); if (p < tk.length) throw new Error('unexpected “' + (tk[p].v || tk[p].t) + '”'); return e;
+  }
+  const map2 = (a, b, f) => { const n = Array.isArray(a) ? a.length : b.length; const o = new Array(n); for (let i = 0; i < n; i++) { const x = Array.isArray(a) ? a[i] : a, y = Array.isArray(b) ? b[i] : b; o[i] = isN(x) && isN(y) ? f(x, y) : null; } return o; };
+  const lagN = (a, k) => a.map((_, i) => i - k >= 0 ? a[i - k] : null);
+  function agoIdx(T, months, days) { // index of the observation ~months/days earlier for each point
+    return T.map((t, i) => { const want = days ? t - days * 864e5 : addMonths(t, -months); const j = bsearch(T, want + 864e5 * 0.5); if (j < 0 || j >= i) return -1; const tol = days ? Math.max(3, days * 0.5) * 864e5 : Math.max(12, months * 9) * 864e5; return want - T[j] <= tol ? j : -1; });
+  }
+  const ratio = (a, T, m, d) => { const ix = agoIdx(T, m, d); return a.map((x, i) => ix[i] >= 0 && isN(x) && isN(a[ix[i]]) && a[ix[i]] !== 0 ? (x / a[ix[i]] - 1) * 100 * Math.sign(a[ix[i]]) : null); };
+  const diffAgo = (a, T, m, d) => { const ix = agoIdx(T, m, d); return a.map((x, i) => ix[i] >= 0 && isN(x) && isN(a[ix[i]]) ? x - a[ix[i]] : null); };
+  const roll = (a, k, f) => a.map((_, i) => { if (i < k - 1) return null; const w = a.slice(i - k + 1, i + 1); return w.every(isN) ? f(w) : null; });
+  function ytdStart(T, i) { return new Date(T[i]).getUTCFullYear(); }
+  const FN = {
+    d: { n: 1, f: (c, a) => map2(a, lagN(a, 1), (x, y) => x - y) },
+    pct: { n: 1, f: (c, a) => map2(a, lagN(a, 1), (x, y) => y !== 0 ? (x / y - 1) * 100 * Math.sign(y) : null) },
+    yoy: { n: 1, f: (c, a) => ratio(a, c.T, 12) },
+    dy: { n: 1, f: (c, a) => diffAgo(a, c.T, 12) },
+    mom: { n: 1, f: (c, a) => ratio(a, c.T, 1) },
+    qoq: { n: 1, f: (c, a) => ratio(a, c.T, 3) },
+    lag: { n: 2, f: (c, a, k) => lagN(a, Math.round(k)) },
+    ma: { n: 2, f: (c, a, k) => roll(a, Math.round(k), (w) => d3.mean(w)) },
+    sum: { n: 2, f: (c, a, k) => roll(a, Math.round(k), (w) => d3.sum(w)) },
+    cum: { n: 1, f: (c, a) => { let s = 0; return a.map((x) => isN(x) ? (s += x) : null); } },
+    idx: { n: 1, f: (c, a) => { const b = a.find(isN); return a.map((x) => isN(x) && b ? x / b * 100 : null); } },
+    log: { n: 1, f: (c, a) => a.map((x) => isN(x) && x > 0 ? Math.log(x) : null) },
+    abs: { n: 1, f: (c, a) => a.map((x) => isN(x) ? Math.abs(x) : null) },
+    min: { n: 2, f: (c, a, b) => map2(a, b, Math.min) },
+    max: { n: 2, f: (c, a, b) => map2(a, b, Math.max) },
+    avg: { n: 1, f: (c, a) => { const ix = agoIdx(c.T, 12); return a.map((x, i) => ix[i] >= 0 && isN(x) && isN(a[ix[i]]) ? (x + a[ix[i]]) / 2 : null); } },
+    q: { n: 1, f: (c, a) => a.map((x, i) => { if (!isN(x)) return null; if (i === 0) return null; const y = ytdStart(c.T, i); return ytdStart(c.T, i - 1) !== y ? x : isN(a[i - 1]) ? x - a[i - 1] : null; }) },
+    ann: { n: 1, f: (c, a) => { const ix = agoIdx(c.T, 12); return a.map((x, i) => { if (!isN(x) || ix[i] < 0) return null; const y = new Date(c.T[i]).getUTCFullYear(); const dec = c.T.map((t, j) => j).filter((j) => new Date(c.T[j]).getUTCFullYear() === y - 1).pop(); return dec != null && isN(a[dec]) && isN(a[ix[i]]) ? x + a[dec] - a[ix[i]] : null; }); } },
+  };
+  function evalAst(n, ctx) {
+    if ('n' in n) return n.n;
+    if ('s' in n) { const v = ctx.vars[n.s]; if (!v) throw new Error('no series ' + n.s); return v; }
+    if (n.f) { const args = n.args.map((a) => evalAst(a, ctx)); const arr = args.map((a) => Array.isArray(a) ? a : (n.args.length === 1 ? ctx.T.map(() => a) : a)); return FN[n.f].f(ctx, ...arr); }
+    const a = evalAst(n.a, ctx);
+    if (n.o === 'neg') return Array.isArray(a) ? a.map((x) => isN(x) ? -x : null) : -a;
+    const b = evalAst(n.b, ctx);
+    const op = { '+': (x, y) => x + y, '-': (x, y) => x - y, '*': (x, y) => x * y, '/': (x, y) => y !== 0 ? x / y : null, '^': (x, y) => Math.pow(x, y) }[n.o];
+    if (!Array.isArray(a) && !Array.isArray(b)) return op(a, b);
+    return map2(a, b, op);
+  }
+
+  // ======================================================================= data pipeline
+  function convert(T, V, f, agg) { // to frequency f by aggregation
+    if (f === 'N') return { T, V };
+    const m = new Map();
+    T.forEach((t, i) => { if (!isN(V[i])) return; const k = pkey(t, f); if (!m.has(k)) m.set(k, []); m.get(k).push(V[i]); });
+    const keys = [...m.keys()].sort((a, b) => a - b);
+    return { T: keys, V: keys.map((k) => { const a = m.get(k); return agg === 'sum' ? d3.sum(a) : agg === 'last' ? a[a.length - 1] : agg === 'first' ? a[0] : d3.mean(a); }) };
+  }
+  function transform(T, V, tf, firstV) {
+    switch (tf) {
+      case 'd1': return map2(V, lagN(V, 1), (x, y) => x - y);
+      case 'p1': return map2(V, lagN(V, 1), (x, y) => y !== 0 ? (x / y - 1) * 100 * Math.sign(y) : null);
+      case 'pD': return ratio(V, T, 0, 1);
+      case 'pW': return ratio(V, T, 0, 7);
+      case 'pM': return ratio(V, T, 1);
+      case 'pQ': return ratio(V, T, 3);
+      case 'pY': return ratio(V, T, 12);
+      case 'dM': return diffAgo(V, T, 1);
+      case 'dQ': return diffAgo(V, T, 3);
+      case 'dY': return diffAgo(V, T, 12);
+      case 'aQ': return ratio(V, T, 3).map((x) => isN(x) ? (Math.pow(1 + x / 100, 4) - 1) * 100 : null);
+      case 'cum': { let s = 0; return V.map((x) => isN(x) ? (s += x) : null); }
+      case 'sh': return firstV ? V.map((x, i) => { const b = firstV(T[i]); return isN(x) && isN(b) && b !== 0 ? x / b * 100 : null; }) : V;
+      default: return V;
+    }
+  }
+  function getRaw(s) { const tb = BYID[s.tid]; if (!tb) return Promise.resolve(null); return loadTable(tb).then((f) => f.list.find((x) => x.sid === s.sid) || null); }
+  async function compute() {
+    const raws = await Promise.all(S.series.map(getRaw));
+    const out = []; const lvl = {};
+    S.series.forEach((s, i) => { const r = raws[i]; if (!r) return; const c = convert(r.T, r.V, S.freq, S.agg); lvl[s.letter] = { T: c.T, V: c.V, f: S.freq === 'N' ? s.f : S.freq }; });
+    const first = S.series.find((s) => lvl[s.letter]);
+    const firstAt = first ? (t) => { const L = lvl[first.letter]; const j = bsearch(L.T, t); return j >= 0 && L.T[j] === t ? L.V[j] : null; } : null;
+    S.series.forEach((s) => { const L = lvl[s.letter]; if (!L) return; let V = transform(L.T, L.V, s.tf, firstAt); if (s.ma > 1) V = roll(V, s.ma, (w) => d3.mean(w)); out.push({ id: 'ser:' + s.letter, key: s.letter, name: s.letter + ' · ' + s.name + (s.tf !== 'lvl' ? ' · ' + TFLBL[s.tf] : '') + (s.ma > 1 ? ' · MA' + s.ma : ''), color: s.color, type: s.type, axis: s.axis, T: L.T, V, f: L.f }); });
+    S.formulas.forEach((fx) => {
+      try {
+        const ast = parse(fx.expr); const letters = [...new Set((fx.expr.match(/\b[A-Z]\b/g) || []))];
+        const used = letters.map((l) => lvl[l]).filter(Boolean); if (used.length !== letters.length) throw new Error('missing series');
+        const coarse = used.reduce((m, u) => FRANK[u.f] > FRANK[m] ? u.f : m, used.length ? used[0].f : 'M');
+        const mixed = used.some((u) => u.f !== coarse);
+        const vars0 = {}; letters.forEach((l) => { const u = lvl[l]; vars0[l] = mixed ? convert(u.T, u.V, coarse === 'D' ? 'N' : coarse, 'avg') : { T: u.T, V: u.V }; });
+        const T = [...new Set([].concat(...Object.values(vars0).map((u) => u.T)))].sort((a, b) => a - b);
+        const vars = {}; Object.entries(vars0).forEach(([l, u]) => { const m = new Map(u.T.map((t, i) => [t, u.V[i]])); vars[l] = T.map((t) => m.has(t) ? m.get(t) : null); });
+        let V = evalAst(ast, { T, vars }); if (!Array.isArray(V)) V = T.map(() => V);
+        V = transform(T, V, fx.tf, null); if (fx.ma > 1) V = roll(V, fx.ma, (w) => d3.mean(w));
+        out.push({ id: 'fx:' + fx.id, key: fx.id, name: (fx.name || fx.id) + ' = ' + fx.expr + (fx.tf !== 'lvl' ? ' · ' + TFLBL[fx.tf] : '') + (fx.ma > 1 ? ' · MA' + fx.ma : ''), color: fx.color, type: fx.type, axis: fx.axis, T, V, f: coarse, note: mixed ? 'converted to ' + FQ[coarse] : '' });
+      } catch (e) { out.push({ id: 'fx:' + fx.id, key: fx.id, name: fx.name + ' — error: ' + e.message, color: fx.color, type: 'line', axis: 'L', T: [], V: [], f: 'M', err: e.message }); }
+    });
+    return out;
+  }
+
+  // ======================================================================= chart
+  const RNG = [['1Y', 12], ['3Y', 36], ['5Y', 60], ['10Y', 120], ['20Y', 240], ['MAX', 0]];
+  $('rng').innerHTML = RNG.map(([l]) => `<button class="btn" data-r="${l}">${l}</button>`).join('');
+  $('rng').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.range = b.dataset.r; S.d0 = S.d1 = ''; S.zoom = null; $('d0').value = $('d1').value = ''; syncCtl(); draw(); writeHash(); };
+  $('d0').onchange = (e) => { S.d0 = e.target.value; S.range = ''; S.zoom = null; syncCtl(); draw(); writeHash(); };
+  $('d1').onchange = (e) => { S.d1 = e.target.value; S.range = ''; S.zoom = null; syncCtl(); draw(); writeHash(); };
+  $('freq').onchange = (e) => { S.freq = e.target.value; draw(); writeHash(); };
+  $('agg').onchange = (e) => { S.agg = e.target.value; draw(); writeHash(); };
+  const CT = [['mixed', 'per series'], ['line', 'lines'], ['bar', 'bars'], ['area', 'area'], ['dots', 'dots']];
+  function buildCtype() { $('ctype').innerHTML = CT.map(([v, l]) => `<button class="btn" data-c="${v}" aria-pressed="${S.ctype === v}">${l}</button>`).join(''); }
+  $('ctype').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.ctype = b.dataset.c; if (S.ctype !== 'mixed') S.series.concat(S.formulas).forEach((s) => { s.type = S.ctype; }); buildCtype(); buildBasket(); draw(); writeHash(); };
+  ['rebase', 'logy', 'zero', 'stack'].forEach((k) => { $(k).onclick = () => { S[k] = !S[k]; syncCtl(); draw(); writeHash(); }; });
+  function syncCtl() {
+    [...$('rng').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.r === S.range));
+    ['rebase', 'logy', 'zero', 'stack'].forEach((k) => $(k).setAttribute('aria-pressed', S[k]));
+    $('freq').value = S.freq; $('agg').value = S.agg; $('d0').value = S.d0; $('d1').value = S.d1; buildCtype(); buildTview();
+  }
+  let LAST = []; let DRAWN = null;
+  let drawSeq = 0;
+  async function draw() {
+    const seq = ++drawSeq;
+    if (!S.series.length && !S.formulas.length) { $('chart').innerHTML = '<div class="empty">Choose data on the left: <b>source</b> › <b>section</b> › <b>subsection</b> › <b>table</b> › click a <b>series</b>.<br>Add several to compare them, change each one’s transform (Δ, %, y/y, moving average) and type (line, bars, area),<br>and write formulas such as <span class="kbd">A/B*100</span> or <span class="kbd">yoy(A)-yoy(B)</span>.</div>'; $('legend').innerHTML = ''; $('numbers').innerHTML = ''; $('chart-sub').textContent = ''; return; }
+    status('cstatus', 'loading …');
+    let all;
+    try { all = await compute(); } catch (e) { status('cstatus', e.message, true); return; }
+    if (seq !== drawSeq) return;
+    status('cstatus', '');
+    LAST = all;
+    const vis = all.filter((s) => !S.hidden[s.id] && s.T.length);
+    // range
+    const tmax = d3.max(all, (s) => s.T.length ? s.T[s.T.length - 1] : null) || Date.now();
+    let t0 = -Infinity, t1 = Infinity;
+    const rm = RNG.find((r) => r[0] === S.range);
+    if (S.zoom) { [t0, t1] = S.zoom; } else {
+      if (rm && rm[1]) t0 = addMonths(tmax, -rm[1]);
+      if (S.d0) t0 = parseDate(S.d0); if (S.d1) t1 = parseDate(S.d1);
+    }
+    const ser = vis.map((s) => { const pts = []; s.T.forEach((t, i) => { if (t >= t0 && t <= t1 && isN(s.V[i])) pts.push([t, s.V[i]]); }); return Object.assign({}, s, { pts }); }).filter((s) => s.pts.length);
+    if (S.rebase) ser.forEach((s) => { const b = s.pts[0][1]; s.pts = s.pts.map(([t, v]) => [t, b ? v / b * 100 : null]).filter((p) => isN(p[1])); });
+    DRAWN = { ser, t0, t1 };
+    drawLegend(all);
+    drawChart(ser);
+    drawNumbers(all, ser);
+    $('chart-sub').textContent = ser.length ? `${ser.length} series · ${dlabel(d3.min(ser, (s) => s.pts[0][0]), 'M')} → ${dlabel(d3.max(ser, (s) => s.pts[s.pts.length - 1][0]), 'M')}` : '';
+  }
+  function drawLegend(all) {
+    $('legend').innerHTML = all.map((s) => `<span data-id="${esc(s.id)}" class="${S.hidden[s.id] ? 'off' : ''}" title="${esc(s.note || s.err || '')}"><i style="background:${s.color}"></i>${esc(s.name)}${s.note ? ' <em class="muted">(' + esc(s.note) + ')</em>' : ''}${s.err ? ' <em class="dn">⚠</em>' : ''}</span>`).join('');
+  }
+  $('legend').onclick = (e) => { const sp = e.target.closest('span[data-id]'); if (!sp) return; S.hidden[sp.dataset.id] = !S.hidden[sp.dataset.id]; buildBasket(); draw(); };
+
+  function drawChart(ser) {
+    const el = $('chart'); el.innerHTML = '';
+    if (!ser.length) { el.innerHTML = '<div class="empty">No data in this range for the visible series.</div>'; return; }
+    const W = Math.max(320, el.clientWidth), H = 430, hasR = ser.some((s) => s.axis === 'R');
+    const m = { t: 10, r: hasR ? 62 : 16, b: 26, l: 62 };
+    const allT = ser.flatMap((s) => s.pts.map((p) => p[0]));
+    const x = d3.scaleUtc().domain(d3.extent(allT)).range([m.l, W - m.r]);
+    const barSer = ser.filter((s) => s.type === 'bar');
+    const stacked = S.stack && barSer.length > 1;
+    // stacking by date
+    const stackTop = new Map(), stackBot = new Map();
+    if (stacked) barSer.forEach((s) => s.pts.forEach((p) => { if (s.axis !== 'L') return; const t = p[0]; const v = p[1]; if (v >= 0) { const b = stackTop.get(t) || 0; p.y0 = b; p.y1 = b + v; stackTop.set(t, b + v); } else { const b = stackBot.get(t) || 0; p.y0 = b; p.y1 = b + v; stackBot.set(t, b + v); } }));
+    function yScale(side) {
+      const ss = ser.filter((s) => s.axis === side); if (!ss.length) return null;
+      let vals = ss.flatMap((s) => s.pts.map((p) => p[1]));
+      if (stacked && side === 'L') vals = vals.concat([...stackTop.values(), ...stackBot.values()]);
+      if (ss.some((s) => s.type === 'bar' || s.type === 'area') || (S.zero && side === 'L')) vals.push(0);
+      let [lo, hi] = d3.extent(vals); if (lo === hi) { lo -= 1; hi += 1; }
+      if (S.logy && side === 'L' && lo > 0) return d3.scaleLog().domain([lo, hi]).range([H - m.b, m.t]).nice();
+      return d3.scaleLinear().domain([lo, hi]).range([H - m.b, m.t]).nice();
+    }
+    const yL = yScale('L') || yScale('R'), yR = yScale('R');
+    const Y = (s) => s.axis === 'R' && yR ? yR : yL;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('xmlns', 'http://www.w3.org/2000/svg').style('background', '#000');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yL).ticks(6).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(3, Math.floor(W / 110))).tickSizeOuter(0));
+    const tf = (v) => short(v);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(yL).ticks(6, S.logy ? '~s' : undefined).tickFormat(S.logy ? d3.format('~s') : tf).tickSizeOuter(0));
+    if (yR) svg.append('g').attr('class', 'axis').attr('transform', `translate(${W - m.r},0)`).call(d3.axisRight(yR).ticks(6).tickFormat(tf).tickSizeOuter(0));
+    if (yL.domain()[0] < 0 && yL.domain()[1] > 0) svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', yL(0)).attr('y2', yL(0)).style('stroke', '#555');
+    const clip = 'c' + Math.random().toString(36).slice(2);
+    svg.append('clipPath').attr('id', clip).append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b);
+    const g = svg.append('g').attr('clip-path', `url(#${clip})`);
+    // bar width from the densest bar series
+    const uniqT = [...new Set(barSer.flatMap((s) => s.pts.map((p) => p[0])))].sort((a, b) => a - b);
+    let step = Infinity; for (let i = 1; i < uniqT.length; i++) step = Math.min(step, x(uniqT[i]) - x(uniqT[i - 1]));
+    if (!isFinite(step)) step = (W - m.l - m.r) / 12;
+    const bw = Math.max(1, step * 0.8), nb = stacked ? 1 : Math.max(1, barSer.length);
+    ser.forEach((s) => {
+      const y = Y(s);
+      if (s.type === 'bar') {
+        const bi = barSer.indexOf(s), w = bw / nb;
+        g.append('g').selectAll('rect').data(s.pts).join('rect')
+          .attr('x', (p) => x(p[0]) - bw / 2 + (stacked ? 0 : bi * w)).attr('width', Math.max(0.8, w - (nb > 1 ? 0.5 : 0)))
+          .attr('y', (p) => stacked && s.axis === 'L' ? y(Math.max(p.y0, p.y1)) : y(Math.max(0, p[1]))).attr('height', (p) => stacked && s.axis === 'L' ? Math.abs(y(p.y0) - y(p.y1)) : Math.abs(y(p[1]) - y(Math.max(y.domain()[0], Math.min(0, y.domain()[1])) || 0)))
+          .style('fill', s.color).style('opacity', 0.9);
+      } else if (s.type === 'area') {
+        const base = y(Math.max(y.domain()[0], Math.min(0, y.domain()[1])));
+        g.append('path').datum(s.pts).attr('d', d3.area().defined((p) => isN(p[1])).x((p) => x(p[0])).y0(base).y1((p) => y(p[1]))).style('fill', s.color).style('opacity', 0.22);
+        g.append('path').datum(s.pts).attr('d', d3.line().defined((p) => isN(p[1])).x((p) => x(p[0])).y((p) => y(p[1]))).style('fill', 'none').style('stroke', s.color).style('stroke-width', 1.6);
+      } else if (s.type === 'dots') {
+        g.append('g').selectAll('circle').data(s.pts).join('circle').attr('cx', (p) => x(p[0])).attr('cy', (p) => y(p[1])).attr('r', s.pts.length > 400 ? 1.4 : 2.6).style('fill', s.color);
+      } else {
+        g.append('path').datum(s.pts).attr('d', d3.line().defined((p) => isN(p[1])).x((p) => x(p[0])).y((p) => y(p[1]))).style('fill', 'none').style('stroke', s.color).style('stroke-width', s.id.startsWith('fx') ? 2.2 : 1.7);
+        if (s.pts.length < 40) g.append('g').selectAll('circle').data(s.pts).join('circle').attr('cx', (p) => x(p[0])).attr('cy', (p) => y(p[1])).attr('r', 2).style('fill', s.color);
+      }
+    });
+    // last-value labels on the right edge
+    ser.forEach((s) => { const p = s.pts[s.pts.length - 1]; const y = Y(s); svg.append('text').attr('x', Math.min(x(p[0]) + 4, W - m.r - 4)).attr('text-anchor', x(p[0]) + 50 > W - m.r ? 'end' : 'start').attr('y', y(p[1]) - 4).text(short(p[1])).style('fill', s.color).style('font-size', '10px').style('paint-order', 'stroke').style('stroke', '#000').style('stroke-width', 3); });
+    // crosshair, tooltip, brush zoom
+    const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+    const vline = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', '#666').style('stroke-dasharray', '3 3').style('display', 'none');
+    const brush = d3.brushX().extent([[m.l, m.t], [W - m.r, H - m.b]]).on('end', (ev) => { if (!ev.selection) return; const [a, b] = ev.selection.map((v) => +x.invert(v)); S.zoom = [a, b]; draw(); });
+    const bg = svg.append('g').attr('class', 'brush').call(brush);
+    bg.select('.selection').style('fill', '#ffa028').style('fill-opacity', 0.12).style('stroke', 'none');
+    bg.on('dblclick', () => { S.zoom = null; draw(); });
+    bg.on('pointermove', (ev) => {
+      const [mx] = d3.pointer(ev); const t = +x.invert(mx);
+      let best = null; ser.forEach((s) => { const T = s.pts.map((p) => p[0]); let j = bsearch(T, t); if (j < 0) j = 0; if (j < T.length - 1 && Math.abs(T[j + 1] - t) < Math.abs(T[j] - t)) j++; if (best == null || Math.abs(T[j] - t) < Math.abs(best - t)) best = T[j]; });
+      if (best == null) return;
+      vline.style('display', null).attr('x1', x(best)).attr('x2', x(best));
+      const f = ser.reduce((a, s) => FRANK[s.f] > FRANK[a] ? s.f : a, 'D');
+      const rows = ser.map((s) => { const T = s.pts.map((p) => p[0]); const j = bsearch(T, best + 864e5 * 0.5); const ok = j >= 0 && Math.abs(T[j] - best) <= (FRANK[s.f] >= 3 ? 50 : FRANK[s.f] === 2 ? 20 : 3) * 864e5; return `<div class="r"><span><i style="background:${s.color}"></i>${esc(s.key)}</span><b>${ok ? fmt(s.pts[j][1]) : '—'}</b></div>`; }).join('');
+      tip.html(`<div class="d">${dlabel(best, f)}</div>${rows}`).style('display', null).style('top', '14px').style('left', (x(best) > W * 0.62 ? x(best) - 210 : x(best) + 14) + 'px');
+    }).on('pointerleave', () => { tip.style('display', 'none'); vline.style('display', 'none'); });
+  }
+
+  // ======================================================================= numbers
+  const TV = [['stats', 'summary'], ['table', 'data table']];
+  function buildTview() { $('tview').innerHTML = TV.map(([v, l]) => `<button class="btn" data-v="${v}" aria-pressed="${S.tview === v}">${l}</button>`).join(''); }
+  $('tview').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.tview = b.dataset.v; buildTview(); if (DRAWN) drawNumbers(LAST, DRAWN.ser); };
+  function drawNumbers(all, ser) {
+    const el = $('numbers');
+    if (S.tview === 'stats') {
+      const rows = all.filter((s) => s.T.length).map((s) => {
+        const pts = s.T.map((t, i) => [t, s.V[i]]).filter((p) => isN(p[1])); if (!pts.length) return '';
+        const [tl, vl] = pts[pts.length - 1], pv = pts.length > 1 ? pts[pts.length - 2][1] : null;
+        const at = (months) => { const T = pts.map((p) => p[0]); const j = bsearch(T, addMonths(tl, -months) + 864e5 * 0.5); return j >= 0 && addMonths(tl, -months) - T[j] <= Math.max(12, months * 9) * 864e5 ? pts[j][1] : null; };
+        const ya = at(12), inR = (DRAWN && DRAWN.ser.find((x) => x.id === s.id) || { pts: [] }).pts.map((p) => p[1]);
+        const ch = isN(pv) ? vl - pv : null, yy = isN(ya) && ya ? (vl / ya - 1) * 100 * Math.sign(ya) : null;
+        return `<tr><td class="nm"><i style="display:inline-block;width:8px;height:8px;background:${s.color};margin-right:6px"></i>${esc(s.name)}</td><td>${dlabel(tl, s.f)}</td><td style="color:var(--yl)">${fmt(vl)}</td><td>${fmt(pv)}</td><td class="${ch > 0 ? 'up' : ch < 0 ? 'dn' : ''}">${sgn(ch)}${fmt(ch)}</td><td class="${yy > 0 ? 'up' : yy < 0 ? 'dn' : ''}">${isN(yy) ? sgn(yy) + fmt(yy, 1) + '%' : '—'}</td><td>${fmt(d3.min(inR))}</td><td>${fmt(d3.max(inR))}</td><td>${fmt(d3.mean(inR))}</td><td>${inR.length}</td></tr>`;
+      }).join('');
+      el.innerHTML = `<div class="tw"><table class="tb stats"><thead><tr><th>Series</th><th>Latest</th><th>Value</th><th>Previous</th><th>Change</th><th>vs 1y ago</th><th>Min*</th><th>Max*</th><th>Mean*</th><th>Obs*</th></tr></thead><tbody>${rows}</tbody></table></div><p class="note">* within the chart range. “vs 1y ago” is the % change of the displayed value on a year earlier.</p>`;
+    } else {
+      const ss = ser; const T = [...new Set(ss.flatMap((s) => s.pts.map((p) => p[0])))].sort((a, b) => b - a);
+      const maps = ss.map((s) => new Map(s.pts.map((p) => [p[0], p[1]])));
+      const f = ss.reduce((a, s) => FRANK[s.f] < FRANK[a] ? s.f : a, 'A');
+      el.innerHTML = `<div class="tw"><table class="tb"><thead><tr><th>Date</th>${ss.map((s) => `<th title="${esc(s.name)}" style="color:${s.color}">${esc(s.key)}</th>`).join('')}</tr></thead><tbody>${T.slice(0, 3000).map((t, i) => `<tr><td>${dlabel(t, f)}</td>${maps.map((m) => `<td>${fmt(m.get(t))}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Values as drawn (after frequency, transform, moving average and =100). Use CSV ↓ for the full series.</p>`;
+    }
+  }
+
+  // ======================================================================= export, links, saved views
+  $('csv').onclick = () => {
+    if (!DRAWN || !DRAWN.ser.length) return;
+    const ss = DRAWN.ser; const T = [...new Set(ss.flatMap((s) => s.pts.map((p) => p[0])))].sort((a, b) => a - b); const maps = ss.map((s) => new Map(s.pts.map((p) => [p[0], p[1]])));
+    const q = (s) => '"' + String(s).replace(/"/g, '""') + '"';
+    const csv = ['date,' + ss.map((s) => q(s.name)).join(',')].concat(T.map((t) => iso(t) + ',' + maps.map((m) => isN(m.get(t)) ? m.get(t) : '').join(','))).join('\n');
+    dl(new Blob(['﻿' + csv], { type: 'text/csv' }), 'explorer.csv');
+  };
+  $('svgdl').onclick = () => { const s = $('chart').querySelector('svg'); if (!s) return; const legend = LAST.filter((x) => !S.hidden[x.id]).map((x) => x.name).join(' | '); const c = s.cloneNode(true); const t = document.createElementNS('http://www.w3.org/2000/svg', 'desc'); t.textContent = legend; c.prepend(t); dl(new Blob([new XMLSerializer().serializeToString(c)], { type: 'image/svg+xml' }), 'explorer.svg'); };
+  function dl(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  function viewState() { return { s: S.series.map((x) => [x.letter, x.tid, x.sid, x.tf, x.ma, x.type, x.axis, x.color]), f: S.formulas.map((x) => [x.id, x.name, x.expr, x.tf, x.ma, x.type, x.axis, x.color]), r: S.range, a: S.d0, b: S.d1, q: S.freq, g: S.agg, c: S.ctype, o: [S.rebase, S.logy, S.zero, S.stack].map(Number).join('') }; }
+  function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/=+$/, ''); }
+  function dec(s) { return JSON.parse(decodeURIComponent(escape(atob(s)))); }
+  let PENDING = null;
+  function writeHash() { try { const h = '#v=' + enc(viewState()); if (location.hash !== h) history.replaceState(null, '', h); } catch (e) { /* ignore */ } }
+  function readHash() { const m = location.hash.match(/v=([^&]+)/); if (!m) return; try { applyView(dec(m[1]), true); } catch (e) { /* ignore bad links */ } }
+  function applyView(v, defer) {
+    S.range = v.r != null ? v.r : '10Y'; S.d0 = v.a || ''; S.d1 = v.b || ''; S.freq = v.q || 'N'; S.agg = v.g || 'avg'; S.ctype = v.c || 'mixed';
+    const o = (v.o || '0000').split('').map((x) => x === '1'); [S.rebase, S.logy, S.zero, S.stack] = o;
+    S.formulas = (v.f || []).map(([id, name, expr, tf, ma, type, axis, color]) => ({ id, name, expr, tf, ma, type, axis, color }));
+    PENDING = v.s || []; S.series = []; S.zoom = null; S.hidden = {};
+    if (!defer) restoreSeries();
+  }
+  function restoreSeries() {
+    syncCtl();
+    if (!PENDING) { buildBasket(); draw(); return; }
+    S.series = PENDING.map(([letter, tid, sid, tf, ma, type, axis, color]) => { const tb = BYID[tid]; return tb ? { letter, tid, sid, name: '…', tname: tb.t, src: tb.s, f: tb.f, color, tf, ma, type, axis } : null; }).filter(Boolean);
+    PENDING = null;
+    Promise.all(S.series.map((s) => getRaw(s).then((r) => { if (r) s.name = r.name; }))).catch(() => {}).then(() => { buildBasket(); draw(); });
+  }
+  $('link').onclick = () => { writeHash(); const u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => status('cstatus', 'link copied'), () => prompt('Copy this link', u)); };
+  const VKEY = 'xplr.views';
+  const loadViews = () => { try { return JSON.parse(localStorage.getItem(VKEY) || '{}'); } catch (e) { return {}; } };
+  function buildViews() { const v = loadViews(); $('views').innerHTML = '<option value="">views …</option>' + Object.keys(v).sort().map((k) => `<option value="${esc(k)}">${esc(k)}</option>`).join('') + (Object.keys(v).length ? '<option value="__del">— delete a view …</option>' : ''); }
+  $('save').onclick = () => { const n = prompt('Name this view'); if (!n) return; const v = loadViews(); v[n] = viewState(); try { localStorage.setItem(VKEY, JSON.stringify(v)); status('cstatus', 'saved “' + n + '” in this browser'); } catch (e) { status('cstatus', 'this browser does not allow saving; use “link”', true); } buildViews(); };
+  $('views').onchange = (e) => { const k = e.target.value; e.target.value = ''; const v = loadViews(); if (k === '__del') { const n = prompt('Delete which view?\n' + Object.keys(v).join('\n')); if (n && v[n]) { delete v[n]; try { localStorage.setItem(VKEY, JSON.stringify(v)); } catch (err) { /* ignore */ } buildViews(); } return; } if (v[k]) { applyView(v[k]); writeHash(); } };
+  $('clear').onclick = () => { S.series = []; S.formulas = []; S.hidden = {}; S.zoom = null; afterChange(); };
+  buildViews(); syncCtl(); buildBasket(); draw();
+  let rT; window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { if (DRAWN) drawChart(DRAWN.ser); }, 150); });
+})();
+</script>
+</body>
+</html>
