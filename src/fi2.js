@@ -84,7 +84,7 @@
   dash.calc('nim_tbl', { inputs: ['nim'], title: 'nim_tbl', fn: (n) => {
     if (!n || !n.length) return [];
     const L = n[n.length - 1], back = (k) => n.length > k ? n[n.length - 1 - k] : null;
-    const defs = [['DİBS (TRY govt bonds & bills)', 'dibs', 'TRY tn', 1], ['  of which <1Y remaining', 'dibs_short', 'TRY tn', 1], ['Sovereign Eurobonds', 'ebond_sov', '$ bn', 0],
+    const defs = [['Government domestic debt securities (TRY bonds & bills)', 'dibs', 'TRY tn', 1], ['  of which <1Y remaining', 'dibs_short', 'TRY tn', 1], ['Sovereign Eurobonds', 'ebond_sov', '$ bn', 0],
       ['Corporate bonds, non-financial (TRY)', 'corp_nf', 'TRY bn', 0], ['Bank bonds & bills (TRY)', 'corp_bank', 'TRY bn', 0], ['Other financial intermediaries (TRY)', 'corp_ofi', 'TRY bn', 0],
       ['Corporate Eurobonds, non-financial', 'ebond_nf', '$ bn', 0], ['Bank Eurobonds', 'ebond_bank', '$ bn', 0]];
     return defs.map(([name, k, unit]) => { const c = (b) => b && b[k] ? R2((L[k] / b[k] - 1) * 100) : null; return { name, unit, value: L[k], c1w: c(back(1)), c1m: c(back(4)), c6m: c(n[0]), spark: n.map((r) => r[k]), date: L.date }; });
@@ -137,7 +137,7 @@
   dash.draw('wb-table', (tb) => {
     tb.replaceChildren();
     rows('wb').filter(inGroup).sort((a, b) => ((a[wbSort.k] ?? -1e9) > (b[wbSort.k] ?? -1e9) ? 1 : -1) * wbSort.dir).forEach((r) => {
-      const tr = tb.insertRow(); cell(tr, r.country, r.raw === 'Turkey' ? 'yl' : 'hi');
+      const tr = tb.insertRow(); cell(tr, r.country, r.raw === 'Turkey' ? 'yl' : 'hi'); if (r.stale) { tr.style.opacity = 0.5; tr.title = 'No live quote for this country: values are the last snapshot (' + (r.asof || '?') + ')'; }
       const ac = cell(tr, r.asof ? r.asof.slice(8, 10) + '.' + r.asof.slice(5, 7) : '—', 'mu'); ac.title = (r.src ? 'Source: ' + r.src : '') + (r.stale ? ' · older than 4 days' : ''); if (r.stale) ac.style.color = '#ffa028';
       ['y2', 'y5', 'y10', 'y30'].forEach((k) => cell(tr, r[k] == null ? '—' : N(r[k], r[k] >= 10 ? 2 : 3), 'r' + (k === 'y10' ? ' yl' : '')));
       tone(cell(tr, BP(r.chg10), 'r'), r.chg10, true);
@@ -162,12 +162,12 @@
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', '10-year government bond yields by country');
     svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSize(-(H - m.t - m.b)).tickFormat(''));
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat((v) => v + '%').tickSizeOuter(0));
-    const col = (r) => r.raw === 'Turkey' ? '#ffd23c' : r.group === 'EM' ? '#ffa028' : r.group === 'EZ' ? '#3cc8f0' : r.group === 'US' ? '#ff6b9a' : '#7fd4ff';
+    const col = (r) => r.stale ? '#4a4a4a' : r.raw === 'Turkey' ? '#ffd23c' : r.group === 'EM' ? '#ffa028' : r.group === 'EZ' ? '#3cc8f0' : r.group === 'US' ? '#ff6b9a' : '#7fd4ff';
     const g = svg.append('g').selectAll('g').data(d).join('g').attr('transform', (r, i) => `translate(0,${m.t + i * rowH})`);
     g.append('text').attr('x', m.l - 6).attr('y', rowH / 2 + 3.5).attr('text-anchor', 'end').style('fill', (r) => r.raw === 'Turkey' ? '#ffd23c' : '#cfcfcf').style('font-size', '10.5px').text((r) => r.country);
     const b = g.append('rect').attr('x', m.l).attr('y', 2).attr('height', rowH - 4).style('fill', col).style('opacity', 0.85).attr('width', anim() ? 0 : (r) => Math.max(1, x(Math.min(r.y10, cap)) - m.l));
     if (anim()) b.transition().delay((r, i) => i * 18).duration(600).ease(d3.easeCubicOut).attr('width', (r) => Math.max(1, x(Math.min(r.y10, cap)) - m.l));
-    g.append('text').attr('x', (r) => x(Math.min(r.y10, cap)) + 4).attr('y', rowH / 2 + 3.5).style('fill', '#e8e8e8').style('font-size', '10px').text((r) => N(r.y10, 2) + (r.y10 > cap ? ' ▸' : ''));
+    g.append('text').attr('x', (r) => x(Math.min(r.y10, cap)) + 4).attr('y', rowH / 2 + 3.5).style('fill', '#e8e8e8').style('font-size', '10px').text((r) => N(r.y10, 2) + (r.stale ? '*' : '') + (r.y10 > cap ? ' ▸' : ''));
   });
 
   // IYC: compare curves across countries
@@ -189,7 +189,7 @@
   dash.draw('wb-age', (el) => {
     const raw = (window.TT_RAW && window.TT_RAW.wgb) || ''; const m = /fetched:\s*(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(raw);
     const w = rows('wb'); const st = w.filter((r) => r.stale).length;
-    el.textContent = m ? 'Updated ' + m[3] + '.' + m[2] + '.' + m[1] + ' ' + m[4] + ':' + m[5] + (st ? ' · ' + st + ' of ' + w.length + ' countries have no fresh quote (date in amber) ·' : ' ·') : '';
+    el.textContent = m ? 'Updated ' + m[3] + '.' + m[2] + '.' + m[1] + ' ' + m[4] + ':' + m[5] + (st ? ' · ' + st + ' of ' + w.length + ' countries have no live source and show their last snapshot (greyed, * in WB 2) ·' : ' ·') : '';
   });
   // KPIs on the WB page
   const kv = (name, fn) => dash.draw(name, (el) => { const r = fn(); el.textContent = r && r.text != null ? r.text : '—'; if (r && 'tone' in r) tone(el, r.tone, r.inv); });
@@ -323,11 +323,11 @@
   // ---------- NIM: debt stock and issuance ----------
   dash.draw('nim-dibs', (el) => {
     const n = rows('nim'); if (!n.length) return;
-    TT.bars(el, n.filter((r) => r.dibs_chg != null).map((r) => ({ x: TT.parseD(r.date), y: r.dibs_chg })), { height: 200, label: 'Weekly change in DİBS outstanding (net issuance less redemptions), bn TRY', color: '#ffa028', yFmt: (v) => N(v, 0), tipFmt: (v) => sgn(v) + N(Math.abs(v), 1) + ' bn TRY', signColor: true });
+    TT.bars(el, n.filter((r) => r.dibs_chg != null).map((r) => ({ x: TT.parseD(r.date), y: r.dibs_chg })), { height: 200, label: 'Weekly change in government domestic debt outstanding (net issuance less redemptions), bn TRY', color: '#ffa028', yFmt: (v) => N(v, 0), tipFmt: (v) => sgn(v) + N(Math.abs(v), 1) + ' bn TRY', signColor: true });
   });
   dash.draw('nim-dibs-stock', (el) => {
     const n = rows('nim'); if (!n.length) return;
-    TT.chart(el, [{ name: 'DİBS outstanding, TRY tn', color: '#ffa028', values: n.map((r) => ({ x: TT.parseD(r.date), y: r.dibs })) }, { name: 'of which <1Y remaining', color: '#3cc8f0', values: n.map((r) => ({ x: TT.parseD(r.date), y: r.dibs_short })) }], { height: 170, yFmt: (v) => N(v, 1), tipFmt: (v) => N(v, 2) + ' tn' });
+    TT.chart(el, [{ name: 'Government domestic debt securities outstanding, TRY tn', color: '#ffa028', values: n.map((r) => ({ x: TT.parseD(r.date), y: r.dibs })) }, { name: 'of which <1Y remaining', color: '#3cc8f0', values: n.map((r) => ({ x: TT.parseD(r.date), y: r.dibs_short })) }], { height: 170, yFmt: (v) => N(v, 1), tipFmt: (v) => N(v, 2) + ' tn' });
   });
   dash.draw('nim-ibs', (el) => {
     const d = rows('ibs').filter((r) => typeof r.KB_A09 === 'number').sort((a, b) => a.tarih < b.tarih ? -1 : 1);
@@ -462,8 +462,8 @@
         const pc = s.length > 10 ? s.filter((x) => x.y <= last).length / s.length * 100 : null;
         const tr = bd.insertRow(); tr.style.cursor = 'pointer'; if (k === sel) tr.style.outline = '1px solid #ffa028'; tr.onclick = () => { sel = k; render(); };
         const c = (t, cl) => { const td = tr.insertCell(); td.textContent = t; if (cl) td.className = cl; };
-        c(k, k === sel ? 'hi' : 'cy'); c(meta[k].maturity, 'mu'); c(N(last) + '%', 'r'); c(m1 == null ? '—' : N(m1) + '%', 'r mu'); c(m3 == null ? '—' : N(m3) + '%', 'r mu');
-        c(m1 == null ? '—' : BP((last - m1) * 100), 'r'); c(m3 == null ? '—' : BP((last - m3) * 100), 'r'); c(N(lo) + '%', 'r mu'); c(N(hi) + '%', 'r mu'); c(pc == null ? '—' : N(pc, 0) + '%', 'r yl'); c((() => { const q = s[0].d.toISOString(); return q.slice(8, 10) + '.' + q.slice(5, 7) + '.' + q.slice(2, 4); })(), 'r mu');
+        c(k, k === sel ? 'hi' : 'cy'); c((() => { const d = TT.parseD(meta[k].maturity); return d ? TT.dShort(d) + ' ' + d.getUTCFullYear() : meta[k].maturity; })(), 'mu'); c(N(last) + '%', 'r'); c(m1 == null ? '—' : N(m1) + '%', 'r mu'); c(m3 == null ? '—' : N(m3) + '%', 'r mu');
+        c(m1 == null ? '—' : BP((last - m1) * 100), 'r'); c(m3 == null ? '—' : BP((last - m3) * 100), 'r'); c(N(lo) + '%', 'r mu'); c(N(hi) + '%', 'r mu'); c(pc == null ? '—' : N(pc, 0) + '%', 'r yl'); c(TT.dShort(s[0].d) + ' ' + s[0].d.getUTCFullYear(), 'r mu');
       });
       tw.replaceChildren(tb);
     }

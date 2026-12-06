@@ -102,7 +102,9 @@
     svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(3).tickFormat(yF).tickSizeOuter(0));
     const every = Math.max(1, Math.ceil(data.length / Math.max(2, Math.floor((W - m.l - m.r) / 60))));
     svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues((() => { const dom = x.domain(), n = dom.length - 1; // always label the latest bar
-      const v = dom.filter((d, i) => i % every === 0 && n - i >= Math.ceil(every * 0.6)); v.push(dom[n]); return v; })()).tickFormat((d) => xF(new Date(d))).tickSizeOuter(0));
+      const v = dom.filter((d, i) => i % every === 0 && n - i >= Math.ceil(every * 0.6)); v.push(dom[n]);
+      // weekly bars over ~6 months: two ticks can fall in the same month; keep one label per month (the latest bar always)
+      const out = []; v.forEach((d, i) => { const l = xF(new Date(d)); if (out.length && xF(new Date(out[out.length - 1])) === l) { if (i === v.length - 1) out[out.length - 1] = d; } else out.push(d); }); return out; })()).tickFormat((d) => xF(new Date(d))).tickSizeOuter(0));
     const tip = d3.select(el).append('div').attr('class', 'tt-tip').style('display', 'none');
     svg.append('g').selectAll('rect').data(data).join('rect')
       .attr('x', (d) => x(+d.x)).attr('width', x.bandwidth())

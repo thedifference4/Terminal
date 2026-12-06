@@ -512,7 +512,7 @@ window.FI = (function () {
 // ===================== WORLD BOND MARKETS (US Treasuries, global bond & credit ETFs, risk gauges) =====================
 (function () {
   const P = window.TTparse;
-  ['gq1', 'gq2', 'gq3', 'us_yh', 'etf_h', 'etf_h2'].forEach((id) => dash.loader(id, { description: '', fn: P.tsv }));
+  ['gq1', 'gq2', 'gq3', 'us_yh', 'etf_h', 'etf_h2', 'ust_par'].forEach((id) => dash.loader(id, { description: '', fn: P.tsv }));
   const R2 = (v) => v == null || isNaN(v) ? null : Math.round(v * 100) / 100;
   const hist = (h, sym) => { const r = (h || []).find((x) => x.symbol === sym); return r && Array.isArray(r.data) ? r.data.map((d) => ({ date: String(d.date).slice(0, 10), close: d.close })).sort((a, b) => a.date < b.date ? -1 : 1) : []; };
   const back = (s, n) => s.length > n ? s[s.length - 1 - n].close : null;
@@ -520,7 +520,10 @@ window.FI = (function () {
   // history of the matching Cboe index / CME futures, computed on that series itself so different quoting conventions
   // (e.g. the 13-week bill discount rate vs the 3M bond-equivalent yield) never mix inside one change.
   const UST = [['1M', 1 / 12], ['3M', 0.25, '^IRX'], ['6M', 0.5], ['1Y', 1], ['2Y', 2, '2YY=F'], ['3Y', 3], ['5Y', 5, '^FVX'], ['7Y', 7], ['10Y', 10, '^TNX'], ['20Y', 20], ['30Y', 30, '^TYX']];
-  dash.calc('ust', { inputs: ['gq1', 'gq3', 'us_yh', 'wgb'], title: 'ust', fn: (q1, q3, h, w) => {
+  dash.calc('ust', { inputs: ['gq1', 'gq3', 'us_yh', 'wgb', 'ust_par'], title: 'ust', fn: (q1, q3, h, w, par) => {
+    // tenors without a Yahoo series take their history from the US Treasury par curve (data/ust_par.txt, daily)
+    const pr = (par || []).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(String(r.date))).sort((a, b) => a.date < b.date ? -1 : 1);
+    const parAt = (t, days) => { if (!pr.length) return null; const lim = Date.parse(pr[pr.length - 1].date) - days * 864e5; for (let i = pr.length - 1; i >= 0; i--) if (Date.parse(pr[i].date) <= lim) { const v = pr[i][t]; return typeof v === 'number' ? v : null; } return null; };
     const q = (q1 || []).concat(q3 || []);
     const fm = /fetched:\s*(\d{4}-\d{2}-\d{2})/.exec((window.TT_RAW && window.TT_RAW.wgb) || ''); const ref = fm ? Date.parse(fm[1] + 'T00:00:00Z') : Date.now();
     const fresh = (r) => r && /^\d{4}-\d{2}-\d{2}$/.test(String(r.date)) && ref - Date.parse(r.date + 'T00:00:00Z') <= 4 * 864e5;
@@ -530,11 +533,12 @@ window.FI = (function () {
       const yc = c && typeof c.yield === 'number' ? c.yield : null; const yy = yq && typeof yq.current_price === 'number' ? yq.current_price : null;
       const y = yc != null ? yc : yy; if (y == null) return null;
       const s = sym ? hist(h, sym) : []; const base = yy != null ? yy : y;
-      const d = (n) => { const v = back(s, n); return v == null ? null : Math.round((base - v) * 100); };
+      const usePar = !s.length && pr.length && typeof pr[pr.length - 1][tenor] === 'number'; const pbase = usePar ? pr[pr.length - 1][tenor] : null;
+      const d = (n) => { if (usePar) { const v = parAt(tenor, n * 7); return v == null ? null : Math.round((pbase - v) * 100); } const v = back(s, n); return v == null ? null : Math.round((base - v) * 100); };
       const d1 = c && typeof c.prev === 'number' && Math.abs(c.yield - c.prev) < 1 ? Math.round((c.yield - c.prev) * 100) : null;
-      return { sym, tenor, yrs, yield: y, date: c ? c.date : null, chg_1d: d1, chg_1w: d(1), chg_1m: d(4), chg_3m: d(13), chg_6m: s.length ? Math.round((base - s[0].close) * 100) : null,
-        lo: yq ? yq.week_52_low : null, hi: yq ? yq.week_52_high : null, spark: s.length ? s.map((p) => p.close).concat([base]) : [],
-        src: (yc != null ? 'CNBC benchmark' : sym === '2YY=F' ? 'CME 2Y yield futures' : 'Cboe index') + (sym ? ' · history: ' + sym + ' (Yahoo, weekly)' : '') };
+      return { sym, tenor, yrs, yield: y, date: c ? c.date : null, chg_1d: d1, chg_1w: d(1), chg_1m: d(4), chg_3m: d(13), chg_6m: s.length ? Math.round((base - s[0].close) * 100) : usePar && parAt(tenor, 182) != null ? Math.round((pbase - parAt(tenor, 182)) * 100) : null,
+        lo: yq ? yq.week_52_low : usePar ? d3.min(pr.slice(-252), (r) => r[tenor]) : null, hi: yq ? yq.week_52_high : usePar ? d3.max(pr.slice(-252), (r) => r[tenor]) : null, spark: s.length ? s.map((p) => p.close).concat([base]) : usePar ? pr.filter((r, i) => i % 5 === 0 && Date.parse(r.date) >= Date.parse(pr[pr.length - 1].date) - 182 * 864e5).map((r) => r[tenor]).filter((v) => typeof v === 'number') : [],
+        src: (yc != null ? 'CNBC benchmark' : sym === '2YY=F' ? 'CME 2Y yield futures' : 'Cboe index') + (sym ? ' · history: ' + sym + ' (Yahoo, weekly)' : usePar ? ' · history: US Treasury par curve (daily)' : '') };
     }).filter(Boolean);
   } });
   dash.calc('ust_spreads', { inputs: ['ust', 'us_yh', 'fi_matrix'], title: 'ust_spreads', fn: (u, h, mx) => {
@@ -557,7 +561,7 @@ window.FI = (function () {
     ['SHY', 'UST 1-3Y', 'US Treasuries'], ['IEF', 'UST 7-10Y', 'US Treasuries'], ['TLT', 'UST 20Y+', 'US Treasuries'], ['TIP', 'US TIPS (inflation-linked)', 'US Treasuries'], ['AGG', 'US Aggregate', 'US Aggregate'],
     ['LQD', 'USD IG corporates', 'Credit'], ['HYG', 'USD high yield', 'Credit'], ['JNK', 'USD high yield (alt.)', 'Credit'],
     ['BWX', 'Intl treasuries (unhedged)', 'DM ex-US'], ['IGOV', 'Intl treasuries (DM)', 'DM ex-US'], ['BNDX', 'Intl aggregate (USD-hedged)', 'DM ex-US'],
-    ['EMB', 'EM sovereign, hard currency', 'Emerging markets'], ['VWOB', 'EM government, hard currency', 'Emerging markets'], ['EMLC', 'EM local-currency bonds', 'Emerging markets'], ['CEW', 'EM currency basket', 'Emerging markets'], ['TUR', 'MSCI Türkiye equities', 'Emerging markets']];
+    ['EMB', 'EM sovereign, hard currency', 'Emerging markets'], ['VWOB', 'EM government, hard currency', 'Emerging markets'], ['EMLC', 'EM local-currency bonds', 'Emerging markets']];  // CEW (EM FX basket) and TUR (Türkiye equities) are not bonds: they live in FX and Equities
   dash.calc('gbond_etf', { inputs: ['gq1', 'gq2', 'gq3', 'etf_h', 'etf_h2'], title: 'gbond_etf', fn: (a, b, c, h1, h2) => {
     const h = (h1 || []).concat(h2 || []);
     const q = (a || []).concat(b || [], c || []);

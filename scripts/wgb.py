@@ -128,6 +128,37 @@ def boe():
     return out
 
 
+UST_F = ROOT / 'data' / 'ust_par.txt'
+UST_COLS = {'1 Mo': '1M', '3 Mo': '3M', '6 Mo': '6M', '1 Yr': '1Y', '2 Yr': '2Y', '3 Yr': '3Y', '5 Yr': '5Y', '7 Yr': '7Y', '10 Yr': '10Y', '20 Yr': '20Y', '30 Yr': '30Y'}
+
+
+def ust_par():
+    """data/ust_par.txt: US Treasury daily par yield curve (home.treasury.gov CSV), this year and last, so every UST tenor
+    on FIXED INCOME > WB 4 has 1W/1M/3M/6M changes (Yahoo only covers 3M, 5Y, 10Y, 30Y). Kept as is if the fetch fails."""
+    out = {}
+    y = dt.date.today().year
+    for yr in (y - 1, y):
+        txt = get(f'https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{yr}/all',
+                  params={'type': 'daily_treasury_yield_curve', 'field_tdr_date_value': yr, 'page': '', '_format': 'csv'})
+        rd = csv.DictReader(io.StringIO(txt))
+        for r in rd:
+            try:
+                d = dt.datetime.strptime(r['Date'], '%m/%d/%Y').date().isoformat()
+            except (KeyError, ValueError):
+                continue
+            out[d] = {t: num(r.get(c)) for c, t in UST_COLS.items()}
+    if len(out) < 100:
+        raise RuntimeError(f'only {len(out)} days')
+    keep = sorted(out)[-300:]
+    cols = list(UST_COLS.values())
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime('%Y-%m-%d %H:%M')
+    lines = ['## metadata', 'source: US Treasury daily par yield curve (home.treasury.gov), scripts/wgb.py', f'fetched: {now} Istanbul', '## data', '```tsv', '\t'.join(['date'] + cols)]
+    for d in keep:
+        lines.append('\t'.join([d] + ['' if out[d][c] is None else f'{out[d][c]:.2f}' for c in cols]))
+    UST_F.write_text('\n'.join(lines + ['```']) + '\n', encoding='utf-8')
+    return len(keep)
+
+
 def read_old():
     old = {}
     try:
@@ -145,6 +176,10 @@ def read_old():
 
 
 def main():
+    try:
+        print('ust_par:', ust_par(), 'days')
+    except Exception as e:  # noqa: BLE001
+        print(f'ust_par failed: {str(e)[:120]}')
     old = read_old()
     snap_date = ''
     m = re.search(r'(?:snapshot|fetched): (\d{4}-\d{2}-\d{2})', F.read_text(encoding='utf-8')) if F.exists() else None
