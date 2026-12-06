@@ -80,7 +80,7 @@
   const COLS = ['#ffa028', '#3cc8f0', '#2ee66b', '#c792ea', '#ff6b6b', '#ffd23c', '#8a8a8a', '#7fd4ff'];
   dash.draw('ovdv-smile', (el2) => {
     const u = chains().und[DV.und]; if (!u) { el2.innerHTML = '<div class="tt-empty">' + emptyMsg + '</div>'; return; }
-    TT.xy(el2, u.exps.map((e, i) => ({ name: e.exp + ' (' + e.days + 'd)', color: COLS[i % COLS.length], width: 1.6, values: smile(e).map((x) => ({ x: x.K / e.F * 100, y: x.iv * 100 })) })),
+    TT.xy(el2, u.exps.filter((e) => e.days >= 5 || u.exps.length < 3).map((e, i) => ({ name: e.exp + ' (' + e.days + 'd)', color: COLS[i % COLS.length], width: 1.6, values: smile(e).map((x) => ({ x: x.K / e.F * 100, y: x.iv * 100 })) })),
       { height: 260, xFit: true, xFmt: (v) => N(v, 0) + '%', yFmt: (v) => N(v, 0) + '%', tipX: (v) => 'strike ' + N(v, 1) + '% of forward', tipY: (v) => N(v, 2) + '%' });
   });
   dash.draw('ovdv-term', (el2) => {
@@ -111,10 +111,10 @@
     if (Object.keys(out).length < 4) { freq = 'weekly'; FAC.forEach(([s]) => { const d = weeklyFallback(s); if (d) out[s] = d; }); }
     return { s: out, freq, asof: rh && rh.asof };
   }
-  const MR = { base: 'TRY', conf: 99, hz: 1, pos: [['XU100.IS', 'lin', 1e6, '', '', ''], ['USDTRY=X', 'lin', 2e6, '', '', ''], ['SPY', 'lin', 1.5e6, '', '', ''], ['GLD', 'lin', 5e5, '', '', ''], ['TLT', 'lin', -5e5, '', '', ''], ['SPY', 'opt', -10, 'put', 0.95, 60]] };
+  const MR = { base: 'TRY', conf: 99, hz: 1, pos: [['XU100.IS', 'lin', 1e6, '', '', ''], ['USDTRY=X', 'lin', 2e6, '', '', ''], ['SPY', 'lin', 1.5e6, '', '', ''], ['GLD', 'lin', 5e5, '', '', ''], ['TLT', 'lin', -5e5, '', '', ''], ['SPY', 'opt', -1, 'put', 0.95, 60]] };
   // position: [factor, kind ('lin' = value exposure in base ccy | 'opt' = option, qty in units of the underlying), amount, call/put, strike as % of spot, days]
   function marsCalc() {
-    const S = series(), syms = [...new Set(MR.pos.map((p) => p[0]))].filter((s) => S.s[s]); if (!syms.length) return null;
+    const S = series(), ccy0 = (s) => (FAC.find((f) => f[0] === s) || [])[2] || 'USD'; const syms = [...new Set(MR.pos.map((p) => p[0]).concat(MR.pos.some((p) => S.s[p[0]] && ccy0(p[0]) !== MR.base) ? ['USDTRY=X'] : []))].filter((s) => S.s[s]); if (!syms.length) return null;
     const usd = S.s['USDTRY=X'];
     const maps = syms.map((s) => new Map(S.s[s])); const dates = [...maps[0].keys()].filter((d) => maps.every((m) => m.has(d))).sort();
     if (dates.length < 15) return { err: 'Not enough overlapping history for these factors.' };
@@ -126,15 +126,16 @@
     const toBase = (v, s) => { const c = ccyOf(s); if (c === MR.base) return v; if (!fxNow) return v; return MR.base === 'TRY' ? v * fxNow : v / fxNow; };
     // P&L of each position for a vector of factor log-returns (and the FX move when the position is in the other currency)
     const pnl = (p, r) => { const s = p[0], x = r[s] || 0;
-      if (p[1] === 'lin') { const v = num(p[2], 0); return v * (Math.exp(x) - 1); }
+      const fx = ccyOf(s) === MR.base ? 0 : (MR.base === 'TRY' ? 1 : -1) * (r['USDTRY=X'] || 0); // a USD asset held in TRY (or a TRY asset in USD) also moves with USD/TRY
+      if (p[1] === 'lin') { const v = num(p[2], 0); return v * (Math.exp(x + fx) - 1); }
       const S0 = last(s), S1 = S0 * Math.exp(x), K = S0 * num(p[4], 1), Td = num(p[5], 30) / 365, vol = 0.2, call = p[3] === 'call', rr = 0.04;
-      const v0 = Q.bs(S0, K, Td, vol, rr, 0, call).pv, v1 = Q.bs(S1, K, Math.max(Td - h / 252, 1 / 3650), vol, rr, 0, call).pv; return toBase(num(p[2], 0) * 100 * (v1 - v0), s); };
+      const v0 = Q.bs(S0, K, Td, vol, rr, 0, call).pv, v1 = Q.bs(S1, K, Math.max(Td - h / 252, 1 / 3650), vol, rr, 0, call).pv; return toBase(num(p[2], 0) * 100 * (v1 * Math.exp(fx) - v0), s); };
     // the linear exposures are entered in the base currency; the FX move is included through the USD/TRY factor when held
     const scen = d3.range(T).map((i) => { const r = {}; syms.forEach((s) => { r[s] = ret[s][i] * sc; }); return MR.pos.reduce((a, p) => a + (S.s[p[0]] ? pnl(p, r) : 0), 0); });
-    const sorted = scen.slice().sort((a, b) => a - b), q = (1 - MR.conf / 100), idx = Math.max(0, Math.floor(q * sorted.length) - 1);
-    const hVaR = -sorted[idx], es = -d3.mean(sorted.slice(0, Math.max(1, Math.ceil(q * sorted.length))));
+    const sorted = scen.slice().sort((a, b) => a - b), q = (1 - MR.conf / 100), idx = Math.min(sorted.length - 1, Math.floor(q * sorted.length));
+    const hVaR = -sorted[idx], es = -d3.mean(sorted.slice(0, idx + 1)); // VaR = loss quantile, ES = mean of the losses at or beyond it
     // parametric (delta-normal): exposure vector and covariance of log-returns
-    const exp = {}; MR.pos.forEach((p) => { if (!S.s[p[0]]) return; const e = p[1] === 'lin' ? num(p[2], 0) : (() => { const S0 = last(p[0]), K = S0 * num(p[4], 1), g = Q.bs(S0, K, num(p[5], 30) / 365, 0.2, 0.04, 0, p[3] === 'call'); return toBase(num(p[2], 0) * 100 * g.delta * S0, p[0]); })(); exp[p[0]] = (exp[p[0]] || 0) + e; });
+    const exp = {}; MR.pos.forEach((p) => { if (!S.s[p[0]]) return; const e = p[1] === 'lin' ? num(p[2], 0) : (() => { const S0 = last(p[0]), K = S0 * num(p[4], 1), g = Q.bs(S0, K, num(p[5], 30) / 365, 0.2, 0.04, 0, p[3] === 'call'); return toBase(num(p[2], 0) * 100 * g.delta * S0, p[0]); })(); exp[p[0]] = (exp[p[0]] || 0) + e; if (ccyOf(p[0]) !== MR.base && S.s['USDTRY=X']) { const v = p[1] === 'lin' ? num(p[2], 0) : toBase(num(p[2], 0) * 100 * Q.bs(last(p[0]), last(p[0]) * num(p[4], 1), num(p[5], 30) / 365, 0.2, 0.04, 0, p[3] === 'call').pv, p[0]); exp['USDTRY=X'] = (exp['USDTRY=X'] || 0) + (MR.base === 'TRY' ? 1 : -1) * v; } });
     const mu = {}; syms.forEach((s) => { mu[s] = d3.mean(ret[s]); });
     const cov = (a, b) => d3.sum(ret[a].map((x, i) => (x - mu[a]) * (ret[b][i] - mu[b]))) / (T - 1);
     const C = {}; syms.forEach((a) => { C[a] = {}; syms.forEach((b) => { C[a][b] = cov(a, b) * h; }); });
