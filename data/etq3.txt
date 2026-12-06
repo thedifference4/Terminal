@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLRE, SMH, IBIT, GLD, SLV, USO, VUG, VTV, SCHD, MTUM
-timestamp: 2026-12-04T20:20:21.101943
+timestamp: 2026-12-06T20:13:41.644668
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLRE	State Street Real Estate Select	us	USD	44.255	4050848	29.55		3.3	46.455	39.725	7332570
-SMH	VanEck Semiconductor ETF	us	USD	443.07	7477053	23.92		0.25	671.83	338.06	9745819
-IBIT	iShares Bitcoin Trust ETF	us	USD	27.265	116041115			0	55.6	27.18	50691359
-GLD	SPDR Gold Shares	us	USD	346.9	10351987		2.04	0	509.7	313.96	9342338
-SLV	iShares Silver Trust	us	USD	41.7699	18806732			0	109.83	34.48	19651464
-USO	United States Oil Fund	us	USD	138.205	3005106			0	171.82	65.99	5098074
-VUG	Vanguard Morningstar Growth ETF	us	USD	80.36	5632916	27.06		0.42	93	69.6333	7154850
-VTV	Vanguard Morningstar Value ETF	us	USD	225.38	2033381	19.22	2.97	1.87	231.99	188.87	2946241
-SCHD	Schwab US Dividend Equity ETF	us	USD	35.725	19858349	19.22		2.98	36.38	27.21	24539285
-MTUM	iShares MSCI USA Momentum Facto	us	USD	67.22	2731922	24.92		0.71	86.3975	57.355	4974370
+XLRE	State Street Real Estate Select	us	USD	44.36	5252542	30.99		3.3	46.455	39.725	7300609
+SMH	VanEck Semiconductor ETF	us	USD	440.79	10907962	28.66		0.25	671.83	338.06	9764187
+IBIT	iShares Bitcoin Trust ETF	us	USD	27.55	171874565			0	55.6	26.825	52439871
+GLD	SPDR Gold Shares	us	USD	346.91	12868755		2.04	0	509.7	313.96	9404531
+SLV	iShares Silver Trust	us	USD	41.72	22890708		1.95	0	109.83	34.48	19711490
+USO	United States Oil Fund	us	USD	138.58	3256682	41.93	2.01	0	171.82	65.99	5069550
+VUG	Vanguard Morningstar Growth ETF	us	USD	80.46	7131545	27.1	0.37	0.42	93	69.6333	7154688
+VTV	Vanguard Morningstar Value ETF	us	USD	225.45	2387063	19.23	2.98	1.87	231.99	188.87	2937371
+SCHD	Schwab US Dividend Equity ETF	us	USD	35.71	23180464	19.26		2.98	36.38	27.21	24519517
+MTUM	iShares MSCI USA Momentum Facto	us	USD	67.13	3741760	24.81		0.71	86.3975	57.355	4955439
 ```
