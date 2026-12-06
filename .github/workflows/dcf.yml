@@ -40,6 +40,7 @@ jobs:
       - name: Fetch
         env:
           PYTHONUNBUFFERED: '1'
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ -z "$MODE" ]; then

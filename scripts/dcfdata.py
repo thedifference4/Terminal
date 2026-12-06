@@ -37,7 +37,9 @@ NOW = dt.datetime.now(TZ)
 MT = 'https://www.isyatirim.com.tr/_Layouts/15/IsYatirim.Website/Common/Data.aspx/MaliTablo'
 H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',
      'Referer': 'https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/sirket-karti.aspx', 'X-Requested-With': 'XMLHttpRequest'}
-SEC_UA = {'User-Agent': 'thedifference4 Terminal research (github.com/thedifference4/Terminal) terminal-dcf@users.noreply.github.com', 'Accept-Encoding': 'gzip, deflate'}
+# The SEC asks automated clients to identify themselves as "Name email"; set the SEC_USER_AGENT secret to override.
+SEC_UA = {'User-Agent': os.environ.get('SEC_USER_AGENT') or 'thedifference4-terminal terminal-dcf@users.noreply.github.com',
+          'Accept-Encoding': 'gzip, deflate', 'Host': None}
 
 
 def log(*a):
@@ -207,7 +209,9 @@ US_INST = {
 def sec_get(url):
     for a in range(3):
         try:
-            r = requests.get(url, headers=SEC_UA, timeout=60)
+            hdr = {k: v for k, v in SEC_UA.items() if v}
+            hdr['Host'] = url.split('/')[2]
+            r = requests.get(url, headers=hdr, timeout=60)
             if r.status_code == 200:
                 return r.json()
             if r.status_code == 404:
