@@ -30,3 +30,7 @@ Canlı sayfa: https://fatiheldes.github.io/tl-terminal/
 `trade.txt` sütunları adla eşleşir: adında `IHRACAT` geçen sütun ihracat, `ITHALAT` geçen ithalat sayılır (birim değer/miktar endeksleri hariç), birim otomatik ölçeklenir. TÜİK bir ayın verisini ertesi ayın sonunda yayımladığı için dosyadaki son ay genellikle iki ay öncesidir.
 
 Elle yeniden üretmek için: `python3 scripts/quotes.py nav_q`, `python3 scripts/market.py nav_h`, `python3 scripts/evds.py trade` (secret `EVDS_API_KEY` gerekir).
+
+## Aralık 2026 eklemeleri
+
+- **Economics › INFL 7–12, GDP 4–6** (`src/ecocore.js`, `scripts/ecocore.py` → `data/eco_core.txt`): mevsimsellikten arındırılmış medyan ve budanmış ortalama enflasyon, yayılım endeksi, TÜİK m.a. B/C ve 3 aylık yıllıklandırılmış eğilim, özel kapsamlı TÜFE alt grupları, Yİ-ÜFE ana sanayi grupları ve 12 aylık ortalama; tarım hariç GSYİH, nihai yurt içi talep, çekirdek hizmetler, harcama tarafı katkılar. Hesap `makro/tuik` ve `makro/data` içindeki veriden yapılır; `ecocore.yml` her Makro TUIK / Makro EVDS çalışmasından sonra ve günde bir kez çalışır.

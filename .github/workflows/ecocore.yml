@@ -1,0 +1,50 @@
+# Economics › INFL 7–12 and GDP 4–6: recomputes data/eco_core.txt from TÜİK and EVDS data already in makro/
+# (scripts/ecocore.py: s.a. median, trimmed mean, diffusion, special CPI aggregates, PPI groups, non-agricultural GDP,
+# domestic demand, contributions) and rebuilds index.html. Runs after each Makro TUIK / Makro EVDS run, plus a daily
+# fallback. No API calls, no model. Manual: Actions › Economics core indicators › Run workflow.
+name: Economics core indicators
+
+on:
+  workflow_run:
+    workflows: ['Makro TUIK (TÜİK · HMB section)', 'Makro EVDS (TCMB section)']
+    types: [completed]
+  schedule:
+    - cron: '41 9 * * *'   # 12:41 Istanbul, after TÜİK's 10:00 releases and the 11:29 TÜİK fetch
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ecocore.yml', 'scripts/ecocore.py']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ecocore
+  cancel-in-progress: false
+
+jobs:
+  ecocore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Compute
+        run: python3 scripts/ecocore.py
+      - name: Commit and push
+        run: |
+          git config user.name "ecocore-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/eco_core.txt
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "Economics core indicators $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase -X theirs origin main || { git rebase --abort; exit 1; }
+            python3 build.py
+            git add index.html
+            git diff --cached --quiet || git commit -q -m "Rebuild index.html after economics core update"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 7))
+          done
+          exit 1
