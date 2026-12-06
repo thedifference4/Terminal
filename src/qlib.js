@@ -252,5 +252,75 @@ window.Q = (function () {
     return { pv: V[0] };
   }
 
-  return { crr, heston, mc, hwTree, hwCallable, hwBermudan, DAY, Y, isN, npdf, ncdf, ninv, brent, solve, Curve, schedule, black, bachelier, sabr, lnToNormal, bs, bsIV };
+  // ---------- ISDA standard CDS model (simplified: quarterly premium, accrual on default, piecewise-flat hazard) ----------
+  // survival Q(t) from hazards [{t, h}] (piecewise constant up to each t)
+  const surv = (hz, t) => { let lg = 0, t0 = 0; for (const x of hz) { const e = Math.min(t, x.t); if (e > t0) lg -= x.h * (e - t0); t0 = x.t; if (t <= x.t) return Math.exp(lg); } const last = hz[hz.length - 1]; return Math.exp(lg - last.h * (t - t0)); };
+  function cdsLegs(curve, hz, T, R, cpn) {
+    const sch = schedule(0, T, 4); let rpv = 0, prot = 0;
+    sch.forEach((p) => { const q1 = surv(hz, p.t1), q2 = surv(hz, p.t2), df = curve.df(p.t2);
+      rpv += p.tau * df * q2 + p.tau / 2 * df * (q1 - q2);  // premium + accrual on default
+      const k = 6; for (let j = 0; j < k; j++) { const a = p.t1 + p.tau * j / k, b = p.t1 + p.tau * (j + 1) / k; prot += (1 - R) * curve.df((a + b) / 2) * (surv(hz, a) - surv(hz, b)); } });
+    return { rpv01: rpv, prot, par: prot / rpv, upfront: prot - (cpn || 0) * rpv };
+  }
+  // bootstrap hazards so each quoted par spread prices to zero; quotes [{t, s}] in decimals
+  function cdsBootstrap(curve, quotes, R) {
+    const hz = []; quotes.slice().sort((a, b) => a.t - b.t).forEach((qt) => {
+      const h = solve((x) => { const tmp = hz.concat([{ t: qt.t, h: x }]); const l = cdsLegs(curve, tmp, qt.t, R); return l.prot - qt.s * l.rpv01; }, 1e-6, 3);
+      hz.push({ t: qt.t, h: isN(h) ? h : (hz.length ? hz[hz.length - 1].h : qt.s / (1 - R)) });
+    });
+    return hz;
+  }
+  // Gaussian copula, large homogeneous pool: E[min(L, K)] for pool default probability p, recovery R, correlation rho
+  function lhpEL(p, R, rho, K) {
+    if (p <= 0) return 0; const c = ninv(Math.min(p, 1 - 1e-12)), sr = Math.sqrt(rho), s1 = Math.sqrt(1 - rho); let acc = 0, w = 0;
+    for (let i = -80; i <= 80; i++) { const z = i / 10, wt = npdf(z); const L = (1 - R) * ncdf((c - sr * z) / s1); acc += wt * Math.min(L, K); w += wt; }
+    return acc / w;
+  }
+  // tranche [A, D] with base correlations rhoA, rhoD: par spread and upfront for a running coupon, over the index hazard curve
+  function tranche(curve, hz, T, R, A, D, rhoA, rhoD, cpn) {
+    const sch = schedule(0, T, 4); let prot = 0, rpv = 0, prev = 0;
+    const EL = (t, K, rho) => K <= 0 ? 0 : lhpEL(1 - surv(hz, t), R, rho, K);
+    sch.forEach((p) => { const el = (EL(p.t2, D, rhoD) - EL(p.t2, A, rhoA)) / (D - A); const df = curve.df(p.t2); prot += (el - prev) * df; rpv += p.tau * df * (1 - (el + prev) / 2); prev = el; });
+    return { par: prot / rpv, upfront: prot - cpn * rpv, rpv01: rpv, el: prev };
+  }
+
+  // ---------- convertible bond: Tsiveriotis-Fernandes binomial tree (equity part at r, cash part at r + credit spread) ----------
+  // o: { S, vol, r, q, cs, T, face, cpn (annual), freq, cr (conversion ratio), callPx, callFrom, trigger (soft call, x conv. price), putPx, putAt, dil }
+  function convertible(o, n = 300) {
+    const dt = o.T / n, u = Math.exp(o.vol * Math.sqrt(dt)), d = 1 / u, p = (Math.exp((o.r - o.q) * dt) - d) / (u - d);
+    if (!(p > 0 && p < 1)) return null;
+    const cr = o.cr * (1 - (o.dil || 0)), cpnAt = new Map(); schedule(0, o.T, o.freq || 2).forEach((x) => { const k = Math.round(x.t2 / dt); cpnAt.set(k, (cpnAt.get(k) || 0) + o.face * o.cpn * x.tau); });
+    let V = new Float64Array(n + 1), B = new Float64Array(n + 1);  // total value, cash-only part
+    for (let j = 0; j <= n; j++) { const S = o.S * Math.pow(u, 2 * j - n), conv = cr * S, red = o.face + (cpnAt.get(n) || 0); if (conv > red) { V[j] = conv; B[j] = 0; } else { V[j] = red; B[j] = red; } }
+    for (let i = n - 1; i >= 0; i--) {
+      const t = i * dt, c = i > 0 ? (cpnAt.get(i) || 0) : 0;
+      for (let j = 0; j <= i; j++) {
+        const S = o.S * Math.pow(u, 2 * j - i), cb = Math.exp(-(o.r + o.cs) * dt) * (p * B[j + 1] + (1 - p) * B[j]), eq = Math.exp(-o.r * dt) * (p * (V[j + 1] - B[j + 1]) + (1 - p) * (V[j] - B[j]));
+        let v = cb + eq + c, b = cb + c; const conv = cr * S;
+        if (o.putPx && t >= (o.putAt || 0) - 1e-9 && i > 0 && v < o.putPx) { v = o.putPx; b = o.putPx; }
+        const callable = o.callPx && t >= (o.callFrom || 0) - 1e-9 && i > 0 && (!o.trigger || conv >= o.trigger * o.face);
+        if (callable && v > Math.max(o.callPx, conv)) { v = Math.max(o.callPx, conv); b = conv >= o.callPx ? 0 : o.callPx; }
+        if (conv > v) { v = conv; b = 0; }
+        V[j] = v; B[j] = b;
+      }
+    }
+    return { pv: V[0], cash: B[0] };
+  }
+
+  // ---------- mortgage / ABS pool cash flows (YT / VAC) ----------
+  // o: { bal, wac, net, wam (months), cpr | psa, cdr, sev, lag }
+  function poolFlows(o) {
+    const out = []; let bal = o.bal; const r = o.wac / 12; let wal = 0, tot = 0, dfl = [];
+    for (let m = 1; m <= o.wam && bal > 1e-6; m++) {
+      const rem = o.wam - m + 1, sched = r > 0 ? bal * r / (1 - Math.pow(1 + r, -rem)) : bal / rem, int = bal * r, prin = Math.min(bal, sched - int);
+      const cpr = o.psa != null ? Math.min(0.06 * m / 30, 0.06) * o.psa / 100 : o.cpr, smm = 1 - Math.pow(1 - cpr, 1 / 12), mdr = 1 - Math.pow(1 - (o.cdr || 0), 1 / 12);
+      const def = (bal - prin) * mdr, pre = (bal - prin - def) * smm, loss = def * (o.sev || 0), rec = def - loss;
+      const netInt = bal * o.net / 12, pr = prin + pre + rec;
+      out.push({ m, bal, sched: prin, prepay: pre, def, loss, rec, int: netInt, cf: netInt + pr, cpr });
+      wal += m / 12 * pr; tot += pr; bal = bal - prin - pre - def;
+    }
+    return { flows: out, wal: tot > 0 ? wal / tot : null };
+  }
+
+  return { surv, cdsLegs, cdsBootstrap, lhpEL, tranche, convertible, poolFlows, crr, heston, mc, hwTree, hwCallable, hwBermudan, DAY, Y, isN, npdf, ncdf, ninv, brent, solve, Curve, schedule, black, bachelier, sabr, lnToNormal, bs, bsIV };
 })();
