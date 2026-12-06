@@ -270,9 +270,10 @@ window.FI = (function () {
     const items = [
       ['Dirty price', N(k.price, 3)], ['Yield (compounded)', PCT(y * 100)], ['Yield (simple, s.a.)', PCT((r.type === 'Bill' ? (Math.pow(1 + y, r.years) - 1) / r.years : 2 * (Math.sqrt(1 + y) - 1)) * 100)],
       ['Macaulay duration', N(k.mac, 3) + ' yrs'], ['Modified duration', N(k.mod, 3)], ['Convexity', N(k.conv, 3)], ['DV01 per 1mn TRY', 'TRY ' + N(k.dv01 * 1e4, 0)],
-      ['Spread to fitted curve', fitAt == null ? '—' : BP(Math.round((y * 100 - fitAt) * 100)) + ' bp'],
+      ['Rich/cheap vs fitted curve', fitAt == null ? '—' : BP(Math.round((y * 100 - fitAt) * 100)) + ' bp'],
       ['Spread to TLREF (comp.)', oz.tlref == null ? '—' : BP(Math.round((y * 100 - comp(oz.tlref)) * 100)) + ' bp'],
       ['Spread to CBRT AWFC (comp.)', oz.aofm == null ? '—' : BP(Math.round((y * 100 - comp(oz.aofm)) * 100)) + ' bp'],
+      ...(window.PRC ? window.PRC.yasSpreads(fl, t0, y, k.price) : []),
       ['Price for +100 bp', N(FI.pv(y + 0.01, fl, t0), 3) + ' (' + PCT((FI.pv(y + 0.01, fl, t0) / k.price - 1) * 100) + ')'],
       ['Price for −100 bp', N(FI.pv(y - 0.01, fl, t0), 3) + ' (' + PCT((FI.pv(y - 0.01, fl, t0) / k.price - 1) * 100) + ')']
     ];
