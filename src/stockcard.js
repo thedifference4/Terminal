@@ -58,7 +58,7 @@
       [['1G', t.chg1d], ['1H', t.chg1w], ['1A', t.chg1m]].map(([l, v]) => '<div class="sc-ch"><span>' + l + '</span><b class="' + ud(v) + '">' + PC(v) + '</b></div>').join('') +
       (isN(f.mcap) ? '<div class="sc-ch"><span>Piyasa değeri</span><b>' + BN(f.mcap, cur) + '</b></div>' : '') +
       (isN(t.hi52) ? '<div class="sc-ch"><span>52H zirveden</span><b class="' + ud(t.hi52) + '">' + PC(t.hi52) + '</b></div>' : '') + '</div>' +
-      '<div class="sc-gs">' + gauge(comb, 'Birleşik (½ teknik + ½ temel)') + gauge(tech, 'Teknik derece') + gauge(fund, 'Temel skor ' + (isN(f.fscore) ? N(f.fscore, 0) + '/100' : '')) + '</div>';
+      '<div class="sc-gs">' + gauge(comb, 'Birleşik (½ teknik + ½ temel)') + gauge(tech, 'Teknik derece') + gauge(fund, 'Temel skor ' + (isN(f.fscore) ? N(f.fscore, 0) + '/100' : '')) + '</div><div class="sc-chart"></div>';
     // technical
     let L1 = '<div><h3>TEKNİK</h3>';
     if (o.tech) {
@@ -110,7 +110,9 @@
       : '<a href="https://www.tradingview.com/symbols/BIST-' + encodeURIComponent(sym) + '/" target="_blank" rel="noopener">TradingView ↗</a> · <a href="https://www.kap.org.tr/tr/arama/' + encodeURIComponent(sym) + '" target="_blank" rel="noopener">KAP ↗</a> · <a href="https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/sirket-karti.aspx?hisse=' + encodeURIComponent(sym) + '" target="_blank" rel="noopener">İş Yatırım şirket kartı ↗</a>';
     h += '<div class="fu-g">' + L1 + R1 + '</div>' + F1 + '<p class="note">' + links + '</p>' +
       '<p class="note">Teknik: günlük kapanışlar, 14 gösterge, TradingView Technical Ratings kuralları (−1…+1). Temel: 0–100 havuz içi yüzdelik; BIST’te mali tablolar KAP finansal raporlarından. Birleşik skor = ½ teknik + ½ (temel − 50) / 50.</p></div>';
-    box.innerHTML = h; box.hidden = false; box.scrollTop = 0; return true;
+    box.innerHTML = h; box.hidden = false; box.scrollTop = 0;
+    const ch = box.querySelector('.sc-chart'); if (ch && window.STchart) window.STchart(ch, sym);
+    return true;
   }
   window.STcard = open;
 
