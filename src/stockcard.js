@@ -116,7 +116,7 @@
 
   // clicks in the heatmap tab: tiles (first <b> is the code) and table rows (first cell)
   document.addEventListener('click', (e) => {
-    const sec = e.target.closest && e.target.closest('#heat'); if (!sec) return;
+    const sec = e.target.closest && e.target.closest('#equity .fsub[data-fn="HMAP"], #heat'); if (!sec) return;
     let sym = '', host = null;
     const tile = e.target.closest('.ht-tile');
     if (tile) { const b = tile.querySelector('b'); sym = b ? b.textContent.trim() : ''; host = tile.parentElement; }
