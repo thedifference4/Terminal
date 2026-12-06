@@ -106,6 +106,7 @@ def main():
 <script>{read('src/kapapi.js')}</script>
 <script>{read('src/makro.js')}</script>
 <script>{read('src/pulse.js')}</script>
+<script>{read('src/analiz.js')}</script>
 <script>{read('src/nav.js')}</script>
 </body>
 </html>

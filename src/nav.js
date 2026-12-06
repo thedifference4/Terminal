@@ -1,8 +1,8 @@
-// Navigation: 11 top-level tabs, Bloomberg-style function bars inside each tab, a global command line,
+// Navigation: 13 top-level tabs, Bloomberg-style function bars inside each tab, a global command line,
 // deep links (#page/FUNCTION), keyboard shortcuts .
 (function () {
-  const PAGES = ['piyasa', 'equity', 'fixed', 'fx', 'cmdty', 'deriv', 'mm', 'eco', 'data', 'funds', 'credit', 'ship'];
-  const KEYS = { '0': 'piyasa', '1': 'equity', '2': 'fixed', '3': 'fx', '4': 'cmdty', '5': 'deriv', '6': 'mm', '7': 'eco', '8': 'funds', '9': 'credit', 'p': ['funds', 'ALTS'], 'P': ['funds', 'ALTS'], 't': 'ship', 'T': 'ship', 'n': ['piyasa', 'NEWS'], 'N': ['piyasa', 'NEWS'], 'h': ['equity', 'HMAP'], 'H': ['equity', 'HMAP'], 'd': 'data', 'D': 'data', 'e': ['data', 'TCMB'], 'E': ['data', 'TCMB'], 'b': ['data', 'BDDK'], 'B': ['data', 'BDDK'], 'k': ['data', 'TBB'], 'K': ['data', 'TBB'], 'u': ['data', 'TUIK'], 'U': ['data', 'TUIK'], 'v': ['data', 'UDAT'], 'V': ['data', 'UDAT'] };
+  const PAGES = ['piyasa', 'equity', 'fixed', 'fx', 'cmdty', 'deriv', 'mm', 'eco', 'data', 'funds', 'credit', 'ship', 'analiz'];
+  const KEYS = { '0': 'piyasa', '1': 'equity', '2': 'fixed', '3': 'fx', '4': 'cmdty', '5': 'deriv', '6': 'mm', '7': 'eco', '8': 'funds', '9': 'credit', 'p': ['funds', 'ALTS'], 'P': ['funds', 'ALTS'], 't': 'ship', 'T': 'ship', 'a': 'analiz', 'A': 'analiz', 'n': ['piyasa', 'NEWS'], 'N': ['piyasa', 'NEWS'], 'h': ['equity', 'HMAP'], 'H': ['equity', 'HMAP'], 'd': 'data', 'D': 'data', 'e': ['data', 'TCMB'], 'E': ['data', 'TCMB'], 'b': ['data', 'BDDK'], 'B': ['data', 'BDDK'], 'k': ['data', 'TBB'], 'K': ['data', 'TBB'], 'u': ['data', 'TUIK'], 'U': ['data', 'TUIK'], 'v': ['data', 'UDAT'], 'V': ['data', 'UDAT'] };
   let cur = 'piyasa';
   // functions that were merged into others: old links, saved state and alerts follow them to their new home
   const MOVED = {
@@ -93,6 +93,7 @@
   // codes of merged functions keep working from the command line
   Object.keys(ALIAS).forEach((k) => { const t = ALIAS[k]; const mv = t[1] && MOVED[t[0] + '/' + t[1]]; if (mv) ALIAS[k] = mv; });
   Object.keys(MOVED).forEach((k) => { const c = k.split('/')[1]; if (!ALIAS[c] || MOVED[ALIAS[c][0] + '/' + ALIAS[c][1]]) ALIAS[c] = MOVED[k]; });
+  ['DCF', 'ANALIZ', 'ANALYSIS', 'VALUATION', 'DEGERLEME', 'DEĞERLEME', 'EQRV', 'WACC'].forEach((k) => { ALIAS[k] = ['analiz', 'DCF']; });
   ALIAS.BETF = MOVED['funds/BETF']; ALIAS.CARRY = ['fx', 'FRD']; ALIAS.HMAP = ['equity', 'HMAP']; ALIAS.TOP = ['piyasa', 'NEWS'];
   function go(text) {
     const v = String(text || '').trim().toUpperCase().replace(/\s*<?GO>?$/, '');

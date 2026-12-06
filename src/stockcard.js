@@ -52,7 +52,7 @@
     const price = isN(t.price) ? t.price : f.price;
     // header
     let h = '<div class="fu-in"><button class="fu-x" title="Kapat (Esc)">✕</button>' +
-      '<div class="fu-h"><b>' + esc(sym) + '</b> ' + esc(name) + '</div>' +
+      '<div class="fu-h"><b>' + esc(sym) + '</b> ' + esc(name) + ' <a href="#" class="hi" data-dcf="' + esc(sym) + '" title="Open A · ANALYSIS › DCF for this stock" style="font-size:11px;margin-left:8px">DCF / analysis →</a></div>' +
       '<div class="fu-s">' + esc([f.sector, o.src ? o.src[1] : '', o.mkt === 'us' ? 'Nasdaq / NYSE' : 'Borsa İstanbul'].filter(Boolean).join(' · ')) + '</div>' +
       '<div class="sc-top"><div class="sc-px">' + N(price) + ' <small>' + (cur === '$' ? 'USD' : 'TL') + '</small></div>' +
       [['1G', t.chg1d], ['1H', t.chg1w], ['1A', t.chg1m]].map(([l, v]) => '<div class="sc-ch"><span>' + l + '</span><b class="' + ud(v) + '">' + PC(v) + '</b></div>').join('') +
