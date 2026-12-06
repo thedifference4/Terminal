@@ -167,7 +167,12 @@ window.FI = (function () {
       const s = rows[code].filter((x) => typeof x.v === 'number').sort((x, y) => x.d < y.d ? -1 : 1); if (!s.length) return null;
       const last = s[s.length - 1]; const back = (n) => s.length > n ? s[s.length - 1 - n].v : null;
       return { code, country: COUNTRY[code] || code, rate: last.v, as_of: last.d, chg_3m: back(3) == null ? null : Math.round((last.v - back(3)) * 100), chg_12m: back(12) == null ? null : Math.round((last.v - back(12)) * 100), spark: s.map((x) => x.v) };
-    }).filter(Boolean).sort((x, y) => y.rate - x.rate);
+    }).filter(Boolean).map((r) => {
+      // BIS reports China's 1-year loan prime rate (3.00%); the PBoC's policy rate is the 7-day reverse repo, 1.40% since 8 May 2025
+      if (r.code !== 'CHN') return r;
+      const v = 1.40, since = '2025-05-08';
+      return Object.assign(r, { rate: v, as_of: r.as_of > since ? r.as_of : since, chg_3m: 0, chg_12m: r.as_of >= '2026-05-08' ? 0 : r.chg_12m, spark: (r.spark || []).map(() => v), note: '7-day reverse repo (BIS series is the 1Y LPR)' });
+    }).sort((x, y) => y.rate - x.rate);
   } });
 })();
 

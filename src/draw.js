@@ -56,7 +56,7 @@
   dash.draw('tape', (el) => {
     const items = [];
     const o = first('ozet'); if (o) { items.push(['TLREF', TT.pct(o.tlref), o.tlref_degisim_bp, TT.bp(o.tlref_degisim_bp) + 'bp']); items.push(['AWFC', TT.pct(o.aofm)]); }
-    const f = first('fiyatlama'); if (f) items.push(['IMPL O/N', TT.pct(f.ima_ortalama_on), f.aofm_farki_bp, TT.bp(f.aofm_farki_bp) + 'bp']);
+    const f = first('fiyatlama'); if (f) items.push(['BILL O/N', TT.pct(f.ima_ortalama_on), f.aofm_farki_bp, TT.bp(f.aofm_farki_bp) + 'bp vs AWFC']);
     rows('fx_tablo').forEach((r) => items.push([r.kod, N(r.son, r.d)]));
     const u = first('usd_ozet'); if (u) items.push(['USD/TRY 1D', P(u.degisim_yuzde), u.degisim_yuzde]);
     rows('emtia').forEach((r) => items.push([r.ad.replace(', derived', '') + ' ' + r.birim, N(r.son, r.d)]));

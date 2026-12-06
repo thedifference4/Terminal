@@ -146,7 +146,7 @@
   kv('ois-k-gap', () => { const p = P(); return isN(p.gap_bp) && { text: BP(p.gap_bp) + ' bp', tone: p.gap_bp }; });
   kv('ois-k-gap-c', () => { const p = P(); return isN(p.gap_bp) && { text: '3M bills vs realised TLREF · 6M median · 1Y ' + BP(p.gap_all) }; });
   kv('ois-k-m1', () => { const p = P().now; const m = p && p.meets[0]; return m && { text: BP(m.chg_bp) + ' bp', tone: -m.chg_bp }; });
-  kv('ois-k-m1-c', () => { const p = P(); const m = p.now && p.now.meets[0]; return m && { text: 'vs funding · ' + fmtDs(D(m.date)) + ' MPC → ' + N(m.policy) + '% · policy ' + (isN(p.policy) ? N(p.policy) + '%' : '—') + ' · survey ' + (p.survey ? N(p.survey.ppk_ilk) + '%' : '—') }; });
+  kv('ois-k-m1-c', () => { const p = P(); const m = p.now && p.now.meets[0]; return m && { text: 'vs today’s funding rate · ' + fmtDs(D(m.date)) + ' MPC → ' + N(m.policy) + '%' + (isN(p.policy) ? ' (' + BP(Math.round((m.policy - p.policy) * 100)) + ' bp vs the ' + N(p.policy) + '% policy rate, as in PPK 1)' : '') + ' · survey ' + (p.survey ? N(p.survey.ppk_ilk) + '%' : '—') }; });
   kv('ois-k-6m', () => { const m = at(P().now, 6.5); return m && { text: BP(m.cum_bp) + ' bp', tone: -m.cum_bp }; });
   kv('ois-k-6m-c', () => { const m = at(P().now, 6.5); return m && { text: 'cumulative to ' + fmtD(D(m.date)) + ' · policy ' + N(m.policy) + '%' }; });
   kv('ois-k-12', () => { const m = at(P().now, 12); return m && { text: N(m.policy) + '%' }; });
@@ -163,24 +163,26 @@
     if (p.raw && p.raw.meets[0]) { add(' Unadjusted bills would imply '); add(BP(p.raw.meets[0].chg_bp) + ' bp', 1); add(', but over the past six months bills priced the 3-month overnight rate ' + Math.abs(p.gap_bp || 0) + ' bp below what TLREF then averaged; the yellow line removes that bias (fully up to 3 months, fading out by one year). Beyond March 2027 the path comes from bonds and includes term premium.'); }
   });
 
-  // OIS 1: policy path chart
+  // OIS 1: policy path chart. The raw-bill and 1-month-ago lines are off by default (buttons above the chart)
+  const PX = { raw: false, ago: false };
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-ppkx]'); if (!b) return; PX[b.dataset.ppkx] = !PX[b.dataset.ppkx]; b.setAttribute('aria-pressed', String(PX[b.dataset.ppkx])); dash.draw('ois-path'); });
   dash.draw('ois-path', (el) => {
     d3.select(el).selectAll('*').remove();
     const p = P(), n = p.now; if (!n) { el.innerHTML = '<div class="tt-empty">No data.</div>'; return; }
     const lg = d3.select(el).append('div').attr('class', 'tt-legend');
-    [['TLREF, last 3 months (actual)', '#e8e8e8'], ['Market-implied (bill richness removed)', '#ffd23c'], ['Raw: bills as quoted', '#b05a5a', 1], ['1 month ago', '#8a8a8a', 1], ['Policy rate (1-week repo)', '#2ee66b', 1], ['Next 3M, adjusted for the usual bill gap', '#ff8c3c', 1], ['Survey (CBRT SMP)', '#3cc8f0'], ['CBRT funding rate', '#5a5a5a', 1]].forEach(([t, c, d]) => lg.append('span').attr('class', d ? 'dash' : null).style('--sw', c).text(t));
+    [['TLREF, last 3 months (actual)', '#e8e8e8'], ['Market-implied (bill richness removed)', '#ffd23c'], ...(PX.raw ? [['Raw: bills as quoted', '#b05a5a', 1]] : []), ...(PX.ago ? [['1 month ago', '#8a8a8a', 1]] : []), ['Policy rate (1-week repo)', '#2ee66b', 1], ['Next 3M, adjusted for the usual bill gap', '#ff8c3c', 1], ['Survey (CBRT SMP)', '#3cc8f0'], ['CBRT funding rate', '#5a5a5a', 1]].forEach(([t, c, d]) => lg.append('span').attr('class', d ? 'dash' : null).style('--sw', c).text(t));
     const W = Math.max(320, el.clientWidth), H = 320, m = { t: 22, r: 16, b: 36, l: 44 };
     const t0 = n.t0, tEnd = t0 + 745 * 864e5;
     const step = (q) => { if (!q) return []; const v = [{ x: new Date(q.t0), y: q.aofm }]; q.meets.forEach((x) => v.push({ x: D(x.date), y: x.policy })); v.push({ x: new Date(Math.max(tEnd, q.t0)), y: q.meets.length ? q.meets[q.meets.length - 1].policy : q.aofm }); return v; };
     const clip = (v) => { if (!v.length) return v; const before = v.filter((q) => +q.x <= t0).pop(); return [{ x: new Date(t0), y: before ? before.y : v[0].y }].concat(v.filter((q) => +q.x > t0)); };
-    const sv = step(n), sa = p.ago ? clip(step(p.ago)) : [], hl = rows('ois_hist').slice(-1)[0], g3 = isN(p.gap_bp) && hl ? window.OISconv.onToWk(hl.cm3 - p.gap_bp / 100 - n.basis_bp / 100) : null, sj = isN(g3) ? [{ x: new Date(t0), y: g3 }, { x: new Date(t0 + 91 * 864e5), y: g3 }] : [];
+    const sv = step(n), sa = PX.ago && p.ago ? clip(step(p.ago)) : [], hl = rows('ois_hist').slice(-1)[0], g3 = isN(p.gap_bp) && hl ? window.OISconv.onToWk(hl.cm3 - p.gap_bp / 100 - n.basis_bp / 100) : null, sj = isN(g3) ? [{ x: new Date(t0), y: g3 }, { x: new Date(t0 + 91 * 864e5), y: g3 }] : [];
     const s = p.survey, sd = s ? D(s.tarih) : null;
     const surv = s ? [{ x: new Date(t0), y: n.aofm, lab: '' }, { x: D(n.meets[0].date), y: s.ppk_ilk, lab: 'next MPC ' + N(s.ppk_ilk) }, { x: new Date(Date.UTC(sd.getUTCFullYear(), 11, 31)), y: s.ppk_ys, lab: 'year-end ' + N(s.ppk_ys) }, { x: new Date(Date.UTC(sd.getUTCFullYear() + 1, sd.getUTCMonth(), 1)), y: s.ppk_12a, lab: '12M ' + N(s.ppk_12a) }].filter((v) => +v.x >= t0).sort((a, b) => a.x - b.x) : [];
     for (let i = surv.length - 1; i > 1; i--) if (surv[i].x - surv[i - 1].x < 40 * 864e5 && Math.abs(surv[i].y - surv[i - 1].y) < 0.3) { surv[i - 1].lab = surv[i - 1].lab.replace(/ [\d.]+$/, '') + ' / ' + surv[i].lab; surv.splice(i, 1); }
     // realised TLREF over the last ~3 months, so the current level (and any recent jump) is visible next to the priced path
     const rmap = new Map(); rows('rates_hist').concat(rows('rates')).forEach((r) => { const v = r && (isN(r.tlref) ? r.tlref : r.BISTTLREF_ORAN); if (r && r.tarih && isN(v)) rmap.set(String(r.tarih).slice(0, 10), v); });
     const real = Array.from(rmap, ([d, v]) => ({ x: D(d), y: v })).filter((v) => +v.x >= t0 - 92 * 864e5 && +v.x <= t0 + 864e5).sort((a, b) => a.x - b.x);
-    const sr = p.raw ? clip(step(p.raw)) : [];
+    const sr = PX.raw && p.raw ? clip(step(p.raw)) : [];
     const ys = sv.concat(sa, sj, surv, real, sr).map((v) => v.y).concat([n.aofm]).concat(isN(p.policy) ? [p.policy] : []);
     const y = d3.scaleLinear().domain([d3.min(ys) - 1, d3.max(ys) + 1]).nice().range([H - m.b, m.t]);
     const x = d3.scaleUtc().domain([new Date(t0 - (real.length ? 92 : 3) * 864e5), new Date(tEnd)]).range([m.l, W - m.r]);
@@ -239,19 +241,26 @@
   });
 
   // OIS 2: meeting table and cumulative pricing bars
+  // PPK 1: one table for every reading of the next meetings. Step = change at the meeting, the first one measured against
+  // today's policy rate (1-week repo), so it reads the same way as the VİOP column and the survey
   dash.draw('ois-meet', (tb) => {
-    tb.replaceChildren(); const p = P(), n = p.now; if (!n) return; const s = p.survey;
+    tb.replaceChildren(); const p = P(), n = p.now; if (!n) return; const s = p.survey, pol = p.policy;
+    const vi = new Map(rows('fx_path').map((r) => [String(r.meeting).slice(0, 10), r.rate_after]));
+    let prev = pol;
     n.meets.forEach((mt, i) => {
       const tr = tb.insertRow(); if (!mt.official) tr.style.opacity = 0.72;
+      const step = isN(prev) ? Math.round((mt.policy - prev) * 100) : null, cum = isN(pol) ? Math.round((mt.policy - pol) * 100) : null; prev = mt.policy;
       cell(tr, fmtD(D(mt.date)) + (mt.official ? '' : '*'), mt.official ? 'yl' : 'mu'); cell(tr, N(mt.days, 0), 'r mu');
-      cell(tr, N(mt.policy) + '%', 'r hi'); tone(cell(tr, BP(mt.chg_bp), 'r'), -mt.chg_bp); tone(cell(tr, BP(mt.cum_bp), 'r'), -mt.cum_bp);
+      cell(tr, N(mt.policy) + '%', 'r hi'); tone(cell(tr, BP(step), 'r'), step == null ? null : -step); tone(cell(tr, BP(cum), 'r'), cum == null ? null : -cum);
       const ag = p.ago ? p.ago.meets.find((q) => q.date === mt.date) : null; cell(tr, ag ? N(ag.policy) + '%' : '—', 'r mu');
       const dv = ag ? Math.round((mt.policy - ag.policy) * 100) : null; tone(cell(tr, BP(dv), 'r'), dv == null ? null : -dv);
+      const v = vi.get(String(mt.date).slice(0, 10)); cell(tr, isN(v) ? N(v) + '%' : '—', 'r');
+      cell(tr, isN(v) ? BP(Math.round((mt.policy - v) * 100)) : '—', 'r mu');
       cell(tr, i === 0 && s ? N(s.ppk_ilk) + '%' : '—', 'r cy'); cell(tr, mt.src, 'mu').style.fontSize = '10px';
     });
   });
-  dash.draw('ois-cum', (el) => { const n = P().now; if (!n) return; TT.bars(el, n.meets.map((m) => ({ x: D(m.date), y: m.cum_bp }))
-    , { label: 'Cumulative change priced vs today\'s funding rate (bp)', color: '#2ee66b', signColor: true, height: 170, yFmt: (v) => N(v, 0), tipFmt: (v) => BP(v) + ' bp' }); });
+  dash.draw('ois-cum', (el) => { const p = P(), n = p.now; if (!n || !isN(p.policy)) return; TT.bars(el, n.meets.map((m) => ({ x: D(m.date), y: Math.round((m.policy - p.policy) * 100) }))
+    , { label: 'Cumulative change priced vs today\'s policy rate (' + N(p.policy) + '%), bp', color: '#2ee66b', signColor: true, height: 170, yFmt: (v) => N(v, 0), tipFmt: (v) => BP(v) + ' bp' }); });
 
   // OIS 3: curve in overnight terms
   dash.draw('ois-curve', (el) => {

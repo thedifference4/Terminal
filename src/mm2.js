@@ -3,9 +3,9 @@
 // (T-bills), fx_fwd (VİOP-implied TL yields), inflation, pka (survey), usmm/gq1 (US rates), ois_path, fx_path.
 (function () {
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
-  const P = (v, d) => isN(v) ? '%' + N(v, d == null ? 2 : d) : '—';
+  const P = (v, d) => isN(v) ? N(v, d == null ? 2 : d) + '%' : '—';
   const PP = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 2 : d) : '—';
   const BP = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), 0) + ' bp' : '—';
   const rows = (id) => { const d = dash.data(id); const x = d.status === 'ok' ? d.data : []; return Array.isArray(x) ? x : []; };
@@ -13,7 +13,7 @@
   const today = () => { const t = new Date(); return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()); };
   const iso = (t) => new Date(t).toISOString().slice(0, 10);
   const sortBy = (a, k) => a.slice().sort((x, y) => (x[k] < y[k] ? -1 : x[k] > y[k] ? 1 : 0));
-  const AY = ['', 'Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  const AY = ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const dtx = (s) => { const m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(s)); return m ? (+m[3]) + ' ' + AY[+m[2]] + ' ' + m[1].slice(2) : String(s); };
 
   // ---------- latest building blocks ----------
@@ -34,14 +34,14 @@
     if (r) { pt('O/N', 'TLREF', 1, r.tlref); pt('O/N', 'CBRT avg funding', 1, r.aofm); pt('O/N', 'BIST O/N repo', 1, r.bist_repo); }
     if (isN(p)) pt('CBRT 1W repo', '1W repo (policy)', 7, p);
     rows('egri').forEach((b) => pt('T-bills', b.kod, b.gun, b.ois_esdegeri));
-    rows('fx_fwd').filter((x) => x.pair === 'USDTRY').forEach((x) => pt('VİOP-implied', x.code, x.days, x.implied_try_yield));
+    rows('fx_fwd').filter((x) => x.pair === 'USDTRY' && x.volume_tl >= 10e6).forEach((x) => pt('VİOP-implied', x.code, x.days, x.implied_try_yield));
     return out.sort((a, b) => a.days - b.days);
   } });
   dash.draw('tlc-chart', (el) => {
     const r = rows('mm_tlc'); const p = pol();
     const COL = { 'O/N': '#ffa028', 'CBRT 1W repo': '#ffd23c', 'T-bills': '#2ee66b', 'VİOP-implied': '#c792ea' };
     const S = Object.keys(COL).filter((s) => r.some((x) => x.src === s)).map((s) => ({ name: s, color: COL[s], width: s === 'O/N' || s === 'CBRT 1W repo' ? 0 : 1.8, dots: true, values: r.filter((x) => x.src === s).map((x) => ({ x: x.x, y: x.v })) }));
-    TT.chart(el, S, { height: 280, yFmt: (v) => '%' + N(v, 0), tipFmt: (v) => '%' + N(v, 2), refs: isN(p) ? [{ y: p, label: 'policy ' + N(p, 2) + '%' }] : [], empty: 'No data.' });
+    TT.chart(el, S, { height: 280, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%', refs: isN(p) ? [{ y: p, label: 'policy ' + N(p, 2) + '%' }] : [], empty: 'No data.' });
   });
   dash.draw('tlc-tbl', (tb) => {
     tb.replaceChildren(); const p = pol();
@@ -50,8 +50,11 @@
   });
 
   // ---------- REAL: ex-post (vs trailing CPI) and ex-ante (vs 12-month survey expectation) ----------
-  dash.calc('mm_real', { inputs: ['rates', 'inflation', 'pka', 'mm_policy'], title: 'mm_real', fn: () => {
-    const rs = sortBy(rows('rates').filter((r) => isN(r.tlref)), 'tarih'); if (!rs.length) return [];
+  dash.calc('mm_real', { inputs: ['rates', 'rates_hist', 'inflation', 'pka', 'mm_policy'], title: 'mm_real', fn: () => {
+    // static history (Jun 2025 – May 2026, data/rates_hist.txt) + the live file, so the real-rate chart covers ~18 months
+    const hist = rows('rates_hist').map((r) => ({ tarih: r.tarih, tlref: isN(r.tlref) ? r.tlref : r.BISTTLREF_ORAN, aofm: isN(r.aofm) ? r.aofm : r.APIFON4 })).filter((r) => r.tarih && isN(r.tlref));
+    const live = rows('rates').filter((r) => isN(r.tlref)); const l0 = live.length ? sortBy(live.slice(), 'tarih')[0].tarih : '9999';
+    const rs = sortBy(hist.filter((r) => r.tarih < l0).concat(live), 'tarih'); if (!rs.length) return [];
     const ci = cpi(), sv = survey();
     const at = (arr, k, d) => { let v = null; for (const r of arr) { if (r[k] <= d) v = r; else break; } return v; };
     const byMonth = {}; rs.forEach((r) => { byMonth[r.tarih.slice(0, 7)] = r; });
@@ -62,16 +65,16 @@
   } });
   dash.draw('real-chart', (el) => {
     const r = rows('mm_real');
-    TT.chart(el, [{ name: 'Reel TLREF, geçmiş enflasyona göre (ex-post)', color: '#ffa028', width: 2, values: r.filter((x) => isN(x.post)).map((x) => ({ x: TT.parseD(x.date), y: x.post })) },
-      { name: 'Reel TLREF, 12 ay beklentiye göre (ex-ante)', color: '#2ee66b', width: 2, values: r.filter((x) => isN(x.ante)).map((x) => ({ x: TT.parseD(x.date), y: x.ante })) }],
-    { height: 240, yFmt: (v) => '%' + N(v, 0), tipFmt: (v) => '%' + N(v, 2), refs: [{ y: 0, label: '0' }], empty: 'Veri yok.' });
+    TT.chart(el, [{ name: 'Real TLREF vs past inflation (ex-post)', color: '#ffa028', width: 2, values: r.filter((x) => isN(x.post)).map((x) => ({ x: TT.parseD(x.date), y: x.post })) },
+      { name: 'Real TLREF vs 12-month expectation (ex-ante)', color: '#2ee66b', width: 2, values: r.filter((x) => isN(x.ante)).map((x) => ({ x: TT.parseD(x.date), y: x.ante })) }],
+    { height: 240, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%', refs: [{ y: 0, label: '0' }], empty: 'No data.' });
   });
   const kv = (n, f) => dash.draw(n, (el) => { const v = f(); el.textContent = v == null ? '—' : v; });
   const lr = () => rows('mm_real').filter((x) => isN(x.post) || isN(x.ante)).pop();
   kv('mm2-k-ante', () => { const x = lr(); return x && isN(x.ante) ? P(x.ante, 1) : null; });
-  kv('mm2-k-ante-c', () => { const x = lr(); return x ? 'TLREF %' + N(x.tlref, 2) + ' − 12 ay beklenti %' + N(x.exp, 2) + ' (anket)' : null; });
+  kv('mm2-k-ante-c', () => { const x = lr(); return x ? 'TLREF ' + N(x.tlref, 2) + '% − 12-month expected inflation ' + N(x.exp, 2) + '% (survey)' : null; });
   kv('mm2-k-post', () => { const x = lr(); return x && isN(x.post) ? P(x.post, 1) : null; });
-  kv('mm2-k-post-c', () => { const x = lr(); return x ? 'TLREF − yıllık TÜFE %' + N(x.cpi, 2) : null; });
+  kv('mm2-k-post-c', () => { const x = lr(); return x ? 'TLREF − annual CPI ' + N(x.cpi, 2) + '%' : null; });
 
   // ---------- CARRY: TL vs USD ----------
   dash.calc('mm_carry', { inputs: ['rates', 'fx_fwd', 'pka', 'gq1', 'wcrs'], title: 'mm_carry', fn: () => {
@@ -85,10 +88,10 @@
       exp_dep: exp, usd12: sv ? sv.usd_12a : null, spot: s, net_survey: isN(exp) ? ((1 + r.tlref / 100) / (1 + exp / 100) * (1 + 0) - 1) * 100 - us : null, be: isN(s) ? s * (1 + carry / 100) : null }];
   } });
   const cr = () => rows('mm_carry')[0];
-  kv('mm2-k-carry', () => { const c = cr(); return c ? PP(c.carry, 1) + ' puan' : null; });
-  kv('mm2-k-carry-c', () => { const c = cr(); return c ? 'TLREF %' + N(c.tlref, 2) + ' − ABD 3A %' + N(c.us, 2) + ' · taşıma/oynaklık ' + N(c.ratio, 1) : null; });
+  kv('mm2-k-carry', () => { const c = cr(); return c ? PP(c.carry, 1) + ' pp' : null; });
+  kv('mm2-k-carry-c', () => { const c = cr(); return c ? 'TLREF ' + N(c.tlref, 2) + '% − US 3M ' + N(c.us, 2) + '% · carry/vol ' + N(c.ratio, 1) : null; });
   kv('mm2-k-be', () => { const c = cr(); return c && isN(c.be) ? N(c.be, 2) : null; });
-  kv('mm2-k-be-c', () => { const c = cr(); return c ? '1 yıllık başabaş dolar/TL (spot ' + N(c.spot, 4) + ') · anket 12 ay ' + N(c.usd12, 2) : null; });
+  kv('mm2-k-be-c', () => { const c = cr(); return c ? '1-year breakeven USD/TRY (spot ' + N(c.spot, 4) + ') · survey 12M ' + N(c.usd12, 2) : null; });
   dash.draw('carry-tbl', (tb) => {
     tb.replaceChildren(); const c = cr();
     const LE = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
@@ -126,11 +129,11 @@
   function T(s) { const m = /(\d{4})-(\d{2})-(\d{2})/.exec(String(s)); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; }
   dash.draw('ppk-tbl', (tb) => {
     tb.replaceChildren(); const r = rows('mm_ppk');
-    if (!r.length) { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.className = 'mu'; td.textContent = 'PPK patikası yok.'; return; }
+    if (!r.length) { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.className = 'mu'; td.textContent = 'No MPC path.'; return; }
     r.forEach((x) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
       const ud = (td, v) => { td.classList.toggle('up', isN(v) && v < 0); td.classList.toggle('dn', isN(v) && v > 0); return td; };
       c(dtx(x.date) + (x.official === false ? ' *' : ''), 'hi'); c(String(x.days), 'r mu'); c(P(x.ois), 'r'); ud(c(BP(x.ois_chg), 'r'), x.ois_chg); c(P(x.viop), 'r'); ud(c(BP(x.viop_chg), 'r'), x.viop_chg);
-      c(isN(x.survey) ? P(x.survey) + ' (sonraki PPK)' : isN(x.survey_ye) ? P(x.survey_ye) + ' (yıl sonu)' : '—', 'r yl');
+      c(isN(x.survey) ? P(x.survey) + ' (next MPC)' : isN(x.survey_ye) ? P(x.survey_ye) + ' (year-end)' : '—', 'r yl');
       c(isN(x.ois) && isN(x.viop) ? BP((x.ois - x.viop) * 100) : '—', 'r mu'); });
   });
 })();

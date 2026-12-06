@@ -151,7 +151,7 @@
     const h = rows('fx_fwd_hist').filter((r) => r.date);
     TT.chart(el, [{ name: 'Front-month implied TRY yield', color: '#ffd23c', width: 2, values: h.map((r) => ({ x: D(r.date), y: r.y1 })) },
       { name: 'Implied rate after next MPC', color: '#ff6b6b', width: 2, values: h.map((r) => ({ x: D(r.date), y: r.next_rate })) },
-      { name: 'Patika sonu ima oran', color: '#2ee66b', width: 1.6, dash: true, values: h.map((r) => ({ x: D(r.date), y: r.end_rate })) }],
+      { name: 'Implied rate at the end of the path', color: '#2ee66b', width: 1.6, dash: true, values: h.map((r) => ({ x: D(r.date), y: r.end_rate })) }],
     { height: 200, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%', empty: 'History builds up: one row is added each day.' });
   });
 })();
