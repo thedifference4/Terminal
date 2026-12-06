@@ -328,7 +328,7 @@
   const N = (v, d) => typeof v === 'number' && isFinite(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
   const isN = (v) => typeof v === 'number' && isFinite(v);
   const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
-  const viop = () => { try { const t = (window.TT_RAW || {}).fx_fwd || ''; return ((window.TTparse.tsv({ answer: t }) || {}).rows || []).filter((r) => r.pair === 'USDTRY' && isN(r.implied_try_yield) && isN(r.days)).sort((a, b) => a.days - b.days); } catch (e) { return []; } };
+  const viop = () => { try { const t = (window.TT_RAW || {}).fx_fwd || ''; return ((window.TTparse.tsv({ answer: t }) || {}).rows || []).filter((r) => r.pair === 'USDTRY' && isN(r.implied_try_yield) && isN(r.days) && isN(r.volume_tl) && r.volume_tl >= 10e6).sort((a, b) => a.days - b.days); /* liquid contracts only (≥10 mn TRY traded) */ } catch (e) { return []; } };
   const vmeta = (k) => { const m = new RegExp('^' + k + ':\\s*(.*)$', 'm').exec((window.TT_RAW || {}).fx_fwd || ''); return m ? m[1].trim() : ''; };
   const bills = () => rows('egri').filter((b) => isN(b.gun) && isN(b.ois_esdegeri)).sort((a, b) => a.gun - b.gun);
   const interp = (pts, t) => { if (!pts.length || t < pts[0].x - 0.5 || t > pts[pts.length - 1].x + 0.5) return null; for (let i = 0; i < pts.length; i++) { if (Math.abs(pts[i].x - t) < 0.5) return pts[i].y; if (pts[i].x > t) { const a = pts[i - 1], b = pts[i]; return a ? a.y + (b.y - a.y) * (t - a.x) / (b.x - a.x) : null; } } return null; };
