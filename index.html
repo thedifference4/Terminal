@@ -5917,7 +5917,8 @@ window.FI = (function () {
         const c0 = tr.insertCell(); c0.textContent = r.label; c0.className = 'mk-n';
         const c1 = tr.insertCell(); c1.className = 'r mk-l'; c1.textContent = N(r.last, isN(r.dec) ? Math.min(+r.dec, 4) : 2);
         [['d1', 'mk-d'], ['w1', ''], ['ytd', '']].forEach(([k, cl]) => { const td = tr.insertCell(); td.className = 'r ' + cl; const v = r[k]; td.textContent = y ? BP(v) : c ? '—' : PC(v); tone(td, v, inv); });
-        const s = tr.insertCell(); s.className = 'r'; const sp = (r.spark || []).filter(isN); spark(s, sp, sp.length > 1 ? ((sp[sp.length - 1] >= sp[0]) !== inv) : true);
+        const s = tr.insertCell(); s.className = 'r'; const sp = (r.spark || []).filter(isN); const upS = sp.length > 1 ? ((sp[sp.length - 1] >= sp[0]) !== inv) : true; spark(s, sp, upS);
+        if (sp.length > 4) { s.style.cursor = 'zoom-in'; s.title = 'Tıkla: büyüt'; s.addEventListener('click', (e) => { e.stopPropagation(); bigChart(r.label, r, sp, y, inv, upS); }); }
       });
       sec.appendChild(t); el.appendChild(sec);
     });
@@ -5964,10 +5965,13 @@ window.FI = (function () {
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && big) big.hidden = true; });
       (document.querySelector('.bt') || document.body).appendChild(big);
     }
-    big.innerHTML = '<div class="fu-in"><button class="fu-x" title="Kapat (Esc)">✕</button><div class="fu-h"><b>' + lab.replace(/</g, '') + '</b> 3 ay</div><div class="tt-chart" style="min-height:440px"></div></div>';
+    big.innerHTML = '<div class="fu-in"><button class="fu-x" title="Kapat (Esc)">✕</button><div class="fu-h"><b>' + lab.replace(/</g, '') + '</b></div><div class="tt-chart" style="min-height:440px"></div></div>';
     big.hidden = false;
     const c = big.querySelector('.tt-chart');
-    TT.chart(c, [{ name: lab, color: up ? '#2ee66b' : '#ff4545', width: 2, area: true, values: s.map((v, i) => ({ x: TT.parseD(r.sparkD[i]), y: v })) }],
+    // dates: from the row when it has them, otherwise business days back from today
+    let xs = r.sparkD && r.sparkD.length === s.length ? r.sparkD.map((d) => TT.parseD(d)) : null;
+    if (!xs) { xs = []; const d = new Date(); d.setHours(0, 0, 0, 0); while (xs.length < s.length) { if (d.getDay() % 6) xs.unshift(new Date(d)); d.setDate(d.getDate() - 1); } }
+    TT.chart(c, [{ name: lab, color: up ? '#2ee66b' : '#ff4545', width: 2, area: true, values: s.map((v, i) => ({ x: xs[i], y: v })) }],
       { height: 440, legend: false, yFmt: (v) => N(v, Math.abs(v) >= 1000 ? 0 : 2), tipFmt: (v) => N(v, Math.abs(v) >= 1000 ? 0 : 3) });
   }
 
