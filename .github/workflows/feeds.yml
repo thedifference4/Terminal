@@ -32,6 +32,8 @@ jobs:
         run: python3 scripts/metals.py || echo "metals.py failed"
       - name: Live quotes
         run: python3 scripts/quotes.py || echo "quotes.py failed"
+      - name: Reference money-market rates (SOFR, EFFR, €STR, EURIBOR, SONIA)
+        run: python3 scripts/refrates.py || echo "refrates.py failed"
       - name: Market histories, movers, return tables
         run: python3 scripts/market.py || echo "market.py failed"
       - name: Agenda headlines and league table
