@@ -8186,7 +8186,11 @@ window.FI = (function () {
   const stat = () => document.getElementById('ar-stat');
   ['keydown', 'pointerdown', 'wheel', 'touchstart'].forEach((e) => window.addEventListener(e, () => { last = Date.now(); }, { passive: true }));
   const busy = () => Date.now() - last < IDLE || (document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName));
+  // on the Data page the frames hold their own state (chosen page, sub-tab, series): do not reload under the reader;
+  // the new data is picked up when you leave the Data page (or open it again)
+  const onData = () => { const d = document.getElementById('data'); return d && !d.hidden; };
   const go = () => { if (!target || Date.now() - seenAt < PUBLISH || busy()) return;
+    if (onData()) { const s = stat(); if (s) s.textContent = '⟳ yeni veri var · Data sayfasından çıkınca yenilenecek'; return; }
     const u = new URL(location.href); u.searchParams.set('v', target.slice(0, 10)); location.replace(u.toString()); };
   async function check() {
     if (document.visibilityState !== 'visible') return;
