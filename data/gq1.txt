@@ -1,7 +1,7 @@
 ## metadata
 market: us
 symbols: ^IRX, ^FVX, ^TNX, ^TYX, TLT, IEF, SHY, EMB, EMLC, HYG
-timestamp: 2026-12-07T13:44:14.696233
+timestamp: 2026-12-07T13:48:16.184399
 source: yfinance
 successful_count: 10
 failed_count: 0
@@ -9,9 +9,9 @@ failed_count: 0
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
 ^IRX	13 WEEK TREASURY BILL	us	USD	4.22					4.223	3.507	
-^FVX	Treasury Yield 5 Years	us	USD	4.837					5.153	3.507	
-^TNX	CBOE Interest Rate 10 Year T No	us	USD	5.008					5.364	3.956	
-^TYX	Treasury Yield 30 Years	us	USD	5.373					5.732	4.627	
+^FVX	Treasury Yield 5 Years	us	USD	4.839					5.153	3.507	
+^TNX	CBOE Interest Rate 10 Year T No	us	USD	5.012					5.364	3.956	
+^TYX	Treasury Yield 30 Years	us	USD	5.377					5.732	4.627	
 TLT	iShares 20+ Year Treasury Bond 	us	USD	80.51	35841679		0.54	4.8	90.86	76.43	41946350
 IEF	iShares 7-10 Year Treasury Bond	us	USD	90.88	8344878		0.78	4.06	98.05	88.64	11477063
 SHY	iShares 1-3 Year Treasury Bond 	us	USD	81.24	4529506	3692.73	0.94	3.6	83.2	80.95	4958436
