@@ -8874,8 +8874,8 @@ window.FI = (function () {
   }
   const value = (o) => (S.st.bank ? ri : dcf)(S.st, S.row, S.inp, o);
 
-  // ===================================================================== every other method on the same forecast (CFA Level II equity valuation)
-  // FCFE (target debt ratio, CFA eq. 15), APV (unlevered value + PV of tax shields), spreadsheet DDM, residual income;
+  // ===================================================================== every other method on the same forecast
+  // FCFE (target debt ratio), APV (unlevered value + PV of tax shields), spreadsheet DDM, residual income;
   // closed-form DDMs (Gordon, two-stage, H-model); justified multiples from fundamentals; comparables; blend.
   const zz = (a, i) => (a && isN(a[i]) ? a[i] : 0);
   const sum = (a) => a.reduce((x, y) => x + (isN(y) ? y : 0), 0);
@@ -8950,7 +8950,7 @@ window.FI = (function () {
   function justified(st, row, inp, E) {
     const v = st.v, L = st.last, sh = S.res.sh, px = row.px; const r = E.keT, g = E.gT, p = E.pT;
     const eps0 = sh ? v.net[L] / sh : null, epsM = sh ? E.Y.niP[0] / sh : null; const eps1 = epsM > 0 ? epsM : eps0 > 0 ? eps0 * (1 + g / 100) : epsM; const e1src = epsM > 0 ? 'EPS (Y1 forecast)' : 'EPS₀ × (1 + g)'; const bvps = sh ? v.eqP[L] / sh : null, sps = sh && !st.bank && isN(v.rev[L]) ? v.rev[L] / sh : null;
-    // normalized fundamentals (CFA: average ROE × current book): median of the last five reported periods
+    // normalized fundamentals (average ROE × current book): median of the last five reported periods
     const roeH = med((v.roe || []).slice(-5)); const roeF = isN(roeH) ? roeH + (E.IX ? E.piT : 0) : null; const pmF = st.bank ? null : med((v.nm || []).slice(-5));
     const den = (r - g) / 100; if (den <= 0.0025) return { na: true, r, g };
     const L1 = p / 100 / den, T1 = p / 100 * (1 + g / 100) / den, PB = isN(roeF) ? (roeF - g) / 100 / den : null, PS = isN(pmF) ? pmF / 100 * p / 100 * (1 + g / 100) / den : null;
@@ -8989,7 +8989,7 @@ window.FI = (function () {
     const rng = ms.filter((m) => m.k !== 'dy').flatMap((m) => [m.pLo, m.pHi]).filter((x) => isN(x) && x > 0);
     return { P, basis, ms, ps: core.length ? med(core) : null, lo: rng.length ? Math.min(...rng) : null, hi: rng.length ? Math.max(...rng) : null };
   }
-  // which model fits this company (CFA criteria: dividend policy, sign of free cash flow, leverage stability, control perspective)
+  // which model fits this company (criteria: dividend policy, sign of free cash flow, leverage stability, control perspective)
   function fitAll(st, row) {
     const v = st.v, cols = st.cols, TR = row.m === 'BIST';
     const fy = cols.map((c, i) => i).filter((i) => !cols[i].ltm).slice(-4);
@@ -9004,7 +9004,7 @@ window.FI = (function () {
     const L = st.last; const eps = v.net[L] > 0, ebitda = v.ebitda[L] > 0;
     return {
       fcff: posF >= 2 ? [3, `Firmaya serbest nakit akışı son ${fcfH.length} yılın ${posF}'inde pozitif. FCFF tüm sermaye sağlayıcılarına ait nakdi ölçer, kaldıraç değişse de tutarlıdır; kontrol perspektifine uygundur.`] : [2, `Serbest nakit akışı son yıllarda çoğunlukla negatif (${posF}/${fcfH.length} pozitif): değerin büyük kısmı uç değerden gelir; RI ile karşılaştırın.`],
-      fcfe: posE >= 3 && dl < 15 ? [3, `Özsermayeye serbest nakit akışı ${posE}/${fcfeH.length} yıl pozitif ve borç oranı istikrarlı (±${nf(dl / 2, 0)} puan): FCFE doğrudan ve uygun.`] : posE >= 2 ? [2, `FCFE ${posE}/${fcfeH.length} yıl pozitif; borç oranı ${nf(dl, 0)} puan oynamış — hedef borç oranı varsayımına (DR) duyarlı.`] : [1, 'FCFE negatif veya oynak, ya da kaldıraç değişken: FCFF daha güvenilir (CFA: kaldıracı değişen, FCFE\'si negatif şirket).'],
+      fcfe: posE >= 3 && dl < 15 ? [3, `Özsermayeye serbest nakit akışı ${posE}/${fcfeH.length} yıl pozitif ve borç oranı istikrarlı (±${nf(dl / 2, 0)} puan): FCFE doğrudan ve uygun.`] : posE >= 2 ? [2, `FCFE ${posE}/${fcfeH.length} yıl pozitif; borç oranı ${nf(dl, 0)} puan oynamış — hedef borç oranı varsayımına (DR) duyarlı.`] : [1, 'FCFE negatif veya oynak, ya da kaldıraç değişken: FCFF daha güvenilir (kaldıracı değişen, FCFE\'si negatif şirket).'],
       apv: dl >= 15 ? [3, `Borç oranı son yıllarda ${nf(dl, 0)} puan değişmiş: APV (kaldıraçsız değer + borcun vergi kalkanı) uygun.`] : [2, 'APV, FCFF\'in sağlamasıdır: kaldıraçsız işletme değeri ile borcun vergi kalkanını ayrı gösterir (finansal sıkıntı maliyeti dahil değil).'],
       ri: posF < 2 ? [3, 'Serbest nakit akışı negatif: artık gelir değeri bugüne yaklaştırır, RI uygun.'] : [2, `RI defter değeri ve tahakkuk kârına dayanır${TR ? '; UMS 29: defter değeri TÜFE ile endekslenir, bu yüzden sermaye maliyeti (Ke − enflasyon) ile uygulanır ve net kâra parasal kazanç eklenir' : ''}. FCFE ile aynı tahmine dayanır; fark uç değer (kalıcılık) varsayımından gelir.`],
       ddm: payer >= 3 && (sdp == null || sdp < 25) ? [3, `Son ${pays.length} yılın ${payer}'inde temettü ödemiş, dağıtım oranı istikrarlı (std ${nf(sdp, 0)} puan): DDM uygun (azınlık hissedar bakışı).`] : payer >= 1 ? [2, `Temettü var ama düzensiz (${payer}/${pays.length} yıl, std ${nf(sdp, 0)} puan): DDM sınırlı, FCFE/FCFF tercih edilir.`] : [1, 'Temettü ödemiyor: DDM yalnızca dağıtım oranının olgunluğa kadar kademeli arttığı varsayımıyla hesaplanır.'],
@@ -9243,7 +9243,7 @@ window.FI = (function () {
       T('ov', `<div class="pn" style="margin-top:6px"><div class="bd" id="an-hero"></div></div>` +
         P('GAP', 'gap', 'Why does the model differ from the price?', 'reverse-engineered from today\'s price', '<div id="an-gapb"></div>') +
         P('VAL', 'vs', 'All methods', 'value per share · weights are editable · click a row for its model', '<div id="an-vsb"></div><div id="an-ffc" class="tt-chart" style="min-height:220px;margin-top:8px"></div>') +
-        P('FIT', 'fit', 'Which model fits this company?', 'CFA model-selection criteria', '<div id="an-fitb"></div>') +
+        P('FIT', 'fit', 'Which model fits this company?', 'model-selection criteria', '<div id="an-fitb"></div>') +
         P('CO', 'sum', 'Company summary', 'generated from the filings and market data', '<div id="an-sumb"></div>')) +
       T('fin', P('FIN', 'fin', 'Financial history', st.cur + ' mn · as filed' + (row.m === 'BIST' ? ' (IAS 29: each year in its own purchasing power)' : ''), '<div id="an-finc" class="tt-chart" style="min-height:200px"></div><div class="tw" id="an-fint"></div>')) +
       T('as', P('INP', 'as', 'Assumptions', 'white = editable · every value suggested with a reason · orange = changed · all models update together', '<div id="an-asb"></div>')) +
@@ -9296,7 +9296,7 @@ window.FI = (function () {
     ov.oninput = (e) => { const k = e.target.dataset && e.target.dataset.w; if (!k) return; S.view.w = S.view.w || {}; S.view.w[k] = Math.max(0, num(e.target.value) || 0); clearTimeout(S.wT); S.wT = setTimeout(() => { S.MM = methods(); renderOverview(); recalcHead(); drawCharts(); }, 350); };
     const F = S.fit; const names = { fcff: 'FCFF', fcfe: 'FCFE', apv: 'APV', ri: 'Residual income', ddm: 'Dividend discount', just: 'Justified multiples', comps: 'Comparables' };
     $('#an-fitb').innerHTML = `<div class="an-fit">${Object.keys(names).filter((k) => F[k]).map((k) => `<div><b>${names[k]}</b> ${dots(F[k][0])} <span class="mu">${FITL[F[k][0]]}</span><p>${F[k][1]}</p></div>`).join('')}</div>
-      <p class="note">CFA çerçevesi: temettü politikası kârla tutarlıysa ve azınlık bakışı alınıyorsa DDM; temettü kapasiteden farklıysa, kontrol bakışında veya temettü yoksa FCFE/FCFF; kaldıraç değişiyorsa FCFF/APV; serbest nakit akışı negatifse artık gelir. Birden fazla modeli birlikte kullanmak tahmin hatasını görünür kılar.</p>`;
+      <p class="note">Model seçimi: temettü politikası kârla tutarlıysa ve azınlık bakışı alınıyorsa DDM; temettü kapasiteden farklıysa, kontrol bakışında veya temettü yoksa FCFE/FCFF; kaldıraç değişiyorsa FCFF/APV; serbest nakit akışı negatifse artık gelir. Birden fazla modeli birlikte kullanmak tahmin hatasını görünür kılar.</p>`;
   }
   function renderGap() {
     const box = $('#an-gapb'); if (!box) return;
@@ -9336,7 +9336,7 @@ window.FI = (function () {
       <div class="tw" style="margin-top:6px">${ytab(Y.year, [['EBIT', S.res.rows.ebit, mn], ['− Interest (Kd × opening debt)', Y.int, mn], ['Net income', Y.ni, mn, 'tot', E.niTn],
         ['− Net investment (capex − D&A + ΔNWC)', Y.netinv, mn, '', E.nopatT * E.reinv / 100], ['+ Net borrowing (debt × revenue growth)', Y.borrow, mn, '', E.debtN * E.gT / 100], ['Free cash flow to equity', Y.fcfe, mn, 'tot', o.fcfeT],
         ['Debt (end)', Y.debt, mn, 'sub'], ['Cost of equity Ke', Y.ke, pc, 'sub', E.keT], ['Discount factor', Y.dfE, df, 'sub'], ['PV of FCFE', Y.pvE, mn]])}</div>
-      <p class="note">FCFE = net kâr − (yatırım harcaması − amortisman + Δ işletme sermayesi) + net borçlanma (CFA). Net kâr aynı FCFF tahmininden: (FVÖK − faiz) × (1 − vergi); faiz = Kd × dönem başı borç${inp.cur === 'TRY' ? ' (Kd TRY, enflasyon farkıyla: dövizli borcun kur farkı dahil)' : ''}. Kaldıraç sabit tutulur: borç satışlarla aynı nominal hızda büyür (WACC'taki sabit borç ağırlığıyla tutarlı; enflasyonda faizin enflasyon kısmını yeni borçlanma karşılar). CFA'nın hedef borç oranı (DR × net yatırım) yaklaşımı, enflasyon sıfırken buna denktir. Uç dönemde yatırım = NOPAT × reel g / reel RONIC, borç g ile büyür. Değer = Σ PV(FCFE) + TV / (Ke − g) + nakit + finansal yatırımlar − azınlık payı. FCFE, kaldıraç istikrarlıysa doğrudan; borç oranı değişiyorsa FCFF daha güvenilir.</p>`;
+      <p class="note">FCFE = net kâr − (yatırım harcaması − amortisman + Δ işletme sermayesi) + net borçlanma. Net kâr aynı FCFF tahmininden: (FVÖK − faiz) × (1 − vergi); faiz = Kd × dönem başı borç${inp.cur === 'TRY' ? ' (Kd TRY, enflasyon farkıyla: dövizli borcun kur farkı dahil)' : ''}. Kaldıraç sabit tutulur: borç satışlarla aynı nominal hızda büyür (WACC'taki sabit borç ağırlığıyla tutarlı; enflasyonda faizin enflasyon kısmını yeni borçlanma karşılar). Hedef borç oranı (DR × net yatırım) yaklaşımı, enflasyon sıfırken buna denktir. Uç dönemde yatırım = NOPAT × reel g / reel RONIC, borç g ile büyür. Değer = Σ PV(FCFE) + TV / (Ke − g) + nakit + finansal yatırımlar − azınlık payı. FCFE, kaldıraç istikrarlıysa doğrudan; borç oranı değişiyorsa FCFF daha güvenilir.</p>`;
   }
   function renderAPV() {
     const E = S.E, Y = E.Y, o = E.apv, r = S.res;
@@ -9367,7 +9367,7 @@ window.FI = (function () {
     let h = `<table class="tb an-tb"><thead><tr><th>Multiple</th><th>Formula</th><th>Justified</th><th>Actual</th><th>Base (per share)</th><th>Implied price</th><th>vs price</th><th>Reading</th></tr></thead><tbody>`;
     J.rows.forEach((x) => { const u = isN(x.px) && px ? (x.px / px - 1) * 100 : null; h += `<tr><td>${x.n}</td><td class="mu">${x.f}</td><td class="yl">${isN(x.j) ? nf(x.j, 2) + 'x' : '—'}</td><td>${isN(x.a) && x.a > 0 ? nf(x.a, 2) + 'x' : '—'}</td><td>${nf(x.base, 2)} <span class="mu">${x.bl}</span></td><td class="yl">${nf(x.px, 2)}</td><td class="${u >= 0 ? 'up' : 'dn'}">${sg(u, 0, '%')}</td><td class="mu">${isN(x.j) && x.j > 0 && isN(x.a) && x.a > 0 ? (x.a < x.j * 0.85 ? 'actual below justified → cheap' : x.a > x.j * 1.15 ? 'actual above justified → rich' : 'in line') : ''}</td></tr>`; });
     h += `</tbody></table><div class="an-kpis" style="margin-top:6px">${KP('Inputs', 'r ' + pc(J.r) + ' · g ' + pc(J.g), 'payout p ' + pc(J.p, 0) + ' · normalized ROE ' + pc(J.roeF) + (isN(J.pmF) ? ' · net margin ' + pc(J.pmF) : ''))}${KP('No-growth value (E₁ / r)', nf(J.e1r, 2), 'no-growth P/E ' + nf(J.peNoG, 1) + 'x')}${KP('PVGO', nf(J.pvgo, 2), isN(J.pvgoSh) ? pc(J.pvgoSh, 0) + ' of the price is growth' : '')}${KP('Growth implied by P/B', pc(J.gPB), J.pbNote || 'g = (ROE − P/B × r) / (1 − P/B)')}</div>
-      <p class="note">Gerekçeli çarpanlar Gordon modelinden: öncü F/K = p / (r − g), cari F/K = p (1 + g) / (r − g), PD/DD = (ROE − g) / (r − g), F/S = net marj × p × (1 + g) / (r − g). r = uç dönem Ke, g = uzun dönem nominal büyüme, p = olgunluktaki sürdürülebilir dağıtım oranı (1 − g / ROE), ROE ve net marj = son beş dönemin medyanı (normalleştirilmiş; ${S.st.cur === 'TRY' && !S.st.bank ? 'UMS 29 ROE reel olduğu için uzun dönem enflasyon eklenir; ' : ''}CFA: ortalama ROE × cari defter değeri). Öncü F/K'da E₁ model tahmini, negatifse E₀ × (1 + g). PVGO = fiyat − E₁ / r: fiyatın büyüme fırsatlarına atfedilen kısmı. Tek aşamalı varsayım olgun şirketler için anlamlıdır.</p>`;
+      <p class="note">Gerekçeli çarpanlar Gordon modelinden: öncü F/K = p / (r − g), cari F/K = p (1 + g) / (r − g), PD/DD = (ROE − g) / (r − g), F/S = net marj × p × (1 + g) / (r − g). r = uç dönem Ke, g = uzun dönem nominal büyüme, p = olgunluktaki sürdürülebilir dağıtım oranı (1 − g / ROE), ROE ve net marj = son beş dönemin medyanı (normalleştirilmiş; ${S.st.cur === 'TRY' && !S.st.bank ? 'UMS 29 ROE reel olduğu için uzun dönem enflasyon eklenir; ' : ''}ortalama ROE × cari defter değeri). Öncü F/K'da E₁ model tahmini, negatifse E₀ × (1 + g). PVGO = fiyat − E₁ / r: fiyatın büyüme fırsatlarına atfedilen kısmı. Tek aşamalı varsayım olgun şirketler için anlamlıdır.</p>`;
     $('#an-justb').innerHTML = h;
   }
   function renderComps() {
@@ -9397,7 +9397,7 @@ window.FI = (function () {
       ${KP('PVGO share of price', pc(J.pvgoSh, 0), 'P = E₁/r + PVGO · P/E ' + nf(J.peNoG, 1) + 'x no-growth + ' + nf(J.peG, 1) + 'x growth')}
       ${KP('Sustainable growth (PRAT)', pc(prat), st.bank ? 'b × ROE' : `b ${pc(b * 100, 0)} × margin ${pc(pm)} × turnover ${nf(at, 2)} × leverage ${nf(lev, 2)}`)}
       ${KP('PEG', isN(peg) ? nf(peg, 2) : '—', 'P/E ' + nf(row.pe, 1) + 'x ÷ forecast EPS growth ' + pc(epsG) + (inp.cur === 'TRY' ? ' (nominal)' : ''))}</div>
-      <p class="note">Piyasa fiyatından beklentinin çıkarılması (CFA: inferring market expectations): diğer girdiler sabitken fiyatı açıklayan büyüme veya getiri. Çıkan değer şirketin tarihsel büyümesi, sektör ve ekonominin nominal büyümesiyle karşılaştırılmalıdır. Sürdürülebilir büyüme = kârın elde tutulan payı × ROE; DuPont ile marj × aktif devir hızı × kaldıraç.</p>`;
+      <p class="note">Piyasa fiyatından beklentinin çıkarılması: diğer girdiler sabitken fiyatı açıklayan büyüme veya getiri. Çıkan değer şirketin tarihsel büyümesi, sektör ve ekonominin nominal büyümesiyle karşılaştırılmalıdır. Sürdürülebilir büyüme = kârın elde tutulan payı × ROE; DuPont ile marj × aktif devir hızı × kaldıraç.</p>`;
   }
 
   // ---------------- financial history
