@@ -2,14 +2,14 @@
 market: fx
 symbols: calendar
 source: doviz.com ekonomik takvim (borsapy)
-timestamp: 2026-12-07T16:46:23
+timestamp: 2026-12-07T18:28:23
 period: this_week
 country_filter: TR
 importance: mid ve üstü
 ## events
 ```tsv
 date	time	country	event	importance	actual	forecast	previous
-2026-12-07	2026-12-07 17:30:00	TR	Hazine Nakit Bakiyesi	mid			-330
+2026-12-07	2026-12-07 17:30:00	TR	Hazine Nakit Bakiyesi	mid	27,17		-330
 2026-12-10	2026-12-10 10:00:00	TR	Sanayi Üretimi (Aylık)	mid			%2,1
 2026-12-10	2026-12-10 10:00:00	TR	Sanayi Üretimi (Yıllık)	high			%2,6
 2026-12-10	2026-12-10 14:00:00	TR	Gecelik Borçlanma Faiz Oranı	mid			
