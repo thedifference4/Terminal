@@ -1,6 +1,6 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-07 12:46 Istanbul
+updated: 2026-12-07 13:53 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
@@ -28,11 +28,11 @@ bddk_npl	BDDK	Bankacılıkta takipteki alacakların toplam kredilere oranı haft
 bddk_ratios	BANKACILIK	Bankacılık sektörünün özkaynak kârlılığı Ekim'de %21,0 oldu; bir yıl önce %25,5 seviyesindeydi. Sermaye yeterlilik oranı %16,8.	bddk	data	BDDK	2	2026-10
 bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı Ekim'de %3,24, kredilerin mevduata oranı %92,8 oldu.	bddk	data	BDDK	1	2026-10
 fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Aralık 2026 vadesinde 52,058'den, Kasım 2027 vadesinde 67,797'den işlem görüyor.	piyasa	deriv	VPPK	2	
-metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %5,25 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
+metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %5,37 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
 metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %2,39 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
-vix	OYNAKLIK	Wall Street'in korku endeksi VIX 21,5'te bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
+vix	OYNAKLIK	Wall Street'in korku endeksi VIX 22,3'te bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
 cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 262 baz puan seviyesinde; son bir aydaki değişim %3,3.	piyasa	credit		2	
-breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %9 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 39, teknik görünümü olumlu hisse sayısı 7.	ısı	heat	BIST	2	
+breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %10 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 39, teknik görünümü olumlu hisse sayısı 7.	ısı	heat	BIST	2	
 breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %47 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
 fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde CCOLA, AHGAZ ve ALARK yer alıyor.	skor	heat	TEMEL	2	
 fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: ANSGR, GRSEL, ANHYT, LMKDC. Bu hisselerde temel skor 100 üzerinden 80 puana kadar çıkıyor.	skor	heat	TEMEL	1	
