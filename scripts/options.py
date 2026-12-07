@@ -22,7 +22,7 @@ OPT = ROOT / 'data' / 'options.txt'
 RISK = ROOT / 'data' / 'risk_hist.txt'
 FUTB = ROOT / 'data' / 'futbasis.txt'
 UNDS = ['SPY', 'QQQ', 'IWM', 'GLD', 'TLT']
-FACTORS = ['SPY', 'QQQ', 'IWM', 'EEM', 'TLT', 'IEF', 'HYG', 'LQD', 'EMB', 'GLD', 'GC=F', 'CL=F', 'EURUSD=X', 'USDTRY=X', 'EURTRY=X', 'XU100.IS', '^TNX', '^IRX']
+FACTORS = ['SPY', 'QQQ', 'IWM', 'EEM', 'TLT', 'IEF', 'HYG', 'LQD', 'EMB', 'GLD', 'GC=F', 'CL=F', 'EURUSD=X', 'USDTRY=X', 'EURTRY=X', 'XU100.IS', '^TNX', '^IRX', '^VIX', '^VXN']
 NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime('%Y-%m-%d %H:%M')
 
 
@@ -146,8 +146,28 @@ def futures():
 
 def main():
     c = chains()
-    if len(c) >= 2:
-        OPT.write_text(json.dumps({'asof': NOW, 'source': 'Yahoo Finance via yfinance (scripts/options.py)', 'und': c}, separators=(',', ':')), encoding='utf-8')
+    # outside the US session Yahoo returns chains with zero bid/ask and open interest: keep the last quoted chain instead
+    try:
+        old = json.loads(OPT.read_text(encoding='utf-8')).get('und', {})
+    except Exception:  # noqa: BLE001
+        old = {}
+    def quoted(u):
+        rows = [r for e in u.get('exps', []) for side in ('c', 'p') for r in e.get(side, [])]
+        return bool(rows) and sum(1 for r in rows if (r[1] or 0) > 0 and (r[2] or 0) > 0) >= 0.3 * len(rows)
+    for s, u in list(c.items()):
+        u['asof'] = NOW
+        if not quoted(u):
+            if s in old and quoted(old[s]):
+                c[s] = dict(old[s], asof=old[s].get('asof', '2026-12-07 00:17'))
+                print(f'{s}: no live quotes, kept the previous chain')
+            else:
+                del c[s]
+    for s, u in old.items():
+        u.setdefault('asof', '2026-12-07 00:17')
+        if s not in c and quoted(u):
+            c[s] = u
+    if len(c) >= 2 and c != old:
+        OPT.write_text(json.dumps({'asof': max(u.get('asof', '') for u in c.values()), 'source': 'Yahoo Finance via yfinance (scripts/options.py)', 'und': c}, separators=(',', ':')), encoding='utf-8')
     else:
         print('too few option chains; options.txt kept', file=sys.stderr)
     h = history()

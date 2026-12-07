@@ -112,7 +112,11 @@
   });
   dash.draw('icvs-ins', (tb) => {
     tb.replaceChildren(); const c = curve(IC.k); if (!c) return;
-    (c.meta.ins || []).forEach((x) => { const tr = tb.insertRow(); cell(tr, x.type, 'mu'); cell(tr, x.label, 'hi'); cell(tr, isN(x.t) ? N(x.t, 2) + 'Y' : '—', 'r mu'); cell(tr, isN(x.quote) ? N(x.quote, 3) : '—', 'r'); cell(tr, x.unit || '', 'mu'); cell(tr, x.src || '', 'mu').style.fontSize = '10px'; });
+    // the MPC path is listed in full on Money Markets › PPK; here it collapses to one summary row with a link
+    const ins = c.meta.ins || [], mpc = ins.filter((x) => x.type === 'MPC step');
+    if (mpc.length > 2) { const tr = tb.insertRow(); cell(tr, 'MPC path', 'mu'); const td = cell(tr, mpc.length + ' meetings to ' + mpc[mpc.length - 1].label, 'hi'); cell(tr, N(mpc[mpc.length - 1].t, 2) + 'Y', 'r mu');
+      cell(tr, N(mpc[0].quote, 2) + ' → ' + N(mpc[mpc.length - 1].quote, 2), 'r'); cell(tr, '% O/N', 'mu'); const s2 = tr.insertCell(); const a2 = document.createElement('a'); a2.href = '#'; a2.dataset.gofn = 'mm/PPK'; a2.textContent = 'full path: Money Markets › PPK'; s2.appendChild(a2); }
+    ins.filter((x) => !(mpc.length > 2 && x.type === 'MPC step')).forEach((x) => { const tr = tb.insertRow(); cell(tr, x.type, 'mu'); cell(tr, x.label, 'hi'); cell(tr, isN(x.t) ? N(x.t, 2) + 'Y' : '—', 'r mu'); cell(tr, isN(x.quote) ? N(x.quote, 3) : '—', 'r'); cell(tr, x.unit || '', 'mu'); cell(tr, x.src || '', 'mu').style.fontSize = '10px'; });
   });
   dash.draw('icvs-src', (tb) => {
     tb.replaceChildren();

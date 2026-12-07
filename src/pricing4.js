@@ -23,14 +23,21 @@
     const out = { asof: o.asof, und: {} };
     Object.entries(o.und).forEach(([s, u]) => {
       const q = (DIV[s] || 0) / 100;
-      out.und[s] = { spot: u.spot, q, exps: u.exps.map((e) => {
-        const T = Math.max((Date.parse(e.exp + 'T21:00:00Z') - Date.now()) / 864e5 / 365, 1 / 365), r = usdR(T), F = u.spot * Math.exp((r - q) * T);
+      out.und[s] = { spot: u.spot, q, asof: u.asof || o.asof, exps: u.exps.map((e) => {
+        const T = Math.max((Date.parse(e.exp + 'T21:00:00Z') - Date.now()) / 864e5 / 365, 1 / 365), r = usdR(T), D = Math.exp(-r * T);
+        // forward implied by put-call parity on the strikes nearest the spot (median), instead of an assumed dividend yield
+        const mid = (x) => x && x[1] > 0 && x[2] > 0 ? (x[1] + x[2]) / 2 : null;
+        const pm = new Map((e.p || []).map((x) => [x[0], mid(x)]));
+        const cand = (e.c || []).map((x) => { const c = mid(x), pp = pm.get(x[0]); return isN(c) && isN(pp) ? { K: x[0], F: x[0] + (c - pp) / D } : null; }).filter(Boolean).sort((a, b) => Math.abs(a.K - u.spot) - Math.abs(b.K - u.spot)).slice(0, 6).map((x) => x.F).sort((a, b) => a - b);
+        const Fpar = cand.length >= 3 ? cand[Math.floor(cand.length / 2)] : null;
+        const F = isN(Fpar) && Math.abs(Fpar / u.spot - 1) < 0.1 ? Fpar : u.spot * Math.exp((r - q) * T), S0 = F * D; // S0 = forward discounted at r: Black-76 on the forward
+        const qi = Math.log(u.spot / S0) / T; // implied carry: dividends (and borrow) priced in
         const leg = (arr, call) => (arr || []).map(([K, bid, ask, last, vol, oi, yiv]) => {
-          const mid = bid > 0 && ask > 0 ? (bid + ask) / 2 : last; const iv = mid > 0 ? Q.bsIV(mid, u.spot, K, T, r, q, call) : null;
-          const g = isN(iv) ? Q.bs(u.spot, K, T, iv, r, q, call) : null;
-          return { K, bid, ask, last, vol, oi, yiv, mid, iv, delta: g ? g.delta : null, gamma: g ? g.gamma : null, vega: g ? g.vega / 100 : null, theta: g ? g.theta / 365 : null };
+          const md = bid > 0 && ask > 0 ? (bid + ask) / 2 : last; const iv = md > 0 ? Q.bsIV(md, S0, K, T, r, 0, call) : null;
+          const g = isN(iv) ? Q.bs(S0, K, T, iv, r, 0, call) : null, sc = S0 / u.spot;
+          return { K, bid, ask, last, vol, oi, yiv, mid: md, iv, delta: g ? g.delta * sc : null, gamma: g ? g.gamma * sc * sc : null, vega: g ? g.vega / 100 : null, theta: g ? g.theta / 365 : null };
         });
-        return { exp: e.exp, T, r, F, days: Math.round(T * 365), c: leg(e.c, true), p: leg(e.p, false) };
+        return { exp: e.exp, T, r, F, qi, fsrc: isN(Fpar) && F === Fpar ? 'parity' : 'model', days: Math.round(T * 365), c: leg(e.c, true), p: leg(e.p, false) };
       }) };
     });
     return (CH = out);
@@ -47,7 +54,7 @@
     const s1 = el('select'); unds.forEach((k) => s1.appendChild(el('option', { value: k, text: k }))); s1.value = OM.und;
     const s2 = el('select'); u.exps.forEach((e) => s2.appendChild(el('option', { value: e.exp, text: e.exp + ' (' + e.days + 'd)' }))); s2.value = OM.exp;
     const s3 = el('select'); [[5, '±5%'], [10, '±10%'], [20, '±20%']].forEach(([v, t]) => s3.appendChild(el('option', { value: v, text: t }))); s3.value = OM.range;
-    s1.addEventListener('change', () => { OM.und = s1.value; OM.exp = null; ['omon-ctl', 'omon-k', 'omon-tbl'].forEach((n) => dash.draw(n)); });
+    s1.addEventListener('change', () => { OM.und = s1.value; OM.exp = null; ['omon-ctl', 'omon-k', 'omon-tbl', 'ovdv-smile', 'ovdv-term', 'ovdv-grid'].forEach((n) => dash.draw(n)); });
     s2.addEventListener('change', () => { OM.exp = s2.value; ['omon-k', 'omon-tbl'].forEach((n) => dash.draw(n)); });
     s3.addEventListener('change', () => { OM.range = +s3.value; dash.draw('omon-tbl'); });
     box.append(el('label', { text: 'Underlying' }, [s1]), el('label', { text: 'Expiry' }, [s2]), el('label', { text: 'Strikes' }, [s3]));
@@ -56,8 +63,8 @@
   dash.draw('omon-k', (box) => {
     const x = curExp(); if (!x) { box.replaceChildren(); return; } const { u, e } = x, sm = smile(e), atm = ivAt(sm, e.F);
     const oiC = d3.sum(e.c, (r) => r.oi), oiP = d3.sum(e.p, (r) => r.oi), c25 = ivAtDelta(e, 0.25, true), p25 = ivAtDelta(e, -0.25, false);
-    kvGrid(box, [['Spot', N(u.spot, 2)], ['Forward', N(e.F, 2)], ['ATM implied vol', isN(atm) ? N(atm * 100, 1) + '%' : '—'], ['25Δ risk reversal', isN(c25) && isN(p25) ? N((c25 - p25) * 100, 1) + ' vol' : '—'],
-      ['25Δ butterfly', isN(c25) && isN(p25) && isN(atm) ? N(((c25 + p25) / 2 - atm) * 100, 1) + ' vol' : '—'], ['Put/call open interest', oiC ? N(oiP / oiC, 2) : '—'], ['Days to expiry', String(e.days)], ['Chains as of', chains().asof || '—']]);
+    kvGrid(box, [['Spot', N(u.spot, 2)], ['Forward (' + e.fsrc + ')', N(e.F, 2)], ['ATM implied vol', isN(atm) ? N(atm * 100, 1) + '%' : '—'], ['25Δ risk reversal', isN(c25) && isN(p25) ? N((c25 - p25) * 100, 1) + ' vol' : '—'],
+      ['25Δ butterfly', isN(c25) && isN(p25) && isN(atm) ? N(((c25 + p25) / 2 - atm) * 100, 1) + ' vol' : '—'], ['Put/call open interest', oiC ? N(oiP / oiC, 2) : '—'], ['Days · implied div. yield', e.days + ' · ' + N(e.qi * 100, 2) + '%'], ['Quotes as of', u.asof || '—']]);
   });
   dash.draw('omon-tbl', (tb) => {
     tb.replaceChildren(); const x = curExp(); if (!x) { const td = tb.insertRow().insertCell(); td.colSpan = 13; td.className = 'mu'; td.textContent = emptyMsg; return; }
@@ -71,26 +78,21 @@
   });
 
   // ---------- OVDV ----------
-  const DV = { und: 'SPY' };
-  dash.draw('ovdv-ctl', (box) => {
-    const c = chains(), unds = Object.keys(c.und); box.replaceChildren(); if (!unds.length) { box.textContent = emptyMsg; return; } if (!c.und[DV.und]) DV.und = unds[0];
-    const s = el('select'); unds.forEach((k) => s.appendChild(el('option', { value: k, text: k }))); s.value = DV.und; s.addEventListener('change', () => { DV.und = s.value; ['ovdv-smile', 'ovdv-term', 'ovdv-grid'].forEach((n) => dash.draw(n)); });
-    box.append(el('label', { text: 'Underlying' }, [s]));
-  });
+  
   const COLS = ['#ffa028', '#3cc8f0', '#2ee66b', '#c792ea', '#ff6b6b', '#ffd23c', '#8a8a8a', '#7fd4ff'];
   dash.draw('ovdv-smile', (el2) => {
-    const u = chains().und[DV.und]; if (!u) { el2.innerHTML = '<div class="tt-empty">' + emptyMsg + '</div>'; return; }
+    const u = chains().und[OM.und]; if (!u) { el2.innerHTML = '<div class="tt-empty">' + emptyMsg + '</div>'; return; }
     TT.xy(el2, u.exps.filter((e) => e.days >= 5 || u.exps.length < 3).map((e, i) => ({ name: e.exp + ' (' + e.days + 'd)', color: COLS[i % COLS.length], width: 1.6, values: smile(e).map((x) => ({ x: x.K / e.F * 100, y: x.iv * 100 })) })),
       { height: 260, xFit: true, xFmt: (v) => N(v, 0) + '%', yFmt: (v) => N(v, 0) + '%', tipX: (v) => 'strike ' + N(v, 1) + '% of forward', tipY: (v) => N(v, 2) + '%' });
   });
   dash.draw('ovdv-term', (el2) => {
-    const u = chains().und[DV.und]; if (!u) { el2.replaceChildren(); return; }
+    const u = chains().und[OM.und]; if (!u) { el2.replaceChildren(); return; }
     const pts = u.exps.map((e) => { const sm = smile(e), atm = ivAt(sm, e.F), c25 = ivAtDelta(e, 0.25, true), p25 = ivAtDelta(e, -0.25, false); return { d: e.days, atm, rr: isN(c25) && isN(p25) ? (c25 - p25) : null, bf: isN(c25) && isN(p25) && isN(atm) ? (c25 + p25) / 2 - atm : null }; });
     TT.xy(el2, [{ name: 'ATM vol, %', color: '#ffa028', width: 2, dots: true, values: pts.filter((p) => isN(p.atm)).map((p) => ({ x: p.d, y: p.atm * 100 })) }, { name: '25Δ risk reversal, vol', color: '#ff6b6b', width: 1.6, dots: true, values: pts.filter((p) => isN(p.rr)).map((p) => ({ x: p.d, y: p.rr * 100 })) },
       { name: '25Δ butterfly, vol', color: '#2ee66b', width: 1.6, dots: true, values: pts.filter((p) => isN(p.bf)).map((p) => ({ x: p.d, y: p.bf * 100 })) }], { height: 220, xFmt: (v) => N(v, 0) + 'd', yFmt: (v) => N(v, 0), tipX: (v) => N(v, 0) + ' days', tipY: (v) => N(v, 2) });
   });
   dash.draw('ovdv-grid', (tb) => {
-    tb.replaceChildren(); const u = chains().und[DV.und]; if (!u) return; const M = [80, 90, 95, 97.5, 100, 102.5, 105, 110, 120];
+    tb.replaceChildren(); const u = chains().und[OM.und]; if (!u) return; const M = [80, 90, 95, 97.5, 100, 102.5, 105, 110, 120];
     const hd = tb.insertRow(); cell(hd, 'Expiry · strike % of fwd →', 'mu'); M.forEach((m) => cell(hd, N(m, m % 1 ? 1 : 0) + '%', 'r mu'));
     u.exps.forEach((e) => { const sm = smile(e), tr = tb.insertRow(); cell(tr, e.exp + ' (' + e.days + 'd)', 'hi');
       M.forEach((m) => { const K = e.F * m / 100, v = sm.length && K >= sm[0].K * 0.98 && K <= sm[sm.length - 1].K * 1.02 ? ivAt(sm, K) : null; const c = cell(tr, isN(v) ? N(v * 100, 1) : '—', 'r'); if (isN(v)) c.style.background = 'rgba(255,160,40,' + Math.min(0.5, Math.max(0.05, (v - 0.08) * 1.2)) + ')'; }); });

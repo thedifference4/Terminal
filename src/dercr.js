@@ -1,7 +1,7 @@
 // Derivatives (volatility monitor, index & FX futures basis) and Credit (Türkiye loan rates, loan growth, non-performing loans).
 (function () {
   const P = window.TTparse;
-  ['volq1', 'volq2', 'volh', 'spxd', 'futq', 'futs_spot'].forEach((id) => dash.loader(id, { description: '', fn: P.tsv }));
+  ['volq1', 'volq2', 'volh', 'spxd'].forEach((id) => dash.loader(id, { description: '', fn: P.tsv }));
   ['cr_rates', 'cr_loans'].forEach((id) => dash.loader(id, { description: '', fn: P.md() }));
   const isN = (v) => typeof v === 'number' && isFinite(v);
   const R2 = (v) => isN(v) ? Math.round(v * 100) / 100 : null;
@@ -15,12 +15,10 @@
   window.DVOL = VOL;
   dash.calc('dv_tbl', { inputs: ['volq1', 'volq2', 'volh'], title: 'dv_tbl', fn: (a, b, h) => [].concat(a || [], b || []).filter((q) => isN(q.current_price) && VOL[q.symbol]).map((q) => {
     const s = hist(h, q.symbol), back = (n) => s.length > n ? s[s.length - 1 - n].close : null;
-    const hi = isN(q.week_52_high) && q.week_52_high > 0 ? q.week_52_high : null, lo = isN(q.week_52_low) && q.week_52_low > 0 ? q.week_52_low : null;
+    const hi = isN(q.week_52_high) && q.week_52_high > 0 ? q.week_52_high : null, lo = isN(q.week_52_low) && q.week_52_low > 0.3 * q.current_price ? q.week_52_low : null; // Yahoo occasionally reports an impossible 52-week low (VXD 2.4)
     return { sym: q.symbol, name: VOL[q.symbol][0], cls: VOL[q.symbol][1], days: VOL[q.symbol][2], v: q.current_price, hi, lo, pct52: hi && lo && hi > lo ? R2((q.current_price - lo) / (hi - lo) * 100) : null, w1: back(1) != null ? R2(q.current_price - back(1)) : null, m1: back(4) != null ? R2(q.current_price - back(4)) : null, spark: s.map((x) => x.close) };
   }) });
   dash.calc('dv_term', { inputs: ['dv_tbl'], title: 'dv_term', fn: (t) => (t || []).filter((r) => /^\^VIX(9D|3M|6M|1Y)?$/.test(r.sym)).sort((a, b) => a.days - b.days) });
-  dash.calc('dv_hist', { inputs: ['volh'], title: 'dv_hist', fn: (h) => { const v = hist(h, '^VIX'), v3 = hist(h, '^VIX3M'), mv = hist(h, '^MOVE'), vv = hist(h, '^VVIX');
-    return v.map((x, i) => ({ date: x.date, vix: x.close, vix3m: v3[i] ? v3[i].close : null, move: mv[i] ? mv[i].close : null, vvix: vv[i] ? vv[i].close : null, ratio: v3[i] ? R2(x.close / v3[i].close) : null })); } });
   // Realised vs implied
   dash.calc('dv_rv', { inputs: ['spxd', 'dv_tbl'], title: 'dv_rv', fn: (h, t) => {
     const imp = (s) => ((t || []).find((r) => r.sym === s) || {}).v;
@@ -40,27 +38,24 @@
   const fxExp = (e) => new Date(+e - 4 * 864e5); // CME FX futures stop two business days before the third Wednesday, i.e. the Monday before
   // assumed dividend yields (%, approximate; used only for the fair-basis column)
   const DIVY = { 'ES=F': 1.2, 'NQ=F': 0.7, 'YM=F': 1.7, 'RTY=F': 1.3, 'NKD=F': 1.6 };
-  dash.calc('df_eq', { inputs: ['futq', 'futs_spot', 'wiq1', 'wiq3', 'gq1'], title: 'df_eq', fn: (f, sp, w1, w3, g) => {
-    const t = asof(), exp = nextQ(t), d = exp ? Math.max(1, Math.round((exp - t) / 864e5)) : null;
-    const q = (rs, s) => ((rs || []).find((r) => r.symbol === s) || {}).current_price;
-    const tb = q(g, '^IRX');
-    return [['ES=F', 'E-mini S&P 500', '^GSPC', w1], ['NQ=F', 'E-mini Nasdaq 100', '^NDX', sp], ['YM=F', 'E-mini Dow', '^DJI', w1], ['RTY=F', 'E-mini Russell 2000', '^RUT', w1], ['NKD=F', 'Nikkei 225 (USD)', '^N225', w3]].map(([fs, name, ss, src]) => {
-      const F = q(f, fs), S = q(src, ss); if (!isN(F) || !isN(S)) return null;
-      const basis = F - S, carry = d ? R2((F / S - 1) * 360 / d * 100) : null;
-      return { fut: fs, name, spot: ss, F, S, basis: R2(basis), basis_pct: R2((F / S - 1) * 100), days: d, expiry: exp ? exp.toISOString().slice(0, 10) : null, carry, tbill: tb, div_implied: isN(carry) && isN(tb) ? R2(tb - carry) : null, fair: isN(tb) && d ? R2(S * (tb - DIVY[fs]) / 100 * d / 360) : null };
-    }).filter(Boolean);
-  } });
-  dash.calc('df_fx', { inputs: ['futq', 'fxq1', 'fi_policy'], title: 'df_fx', fn: (f, fx, pol) => {
-    const t = asof(), e = nextQ(t), exp = e ? fxExp(e) : null, d = exp ? Math.max(1, Math.round((exp - t) / 864e5)) : null;
-    const q = (rs, s) => ((rs || []).find((r) => r.symbol === s) || {}).current_price;
-    const P2 = (c) => ((pol || []).find((r) => r.code === c) || {}).rate;
-    const us = P2('USA');
-    return [['6E=F', 'EUR/USD', 'EURUSD=X', false, 'XM'], ['6B=F', 'GBP/USD', 'GBPUSD=X', false, 'GBR'], ['6S=F', 'CHF/USD', 'USDCHF=X', true, null], ['6A=F', 'AUD/USD', 'AUDUSD=X', false, 'AUS'], ['6C=F', 'CAD/USD', 'USDCAD=X', true, null]].map(([fs, name, ss, inv, pc]) => {
-      const F = q(f, fs), S0 = q(fx, ss); if (!isN(F) || !isN(S0)) return null; const S = inv ? 1 / S0 : S0;
-      const diff = d ? R2((F / S - 1) * 360 / d * 100) : null, pd = isN(us) && pc && isN(P2(pc)) ? R2(us - P2(pc)) : null;
-      return { fut: fs, name, F, S: R2(S * 1e4) / 1e4, pts: R2((F - S) * 1e4), days: d, expiry: exp ? exp.toISOString().slice(0, 10) : null, implied: diff, policy: pd };
-    }).filter(Boolean);
-  } });
+  // Same-minute snapshot of CME futures (front and next quarterly) and cash from scripts/options.py. Calendar-spread carry
+  // (next ÷ front) uses two futures quoted together, so it is free of the stale-cash problem; basis against cash is shown
+  // only when the cash print is within 15 minutes of the futures print.
+  const FB = () => { try { return JSON.parse((window.TT_RAW || {}).futbasis || 'null') || {}; } catch (e) { return {}; } };
+  const futRows = (roots, fxMode, extra) => { const fb = FB(), px = fb.px || {}, con = fb.contracts || {}; const t0 = Date.parse((fb.asof || '').replace(' ', 'T') + ':00+03:00');
+    return roots.map(([root, name, dv, pc]) => { const c = con[root]; if (!c || !c.legs || c.legs.length < 2) return null;
+      const [l1, l2] = c.legs, p1 = px[l1[0]], p2 = px[l2[0]], cs = px[c.cash]; if (!p1) return null;
+      const F1 = p1[0], F2 = p2 ? p2[0] : null, e1 = Date.parse(l1[1]), e2 = Date.parse(l2[1]), d1 = Math.max(1, Math.round((e1 - (isFinite(t0) ? t0 : Date.now())) / 864e5)), dd = Math.round((e2 - e1) / 864e5);
+      let S = cs ? cs[0] : null; if (S != null && c.inv) S = 1 / S;
+      const sync = cs && Math.abs(Date.parse(cs[1]) - Date.parse(p1[1])) <= 15 * 6e4;
+      const lag2 = p2 ? Math.abs(Date.parse(p2[1]) - Date.parse(p1[1])) / 6e4 : null; const carry = isN(F2) && dd > 0 && lag2 <= 60 ? R2((F2 / F1 - 1) * 360 / dd * 100) : null;
+      return Object.assign({ root, name, c1: l1[0].split('.')[0], c2: l2[0].split('.')[0], F1, F2, S: sync ? S : null, Sstale: !sync && S != null ? S : null, t1: p1[1], ts: cs ? cs[1] : null, d1, dd, carry,
+        basis: sync ? R2(F1 - S) : null, basis_pct: sync ? R2((F1 / S - 1) * 100) : null, spread: isN(F2) ? F2 - F1 : null }, extra ? extra(dv, pc) : {}); }).filter(Boolean); };
+  dash.calc('df_eq', { inputs: ['gq1'], title: 'df_eq', fn: (g) => { const tb = ((g || []).find((r) => r.symbol === '^IRX') || {}).current_price;
+    return futRows([['ES', 'E-mini S&P 500', 1.2], ['NQ', 'E-mini Nasdaq 100', 0.7], ['YM', 'E-mini Dow', 1.7], ['RTY', 'E-mini Russell 2000', 1.3], ['NKD', 'Nikkei 225 (USD)', 1.6]], false, (dv) => ({ dy: dv, tbill: tb }))
+      .map((r) => Object.assign(r, { fair: isN(r.S) && isN(tb) ? R2(r.S * (tb - r.dy) / 100 * r.d1 / 360) : null, div_implied: isN(tb) && isN(r.carry) ? R2(tb - r.carry) : null })); } });
+  dash.calc('df_fx', { inputs: ['fi_policy'], title: 'df_fx', fn: (pol) => { const P2 = (c) => ((pol || []).find((r) => r.code === c) || {}).rate; const us = P2('USA');
+    return futRows([['6E', 'EUR/USD', 0, 'XM'], ['6B', 'GBP/USD', 0, 'GBR'], ['6S', 'CHF/USD', 0, 'CHE'], ['6A', 'AUD/USD', 0, 'AUS'], ['6C', 'CAD/USD', 0, 'CAN']], true, (dv, pc) => ({ policy: isN(us) && isN(P2(pc)) ? R2(us - P2(pc)) : null })); } });
 
   // ---- Credit (Türkiye) ----
   const wk = (rows) => (rows || []).filter((r) => r.tarih).sort((a, b) => a.tarih < b.tarih ? -1 : 1);
@@ -99,24 +94,14 @@
   const spark = (td, s, color) => { s = (s || []).filter(isN); if (s.length < 2) return; const w = 70, h = 16; const x = d3.scaleLinear().domain([0, s.length - 1]).range([1, w - 1]); const e = d3.extent(s); const y = d3.scaleLinear().domain(e[0] === e[1] ? [e[0] - 1, e[0] + 1] : e).range([h - 2, 2]); d3.select(td).append('svg').attr('width', w).attr('height', h).attr('aria-hidden', 'true').append('path').attr('d', d3.line().x((v, i) => x(i)).y((v) => y(v))(s)).style('fill', 'none').style('stroke', color || '#ffa028').style('stroke-width', 1.3); };
   const pctBar = (td, p) => { if (!isN(p)) { td.textContent = '—'; return; } const w = 70; const s = d3.select(td).append('svg').attr('width', w).attr('height', 12).attr('aria-hidden', 'true'); s.append('rect').attr('x', 2).attr('y', 4).attr('width', w - 4).attr('height', 4).style('fill', '#2a2a2a'); s.append('rect').attr('x', 2).attr('y', 4).attr('width', (w - 4) * Math.max(0, Math.min(100, p)) / 100).attr('height', 4).style('fill', p > 75 ? '#ff4545' : p > 40 ? '#ffa028' : '#2ee66b'); };
   const V = (s) => rows('dv_tbl').find((r) => r.sym === s);
+  const FBs = () => { try { return JSON.parse((window.TT_RAW || {}).futbasis || 'null') || {}; } catch (e) { return {}; } };
   const line = (name, id, specs, o) => dash.draw(name, (el) => { const s = rows(id); if (!s.length) return; TT.chart(el, specs.map(([lbl, k, color, w, dash2]) => ({ name: lbl, color, width: w || 1.8, dash: dash2, values: s.filter((r) => isN(r[k])).map((r) => ({ x: D(r.date), y: r[k] })) })).filter((x) => x.values.length), Object.assign({ height: 220, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%' }, o || {})); });
 
   // ===== Derivatives KPIs =====
-  kv('dv-k-vix', () => { const r = V('^VIX'); return r && { text: N(r.v, 2) }; });
-  kv('dv-k-vix-c', () => { const r = V('^VIX'); return r && { text: SN(r.w1) + ' 1W · ' + N(r.pct52, 0) + '% of 52W range', tone: -(r.w1 || 0) }; });
-  kv('dv-k-term', () => { const a = V('^VIX'), b = V('^VIX3M'); return a && b && { text: N(a.v / b.v, 2) }; });
-  kv('dv-k-term-c', () => { const a = V('^VIX'), b = V('^VIX3M'); const q = a && b ? a.v / b.v : null; return a && b && { text: q >= 1.05 ? 'VIX/VIX3M · backwardation (stress)' : q > 1 ? 'VIX/VIX3M · slightly inverted (watch)' : 'VIX/VIX3M · contango (calm)', tone: b.v - a.v }; });
-  kv('dv-k-move', () => { const r = V('^MOVE'); return r && { text: N(r.v, 1) }; });
-  kv('dv-k-move-c', () => { const r = V('^MOVE'); return r && { text: SN(r.m1, 1) + ' 1M · bond vol', tone: -(r.m1 || 0) }; });
-  kv('dv-k-vvix', () => { const r = V('^VVIX'); return r && { text: N(r.v, 1) }; });
-  kv('dv-k-vvix-c', () => { const r = V('^SKEW'); return r && { text: 'SKEW ' + N(r.v, 1) }; });
-  kv('dv-k-rv', () => { const r = rows('dv_rv')[0]; return r && { text: N(r.rv20, 1) + '%' }; });
-  kv('dv-k-rv-c', () => { const r = rows('dv_rv')[0]; return r && { text: 'S&P 20D realised · VIX premium ' + SN(r.vrp, 1), tone: r.vrp }; });
-  kv('dv-k-ovx', () => { const r = V('^OVX'); return r && { text: N(r.v, 1) }; });
-  kv('dv-k-ovx-c', () => { const r = V('^GVZ'); return r && { text: 'oil · gold GVZ ' + N(r.v, 1) }; });
+  kv('dv-k-term-c', () => { const a = V('^VIX'), b = V('^VIX3M'); const q = a && b ? a.v / b.v : null; return a && b && { text: 'VIX ÷ VIX3M = ' + N(q, 2) + (q >= 1.05 ? ', backwardation (stress)' : q > 1 ? ', slightly inverted (watch)' : ', contango (calm)'), tone: b.v - a.v }; });
 
   // VOL
-  dash.draw('dv-term', (el) => { const t = rows('dv_term'); if (!t.length) return; TT.xy(el, [{ name: 'VIX term structure, today', color: '#ffa028', width: 2.4, dots: true, values: t.map((r) => ({ x: r.days, y: r.v })) }], { height: 220, xFmt: (v) => v + 'd', yFmt: (v) => N(v, 0), tipX: (v) => N(v, 0) + ' days', tipY: (v) => N(v, 2) }); });
+  dash.draw('dv-term', (el) => { const t = rows('dv_term'); if (!t.length) return; TT.xy(el, [{ name: 'VIX term structure, today', color: '#ffa028', width: 2.4, dots: true, values: t.map((r) => ({ x: r.days, y: r.v })) }], { height: 220, xFmt: (v) => v + 'd', yFmt: (v) => N(v, 1), tipX: (v) => N(v, 0) + ' days', tipY: (v) => N(v, 2) }); });
   dash.draw('dv-table', (tb) => {
     tb.replaceChildren(); let g = null; const ord = ['Equity', 'Vol-of-vol', 'Skew', 'Rates', 'Commodities'];
     rows('dv_tbl').slice().sort((a, b) => ord.indexOf(a.cls) - ord.indexOf(b.cls) || a.days - b.days).forEach((r) => {
@@ -124,26 +109,35 @@
       const tr = tb.insertRow(); cell(tr, r.sym.replace('^', ''), 'yl'); cell(tr, r.name, 'hi'); cell(tr, N(r.v, 2), 'r'); tone(cell(tr, SN(r.w1), 'r'), -(r.w1 || 0)); tone(cell(tr, SN(r.m1), 'r'), -(r.m1 || 0)); cell(tr, r.lo == null ? '—' : N(r.lo, 1), 'r mu'); cell(tr, r.hi == null ? '—' : N(r.hi, 1), 'r mu'); pctBar(tr.insertCell(), r.pct52); spark(tr.insertCell(), r.spark, '#ffa028');
     });
   });
-  line('dv-hist', 'dv_hist', [['VIX (30-day)', 'vix', '#ffa028', 2.2], ['VIX3M (3-month)', 'vix3m', '#3cc8f0', 1.6]], { height: 210, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 2) });
-  line('dv-move', 'dv_hist', [['MOVE (US Treasury implied vol, bp)', 'move', '#c86bff', 2.2], ['VVIX', 'vvix', '#7fd4ff', 1.4, true]], { height: 210, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) });
-  dash.draw('dv-ratio', (el) => { const s = rows('dv_hist').filter((r) => isN(r.ratio)); if (!s.length) return; TT.chart(el, [{ name: 'VIX ÷ VIX3M (above 1 = inverted, stress)', color: '#ff6b6b', width: 2, values: s.map((r) => ({ x: D(r.date), y: r.ratio })) }], { height: 160, yFmt: (v) => N(v, 2), tipFmt: (v) => N(v, 3), refs: [{ y: 1, label: '1.00' }] }); });
   dash.draw('dv-rv', (tb) => {
     tb.replaceChildren();
     rows('dv_rv').forEach((r) => { const tr = tb.insertRow(); cell(tr, r.name, 'hi'); cell(tr, r.implied_sym.replace('^', '') + ' ' + N(r.implied, 2), 'r yl'); cell(tr, N(r.rv10, 1) + '%', 'r'); cell(tr, N(r.rv20, 1) + '%', 'r'); tone(cell(tr, SN(r.vrp, 1), 'r'), r.vrp); cell(tr, '±' + N(r.move1d, 2) + '%', 'r'); cell(tr, N(r.maxmove, 2) + '%', 'r mu'); });
   });
-  dash.draw('dv-rvc', (el) => { const r = rows('dv_rv'); if (!r.length) return; const vix = r[0].implied, vxn = r[1] && r[1].implied;
-    TT.chart(el, [{ name: 'S&P 500 realised vol, 10-day', color: '#ffa028', width: 2, values: r[0].roll.map((p) => ({ x: D(p.date), y: p.rv10 })) }].concat(r[1] ? [{ name: 'Nasdaq 100 realised vol, 10-day', color: '#3cc8f0', width: 1.6, values: r[1].roll.map((p) => ({ x: D(p.date), y: p.rv10 })) }] : []), { height: 200, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 1) + '%', refs: [{ y: vix, label: 'VIX ' + N(vix, 1) }].concat(isN(vxn) ? [{ y: vxn, label: 'VXN ' + N(vxn, 1) }] : []) }); });
+  dash.draw('dv-rvc', (el) => {
+    let rh = null; try { rh = JSON.parse((window.TT_RAW || {}).risk_hist || 'null'); } catch (e) { rh = null; } const S = (rh && rh.series) || {};
+    const rv20 = (px) => { const out = []; for (let i = 21; i < px.length; i++) { const r = []; for (let j = i - 19; j <= i; j++) r.push(Math.log(px[j][1] / px[j - 1][1])); const m = d3.mean(r); out.push({ x: D(px[i][0]), y: Math.sqrt(d3.sum(r.map((v) => (v - m) ** 2)) / 19) * Math.sqrt(252) * 100 }); } return out; };
+    const lv = (k) => (S[k] || []).map((p) => ({ x: D(p[0]), y: p[1] }));
+    if (S['^VIX'] && S.SPY) { TT.chart(el, [{ name: 'VIX', color: '#ffa028', width: 2, values: lv('^VIX') }, { name: 'S&P 500 realised 20D', color: '#ffa028', width: 1.4, dash: true, values: rv20(S.SPY) },
+      { name: 'VXN', color: '#3cc8f0', width: 1.6, values: lv('^VXN') }, { name: 'Nasdaq 100 realised 20D', color: '#3cc8f0', width: 1.2, dash: true, values: S.QQQ ? rv20(S.QQQ) : [] }].filter((x) => x.values.length), { height: 220, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 1) + '%' }); return; }
+    const r = rows('dv_rv'); if (!r.length) return; // fallback until the first options.py run: one month of closes
+    TT.chart(el, [{ name: 'S&P 500 realised vol, 10-day', color: '#ffa028', width: 2, values: r[0].roll.map((p) => ({ x: D(p.date), y: p.rv10 })) }], { height: 200, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 1) + '%' });
+  });
 
   // FMON
   dash.draw('df-eq', (tb) => {
-    tb.replaceChildren();
-    rows('df_eq').forEach((r) => { const tr = tb.insertRow(); cell(tr, r.fut, 'yl'); cell(tr, r.name, 'hi'); cell(tr, N(r.F, 2), 'r'); cell(tr, r.spot.replace('^', '') + ' ' + N(r.S, 2), 'r mu'); tone(cell(tr, SN(r.basis, 2), 'r'), r.basis); cell(tr, PC(r.basis_pct, 2), 'r'); const fc = cell(tr, SN(r.fair, 1), 'r mu'); fc.title = 'Expected basis in index points: cash × (T-bill − assumed dividend yield) × days/360'; cell(tr, r.days + 'd', 'r mu'); const bad = isN(r.div_implied) && (r.div_implied < -1 || r.div_implied > 5); if (bad) { cell(tr, '—', 'r mu').title = 'Not meaningful: futures and cash prices are from different times'; } else tone(cell(tr, PC(r.carry, 2), 'r'), r.carry); cell(tr, r.tbill == null ? '—' : N(r.tbill, 2) + '%', 'r mu'); if (bad) { cell(tr, '—', 'r mu'); } else cell(tr, PC(r.div_implied, 2), 'r'); const f = cell(tr, bad ? 'timing gap?' : 'ok', bad ? 'dn' : 'mu'); f.title = bad ? 'An implied dividend yield this far from normal (0–4%) usually means the futures and cash prices were taken at different times.' : ''; });
+    tb.replaceChildren(); const r = rows('df_eq'); if (!r.length) { const td = tb.insertRow().insertCell(); td.colSpan = 12; td.className = 'mu'; td.textContent = 'Waiting for the futures snapshot (scripts/options.py, GitHub Actions, US session).'; return; }
+    r.forEach((x) => { const tr = tb.insertRow(); cell(tr, x.root, 'yl'); cell(tr, x.name, 'hi'); cell(tr, x.c1, 'mu'); cell(tr, N(x.F1, 2), 'r');
+      const sc = cell(tr, isN(x.S) ? N(x.S, 2) : '—', 'r mu'); if (!isN(x.S)) sc.title = 'Cash market not trading at the snapshot time, so no basis is shown';
+      tone(cell(tr, isN(x.basis) ? SN(x.basis, 2) : '—', 'r'), x.basis); cell(tr, isN(x.fair) ? SN(x.fair, 1) : '—', 'r mu'); cell(tr, x.d1 + 'd', 'r mu');
+      cell(tr, x.c2 + ' ' + N(x.F2, 2), 'r mu'); tone(cell(tr, PC(x.carry, 2), 'r yl'), 0); cell(tr, isN(x.tbill) ? N(x.tbill, 2) + '%' : '—', 'r mu'); cell(tr, PC(x.div_implied, 2), 'r'); });
   });
   dash.draw('df-fx', (tb) => {
-    tb.replaceChildren();
-    rows('df_fx').forEach((r) => { const tr = tb.insertRow(); cell(tr, r.fut, 'yl'); cell(tr, r.name, 'hi'); cell(tr, N(r.F, 4), 'r'); cell(tr, N(r.S, 4), 'r mu'); tone(cell(tr, SN(r.pts, 1), 'r'), r.pts); cell(tr, r.days + 'd', 'r mu'); tone(cell(tr, PC(r.implied, 2), 'r'), r.implied); cell(tr, r.policy == null ? '—' : SN(r.policy, 2) + '%', 'r'); const bad = isN(r.implied) && isN(r.policy) && Math.abs(r.implied - r.policy) > 1.5; const f = cell(tr, r.policy == null ? '—' : bad ? 'timing gap?' : 'ok', bad ? 'dn' : 'mu'); f.title = bad ? 'Implied gap far from the policy-rate gap: spot and futures were probably quoted at different times.' : ''; });
+    tb.replaceChildren(); const r = rows('df_fx'); if (!r.length) { const td = tb.insertRow().insertCell(); td.colSpan = 9; td.className = 'mu'; td.textContent = 'Waiting for the futures snapshot.'; return; }
+    r.forEach((x) => { const tr = tb.insertRow(); cell(tr, x.root, 'yl'); cell(tr, x.name, 'hi'); cell(tr, x.c1 + ' ' + N(x.F1, 4), 'r'); cell(tr, x.c2 + ' ' + N(x.F2, 4), 'r mu'); cell(tr, isN(x.S) ? N(x.S, 4) : isN(x.Sstale) ? N(x.Sstale, 4) : '—', 'r mu');
+      tone(cell(tr, isN(x.spread) ? SN(x.spread * 1e4, 1) : '—', 'r'), x.spread); cell(tr, x.dd + 'd', 'r mu'); tone(cell(tr, PC(x.carry, 2), 'r yl'), x.carry); cell(tr, isN(x.policy) ? SN(x.policy, 2) + '%' : '—', 'r');
+      const gap = isN(x.carry) && isN(x.policy) ? x.carry - x.policy : null; cell(tr, isN(gap) ? SN(gap, 2) : '—', 'r mu'); });
   });
-  dash.draw('df-bars', (el) => { const d = rows('df_eq').filter((r) => !(isN(r.div_implied) && (r.div_implied < -1 || r.div_implied > 5))).concat(rows('df_fx').map((r) => ({ name: r.name + ' (FX)', carry: r.implied }))); TT.hbars(el, d.filter((r) => isN(r.carry)).map((r) => ({ label: r.name, v: r.carry, color: /FX/.test(r.name) ? '#3cc8f0' : '#ffa028' })), { lw: 190, refs: [{ v: (rows('df_eq')[0] || {}).tbill, label: '3M T-bill', color: '#2ee66b' }] }); });
+  dash.draw('df-asof', (el) => { const fb = FBs(); el.textContent = fb.asof ? 'Snapshot ' + fb.asof + ' Istanbul · ' + fb.source : 'Waiting for the first snapshot (GitHub Actions, weekdays during the US session).'; });
 
   // ===== Credit KPIs =====
   const LR = (id, k) => { const v = rows(id).filter((r) => isN(r[k])); return v.length ? v[v.length - 1] : null; };
