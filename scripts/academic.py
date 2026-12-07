@@ -11,12 +11,14 @@ Damodaran  https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datacurrent.html
   data/acad/dam/<file>.json   {"file", "url", "title", "group", "region", "desc", "sheets": [{"name", "hdr", "grid"}]}
 Ken French https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html
   every *_CSV.zip; each table inside a file becomes one series file in the explorer's {c, n, d, v} layout:
-  data/acad/ff/<file>__<k>.json   {"t", "file", "table", "f", "c", "n", "d", "v"}
-  Daily files: factor files and industry portfolios are kept daily; for the large daily portfolio grids
-  (size / book-to-market / operating-profitability … sorts) the monthly and annual files carry the same portfolios.
+  data/acad/ff/<file>__<k>.json.gz   {"t", "file", "table", "f", "c", "n", "d", "v"}, gzip (the page inflates it with
+  DecompressionStream) because the published site must stay under GitHub Pages' 1 GB limit.
+  Daily files: factor files (3 and 5 factors, momentum, reversals, international factors) are kept daily; the daily
+  portfolio and industry files are skipped (their monthly, weekly and annual versions carry the same portfolios).
 Index:  data/acad/index.json   both catalogues, used by the REF screen and by scripts/catalog.py (DATA › XPLR).
 """
 import datetime as dt
+import gzip
 import html
 import io
 import json
@@ -63,6 +65,20 @@ def write_json(path, obj):
     if path.exists() and path.read_text(encoding='utf-8') == s:
         return False
     path.write_text(s, encoding='utf-8')
+    return True
+
+
+def write_gz(path, obj):
+    """Deterministic gzip (mtime 0, no file name) so an unchanged table does not produce a commit."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    raw = json.dumps(obj, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode('utf-8')
+    buf = io.BytesIO()
+    with gzip.GzipFile(filename='', mode='wb', fileobj=buf, mtime=0, compresslevel=9) as g:
+        g.write(raw)
+    b = buf.getvalue()
+    if path.exists() and path.read_bytes() == b:
+        return False
+    path.write_bytes(b)
     return True
 
 
@@ -242,7 +258,7 @@ def damodaran():
 
 
 # ------------------------------------------------------------------ Ken French
-DAILY_KEEP = re.compile(r'(factor|industry_portfolios|momentum|reversal|mom_factor)', re.I)
+DAILY_KEEP = re.compile(r'(factor|momentum|reversal)', re.I)
 
 
 def ff_parse(text):
@@ -365,13 +381,18 @@ def french():
             cols, vals = [cols[j] for j in keep], [vals[j] for j in keep]
             name = tt or ('Table ' + str(k + 1))
             obj = {'t': f'{title or fname} — {name}', 'file': fname, 'table': name, 'f': f, 'c': cols, 'n': cols, 'd': [iso(d) for d in dates], 'v': vals}
-            write_json(OUT / 'ff' / f'{stem}__{k}.json', obj)
+            write_gz(OUT / 'ff' / f'{stem}__{k}.json.gz', obj)
             tlist.append({'k': k, 'name': name, 'f': f, 'n': len(cols), 'a': obj['d'][0], 'z': obj['d'][-1], 'rows': len(dates)})
         if tlist:
             n_ok += 1
             cat.append({'id': stem, 'file': fname, 'url': absurl(FF, h), 'title': title or fname, 'section': sect.get(h, ''), 'daily': daily,
                         'notes': ' '.join(notes[:6])[:1200], 'tables': tlist})
     log(f'French: {n_ok} files parsed')
+    # remove tables that are no longer produced (old plain .json files, dropped daily files)
+    keep = {f"{c['id']}__{t['k']}.json.gz" for c in cat for t in c['tables']}
+    for p in (OUT / 'ff').glob('*'):
+        if p.name not in keep:
+            p.unlink()
     return cat
 
 

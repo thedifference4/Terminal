@@ -1,6 +1,7 @@
 """Catalogue of every economic table stored in makro/, for the DATA › XPLR explorer (makro/explorer.html).
 
 Runs on GitHub Actions (ecocore.yml) after the EVDS, BDDK, TBB and TÜİK refreshes. No API calls, no model.
+Also lists Kenneth French's Data Library tables from data/acad/ (scripts/academic.py) as source 'acad'.
 Writes makro/explorer/catalog.json:
   {"asof": ..., "tables": [{"id", "s": source, "p": [level1, level2, level3], "t": title, "f": frequency, "u": unit,
                             "a": first, "z": last, "n": series, "file": path under makro/, "k": file kind, "names": {...}}]}
@@ -150,8 +151,25 @@ def tuik():
     return out
 
 
+def acad():
+    """Kenneth French's Data Library tables (data/acad/, scripts/academic.py), one entry per table."""
+    p = ROOT / 'data' / 'acad' / 'index.json'
+    if not p.exists():
+        return []
+    idx = json.loads(p.read_text(encoding='utf-8'))
+    out = []
+    for f in idx.get('ff', []):
+        sec = f.get('section') or 'Data Library'
+        sub = 'Daily' if f.get('daily') else ''
+        for t in f.get('tables', []):
+            out.append({'id': f"f:{f['id']}__{t['k']}", 's': 'acad', 'p': ['Fama-French · ' + sec[:60], sub or f['title'][:70], ''],
+                        't': f"{f['title']} — {t['name']}"[:200], 'f': t['f'], 'u': '%', 'a': t['a'], 'z': t['z'], 'n': t['n'],
+                        'file': f"../data/acad/ff/{f['id']}__{t['k']}.json.gz", 'k': 'cv'})
+    return out
+
+
 def main():
-    tables = evds() + rows_src('bddk', BDDK_SEC, 'bddk') + rows_src('tbb', TBB_SEC, 'tbb') + tuik()
+    tables = evds() + rows_src('bddk', BDDK_SEC, 'bddk') + rows_src('tbb', TBB_SEC, 'tbb') + tuik() + acad()
     (M / 'explorer').mkdir(exist_ok=True)
     out = M / 'explorer' / 'catalog.json'
     try:
