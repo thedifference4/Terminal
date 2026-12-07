@@ -1,7 +1,7 @@
 ## metadata
 market: fund
 symbols: TI2
-timestamp: 2026-12-04T17:27:44
+timestamp: 2026-12-07T12:06:47
 source: TEFAS (tefas.gov.tr)
 successful_count: 1
 failed_count: 0
@@ -10,19 +10,19 @@ code: TI2
 name: İŞ PORTFÖY HİSSE SENEDİ (TL) FONU (HİSSE SENEDİ YOĞUN FON)
 category: Hisse Senedi Fonu
 company: 
-price: 0.106406
-total_assets: 2584384548.52
-investor_count: 1824
-daily_return: -1.7706
-weekly_return: 0.5462
-return_1m: -2.105
-return_3m: -15.7541
-return_6m: -16.8326
-return_ytd: -3.7694
-return_1y: -1.1639
-return_3y: 78.8702
-return_5y: 934.6162
-category_rank: 119
+price: 0.106118
+total_assets: 2574381490.42
+investor_count: 18233
+daily_return: -0.2707
+weekly_return: -0.8614
+return_1m: -8.1611
+return_3m: -16.2467
+return_6m: -15.8088
+return_ytd: -4.0299
+return_1y: -1.1771
+return_3y: 78.3116
+return_5y: 920.4745
+category_rank: 12
 category_fund_count: 202
 market_share: 1.89
 isin: TRMTI2WWWWW8
@@ -32,23 +32,23 @@ order_open_time: 09:00
 buy_valor_days: 1
 sell_valor_days: 2
 ## portfolio
-date: 2026-12-04
+date: 2026-12-07
 ### allocation
 ```tsv
 code	label	weight
-hs	Hisse Senedi	92.46
-vint	Vadeli İşlemler Nakit Teminatları	4.16
-yyf	Yatırım Fonları Katılma Payları	2.49
-tr	Ters-Repo	0.89
+hs	Hisse Senedi	92.8
+vint	Vadeli İşlemler Nakit Teminatları	4.09
+yyf	Yatırım Fonları Katılma Payları	2.53
+tr	Ters-Repo	0.58
 ```
 ## recent_prices
 ```tsv
 date	price
+2026-12-07	0.106118
 2026-12-04	0.106406
 2026-12-03	0.108324
 2026-12-02	0.108311
 2026-12-01	0.106273
 2026-11-30	0.10704
 2026-11-27	0.105828
-2026-11-26	0.10548
 ```
