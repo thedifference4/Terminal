@@ -1,9 +1,13 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-07 11:06 Istanbul
+updated: 2026-12-07 12:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-07	MEYSU	Geri alım	04.12.2026 Tarihli Pay Alım İşlemleri hk (Düzeltme) (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707280
+2026-12-07	BUCIM	Yönetim	Mali İdari Genel Müdür Yardımcısının görevden ayrılması	KAP	https://www.kap.org.tr/tr/Bildirim/1707278
+2026-12-07	MRBAS	Finansman	Finansman Bonosu Kupon Ödemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707255
+2026-12-07	TVB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil 37. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707248
 2026-12-07	ISFAK	Finansman	Nitelikli Yatırımcıya Borçlanma Aracı İhracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707197
 2026-12-07	GARFL	Finansman	TRFGFYHA2611 ISIN Kodlu İhraç İtfa	KAP	https://www.kap.org.tr/tr/Bildirim/1707193
 2026-12-07	TAVHL	Finansman	Yurt Dışı Tahvil 6. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707180
@@ -11,7 +15,6 @@ date	code	type	summary	source	url
 2026-12-07	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1707157
 2026-12-07	TKFEN	Özel durum	Tekfen İnşaat Yeni Proje hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707143
 2026-12-07	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1707117
-2026-12-07	MEYSU	Geri alım	04.12.2026 Tarihli Pay Alım İşlemleri hk	KAP	https://www.kap.org.tr/tr/Bildirim/1707113
 2026-12-07	ARDYZ	Geri alım	04.12.2026 Tarihli Hisse Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1707099
 2026-12-07	ONCSM	Sermaye	Bedelsiz Sermaye Artırımına İlişkin İhraç Belgesi ve Tadil Metninin Onaylanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707097
 2026-12-07	BIOEN	Birleşme	Kantur ? Akdaş İnşaat Gıda Pazarlama Sanayi ve Ticaret A.Ş.'nin ("ITC") Şirketimiz Tarafından Devralınması Suretiyle Birleşme İşlemleri Rekabet Kurulu Başvurusu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707085
@@ -66,9 +69,7 @@ date	code	type	summary	source	url
 2026-12-04	BLKOM	Finansman	TRFBLKMA2617 ISIN Kodlu Kodlu Tahvilin 2. Kupon ve İtfa Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706838
 2026-12-04	KPEKS	Yeni iş	İhale Sonucu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706826
 2026-12-04	GGBVK	Finansman	TRDGLVKA2613 Kira sertifikasının 150.000.000,00 TL kısmının geri alınması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706816
-2026-12-04	ISFAK	Finansman	TRFISFAA2614 ISIN Kodlu Finansman Bonosu Kupon Oranı Açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1706809
 2026-12-04	AAGYO	Yönetim	Bağımsız Yönetim Kurulu Üyesi Ataması ve Komite Görevlendirmeleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706807
-2026-12-04	AKM	Finansman	Nitelikli Yatırımcıya Borçlanma Aracı İtfa ve Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706806
 2026-12-04	LUKSK	Birleşme	Maddi Duran Varlık Satın Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706805
 2026-12-04	SDTTR	Yeni iş	Yeni İş İlişkisi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706791
 2026-12-04	HKTM	Temettü	Kar Payı Dağıtım Kararının Görüşüldüğü Olağan Genel Kurulu Toplantısının Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1706777
@@ -153,7 +154,6 @@ date	code	type	summary	source	url
 2026-12-02	EKGYO	Özel durum	İş Birliği Protokolü	KAP	https://www.kap.org.tr/tr/Bildirim/1705709
 2026-12-02	OYAKC	Yönetim	Olağanüstü Genel Kurul Toplantısı Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1705708
 2026-12-02	CASA	Özel durum	Vergi Davasının Şirketimiz Lehine Sonuçlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705706
-2026-12-02	FLAP	Yönetim	Güncel Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1705696
 2026-12-02	FLAP	Sermaye	Bedelsiz Sermaye Artırımı Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1705683
 2026-12-02	NETAS	Özel durum	Haber ve Söylentilere İlişkin Kamuoyu Açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1705669
 2026-12-02	KTLEV	Özel durum	Emlak Konut GYO A.Ş. ile İş Birliği Protokolü Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705665
