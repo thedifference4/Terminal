@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-07 21:06 Istanbul
+updated: 2026-12-07 22:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-07	EBEBK	Özel durum	Kasım 2026 Operasyonel Veriler	KAP	https://www.kap.org.tr/tr/Bildirim/1708096
+2026-12-07	EKIM	Geri alım	7 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708094
+2026-12-07	YYAPI	Yönetim	2025 Yılı Olağan Genel Kurul Toplantısı Sonuçlarının Tescil ve İlanı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708093
+2026-12-07	TMKS	Finansman	Türkiye Menkul Kıymetleştirme Şirketi Fibabanka İkinci Varlık Finansmanı Fonu (TRPTMKSA2618) Kupon Oranı Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708092
+2026-12-07	AZTEK	Geri alım	07.12.2026 Tarihli Pay Geri Alım İşlemleri (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708091
 2026-12-07	OZKGY	Özel durum	Maddi Duran Varlık Satımı	KAP	https://www.kap.org.tr/tr/Bildirim/1708090
 2026-12-07	DAGI	Geri alım	07 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708089
 2026-12-07	ULUUN	Yönetim	Esas Sözleşme Değişikliğinin Tescil Edilmesi Hakkında (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708088
@@ -28,8 +33,6 @@ date	code	type	summary	source	url
 2026-12-07	LYDYE	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1708051
 2026-12-07	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708050
 2026-12-07	GLYHO	Sermaye	Bağlı Ortaklıkların sermaye artırımlarına iştirak edilmesi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708049
-2026-12-07	GLYHO	Geri alım	07.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708048
-2026-12-07	PCILT	Geri alım	07.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708045
 2026-12-07	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1708042
 2026-12-07	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708041
 2026-12-07	HALKB	Yönetim	Teşkilat Şeması Değişikliği ve Genel Müdür Yardımcısı Atamaları	KAP	https://www.kap.org.tr/tr/Bildirim/1708033
@@ -63,7 +66,6 @@ date	code	type	summary	source	url
 2026-12-07	CAGFA	Finansman	TRFCGDF32716 ISIN Kodlu İhracın 3.Kupon Faiz Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707672
 2026-12-07	GOODY	Yatırım	Yatırımcı İlişkileri Personeli	KAP	https://www.kap.org.tr/tr/Bildirim/1707644
 2026-12-07	PSDTC	Yönetim	Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1707628
-2026-12-07	FIN	Finansman	MTN programı kapsamında yurtdışında ihraç edilen borçlanma aracının ihracı	KAP	https://www.kap.org.tr/tr/Bildirim/1707617
 2026-12-07	ATLFA	Özel durum	Şube Kapanışı	KAP	https://www.kap.org.tr/tr/Bildirim/1707615
 2026-12-07	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1707570
 2026-12-07	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1707557
@@ -95,7 +97,6 @@ date	code	type	summary	source	url
 2026-12-04	ULUUN	Temettü	2025 Yılı Kar Payı Dağıtımı Genel Kurul Sonucu Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1707042
 2026-12-04	TCELL	Özel durum	Proje Bazlı Devlet Yardımı Alınması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707036
 2026-12-04	AKSGY	Özel durum	Enerji tedarik sözleşmesi imzalanması hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707035
-2026-12-04	ALBTN	Yönetim	2025 Yılı Olağan Genel Kurul Toplantı Tutanağına ilişkin düzeltme. (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707024
 2026-12-04	GSDHO	Özel durum	GSD Varlık Yönetimi A.Ş. tarafından Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1707019
 2026-12-04	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1707015
 2026-12-04	MZHLD	Özel durum	Ege Dünya Ticaret Merkezi Ticari ve İktisadi Bütünlüğü İhalesinin Sonucu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707002
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-03	ALBRK	Sermaye	Esas Sözleşme Değişikliğine İlişkin BDDK Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705877
 2026-12-03	BOBET	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705854
 2026-12-03	TCKRC	Yeni iş	İhale Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1705836
-2026-12-03	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1705828
 ```
