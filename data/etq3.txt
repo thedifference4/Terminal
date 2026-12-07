@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLRE, SMH, IBIT, GLD, SLV, USO, VUG, VTV, SCHD, MTUM
-timestamp: 2026-12-07T17:19:45.222175
+timestamp: 2026-12-07T17:32:51.275777
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLRE	State Street Real Estate Select	us	USD	44.39	3519361	29.64		3.3	46.455	39.725	7300609
-SMH	VanEck Semiconductor ETF	us	USD	423.67	4156832	22.87		0.25	671.83	338.06	9764187
-IBIT	iShares Bitcoin Trust ETF	us	USD	26.89	98180652			0	55.6	26.05	52439871
-GLD	SPDR Gold Shares	us	USD	344.56	5954372		2.03	0	509.7	313.96	9404531
-SLV	iShares Silver Trust	us	USD	40.5052	8340925			0	109.83	34.48	19711490
-USO	United States Oil Fund	us	USD	136.865	1185558			0	171.82	65.99	5069550
-VUG	Vanguard Morningstar Growth ETF	us	USD	79.4543	5071893	26.76		0.42	93	69.6333	7154688
-VTV	Vanguard Morningstar Value ETF	us	USD	223.9999	896182	19.1	2.96	1.87	231.99	188.87	2937371
-SCHD	Schwab US Dividend Equity ETF	us	USD	35.5408	14586134	19.12		2.98	36.38	27.21	24519517
-MTUM	iShares MSCI USA Momentum Facto	us	USD	65.73	1159625	24.37		0.71	86.3975	57.355	4955439
+XLRE	State Street Real Estate Select	us	USD	44.38	3691394	29.63		3.3	46.455	39.725	7300609
+SMH	VanEck Semiconductor ETF	us	USD	421.52	4307424	22.76		0.25	671.83	338.06	9764187
+IBIT	iShares Bitcoin Trust ETF	us	USD	26.705	100065113			0	55.6	26.05	52439871
+GLD	SPDR Gold Shares	us	USD	343.4525	6132818		2.02	0	509.7	313.96	9404531
+SLV	iShares Silver Trust	us	USD	40.33	8795233			0	109.83	34.48	19711490
+USO	United States Oil Fund	us	USD	136.87	1203548			0	171.82	65.99	5069550
+VUG	Vanguard Morningstar Growth ETF	us	USD	79.26	5206923	26.69		0.42	93	69.6333	7154688
+VTV	Vanguard Morningstar Value ETF	us	USD	223.74	946136	19.08	2.95	1.87	231.99	188.87	2937371
+SCHD	Schwab US Dividend Equity ETF	us	USD	35.5298	14989856	19.11		2.98	36.38	27.21	24519517
+MTUM	iShares MSCI USA Momentum Facto	us	USD	65.545	1223721	24.3		0.71	86.3975	57.355	4955439
 ```
