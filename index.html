@@ -8625,14 +8625,22 @@ window.FI = (function () {
     const v = st.v; const L = st.last; const TR = row.m === 'BIST';
     const recent = (a, k) => a.slice(Math.max(0, a.length - (k || 3))).filter(isN);
     const sv = m.survey || {};
-    const N = 5;
     const why = {};
+    // real revenue growth: 3-year median, 5-year compound rate, industry expectation (Damodaran) and macro
+    const gHist = med(recent(v.greal, 3));
+    const fyG = st.cols.map((c, i) => (c.ltm ? null : v.greal[i])).filter(isN).slice(-5);
+    const gCagr = fyG.length >= 4 ? med(fyG) : null; // 5-year median: robust to one-off rebounds (e.g. post-pandemic) and commodity swings
+    const diG = S.ref ? damInd(row) : null; const gInd = diG && diG.r && isN(diG.r.g5) ? clamp(((1 + diG.r.g5) / (1 + ((m && m.us_infl_lr) || 2.3) / 100) - 1) * 100, -5, 25) : null;
+    const gMacro = TR ? (sv.gdp_ny || 3.5) : 2.0;
+    const parts = [[gHist, 0.30], [gCagr, 0.25], [gInd, 0.20], [gMacro, 0.25]].filter(([x]) => isN(x)); const wsum = parts.reduce((a, [, w]) => a + w, 0);
+    const g1 = clamp(parts.reduce((a, [x, w]) => a + x * w, 0) / wsum, -5, 25);
+    const N = !st.bank && g1 > 12 ? 10 : 5; // high-growth firms need a longer horizon before the stable phase (Damodaran)
     const s = { N, cur: TR ? 'TRY' : 'USD', method: 'fx', midyear: true, tv: 'gordon', nonop: true };
     // inflation path (TRY: CBRT survey; USD: long-run US)
     const piUS = m.us_infl_lr || 2.3;
     if (TR) {
       const p1 = sv.cpi_12m || 25, p2 = sv.cpi_24m || 18, p5 = sv.cpi_5y || 12;
-      s.infl = [p1, p2, lerp(p2, p5, 1 / 3), lerp(p2, p5, 2 / 3), p5];
+      s.infl = Array.from({ length: N }, (_, i) => (i === 0 ? p1 : i === 1 ? p2 : i >= 4 ? p5 : lerp(p2, p5, (i - 1) / 3)));
       s.term_infl = p5;
       why.infl = `TCMB Piyasa Katılımcıları Anketi (${(sv.date || '').slice(0, 7)}): 12 ay sonrası %${nf(p1)}, 24 ay sonrası %${nf(p2)}, 5 yıl sonrası %${nf(p5)}; aradaki yıllar doğrusal geçiş. Uç değer 5 yıllık beklenti.`;
     } else {
@@ -8640,13 +8648,9 @@ window.FI = (function () {
       why.infl = `Uzun dönem ABD enflasyonu ~%${nf(piUS)} (10 yıllık başabaş enflasyon civarı).`;
     }
     s.infl_us = piUS;
-    // real revenue growth: recent real history blended with macro, fading to the long-run rate
-    const gHist = med(recent(v.greal, 3));
-    const gMacro = TR ? (sv.gdp_ny || 3.5) : 2.0;
-    const g1 = isN(gHist) ? clamp(0.35 * gHist + 0.65 * gMacro, -5, 20) : gMacro;
     s.term_real = TR ? 2.5 : 1.5;
     s.real_g = Array.from({ length: N }, (_, i) => lerp(g1, s.term_real, i / (N - 1)));
-    why.real_g = `Son 3 yılın reel satış büyümesi medyanı ${isN(gHist) ? '%' + nf(gHist) : 'yok'} (%35 ağırlık) ile ${TR ? 'gelecek yıl GSYH beklentisi' : 'ABD potansiyel büyümesi'} %${nf(gMacro)} (%65 ağırlık) → 1. yıl %${nf(g1)} (−5…+20 aralığında sınırlı; emtia fiyatı kaynaklı dalgalanma ileriye taşınmaz), ${N}. yılda uzun dönem reel büyümeye (%${nf(s.term_real)}) doğrusal iniş. ${TR ? 'Tarihsel TL büyümesi TÜFE ile reelleştirildi (UMS 29 sonrası raporlar dönem sonu satın alma gücündedir).' : ''}`;
+    why.real_g = `1. yıl reel büyüme %${nf(g1)} = ağırlıklı ortalama: son 3 yıl medyanı ${isN(gHist) ? '%' + nf(gHist) : 'yok'} (%30), son ${fyG.length} yılın medyanı ${isN(gCagr) ? '%' + nf(gCagr) : 'yok'} (%25), ${diG && diG.name ? 'Damodaran ' + esc(diG.name) + ' sektörü beklenen büyüme (reel) %' + nf(gInd) : 'sektör beklentisi yok'} (%20), ${TR ? 'gelecek yıl GSYH beklentisi' : 'ABD potansiyel büyümesi'} %${nf(gMacro)} (%25); eksik olanların ağırlığı diğerlerine dağıtılır, −5…+25 aralığında sınırlı. ${N}. yılda uzun dönem reel büyümeye (%${nf(s.term_real)}) doğrusal iner.${N === 10 ? ' Büyüme %12\'nin üzerinde olduğu için tahmin ufku 10 yıl: yüksek büyüme dönemi uzun, istikrarlı döneme geçiş kademeli.' : ''}`;
     if (st.bank) return suggestBank(st, row, m, s, why);
     // margins and intensities
     const emL = v.em[L], emMed = med(recent(v.em, 8));
@@ -8720,6 +8724,7 @@ window.FI = (function () {
       why.beta += st.bank ? ` Damodaran sektör ortalaması (${di.regName}, ${esc(di.name)}, ${nf(di.r.n, 0)} şirket): kaldıraçlı β <b>${nf(bl, 2)}</b> (bankada kaldıraç faaliyetin parçası, yeniden kaldıraçlama yapılmaz).${useA('beta', bl)}`
         : ` Damodaran aşağıdan-yukarı β (${di.regName}, ${esc(di.name)}, ${nf(di.r.n, 0)} şirket): kaldıraçsız β ${nf(di.r.bu, 2)} × [1 + (1 − %${nf(t, 0)}) × D/E ${nf(de, 2)}] = <b>${nf(bl, 2)}</b>.${useA('beta', bl)}`;
       if (!isN(row.bt) && isN(bl) && bl > 0) { s.beta = clamp(bl, 0.3, 2.5); why.beta += ' Regresyon olmadığı için öneri aşağıdan-yukarı β.'; }
+      else if (!st.bank && isN(bl) && bl > 0) { const b0 = s.beta; s.beta = clamp((b0 + bl) / 2, 0.4, 2.5); why.beta += ` <b>Öneri: iki betanın ortalaması ${nf(s.beta, 2)}</b> (regresyon betası tek hisse için gürültülü ve şirketin güncel kaldıracını yansıtmayabilir; sektör betası şirketin kendi borç/özkaynak oranıyla yeniden kaldıraçlandı).`; }
     }
     const dtr = m.dam_tr || (S.ref && S.ref.country && S.ref.country.Turkey);
     if (TR && dtr && isN(dtr.crp)) why.crp += ` Damodaran (${esc(dtr.rating || '')}): derece bazlı ÜRP %${nf(dtr.crp * 100, 2)}${useA('crp', dtr.crp * 100)}${isN(dtr.crp_cds) ? `, CDS bazlı %${nf(dtr.crp_cds * 100, 2)}${useA('crp', dtr.crp_cds * 100)}` : ''}; toplam ÖSP %${nf(dtr.erp * 100, 2)}.`;
@@ -9142,6 +9147,7 @@ window.FI = (function () {
   .an-dots{display:inline-flex;gap:2px;vertical-align:middle;margin-left:4px}.an-dots i{width:7px;height:7px;border-radius:50%;display:inline-block}
   .an-vs tr[data-go]{cursor:pointer}.an-vs tr[data-go]:hover td{background:#111}
   .an-fit{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px}.an-fit>div{background:#080808;border:1px solid #1a1a1a;padding:6px 9px;font-size:11px}.an-fit p{margin:4px 0 0;color:var(--mu);line-height:1.45;font-size:10.5px}
+  .an-gap{margin:0;padding-left:16px;font-size:11.5px;line-height:1.6}.an-gap li{margin-bottom:3px}.an-gap b{color:var(--yl)}
   .an-tpl{font-size:11px}.an-tpl td{border:1px solid #1a1a1a;padding:2px 6px}.an-tpl td.th{background:#0d1a26;color:var(--cy);font-weight:700}.an-tpl td.ti{color:#5fb3ff}.an-tpl td.tc{color:var(--tx)}.an-tpl td.to{color:var(--yl);font-weight:700}.an-tpl td.tl{color:var(--mu)}
   `;
 
@@ -9235,6 +9241,7 @@ window.FI = (function () {
     const bank = st.bank;
     $('#an-main').innerHTML = `<div class="an-head" id="an-hd"></div><div class="an-tabs" id="an-tabs" role="tablist">${TABS.map(([k, l], i) => `<button role="tab" data-t="${k}" aria-selected="${S.tab === k}"><b>${i + 1}</b>${l}</button>`).join('')}</div>` +
       T('ov', `<div class="pn" style="margin-top:6px"><div class="bd" id="an-hero"></div></div>` +
+        P('GAP', 'gap', 'Why does the model differ from the price?', 'reverse-engineered from today\'s price', '<div id="an-gapb"></div>') +
         P('VAL', 'vs', 'All methods', 'value per share · weights are editable · click a row for its model', '<div id="an-vsb"></div><div id="an-ffc" class="tt-chart" style="min-height:220px;margin-top:8px"></div>') +
         P('FIT', 'fit', 'Which model fits this company?', 'CFA model-selection criteria', '<div id="an-fitb"></div>') +
         P('CO', 'sum', 'Company summary', 'generated from the filings and market data', '<div id="an-sumb"></div>')) +
@@ -9290,6 +9297,24 @@ window.FI = (function () {
     const F = S.fit; const names = { fcff: 'FCFF', fcfe: 'FCFE', apv: 'APV', ri: 'Residual income', ddm: 'Dividend discount', just: 'Justified multiples', comps: 'Comparables' };
     $('#an-fitb').innerHTML = `<div class="an-fit">${Object.keys(names).filter((k) => F[k]).map((k) => `<div><b>${names[k]}</b> ${dots(F[k][0])} <span class="mu">${FITL[F[k][0]]}</span><p>${F[k][1]}</p></div>`).join('')}</div>
       <p class="note">CFA çerçevesi: temettü politikası kârla tutarlıysa ve azınlık bakışı alınıyorsa DDM; temettü kapasiteden farklıysa, kontrol bakışında veya temettü yoksa FCFE/FCFF; kaldıraç değişiyorsa FCFF/APV; serbest nakit akışı negatifse artık gelir. Birden fazla modeli birlikte kullanmak tahmin hatasını görünür kılar.</p>`;
+  }
+  function renderGap() {
+    const box = $('#an-gapb'); if (!box) return;
+    const r = S.res, row = S.row, st = S.st, inp = S.inp, px = row.px; if (!isN(px) || !isN(r.ps)) { box.innerHTML = '<div class="an-empty">—</div>'; return; }
+    const L = [];
+    if (st.bank) {
+      const d = solve('dr', px, -40, 60), k = solve('dk', px, -15, 30);
+      L.push(`Fiyatı açıklamak için ROE her yıl <b>${sg(d, 1, ' puan')}</b> farklı olmalı (1. yıl ${pc(inp.roe[0])} yerine ${isN(d) ? pc(inp.roe[0] + d) : '—'}) ya da özsermaye maliyeti <b>${isN(k) ? pc(r.R.kePath[0] + k) : '—'}</b> olmalı (model ${pc(r.R.kePath[0])}).`);
+    } else {
+      const mktEV = row.mc + r.nd + r.mi - r.nonop; const evGap = mktEV > 0 ? (r.ev / mktEV - 1) * 100 : null; const eqGap = (r.ps / px - 1) * 100;
+      if (isN(evGap)) L.push(`Model firma değeri ${big(r.ev)}, piyasanın ima ettiği ${big(mktEV)}: fark <b>${sg(evGap, 0, '%')}</b>. Hisse değerinde fark <b>${sg(eqGap, 0, '%')}</b>${Math.abs(eqGap) > Math.abs(evGap) * 1.5 && r.nd > 0 ? ` — net borç (${big(r.nd)}) farkı ${nf(Math.abs(eqGap / (evGap || 1)), 1)} kat büyütüyor (kaldıraç etkisi): firma değerindeki küçük bir varsayım farkı hisse değerinde büyük sapmaya dönüşür` : ''}.`);
+      const g = solve('dg', px, -40, 80), m = solve('dm', px, -40, 60), w = solve('dw', px, -15, 40);
+      L.push(`Fiyat, reel satış büyümesinin <b>${isN(g) ? pc(inp.real_g[0] + g) + ' → ' + pc(inp.real_g[inp.N - 1] + g) : 'modelin aralığı dışında'}</b> olmasını varsayıyor; model ${pc(inp.real_g[0])} → ${pc(inp.real_g[inp.N - 1])} öneriyor.`);
+      L.push(`Ya da ${inp.N}. yıl FAVÖK marjının <b>${isN(m) ? pc(inp.margin[inp.N - 1] + m) : 'aralık dışında'}</b> (model ${pc(inp.margin[inp.N - 1])}), ya da WACC'ın <b>${isN(w) ? pc(r.R.wacc[0] + w) : 'aralık dışında'}</b> (model ${pc(r.R.wacc[0])}) olması gerekir.`);
+      if (isN(r.tvShare)) L.push(`Değerin <b>%${nf(r.tvShare, 0)}</b>'i uç değerden geliyor${r.tvShare > 80 ? ': sonuç büyük ölçüde uzun dönem varsayımlarına (büyüme, getiri, iskonto) bağlı' : ''}.`);
+    }
+    const big2 = Math.abs((r.ps / px - 1) * 100) > 50;
+    box.innerHTML = `<ul class="an-gap">${L.map((x) => `<li>${x}</li>`).join('')}</ul><p class="note">${big2 ? 'Fark büyük: bu genellikle bir hesap hatası değil, piyasanın modelden çok farklı bir gelecek fiyatladığını gösterir (yüksek büyüme beklentisi, risk primi ya da kaldıraç). Hangi varsayımın makul olduğuna karar verip Assumptions sekmesinden girin; tüm yöntemler birlikte güncellenir.' : 'Model ile fiyat arasındaki fark makul aralıkta.'}</p>`;
   }
   function recalcHead() {
     const r = S.res, row = S.row, st = S.st, MM = S.MM; const [vt, vc] = verdict(MM.up);
@@ -9457,7 +9482,7 @@ window.FI = (function () {
     const R = r.R; $('#an-rates').innerHTML = inp.cur === 'TRY' && inp.method !== 'local'
       ? `Ke (USD) = ${nf(inp.rf, 2)} + ${nf(inp.beta, 2)} × (${nf(inp.erp, 2)} + ${nf(inp.crp, 2)}) = <b>%${nf(R.ke, 2)}</b>; Kd (USD) = ${nf(inp.rf, 2)} + ${nf(inp.cds, 2)} + ${nf(inp.spread, 2)} = %${nf(R.kd, 2)}; WACC (USD) = <b>%${nf(R.wUSD, 2)}</b>; Ku (USD, APV) = %${nf(R.ku, 2)}. TRY WACC by year: ${R.wacc.map((x) => '%' + nf(x, 1)).join(' · ')}; terminal %${nf(R.waccT, 1)} (Ke TRY terminal %${nf(R.keT, 1)}).`
       : `Ke = %${nf(R.kePath[0], 2)}${st.bank ? '' : `, WACC = %${nf(R.wacc[0], 2)}, Kd = %${nf(R.kdPath[0], 2)}, Ku = %${nf(R.kuPath[0], 2)}`}${inp.method === 'local' ? ` (TRY 10Y %${nf(m0().tr10, 2)} − CDS %${nf(inp.cds, 2)} as the local risk-free rate)` : ''}.`;
-    renderOverview(); renderOut(); if (!st.bank) { renderFCFE(); renderAPV(); renderRIall(); } renderDDM(); renderJust(); renderComps(); renderImpl();
+    renderOverview(); renderGap(); renderOut(); if (!st.bank) { renderFCFE(); renderAPV(); renderRIall(); } renderDDM(); renderJust(); renderComps(); renderImpl();
     renderScen(); renderSens(); renderRev(); renderFF(); renderBM(); renderTpl(); drawCharts();
   }
 
