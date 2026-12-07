@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""data/options.txt: listed option chains (Yahoo Finance via yfinance) for DERIVATIVES > OMON / OVDV, and
-data/risk_hist.txt: one year of daily closes for the MARS risk factors.
+"""data/options.txt: listed option chains (Yahoo Finance via yfinance) for DERIVATIVES > OMON / OVDV, 
+data/risk_hist.txt: one year of daily closes for the MARS risk factors, and
+data/futbasis.txt: a same-minute snapshot of CME index/FX futures (front and next quarterly contract) and their cash
+markets for DERIVATIVES > FMON, taken during the US session so basis and calendar-spread carry are not distorted by
+comparing a live future with a stale cash close.
 
 options.txt is JSON: {"asof": "...", "und": {SYM: {"spot": x, "exps": [{"exp": "YYYY-MM-DD", "c": [[K, bid, ask, last, vol, oi, yiv]], "p": [...]}]}}}
 Strikes are kept between 75% and 125% of spot; up to 8 expiries per underlying (nearest weeklies, then monthlies to ~1 year).
@@ -17,6 +20,7 @@ import yfinance as yf
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OPT = ROOT / 'data' / 'options.txt'
 RISK = ROOT / 'data' / 'risk_hist.txt'
+FUTB = ROOT / 'data' / 'futbasis.txt'
 UNDS = ['SPY', 'QQQ', 'IWM', 'GLD', 'TLT']
 FACTORS = ['SPY', 'QQQ', 'IWM', 'EEM', 'TLT', 'IEF', 'HYG', 'LQD', 'EMB', 'GLD', 'GC=F', 'CL=F', 'EURUSD=X', 'USDTRY=X', 'EURTRY=X', 'XU100.IS', '^TNX', '^IRX']
 NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime('%Y-%m-%d %H:%M')
@@ -84,6 +88,62 @@ def history():
     return out
 
 
+# ---------- futures snapshot ----------
+MCODE = {3: 'H', 6: 'M', 9: 'U', 12: 'Z'}
+EQF = [('ES', 'CME', '^GSPC'), ('NQ', 'CME', '^NDX'), ('YM', 'CBT', '^DJI'), ('RTY', 'CME', '^RUT'), ('NKD', 'CME', '^N225')]
+FXF = [('6E', 'EURUSD=X', False), ('6B', 'GBPUSD=X', False), ('6S', 'USDCHF=X', True), ('6A', 'AUDUSD=X', False), ('6C', 'USDCAD=X', True)]
+
+
+def third(y, m, wd):
+    d = dt.date(y, m, 1)
+    return d + dt.timedelta(days=(wd - d.weekday()) % 7 + 14)
+
+
+def quarterlies(kind, n=2):
+    today, out = dt.date.today(), []
+    y, m = today.year, today.month
+    while len(out) < n:
+        if m in MCODE:
+            e = third(y, m, 4) if kind == 'eq' else third(y, m, 2) - dt.timedelta(days=2)  # FX: two business days before the 3rd Wednesday
+            if e > today:
+                out.append((MCODE[m] + str(y)[2:], e))
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+    return out
+
+
+def last_prices(syms):
+    out = {}
+    try:
+        df = yf.download(syms, period='1d', interval='1m', group_by='ticker', progress=False, threads=True, prepost=True)
+    except Exception as e:  # noqa: BLE001
+        print(f'download: {str(e)[:120]}', file=sys.stderr)
+        return out
+    for s in syms:
+        try:
+            c = df[s]['Close'].dropna()
+            if len(c):
+                out[s] = [f(c.iloc[-1], 6), c.index[-1].tz_convert('UTC').strftime('%Y-%m-%dT%H:%MZ')]
+        except Exception:  # noqa: BLE001
+            pass
+    return out
+
+
+def futures():
+    eq, fx = quarterlies('eq'), quarterlies('fx')
+    con, syms = {}, []
+    for root, ex, cash in EQF:
+        con[root] = {'cash': cash, 'legs': [[root + c + '.' + ex, e.isoformat()] for c, e in eq]}
+        syms += [x[0] for x in con[root]['legs']] + [cash]
+    for root, spot, inv in FXF:
+        con[root] = {'cash': spot, 'inv': inv, 'legs': [[root + c + '.CME', e.isoformat()] for c, e in fx]}
+        syms += [x[0] for x in con[root]['legs']] + [spot]
+    px = last_prices(sorted(set(syms)))
+    print('futures snapshot', len(px), 'of', len(set(syms)))
+    return con, px
+
+
 def main():
     c = chains()
     if len(c) >= 2:
@@ -95,6 +155,11 @@ def main():
         RISK.write_text(json.dumps({'asof': NOW, 'source': 'Yahoo Finance daily closes via yfinance (scripts/options.py)', 'series': h}, separators=(',', ':')), encoding='utf-8')
     else:
         print('too few risk series; risk_hist.txt kept', file=sys.stderr)
+    con, px = futures()
+    if len(px) >= 10:
+        FUTB.write_text(json.dumps({'asof': NOW, 'source': 'Yahoo Finance 1-minute bars via yfinance (scripts/options.py)', 'contracts': con, 'px': px}, separators=(',', ':')), encoding='utf-8')
+    else:
+        print('too few futures quotes; futbasis.txt kept', file=sys.stderr)
     return 0
 
 
