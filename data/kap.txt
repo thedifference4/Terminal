@@ -1,9 +1,13 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-07 16:42 Istanbul
+updated: 2026-12-07 17:07 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-07	NRBNK	Finansman	TRSNURL62738 ISIN Kodlu Tahvilin 1. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707752
+2026-12-07	VAKVK	Finansman	Tertip İhraç Belgesi (Nitelikli, 3 Milyar TL)	KAP	https://www.kap.org.tr/tr/Bildirim/1707736
+2026-12-07	ALBTN	Özel durum	Bağış ve Yardım Politikası Kabul Edilmesi (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707728
+2026-12-07	AKSFA	Yönetim	Şirketimize CEO, Genel Müdür ve CFO Atanması Hakkında Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1707721
 2026-12-07	KNTFA	Finansman	Kupon Faiz Oranının Belirlenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707713
 2026-12-07	AHSGY	Yönetim	Bilgi Güvenliği Sorumlusu Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1707685
 2026-12-07	BINBN	Yönetim	Şirketimizin Yönetim Kurulu Hakkında Kamuoyu Bilgilendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707680
@@ -35,7 +39,6 @@ date	code	type	summary	source	url
 2026-12-07	TVB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil 37. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707248
 2026-12-07	ISFAK	Finansman	Nitelikli Yatırımcıya Borçlanma Aracı İhracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707197
 2026-12-07	GARFL	Finansman	TRFGFYHA2611 ISIN Kodlu İhraç İtfa	KAP	https://www.kap.org.tr/tr/Bildirim/1707193
-2026-12-07	TAVHL	Finansman	Yurt Dışı Tahvil 6. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707180
 2026-12-07	TMSN	Yönetim	Bağımsız Denetim Kuruluşu Seçiminin Tescili ve TTSG İlanı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707171
 2026-12-07	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1707157
 2026-12-07	TKFEN	Özel durum	Tekfen İnşaat Yeni Proje hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707143
@@ -51,7 +54,6 @@ date	code	type	summary	source	url
 2026-12-06	IZINV	Satış	YAMY STUDIO YAZILIM VE OYUN GELİŞTİRME A.Ş. Payının Satışı	KAP	https://www.kap.org.tr/tr/Bildirim/1707064
 2026-12-06	SARAE	Yeni iş	Yurt İçinde Yerleşik Bir Müşteri ile Yüksek Gerilim Hattı Çelik Direk Temini Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1707063
 2026-12-06	PASEU	Yatırım	Yatırımcılarımızı Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1707062
-2026-12-06	SMRFA	Finansman	TRFSUMFA2614 ISIN Kodlu Finansman Bonosunun Yeniden Yapılandırılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707060
 2026-12-06	DERHL	Geri alım	Geri Alınan Payların Elden Çıkarılması (Metin içindeki Rakam Düzeltildi)	KAP	https://www.kap.org.tr/tr/Bildirim/1707056
 2026-12-05	BRKSN	Özel durum	Payların İntikali ve Mirasçılar Arasında kayden Paylaştırılması Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1707055
 2026-12-05	IEYHO	Yönetim	2025 Yılı Olağan Genel Kurul 2.Toplantı Çağrısı	KAP	https://www.kap.org.tr/tr/Bildirim/1707050
@@ -139,7 +141,6 @@ date	code	type	summary	source	url
 2026-12-03	SAHAR	Finansal	TMKŞ Fair Finansman İkinci Varlık Finansmanı Fonu İhraç Kredi Derecelendirme Not Güncellemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706131
 2026-12-03	HUNER	Özel durum	Yurt Dışı Güneş Enerjisi ve Batarya Projelerimizin Finansmanına İlişkin Gelişmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1706126
 2026-12-03	ONRYT	Yatırım	Yatırımlar İle İlgili Gelişmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1706113
-2026-12-03	ALBTN	Yönetim	Genel Kurul Bilgilendirme Dokümanı Güncellemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706062
 2026-12-03	BUCIM	Sermaye	Şirketimiz Bedelli ve Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706008
 2026-12-03	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705962
 2026-12-03	TUCLK	Sermaye	Kayıtlı Sermaye Tavanı Kabul Edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1705960
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-02	ZRGYO	Özel durum	İstanbul Başakşehir Maddi Duran Varlık Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1705721
 2026-12-02	VKGYO	Özel durum	Şirketimiz Maddi Duran Varlık Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1705719
 2026-12-02	HLGYO	Birleşme	Başakşehir İlçesinde Bulunan 6 Adet Parselin %25lik Kısmının Satın Alımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705718
-2026-12-02	EKGYO	Özel durum	İş Birliği Protokolü	KAP	https://www.kap.org.tr/tr/Bildirim/1705709
 ```
