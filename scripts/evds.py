@@ -54,9 +54,11 @@ def update(p):
     codes = [c.replace('_', '.') for c in cols[1:] if c != 'YEARWEEK']
     today = dt.date.today()
     lb = lookback(order)
-    if os.path.basename(p) == 'bonds.txt' and order:  # one-off deep backfill so the bond yield-history panel has ~a year of prices
+    DEEP = {'bonds.txt': (300, 330), 'mm_daily.txt': (395, 420), 'mm_weekly.txt': (395, 420), 'rates.txt': (395, 420)}
+    if os.path.basename(p) in DEEP and order:  # one-off deep backfill: bond history ~1y; money-market tables back past the previous year-end and 12 months (YTD / 1Y columns)
+        need, deep = DEEP[os.path.basename(p)]
         ds = [dt.datetime.strptime(x, '%d-%m-%Y').date() for x in order if re.fullmatch(r'\d\d-\d\d-\d{4}', x)]
-        if ds and min(ds) > today - dt.timedelta(days=300): lb = 330
+        if ds and min(ds) > today - dt.timedelta(days=need): lb = deep
     start = (today - dt.timedelta(days=lb)).strftime('%d-%m-%Y')
     items = fetch(codes, start, today.strftime('%d-%m-%Y'))
     changed = 0
@@ -71,7 +73,7 @@ def update(p):
         elif any(new[1:]):
             rows[t] = new; order.append(t); changed += 1
     if not changed: return 0
-    if os.path.basename(p) == 'bonds.txt' and all(re.fullmatch(r'\d\d-\d\d-\d{4}', x) for x in order):
+    if os.path.basename(p) in DEEP and all(re.fullmatch(r'\d\d-\d\d-\d{4}', x) for x in order):
         order.sort(key=lambda x: dt.datetime.strptime(x, '%d-%m-%Y'))
     body = ['| ' + ' | '.join(rows[t]) + ' |' for t in order]
     out = lines[:hi + 2] + body + lines[ri:]

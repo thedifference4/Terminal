@@ -34,7 +34,10 @@
     const ser = (rows, k) => (rows || []).filter((r) => isN(r[k])).map((r) => ({ date: r.date || r.tarih, v: r[k] }));
     const add = (grp, name, s, note, unit) => {
       if (!s.length) return; const L = s[s.length - 1]; const back = (n) => s.length > n ? s[s.length - 1 - n].v : null; const ch = (b) => b == null ? null : Math.round((L.v - b) * 100);
-      out.push({ grp, name, value: L.v, date: L.date, c1: unit === 'w' ? null : ch(back(1)), c5: ch(back(unit === 'w' ? 1 : 5)), c21: ch(back(unit === 'w' ? 4 : 21)), note, freq: unit === 'w' ? 'weekly' : 'daily', spark: s.slice(-30).map((x) => x.v) });
+      const t = s.map((x) => +TT.parseD(x.date)), tL = t[t.length - 1];
+      const at = (ms) => { if (!(t[0] <= ms)) return null; let i = t.length - 1; while (i > 0 && t[i] > ms) i--; return s[i].v; };
+      const ye = +new Date(new Date(tL).getFullYear() - 1, 11, 31, 23, 59), y1 = tL - 365 * 864e5;
+      out.push({ grp, name, value: L.v, date: L.date, c1: unit === 'w' ? null : ch(back(1)), c5: ch(back(unit === 'w' ? 1 : 5)), c21: ch(back(unit === 'w' ? 4 : 21)), cy: ch(at(ye)), c1y: ch(at(y1)), note, freq: unit === 'w' ? 'weekly' : 'daily', spark: s.slice(-30).map((x) => x.v) });
     };
     const rr = (rates || []).filter((r) => isN(r.tlref)).sort((a, b) => a.tarih < b.tarih ? -1 : 1).map((r) => ({ date: r.tarih, tlref: r.tlref, aofm: r.aofm, repo: r.bist_repo }));
     add('CBRT', 'One-week repo (policy rate)', ser(d, 'policy'), 'CBRT 1-week repo quote');
@@ -44,7 +47,7 @@
     add('CBRT', 'Avg funding cost (AWFC)', ser(rr, 'aofm'));
     add('Market', 'BIST-TLREF', ser(rr, 'tlref'), 'O/N reference rate');
     add('Market', 'BIST O/N repo, wtd avg', ser(rr, 'repo'));
-    (egri || []).slice(0, 1).concat((egri || []).slice(-1)).forEach((b, i) => out.push({ grp: 'T-bills', name: 'T-bill ' + b.kod.replace('TRB', '').slice(0, 6).replace(/(\d\d)(\d\d)(\d\d)/, '$1.$2.$3') + ' (' + b.gun + 'd), simple', value: b.ois_esdegeri, date: b.tarih, c1: null, c5: null, c21: null, note: 'CBRT indicative price', freq: 'daily', spark: [] }));
+    (egri || []).slice(0, 1).concat((egri || []).slice(-1)).forEach((b, i) => out.push({ grp: 'T-bills', name: 'T-bill ' + b.kod.replace('TRB', '').slice(0, 6).replace(/(\d\d)(\d\d)(\d\d)/, '$1.$2.$3') + ' (' + b.gun + 'd), simple', value: b.ois_esdegeri, date: b.tarih, c1: null, c5: null, c21: null, cy: null, c1y: null, note: 'CBRT indicative price', freq: 'daily', spark: [] }));
     add('Bank funding', 'TRY deposits ≤1M (new business)', ser(w, 'd1m'), null, 'w');
     add('Bank funding', 'TRY deposits ≤3M', ser(w, 'd3m'), null, 'w');
     add('Bank funding', 'TRY deposits ≤6M', ser(w, 'd6m'), null, 'w');
@@ -124,11 +127,11 @@
   dash.draw('mm-table', (tb) => {
     tb.replaceChildren(); let g = null; const pr = (rows('mm_tbl').find((x) => /policy rate/.test(x.name)) || {}).value;
     rows('mm_tbl').forEach((r) => {
-      if (r.grp !== g) { g = r.grp; const tr = tb.insertRow(); const td = cell(tr, g.toUpperCase(), 'am'); td.colSpan = 8; td.style.fontSize = '10px'; td.style.letterSpacing = '.06em'; td.style.paddingTop = '6px'; }
+      if (r.grp !== g) { g = r.grp; const tr = tb.insertRow(); const td = cell(tr, g.toUpperCase(), 'am'); td.colSpan = 10; td.style.fontSize = '10px'; td.style.letterSpacing = '.06em'; td.style.paddingTop = '6px'; }
       const tr = tb.insertRow(); const c = cell(tr, r.name, 'hi'); if (r.note) c.title = r.note;
       cell(tr, N(r.value, 2) + '%', 'r yl');
       const vp = typeof pr === 'number' && !/policy rate/.test(r.name) ? Math.round((r.value - pr) * 100) : null; cell(tr, vp == null ? '—' : BP(vp), 'r mu');
-      ['c1', 'c5', 'c21'].forEach((k) => tone(cell(tr, r[k] == null ? '—' : BP(r[k]), 'r'), r[k], true));
+      ['c1', 'c5', 'c21', 'cy', 'c1y'].forEach((k) => tone(cell(tr, r[k] == null ? '—' : BP(r[k]), 'r'), r[k], true));
       spark(tr.insertCell(), r.spark); cell(tr, r.date ? dd(r.date) + (r.freq === 'weekly' ? ' · w' : '') : '—', 'r mu');
     });
   });
