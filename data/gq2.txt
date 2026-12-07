@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: LQD, BWX, BNDX, TIP, AGG, IGOV, JNK, VWOB, DX-Y.NYB, ^VIX
-timestamp: 2026-12-07T18:46:20.213041
+timestamp: 2026-12-07T18:49:16.957399
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-LQD	iShares iBoxx $ Investment Grad	us	USD	103.065	12831562	31.17	0.76	4.85	111.93	101.2	32104469
-BWX	State Street SPDR Bloomberg Int	us	USD	21.065	966569			2.5	23.12	20.83	611080
-BNDX	Vanguard Total International Bo	us	USD	47.715	3223642			4.63	49.31	46.63	5331030
-TIP	iShares TIPS Bond ETF	us	USD	104.2364	766196	11.71	0.83	4.27	111.98	103.76	2232925
-AGG	iShares Core U.S. Aggregate Bon	us	USD	95.535	6015908	121.86	0.83	4.14	101.46	93.84	11817261
-IGOV	iShares International Treasury 	us	USD	39.66	264881			1.48	43.12	39.23	251330
-JNK	State Street SPDR Bloomberg Hig	us	USD	91.355	1479723	19.14	0.84	6.9	98.03	91.25	4074915
-VWOB	Vanguard Emerging Markets Gover	us	USD	62.52	492720			6.16	68.41	62.34	653806
-DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	104.604					105.31	95.55	
-^VIX	CBOE Volatility Index	us	USD	23.68					40.03	13.38	
+symbol	name	market	currency	current_price	volume	dividend_yield	week_52_high	week_52_low	avg_volume
+LQD	iShares iBoxx $ Investment Grad	us	USD	103.0603	12859369	4.85	111.93	101.2	32104469
+BWX	State Street SPDR Bloomberg Int	us	USD	21.065	968589	2.5	23.12	20.83	611080
+BNDX	Vanguard Total International Bo	us	USD	47.715	3246613	4.63	49.31	46.63	5331030
+TIP	iShares TIPS Bond ETF	us	USD	104.225	768002	4.27	111.98	103.76	2232925
+AGG	iShares Core U.S. Aggregate Bon	us	USD	95.535	6039755	4.14	101.46	93.84	11817261
+IGOV	iShares International Treasury 	us	USD	39.6496	265684	1.48	43.12	39.23	251330
+JNK	State Street SPDR Bloomberg Hig	us	USD	91.335	1512908	6.9	98.03	91.25	4074915
+VWOB	Vanguard Emerging Markets Gover	us	USD	62.515	492929	6.16	68.41	62.34	653806
+DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	104.598			105.31	95.55	
+^VIX	CBOE Volatility Index	us	USD	23.59			40.03	13.38	
 ```
