@@ -1,10 +1,13 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-07 20:18 Istanbul
+updated: 2026-12-07 21:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
-2026-12-07	ULUUN	Yönetim	2025 Yılı Bağımsız Denetim Kuruluşunun Seçimine İlişkin Kararın Tescili Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708084
+2026-12-07	OZKGY	Özel durum	Maddi Duran Varlık Satımı	KAP	https://www.kap.org.tr/tr/Bildirim/1708090
+2026-12-07	DAGI	Geri alım	07 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708089
+2026-12-07	ULUUN	Yönetim	Esas Sözleşme Değişikliğinin Tescil Edilmesi Hakkında (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708088
+2026-12-07	TTRAK	Yönetim	Yönetim Kurulu Üyesinin Görevinden Ayrılması	KAP	https://www.kap.org.tr/tr/Bildirim/1708087
 2026-12-07	EKDMR	Geri alım	07.12.2026 tarihli geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708083
 2026-12-07	MERKO	Geri alım	Pay Geri Alım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708082
 2026-12-07	SOKE	Geri alım	07.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708080
@@ -27,7 +30,6 @@ date	code	type	summary	source	url
 2026-12-07	GLYHO	Sermaye	Bağlı Ortaklıkların sermaye artırımlarına iştirak edilmesi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708049
 2026-12-07	GLYHO	Geri alım	07.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708048
 2026-12-07	PCILT	Geri alım	07.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708045
-2026-12-07	PRKME	Geri alım	7 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708043
 2026-12-07	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1708042
 2026-12-07	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708041
 2026-12-07	HALKB	Yönetim	Teşkilat Şeması Değişikliği ve Genel Müdür Yardımcısı Atamaları	KAP	https://www.kap.org.tr/tr/Bildirim/1708033
@@ -109,7 +111,6 @@ date	code	type	summary	source	url
 2026-12-04	ALBTN	Temettü	2025 Yılı Kâr Dağıtımı ile ilgili Genel Kurul Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1706934
 2026-12-04	FONET	Yeni iş	Denizli İl Sağlık Müdürlüğü Tarafından Yapılan İhalenin Sonucu Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1706901
 2026-12-04	KPEKS	Yeni iş	İhale Sonucu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706826
-2026-12-04	AAGYO	Yönetim	Bağımsız Yönetim Kurulu Üyesi Ataması ve Komite Görevlendirmeleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706807
 2026-12-04	LUKSK	Birleşme	Maddi Duran Varlık Satın Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706805
 2026-12-04	SDTTR	Yeni iş	Yeni İş İlişkisi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706791
 2026-12-04	HKTM	Temettü	Kar Payı Dağıtım Kararının Görüşüldüğü Olağan Genel Kurulu Toplantısının Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1706777
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-03	BOBET	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705854
 2026-12-03	TCKRC	Yeni iş	İhale Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1705836
 2026-12-03	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1705828
-2026-12-03	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1705818
 ```
