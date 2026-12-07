@@ -1,9 +1,11 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: BIST 100 dışı · hacimle öne çıkanlar
-updated: 2026-12-07 10:21 Istanbul
+updated: 2026-12-07 10:31 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
-PKART	PLASTIKKART	5.8	4.5045	-1.6949	-92.2304	20.6736	-20.2021	-13.4982	-6.7039	54.1305	69.2512	102.9843	0.5195	0.2642	-95.0928	35.4376	14.2564	51.0239	-73.5	-1	0.1614	-99.0665	0.8647	-96.8649	136.4918	-1	64.2776	67.408		-1	-1	-1	-1	0	-1	-1	1	1	0	-1	1	0	1	-0.8571	0.4286	-0.2143	düşüş	12518065	3.4587
+PRKAB	TURK PRYSMIAN KABLO	20.7	1.6699	23.5821	8.9474	59.7189	-0.3275	-0.7928	0.4654	18.449	20.0414	33.1305	61.5155	38.6834	145.0557	20.7276	39.5714	18.8399	3.04	1	0.9167	-19.4175	1.3031	-70.8245	5.5218	0	16.6262	41.8027		1	1	-1	1	1	0	1	0	0	0	1	1	0	1	0.5714	0.4286	0.5	yatay	14805634	5.2123
+PKART	PLASTIKKART	5.99	7.9279	1.5254	-91.9759	20.8598	-20.187	-13.4952	-6.6918	54.14	69.255	102.9852	0.5934	0.2889	-94.9364	35.4237	14.326	50.9825	-73.31	-1	0.1625	-98.8448	1.0619	-96.7622	132.2697	-1	64.2776	67.5374		-1	-1	-1	-1	0	-1	-1	1	1	0	-1	1	0	1	-0.8571	0.4286	-0.2143	düşüş	15877471	4.2477
+VERUS	VERUSA HOLDING	515	1.5779	20.1166	4.6748	59.1806	-3.0933	-7.7067	4.6134	479.8125	482.5	505.0883	42.7964	30.9942	75.0175	16.7015	28.5158	18.3996	41	-1	0.7481	-44.0191	0.6211	-32.6357	5.9256	0	428.845	40.9193		1	1	1	-1	0	0	1	0	0	0	1	1	0	1	0.4286	0.4286	0.4286	yatay	14177435	2.4844
 ```
