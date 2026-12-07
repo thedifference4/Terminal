@@ -2,22 +2,14 @@
 market: fx
 symbols: calendar
 source: doviz.com ekonomik takvim (borsapy)
-timestamp: 2026-12-06T23:15:46
+timestamp: 2026-12-07T10:56:04
 period: next_week
 country_filter: TR
 importance: mid ve üstü
 ## events
 ```tsv
 date	time	country	event	importance	actual	forecast	previous
-2026-12-07	2026-12-07 17:30:00	TR	Hazine Nakit Bakiyesi (-)	mid			-330
-2026-12-10	2026-12-10 10:00:00	TR	Sanayi Üretimi  (Aylık) (-)	mid			%2,1
-2026-12-10	2026-12-10 10:00:00	TR	Sanayi Üretimi  (Yıllık) (-)	high			%2,6
-2026-12-10	2026-12-10 14:00:00	TR	Gecelik Borçlanma Faiz Oranı (-)	mid			
-2026-12-10	2026-12-10 14:00:00	TR	Gecelik Borç Verme Faiz Oranı (-)	mid			
-2026-12-10	2026-12-10 14:00:00	TR	TCMB Faiz Kararı (-)	high			36
-2026-12-10	2026-12-10 14:30:00	TR	Döviz Rezervleri (-)	mid			
-2026-12-11	2026-12-11 10:00:00	TR	Cari İşlemler Dengesi (-)	mid			2,72
-2026-12-11	2026-12-11 10:00:00	TR	Perakende Satışlar  (Aylık) (-)	mid			%0,1
-2026-12-11	2026-12-11 10:00:00	TR	Perakende Satışlar  (Yıllık) (-)	mid			%7,7
+2026-12-15	2026-12-15 11:00:00	TR	Bütçe Dengesi (-)	mid			-481
+2026-12-17	2026-12-17 14:30:00	TR	Döviz Rezervleri (-)	mid			
 ```
 period: next_week

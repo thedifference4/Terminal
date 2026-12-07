@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-07 10:06 Istanbul
+updated: 2026-12-07 10:52 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-07	TAVHL	Finansman	Yurt Dışı Tahvil 6. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707180
+2026-12-07	TMSN	Yönetim	Bağımsız Denetim Kuruluşu Seçiminin Tescili ve TTSG İlanı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707171
+2026-12-07	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1707157
+2026-12-07	ISFAK	Finansman	TRFISFAA2614 ISIN Kodlu Finansman Bonosu Kupon Ödemesi ve İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1707153
+2026-12-07	TKFEN	Özel durum	Tekfen İnşaat Yeni Proje hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707143
+2026-12-07	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1707117
 2026-12-07	MEYSU	Geri alım	04.12.2026 Tarihli Pay Alım İşlemleri hk	KAP	https://www.kap.org.tr/tr/Bildirim/1707113
 2026-12-07	ARDYZ	Geri alım	04.12.2026 Tarihli Hisse Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1707099
 2026-12-07	ONCSM	Sermaye	Bedelsiz Sermaye Artırımına İlişkin İhraç Belgesi ve Tadil Metninin Onaylanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707097
@@ -67,8 +73,6 @@ date	code	type	summary	source	url
 2026-12-04	EKTVK	Finansman	Tertip İhraç Belgeleri (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706783
 2026-12-04	HKTM	Temettü	Kar Payı Dağıtım Kararının Görüşüldüğü Olağan Genel Kurulu Toplantısının Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1706777
 2026-12-04	HKTM	Yönetim	Bağımsız Denetim Kuruluşu Seçiminin Tescili (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706767
-2026-12-04	OTOSR	Finansman	TRFOTSRA2629 ISIN Kodlu Finansman Bonosunun İtfası (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706764
-2026-12-04	KTSVK	Finansman	TRDKTSKA2630 ISIN Kodlu Kira Sertifikası İtfa ve Kupon Ödemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706761
 2026-12-04	BESLR	Sermaye	Kayıtlı Sermaye Tavanı Artırımı ve Şirket Esas Sözleşme Tadili Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706751
 2026-12-04	IEYHO	Yönetim	2025 Yılı Olağan Genel Kurul Toplantısı Yeterli Çoğunluk Sağlanamaması Nedeni ile Ertelendi	KAP	https://www.kap.org.tr/tr/Bildirim/1706715
 2026-12-04	EUREN	Yatırım	Romanya Fabrika Binası Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1706714
@@ -151,7 +155,6 @@ date	code	type	summary	source	url
 2026-12-02	CASA	Özel durum	Vergi Davasının Şirketimiz Lehine Sonuçlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705706
 2026-12-02	FLAP	Yönetim	Güncel Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1705696
 2026-12-02	FLAP	Sermaye	Bedelsiz Sermaye Artırımı Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1705683
-2026-12-02	SMRFA	Yönetim	Şirketimize CEO Atanması ve Genel Müdür Değişikliği Hakkında Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1705679
 2026-12-02	NETAS	Özel durum	Haber ve Söylentilere İlişkin Kamuoyu Açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1705669
 2026-12-02	KTLEV	Özel durum	Emlak Konut GYO A.Ş. ile İş Birliği Protokolü Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705665
 2026-12-02	ATSYH	Yatırım	Yatırımcı İlişkileri Bölümü Yöneticisinin Görevinden Ayrılması	KAP	https://www.kap.org.tr/tr/Bildirim/1705664
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-02	POLHO	Özel durum	Zorunlu Pay Alım Teklifi Sürecine İlişkin SPK Onaylı Zorunlu Pay Alım Teklifi Bilgi Formu	KAP	https://www.kap.org.tr/tr/Bildirim/1705649
 2026-12-02	YKB	Satış	Yapı Kredi Portföy Yönetimi A.Ş. paylarının satışının tamamlanması ve Azimut Portföy Yönetimi ve Yapı Kredi Portföy Yönetimi A.Ş. ile Dağıtım Sözleşmesi imzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1705648
 2026-12-02	PSDTC	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705618
-2026-12-02	AKFEN	Satış	Revize Pay Satış Bilgi Formunun SPK Tarafından Onaylanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1705613
-2026-12-02	BAKAB	Yatırım	Yatırım Teşvik Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1705600
-2026-12-02	MZHLD	Özel durum	Ege Dünya Ticaret Merkezi Ticari ve İktisadi Bütünlüğü İhalesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705595
 ```

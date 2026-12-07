@@ -1,5 +1,5 @@
 ## metadata
-window: 2026-11-06 .. 2026-12-06
+window: 2026-11-07 .. 2026-12-07
 base_currency: USD
 fx_series: USD (borsapy/canlidoviz)
 resolved: ^GSPC=us, ^IXIC=us, ^DJI=us, ^RUT=us, ^GSPTSE=us, ^BVSP=us, ^MXX=us, XU100.IS=us
@@ -13,6 +13,6 @@ asset	market	currency	price_basis	start_date	end_date	start_price	end_price	retu
 ^DJI	us	USD	last	2026-11-06	2026-12-04	51285.7305	50760.7891	0.0062	-0.0102
 ^GSPC	us	USD	last	2026-11-06	2026-12-04	7376.8599	7297.0698	0.0056	-0.0108
 ^IXIC	us	USD	last	2026-11-06	2026-12-04	24579.4297	24186.7793	0.0003	-0.016
-XU100.IS	us	USD	last	2026-11-06	2026-12-04	11482.5996	10922.5	-0.033	-0.0488
+XU100.IS	us	USD	last	2026-11-06	2026-12-07	11482.5996	10831.6602	-0.0405	-0.0567
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.
