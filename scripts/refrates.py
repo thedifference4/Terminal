@@ -72,10 +72,10 @@ SRC = [
     ('EFFR', 'New York Fed · effective fed funds', lambda: nyfed('unsecured/effr')),
     ('OBFR', 'New York Fed · overnight bank funding', lambda: nyfed('unsecured/obfr')),
     ('€STR', 'ECB · euro short-term rate', lambda: ecb('EST/B.EU000A2X2A25.WT')),
-    ('EURIBOR 1M', 'EMMI via ECB', lambda: ecb('FM/D.U2.EUR.RT.MM.EURIBOR1MD_.HSTA')),
-    ('EURIBOR 3M', 'EMMI via ECB', lambda: ecb('FM/D.U2.EUR.RT.MM.EURIBOR3MD_.HSTA')),
-    ('EURIBOR 6M', 'EMMI via ECB', lambda: ecb('FM/D.U2.EUR.RT.MM.EURIBOR6MD_.HSTA')),
-    ('EURIBOR 12M', 'EMMI via ECB', lambda: ecb('FM/D.U2.EUR.RT.MM.EURIBOR1YD_.HSTA')),
+    ('EURIBOR 1M', 'EMMI via ECB · monthly average', lambda: ecb('FM/M.U2.EUR.RT.MM.EURIBOR1MD_.HSTA')),
+    ('EURIBOR 3M', 'EMMI via ECB · monthly average', lambda: ecb('FM/M.U2.EUR.RT.MM.EURIBOR3MD_.HSTA')),
+    ('EURIBOR 6M', 'EMMI via ECB · monthly average', lambda: ecb('FM/M.U2.EUR.RT.MM.EURIBOR6MD_.HSTA')),
+    ('EURIBOR 12M', 'EMMI via ECB · monthly average', lambda: ecb('FM/M.U2.EUR.RT.MM.EURIBOR1YD_.HSTA')),
     ('SONIA', 'Bank of England · sterling overnight', lambda: boe('IUDSOIA')),
 ]
 
@@ -97,7 +97,10 @@ def main():
             v = [x[1] for x in s]
             last = v[-1]
             bp = lambda n: round((last - v[-1 - n]) * 100, 1) if len(v) > n else ''  # noqa: E731
-            lines.append('\t'.join([label, f'{last:.4f}', str(bp(1)), str(bp(5)), ','.join(f'{x:.4f}' for x in v[-66:]), s[-1][0], note]))
+            if 'monthly' in note:  # monthly series: no daily / weekly change; month-on-month in the note
+                lines.append('\t'.join([label, f'{last:.4f}', '', '', ','.join(f'{x:.4f}' for x in v[-24:]), s[-1][0], f'{note}, m/m {bp(1):+} bp']))
+            else:
+                lines.append('\t'.join([label, f'{last:.4f}', str(bp(1)), str(bp(5)), ','.join(f'{x:.4f}' for x in v[-66:]), s[-1][0], note]))
             ok += 1
         except Exception as e:  # noqa: BLE001
             print(f'{label}: {e}', file=sys.stderr)

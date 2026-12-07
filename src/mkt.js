@@ -5,6 +5,7 @@
 (function () {
   const P = window.TTparse;
   dash.loader('watch', { description: '', fn: P.tsv });
+  dash.loader('refrates', { description: '', fn: P.tsv });
   const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => typeof v === 'number' && isFinite(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
   const isN = (v) => typeof v === 'number' && isFinite(v);
@@ -18,7 +19,7 @@
   const GO = { tr: ['equity'], us: ['equity', 'WEI'], eu: ['equity', 'WEI'], as: ['equity', 'WEI'], rt: ['fixed', 'WB'], fx: ['fx', 'WCRS'], cm: ['cmdty', 'GLCO'], vo: ['deriv', 'VOL'], cr: ['fx'] };
   const GO_LAB = { 'USD/TRY': ['fx', 'FXC'], 'EUR/TRY': ['fx', 'FXC'], 'Gram gold, TRY': ['cmdty', 'METL'], 'Türkiye 2Y': ['fixed', 'GOVT'], 'Türkiye 10Y': ['fixed', 'GOVT'],
     'TLREF O/N': ['mm', 'BTMM'], 'Türkiye 5Y CDS': ['credit', 'WCDS'], 'Bund 10Y': ['fixed', 'WB'], 'Gilt 10Y': ['fixed', 'WB'], 'JGB 10Y': ['fixed', 'WB'] };
-  const SEC = [['tr', 'Türkiye'], ['us', 'US equities'], ['eu', 'Europe'], ['as', 'Asia & EM'], ['rt', 'Rates · yields %, changes bp'], ['fx', 'FX'], ['cm', 'Commodities · front month'], ['vo', 'Volatility'], ['cr', 'Crypto · USD']];
+  const SEC = [['tr', 'Türkiye'], ['us', 'US equities'], ['eu', 'Europe'], ['as', 'Asia & EM'], ['rt', 'Rates · yields %, changes bp'], ['fx', 'FX'], ['cm', 'Commodities · front month'], ['vo', 'Volatility'], ['cr', 'Crypto · USD'], ['ir', 'Money market · reference rates %, changes bp']];
 
   // rows from the rest of the terminal, in the same shape as watch rows
   function extra() {
@@ -31,6 +32,8 @@
     });
     const tl = rows('rates').filter((r) => isN(r.tlref)).sort((a, b) => a.tarih < b.tarih ? -1 : 1);
     if (tl.length) { const s = tl.map((r) => r.tlref), l = s[s.length - 1], b = (n) => s.length > n ? (l - s[s.length - 1 - n]) * 100 : null; out.push({ grp: 'tr', label: 'TLREF O/N', kind: 'y', dec: 2, last: l, d1: b(1), w1: b(5), spark: s.slice(-66) }); }
+    rows('refrates').forEach((r) => { const sp = String(r.spark || '').split(',').map(Number).filter(isFinite);
+      out.push({ grp: 'ir', label: String(r.label), kind: 'y', dec: /EURIBOR|€STR|SONIA/.test(r.label) ? 3 : 2, last: r.last, d1: isN(r.d1) ? r.d1 : null, w1: isN(r.w1) ? r.w1 : null, ytd: null, spark: sp, note: (r.note || '') + (r.date ? ' · ' + r.date : '') }); });
     const cds = rows('cds').find((r) => /^Turkey|^Türkiye/.test(String(r.country)));
     if (cds && isN(cds.cds5y)) out.push({ grp: 'tr', label: 'Türkiye 5Y CDS', kind: 'c', dec: 0, last: cds.cds5y, d1: null, w1: null, ytd: null, note: 'bp · weekly source, 1M change ' + PC(cds.var1m) + ' · as of ' + (cds.date || '') });
     const wb = rows('wb');
@@ -105,6 +108,30 @@
   movers('mk-mv-bist', 'heat_bist', ['heat', 'BIST']);
   movers('mk-mv-ndx', 'heat_ndx', ['heat', 'NDX']);
 
+  // enlarged view of a key chart (click on a small chart)
+  let big = null;
+  function bigChart(lab, r, s, y, inv, up) {
+    if (!big) {
+      big = document.createElement('div'); big.className = 'fu-card mk-big';
+      big.addEventListener('click', (e) => { if (e.target === big || e.target.closest('.fu-x')) big.hidden = true; });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && big) big.hidden = true; });
+      (document.querySelector('.bt') || document.body).appendChild(big);
+    }
+    const dec = y ? 2 : isN(r.dec) ? Math.min(+r.dec, 4) : 2, hi = Math.max(...s), lo = Math.min(...s), ch = (s[s.length - 1] / s[0] - 1) * 100, chb = (s[s.length - 1] - s[0]) * 100;
+    const ma = s.map((_, i) => i < 19 ? null : s.slice(i - 19, i + 1).reduce((a, b) => a + b, 0) / 20);
+    const st = (l, v, c) => '<div class="sc-ch"><span>' + l + '</span><b' + (c ? ' class="' + c + '"' : '') + '>' + v + '</b></div>';
+    const tc = (v) => (v > 0) !== inv ? 'up' : v < 0 || inv ? 'dn' : '';
+    big.innerHTML = '<div class="fu-in"><button class="fu-x" title="Kapat (Esc)">✕</button><div class="fu-h"><b>' + lab.replace(/</g, '') + '</b> 3 ay · günlük kapanış</div>' +
+      '<div class="sc-top">' + st('Son', N(r.last, dec) + (y ? '%' : '')) + st('3 ay değişim', y ? BP(chb) + ' bp' : PC(ch), tc(y ? chb : ch)) + st('1 gün', isN(r.d1) ? (y ? BP(r.d1) + ' bp' : PC(r.d1)) : '—', tc(r.d1 || 0)) + st('1 hafta', isN(r.w1) ? (y ? BP(r.w1) + ' bp' : PC(r.w1)) : '—', tc(r.w1 || 0)) +
+      st('3 ay en yüksek', N(hi, dec)) + st('3 ay en düşük', N(lo, dec)) + st('Zirveden', y ? BP((s[s.length - 1] - hi) * 100) + ' bp' : PC((s[s.length - 1] / hi - 1) * 100)) + '</div>' +
+      '<div class="tt-chart" style="min-height:420px"></div><p class="note">' + (r.note ? String(r.note).replace(/</g, '') + ' · ' : '') + 'kesikli çizgi: 20 günlük ortalama · fareyle üzerine gel: günlük değer · Esc / dışına tıkla: kapat</p></div>';
+    big.hidden = false;
+    const c = big.querySelector('.tt-chart'), xs = r.sparkD.map((d) => TT.parseD(d));
+    TT.chart(c, [{ name: lab, color: up ? '#2ee66b' : '#ff4545', width: 2, area: true, values: s.map((v, i) => ({ x: xs[i], y: v })) },
+      { name: '20G ort.', color: '#ffa028', width: 1.2, dash: '4 3', values: ma.map((v, i) => ({ x: xs[i], y: v })).filter((p) => p.y != null) }],
+      { height: 420, legend: true, yFmt: (v) => N(v, Math.abs(v) >= 1000 ? 0 : 2), tipFmt: (v) => N(v, Math.abs(v) >= 1000 ? 0 : 3) });
+  }
+
   // key charts: 3 months of daily closes
   const CH = [['BIST 100', 'tr'], ['USD/TRY', 'tr'], ['Gram gold, TRY', 'tr'], ['S&P 500', 'us'], ['UST 10Y', 'rt'], ['Dollar index', 'fx'], ['Brent', 'cm'], ['Gold', 'cm']];
   dash.draw('mk-charts', (el) => {
@@ -119,6 +146,8 @@
       const c = document.createElement('div'); c.className = 'tt-chart'; c.style.minHeight = '120px';
       box.append(h, c); el.appendChild(box);
       const up = (s[s.length - 1] >= s[0]) !== inv;
+      box.style.cursor = 'zoom-in'; box.title = 'Tıkla: büyüt';
+      box.addEventListener('click', (e) => { if (e.target.closest('button,a')) return; bigChart(lab, r, s, y, inv, up); });
       TT.chart(c, [{ name: lab, color: up ? '#2ee66b' : '#ff4545', width: 1.6, area: true, values: s.map((v, i) => ({ x: TT.parseD(r.sparkD[i]), y: v })) }],
         { height: 120, legend: false, yFmt: (v) => N(v, Math.abs(v) >= 1000 ? 0 : 2), tipFmt: (v) => N(v, Math.abs(v) >= 1000 ? 0 : 3) });
     });

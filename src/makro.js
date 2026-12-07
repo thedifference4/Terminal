@@ -3,7 +3,13 @@
   const init = () => {
     const pg = document.getElementById('data'); if (!pg) return;
     const subs = Array.from(pg.querySelectorAll(':scope > .fsub')).filter((s) => s.querySelector('iframe.mk-frame'));
-    const load = () => subs.forEach((s) => { const f = s.querySelector('iframe.mk-frame'); if (!pg.hidden && !s.hidden && !f.getAttribute('src')) f.setAttribute('src', f.dataset.src); });
+    // the frames keep their state (page, chosen series, ranges) in their own URL hash; remember it across the automatic
+    // page reloads (new data → autorefresh) so a selection is not lost
+    const KEY = (s) => 'tt-frame-' + s.dataset.fn;
+    const remember = () => subs.forEach((s) => { const f = s.querySelector('iframe.mk-frame'); try { if (f.getAttribute('src') && f.contentWindow && f.contentWindow.location.hash) sessionStorage.setItem(KEY(s), f.contentWindow.location.hash); } catch (e) { /* not loaded */ } });
+    window.addEventListener('beforeunload', remember); window.addEventListener('pagehide', remember); setInterval(remember, 5000);
+    const srcOf = (s, f) => { let h = ''; try { h = sessionStorage.getItem(KEY(s)) || ''; } catch (e) { /* */ } return h ? f.dataset.src.split('#')[0] + h : f.dataset.src; };
+    const load = () => subs.forEach((s) => { const f = s.querySelector('iframe.mk-frame'); if (!pg.hidden && !s.hidden && !f.getAttribute('src')) f.setAttribute('src', srcOf(s, f)); });
     const mo = new MutationObserver(load);
     [pg].concat(subs).forEach((n) => mo.observe(n, { attributes: true, attributeFilter: ['hidden'] }));
     load();
