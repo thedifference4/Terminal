@@ -1,9 +1,18 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-07 15:05 Istanbul
+updated: 2026-12-07 16:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-07	PSDTC	Yönetim	Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1707628
+2026-12-07	FIN	Finansman	MTN programı kapsamında yurtdışında ihraç edilen borçlanma aracının ihracı	KAP	https://www.kap.org.tr/tr/Bildirim/1707617
+2026-12-07	ENJSA	Finansman	Yurtiçinde borçlanma aracı İhraç Belgesi.	KAP	https://www.kap.org.tr/tr/Bildirim/1707616
+2026-12-07	ATLFA	Özel durum	Şube Kapanışı	KAP	https://www.kap.org.tr/tr/Bildirim/1707615
+2026-12-07	ZKBVK	Finansman	Tertip İhraç Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707610
+2026-12-07	SMRFA	Finansman	TRFSUMFA2614 ISIN Kodlu Finansman Bonosunun Yeniden Yapılandırılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707607
+2026-12-07	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1707570
+2026-12-07	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1707557
+2026-12-07	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1707525
 2026-12-07	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1707463
 2026-12-07	PSDTC	Sermaye	Bedelsiz Sermaye Artırımına İlişkin Şirket Esas Sözleşmesinin Tescil ve İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1707462
 2026-12-07	BINHO	Yönetim	Şirketimizin Ortaklık Yapısı ve Yönetim Kurulu Hakkında Kamuoyu Bilgilendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707453
@@ -70,12 +79,8 @@ date	code	type	summary	source	url
 2026-12-04	RNPOL	Yatırım	İlişkili Taraf Şirketi Devir Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1706955
 2026-12-04	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ	KAP	https://www.kap.org.tr/tr/Bildirim/1706948
 2026-12-04	MNDTR	Özel durum	Bağlı Ortaklığımız Doğal Kağıt Hammaddeleri Sanayi ve Ticaret Ltd. Şti.'nin Adana Şubesi ' nin Kapatılmasının Tescili Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706947
-2026-12-04	OTKAR	Finansman	TRSOTKR62714 ISIN kodlu 1.000.000.000 TL tutarındaki tahvilin 2. kupon ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706941
 2026-12-04	ALBTN	Temettü	2025 Yılı Kâr Dağıtımı ile ilgili Genel Kurul Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1706934
 2026-12-04	FONET	Yeni iş	Denizli İl Sağlık Müdürlüğü Tarafından Yapılan İhalenin Sonucu Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1706901
-2026-12-04	SMRFA	Finansman	TRFSUMFA2614 ISIN Kodlu Değişken Faizli Finansman Bonosunun 2.Kupon Ödemesinin Yapılması, Anapara Ödemesinin Yapılamaması Hakkında (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706899
-2026-12-04	MRBAS	Finansman	Finansman Bonosu Kupon Faiz Oranı Belirlenmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706885
-2026-12-04	YKR	Finansman	Borçlanma Aracının İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1706864
 2026-12-04	KPEKS	Yeni iş	İhale Sonucu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706826
 2026-12-04	AAGYO	Yönetim	Bağımsız Yönetim Kurulu Üyesi Ataması ve Komite Görevlendirmeleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706807
 2026-12-04	LUKSK	Birleşme	Maddi Duran Varlık Satın Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706805
@@ -148,7 +153,6 @@ date	code	type	summary	source	url
 2026-12-03	LINK	Yeni iş	İzmir Kâtip Çelebi Üniversitesi PGKS Çözümleri Kapsamında Yeni İş Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1705755
 2026-12-03	ARASE	Yönetim	Bağımsız Yönetim Kurulu Üyesinin İstifası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705748
 2026-12-03	ODINE	Yönetim	Üst Düzey Yönetici Ataması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705738
-2026-12-03	KLGYO	Yönetim	Bağımsız Yönetim Kurulu Üyesinin İstifası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705736
 2026-12-03	QUAGR	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1705735
 2026-12-02	SARAE	Yeni iş	Yurt Dışında Yerleşik Bir Müşteri ile Yüksek Gerilim Hattı Çelik Direk Temini Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1705733
 2026-12-02	ARDYZ	Temettü	2025 Yılı Kar Payı Dağıtımına İlişkin Yönetim Kurul Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1705731
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-12-02	HLGYO	Birleşme	Başakşehir İlçesinde Bulunan 6 Adet Parselin %25lik Kısmının Satın Alımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705718
 2026-12-02	EKGYO	Özel durum	İş Birliği Protokolü	KAP	https://www.kap.org.tr/tr/Bildirim/1705709
 2026-12-02	CASA	Özel durum	Vergi Davasının Şirketimiz Lehine Sonuçlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705706
-2026-12-02	FLAP	Sermaye	Bedelsiz Sermaye Artırımı Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1705683
-2026-12-02	NETAS	Özel durum	Haber ve Söylentilere İlişkin Kamuoyu Açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1705669
-2026-12-02	KTLEV	Özel durum	Emlak Konut GYO A.Ş. ile İş Birliği Protokolü Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705665
-2026-12-02	ATSYH	Yatırım	Yatırımcı İlişkileri Bölümü Yöneticisinin Görevinden Ayrılması	KAP	https://www.kap.org.tr/tr/Bildirim/1705664
 ```
