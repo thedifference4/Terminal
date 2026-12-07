@@ -193,6 +193,17 @@
     s.why = why;
     return s;
   }
+  const DAMIND = {"Advertising/Marketing Services": "Advertising", "Aerospace & Defense": "Aerospace/Defense", "Agricultural Commodities/Milling": "Farming/Agriculture", "Air Freight/Couriers": "Transportation", "Airlines": "Air Transport", "Alternative Power Generation": "Green & Renewable Energy", "Aluminum": "Metals & Mining", "Apparel/Footwear": "Apparel", "Apparel/Footwear Retail": "Retail (Special Lines)", "Auto Parts: OEM": "Auto Parts", "Automotive Aftermarket": "Auto Parts", "Beverages: Alcoholic": "Beverage (Alcoholic)", "Beverages: Non-Alcoholic": "Beverage (Soft)", "Biotechnology": "Drugs (Biotechnology)", "Broadcasting": "Broadcasting", "Building Products": "Building Materials", "Cable/Satellite TV": "Cable TV", "Casinos/Gaming": "Hotel/Gaming", "Chemicals: Agricultural": "Chemical (Basic)", "Chemicals: Major Diversified": "Chemical (Diversified)", "Chemicals: Specialty": "Chemical (Specialty)", "Commercial Printing/Forms": "Office Equipment & Services", "Computer Communications": "Telecom. Equipment", "Computer Peripherals": "Computers/Peripherals", "Computer Processing Hardware": "Computers/Peripherals", "Construction Materials": "Construction Supplies", "Consumer Sundries": "Household Products", "Containers/Packaging": "Packaging & Container", "Contract Drilling": "Oilfield Svcs/Equip.", "Data Processing Services": "Information Services", "Department Stores": "Retail (General)", "Discount Stores": "Retail (General)", "Drugstore Chains": "Retail (Special Lines)", "Electric Utilities": "Utility (General)", "Electrical Products": "Electrical Equipment", "Electronic Components": "Electronics (General)", "Electronic Equipment/Instruments": "Electronics (General)", "Electronic Production Equipment": "Semiconductor Equip", "Electronics Distributors": "Retail (Distributors)", "Electronics/Appliance Stores": "Retail (Special Lines)", "Electronics/Appliances": "Electronics (Consumer & Office)", "Engineering & Construction": "Engineering/Construction", "Environmental Services": "Environmental & Waste Services", "Finance/Rental/Leasing": "Financial Svcs. (Non-bank & Insurance)", "Financial Conglomerates": "Financial Svcs. (Non-bank & Insurance)", "Financial Publishing/Services": "Information Services", "Food Distributors": "Food Wholesalers", "Food Retail": "Retail (Grocery and Food)", "Food: Major Diversified": "Food Processing", "Food: Meat/Fish/Dairy": "Food Processing", "Food: Specialty/Candy": "Food Processing", "Forest Products": "Paper/Forest Products", "Gas Distributors": "Oil/Gas Distribution", "Home Furnishings": "Furn/Home Furnishings", "Home Improvement Chains": "Retail (Building Supply)", "Homebuilding": "Homebuilding", "Hospital/Nursing Management": "Hospitals/Healthcare Facilities", "Hotels/Resorts/Cruise lines": "Hotel/Gaming", "Household/Personal Care": "Household Products", "Industrial Conglomerates": "Diversified", "Industrial Machinery": "Machinery", "Industrial Specialties": "Chemical (Specialty)", "Information Technology Services": "Computer Services", "Insurance Brokers/Services": "Insurance (General)", "Integrated Oil": "Oil/Gas (Integrated)", "Internet Retail": "Retail (Special Lines)", "Internet Software/Services": "Software (Internet)", "Investment Banks/Brokers": "Brokerage & Investment Banking", "Investment Managers": "Investments & Asset Management", "Investment Trusts/Mutual Funds": "Investments & Asset Management", "Life/Health Insurance": "Insurance (Life)", "Major Banks": "Bank (Money Center)", "Major Telecommunications": "Telecom. Services", "Managed Health Care": "Healthcare Support Services", "Marine Shipping": "Shipbuilding & Marine", "Media Conglomerates": "Entertainment", "Medical Distributors": "Healthcare Support Services", "Medical Specialties": "Healthcare Products", "Medical/Nursing Services": "Healthcare Support Services", "Metal Fabrication": "Machinery", "Miscellaneous": "Diversified", "Miscellaneous Commercial Services": "Business & Consumer Services", "Miscellaneous Manufacturing": "Diversified", "Motor Vehicles": "Auto & Truck", "Movies/Entertainment": "Entertainment", "Multi-Line Insurance": "Insurance (General)", "Office Equipment/Supplies": "Office Equipment & Services", "Oil & Gas Pipelines": "Oil/Gas Distribution", "Oil & Gas Production": "Oil/Gas (Production and Exploration)", "Oil Refining/Marketing": "Oil/Gas (Integrated)", "Oilfield Services/Equipment": "Oilfield Svcs/Equip.", "Other Consumer Services": "Business & Consumer Services", "Other Consumer Specialties": "Recreation", "Other Metals/Minerals": "Metals & Mining", "Other Transportation": "Transportation", "Packaged Software": "Software (System & Application)", "Pharmaceuticals: Major": "Drugs (Pharmaceutical)", "Pharmaceuticals: Other": "Drugs (Pharmaceutical)", "Precious Metals": "Precious Metals", "Property/Casualty Insurance": "Insurance (Prop/Cas.)", "Publishing: Books/Magazines": "Publishing & Newspapers", "Publishing: Newspapers": "Publishing & Newspapers", "Pulp & Paper": "Paper/Forest Products", "Railroads": "Transportation (Railroads)", "Real Estate Development": "Real Estate (Development)", "Real Estate Investment Trusts": "R.E.I.T.", "Recreational Products": "Recreation", "Regional Banks": "Banks (Regional)", "Restaurants": "Restaurant/Dining", "Semiconductors": "Semiconductor", "Services to the Health Industry": "Healthcare Support Services", "Specialty Stores": "Retail (Special Lines)", "Specialty Telecommunications": "Telecom. Services", "Steel": "Steel", "Telecommunications Equipment": "Telecom. Equipment", "Textiles": "Apparel", "Tobacco": "Tobacco", "Tools & Hardware": "Machinery", "Trucking": "Trucking", "Trucks/Construction/Farm Machinery": "Machinery", "Water Utilities": "Utility (Water)", "Wholesale Distributors": "Retail (Distributors)", "Wireless Telecommunications": "Telecom (Wireless)"};
+  // Damodaran industry averages (data/acad/ref.json, scripts/academic.py): EM table for BIST, US table for US listings
+  function damInd(row, name) {
+    const R = S.ref && S.ref.ind; if (!R) return null;
+    const reg = row.m === 'BIST' ? 'EM' : 'US'; const T = R[reg] || R.GLB; if (!T) return null;
+    name = name || (S.damPick && S.damPick[row.s]) || DAMIND[row.ind] || null;
+    const rr = name && T.rows.find((x) => x[0] === name);
+    const o = {}; if (rr) T.cols.forEach((k, i) => { o[k] = rr[i + 1]; });
+    return { reg, name: rr ? name : null, r: rr ? o : null, T, regName: reg === 'EM' ? 'Gelişen piyasalar' : 'ABD' };
+  }
+  const useA = (k, v) => ` <a href="#" class="hi" data-set="${k}" data-val="${(+v).toFixed(4)}">kullan</a>`;
   function capital(s, row, st, m, why) {
     const TR = row.m === 'BIST';
     const v = st.v; const L = st.last;
@@ -214,6 +225,25 @@
     const dwRaw = E ? D / (D + E) * 100 : null;
     s.dw = isN(dwRaw) ? clamp(dwRaw, 0, 50) : 20;
     why.dw = `Piyasa değeri ${big(E)} ve finansal borç (kiralama dahil) ${big(D)} ile D/(D+E) = %${nf(dwRaw)}${dwRaw > 50 ? ' → hedef sermaye yapısı olarak %50 ile sınırlandı (yüksek borç ağırlığı WACC\'ı yapay biçimde düşürür)' : ''}.`;
+    const di = damInd(row);
+    if (di && di.r && isN(di.r.bu)) {
+      const t = (TR ? m.tax_tr : m.tax_us) || 25; const de = E ? Math.min(D / E, 1.5) : di.r.de || 0;
+      const bl = st.bank ? di.r.beta : di.r.bu * (1 + (1 - t / 100) * de); s.beta_bu = bl;
+      why.beta += st.bank ? ` Damodaran sektör ortalaması (${di.regName}, ${esc(di.name)}, ${nf(di.r.n, 0)} şirket): kaldıraçlı β <b>${nf(bl, 2)}</b> (bankada kaldıraç faaliyetin parçası, yeniden kaldıraçlama yapılmaz).${useA('beta', bl)}`
+        : ` Damodaran aşağıdan-yukarı β (${di.regName}, ${esc(di.name)}, ${nf(di.r.n, 0)} şirket): kaldıraçsız β ${nf(di.r.bu, 2)} × [1 + (1 − %${nf(t, 0)}) × D/E ${nf(de, 2)}] = <b>${nf(bl, 2)}</b>.${useA('beta', bl)}`;
+      if (!isN(row.bt) && isN(bl) && bl > 0) { s.beta = clamp(bl, 0.3, 2.5); why.beta += ' Regresyon olmadığı için öneri aşağıdan-yukarı β.'; }
+    }
+    const dtr = m.dam_tr || (S.ref && S.ref.country && S.ref.country.Turkey);
+    if (TR && dtr && isN(dtr.crp)) why.crp += ` Damodaran (${esc(dtr.rating || '')}): derece bazlı ÜRP %${nf(dtr.crp * 100, 2)}${useA('crp', dtr.crp * 100)}${isN(dtr.crp_cds) ? `, CDS bazlı %${nf(dtr.crp_cds * 100, 2)}${useA('crp', dtr.crp_cds * 100)}` : ''}; toplam ÖSP %${nf(dtr.erp * 100, 2)}.`;
+    const fe = v.finexp && v.finexp[L]; const cov = isN(v.ebit && v.ebit[L]) && isN(fe) && Math.abs(fe) > 0 ? v.ebit[L] / Math.abs(fe) : null;
+    const mcUSD = TR ? (row.mc && m.usdtry ? row.mc / m.usdtry : null) : row.mc;
+    const tb = S.ref && S.ref.ratings && S.ref.ratings[isN(mcUSD) && mcUSD > 5e9 ? 'large' : 'small'];
+    if (isN(cov) && tb && tb.length) {
+      const hit = tb.filter((x) => cov >= x[0]).pop() || tb[0]; const sp = hit[3] * 100;
+      s.synth = { cov, rating: hit[2], spread: sp };
+      if (!TR) { s.spread = sp; why.spread = `Sentetik kredi notu (Damodaran): faiz karşılama FVÖK/faiz gideri = ${nf(cov, 1)}x → ${hit[2]}, temerrüt primi %${nf(sp, 2)} (${isN(mcUSD) && mcUSD > 5e9 ? 'büyük' : 'küçük/riskli'} şirket tablosu). Tablolardan çıkan efektif faiz: ${pc(impliedKd(st))}.`; }
+      else why.spread += ` Damodaran sentetik not: FVÖK/finansman gideri ${nf(cov, 1)}x → ${hit[2]}, prim %${nf(sp, 2)}${useA('spread', sp)} (TL finansman giderine kur farkı ve yüksek nominal faiz dahil olduğundan karşılama oranı düşük görünebilir; ülke primi zaten ayrıca ekli).`;
+    }
   }
   function impliedKd(st) { const v = st.v; const L = st.last; const d = v.debt && (v.debt[L] + (v.debt[L - 1] || v.debt[L])) / 2; return isN(v.finexp && v.finexp[L]) && d > 0 ? Math.abs(v.finexp[L]) / d * 100 : null; }
   function suggestBank(st, row, m, s, why) {
@@ -445,8 +475,8 @@
     if (!document.getElementById('an-css')) { const st = document.createElement('style'); st.id = 'an-css'; st.textContent = CSS; document.head.appendChild(st); }
     el.innerHTML = '<div class="an-grid"><div class="pn an-pick" id="an-pick"></div><div id="an-main"></div></div>';
     pickerShell(); mainEmpty();
-    Promise.all([getJ('list.json'), getJ('market.json')]).then(([l, m]) => {
-      S.mkt = m; S.list = l.rows.filter((r) => r.f);
+    Promise.all([getJ('list.json'), getJ('market.json'), fetch('data/acad/ref.json?v=' + new Date().toISOString().slice(0, 10)).then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([l, m, ref]) => {
+      S.mkt = m; S.ref = ref; S.list = l.rows.filter((r) => r.f);
       const fa = {}; ['fa_bist', 'fa_ndx'].forEach((id) => { try { const d = dash.data(id); (d.data || []).forEach((r) => { fa[r.symbol] = r; }); } catch (e) { /* not loaded */ } });
       S.list.forEach((r) => { const f = fa[r.s]; if (f) { r.secpe = num(f.sec_pe); r.secpb = num(f.sec_pb); r.secev = num(f.sec_ev); } });
       S.listAsof = l.asof; renderList();
@@ -519,7 +549,7 @@
   function renderMain() {
     const row = S.row, st = S.st;
     const P = (n, id, title, sub, body) => `<div class="pn" id="an-${id}" style="margin-top:6px"><h2><span class="n">${n}</span>${title}<span class="s">${sub || ''}</span></h2><div class="bd">${body}</div></div>`;
-    const navs = [['sum', 'Summary'], ['fin', 'Financials'], ['as', 'Assumptions'], ['dcf', st.bank ? 'Residual income' : 'DCF'], ['sc', 'Scenarios'], ['sens', 'Sensitivity'], ['rev', 'Reverse DCF'], ['ff', 'Comps & football field'], ['tpl', 'Template & Excel']];
+    const navs = [['sum', 'Summary'], ['fin', 'Financials'], ['as', 'Assumptions'], ['dcf', st.bank ? 'Residual income' : 'DCF'], ['sc', 'Scenarios'], ['sens', 'Sensitivity'], ['rev', 'Reverse DCF'], ['ff', 'Comps & football field'], ['bm', 'Damodaran'], ['tpl', 'Template & Excel']];
     $('#an-main').innerHTML = `<div class="an-head" id="an-hd"></div><div class="an-nav">${navs.map(([k, l]) => `<a href="#" data-go="an-${k}">${l}</a>`).join('')}</div>` +
       P('DCF 1', 'sum', 'Company summary', 'generated from the filings and market data', '<div id="an-sumb"></div>') +
       P('DCF 2', 'fin', 'Financial history', st.cur + ' mn · as filed' + (row.m === 'BIST' ? ' (IAS 29: each year in its own purchasing power)' : ''), '<div id="an-finc" class="tt-chart" style="min-height:200px"></div><div class="tw" id="an-fint"></div>') +
@@ -529,7 +559,8 @@
       P('DCF 6', 'sens', 'Sensitivity', 'value per share · colour vs current price', '<div id="an-sensb"></div>') +
       P('DCF 7', 'rev', 'Reverse DCF', 'what the current price implies', '<div id="an-revb"></div>') +
       P('DCF 8', 'ff', 'Comparables & football field', 'value-per-share ranges', '<div id="an-ffb"></div>') +
-      P('DCF 9', 'tpl', 'DCF template (auto-filled)', 'CFI-style layout · download as Excel with live formulas', '<div id="an-tplb"></div>');
+      P('DCF 9', 'bm', 'Industry benchmarks · Damodaran', 'company vs industry averages (NYU Stern, ' + (S.ref ? esc(((S.ref.ctry_title || '').match(/(\w{3}\w* \d{4})/) || [0, S.ref.asof])[1]) + ' data' : 'not loaded') + ')', '<div id="an-bmb"></div>') +
+      P('DCF 10', 'tpl', 'DCF template (auto-filled)', 'CFI-style layout · download as Excel with live formulas', '<div id="an-tplb"></div>');
     $('#an-main').querySelector('.an-nav').onclick = (e) => { const a = e.target.closest('a[data-go]'); if (!a) return; e.preventDefault(); const t = document.getElementById(a.dataset.go); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     renderFin(); renderAssump();
   }
@@ -578,7 +609,7 @@
     const box = $('#an-asb');
     box.oninput = (e) => { const t = e.target; if (t.dataset.yr) { S.inp[t.dataset.yr][+t.dataset.i] = num(t.value); t.classList.add('chg'); recalcSoon(); } else if (t.dataset.k && t.tagName === 'INPUT') { set(t.dataset.k, t.value); t.classList.toggle('chg', chg(t.dataset.k)); recalcSoon(); } };
     box.onchange = (e) => { const t = e.target; if (t.tagName === 'SELECT' && t.dataset.k) { set(t.dataset.k, t.value); recalc(); } if (t.dataset.k === 'N') { resizeN(); renderAssump(); recalc(); } };
-    box.onclick = (e) => { const b = e.target.closest('[data-fade]'); if (b) { const k = b.dataset.fade; const a = S.inp[k]; const n = a.length; S.inp[k] = a.map((_, i) => lerp(a[0], a[n - 1], n > 1 ? i / (n - 1) : 0)); renderAssump(); recalc(); } if (e.target.id === 'an-reset') { S.inp = JSON.parse(JSON.stringify(S.sug)); delete S.inp.why; S.view = {}; renderAssump(); recalc(); } };
+    box.onclick = (e) => { const u = e.target.closest('[data-set]'); if (u) { e.preventDefault(); set(u.dataset.set, u.dataset.val); renderAssump(); recalc(); return; } const b = e.target.closest('[data-fade]'); if (b) { const k = b.dataset.fade; const a = S.inp[k]; const n = a.length; S.inp[k] = a.map((_, i) => lerp(a[0], a[n - 1], n > 1 ? i / (n - 1) : 0)); renderAssump(); recalc(); } if (e.target.id === 'an-reset') { S.inp = JSON.parse(JSON.stringify(S.sug)); delete S.inp.why; S.view = {}; renderAssump(); recalc(); } };
   }
   const r2 = (x) => isN(x) ? Math.round(x * 100) / 100 : '';
   function chg(k) { const a = S.sug[k], b = S.inp[k]; return !(a === b || (isN(a) && isN(b) && Math.abs(a - b) < 1e-9) || (a == null && (b == null || b === ''))); }
@@ -613,7 +644,7 @@
     const R = r.R; $('#an-rates').innerHTML = inp.cur === 'TRY' && inp.method !== 'local'
       ? `Ke (USD) = ${nf(inp.rf, 2)} + ${nf(inp.beta, 2)} × (${nf(inp.erp, 2)} + ${nf(inp.crp, 2)}) = <b>%${nf(R.ke, 2)}</b>; Kd (USD) = ${nf(inp.rf, 2)} + ${nf(inp.cds, 2)} + ${nf(inp.spread, 2)} = %${nf(R.kd, 2)}; WACC (USD) = <b>%${nf(R.wUSD, 2)}</b>. TRY WACC by year: ${R.wacc.map((x) => '%' + nf(x, 1)).join(' · ')}; terminal %${nf(R.waccT, 1)} (Ke TRY terminal %${nf(R.keT, 1)}).`
       : `Ke = %${nf(R.kePath[0], 2)}${st.bank ? '' : `, WACC = %${nf(R.wacc[0], 2)}`}${inp.method === 'local' ? ` (TRY 10Y %${nf(m0().tr10, 2)} − CDS %${nf(inp.cds, 2)} as the local risk-free rate)` : ''}.`;
-    renderOut(); renderScen(); renderSens(); renderRev(); renderFF(); renderTpl(); drawCharts();
+    renderOut(); renderScen(); renderSens(); renderRev(); renderFF(); renderBM(); renderTpl(); drawCharts();
   }
 
   function renderOut() {
@@ -720,6 +751,54 @@
       <p class="note">Sector medians from the terminal's fundamentals screen (Equities › HMAP › Fundamental: same sector, BIST 100 + BIST Tüm or Nasdaq-100).${isN(row.secpe) ? '' : ' No sector medians for this stock.'}</p>`;
     $('#an-ffb').innerHTML = comps + '<div id="an-ffc" class="tt-chart" style="min-height:220px;margin-top:6px"></div>';
     drawFF();
+  }
+
+  // ---------------- Damodaran industry benchmarks
+  function renderBM() {
+    const box = $('#an-bmb'); if (!box) return;
+    const row = S.row, st = S.st, v = st.v, L = st.last, sh = S.res && S.res.sh;
+    const di = damInd(row);
+    if (!di) { box.innerHTML = '<div class="an-empty">Damodaran reference data not loaded (data/acad/ref.json — GitHub Actions › Research data).</div>'; return; }
+    const i = di.r || {}; const pct = (x) => isN(x) ? nf(x * 100, 1) + '%' : '—'; const pp = (x) => isN(x) ? nf(x, 1) + '%' : '—'; const xx = (x, d) => isN(x) ? nf(x, d == null ? 1 : d) + 'x' : '—';
+    const D = isN(v.debt && v.debt[L]) ? v.debt[L] : null; const E = row.mc || null;
+    const ic = v.ic && v.ic[L];
+    const comp = st.bank ? [
+      ['ROE', pp(v.roe[L]), pct(i.roe), 'nominal ' + st.cur + ' vs USD industry'],
+      ['Net margin', '—', pct(i.nm)],
+      ['Beta (levered)', nf(S.inp.beta, 2), nf(i.beta, 2)],
+      ['Cost of equity (USD)', S.res && S.res.R ? pp(S.res.R.ke) : '—', pct(i.coe)],
+      ['P/E', xx(row.pe), xx(i.pe), '', isN(i.pe) && sh && v.net[L] > 0 ? i.pe * v.net[L] / sh : null],
+      ['P/BV', xx(row.pb, 2), xx(i.pbv, 2), '', isN(i.pbv) && sh && v.eqP[L] > 0 ? i.pbv * v.eqP[L] / sh : null],
+    ] : [
+      ['Gross margin', pp(v.gm[L]), pct(i.gm)],
+      ['EBITDA margin', pp(v.em[L]), pct(i.ebitdam)],
+      ['Operating margin (pre-tax)', pp(v.om[L]), pct(i.om)],
+      ['Net margin', pp(v.nm[L]), pct(i.nm)],
+      ['ROE', pp(v.roe[L]), pct(i.roe), st.cur === 'TRY' ? 'nominal TRY vs USD industry' : ''],
+      ['ROIC (after tax)', pp(v.roic[L]), pct(i.roic), st.cur === 'TRY' ? 'nominal TRY vs USD industry' : ''],
+      ['Net capex / sales', isN(v.capexA[L]) && isN(v.da[L]) && v.rev[L] ? pp((v.capexA[L] - v.da[L]) / v.rev[L] * 100) : '—', pct(i.ncs)],
+      ['Non-cash working capital / sales', pp(v.nwcp[L]), pct(i.nwc)],
+      ['Sales / invested capital', isN(ic) && ic > 0 ? xx(v.rev[L] / ic, 2) : '—', xx(i.sic, 2)],
+      ['Debt / equity (market)', isN(D) && E ? pp(D / E * 100) : '—', pct(i.de)],
+      ['Effective tax rate', pp(v.taxr[L]), pct(i.tax)],
+      ['Beta (levered) · used / industry', nf(S.inp.beta, 2), nf(i.beta, 2), 'unlevered (cash-corrected) ' + nf(i.bu, 2)],
+      ['Cost of capital (USD)', S.res && S.res.R ? pp(S.res.R.wUSD) : '—', pct(i.wacc), 'industry cost of equity ' + pct(i.coe)],
+      ['Excess return ROIC − WACC', '—', pct(i.spread)],
+      ['EV/EBITDA', xx(row.eve), xx(i.evebitda), '', isN(i.evebitda) && sh && v.ebitda[L] > 0 ? (v.ebitda[L] * i.evebitda - (v.netdebt[L] || 0)) / sh : null],
+      ['EV/Sales', isN(row.mc) && v.rev[L] ? xx((row.mc + (v.netdebt[L] || 0)) / v.rev[L], 2) : '—', xx(i.evs, 2), '', isN(i.evs) && sh ? (v.rev[L] * i.evs - (v.netdebt[L] || 0)) / sh : null],
+      ['P/E (current)', xx(row.pe), xx(i.pe), '', isN(i.pe) && sh && v.net[L] > 0 ? i.pe * v.net[L] / sh : null],
+      ['P/BV', xx(row.pb, 2), xx(i.pbv, 2), '', isN(i.pbv) && sh && v.eqP[L] > 0 ? i.pbv * v.eqP[L] / sh : null],
+      ['Expected EPS growth, next 5y (analysts)', '—', pct(i.g5)],
+    ];
+    const opts = di.T.rows.map((r) => r[0]).filter((n) => !/^total market/i.test(n));
+    let h = `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><label class="mu" style="font-size:11px">Damodaran industry (${di.regName})</label><select id="an-bmsel" style="background:#0b0b0b;color:var(--tx);border:1px solid var(--ln);font:inherit;font-size:11px;padding:3px">${opts.map((n) => `<option${n === di.name ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
+      <span class="mu" style="font-size:10.5px">${di.name ? (DAMIND[row.ind] === di.name ? 'matched from TradingView industry “' + esc(row.ind || '') + '”' : 'chosen manually') : 'no automatic match — pick an industry'} · ${nf(i.n, 0)} firms</span>
+      <a href="#" class="hi" style="margin-left:auto;font-size:11px" data-ref="${row.m === 'BIST' ? 'emerg' : 'US'}">all Damodaran data → REF</a></div>`;
+    h += `<table class="tb an-tb" style="max-width:900px"><thead><tr><th>Metric</th><th>${esc(row.s)} (LTM)</th><th>Industry</th><th>Implied price</th><th>Note</th></tr></thead><tbody>${comp.map(([n, a, b, note, ip]) => `<tr><td>${n}</td><td>${a}</td><td class="yl">${b}</td><td>${isN(ip) ? nf(ip, 2) : ''}</td><td class="mu" style="font-size:10.5px">${note || ''}</td></tr>`).join('')}</tbody></table>`;
+    h += `<p class="note">Industry averages are aggregate ratios for ${di.reg === 'EM' ? 'emerging-market' : 'US'} listed companies in US$ terms (Damodaran, January data); multiples applied to this company's LTM figures give the implied prices. For TRY companies compare margins, turnover and leverage; nominal returns (ROE, ROIC) are not comparable under high inflation. Bottom-up beta, Damodaran's Türkiye risk premium and the synthetic-rating spread are offered in the assumptions (“kullan”).</p>`;
+    box.innerHTML = h;
+    box.onchange = (e) => { if (e.target.id === 'an-bmsel') { S.damPick = S.damPick || {}; S.damPick[row.s] = e.target.value; renderBM(); } };
+    box.onclick = (e) => { const a = e.target.closest('[data-ref]'); if (!a) return; e.preventDefault(); if (window.TTref) window.TTref('beta', a.dataset.ref === 'emerg' ? 'Emerging markets' : 'US'); };
   }
 
   // ---------------- charts

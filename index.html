@@ -1250,8 +1250,9 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 04-12-2026\n\n| Tarih | TP_BISTTLRE
 
   <!-- A ANALYSIS -->
   <section class="page" id="analiz" hidden>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="DCF" aria-selected="true"><b>DCF</b>Equity · analysis &amp; valuation</button></div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="DCF" aria-selected="true"><b>DCF</b>Equity · analysis &amp; valuation</button><button data-fn="REF"><b>REF</b>Damodaran &amp; Fama-French · research data</button></div>
 <div class="fsub" data-fn="DCF"><div data-draw="an-root"></div></div>
+<div class="fsub" data-fn="REF" hidden><div data-draw="rf-root"></div></div>
   </section>
 
   
@@ -1295,19 +1296,21 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 04-12-2026\n\n| Tarih | TP_BISTTLRE
     const W = Math.max(260, el.clientWidth), H = o.height || 240;
     const yExt = d3.extent(all.concat((o.refs || []).map((r) => ({ y: r.y }))), (d) => d.y);
     const pad = Math.max(0.25, (yExt[1] - yExt[0]) * 0.08);
-    const y = d3.scaleLinear().domain([yExt[0] - pad, yExt[1] + pad]).nice();
+    const y = o.log && yExt[0] > 0 ? d3.scaleLog().domain([yExt[0] / 1.08, yExt[1] * 1.08]) : d3.scaleLinear().domain([yExt[0] - pad, yExt[1] + pad]).nice();
     const x = d3.scaleUtc().domain(o.xDomain || d3.extent(all, (d) => d.x));
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', el.getAttribute('aria-label') || 'Chart');
     const ticksY = H < 200 ? 4 : 5;
     const yFmt = o.yFmt || ((v) => TT.f0(v) + '%');
+    const logT = () => { const [a, b] = y.domain(); const out = []; const dec = Math.log10(b / a); for (let e = Math.floor(Math.log10(a)); e <= Math.ceil(Math.log10(b)); e++) (dec < 2 ? [1, 2, 5] : dec < 3.5 ? [1, 3] : [1]).forEach((k) => { const v = k * Math.pow(10, e); if (v >= a && v <= b) out.push(v); }); return out; };
+    const yAx = () => (o.log && y.base ? d3.axisLeft(y).tickValues(logT()) : d3.axisLeft(y).ticks(ticksY));
     const gy = svg.append('g').attr('class', 'axis');
-    gy.call(d3.axisLeft(y).ticks(ticksY).tickFormat(yFmt).tickSizeOuter(0));
+    gy.call(yAx().tickFormat(yFmt).tickSizeOuter(0));
     let ml = 0; gy.selectAll('text').each(function () { ml = Math.max(ml, this.getComputedTextLength()); });
     const m = { t: 8, r: 14, b: 24, l: Math.ceil(ml) + 12 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
     y.range([m.t + ih, m.t]); x.range([m.l, m.l + iw]);
-    gy.attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(ticksY).tickFormat(yFmt).tickSizeOuter(0));
-    svg.insert('g', ':first-child').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(ticksY).tickSize(-iw).tickFormat(''));
+    gy.attr('transform', `translate(${m.l},0)`).call(yAx().tickFormat(yFmt).tickSizeOuter(0));
+    svg.insert('g', ':first-child').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(yAx().tickSize(-iw).tickFormat(''));
     const nx = Math.max(2, Math.min(7, Math.floor(iw / 80)));
     const span = x.domain()[1] - x.domain()[0];
     const xFmt = span > 100 * 864e5 ? TT.mShort : TT.dShort;
@@ -8668,6 +8671,17 @@ window.FI = (function () {
     s.why = why;
     return s;
   }
+  const DAMIND = {"Advertising/Marketing Services": "Advertising", "Aerospace & Defense": "Aerospace/Defense", "Agricultural Commodities/Milling": "Farming/Agriculture", "Air Freight/Couriers": "Transportation", "Airlines": "Air Transport", "Alternative Power Generation": "Green & Renewable Energy", "Aluminum": "Metals & Mining", "Apparel/Footwear": "Apparel", "Apparel/Footwear Retail": "Retail (Special Lines)", "Auto Parts: OEM": "Auto Parts", "Automotive Aftermarket": "Auto Parts", "Beverages: Alcoholic": "Beverage (Alcoholic)", "Beverages: Non-Alcoholic": "Beverage (Soft)", "Biotechnology": "Drugs (Biotechnology)", "Broadcasting": "Broadcasting", "Building Products": "Building Materials", "Cable/Satellite TV": "Cable TV", "Casinos/Gaming": "Hotel/Gaming", "Chemicals: Agricultural": "Chemical (Basic)", "Chemicals: Major Diversified": "Chemical (Diversified)", "Chemicals: Specialty": "Chemical (Specialty)", "Commercial Printing/Forms": "Office Equipment & Services", "Computer Communications": "Telecom. Equipment", "Computer Peripherals": "Computers/Peripherals", "Computer Processing Hardware": "Computers/Peripherals", "Construction Materials": "Construction Supplies", "Consumer Sundries": "Household Products", "Containers/Packaging": "Packaging & Container", "Contract Drilling": "Oilfield Svcs/Equip.", "Data Processing Services": "Information Services", "Department Stores": "Retail (General)", "Discount Stores": "Retail (General)", "Drugstore Chains": "Retail (Special Lines)", "Electric Utilities": "Utility (General)", "Electrical Products": "Electrical Equipment", "Electronic Components": "Electronics (General)", "Electronic Equipment/Instruments": "Electronics (General)", "Electronic Production Equipment": "Semiconductor Equip", "Electronics Distributors": "Retail (Distributors)", "Electronics/Appliance Stores": "Retail (Special Lines)", "Electronics/Appliances": "Electronics (Consumer & Office)", "Engineering & Construction": "Engineering/Construction", "Environmental Services": "Environmental & Waste Services", "Finance/Rental/Leasing": "Financial Svcs. (Non-bank & Insurance)", "Financial Conglomerates": "Financial Svcs. (Non-bank & Insurance)", "Financial Publishing/Services": "Information Services", "Food Distributors": "Food Wholesalers", "Food Retail": "Retail (Grocery and Food)", "Food: Major Diversified": "Food Processing", "Food: Meat/Fish/Dairy": "Food Processing", "Food: Specialty/Candy": "Food Processing", "Forest Products": "Paper/Forest Products", "Gas Distributors": "Oil/Gas Distribution", "Home Furnishings": "Furn/Home Furnishings", "Home Improvement Chains": "Retail (Building Supply)", "Homebuilding": "Homebuilding", "Hospital/Nursing Management": "Hospitals/Healthcare Facilities", "Hotels/Resorts/Cruise lines": "Hotel/Gaming", "Household/Personal Care": "Household Products", "Industrial Conglomerates": "Diversified", "Industrial Machinery": "Machinery", "Industrial Specialties": "Chemical (Specialty)", "Information Technology Services": "Computer Services", "Insurance Brokers/Services": "Insurance (General)", "Integrated Oil": "Oil/Gas (Integrated)", "Internet Retail": "Retail (Special Lines)", "Internet Software/Services": "Software (Internet)", "Investment Banks/Brokers": "Brokerage & Investment Banking", "Investment Managers": "Investments & Asset Management", "Investment Trusts/Mutual Funds": "Investments & Asset Management", "Life/Health Insurance": "Insurance (Life)", "Major Banks": "Bank (Money Center)", "Major Telecommunications": "Telecom. Services", "Managed Health Care": "Healthcare Support Services", "Marine Shipping": "Shipbuilding & Marine", "Media Conglomerates": "Entertainment", "Medical Distributors": "Healthcare Support Services", "Medical Specialties": "Healthcare Products", "Medical/Nursing Services": "Healthcare Support Services", "Metal Fabrication": "Machinery", "Miscellaneous": "Diversified", "Miscellaneous Commercial Services": "Business & Consumer Services", "Miscellaneous Manufacturing": "Diversified", "Motor Vehicles": "Auto & Truck", "Movies/Entertainment": "Entertainment", "Multi-Line Insurance": "Insurance (General)", "Office Equipment/Supplies": "Office Equipment & Services", "Oil & Gas Pipelines": "Oil/Gas Distribution", "Oil & Gas Production": "Oil/Gas (Production and Exploration)", "Oil Refining/Marketing": "Oil/Gas (Integrated)", "Oilfield Services/Equipment": "Oilfield Svcs/Equip.", "Other Consumer Services": "Business & Consumer Services", "Other Consumer Specialties": "Recreation", "Other Metals/Minerals": "Metals & Mining", "Other Transportation": "Transportation", "Packaged Software": "Software (System & Application)", "Pharmaceuticals: Major": "Drugs (Pharmaceutical)", "Pharmaceuticals: Other": "Drugs (Pharmaceutical)", "Precious Metals": "Precious Metals", "Property/Casualty Insurance": "Insurance (Prop/Cas.)", "Publishing: Books/Magazines": "Publishing & Newspapers", "Publishing: Newspapers": "Publishing & Newspapers", "Pulp & Paper": "Paper/Forest Products", "Railroads": "Transportation (Railroads)", "Real Estate Development": "Real Estate (Development)", "Real Estate Investment Trusts": "R.E.I.T.", "Recreational Products": "Recreation", "Regional Banks": "Banks (Regional)", "Restaurants": "Restaurant/Dining", "Semiconductors": "Semiconductor", "Services to the Health Industry": "Healthcare Support Services", "Specialty Stores": "Retail (Special Lines)", "Specialty Telecommunications": "Telecom. Services", "Steel": "Steel", "Telecommunications Equipment": "Telecom. Equipment", "Textiles": "Apparel", "Tobacco": "Tobacco", "Tools & Hardware": "Machinery", "Trucking": "Trucking", "Trucks/Construction/Farm Machinery": "Machinery", "Water Utilities": "Utility (Water)", "Wholesale Distributors": "Retail (Distributors)", "Wireless Telecommunications": "Telecom (Wireless)"};
+  // Damodaran industry averages (data/acad/ref.json, scripts/academic.py): EM table for BIST, US table for US listings
+  function damInd(row, name) {
+    const R = S.ref && S.ref.ind; if (!R) return null;
+    const reg = row.m === 'BIST' ? 'EM' : 'US'; const T = R[reg] || R.GLB; if (!T) return null;
+    name = name || (S.damPick && S.damPick[row.s]) || DAMIND[row.ind] || null;
+    const rr = name && T.rows.find((x) => x[0] === name);
+    const o = {}; if (rr) T.cols.forEach((k, i) => { o[k] = rr[i + 1]; });
+    return { reg, name: rr ? name : null, r: rr ? o : null, T, regName: reg === 'EM' ? 'Gelişen piyasalar' : 'ABD' };
+  }
+  const useA = (k, v) => ` <a href="#" class="hi" data-set="${k}" data-val="${(+v).toFixed(4)}">kullan</a>`;
   function capital(s, row, st, m, why) {
     const TR = row.m === 'BIST';
     const v = st.v; const L = st.last;
@@ -8689,6 +8703,25 @@ window.FI = (function () {
     const dwRaw = E ? D / (D + E) * 100 : null;
     s.dw = isN(dwRaw) ? clamp(dwRaw, 0, 50) : 20;
     why.dw = `Piyasa değeri ${big(E)} ve finansal borç (kiralama dahil) ${big(D)} ile D/(D+E) = %${nf(dwRaw)}${dwRaw > 50 ? ' → hedef sermaye yapısı olarak %50 ile sınırlandı (yüksek borç ağırlığı WACC\'ı yapay biçimde düşürür)' : ''}.`;
+    const di = damInd(row);
+    if (di && di.r && isN(di.r.bu)) {
+      const t = (TR ? m.tax_tr : m.tax_us) || 25; const de = E ? Math.min(D / E, 1.5) : di.r.de || 0;
+      const bl = st.bank ? di.r.beta : di.r.bu * (1 + (1 - t / 100) * de); s.beta_bu = bl;
+      why.beta += st.bank ? ` Damodaran sektör ortalaması (${di.regName}, ${esc(di.name)}, ${nf(di.r.n, 0)} şirket): kaldıraçlı β <b>${nf(bl, 2)}</b> (bankada kaldıraç faaliyetin parçası, yeniden kaldıraçlama yapılmaz).${useA('beta', bl)}`
+        : ` Damodaran aşağıdan-yukarı β (${di.regName}, ${esc(di.name)}, ${nf(di.r.n, 0)} şirket): kaldıraçsız β ${nf(di.r.bu, 2)} × [1 + (1 − %${nf(t, 0)}) × D/E ${nf(de, 2)}] = <b>${nf(bl, 2)}</b>.${useA('beta', bl)}`;
+      if (!isN(row.bt) && isN(bl) && bl > 0) { s.beta = clamp(bl, 0.3, 2.5); why.beta += ' Regresyon olmadığı için öneri aşağıdan-yukarı β.'; }
+    }
+    const dtr = m.dam_tr || (S.ref && S.ref.country && S.ref.country.Turkey);
+    if (TR && dtr && isN(dtr.crp)) why.crp += ` Damodaran (${esc(dtr.rating || '')}): derece bazlı ÜRP %${nf(dtr.crp * 100, 2)}${useA('crp', dtr.crp * 100)}${isN(dtr.crp_cds) ? `, CDS bazlı %${nf(dtr.crp_cds * 100, 2)}${useA('crp', dtr.crp_cds * 100)}` : ''}; toplam ÖSP %${nf(dtr.erp * 100, 2)}.`;
+    const fe = v.finexp && v.finexp[L]; const cov = isN(v.ebit && v.ebit[L]) && isN(fe) && Math.abs(fe) > 0 ? v.ebit[L] / Math.abs(fe) : null;
+    const mcUSD = TR ? (row.mc && m.usdtry ? row.mc / m.usdtry : null) : row.mc;
+    const tb = S.ref && S.ref.ratings && S.ref.ratings[isN(mcUSD) && mcUSD > 5e9 ? 'large' : 'small'];
+    if (isN(cov) && tb && tb.length) {
+      const hit = tb.filter((x) => cov >= x[0]).pop() || tb[0]; const sp = hit[3] * 100;
+      s.synth = { cov, rating: hit[2], spread: sp };
+      if (!TR) { s.spread = sp; why.spread = `Sentetik kredi notu (Damodaran): faiz karşılama FVÖK/faiz gideri = ${nf(cov, 1)}x → ${hit[2]}, temerrüt primi %${nf(sp, 2)} (${isN(mcUSD) && mcUSD > 5e9 ? 'büyük' : 'küçük/riskli'} şirket tablosu). Tablolardan çıkan efektif faiz: ${pc(impliedKd(st))}.`; }
+      else why.spread += ` Damodaran sentetik not: FVÖK/finansman gideri ${nf(cov, 1)}x → ${hit[2]}, prim %${nf(sp, 2)}${useA('spread', sp)} (TL finansman giderine kur farkı ve yüksek nominal faiz dahil olduğundan karşılama oranı düşük görünebilir; ülke primi zaten ayrıca ekli).`;
+    }
   }
   function impliedKd(st) { const v = st.v; const L = st.last; const d = v.debt && (v.debt[L] + (v.debt[L - 1] || v.debt[L])) / 2; return isN(v.finexp && v.finexp[L]) && d > 0 ? Math.abs(v.finexp[L]) / d * 100 : null; }
   function suggestBank(st, row, m, s, why) {
@@ -8920,8 +8953,8 @@ window.FI = (function () {
     if (!document.getElementById('an-css')) { const st = document.createElement('style'); st.id = 'an-css'; st.textContent = CSS; document.head.appendChild(st); }
     el.innerHTML = '<div class="an-grid"><div class="pn an-pick" id="an-pick"></div><div id="an-main"></div></div>';
     pickerShell(); mainEmpty();
-    Promise.all([getJ('list.json'), getJ('market.json')]).then(([l, m]) => {
-      S.mkt = m; S.list = l.rows.filter((r) => r.f);
+    Promise.all([getJ('list.json'), getJ('market.json'), fetch('data/acad/ref.json?v=' + new Date().toISOString().slice(0, 10)).then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([l, m, ref]) => {
+      S.mkt = m; S.ref = ref; S.list = l.rows.filter((r) => r.f);
       const fa = {}; ['fa_bist', 'fa_ndx'].forEach((id) => { try { const d = dash.data(id); (d.data || []).forEach((r) => { fa[r.symbol] = r; }); } catch (e) { /* not loaded */ } });
       S.list.forEach((r) => { const f = fa[r.s]; if (f) { r.secpe = num(f.sec_pe); r.secpb = num(f.sec_pb); r.secev = num(f.sec_ev); } });
       S.listAsof = l.asof; renderList();
@@ -8994,7 +9027,7 @@ window.FI = (function () {
   function renderMain() {
     const row = S.row, st = S.st;
     const P = (n, id, title, sub, body) => `<div class="pn" id="an-${id}" style="margin-top:6px"><h2><span class="n">${n}</span>${title}<span class="s">${sub || ''}</span></h2><div class="bd">${body}</div></div>`;
-    const navs = [['sum', 'Summary'], ['fin', 'Financials'], ['as', 'Assumptions'], ['dcf', st.bank ? 'Residual income' : 'DCF'], ['sc', 'Scenarios'], ['sens', 'Sensitivity'], ['rev', 'Reverse DCF'], ['ff', 'Comps & football field'], ['tpl', 'Template & Excel']];
+    const navs = [['sum', 'Summary'], ['fin', 'Financials'], ['as', 'Assumptions'], ['dcf', st.bank ? 'Residual income' : 'DCF'], ['sc', 'Scenarios'], ['sens', 'Sensitivity'], ['rev', 'Reverse DCF'], ['ff', 'Comps & football field'], ['bm', 'Damodaran'], ['tpl', 'Template & Excel']];
     $('#an-main').innerHTML = `<div class="an-head" id="an-hd"></div><div class="an-nav">${navs.map(([k, l]) => `<a href="#" data-go="an-${k}">${l}</a>`).join('')}</div>` +
       P('DCF 1', 'sum', 'Company summary', 'generated from the filings and market data', '<div id="an-sumb"></div>') +
       P('DCF 2', 'fin', 'Financial history', st.cur + ' mn · as filed' + (row.m === 'BIST' ? ' (IAS 29: each year in its own purchasing power)' : ''), '<div id="an-finc" class="tt-chart" style="min-height:200px"></div><div class="tw" id="an-fint"></div>') +
@@ -9004,7 +9037,8 @@ window.FI = (function () {
       P('DCF 6', 'sens', 'Sensitivity', 'value per share · colour vs current price', '<div id="an-sensb"></div>') +
       P('DCF 7', 'rev', 'Reverse DCF', 'what the current price implies', '<div id="an-revb"></div>') +
       P('DCF 8', 'ff', 'Comparables & football field', 'value-per-share ranges', '<div id="an-ffb"></div>') +
-      P('DCF 9', 'tpl', 'DCF template (auto-filled)', 'CFI-style layout · download as Excel with live formulas', '<div id="an-tplb"></div>');
+      P('DCF 9', 'bm', 'Industry benchmarks · Damodaran', 'company vs industry averages (NYU Stern, ' + (S.ref ? esc(((S.ref.ctry_title || '').match(/(\w{3}\w* \d{4})/) || [0, S.ref.asof])[1]) + ' data' : 'not loaded') + ')', '<div id="an-bmb"></div>') +
+      P('DCF 10', 'tpl', 'DCF template (auto-filled)', 'CFI-style layout · download as Excel with live formulas', '<div id="an-tplb"></div>');
     $('#an-main').querySelector('.an-nav').onclick = (e) => { const a = e.target.closest('a[data-go]'); if (!a) return; e.preventDefault(); const t = document.getElementById(a.dataset.go); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     renderFin(); renderAssump();
   }
@@ -9053,7 +9087,7 @@ window.FI = (function () {
     const box = $('#an-asb');
     box.oninput = (e) => { const t = e.target; if (t.dataset.yr) { S.inp[t.dataset.yr][+t.dataset.i] = num(t.value); t.classList.add('chg'); recalcSoon(); } else if (t.dataset.k && t.tagName === 'INPUT') { set(t.dataset.k, t.value); t.classList.toggle('chg', chg(t.dataset.k)); recalcSoon(); } };
     box.onchange = (e) => { const t = e.target; if (t.tagName === 'SELECT' && t.dataset.k) { set(t.dataset.k, t.value); recalc(); } if (t.dataset.k === 'N') { resizeN(); renderAssump(); recalc(); } };
-    box.onclick = (e) => { const b = e.target.closest('[data-fade]'); if (b) { const k = b.dataset.fade; const a = S.inp[k]; const n = a.length; S.inp[k] = a.map((_, i) => lerp(a[0], a[n - 1], n > 1 ? i / (n - 1) : 0)); renderAssump(); recalc(); } if (e.target.id === 'an-reset') { S.inp = JSON.parse(JSON.stringify(S.sug)); delete S.inp.why; S.view = {}; renderAssump(); recalc(); } };
+    box.onclick = (e) => { const u = e.target.closest('[data-set]'); if (u) { e.preventDefault(); set(u.dataset.set, u.dataset.val); renderAssump(); recalc(); return; } const b = e.target.closest('[data-fade]'); if (b) { const k = b.dataset.fade; const a = S.inp[k]; const n = a.length; S.inp[k] = a.map((_, i) => lerp(a[0], a[n - 1], n > 1 ? i / (n - 1) : 0)); renderAssump(); recalc(); } if (e.target.id === 'an-reset') { S.inp = JSON.parse(JSON.stringify(S.sug)); delete S.inp.why; S.view = {}; renderAssump(); recalc(); } };
   }
   const r2 = (x) => isN(x) ? Math.round(x * 100) / 100 : '';
   function chg(k) { const a = S.sug[k], b = S.inp[k]; return !(a === b || (isN(a) && isN(b) && Math.abs(a - b) < 1e-9) || (a == null && (b == null || b === ''))); }
@@ -9088,7 +9122,7 @@ window.FI = (function () {
     const R = r.R; $('#an-rates').innerHTML = inp.cur === 'TRY' && inp.method !== 'local'
       ? `Ke (USD) = ${nf(inp.rf, 2)} + ${nf(inp.beta, 2)} × (${nf(inp.erp, 2)} + ${nf(inp.crp, 2)}) = <b>%${nf(R.ke, 2)}</b>; Kd (USD) = ${nf(inp.rf, 2)} + ${nf(inp.cds, 2)} + ${nf(inp.spread, 2)} = %${nf(R.kd, 2)}; WACC (USD) = <b>%${nf(R.wUSD, 2)}</b>. TRY WACC by year: ${R.wacc.map((x) => '%' + nf(x, 1)).join(' · ')}; terminal %${nf(R.waccT, 1)} (Ke TRY terminal %${nf(R.keT, 1)}).`
       : `Ke = %${nf(R.kePath[0], 2)}${st.bank ? '' : `, WACC = %${nf(R.wacc[0], 2)}`}${inp.method === 'local' ? ` (TRY 10Y %${nf(m0().tr10, 2)} − CDS %${nf(inp.cds, 2)} as the local risk-free rate)` : ''}.`;
-    renderOut(); renderScen(); renderSens(); renderRev(); renderFF(); renderTpl(); drawCharts();
+    renderOut(); renderScen(); renderSens(); renderRev(); renderFF(); renderBM(); renderTpl(); drawCharts();
   }
 
   function renderOut() {
@@ -9195,6 +9229,54 @@ window.FI = (function () {
       <p class="note">Sector medians from the terminal's fundamentals screen (Equities › HMAP › Fundamental: same sector, BIST 100 + BIST Tüm or Nasdaq-100).${isN(row.secpe) ? '' : ' No sector medians for this stock.'}</p>`;
     $('#an-ffb').innerHTML = comps + '<div id="an-ffc" class="tt-chart" style="min-height:220px;margin-top:6px"></div>';
     drawFF();
+  }
+
+  // ---------------- Damodaran industry benchmarks
+  function renderBM() {
+    const box = $('#an-bmb'); if (!box) return;
+    const row = S.row, st = S.st, v = st.v, L = st.last, sh = S.res && S.res.sh;
+    const di = damInd(row);
+    if (!di) { box.innerHTML = '<div class="an-empty">Damodaran reference data not loaded (data/acad/ref.json — GitHub Actions › Research data).</div>'; return; }
+    const i = di.r || {}; const pct = (x) => isN(x) ? nf(x * 100, 1) + '%' : '—'; const pp = (x) => isN(x) ? nf(x, 1) + '%' : '—'; const xx = (x, d) => isN(x) ? nf(x, d == null ? 1 : d) + 'x' : '—';
+    const D = isN(v.debt && v.debt[L]) ? v.debt[L] : null; const E = row.mc || null;
+    const ic = v.ic && v.ic[L];
+    const comp = st.bank ? [
+      ['ROE', pp(v.roe[L]), pct(i.roe), 'nominal ' + st.cur + ' vs USD industry'],
+      ['Net margin', '—', pct(i.nm)],
+      ['Beta (levered)', nf(S.inp.beta, 2), nf(i.beta, 2)],
+      ['Cost of equity (USD)', S.res && S.res.R ? pp(S.res.R.ke) : '—', pct(i.coe)],
+      ['P/E', xx(row.pe), xx(i.pe), '', isN(i.pe) && sh && v.net[L] > 0 ? i.pe * v.net[L] / sh : null],
+      ['P/BV', xx(row.pb, 2), xx(i.pbv, 2), '', isN(i.pbv) && sh && v.eqP[L] > 0 ? i.pbv * v.eqP[L] / sh : null],
+    ] : [
+      ['Gross margin', pp(v.gm[L]), pct(i.gm)],
+      ['EBITDA margin', pp(v.em[L]), pct(i.ebitdam)],
+      ['Operating margin (pre-tax)', pp(v.om[L]), pct(i.om)],
+      ['Net margin', pp(v.nm[L]), pct(i.nm)],
+      ['ROE', pp(v.roe[L]), pct(i.roe), st.cur === 'TRY' ? 'nominal TRY vs USD industry' : ''],
+      ['ROIC (after tax)', pp(v.roic[L]), pct(i.roic), st.cur === 'TRY' ? 'nominal TRY vs USD industry' : ''],
+      ['Net capex / sales', isN(v.capexA[L]) && isN(v.da[L]) && v.rev[L] ? pp((v.capexA[L] - v.da[L]) / v.rev[L] * 100) : '—', pct(i.ncs)],
+      ['Non-cash working capital / sales', pp(v.nwcp[L]), pct(i.nwc)],
+      ['Sales / invested capital', isN(ic) && ic > 0 ? xx(v.rev[L] / ic, 2) : '—', xx(i.sic, 2)],
+      ['Debt / equity (market)', isN(D) && E ? pp(D / E * 100) : '—', pct(i.de)],
+      ['Effective tax rate', pp(v.taxr[L]), pct(i.tax)],
+      ['Beta (levered) · used / industry', nf(S.inp.beta, 2), nf(i.beta, 2), 'unlevered (cash-corrected) ' + nf(i.bu, 2)],
+      ['Cost of capital (USD)', S.res && S.res.R ? pp(S.res.R.wUSD) : '—', pct(i.wacc), 'industry cost of equity ' + pct(i.coe)],
+      ['Excess return ROIC − WACC', '—', pct(i.spread)],
+      ['EV/EBITDA', xx(row.eve), xx(i.evebitda), '', isN(i.evebitda) && sh && v.ebitda[L] > 0 ? (v.ebitda[L] * i.evebitda - (v.netdebt[L] || 0)) / sh : null],
+      ['EV/Sales', isN(row.mc) && v.rev[L] ? xx((row.mc + (v.netdebt[L] || 0)) / v.rev[L], 2) : '—', xx(i.evs, 2), '', isN(i.evs) && sh ? (v.rev[L] * i.evs - (v.netdebt[L] || 0)) / sh : null],
+      ['P/E (current)', xx(row.pe), xx(i.pe), '', isN(i.pe) && sh && v.net[L] > 0 ? i.pe * v.net[L] / sh : null],
+      ['P/BV', xx(row.pb, 2), xx(i.pbv, 2), '', isN(i.pbv) && sh && v.eqP[L] > 0 ? i.pbv * v.eqP[L] / sh : null],
+      ['Expected EPS growth, next 5y (analysts)', '—', pct(i.g5)],
+    ];
+    const opts = di.T.rows.map((r) => r[0]).filter((n) => !/^total market/i.test(n));
+    let h = `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><label class="mu" style="font-size:11px">Damodaran industry (${di.regName})</label><select id="an-bmsel" style="background:#0b0b0b;color:var(--tx);border:1px solid var(--ln);font:inherit;font-size:11px;padding:3px">${opts.map((n) => `<option${n === di.name ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
+      <span class="mu" style="font-size:10.5px">${di.name ? (DAMIND[row.ind] === di.name ? 'matched from TradingView industry “' + esc(row.ind || '') + '”' : 'chosen manually') : 'no automatic match — pick an industry'} · ${nf(i.n, 0)} firms</span>
+      <a href="#" class="hi" style="margin-left:auto;font-size:11px" data-ref="${row.m === 'BIST' ? 'emerg' : 'US'}">all Damodaran data → REF</a></div>`;
+    h += `<table class="tb an-tb" style="max-width:900px"><thead><tr><th>Metric</th><th>${esc(row.s)} (LTM)</th><th>Industry</th><th>Implied price</th><th>Note</th></tr></thead><tbody>${comp.map(([n, a, b, note, ip]) => `<tr><td>${n}</td><td>${a}</td><td class="yl">${b}</td><td>${isN(ip) ? nf(ip, 2) : ''}</td><td class="mu" style="font-size:10.5px">${note || ''}</td></tr>`).join('')}</tbody></table>`;
+    h += `<p class="note">Industry averages are aggregate ratios for ${di.reg === 'EM' ? 'emerging-market' : 'US'} listed companies in US$ terms (Damodaran, January data); multiples applied to this company's LTM figures give the implied prices. For TRY companies compare margins, turnover and leverage; nominal returns (ROE, ROIC) are not comparable under high inflation. Bottom-up beta, Damodaran's Türkiye risk premium and the synthetic-rating spread are offered in the assumptions (“kullan”).</p>`;
+    box.innerHTML = h;
+    box.onchange = (e) => { if (e.target.id === 'an-bmsel') { S.damPick = S.damPick || {}; S.damPick[row.s] = e.target.value; renderBM(); } };
+    box.onclick = (e) => { const a = e.target.closest('[data-ref]'); if (!a) return; e.preventDefault(); if (window.TTref) window.TTref('beta', a.dataset.ref === 'emerg' ? 'Emerging markets' : 'US'); };
   }
 
   // ---------------- charts
@@ -9371,6 +9453,346 @@ window.FI = (function () {
       XLSX.writeFile(wb, `${row.s}_${st.bank ? 'RI' : 'DCF'}_${new Date().toISOString().slice(0, 10)}.xlsx`);
     }).catch((e) => { const b = $('#an-xlsx'); if (b) b.textContent = '⚠ ' + e.message; });
   }
+})();
+</script>
+<script>// A · ANALYSIS › REF: research data — Aswath Damodaran's datasets (NYU Stern) and Kenneth French's Data Library (Dartmouth).
+// Data: data/acad/ (scripts/academic.py, GitHub Actions weekly). Damodaran: every spreadsheet of the current-data page,
+// all regions, every sheet; French: every table of every CSV file (gzip). This screen browses, sorts, charts and compares them.
+(function () {
+  'use strict';
+  const isN = (v) => typeof v === 'number' && isFinite(v);
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const LOC = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''], minus: '−' });
+  const nf = (v, d) => isN(v) ? LOC.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
+  const BASE = 'data/acad/';
+  const V = () => new Date().toISOString().slice(0, 10);
+  const cache = {};
+  function getJ(path) {
+    if (cache[path]) return cache[path];
+    const p = fetch(BASE + path + '?v=' + V()).then((r) => { if (!r.ok) throw new Error(path + ' · HTTP ' + r.status); return /\.gz$/.test(path) ? r.arrayBuffer().then(gunzip) : r.json(); });
+    cache[path] = p; p.catch(() => { delete cache[path]; }); return p;
+  }
+  function gunzip(buf) { const u = new Uint8Array(buf); if (u[0] === 0x1f && u[1] === 0x8b) return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then((t) => JSON.parse(t)); return JSON.parse(new TextDecoder().decode(u)); }
+
+  // ---------------------------------------------------------------- Damodaran families
+  const REGIONS = ['US', 'Europe', 'Japan', 'Aus, NZ & Canada', 'Emerging markets', 'China', 'India', 'Global'];
+  const RSHORT = { 'US': 'US', 'Europe': 'EU', 'Japan': 'JP', 'Aus, NZ & Canada': 'AU/NZ/CA', 'Emerging markets': 'EM', 'China': 'CN', 'India': 'IN', 'Global': 'GLB' };
+  const FAM = [
+    ['Risk & discount rates', [['beta', 'Betas by industry (levered, unlevered, cash-corrected)'], ['totalbeta', 'Total beta (undiversified investor)'], ['wacc', 'Cost of capital by industry'], ['ctryprem', 'Country risk premiums & ERPs'], ['histimpl', 'Implied equity risk premium, US (history)'], ['histretSP', 'Historical returns: stocks, bonds, bills'], ['ratings', 'Synthetic ratings, spreads & interest coverage'], ['mktcaprisk', 'Risk measures by market-cap decile'], ['optvar', 'Standard deviations (equity & firm value)'], ['macro', 'Duration, cyclicality & inflation'], ['macrodur', 'Duration, cyclicality & inflation (detail)']]],
+    ['Cash flows & returns', [['margin', 'Operating, net & EBITDA margins'], ['capex', 'Capex, acquisitions, R&D, sales/capital'], ['wcdata', 'Working capital as % of sales'], ['R_D', 'R&D expenditures'], ['taxrate', 'Tax rates by industry'], ['countrytaxrates', 'Marginal tax rate by country'], ['EVA', 'Excess returns (EVA, ROIC − WACC)'], ['leaseeffect', 'Lease-adjusted debt, returns, margins'], ['goodwill', 'Goodwill & impairment'], ['finflows', 'Financing flows']]],
+    ['Growth', [['roe', 'Return on equity'], ['fundgr', 'Fundamental growth in EPS'], ['fundgrEB', 'Fundamental growth in EBIT'], ['histgr', 'Historical growth in earnings & revenue']]],
+    ['Capital structure & dividends', [['dbtfund', 'Debt ratios & drivers'], ['debtdetails', 'Debt breakdown & book interest rate'], ['divfcfe', 'Dividends & FCFE'], ['divfund', 'Payout & yield with drivers']]],
+    ['Multiples', [['pe', 'P/E (current, trailing, forward, PEG)'], ['pbv', 'P/BV, EV/invested capital'], ['ps', 'P/S, EV/sales'], ['vebitda', 'EV/EBIT, EV/EBITDA'], ['mktcapmult', 'Multiples by market-cap decile (US)'], ['countrystats', 'Market multiples by country']]],
+    ['Market & corporate', [['Dollar', 'Dollar values (size of market)'], ['MktCap', 'Market-cap changes'], ['Employee', 'Employee statistics'], ['inshold', 'Insider & institutional holdings']]],
+  ];
+  const FAMNAME = {}; FAM.forEach(([, a]) => a.forEach(([k, n]) => { FAMNAME[k] = n; }));
+  const famOf = (id) => {
+    const s = id.replace(/(Global|emerg|Europe|Japan|Rest|China|India|US)$/, '');
+    return { betas: 'beta', pedata: 'pe', pbvdata: 'pbv', psdata: 'ps' }[s] || (/^ctryprem/.test(s) ? 'ctryprem' : s);
+  };
+
+  // ---------------------------------------------------------------- French categories
+  function ffCat(f) {
+    const n = f.file;
+    if (/Breakpoints/i.test(n)) return 'Breakpoints';
+    if (/(Developed|Europe|Japan|Asia_Pacific|North_America|Emerging|International|_ex_US|Country)/i.test(n)) return 'International';
+    if (/(Factor|Momentum|Reversal)/i.test(n) && !/Portfolios/i.test(n)) return 'Factors';
+    if (/Industry/i.test(n)) return 'Industry portfolios';
+    if (/^Portfolios_Formed_on|^Port/i.test(n)) return 'Univariate sorts';
+    if (/^(6|25|32|100)_/.test(n)) return 'Bivariate & three-way sorts';
+    return 'Other';
+  }
+  const FFC = ['Factors', 'Industry portfolios', 'Univariate sorts', 'Bivariate & three-way sorts', 'International', 'Breakpoints', 'Other'];
+
+  // ---------------------------------------------------------------- state
+  const verDate = (v) => { const m = /(\w{3}) (\d{4})/.exec(v); return m ? +m[2] * 12 + 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[1]) / 3 : 0; };
+  const S = { idx: null, ver: 'Current', src: 'dam', grp: 'Risk & discount rates', fam: 'beta', reg: 'Emerging markets', sheet: null, sort: null, q: '', col: null, row: null,
+    ffc: 'Factors', fff: 'F-F_Research_Data_5_Factors_2x3', fft: 0, ffsel: null, ffmode: 'cum', ffq: '', ffr: '' };
+
+  const CSS = `
+  .rf-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:6px;align-items:start}@media(max-width:1000px){.rf-grid{grid-template-columns:1fr}}
+  .rf-side{position:sticky;top:4px}
+  .rf-seg{display:inline-flex;flex-wrap:wrap}.rf-seg button{background:#0b0b0b;border:1px solid var(--ln);color:var(--tx);padding:3px 8px;cursor:pointer;font:inherit;font-size:11px;margin:0 -1px -1px 0}
+  .rf-seg button[aria-pressed=true]{background:var(--am);color:#000;border-color:var(--am)}.rf-seg button:disabled{opacity:.3;cursor:default}
+  .rf-lbl{color:var(--mu);font-size:10px;text-transform:uppercase;letter-spacing:.06em;margin:8px 0 3px;display:flex;justify-content:space-between}
+  .rf-in{background:#0b0b0b;border:1px solid var(--ln);color:var(--tx);padding:4px 6px;width:100%;font:inherit;font-size:11px;box-sizing:border-box}
+  .rf-list{max-height:calc(100vh - 360px);min-height:220px;overflow:auto;border:1px solid var(--ln);background:#030303}
+  .rf-it{padding:4px 7px;border-bottom:1px solid #141414;cursor:pointer;font-size:11px}.rf-it:hover{background:#141414}.rf-it[aria-selected=true]{background:#2a1a00;box-shadow:inset 2px 0 0 var(--am)}
+  .rf-it small{display:block;color:var(--mu);font-size:9.5px}
+  .rf-grp{padding:5px 7px 3px;color:var(--am);font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;background:#0a0a0a}
+  .rf-tw{max-height:560px;overflow:auto}
+  .rf-tb{border-collapse:collapse;font-size:11px;width:100%}.rf-tb th{position:sticky;top:0;background:var(--hd);color:var(--am);padding:4px 6px;text-align:right;cursor:pointer;white-space:normal;vertical-align:bottom;min-width:64px;font-weight:600}
+  .rf-tb th:first-child,.rf-tb td:first-child{text-align:left;position:sticky;left:0;background:#050505;min-width:170px}.rf-tb th:first-child{background:var(--hd);z-index:2}
+  .rf-tb td{padding:2px 6px;text-align:right;border-bottom:1px solid #121212;white-space:nowrap}.rf-tb tr:hover td{background:#111}.rf-tb tr.sel td{background:#2a1a00}.rf-tb th.sc{color:var(--yl)}.rf-tb td.sc{color:var(--yl)}
+  .rf-tb tr.tr td{color:var(--cy)}
+  .rf-kv{display:grid;grid-template-columns:minmax(200px,40%) 1fr;gap:2px 10px;font-size:11px}.rf-kv div:nth-child(odd){color:var(--mu)}
+  .rf-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;margin-bottom:6px}.rf-card{background:#080808;border:1px solid #1a1a1a;padding:6px 8px}.rf-card .k{color:var(--mu);font-size:9.5px;text-transform:uppercase}.rf-card .v{font-size:16px;margin-top:2px}.rf-card .c{font-size:10px;color:var(--mu)}
+  .rf-chips{display:flex;flex-wrap:wrap;gap:3px}.rf-chips label{display:inline-flex;gap:4px;align-items:center;background:#0b0b0b;border:1px solid var(--ln);padding:2px 6px;font-size:10.5px;cursor:pointer}
+  .rf-chips label i{width:10px;height:3px;display:inline-block}
+  `;
+
+  dash.draw('rf-root', (el) => {
+    if (el.firstChild) return;
+    if (!document.getElementById('rf-css')) { const st = document.createElement('style'); st.id = 'rf-css'; st.textContent = CSS; document.head.appendChild(st); }
+    el.innerHTML = '<div class="rf-grid"><div class="pn rf-side" id="rf-side"></div><div id="rf-main"></div></div>';
+    $('#rf-side').innerHTML = '<div class="bd"><div class="rf-empty mu">loading…</div></div>';
+    getJ('index.json').then((idx) => {
+      S.idx = idx;
+      S.dam = {}; idx.dam.forEach((d) => { const f = famOf(d.id); (S.dam[f] = S.dam[f] || []).push(d); });
+      idx.ff.forEach((f) => { f.cat = f.section && FFC.includes(f.section) ? f.section : ffCat(f); });
+      (S.dam.ctryprem || []).forEach((d) => { const v = d.id.replace('ctryprem', ''); d.ver = v ? v.replace(/(\D+)(\d+)/, (_, m, y) => m.slice(0, 3) + ' 20' + y) : 'Current'; });
+      (S.dam.ctryprem || []).sort((a, b) => (a.ver === 'Current' ? -1 : b.ver === 'Current' ? 1 : verDate(b.ver) - verDate(a.ver)));
+      side(); show();
+    }).catch((e) => { $('#rf-side').innerHTML = `<div class="bd"><div class="mu" style="padding:30px 10px">Research data not available yet (${esc(e.message)}).<br>GitHub Actions › <b>Research data</b> builds data/acad/.</div></div>`; });
+  });
+
+  // ---------------------------------------------------------------- side panel
+  function side() {
+    const idx = S.idx;
+    let h = `<h2><span class="n">REF</span>Research data<span class="s">${esc((idx.asof || '').slice(0, 10))}</span></h2><div class="bd">
+      <div class="rf-lbl">Source</div><div class="rf-seg" id="rf-src"><button data-s="dam" aria-pressed="${S.src === 'dam'}">Damodaran · NYU Stern</button><button data-s="ff" aria-pressed="${S.src === 'ff'}">Fama-French · Dartmouth</button></div>`;
+    if (S.src === 'dam') {
+      const avail = new Set((S.dam[S.fam] || []).map((d) => d.region));
+      h += S.fam === 'ctryprem' ? `<div class="rf-lbl">Edition</div><div class="rf-seg" id="rf-reg">${S.dam.ctryprem.map((d) => `<button data-v="${esc(d.ver)}" aria-pressed="${S.ver === d.ver}">${esc(d.ver)}</button>`).join('')}</div>`
+        : `<div class="rf-lbl">Region</div><div class="rf-seg" id="rf-reg">${REGIONS.map((r) => `<button data-r="${r}" aria-pressed="${S.reg === r}" ${avail.has(r) || !avail.size ? '' : 'disabled'} title="${r}">${RSHORT[r]}</button>`).join('')}</div>`;
+      h += `
+        <div class="rf-lbl"><span>Dataset</span><span>${Object.keys(S.dam).length} sets · ${idx.dam.length} files</span></div><input class="rf-in" id="rf-q" placeholder="search datasets" value="${esc(S.q)}">
+        <div class="rf-list" id="rf-list" style="margin-top:3px">${FAM.map(([g, a]) => { const it = a.filter(([k, n]) => S.dam[k] && (!S.q || (n + ' ' + k).toLowerCase().includes(S.q.toLowerCase()))); return it.length ? `<div class="rf-grp">${g}</div>` + it.map(([k, n]) => `<div class="rf-it" data-f="${k}" aria-selected="${S.fam === k}">${esc(n)}<small>${S.dam[k].length > 1 ? S.dam[k].map((d) => d.ver || RSHORT[d.region] || d.region).filter((x, i, arr) => arr.indexOf(x) === i).join(' · ') : 'single file'}</small></div>`).join('') : ''; }).join('')}
+        ${Object.keys(S.dam).filter((k) => !FAMNAME[k]).map((k) => `<div class="rf-it" data-f="${k}" aria-selected="${S.fam === k}">${esc(S.dam[k][0].title)}<small>${esc(k)}</small></div>`).join('')}</div>
+        <p class="note" style="margin-top:6px">All ${idx.dam.length} spreadsheets of <a class="hi" href="${esc(idx.dam_src)}" target="_blank" rel="noopener">Damodaran's current-data page</a>, every sheet kept. Ratios are shown as percentages where the column is a rate.</p>`;
+    } else {
+      const files = idx.ff.filter((f) => f.cat === S.ffc && (!S.ffq || (f.title + ' ' + f.file).toLowerCase().includes(S.ffq.toLowerCase())));
+      h += `<div class="rf-lbl">Category</div><div class="rf-seg" id="rf-ffc">${FFC.filter((c) => idx.ff.some((f) => f.cat === c)).map((c) => `<button data-c="${c}" aria-pressed="${S.ffc === c}">${c}</button>`).join('')}</div>
+        <div class="rf-lbl"><span>File</span><span>${files.length} / ${idx.ff.length}</span></div><input class="rf-in" id="rf-ffq" placeholder="search files, e.g. momentum, emerging, 49 industry" value="${esc(S.ffq)}">
+        <div class="rf-list" id="rf-fl" style="margin-top:3px">${files.map((f) => `<div class="rf-it" data-ff="${esc(f.id)}" aria-selected="${S.fff === f.id}">${esc(f.title)}<small>${f.tables.length} table${f.tables.length > 1 ? 's' : ''} · ${[...new Set(f.tables.map((t) => t.f))].join('/')} · ${esc((f.tables[0] || {}).a || '').slice(0, 4)}–${esc((f.tables[0] || {}).z || '').slice(0, 4)}</small></div>`).join('')}</div>
+        <p class="note" style="margin-top:6px">${idx.ff.length} files of <a class="hi" href="${esc(idx.ff_src)}" target="_blank" rel="noopener">Kenneth French's Data Library</a>; returns in % per period. Daily data are kept for factor files. Every table is also in DATA › XPLR (source FF).</p>`;
+    }
+    $('#rf-side').innerHTML = h + '</div>';
+    const sd = $('#rf-side');
+    sd.onclick = (e) => {
+      const b = e.target.closest('button,[data-f],[data-ff]'); if (!b || b.disabled) return;
+      if (b.dataset.s) { S.src = b.dataset.s; }
+      else if (b.dataset.r) { S.reg = b.dataset.r; }
+      else if (b.dataset.v) { S.ver = b.dataset.v; }
+      else if (b.dataset.f) { S.fam = b.dataset.f; S.sheet = null; S.sort = null; S.col = null; S.row = null; const regs = S.dam[S.fam].map((d) => d.region); if (!regs.includes(S.reg)) S.reg = regs.includes('Emerging markets') ? 'Emerging markets' : regs[0]; }
+      else if (b.dataset.c) { S.ffc = b.dataset.c; const cur = S.idx.ff.find((f) => f.id === S.fff); if (!cur || cur.cat !== S.ffc) { const f0 = S.idx.ff.find((f) => f.cat === S.ffc); if (f0) { S.fff = f0.id; S.fft = 0; S.ffsel = null; } } }
+      else if (b.dataset.ff) { S.fff = b.dataset.ff; S.fft = 0; S.ffsel = null; }
+      side(); show();
+    };
+    sd.oninput = (e) => { if (e.target.id === 'rf-q') { S.q = e.target.value; const pos = e.target.selectionStart; side(); const i = $('#rf-q'); i.focus(); i.setSelectionRange(pos, pos); } if (e.target.id === 'rf-ffq') { S.ffq = e.target.value; const pos = e.target.selectionStart; side(); const i = $('#rf-ffq'); i.focus(); i.setSelectionRange(pos, pos); } };
+  }
+  function show() { if (S.src === 'dam') damShow(); else ffShow(); }
+
+  // ---------------------------------------------------------------- Damodaran view
+  const pctCol = (name, vals) => {
+    if (/^\s*(19|20)\d\d\s*$/.test(name)) return false;
+    if (/beta|number|firms|\bcount\b|p\/e|\bpe\b|peg|multiple|ev\/|price\/|\/ebit|\/sales|pbv|\bps\b|sales\/|^year|duration|\$|million|\(x\)|ratio of|coverage ratio|\beps\b|\bdps\b|in basis points|\bmoody|\bs&p rating/i.test(name)) return false;
+    const v = vals.filter(isN); if (!v.length) return false;
+    return v.filter((x) => Math.abs(x) <= 2.5).length / v.length > 0.9;
+  };
+  function damFile() { const list = S.dam[S.fam] || []; if (S.fam === 'ctryprem') return list.find((d) => d.ver === S.ver) || list[0]; return list.find((d) => d.region === S.reg) || list.find((d) => d.id === S.fam || d.id === S.fam + 's') || list[0]; }
+  function damShow() {
+    const meta = damFile(); if (!meta) { $('#rf-main').innerHTML = ''; return; }
+    $('#rf-main').innerHTML = `<div class="pn"><div class="bd"><div class="mu" style="padding:30px">loading ${esc(meta.file)}…</div></div></div>`;
+    getJ('dam/' + meta.id + '.json').then((d) => damRender(meta, d)).catch((e) => { $('#rf-main').innerHTML = `<div class="pn"><div class="bd dn">${esc(e.message)}</div></div>`; });
+  }
+  function headerOf(sh) {
+    const g = sh.grid; let h = sh.hdr;
+    const k = g.slice(0, 200).findIndex((r) => typeof r[0] === 'string' && /^\s*(industry\s*name|industry|country( name)?|year|company name|countries)\s*$/i.test(r[0]) && r.filter((x) => typeof x === 'string').length >= 2);
+    if (k >= 0) h = k;
+    if (h == null) return null;
+    // merge a group-label row above the header when it adds context (e.g. "Effective Tax Rates" over several columns)
+    const top = h > 0 ? g[h - 1] : []; let lastTop = null;
+    const head = g[h].map((x, j) => { const t = top && top[j]; if (t && typeof t === 'string' && t.length < 60 && !/:$/.test(t)) lastTop = t; return (x == null ? '' : String(x)) || ('col ' + (j + 1)); });
+    const rows = []; for (let i = h + 1; i < g.length; i++) { const r = g[i]; if (r.every((x) => x == null)) { if (rows.length) break; continue; } rows.push(r); }
+    // a header cell that is really a drop-down value (Damodaran's "Africa" over the region column)
+    head.forEach((n, j) => { if (j > 0 && typeof g[h][j] === 'string' && rows.filter((r) => r[j] === g[h][j]).length >= 2) head[j] = /europe|asia|africa|america|caribbean|middle east/i.test(n) ? 'Region' : 'Group'; });
+    const notesAfter = g.slice(h + 1 + rows.length).filter((r) => r.some((x) => x != null)).map((r) => r.filter((x) => x != null).join(' · '));
+    return { head, rows, pre: g.slice(0, h).filter((r) => r.some((x) => x != null)), notesAfter, lastTop };
+  }
+  function damRender(meta, d) {
+    const sheets = d.sheets;
+    if (!S.sheet || !sheets.some((s) => s.name === S.sheet)) { const best = sheets.find((s) => /industry averages|erps by country|historical|country lookup|start here|ratings sheet/i.test(s.name) && s.hdr != null) || sheets.find((s) => s.hdr != null) || sheets[0]; S.sheet = best.name; }
+    const sh = sheets.find((s) => s.name === S.sheet);
+    const T = headerOf(sh);
+    const what = (d.sheets.flatMap((s) => s.grid.slice(0, 12)).find((r) => r && r[0] === 'What is this data?') || []).slice(1).filter(Boolean).join(' · ');
+    const upd = (d.sheets.flatMap((s) => s.grid.slice(0, 6)).find((r) => r && /date (of )?update/i.test(String(r[0]))) || [])[1];
+    let h = `<div class="pn"><h2><span class="n">REF</span>${esc(FAMNAME[S.fam] || d.title)}<span class="s">${esc(meta.ver || meta.region)} · ${esc(meta.file)}${upd ? ' · updated ' + esc(String(upd).slice(0, 10)) : ''}</span></h2><div class="bd">
+      <div class="mu" style="font-size:11px;margin-bottom:6px">${esc(d.title)}${what ? ' — ' + esc(what) : ''} · <a class="hi" href="${esc(meta.url)}" target="_blank" rel="noopener">original file ↗</a>${meta.desc ? ` · <a class="hi" href="${esc(meta.desc)}" target="_blank" rel="noopener">description ↗</a>` : ''}</div>
+      <div class="rf-seg" id="rf-sh" style="margin-bottom:6px">${sheets.map((s) => `<button data-sh="${esc(s.name)}" aria-pressed="${s.name === S.sheet}">${esc(s.name)}</button>`).join('')}</div>`;
+    if (S.fam === 'ctryprem') h += trCard(d);
+    if (!T) {
+      h += `<div class="rf-tw"><table class="rf-tb"><tbody>${sh.grid.slice(0, 400).map((r) => `<tr>${r.map((x) => `<td style="text-align:left;white-space:normal">${esc(fmtCell(x))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      $('#rf-main').innerHTML = h + '</div></div>'; wire(meta, d, null); return;
+    }
+    const ncol = T.head.length;
+    const colVals = T.head.map((_, j) => T.rows.map((r) => r[j]));
+    const isPct = T.head.map((n, j) => j > 0 && pctCol(n, colVals[j]));
+    const numeric = T.head.map((_, j) => colVals[j].filter(isN).length >= Math.max(2, colVals[j].length * 0.5));
+    const timeSeries = /^(year|date)/i.test(T.head[0]) && colVals[0].filter(isN).length > 5;
+    if (S.col == null || S.col >= ncol || !numeric[S.col]) { S.col = T.head.findIndex((n, j) => numeric[j] && /implied erp \(fcfe\)|^implied erp|^s&p 500 \(includes dividends\)|^beta$|cost of capital|total equity risk premium|^pe$|current pe|ev\/ebitda|pre-tax operating margin|^roe/i.test(n)); if (S.col < 0) S.col = numeric.findIndex((x, j) => x && j > (timeSeries ? 0 : 1)); } if (S.col < 0) S.col = numeric.indexOf(true);
+    let rows = T.rows.map((r, i) => ({ r, i }));
+    if (S.q2) { const q = S.q2.toLowerCase(); rows = rows.filter((x) => String(x.r[0]).toLowerCase().includes(q)); }
+    if (S.sort) { const [j, dir] = S.sort; rows.sort((a, b) => { const x = a.r[j], y = b.r[j]; if (isN(x) && isN(y)) return dir * (x - y); return dir * String(x == null ? '' : x).localeCompare(String(y == null ? '' : y), 'tr'); }); }
+    const cell = (x, j) => j === 0 && isN(x) ? String(x) : isN(x) ? (isPct[j] ? nf(x * 100, 2) + '%' : Number.isInteger(x) ? nf(x, 0) : nf(x, Math.abs(x) >= 1000 ? 0 : Math.abs(x) >= 100 ? 1 : Math.abs(x) >= 10 ? 2 : 3)) : esc(fmtCell(x));
+    if (T.pre.length) h += `<details style="margin-bottom:6px"><summary class="mu" style="cursor:pointer;font-size:11px">Inputs, notes &amp; definitions (${T.pre.length} rows above the table)</summary><div class="rf-kv" style="margin-top:4px">${T.pre.map((r) => { const c = r.filter((x) => x != null); return `<div>${esc(fmtCell(c[0]))}</div><div>${esc(c.slice(1).map((x) => isN(x) && Math.abs(x) < 1 ? nf(x * 100, 2) + '%' : fmtCell(x)).join(' · '))}</div>`; }).join('')}</div></details>`;
+    h += `<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px"><input class="rf-in" id="rf-q2" style="width:220px" placeholder="filter rows (industry, country, year)" value="${esc(S.q2 || '')}">
+      <span class="mu" style="font-size:10.5px">${rows.length} rows · ${ncol} columns · click a header to sort, a row to highlight · chart column: <b class="yl">${esc(T.head[S.col] || '')}</b></span>
+      <button class="an-btn" id="rf-csv" style="margin-left:auto">CSV ↓</button>${S.dam[S.fam].length > 1 && !timeSeries ? '<button class="an-btn" id="rf-cmp" title="same row and column in every region">compare regions</button>' : ''}</div>`;
+    h += `<div class="rf-tw"><table class="rf-tb"><thead><tr>${T.head.map((n, j) => `<th data-j="${j}" class="${j === S.col ? 'sc' : ''}" title="${esc(n)}">${esc(n)}${S.sort && S.sort[0] === j ? (S.sort[1] > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>
+      ${rows.map(({ r, i }) => `<tr data-i="${i}" class="${S.row === i ? 'sel' : ''}${/turkey|türkiye/i.test(String(r[0])) ? ' tr' : ''}">${r.slice(0, ncol).map((x, j) => `<td class="${j === S.col ? 'sc' : ''}">${cell(x, j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    if (T.notesAfter.length) h += `<p class="note">${T.notesAfter.slice(0, 6).map(esc).join('<br>')}</p>`;
+    h += `<div id="rf-chart" style="margin-top:8px"></div><div id="rf-cmpout"></div>`;
+    $('#rf-main').innerHTML = h + '</div></div>';
+    wire(meta, d, { T, isPct, numeric, timeSeries, rows });
+    damChart(T, isPct, timeSeries);
+  }
+  const fmtCell = (x) => x == null ? '' : isN(x) ? String(x) : String(x);
+  function trCard(d) {
+    // Türkiye at a glance from the country-premium workbook
+    for (const s of d.sheets) {
+      const T = headerOf(s); if (!T) continue;
+      const r = T.rows.find((x) => /^turkey|^türkiye/i.test(String(x[0]))); if (!r) continue;
+      const cards = T.head.map((n, j) => [n, r[j]]).filter(([n, v], j) => j > 0 && v != null).slice(0, 8);
+      return `<div class="rf-lbl">Türkiye · ${esc(s.name)}</div><div class="rf-cards">${cards.map(([n, v]) => `<div class="rf-card"><div class="k">${esc(n)}</div><div class="v">${isN(v) ? (Math.abs(v) < 1 ? nf(v * 100, 2) + '%' : nf(v, 2)) : esc(v)}</div></div>`).join('')}</div>`;
+    }
+    return '';
+  }
+  function wire(meta, d, ctx) {
+    const m = $('#rf-main');
+    m.onclick = (e) => {
+      const b = e.target.closest('[data-sh]'); if (b) { S.sheet = b.dataset.sh; S.sort = null; S.col = null; S.row = null; damRender(meta, d); return; }
+      const th = e.target.closest('th[data-j]'); if (th && ctx) { const j = +th.dataset.j; if (ctx.numeric[j]) S.col = j; S.sort = S.sort && S.sort[0] === j ? [j, -S.sort[1]] : [j, ctx.numeric[j] ? -1 : 1]; damRender(meta, d); return; }
+      const tr = e.target.closest('tr[data-i]'); if (tr) { S.row = +tr.dataset.i; damRender(meta, d); return; }
+      if (e.target.id === 'rf-csv' && ctx) { const lines = [ctx.T.head].concat(ctx.rows.map((x) => x.r.slice(0, ctx.T.head.length))).map((r) => r.map((x) => { const s = x == null ? '' : String(x); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines], { type: 'text/csv' })); a.download = meta.id + '_' + S.sheet.replace(/\W+/g, '_') + '.csv'; a.click(); }
+      if (e.target.id === 'rf-cmp' && ctx) compareRegions(ctx);
+    };
+    m.oninput = (e) => { if (e.target.id === 'rf-q2') { S.q2 = e.target.value; const pos = e.target.selectionStart; damRender(meta, d); const i = $('#rf-q2'); i.focus(); i.setSelectionRange(pos, pos); } };
+  }
+  function damChart(T, isPct, ts) {
+    const el = $('#rf-chart'); if (!el || S.col < 0) return;
+    const j = S.col, mul = isPct[j] ? 100 : 1, suf = isPct[j] ? '%' : '';
+    if (ts) {
+      const pts = T.rows.map((r) => [r[0], r[j]]).filter(([a, b]) => isN(a) && isN(b)).map(([a, b]) => ({ x: new Date(Date.UTC(a > 3000 ? 1900 + a / 365.25 : a, 11, 31)), y: b * mul }));
+      TT.chart(el, [{ name: T.head[j], color: '#ffd23c', width: 2, values: pts }], { height: 240, yFmt: (v) => nf(v, 1) + suf, tipFmt: (v) => nf(v, 2) + suf });
+      return;
+    }
+    const data = T.rows.map((r, i) => ({ n: String(r[0]), v: isN(r[j]) ? r[j] * mul : null, i })).filter((x) => isN(x.v) && !/^total|^average|market/i.test(x.n));
+    data.sort((a, b) => b.v - a.v);
+    const sel = data.find((x) => x.i === S.row);
+    const show = data.length > 40 ? data.slice(0, 20).concat(sel && data.indexOf(sel) >= 20 && data.indexOf(sel) < data.length - 20 ? [sel] : []).concat(data.slice(-20)) : data;
+    const tot = T.rows.find((r) => /^total market|^total|average/i.test(String(r[0])));
+    const W = Math.max(320, el.clientWidth), H = 20 + show.length * 15, mg = { t: 8, r: 70, b: 18, l: 230 };
+    const x = d3.scaleLinear().domain([Math.min(0, d3.min(show, (d) => d.v)), Math.max(0, d3.max(show, (d) => d.v))]).nice().range([mg.l, W - mg.r]);
+    const y = d3.scaleBand().domain(show.map((d) => d.n + '#' + d.i)).range([mg.t, H - mg.b]).padding(0.18);
+    el.innerHTML = `<div class="rf-lbl">${esc(T.head[j])} · ${data.length > 40 ? 'top and bottom 20' : 'all rows'}${tot && isN(tot[j]) ? ' · ' + esc(tot[0]) + ': ' + nf(tot[j] * mul, 2) + suf : ''}</div>`;
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H);
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - mg.b})`).call(d3.axisBottom(x).ticks(6).tickFormat((v) => nf(v, 1) + suf));
+    svg.selectAll('rect').data(show).join('rect').attr('x', (d) => x(Math.min(0, d.v))).attr('width', (d) => Math.max(1, Math.abs(x(d.v) - x(0)))).attr('y', (d) => y(d.n + '#' + d.i)).attr('height', y.bandwidth())
+      .style('fill', (d) => d.i === S.row ? '#ffa028' : /turkey/i.test(d.n) ? '#3cc8f0' : d.v >= 0 ? '#2e8a55' : '#a33');
+    svg.selectAll('text.n').data(show).join('text').attr('x', mg.l - 5).attr('y', (d) => y(d.n + '#' + d.i) + y.bandwidth() / 2 + 3.5).attr('text-anchor', 'end').text((d) => d.n.length > 38 ? d.n.slice(0, 37) + '…' : d.n).style('fill', (d) => d.i === S.row ? '#ffa028' : '#cfcfcf').style('font-size', '10px');
+    svg.selectAll('text.v').data(show).join('text').attr('x', (d) => x(Math.max(0, d.v)) + 4).attr('y', (d) => y(d.n + '#' + d.i) + y.bandwidth() / 2 + 3.5).text((d) => nf(d.v, 2) + suf).style('fill', '#8a8a8a').style('font-size', '9.5px');
+  }
+  function compareRegions(ctx) {
+    const out = $('#rf-cmpout'); const T = ctx.T; const j = S.col;
+    const rowName = S.row != null ? String(T.rows[S.row][0]) : null;
+    const colName = T.head[j];
+    out.innerHTML = '<div class="mu">loading all regions…</div>';
+    const files = S.dam[S.fam];
+    Promise.all(files.map((f) => getJ('dam/' + f.id + '.json').then((d) => [f, d]).catch(() => [f, null]))).then((arr) => {
+      const res = arr.map(([f, d]) => {
+        if (!d) return { reg: f.region, v: null };
+        const sh = d.sheets.find((s) => s.name.replace(/^D/, '') === S.sheet.replace(/^D/, '')) || d.sheets.find((s) => s.hdr != null && /industry averages/i.test(s.name));
+        const TT2 = sh && headerOf(sh); if (!TT2) return { reg: f.region, v: null };
+        const jj = TT2.head.findIndex((h) => h === colName); if (jj < 0) return { reg: f.region, v: null };
+        const r = rowName ? TT2.rows.find((x) => String(x[0]).toLowerCase() === rowName.toLowerCase()) : TT2.rows.find((x) => /^total market$/i.test(String(x[0]))) || TT2.rows.find((x) => /^total market/i.test(String(x[0])));
+        return { reg: f.region, v: r ? r[jj] : null, n: r ? r[0] : null };
+      }).sort((a, b) => REGIONS.indexOf(a.reg) - REGIONS.indexOf(b.reg));
+      const pct = ctx.isPct[j];
+      out.innerHTML = `<div class="rf-lbl">${esc(colName)} · ${esc(rowName || 'Total market')} · by region</div><div class="rf-cards">${res.map((x) => `<div class="rf-card"><div class="k">${esc(x.reg)}</div><div class="v ${x.reg === S.reg ? 'yl' : ''}">${isN(x.v) ? (pct ? nf(x.v * 100, 2) + '%' : nf(x.v, 2)) : '—'}</div></div>`).join('')}</div>`;
+    });
+  }
+
+  // ---------------------------------------------------------------- Fama-French view
+  const PAL = ['#ffd23c', '#3cc8f0', '#2ee66b', '#c86bff', '#ff6b6b', '#ffa028', '#7fd4ff', '#ff9a5c', '#e8e8e8', '#9be564', '#f78fb3', '#a0a0ff'];
+  function ffShow() {
+    const f = S.idx.ff.find((x) => x.id === S.fff) || S.idx.ff.find((x) => x.cat === S.ffc) || S.idx.ff[0];
+    S.fff = f.id; const t = f.tables[S.fft] || f.tables[0];
+    $('#rf-main').innerHTML = `<div class="pn"><div class="bd"><div class="mu" style="padding:30px">loading ${esc(f.file)} · ${esc(t.name)}…</div></div></div>`;
+    const rfFile = f.cat === 'Factors' || /Breakpoints/i.test(f.file) ? null : { M: 'F-F_Research_Data_Factors__0', A: 'F-F_Research_Data_Factors__1', W: 'F-F_Research_Data_Factors_weekly__0', D: 'F-F_Research_Data_Factors_daily__0' }[t.f];
+    Promise.all([getJ(`ff/${f.id}__${t.k}.json.gz`), rfFile ? getJ(`ff/${rfFile}.json.gz`).catch(() => null) : null]).then(([d, r]) => { if (r) { const j = r.c.indexOf('RF'); S.rfmap = j < 0 ? null : new Map(r.d.map((x, i) => [x, r.v[j][i]])); } else S.rfmap = null; ffRender(f, t, d); }).catch((e) => { $('#rf-main').innerHTML = `<div class="pn"><div class="bd dn">${esc(e.message)}</div></div>`; });
+  }
+  function ffRender(f, t, d) {
+    const isRet = !/number of firms|average firm size|sum of be|be\s*\/\s*me|op\b|inv\b|breakpoint|value weight|equal weight.*average|average of/i.test(t.name) || /return/i.test(t.name);
+    const asRet = isRet && !/Breakpoints/i.test(f.file);
+    if (!S.ffsel || S.ffsel.some((c) => !d.c.includes(c))) S.ffsel = d.c.filter((c) => c !== 'RF').slice(0, Math.min(6, d.c.length));
+    const T = d.d.map((s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10)));
+    const ppy = { D: 252, W: 52, M: 12, A: 1 }[d.f] || 12;
+    const rngYears = { '': 0, '5Y': 5, '10Y': 10, '20Y': 20, '30Y': 30, '50Y': 50 }[S.ffr] || 0;
+    const i0 = rngYears ? Math.max(0, T.findIndex((x) => x >= Date.UTC(new Date(T[T.length - 1]).getUTCFullYear() - rngYears, 0, 1))) : 0;
+    const rf = d.c.indexOf('RF');
+    const stats = (j) => {
+      const r = d.v[j].slice(i0).filter(isN); if (r.length < 3) return null;
+      const m = d3.mean(r), sd = d3.deviation(r);
+      const rfv = f.cat !== 'Factors' && S.rfmap ? d.d.slice(i0).map((x) => S.rfmap.get(x)) : null;
+      const ex = rfv ? d.v[j].slice(i0).map((x, k) => isN(x) && isN(rfv[k]) ? x - rfv[k] : null).filter(isN) : null;
+      const mex = ex && ex.length ? d3.mean(ex) : null;
+      let cum = 1, peak = 1, mdd = 0; d.v[j].slice(i0).forEach((x) => { if (!isN(x)) return; cum *= 1 + x / 100; peak = Math.max(peak, cum); mdd = Math.min(mdd, cum / peak - 1); });
+      const n = r.length; const sk = d3.mean(r.map((x) => ((x - m) / sd) ** 3));
+      return { n, ann: (Math.pow(cum, ppy / n) - 1) * 100, mean: m * ppy, vol: sd * Math.sqrt(ppy), sharpe: (mex != null ? mex : m) / sd * Math.sqrt(ppy), t: m / (sd / Math.sqrt(n)), min: d3.min(r), max: d3.max(r), mdd: mdd * 100, skew: sk, last: r[r.length - 1] };
+    };
+    let h = `<div class="pn"><h2><span class="n">REF</span>${esc(f.title)}<span class="s">${esc(f.file)} · ${{ D: 'daily', W: 'weekly', M: 'monthly', A: 'annual' }[d.f] || ''} · ${esc(d.d[0])} → ${esc(d.d[d.d.length - 1])}</span></h2><div class="bd">
+      <div class="rf-seg" style="margin-bottom:6px">${f.tables.map((x, k) => `<button data-t="${k}" aria-pressed="${k === S.fft}" title="${esc(x.name)}">${esc(x.name.length > 46 ? x.name.slice(0, 44) + '…' : x.name)} <span class="mu">${x.f}</span></button>`).join('')}</div>
+      ${f.notes ? `<details style="margin-bottom:6px"><summary class="mu" style="cursor:pointer;font-size:11px">File notes</summary><p class="note">${esc(f.notes)}</p></details>` : ''}
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px">
+        <span class="rf-seg" id="rf-mode">${(asRet ? [['cum', 'growth of 1'], ['ret', 'returns'], ['roll', 'rolling 12m / 3y'], ['dd', 'drawdown']] : [['ret', 'values']]).map(([k, l]) => `<button data-m="${k}" aria-pressed="${S.ffmode === k || (!asRet && k === 'ret')}">${l}</button>`).join('')}</span>
+        <span class="rf-seg" id="rf-rng">${['', '5Y', '10Y', '20Y', '30Y', '50Y'].map((k) => `<button data-rg="${k}" aria-pressed="${S.ffr === k}">${k || 'all'}</button>`).join('')}</span>
+        <button class="an-btn" id="rf-ffcsv" style="margin-left:auto">CSV ↓</button></div>
+      <div class="rf-lbl"><span>Series (${d.c.length}) — click to toggle</span><span><a href="#" class="hi" id="rf-all">all</a> · <a href="#" class="hi" id="rf-none">none</a></span></div>
+      <div class="rf-chips" id="rf-chips">${d.c.map((c) => { const k = S.ffsel.indexOf(c); return `<label><input type="checkbox" data-c="${esc(c)}" ${k >= 0 ? 'checked' : ''}><i style="background:${k >= 0 ? PAL[k % PAL.length] : '#333'}"></i>${esc(c)}</label>`; }).join('')}</div>
+      <div id="rf-ffchart" style="margin-top:8px"></div>`;
+    if (asRet) {
+      const rows = S.ffsel.map((c) => [c, stats(d.c.indexOf(c))]).filter((x) => x[1]);
+      h += `<div class="rf-lbl" style="margin-top:8px"><span>Statistics ${S.ffr ? 'over the last ' + S.ffr : 'over the full history'}</span><span>${f.cat === 'Factors' ? 'Sharpe = mean / volatility (factors are excess or long-short returns)' : S.rfmap ? 'Sharpe on returns over the 1-month T-bill (FF RF)' : 'Sharpe = mean / volatility'}</span></div>
+        <div class="rf-tw" style="max-height:none"><table class="rf-tb"><thead><tr><th>Series</th><th>Obs</th><th>Compound p.a.</th><th>Mean p.a.</th><th>Volatility p.a.</th><th>Sharpe</th><th>t-stat (mean)</th><th>Worst</th><th>Best</th><th>Max drawdown</th><th>Skew</th><th>Last</th></tr></thead><tbody>
+        ${rows.map(([c, s]) => `<tr><td>${esc(c)}</td><td>${s.n}</td><td>${nf(s.ann, 2)}%</td><td>${nf(s.mean, 2)}%</td><td>${nf(s.vol, 2)}%</td><td>${nf(s.sharpe, 2)}</td><td class="${Math.abs(s.t) > 2 ? 'yl' : ''}">${nf(s.t, 2)}</td><td class="dn">${nf(s.min, 2)}</td><td class="up">${nf(s.max, 2)}</td><td class="dn">${nf(s.mdd, 1)}%</td><td>${nf(s.skew, 2)}</td><td>${nf(s.last, 2)}</td></tr>`).join('')}</tbody></table></div>`;
+      if (rows.length > 1) {
+        const cols = rows.map(([c]) => d.c.indexOf(c));
+        const corr = (a, b) => { const x = [], y = []; d.v[a].slice(i0).forEach((v, k) => { const w = d.v[b][i0 + k]; if (isN(v) && isN(w)) { x.push(v); y.push(w); } }); const mx = d3.mean(x), my = d3.mean(y); let s = 0, sx = 0, sy = 0; x.forEach((v, k) => { s += (v - mx) * (y[k] - my); sx += (v - mx) ** 2; sy += (y[k] - my) ** 2; }); return s / Math.sqrt(sx * sy); };
+        h += `<div class="rf-lbl" style="margin-top:8px">Correlation</div><div class="rf-tw" style="max-height:none"><table class="rf-tb" style="width:auto"><thead><tr><th></th>${rows.map(([c]) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${cols.map((a, i) => `<tr><td>${esc(rows[i][0])}</td>${cols.map((b) => { const r = corr(a, b); return `<td style="background:${r >= 0 ? `rgba(46,230,107,${Math.abs(r) * 0.55})` : `rgba(255,69,69,${Math.abs(r) * 0.55})`}">${nf(r, 2)}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+      }
+    }
+    $('#rf-main').innerHTML = h + '</div></div>';
+    ffChart(d, T, i0, asRet, ppy);
+    const m = $('#rf-main');
+    m.onclick = (e) => {
+      const b = e.target.closest('button'); if (b) { if (b.dataset.t) { S.fft = +b.dataset.t; S.ffsel = null; ffShow(); return; } if (b.dataset.m) { S.ffmode = b.dataset.m; ffRender(f, t, d); return; } if (b.dataset.rg !== undefined) { S.ffr = b.dataset.rg; ffRender(f, t, d); return; } if (b.id === 'rf-ffcsv') { const lines = [['date'].concat(d.c)].concat(d.d.map((x, i) => [x].concat(d.v.map((a) => isN(a[i]) ? a[i] : '')))).map((r) => r.join(',')).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines], { type: 'text/csv' })); a.download = f.id + '_' + S.fft + '.csv'; a.click(); return; } }
+      if (e.target.id === 'rf-all') { e.preventDefault(); S.ffsel = d.c.slice(0, 12); ffRender(f, t, d); }
+      if (e.target.id === 'rf-none') { e.preventDefault(); S.ffsel = []; ffRender(f, t, d); }
+    };
+    m.onchange = (e) => { const c = e.target.dataset && e.target.dataset.c; if (c == null) return; S.ffsel = e.target.checked ? S.ffsel.concat([c]) : S.ffsel.filter((x) => x !== c); ffRender(f, t, d); };
+  }
+  function ffChart(d, T, i0, asRet, ppy) {
+    const el = $('#rf-ffchart'); if (!el) return;
+    const mode = asRet ? S.ffmode : 'ret';
+    const series = S.ffsel.map((c, k) => {
+      const j = d.c.indexOf(c); const a = d.v[j]; const pts = [];
+      if (mode === 'cum' || mode === 'dd') { let cum = 1, peak = 1; for (let i = i0; i < a.length; i++) { if (!isN(a[i])) continue; cum *= 1 + a[i] / 100; peak = Math.max(peak, cum); pts.push({ x: new Date(T[i]), y: mode === 'cum' ? cum : (cum / peak - 1) * 100 }); } }
+      else if (mode === 'roll') { const w = ppy === 1 ? 3 : ppy * (ppy >= 12 ? 3 : 1); for (let i = Math.max(i0, w - 1); i < a.length; i++) { const s = a.slice(i - w + 1, i + 1); if (s.some((x) => !isN(x))) continue; const c2 = s.reduce((p, x) => p * (1 + x / 100), 1); pts.push({ x: new Date(T[i]), y: (Math.pow(c2, ppy / w) - 1) * 100 }); } }
+      else { for (let i = i0; i < a.length; i++) if (isN(a[i])) pts.push({ x: new Date(T[i]), y: a[i] }); }
+      return { name: c, color: PAL[k % PAL.length], width: 1.6, values: pts };
+    }).filter((s) => s.values.length);
+    if (!series.length) { el.innerHTML = '<div class="mu" style="padding:20px">Select series above.</div>'; return; }
+    const log = mode === 'cum';
+    const o = { height: 300, yFmt: (v) => mode === 'cum' ? (v >= 10 ? nf(v, 0) : v >= 1 ? nf(v, 1) : nf(v, 2)) : nf(v, 1) + (asRet ? '%' : ''), tipFmt: (v) => mode === 'cum' ? nf(v, 2) + '×' : nf(v, 2) + (asRet ? '%' : '') };
+    if (log) o.log = true;
+    TT.chart(el, series, o);
+    if (mode === 'roll') el.insertAdjacentHTML('afterbegin', `<div class="mu" style="font-size:10.5px">rolling ${ppy === 1 ? '3-year' : ppy >= 12 ? '3-year (' + (ppy * 3) + ' obs)' : '1-year'} compound return, annualised</div>`);
+    if (log) el.insertAdjacentHTML('afterbegin', '<div class="mu" style="font-size:10.5px">growth of 1 invested at the start (log scale)</div>');
+  }
+
+  window.TTref = (fam, reg) => { S.src = 'dam'; S.fam = fam; if (reg) S.reg = reg; if (window.TTshow) window.TTshow('analiz', 'REF'); if (S.idx) { side(); show(); } };
 })();
 </script>
 <script>// Quant library shared by the pricing functions (FIXED INCOME › YAS/OAS1/BVAL/YT, DERIVATIVES › ICVS/SWPM/OVME/OVDV/OMON/
@@ -10547,6 +10969,7 @@ window.Q = (function () {
   Object.keys(ALIAS).forEach((k) => { const t = ALIAS[k]; const mv = t[1] && MOVED[t[0] + '/' + t[1]]; if (mv) ALIAS[k] = mv; });
   Object.keys(MOVED).forEach((k) => { const c = k.split('/')[1]; if (!ALIAS[c] || MOVED[ALIAS[c][0] + '/' + ALIAS[c][1]]) ALIAS[c] = MOVED[k]; });
   ['DCF', 'ANALIZ', 'ANALYSIS', 'VALUATION', 'DEGERLEME', 'DEĞERLEME', 'EQRV', 'WACC'].forEach((k) => { ALIAS[k] = ['analiz', 'DCF']; });
+  ['REF', 'DAMODARAN', 'DAMO', 'FRENCH', 'FAMA', 'FF', 'ERP', 'CRP', 'BETAS', 'RESEARCH'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'REF']; });
   ALIAS.BETF = MOVED['funds/BETF']; ALIAS.CARRY = ['fx', 'FRD']; ALIAS.HMAP = ['equity', 'HMAP']; ALIAS.TOP = ['piyasa', 'NEWS'];
   function go(text) {
     const v = String(text || '').trim().toUpperCase().replace(/\s*<?GO>?$/, '');

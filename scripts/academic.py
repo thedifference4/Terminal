@@ -169,6 +169,11 @@ def sheet_grid(rows):
     while rows and all(v is None for v in rows[-1]):
         rows.pop()
     hdr = None
+    # a row that starts with a known key column is the header (industry, country, year tables)
+    for i, r in enumerate(rows[:200]):
+        if isinstance(r[0], str) and re.fullmatch(r'(industry\s*name|industry|country( name)?|year|company name|countries)', r[0].strip(), re.I) \
+                and sum(1 for v in r if isinstance(v, str)) >= 2:
+            return rows, i
     for i, r in enumerate(rows[:200]):
         txt = sum(1 for v in r if isinstance(v, str))
         if txt >= 3:
@@ -234,7 +239,7 @@ def damodaran():
             if f in seen:
                 continue
             seen.add(f)
-            items.append({'file': f, 'url': u, 'title': name or t or f, 'link': t, 'group': head, 'desc': desc})
+            items.append({'file': f, 'url': u, 'title': name or t or f, 'link': t, 'updated': head, 'desc': desc})
     log(f'Damodaran: {len(items)} spreadsheet links')
     cat, n_ok = [], 0
     for it in items:
@@ -251,7 +256,7 @@ def damodaran():
         obj = dict(it, region=region_of(it['file']), sheets=sheets, fetched=NOW.strftime('%Y-%m-%d'))
         write_json(OUT / 'dam' / f'{stem}.json', obj)
         n_ok += 1
-        cat.append({'id': stem, 'file': it['file'], 'url': it['url'], 'title': it['title'], 'group': it['group'], 'region': obj['region'], 'desc': it['desc'],
+        cat.append({'id': stem, 'file': it['file'], 'url': it['url'], 'title': it['title'], 'updated': it['updated'], 'region': obj['region'], 'desc': it['desc'],
                     'sheets': [{'name': s['name'], 'rows': len(s['grid']), 'cols': len(s['grid'][0]) if s['grid'] else 0, 'hdr': s['hdr']} for s in sheets]})
     log(f'Damodaran: {n_ok} files parsed')
     return cat
@@ -269,7 +274,7 @@ def ff_parse(text):
     def flush():
         nonlocal head, rows, title
         if head is not None and rows:
-            tables.append((' '.join(title).strip(), head, rows))
+            tables.append((title[-1].strip() if title else '', head, rows))
         head, rows = None, []
 
     for ln in lines:
@@ -328,6 +333,33 @@ def num(x):
     return v
 
 
+FREQ = {'D': 'Daily', 'W': 'Weekly', 'M': 'Monthly', 'A': 'Annual'}
+
+
+def table_name(tt, f, k):
+    """Readable table name: the line just above the table, unless it is a note (then the frequency)."""
+    t = ' '.join((tt or '').split())
+    if not t or len(t) > 110 or re.match(r'(this file|the |data |missing|copyright|\(c\))', t, re.I) or t.endswith('.'):
+        return FREQ.get(f, 'Table ' + str(k + 1)) + (' returns' if k == 0 or f in 'DWMA' else '')
+    return t
+
+
+def ff_section(n):
+    if re.search('Breakpoints', n, re.I):
+        return 'Breakpoints'
+    if re.search(r'(Developed|Europe|Japan|Asia_Pacific|North_America|Emerging|International|_ex_US|Country)', n, re.I):
+        return 'International'
+    if re.search(r'(Factor|Momentum|Reversal)', n, re.I) and not re.search('Portfolios', n, re.I):
+        return 'Factors'
+    if re.search('Industry', n, re.I):
+        return 'Industry portfolios'
+    if re.match(r'(Portfolios_Formed_on|Port)', n, re.I):
+        return 'Univariate sorts'
+    if re.match(r'(6|25|32|100)_', n):
+        return 'Bivariate & three-way sorts'
+    return 'Other'
+
+
 def french():
     page = get(FF)
     if not page:
@@ -376,16 +408,20 @@ def french():
             dates = [r[0] for r in rows]
             f = freq_of(dates, fname)
             cols = head[:]
+            if re.search('Breakpoints', fname, re.I) and all(re.fullmatch(r'col\d+', c) for c in cols):
+                pct = [f'{5 * i}%' for i in range(1, 21)]
+                extra = len(cols) - 20
+                cols = (['Firms'] if extra == 1 else ['<=0', '>0'] if extra == 2 else [f'x{i}' for i in range(1, extra + 1)]) + pct if extra >= 0 else cols
             vals = [[num(r[1][j]) if j < len(r[1]) else None for r in rows] for j in range(len(cols))]
             keep = [j for j in range(len(cols)) if any(v is not None for v in vals[j])]
             cols, vals = [cols[j] for j in keep], [vals[j] for j in keep]
-            name = tt or ('Table ' + str(k + 1))
+            name = table_name(tt, f, k)
             obj = {'t': f'{title or fname} — {name}', 'file': fname, 'table': name, 'f': f, 'c': cols, 'n': cols, 'd': [iso(d) for d in dates], 'v': vals}
             write_gz(OUT / 'ff' / f'{stem}__{k}.json.gz', obj)
             tlist.append({'k': k, 'name': name, 'f': f, 'n': len(cols), 'a': obj['d'][0], 'z': obj['d'][-1], 'rows': len(dates)})
         if tlist:
             n_ok += 1
-            cat.append({'id': stem, 'file': fname, 'url': absurl(FF, h), 'title': title or fname, 'section': sect.get(h, ''), 'daily': daily,
+            cat.append({'id': stem, 'file': fname, 'url': absurl(FF, h), 'title': title or fname, 'section': ff_section(fname), 'daily': daily,
                         'notes': ' '.join(notes[:6])[:1200], 'tables': tlist})
     log(f'French: {n_ok} files parsed')
     # remove tables that are no longer produced (old plain .json files, dropped daily files)
@@ -394,6 +430,118 @@ def french():
         if p.name not in keep:
             p.unlink()
     return cat
+
+
+# ---------------------------------------------------------------- compact reference for the DCF screen
+REF_PICK = [  # (file stem without region suffix, key, header regex)
+    ('betas', 'n', r'number of firms'), ('betas', 'beta', r'beta'), ('betas', 'de', r'd/e ratio'), ('betas', 'tax', r'effective tax rate'),
+    ('betas', 'bu', r'unlevered beta corrected for cash'), ('betas', 'sd', r'standard deviation of equity'),
+    ('wacc', 'coe', r'cost of equity'), ('wacc', 'kd', r'cost of debt'), ('wacc', 'dw', r'd/\(d\+e\)'), ('wacc', 'wacc', r'cost of capital'),
+    ('margin', 'gm', r'gross margin'), ('margin', 'om', r'pre-tax unadjusted operating margin'), ('margin', 'nm', r'net margin'), ('margin', 'ebitdam', r'ebitda/sales'),
+    ('pedata', 'pe', r'current pe'), ('pedata', 'fpe', r'forward pe'), ('pedata', 'g5', r'expected growth.*'),
+    ('pbvdata', 'pbv', r'pbv'), ('pbvdata', 'roe', r'roe'), ('pbvdata', 'roic', r'roic'),
+    ('psdata', 'evs', r'ev/sales'), ('vebitda', 'evebitda', r'ev/ebitda'),
+    ('capex', 'ncs', r'net cap ex/sales'), ('capex', 'sic', r'sales/ invested capital.*'), ('wcdata', 'nwc', r'non-cash wc/ sales'),
+    ('EVA', 'spread', r'\(roc - wacc\)'),
+]
+REF_REG = {'US': '', 'EM': 'emerg', 'GLB': 'Global', 'EU': 'Europe'}
+REF_STEM = {'betas': {'': 'betas'}, 'pedata': {'': 'pedata'}, 'pbvdata': {'': 'pbvdata'}, 'psdata': {'': 'psdata'}}
+
+
+def _stem(base, sfx):
+    if sfx in REF_STEM.get(base, {}):
+        return REF_STEM[base][sfx]
+    if sfx:
+        base = {'betas': 'beta', 'pedata': 'pe', 'pbvdata': 'pbv', 'psdata': 'ps'}.get(base, base)
+    return base + sfx
+
+
+def _table(stem, sheet='Industry Averages'):
+    f = OUT / 'dam' / f'{stem}.json'
+    if not f.exists():
+        return None, None
+    d = json.loads(f.read_text(encoding='utf-8'))
+    sh = next((x for x in d['sheets'] if x['name'] == sheet), None) or next((x for x in d['sheets'] if x.get('hdr') is not None), None)
+    if not sh:
+        return None, None
+    g, h = sheet_grid(sh['grid'])
+    if h is None:
+        return None, None
+    head = [str(x or '').strip().lower() for x in g[h]]
+    rows = []
+    for r in g[h + 1:]:
+        if all(v is None for v in r):
+            if rows:
+                break
+            continue
+        rows.append(r)
+    return head, rows
+
+
+def build_ref():
+    out = {'asof': NOW.strftime('%Y-%m-%d'), 'ind': {}, 'country': {}, 'ratings': {}}
+    for reg, sfx in REF_REG.items():
+        tab, keys = {}, []
+        cache = {}
+        for base, key, rx in REF_PICK:
+            stem = _stem(base, sfx)
+            if stem not in cache:
+                cache[stem] = _table(stem)
+            head, rows = cache[stem]
+            if not head:
+                continue
+            j = next((i for i, n in enumerate(head) if re.fullmatch(rx, n)), None)
+            if j is None:
+                continue
+            keys.append(key)
+            for r in rows:
+                name = r[0]
+                if not isinstance(name, str):
+                    continue
+                v = r[j] if j < len(r) else None
+                tab.setdefault(name.strip(), {})[key] = round(v, 5) if isinstance(v, float) else v
+        if tab:
+            out['ind'][reg] = {'cols': keys, 'rows': [[n] + [tab[n].get(k) for k in keys] for n in tab]}
+    # country risk premiums (current edition)
+    f = OUT / 'dam' / 'ctryprem.json'
+    if f.exists():
+        d = json.loads(f.read_text(encoding='utf-8'))
+        sh = next((x for x in d['sheets'] if x['name'].lower().startswith('erps by country')), None)
+        if sh:
+            g, h = sheet_grid(sh['grid'])
+            for r in g[:h]:
+                t = ' '.join(str(x) for x in r if isinstance(x, str)).lower()
+                nums = [x for x in r if isinstance(x, (int, float))]
+                if nums and 'mature' in t:
+                    out['mature_erp'] = nums[0]
+                elif nums and 'multiplier' in t:
+                    out['mult'] = nums[0]
+            for r in g[h + 1:]:
+                if not isinstance(r[0], str) or not r[0].strip():
+                    break
+                def n(i):
+                    return r[i] if i < len(r) and isinstance(r[i], (int, float)) else None
+                out['country'][r[0].strip()] = {'region': r[1], 'rating': r[2], 'spread': n(3), 'erp': n(4), 'crp': n(5), 'cds': n(6), 'erp_cds': n(7), 'crp_cds': n(8)}
+        out['ctry_title'] = d.get('title')
+    # synthetic ratings: interest coverage → rating → default spread
+    head, _ = None, None
+    f = OUT / 'dam' / 'ratings.json'
+    if f.exists():
+        d = json.loads(f.read_text(encoding='utf-8'))
+        g = d['sheets'][0]['grid']
+        def grab(i0, c0):
+            rows = []
+            for r in g[i0 + 1:]:
+                if c0 + 3 >= len(r) or not isinstance(r[c0], (int, float)) or not isinstance(r[c0 + 3], (int, float)):
+                    break
+                rows.append([r[c0], r[c0 + 1], r[c0 + 2], r[c0 + 3]])
+            return rows
+        found = [(i, j) for i, r in enumerate(g) for j, v in enumerate(r) if isinstance(v, str) and v.strip().lower() == 'rating is']
+        names = ['large', 'financial', 'small']
+        for k, (i, j) in enumerate(found[:3]):
+            out['ratings'][names[k]] = grab(i, j - 2)
+    write_json(OUT / 'ref.json', out)
+    log(f"ref.json: {', '.join(f'{k} {len(v['rows'])}' for k, v in out['ind'].items())} industries; {len(out['country'])} countries; mature ERP {out.get('mature_erp')}")
 
 
 def main():
@@ -408,6 +556,7 @@ def main():
     ff = ff or old.get('ff', [])
     write_json(idx_p, {'asof': NOW.strftime('%Y-%m-%d %H:%M'), 'dam_src': DAM, 'ff_src': FF, 'dam': dam, 'ff': ff})
     log(f'index.json: {len(dam)} Damodaran files, {len(ff)} French files')
+    build_ref()
 
 
 if __name__ == '__main__':

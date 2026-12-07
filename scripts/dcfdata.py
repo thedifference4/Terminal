@@ -470,6 +470,21 @@ def market_inputs():
     m['erp_mature'] = 4.23        # Damodaran implied ERP over US T-bond, start of 2026
     m['erp_src'] = 'Damodaran, implied ERP for the S&P 500 at the start of 2026'
     m['crp_mult'] = 1.5           # equity / government-bond volatility ratio used to scale the CDS spread
+    # Damodaran's current country-risk workbook (scripts/academic.py → data/acad/ref.json) replaces the defaults when present
+    p = ROOT / 'data' / 'acad' / 'ref.json'
+    if p.exists():
+        try:
+            ref = json.loads(p.read_text(encoding='utf-8'))
+            if ref.get('mature_erp'):
+                m['erp_mature'] = round(ref['mature_erp'] * 100, 2)
+                m['erp_src'] = 'Damodaran mature-market ERP (' + (ref.get('ctry_title') or 'country risk premiums').split('(')[-1].rstrip(')') + ')'
+            if ref.get('mult'):
+                m['crp_mult'] = round(ref['mult'], 3)
+            tr = (ref.get('country') or {}).get('Turkey')
+            if tr:
+                m['dam_tr'] = {k: tr.get(k) for k in ('rating', 'spread', 'crp', 'erp', 'cds', 'crp_cds')}
+        except Exception as e:  # noqa: BLE001
+            log(f'ref.json: {e}')
     m['us_infl_lr'] = 2.3         # long-run US inflation (10Y breakeven area)
     m['tax_tr'] = 25.0
     m['tax_us'] = 23.0            # 21% federal + typical state
