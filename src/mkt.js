@@ -117,19 +117,11 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && big) big.hidden = true; });
       (document.querySelector('.bt') || document.body).appendChild(big);
     }
-    const dec = y ? 2 : isN(r.dec) ? Math.min(+r.dec, 4) : 2, hi = Math.max(...s), lo = Math.min(...s), ch = (s[s.length - 1] / s[0] - 1) * 100, chb = (s[s.length - 1] - s[0]) * 100;
-    const ma = s.map((_, i) => i < 19 ? null : s.slice(i - 19, i + 1).reduce((a, b) => a + b, 0) / 20);
-    const st = (l, v, c) => '<div class="sc-ch"><span>' + l + '</span><b' + (c ? ' class="' + c + '"' : '') + '>' + v + '</b></div>';
-    const tc = (v) => (v > 0) !== inv ? 'up' : v < 0 || inv ? 'dn' : '';
-    big.innerHTML = '<div class="fu-in"><button class="fu-x" title="Kapat (Esc)">✕</button><div class="fu-h"><b>' + lab.replace(/</g, '') + '</b> 3 ay · günlük kapanış</div>' +
-      '<div class="sc-top">' + st('Son', N(r.last, dec) + (y ? '%' : '')) + st('3 ay değişim', y ? BP(chb) + ' bp' : PC(ch), tc(y ? chb : ch)) + st('1 gün', isN(r.d1) ? (y ? BP(r.d1) + ' bp' : PC(r.d1)) : '—', tc(r.d1 || 0)) + st('1 hafta', isN(r.w1) ? (y ? BP(r.w1) + ' bp' : PC(r.w1)) : '—', tc(r.w1 || 0)) +
-      st('3 ay en yüksek', N(hi, dec)) + st('3 ay en düşük', N(lo, dec)) + st('Zirveden', y ? BP((s[s.length - 1] - hi) * 100) + ' bp' : PC((s[s.length - 1] / hi - 1) * 100)) + '</div>' +
-      '<div class="tt-chart" style="min-height:420px"></div><p class="note">' + (r.note ? String(r.note).replace(/</g, '') + ' · ' : '') + 'kesikli çizgi: 20 günlük ortalama · fareyle üzerine gel: günlük değer · Esc / dışına tıkla: kapat</p></div>';
+    big.innerHTML = '<div class="fu-in"><button class="fu-x" title="Kapat (Esc)">✕</button><div class="fu-h"><b>' + lab.replace(/</g, '') + '</b> 3 ay</div><div class="tt-chart" style="min-height:440px"></div></div>';
     big.hidden = false;
-    const c = big.querySelector('.tt-chart'), xs = r.sparkD.map((d) => TT.parseD(d));
-    TT.chart(c, [{ name: lab, color: up ? '#2ee66b' : '#ff4545', width: 2, area: true, values: s.map((v, i) => ({ x: xs[i], y: v })) },
-      { name: '20G ort.', color: '#ffa028', width: 1.2, dash: '4 3', values: ma.map((v, i) => ({ x: xs[i], y: v })).filter((p) => p.y != null) }],
-      { height: 420, legend: true, yFmt: (v) => N(v, Math.abs(v) >= 1000 ? 0 : 2), tipFmt: (v) => N(v, Math.abs(v) >= 1000 ? 0 : 3) });
+    const c = big.querySelector('.tt-chart');
+    TT.chart(c, [{ name: lab, color: up ? '#2ee66b' : '#ff4545', width: 2, area: true, values: s.map((v, i) => ({ x: TT.parseD(r.sparkD[i]), y: v })) }],
+      { height: 440, legend: false, yFmt: (v) => N(v, Math.abs(v) >= 1000 ? 0 : 2), tipFmt: (v) => N(v, Math.abs(v) >= 1000 ? 0 : 3) });
   }
 
   // key charts: 3 months of daily closes
