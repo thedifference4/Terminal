@@ -274,7 +274,7 @@ def ff_parse(text):
     def flush():
         nonlocal head, rows, title
         if head is not None and rows:
-            tables.append((title[-1].strip() if title else '', head, rows))
+            tables.append(('\n'.join(title), head, rows))
         head, rows = None, []
 
     for ln in lines:
@@ -336,12 +336,18 @@ def num(x):
 FREQ = {'D': 'Daily', 'W': 'Weekly', 'M': 'Monthly', 'A': 'Annual'}
 
 
-def table_name(tt, f, k):
-    """Readable table name: the line just above the table, unless it is a note (then the frequency)."""
-    t = ' '.join((tt or '').split())
-    if not t or len(t) > 110 or re.match(r'(this file|the |data |missing|copyright|\(c\))', t, re.I) or t.endswith('.'):
-        return FREQ.get(f, 'Table ' + str(k + 1)) + (' returns' if k == 0 or f in 'DWMA' else '')
-    return t
+def table_name(tt, f, k, fname=''):
+    """Readable table name: the line just above the table, unless it is a note (then from French's usual order)."""
+    def note(t):
+        return not t or len(t) > 110 or t[0].islower() or t.endswith('.') or \
+            re.match(r'(this file|the |data |missing|copyright|\(c\)|where |and |for portfolios formed|starting|ending)', t, re.I)
+    for t in reversed([' '.join(x.split()) for x in (tt or '').split('\n')]):
+        if not note(t):
+            return t
+    if k == 0 and not re.search(r'(Factor|Momentum|Reversal|Breakpoints)', fname, re.I) or re.search('Portfolios', fname):
+        if k == 0:
+            return 'Average Value Weighted Returns -- ' + FREQ.get(f, 'Monthly')
+    return FREQ.get(f, 'Table ' + str(k + 1)) + ' returns'
 
 
 def ff_section(n):
@@ -415,7 +421,7 @@ def french():
             vals = [[num(r[1][j]) if j < len(r[1]) else None for r in rows] for j in range(len(cols))]
             keep = [j for j in range(len(cols)) if any(v is not None for v in vals[j])]
             cols, vals = [cols[j] for j in keep], [vals[j] for j in keep]
-            name = table_name(tt, f, k)
+            name = table_name(tt, f, k, fname)
             obj = {'t': f'{title or fname} — {name}', 'file': fname, 'table': name, 'f': f, 'c': cols, 'n': cols, 'd': [iso(d) for d in dates], 'v': vals}
             write_gz(OUT / 'ff' / f'{stem}__{k}.json.gz', obj)
             tlist.append({'k': k, 'name': name, 'f': f, 'n': len(cols), 'a': obj['d'][0], 'z': obj['d'][-1], 'rows': len(dates)})
