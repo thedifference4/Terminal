@@ -9219,6 +9219,14 @@ window.FI = (function () {
       Every method on one forecast: <b>FCFF · FCFE · APV · dividend discount (Gordon, two-stage, H-model, multi-stage) · residual income</b><br>and <b>market multiples</b> (justified P/E, P/B, P/S, comparables with median and harmonic means), blended into one fair value.<br>Assumptions are suggested with reasons (all editable); scenarios, sensitivity, reverse DCF, market-implied growth, PVGO and an Excel template.</div></div></div>`;
   }
 
+  // keep the open stock's tab, sub-tab, edited assumptions, weights and scroll across the auto-refresh reload (autorefresh.js)
+  const SK = 'an-dcf-state';
+  const saveState = () => { if (!S.sym || !S.inp) return; try { const sg = JSON.parse(JSON.stringify(S.sug || {})); delete sg.why;
+    sessionStorage.setItem(SK, JSON.stringify({ sym: S.sym, tab: S.tab, sub: S.sub, view: S.view, inp: S.inp, edited: JSON.stringify(S.inp) !== JSON.stringify(sg), y: window.scrollY, at: Date.now() })); } catch (e) { /* storage unavailable */ } };
+  let restored = false;
+  const takeSaved = (sym) => { if (restored) return null; restored = true; try { const o = JSON.parse(sessionStorage.getItem(SK) || 'null'); return o && o.sym === sym && Date.now() - o.at < 6 * 3600e3 ? o : null; } catch (e) { return null; } };
+  window.addEventListener('pagehide', saveState); window.addEventListener('beforeunload', saveState);
+
   function open(sym) {
     const row = S.list && S.list.find((r) => r.s === sym);
     if (!row) return;
@@ -9232,7 +9240,10 @@ window.FI = (function () {
       if (S.st.bank ? !(isN(v.net[L]) && isN(v.eqP[L])) : !isN(v.rev[L])) throw new Error(S.st.bank ? 'no net income or equity in the latest period' : 'no revenue in the latest period');
       S.sug = suggest(S.st, row, S.mkt);
       S.inp = JSON.parse(JSON.stringify(S.sug)); delete S.inp.why;
+      const rs = takeSaved(sym);
+      if (rs) { if (rs.tab) S.tab = rs.tab; if (rs.sub) S.sub = rs.sub; if (rs.view) S.view = rs.view; if (rs.inp && rs.edited) S.inp = rs.inp; }
       renderMain(); recalc();
+      if (rs && rs.y) setTimeout(() => window.scrollTo(0, rs.y), 60);
     }).catch((e) => { $('#an-main').innerHTML = `<div class="pn"><div class="bd"><div class="an-empty">${esc(sym)}: ${esc(e.message)}</div></div></div>`; });
   }
 
