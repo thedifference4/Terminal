@@ -91,6 +91,7 @@ def main():
 <script>{read('src/stockcard.js')}</script>
 <script>{read('src/eqx.js')}</script>
 <script>{read('src/cashflow.js')}</script>
+<script>{read('src/faviews.js')}</script>
 <script>{read('src/viopidx.js')}</script>
 <script>{read('src/mm2.js')}</script>
 <script>{read('src/crnpl.js')}</script>

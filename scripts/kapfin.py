@@ -41,7 +41,7 @@ FLOWS = {'sales', 'gross', 'sell', 'admin', 'rnd', 'ebit_all', 'pbt', 'net', 'ne
          'nii', 'fees', 'op_inc', 'prov'}
 COLS = ['symbol', 'grp', 'period', 'fetched', 'sales', 'gross', 'ebit', 'ebitda', 'net', 'net_all', 'dep', 'fin_exp', 'cfo', 'capex', 'fcf', 'div_paid',
         'sales_g', 'net_g', 'ebitda_g', 'net_prev', 'cash', 'fin_debt', 'cur_a', 'cur_l', 'assets', 'equity', 'equity_prev', 'capital', 'fxpos', 'exp_share',
-        'nii', 'fees', 'op_inc', 'prov', 'q_sales', 'q_net']
+        'nii', 'fees', 'op_inc', 'prov', 'q_sales', 'q_net', 'q_sales_prev', 'q_net_prev']
 
 
 def qback(y, m, n):
@@ -166,11 +166,39 @@ def latest_for(sym, grp, want):
     return None, {}
 
 
-def one(sym, grp_hint, want):
+def prev_quarter(sym, grp, q, r, old):
+    """Same quarter one year earlier as a single quarter (for the earnings surprise): q_sales_prev, q_net_prev.
+    Q1: the cumulative Q1 of last year. Otherwise cum(Q − 4 quarters) − cum(Q − 5 quarters), one extra request per
+    company and period (kept from the previous run while the period is unchanged)."""
+    if q[1] == 3:
+        r['q_sales_prev'], r['q_net_prev'] = (r.get('sales_cumprev') if grp == 'XI_29' else None), r.get('net_cumprev')
+        return
+    per = f'{q[0]}/{q[1]:02d}'
+    if old and old.get('period') == per and (old.get('q_net_prev') or '') != '':
+        r['q_sales_prev'] = float(old['q_sales_prev']) if old.get('q_sales_prev') else None
+        r['q_net_prev'] = float(old['q_net_prev'])
+        return
+    q5 = qback(*q, 5)
+    tab = fetch(sym, grp, [q5, qback(*q5, 1), qback(*q5, 2), qback(*q5, 3)])
+    if not tab:
+        return
+    g = lambda c: (tab.get(c) or [None])[0]  # noqa: E731
+    s5, n5 = g('3C'), g('3Z')
+    s4, n4 = r.get('sales_cumprev') if grp == 'XI_29' else None, r.get('net_cumprev')
+    r['q_sales_prev'] = s4 - s5 if None not in (s4, s5) else None
+    r['q_net_prev'] = n4 - n5 if None not in (n4, n5) else None
+
+
+def one(sym, grp_hint, want, old=None):
     for grp in ([grp_hint] if grp_hint else []) + [x for x in ('XI_29', 'UFRS') if x != grp_hint]:
         q, tab = latest_for(sym, grp, want)
         if q:
-            return compute(sym, grp, q, tab)
+            r = compute(sym, grp, q, tab)
+            try:
+                prev_quarter(sym, grp, q, r, old)
+            except Exception as e:  # noqa: BLE001
+                print(f'  {sym} previous-year quarter: {e}', file=sys.stderr)
+            return r
         if tab is None:
             return None  # network trouble: keep the old row
     return {'symbol': sym, 'grp': '', 'period': '', 'fetched': dt.datetime.now(TZ).strftime('%Y-%m-%d %H:%M')}
@@ -277,7 +305,7 @@ def main():
     rows = {s: o for s, o in old.items() if s in pool}
     t0, done, fail = time.time(), 0, 0
     with cf.ThreadPoolExecutor(max_workers=4) as ex:
-        futs = {ex.submit(one, s, (old.get(s) or {}).get('grp') or None, want): s for s in todo}
+        futs = {ex.submit(one, s, (old.get(s) or {}).get('grp') or None, want, old.get(s)): s for s in todo}
         for f in cf.as_completed(futs):
             s = futs[f]
             try:

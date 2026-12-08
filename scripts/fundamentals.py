@@ -54,9 +54,14 @@ METRICS = {
     'gross_margin': (['gross_margin', 'gross_margin_ttm'], 1, 'prof'),
     'piotroski': (['piotroski_f_score_ttm', 'piotroski_f_score_fy'], 1, 'health'),
     'altman': (['altman_z_score_ttm', 'altman_z_score_fy'], 1, 'health'),
+    # computed from the KAP statements (no TradingView field): earnings surprise and debt service
+    'q_sales_yoy': ([], 1, 'growth'),
+    'q_net_yoy': ([], 1, 'growth'),
+    'int_cov': ([], 1, 'health'),
+    'nd_ebitda': ([], -1, 'health'),
 }
 EXTRA = {'name': ['name'], 'desc': ['description'], 'sector': ['sector'], 'mcap': ['market_cap_basic'], 'close': ['close']}
-PILLARS = {'val': 0.3, 'prof': 0.3, 'growth': 0.2, 'health': 0.2}
+PILLARS = {'val': 0.25, 'prof': 0.25, 'growth': 0.15, 'health': 0.15, 'cash': 0.20}  # cash = cf_score (cash-flow score)
 LOSS_BOTTOM = {'pe', 'ev_ebitda', 'p_fcf'}  # a negative multiple means losses: rank it last
 SECTOR_TR = {'Finance': 'Finans', 'Electronic Technology': 'Elektronik teknoloji', 'Technology Services': 'Teknoloji hizmetleri', 'Health Technology': 'Sağlık teknolojisi',
              'Consumer Durables': 'Dayanıklı tüketim', 'Consumer Non-Durables': 'Dayanıksız tüketim', 'Consumer Services': 'Tüketici hizmetleri', 'Retail Trade': 'Perakende',
@@ -165,6 +170,8 @@ def score(rows):
         used = 0
         for p, w in PILLARS.items():
             xs = [ranks[m][s] for m, v in METRICS.items() if v[2] == p and s in ranks[m]]
+            if p == 'cash':
+                xs = [r['cf_score']] if r.get('cf_score') is not None else []
             r['s_' + p] = sum(xs) / len(xs) if xs else None
             if xs:
                 tot += w * r['s_' + p]
@@ -244,6 +251,13 @@ def kap_overlay(rows, fin):
         for k, v in new.items():
             r[k] = v
         r['net_ttm'], r['sales_ttm'], r['equity'], r['q_net'] = net, sales, eq, f.get('q_net')
+        # earnings surprise: latest single quarter vs the same quarter a year earlier
+        qs, qsp, qn, qnp = f.get('q_sales'), f.get('q_sales_prev'), f.get('q_net'), f.get('q_net_prev')
+        r['q_sales'], r['q_sales_prev'], r['q_net_prev'] = qs, qsp, qnp
+        r['q_sales_yoy'] = (qs / qsp - 1) * 100 if qs is not None and qsp and qsp > 0 else None
+        r['q_net_yoy'] = (qn / qnp - 1) * 100 if qn is not None and qnp and qnp > 0 else None
+        r['q_turn'] = 'zarardan kâra' if qn is not None and qnp is not None and qnp <= 0 < qn else 'kârdan zarara' if qn is not None and qnp is not None and qn <= 0 < qnp else ''
+        r['q_margin_chg'] = (qn / qs - qnp / qsp) * 100 if None not in (qn, qs, qnp, qsp) and qs > 0 and qsp > 0 else None
         if f['grp'] == 'XI_29':  # cash flow (trailing 12 months, as filed)
             cfo, capex, fcf, dv, fe, dep = (f.get(k) for k in ('cfo', 'capex', 'fcf', 'div_paid', 'fin_exp', 'dep'))
             r['cfo_ttm'], r['capex_ttm'], r['fcf_ttm'], r['div_ttm'] = cfo, capex, fcf, dv
@@ -306,7 +320,8 @@ def fmt(v):
 COLS = ['symbol', 'name', 'sector', 'mcap', 'pe', 'pb', 'ev_ebitda', 'ps', 'dy', 'roe', 'roa', 'net_margin', 'op_margin', 'rev_g', 'eps_g', 'de', 'cr', 'fcf_m',
         'p_fcf', 'roic', 'gross_margin', 'piotroski', 'altman', 'peg', 'sec_pe', 'sec_pb', 'sec_ev', 'pe_rel', 'pb_rel',
         's_val', 's_prof', 's_growth', 's_health', 'fscore', 'in100', 'fsrc', 'fper', 'fxpos', 'exp_share', 'net_ttm', 'sales_ttm', 'ebitda_ttm', 'equity', 'net_debt', 'q_net',
-        'cfo_ttm', 'capex_ttm', 'fcf_ttm', 'div_ttm', 'fcf_yield', 'cfo_yield', 'cfo_ni', 'cash_conv', 'capex_sales', 'capex_dep', 'nd_ebitda', 'int_cov', 'div_fcf', 'cf_score']
+        'cfo_ttm', 'capex_ttm', 'fcf_ttm', 'div_ttm', 'fcf_yield', 'cfo_yield', 'cfo_ni', 'cash_conv', 'capex_sales', 'capex_dep', 'nd_ebitda', 'int_cov', 'div_fcf', 'cf_score', 's_cash',
+        'q_sales', 'q_sales_prev', 'q_net_prev', 'q_sales_yoy', 'q_net_yoy', 'q_turn', 'q_margin_chg']
 SCOLS = ['sector', 'n', 'n100', 'mcap', 'pe', 'pe_w', 'pb', 'ev_ebitda', 'roe', 'net_margin', 'rev_g', 'dy', 'de', 'fscore', 'cheap', 'rich']
 
 
@@ -362,8 +377,8 @@ def build(market, prefix, uni, in100, fname, label):
         rows[s] = r
     if market == 'turkey':
         kap_overlay(rows, read_fin())
-    score(rows)
     cf_score(rows)
+    score(rows)
     secs = sector_stats(rows)
     now = dt.datetime.now(TZ)
     lines = ['## metadata', f'source: TradingView scanner ({market}); skorlar scripts/fundamentals.py', f'universe: {label}',

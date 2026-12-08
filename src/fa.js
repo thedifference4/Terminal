@@ -33,7 +33,7 @@
       const comb = isN(tech) && isN(fund) ? 0.5 * tech + 0.5 * fund : null;
       return Object.assign({}, f, { symbol: String(h.symbol), name: h.name || f.name || '', price: h.price, chg1d: h.chg1d, chg1w: h.chg1w, chg1m: h.chg1m, rsi: h.rsi, tech, fund, comb,
         cheap: isN(f.pe_rel) ? -f.pe_rel : null,
-        val: isN(f.s_val) ? (f.s_val - 50) / 50 : null, prof: isN(f.s_prof) ? (f.s_prof - 50) / 50 : null, growth: isN(f.s_growth) ? (f.s_growth - 50) / 50 : null, health: isN(f.s_health) ? (f.s_health - 50) / 50 : null });
+        val: isN(f.s_val) ? (f.s_val - 50) / 50 : null, prof: isN(f.s_prof) ? (f.s_prof - 50) / 50 : null, growth: isN(f.s_growth) ? (f.s_growth - 50) / 50 : null, health: isN(f.s_health) ? (f.s_health - 50) / 50 : null, cash: isN(f.s_cash) ? (f.s_cash - 50) / 50 : null });
     });
   }
   const FILTER = { both: (x) => x.tech >= 0.1 && x.fund >= 0.1, bothneg: (x) => x.tech <= -0.1 && x.fund <= -0.1, div: (x) => isN(x.tech) && isN(x.fund) && x.tech * x.fund < 0 && Math.abs(x.tech - x.fund) >= 0.4, pos: (x) => x.comb >= 0.1, neg: (x) => x.comb <= -0.1 };
@@ -67,14 +67,14 @@
       b.addEventListener('click', () => { st[key] = val; redraw(); }); el.appendChild(b); };
     lab('Evren:'); mk('BIST 100', 'uni', 'bist'); mk('BIST 100 dışı · hacim', 'uni', 'bistx'); mk('Nasdaq-100', 'uni', 'ndx');
     lab('Renk:'); mk('Birleşik', 'color', 'comb'); mk('Temel', 'color', 'fund'); mk('Teknik', 'color', 'tech');
-    lab('Sırala:'); mk('Birleşik', 'sort', 'comb'); mk('Temel', 'sort', 'fund'); mk('Teknik', 'sort', 'tech'); mk('Değerleme', 'sort', 'val'); mk('Karlılık', 'sort', 'prof'); mk('Büyüme', 'sort', 'growth'); mk('Sağlamlık', 'sort', 'health'); mk('Sektöre göre ucuz', 'sort', 'cheap'); mk('A–Z', 'sort', 'az');
+    lab('Sırala:'); mk('Birleşik', 'sort', 'comb'); mk('Temel', 'sort', 'fund'); mk('Teknik', 'sort', 'tech'); mk('Değerleme', 'sort', 'val'); mk('Karlılık', 'sort', 'prof'); mk('Büyüme', 'sort', 'growth'); mk('Sağlamlık', 'sort', 'health'); mk('Nakit akışı', 'sort', 'cash'); mk('Sektöre göre ucuz', 'sort', 'cheap'); mk('A–Z', 'sort', 'az');
     lab('Göster:'); mk('Tümü', 'filter', ''); mk('Birleşik +', 'filter', 'pos'); mk('Birleşik −', 'filter', 'neg'); mk('İkisi de +', 'filter', 'both'); mk('İkisi de −', 'filter', 'bothneg'); mk('Ayrışan', 'filter', 'div');
   });
   const PER = (p) => { const m = /^(\d{4})\/(\d{2})$/.exec(String(p || '')); return m ? m[1] + '/' + ({ '03': 'Ç1', '06': 'Ç2', '09': 'Ç3', '12': 'Ç4' }[m[2]] || m[2]) : '—'; };
   const BN = (v) => isN(v) ? (Math.abs(v) >= 1e9 ? N(v / 1e9, 1) + ' mr TL' : N(v / 1e6, 0) + ' mn TL') : '—';
   const tip = (x) => x.symbol + (x.name ? ' · ' + x.name : '') + (x.sector ? '\n' + x.sector : '') +
     '\nBirleşik ' + S(x.comb) + ' (' + LABEL(x.comb) + ') = ½ teknik ' + S(x.tech) + ' + ½ temel ' + S(x.fund) +
-    '\nTemel skor ' + N(x.fscore, 0) + '/100 · değerleme ' + N(x.s_val, 0) + ' · karlılık ' + N(x.s_prof, 0) + ' · büyüme ' + N(x.s_growth, 0) + ' · sağlamlık ' + N(x.s_health, 0) +
+    '\nTemel skor ' + N(x.fscore, 0) + '/100 · değerleme ' + N(x.s_val, 0) + ' · karlılık ' + N(x.s_prof, 0) + ' · büyüme ' + N(x.s_growth, 0) + ' · sağlamlık ' + N(x.s_health, 0) + ' · nakit akışı ' + N(x.s_cash, 0) +
     '\nF/K ' + N(x.pe, 1) + ' · PD/DD ' + N(x.pb, 2) + ' · FD/FAVÖK ' + N(x.ev_ebitda, 1) + ' · ROE ' + PC(x.roe) + ' · net marj ' + PC(x.net_margin) +
     '\nSektör medyanı: F/K ' + N(x.sec_pe, 1) + ' · PD/DD ' + N(x.sec_pb, 2) + ' · FD/FAVÖK ' + N(x.sec_ev, 1) + (isN(x.pe_rel) ? ' · hisse F/K sektöre göre ' + PC(x.pe_rel, 0) : '') +
     '\nPEG ' + N(x.peg, 2) + ' · F/SNA ' + N(x.p_fcf, 1) + ' · ROIC ' + PC(x.roic) + ' · Piotroski ' + N(x.piotroski, 0) + '/9 · Altman Z ' + N(x.altman, 1) +
@@ -124,7 +124,7 @@
       c(LABEL(x.comb), x.comb >= 0.1 ? 'up' : x.comb <= -0.1 ? 'dn' : 'mu');
       const te = c(S(x.tech), 'r'); te.style.background = COLOR(x.tech); te.style.color = '#fff';
       const fu = c(S(x.fund), 'r'); fu.style.background = COLOR(x.fund); fu.style.color = '#fff';
-      ['s_val', 's_prof', 's_growth', 's_health'].forEach((k) => { const td = c(N(x[k], 0), 'r'); if (isN(x[k])) td.classList.add(x[k] >= 60 ? 'up' : x[k] <= 40 ? 'dn' : 'mu'); });
+      ['s_val', 's_prof', 's_growth', 's_health', 's_cash'].forEach((k) => { const td = c(N(x[k], 0), 'r'); if (isN(x[k])) td.classList.add(x[k] >= 60 ? 'up' : x[k] <= 40 ? 'dn' : 'mu'); });
       c(isN(x.pe) ? (x.pe > 0 ? N(x.pe, 1) : 'zarar') : '—', 'r mu'); c(N(x.sec_pe, 1), 'r mu');
       const rel = c(isN(x.pe_rel) ? PC(x.pe_rel, 0) : '—', 'r'); if (isN(x.pe_rel)) rel.classList.add(x.pe_rel <= -20 ? 'up' : x.pe_rel >= 20 ? 'dn' : 'mu');
       c(N(x.pb, 2), 'r mu'); c(isN(x.ev_ebitda) ? (x.ev_ebitda > 0 ? N(x.ev_ebitda, 1) : 'neg.') : '—', 'r mu');

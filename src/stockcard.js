@@ -79,7 +79,7 @@
     // fundamentals
     let R1 = '<div><h3>TEMEL' + (f.fsrc === 'K' ? ' · KAP ' + PER(f.fper) + ' · son 12 ay' : f.fsrc === 'T' ? ' · TradingView' : '') + '</h3>';
     if (o.fa) {
-      R1 += '<div class="sc-ps">' + pill(f.s_val, 'Değerleme') + pill(f.s_prof, 'Karlılık') + pill(f.s_growth, 'Büyüme') + pill(f.s_health, 'Sağlamlık') + '</div>' +
+      R1 += '<div class="sc-ps">' + pill(f.s_val, 'Değerleme') + pill(f.s_prof, 'Karlılık') + pill(f.s_growth, 'Büyüme') + pill(f.s_health, 'Sağlamlık') + pill(f.s_cash, 'Nakit akışı') + '</div>' +
         '<table class="tb"><thead><tr><th></th><th class="r">Hisse</th><th class="r">Sektör medyanı</th></tr></thead>' +
         [['F/K', N(f.pe, 1), N(f.sec_pe, 1)], ['PD/DD', N(f.pb, 2), N(f.sec_pb, 2)], ['FD/FAVÖK', N(f.ev_ebitda, 1), N(f.sec_ev, 1)], ['PEG', N(f.peg, 2), ''], ['F/Satış · F/SNA', N(f.ps, 2) + ' · ' + N(f.p_fcf, 1), '']]
           .map(([a, b, c]) => '<tr><td class="mu">' + a + '</td><td class="r">' + b + '</td><td class="r mu">' + c + '</td></tr>').join('') + '</table>' +
@@ -98,6 +98,7 @@
             ['Serbest nakit akışı · FCF verimi', BN(f.fcf_ttm) + ' · ' + PC(f.fcf_yield), ud(f.fcf_ttm)],
             ['FNA / net kâr · FNA / FAVÖK', (isN(f.cfo_ni) ? N(f.cfo_ni, 2) + '×' : '—') + ' · ' + (isN(f.cash_conv) ? N(f.cash_conv, 0) + '%' : '—'), isN(f.cfo_ni) ? (f.cfo_ni >= 1 ? 'up' : f.cfo_ni < 0.5 ? 'dn' : '') : ''],
             ['Net borç / FAVÖK · faiz karşılama', (isN(f.nd_ebitda) ? (f.nd_ebitda < 0 ? 'net nakit' : N(f.nd_ebitda, 1) + '×') : '—') + ' · ' + (isN(f.int_cov) ? N(f.int_cov, 1) + '×' : '—')],
+            ['Son çeyrek net kâr / satış (yıllık)', (f.q_turn || PC(f.q_net_yoy, 0)) + ' / ' + PC(f.q_sales_yoy, 0), f.q_turn === 'zarardan kâra' ? 'up' : f.q_turn === 'kârdan zarara' ? 'dn' : ud(f.q_net_yoy)],
             ['Nakit akış skoru', isN(f.cf_score) ? N(f.cf_score, 0) + '/100' : '—', isN(f.cf_score) ? (f.cf_score >= 60 ? 'up' : f.cf_score <= 40 ? 'dn' : '') : '']] : []));
     } else R1 += '<p class="note">' + (o.mkt === 'us' ? 'Temel veri yalnız Nasdaq-100 hisseleri için hesaplanıyor.' : 'Bu hisse için temel veri yok.') + '</p>';
     R1 += '</div>';
