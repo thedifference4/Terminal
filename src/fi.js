@@ -168,6 +168,17 @@ window.FI = (function () {
       const last = s[s.length - 1]; const back = (n) => s.length > n ? s[s.length - 1 - n].v : null;
       return { code, country: COUNTRY[code] || code, rate: last.v, as_of: last.d, chg_3m: back(3) == null ? null : Math.round((last.v - back(3)) * 100), chg_12m: back(12) == null ? null : Math.round((last.v - back(12)) * 100), spark: s.map((x) => x.v) };
     }).filter(Boolean).map((r) => {
+      // BIS daily policy rates (scripts/mmdesk.py, WS_CBPOL D) replace the monthly reading when newer, so a decision taken
+      // after the last month-end shows up (e.g. a Bank of England move in the current month)
+      let d = null; try { d = JSON.parse((window.TT_RAW || {}).mmdesk || 'null'); } catch (e) { d = null; }
+      const A2 = { USA: 'US', GBR: 'GB', XM: 'XM', JPN: 'JP', CAN: 'CA', AUS: 'AU', CHE: 'CH', SWE: 'SE', NOR: 'NO', NZL: 'NZ', TUR: 'TR', BRA: 'BR', MEX: 'MX', ZAF: 'ZA', IND: 'IN', KOR: 'KR', POL: 'PL', CZE: 'CZ', HUN: 'HU', IDN: 'ID', CHL: 'CL', COL: 'CO' };
+      const x = d && d.us && d.us.policy && A2[r.code] ? d.us.policy[A2[r.code]] : null;
+      if (x && typeof x.rate === 'number' && String(x.asof) >= String(r.as_of)) {
+        const moved = x.rate !== r.rate; Object.assign(r, { rate: x.rate, as_of: x.asof, src: 'BIS daily' });
+        if (moved && x.since) r.note = 'changed ' + x.since + (typeof x.prev === 'number' ? ' from ' + x.prev + '%' : '') + ' (BIS daily)';
+      }
+      return r;
+    }).map((r) => {
       // BIS reports China's 1-year loan prime rate (3.00%); the PBoC's policy rate is the 7-day reverse repo, 1.40% since 8 May 2025
       if (r.code !== 'CHN') return r;
       const v = 1.40, since = '2025-05-08';

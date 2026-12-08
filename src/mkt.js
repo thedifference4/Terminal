@@ -32,7 +32,7 @@
     });
     const tl = rows('rates').filter((r) => isN(r.tlref)).sort((a, b) => a.tarih < b.tarih ? -1 : 1);
     if (tl.length) { const s = tl.map((r) => r.tlref), l = s[s.length - 1], b = (n) => s.length > n ? (l - s[s.length - 1 - n]) * 100 : null; out.push({ grp: 'tr', label: 'TLREF O/N', kind: 'y', dec: 2, last: l, d1: b(1), w1: b(5), spark: s.slice(-66) }); }
-    rows('refrates').forEach((r) => { const sp = String(r.spark || '').split(',').map(Number).filter(isFinite);
+    rows('refrates').filter((r) => /^(SOFR|EFFR|€STR|SONIA)$/.test(String(r.label))).forEach((r) => { /* full table in MONEY MKTS › USMM 2 */ const sp = String(r.spark || '').split(',').map(Number).filter(isFinite);
       out.push({ grp: 'ir', label: String(r.label), kind: 'y', dec: /EURIBOR|€STR|SONIA/.test(r.label) ? 3 : 2, last: r.last, d1: isN(r.d1) ? r.d1 : null, w1: isN(r.w1) ? r.w1 : null, ytd: null, spark: sp, note: (r.note || '') + (r.date ? ' · ' + r.date : '') }); });
     const cds = rows('cds').find((r) => /^Turkey|^Türkiye/.test(String(r.country)));
     if (cds && isN(cds.cds5y)) out.push({ grp: 'tr', label: 'Türkiye 5Y CDS', kind: 'c', dec: 0, last: cds.cds5y, d1: null, w1: null, ytd: null, note: 'bp · weekly source, 1M change ' + PC(cds.var1m) + ' · as of ' + (cds.date || '') });

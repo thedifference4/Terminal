@@ -146,7 +146,7 @@
   kv('ois-k-gap', () => { const p = P(); return isN(p.gap_bp) && { text: BP(p.gap_bp) + ' bp', tone: p.gap_bp }; });
   kv('ois-k-gap-c', () => { const p = P(); return isN(p.gap_bp) && { text: '3M bills vs realised TLREF · 6M median · 1Y ' + BP(p.gap_all) }; });
   kv('ois-k-m1', () => { const p = P().now; const m = p && p.meets[0]; return m && { text: BP(m.chg_bp) + ' bp', tone: -m.chg_bp }; });
-  kv('ois-k-m1-c', () => { const p = P(); const m = p.now && p.now.meets[0]; return m && { text: 'vs today’s funding rate · ' + fmtDs(D(m.date)) + ' MPC → ' + N(m.policy) + '%' + (isN(p.policy) ? ' (' + BP(Math.round((m.policy - p.policy) * 100)) + ' bp vs the ' + N(p.policy) + '% policy rate, as in PPK 1)' : '') + ' · survey ' + (p.survey ? N(p.survey.ppk_ilk) + '%' : '—') }; });
+  kv('ois-k-m1-c', () => { const p = P(); const m = p.now && p.now.meets[0]; return m && { text: 'vs today’s funding rate · ' + fmtDs(D(m.date)) + ' MPC → ' + N(m.policy) + '%' + (isN(p.policy) ? ' (' + BP(Math.round((m.policy - p.policy) * 100)) + ' bp vs the ' + N(p.policy) + '% policy rate)' : '') + ' · survey ' + (p.survey ? N(p.survey.ppk_ilk) + '%' : '—') }; });
   kv('ois-k-6m', () => { const m = at(P().now, 6.5); return m && { text: BP(m.cum_bp) + ' bp', tone: -m.cum_bp }; });
   kv('ois-k-6m-c', () => { const m = at(P().now, 6.5); return m && { text: 'cumulative to ' + fmtD(D(m.date)) + ' · policy ' + N(m.policy) + '%' }; });
   kv('ois-k-12', () => { const m = at(P().now, 12); return m && { text: N(m.policy) + '%' }; });
@@ -244,14 +244,14 @@
   // PPK 1: one table for every reading of the next meetings. Step = change at the meeting, the first one measured against
   // today's policy rate (1-week repo), so it reads the same way as the VİOP column and the survey
   dash.draw('ois-meet', (tb) => {
-    tb.replaceChildren(); const p = P(), n = p.now; if (!n) return; const s = p.survey, pol = p.policy;
+    tb.replaceChildren(); const p = P(), n = p.now; if (!n) return; const s = p.survey, pol = p.policy, base = isN(n.aofm) ? n.aofm : pol; // reference: CBRT effective funding rate (AWFC)
     const vi = new Map(rows('fx_path').map((r) => [String(r.meeting).slice(0, 10), r.rate_after]));
-    let prev = pol;
+    let prev = base;
     n.meets.forEach((mt, i) => {
       const tr = tb.insertRow(); if (!mt.official) tr.style.opacity = 0.72;
-      const step = isN(prev) ? Math.round((mt.policy - prev) * 100) : null, cum = isN(pol) ? Math.round((mt.policy - pol) * 100) : null; prev = mt.policy;
+      const step = isN(prev) ? Math.round((mt.policy - prev) * 100) : null, cum = isN(base) ? Math.round((mt.policy - base) * 100) : null, vp = isN(pol) ? Math.round((mt.policy - pol) * 100) : null; prev = mt.policy;
       cell(tr, fmtD(D(mt.date)) + (mt.official ? '' : '*'), mt.official ? 'yl' : 'mu'); cell(tr, N(mt.days, 0), 'r mu');
-      cell(tr, N(mt.policy) + '%', 'r hi'); tone(cell(tr, BP(step), 'r'), step == null ? null : -step); tone(cell(tr, BP(cum), 'r'), cum == null ? null : -cum);
+      cell(tr, N(mt.policy) + '%', 'r hi'); tone(cell(tr, BP(step), 'r'), step == null ? null : -step); tone(cell(tr, BP(cum), 'r'), cum == null ? null : -cum); cell(tr, BP(vp), 'r mu');
       const ag = p.ago ? p.ago.meets.find((q) => q.date === mt.date) : null; cell(tr, ag ? N(ag.policy) + '%' : '—', 'r mu');
       const dv = ag ? Math.round((mt.policy - ag.policy) * 100) : null; tone(cell(tr, BP(dv), 'r'), dv == null ? null : -dv);
       const v = vi.get(String(mt.date).slice(0, 10)); cell(tr, isN(v) ? N(v) + '%' : '—', 'r');
@@ -259,8 +259,8 @@
       cell(tr, i === 0 && s ? N(s.ppk_ilk) + '%' : '—', 'r cy'); cell(tr, mt.src, 'mu').style.fontSize = '10px';
     });
   });
-  dash.draw('ois-cum', (el) => { const p = P(), n = p.now; if (!n || !isN(p.policy)) return; TT.bars(el, n.meets.map((m) => ({ x: D(m.date), y: Math.round((m.policy - p.policy) * 100) }))
-    , { label: 'Cumulative change priced vs today\'s policy rate (' + N(p.policy) + '%), bp', color: '#2ee66b', signColor: true, height: 170, yFmt: (v) => N(v, 0), tipFmt: (v) => BP(v) + ' bp' }); });
+  dash.draw('ois-cum', (el) => { const p = P(), n = p.now; if (!n || !isN(n.aofm)) return; TT.bars(el, n.meets.map((m) => ({ x: D(m.date), y: Math.round((m.policy - n.aofm) * 100) }))
+    , { label: 'Cumulative change priced vs today\'s CBRT funding rate (AWFC ' + N(n.aofm) + '%), bp', color: '#2ee66b', signColor: true, height: 170, yFmt: (v) => N(v, 0), tipFmt: (v) => BP(v) + ' bp' }); });
 
   // OIS 3: curve in overnight terms
   dash.draw('ois-curve', (el) => {

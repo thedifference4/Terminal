@@ -142,13 +142,36 @@ def rr(raw):
     out = {'links': links, 'asof': NOW.strftime('%Y-%m-%d')}
     if links.get('tl_rem'):
         t = pdf_text(links['tl_rem']); raw['rr_tl_rem'] = t[:4000]
-        m = re.search(r'(\d{1,2}\.\d{2}\.\d{4})\s*-\s*(TCMB ağırlıklı ortalama fonlama maliyeti|Politika faizi)\s*\*\s*([\d,]+)', t)
-        if m:
-            out['tl_rem'] = {'from': m[1], 'base': 'AWFC' if 'fonlama' in m[2] else 'policy', 'factor': trn(m[3])}
+        # The table prints each rule (Turkish line, then English) around its effective-date cell; tiered periods carry
+        # two rules with different footnotes. Each Turkish rule line goes to the nearest date line.
+        L = [l.strip() for l in t.split('\n')]
+        dates = [(i, re.match(r'(\d{1,2}\.\d{2}\.\d{4})\s*-\s*(\d{1,2}\.\d{2}\.\d{4})?\s*$', l)) for i, l in enumerate(L)]
+        dates = [(i, m) for i, m in dates if m]
+        iso = lambda d: None if not d else '%s-%s-%02d' % (d[-4:], d[-7:-5], int(d.split('.')[0]))
+        rules = {i: {'from': iso(m[1]), 'to': iso(m[2]), 'rules': []} for i, m in dates}
+        for i, l in enumerate(L):
+            m = re.match(r'(TCMB ağırlıklı ortalama fonlama maliyeti|Politika faizi)\s*\*\s*([\d,]+)\s*\(?(\d+)?\)?', l)
+            if m and dates:
+                j = min(dates, key=lambda d: abs(d[0] - i))[0]
+                rules[j]['rules'].append({'base': 'AWFC' if 'fonlama' in m[1] else 'policy', 'factor': trn(m[2]), 'note': m[3]})
+        rules = [rules[i] for i, _ in dates if rules[i]['rules']]
+        notes = {}
+        for n in {r['note'] for x in rules[:6] for r in x['rules'] if r['note']}:
+            m = re.search(r'\(' + n + r'\)\s*(.{20,600}?)(?=\(\d+\)\s|$)', t[t.rfind('(' + n + ')') - 1:], re.S)
+            if m:
+                notes[n] = re.sub(r'\s+', ' ', m.group(1)).strip()
+        raw['rr_tl_rem'] = t[-12000:]
+        out['tl_rem_notes'] = notes
+        out['tl_rem'] = rules[:8]
     if links.get('ratios'):
-        t = pdf_text(links['ratios']); raw['rr_ratios_text'] = t[:15000]
-        tb = tables(links['ratios']); raw['rr_ratios_tables'] = tb[:12]
-        out['ratio_tables'] = tb[:12]
+        t = pdf_text(links['ratios']); raw['rr_ratios_text'] = t[:40000]
+        i_fx = t.find('YABANCI PARA')
+        row = None
+        for l in (t[:i_fx] if i_fx > 0 else t).split('\n'):
+            m = re.match(r'^(\d{4}/\d+)\s*(?:\(\d+\))?\s+((?:\d+,\d+\s+)+)(\d{1,2}\.\d{2}\.\d{4})\s*-\s*(\d{1,2}\.\d{2}\.\d{4})?\s*$', l.strip())
+            if m:
+                row = {'communique': m[1], 'values': [trn(x) for x in m[2].split()], 'from': m[3], 'to': m[4]}
+        out['tl_ratios'] = row
     if links.get('data'):
         d = get(links['data'])
         if d is not None:
@@ -160,8 +183,13 @@ def rr(raw):
                     rows = [[None if (isinstance(v, float) and v != v) else (v.isoformat()[:10] if hasattr(v, 'isoformat') else v) for v in row] for row in df.itertuples(index=False)]
                     rows = [x for x in rows if any(v is not None for v in x)]
                     dump[str(n)] = rows[:12] + rows[-60:]
-                raw['rr_data'] = dump
-                out['data'] = dump
+                raw['rr_data'] = {k: v[:4] + v[-4:] for k, v in dump.items()}
+                def tail(name, n=40):
+                    rows = next((v for k, v in dump.items() if k.strip().lower() == name.lower()), [])
+                    return [r for r in rows if r and isinstance(r[0], str) and re.fullmatch(r'\d{4}-\d\d-\d\d', r[0])][-n:]
+                out['tl_maint'] = [[r[0], r[1], r[2], r[3], r[4]] for r in tail('TLZK Tesis')]
+                out['fx_maint'] = [[r[0], r[1], r[2], r[3], r[4], r[5]] for r in tail('YPZK Tesis')]
+                out['wavg'] = [[r[0], r[1], r[2], r[3], r[4]] for r in tail('ZK Ağırlıklı Ortalama Oran')]
             except Exception as e:  # noqa: BLE001
                 log('rr xlsx', str(e)[:100])
     return out
@@ -190,7 +218,7 @@ def nyfed_rates():
 def nyfed_ops():
     out = {}
     start = (NOW.date() - dt.timedelta(days=200)).isoformat()
-    for k, p in (('rrp', 'rp/reverserepo/propositions/search.json'), ('srf', 'rp/repo/all/results/search.json')):
+    for k, p in (('rrp', 'rp/reverserepo/propositions/search.json'),):
         r = get(NYF + p, params={'startDate': start, 'endDate': NOW.date().isoformat()})
         if r is None:
             continue
@@ -219,6 +247,8 @@ def tga():
     except ValueError:
         return None
     out = {}
+    if rows:
+        log('tga sample', rows[0])
     for x in rows:
         t = (x.get('account_type') or '').lower()
         if 'closing balance' in t and ('general account' in t or 'tga' in t):
@@ -291,13 +321,6 @@ def main():
                 v = f()
                 if v:
                     us[k] = v
-            except Exception as e:  # noqa: BLE001
-                log(k, 'failed', e)
-        for k, sid in (('reserves', 'WRESBAL'), ('onrrp', 'RRPONTSYD'), ('iorb', 'IORB')):
-            try:
-                v = fred(sid)
-                if v:
-                    us[k] = v[-260:]
             except Exception as e:  # noqa: BLE001
                 log(k, 'failed', e)
         us['asof'] = NOW.strftime('%Y-%m-%d %H:%M')

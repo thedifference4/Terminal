@@ -39,7 +39,7 @@
   kv('fp-k-dep-c', () => { const r = usd().find((x) => x.days >= 330) || usd().slice(-1)[0]; return r ? 'implied annual TRY depreciation · ' + lab(r) + ' contract ' + N(r.price, 2) : null; });
   kv('fp-k-y', () => { const r = usd()[0]; return r && isN(r.implied_try_yield) ? N(r.implied_try_yield, 1) + '%' : null; });
   kv('fp-k-y-c', () => { const t = meta('fx_path', 'tlref'); const r = usd()[0]; return r ? 'front-month implied TRY yield · TLREF ' + N(t, 2) + '%' + (isN(t) ? ' (gap ' + BP((r.implied_try_yield - t) * 100) + ')' : '') : null; });
-  const stepOf = (m) => isN(m.policy_step_bp) ? m.policy_step_bp : m.change_bp;
+  const stepOf = (m) => m.change_bp; // step measured from today's effective funding (TLREF ≈ AWFC), then meeting to meeting
   kv('fp-k-ppk', () => { const m = rows('fx_path')[0]; return m ? BP(stepOf(m)) : null; });
   kv('fp-k-ppk-c', () => { const m = rows('fx_path')[0]; if (!m) return null; const pr = probs(stepOf(m), st.step); if (document.getElementById('fx') && !document.getElementById('fx').hidden) { const o = rows('ois_path')[0]; const om = o && o.now && o.now.meets[0]; const pol = meta('fx_path', 'policy');
     return 'VİOP, vs ' + N(pol, 2) + '% policy → ' + N(m.rate_after, 2) + '%' + (om ? ' · bills/bonds (PPK 2) ' + N(om.policy, 2) + '%' : ''); }
@@ -100,9 +100,10 @@
     if (!r.length) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 6; td.className = 'mu'; td.textContent = 'Path not available (no VİOP curve or TLREF).'; return; }
     r.forEach((m) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
       const stp = stepOf(m);
-      c(dtx(m.meeting), 'hi'); c(N(m.rate_after, 2) + '%', 'r'); c(isN(m.vs_policy_bp) ? BP(m.vs_policy_bp) : '—', 'r mu');
+      const af = meta('fx_path', 'aofm'), cum = isN(af) ? Math.round((m.rate_after - af) * 100) : m.cum_bp;
+      c(dtx(m.meeting), 'hi'); c(N(m.rate_after, 2) + '%', 'r'); const k = c(BP(cum), 'r'); k.classList.toggle('dn', cum < 0); k.classList.toggle('up', cum > 0);
       const a = c(BP(stp), 'r'); a.classList.toggle('dn', stp < 0); a.classList.toggle('up', stp > 0);
-      c(BP(m.change_bp), 'r mu'); c(probs(stp, st.step).map((x) => N(x.p * 100, 0) + '%' + ' ' + x.lab).join(' · '), 'mu'); });
+      c(isN(m.vs_policy_bp) ? BP(m.vs_policy_bp) : '—', 'r mu'); c(probs(stp, st.step).map((x) => N(x.p * 100, 0) + '%' + ' ' + x.lab).join(' · '), 'mu'); });
   });
   dash.draw('fp-ppk-bars', (el) => {
     const r = rows('fx_path'); if (!r.length) { el.replaceChildren(); return; }
@@ -111,7 +112,7 @@
   kv('fp-path-note', () => { const b = meta('fx_path', 'basis'), e = meta('fx_path', 'rmse_bp'), n = meta('fx_path', 'n_obs'), t = meta('fx_path', 'tlref'), d = meta('fx_path', 'tlref_date'),
       pol = meta('fx_path', 'policy'), af = meta('fx_path', 'aofm'), bs = meta('fx_path', 'basis_src'), ff = meta('fx_path', 'free_first');
     if (!isN(b)) return null;
-    return 'Today: policy rate ' + N(pol, 2) + '%, CBRT average funding cost ' + N(af, 2) + '%, TLREF ' + N(t, 2) + '% (' + d + '). The path starts from today\'s TLREF; the "Step" column is the change in the implied policy rate assuming the CBRT funds at the policy rate again after the meeting (first meeting measured against ' + N(pol, 2) + '%). ' +
+    return 'Today: policy rate ' + N(pol, 2) + '%, CBRT average funding cost ' + N(af, 2) + '%, TLREF ' + N(t, 2) + '% (' + d + '). The path starts from today\'s TLREF; the "Step" column is the change in the implied overnight rate at each meeting, the first one measured from today’s effective funding (AWFC ' + N(af, 2) + '%); “vs policy rate” compares the path with the official ' + N(pol, 2) + '% 1-week repo rate. ' +
       'VİOP implied yield − TLREF basis ' + BP(b * 100) + ' (' + bs + ') · ' + n + ' forward-forward observations · fit error ' + N(e, 0) + ' bp' +
       (isN(ff) ? ' · With a free basis the first meeting would come out at ' + N(ff, 2) + '% (old method: the basis absorbed the 300 bp corridor tightening).' : '') + (e > 75 ? ' · ⚠ weak fit: read the path as direction only.' : ''); });
 
