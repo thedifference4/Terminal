@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-08 12:05 Istanbul
+updated: 2026-12-08 12:26 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-08	KNTFA	Finansman	Finansman Bonosu ve Kupon Ödemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708380
+2026-12-08	SNICA	Yeni iş	Alt Yapı, Üst Yapı ve Tarımsal Boru, Radyatör ve Kombi Ürünleri Siparişleri Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1708372
 2026-12-08	TMKS	Finansman	TMKŞ Tarfin Birinci Varlık Finansmanı Fonu (TRPTMKTE2647) İtfa'nın Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1708367
 2026-12-08	NRBNK	Finansman	TRSNURL62738 ISIN Kodlu Tahvilin 1. Kupon Ödemesinin Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1708360
 2026-12-08	HUZFA	Özel durum	İzmit Şube Adres Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708357
@@ -65,7 +67,6 @@ date	code	type	summary	source	url
 2026-12-07	KARCL	Yönetim	Yönetim Kurulu Üyeliğindeki Değişiklik Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708014
 2026-12-07	HFP	Ortak işlemi	Özel Durum Açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1708005
 2026-12-07	YKR	Yönetim	Olağanüstü Genel Kurul Daveti	KAP	https://www.kap.org.tr/tr/Bildirim/1707983
-2026-12-07	HDFFL	Finansman	TRFHDAK32718 ISIN Kodlu Tahvilin 3. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707966
 2026-12-07	ANSGR	Özel durum	11.2026 Dönemi Brüt Prim Üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1707856
 2026-12-07	MEDTR	Yeni iş	Fethiye Devlet Hastanesi İhalesinin Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707855
 2026-12-07	ISGYO	Sermaye	Kayıtlı Sermaye Tavanı Süresinin Uzatılmasına Yönelik SPK Başvurusu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707791
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-03	REEDR	Özel durum	E-Ticaret Yapılanması ve Kasım 2026 Faaliyet Verileri	KAP	https://www.kap.org.tr/tr/Bildirim/1706218
 2026-12-03	PA1	Ortak işlemi	Pay Alım Satım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706190
 2026-12-03	HKTM	Temettü	1.01.2025-31.12.2025 hesap dönemi Olağan Genel Kurulu toplantısında onaylanan Kar Payı Dağıtım Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1706185
-2026-12-03	HPY	Ortak işlemi	03.12.2026 Tarihli Özel durum açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1706166
 ```

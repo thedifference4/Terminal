@@ -1,10 +1,13 @@
 ## metadata
 source: KAP www.kap.org.tr (disclosure/members/byCriteria, BIST şirketleri)
 window: son 7 gün
-updated: 2026-12-08 12:04 Istanbul
+updated: 2026-12-08 12:26 Istanbul
 ## data
 ```tsv
 time	code	company	subject	summary	class	category	period	late	corrective	attach	index
+2026-12-08 12:20		BORSA İSTANBUL A.Ş.	Endekslerde Kullanılan Fiili Dolaşımdaki Pay Oranı Değişiklikleri	-	Borsa/kurum	ODA	-				1708381
+2026-12-08 12:20	KNTFA	KENT FİNANS FAKTORİNG A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	Finansman Bonosu ve Kupon Ödemesi Hk.	Özel durum	STT	-				1708380
+2026-12-08 12:14	SNICA	SANİCA ISI SANAYİ A.Ş.	Özel Durum Açıklaması (Genel)	Alt Yapı, Üst Yapı ve Tarımsal Boru, Radyatör ve Kombi Ürünleri Siparişleri Alınması	Özel durum	ODA	-				1708372
 2026-12-08 12:02	TMKS	BİRLEŞİK İPOTEK FİNANSMANI A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	TMKŞ Tarfin Birinci Varlık Finansmanı Fonu (TRPTMKTE2647) İtfa'nın Tamamlanması	Özel durum	STT	-				1708367
 2026-12-08 11:36	NRBNK,NYB	NUROL YATIRIM BANKASI A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	TRSNURL62738 ISIN Kodlu Tahvilin 1. Kupon Ödemesinin Gerçekleştirilmesi	Özel durum	STT	-				1708360
 2026-12-08 11:32	HUZFA	HUZUR FAKTORİNG A.Ş.	Özel Durum Açıklaması (Genel)	İzmit Şube Adres Değişikliği Hakkında	Özel durum	ODA	-			1	1708357
@@ -955,11 +958,4 @@ time	code	company	subject	summary	class	category	period	late	corrective	attach	i
 2026-12-01 17:32	KRDMA,KRDMB,KRDMD	KARDEMİR KARABÜK DEMİR ÇELİK SANAYİ VE TİCARET A.Ş.	Özel Durum Açıklaması (Genel)	İş birliği hk	Özel durum	ODA	-				1704681
 2026-12-01 17:30	ADB,ADBNK	ANADOLUBANK A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Özel Sektör Tahvili Kupon Oranı Açıklaması	Özel durum	STT	-				1704680
 2026-12-01 17:24		MERKEZİ KAYIT KURULUŞU A.Ş.	Borsada İşlem Gören Tipe Dönüşüm Duyurusu	DÖNÜŞÜM	Borsa/kurum	STT	-				1704672
-2026-12-01 17:21	MEGMT	MEGA METAL SANAYİ VE TİCARET A.Ş.	Şirket Genel Bilgi Formu		Diğer	STT	-				1704665
-2026-12-01 17:16		KAMUYU AYDINLATMA PLATFORMU	Pay Alım Satım Bildirimi	Pay Alım Satım Bildirimi	Borsa/kurum	ODA	-			1	1704661
-2026-12-01 17:16	MEGMT	MEGA METAL SANAYİ VE TİCARET A.Ş.	Özel Durum Açıklaması (Genel)	Yatırımcı İlişkileri Bölümü Yapılanması	Özel durum	ODA	-				1704649
-2026-12-01 17:14	SMRVA	SÜMER VARLIK YÖNETİM A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	TRFSUVY32716 ISIN Kodlu Finansman Bonosunun 3.Kupon Oranı Belirlenmesine İlişkin Açıklama	Özel durum	STT	-				1704648
-2026-12-01 17:11		MERKEZİ KAYIT KURULUŞU A.Ş.	Merkezi Kayıt Kuruluşu A.Ş. Duyurusu	Hak Kullanım İşlemleri	Borsa/kurum	ODA	-				1704646
-2026-12-01 17:05	TAC,TCRYT	TACİRLER YATIRIM MENKUL DEĞERLER A.Ş.	İhraç Belgesi	Borçlanma Aracı İhraç Onayı	Diğer	ODA	-			2	1704643
-2026-12-01 17:05	TAC,TCRYT	TACİRLER YATIRIM MENKUL DEĞERLER A.Ş.	İhraç Tavanına İlişkin Bildirim	Borçlanma Aracı İhraç Belgesi ve Eki ile Başvuru Formu	Özel durum	STT	-			2	1704642
 ```
