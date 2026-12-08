@@ -1,0 +1,49 @@
+name: Treasury borrowing and eurobonds
+# FIXED INCOME > AUCR / EURO: scripts/hazine.py (hmb.gov.tr auction results and announcements, borrowing strategy,
+# FX/gold DİBS sales, debt stock, statistics Excel files) → data/hazine.json; scripts/eurobond.py (Türkiye eurobond
+# bid/ask list) → data/eurobond.json + data/eurobond_hist.json. Weekdays after the afternoon auction results and
+# after the eurobond list update. No Claude involvement. Manual: Actions › Treasury borrowing and eurobonds › Run workflow.
+on:
+  schedule:
+    - cron: '45 13,17 * * 1-5'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['scripts/hazine.py', 'scripts/eurobond.py', '.github/workflows/treasury.yml']
+permissions:
+  contents: write
+concurrency:
+  group: treasury
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet requests pdfplumber pandas xlrd openpyxl lxml
+      - name: Treasury borrowing (HMB)
+        run: python3 scripts/hazine.py || echo "hazine.py failed"
+      - name: Eurobond prices
+        run: python3 scripts/eurobond.py || echo "eurobond.py failed"
+      - name: Build page
+        run: python3 build.py
+      - name: Commit and push
+        run: |
+          git config user.name "treasury-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/hazine.json data/hazine_raw.json data/eurobond.json data/eurobond_hist.json index.html
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Treasury borrowing and eurobonds $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main || { git rebase --abort; exit 1; }
+            python3 build.py
+            git add index.html
+            git diff --cached --quiet || git commit -m "Rebuild index.html after treasury data"
+            git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
