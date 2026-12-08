@@ -1,8 +1,11 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: BIST 100 dışı · hacimle öne çıkanlar
-updated: 2026-12-08 10:16 Istanbul
+updated: 2026-12-08 10:31 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
+POLHO	POLISAN HOLDING	19.18	20.1754	49.8438	26.0184	71.4134	0.3609	-0.2868	0.6477	14.398	15.3162	19.3878	84.4415	85.1375	261.7122	29.835	35.2082	10.005	5.78	1	1.2873	-1.3554	1.5373	-24.1897	6.8401	1	13.2119	19.9677		1	1	-1	1	1	0	1	0	-1	0	1	1	1	-1	0.5714	0.1429	0.3571	yatay	41987859	6.1493
+QUAGR	QUA GRANITE HAYAL YAPI	1.71	4.2683	11.039	16.3265	55.7896	0.0181	-0.0272	0.0453	1.559	1.6118	2.9664	53.8095	68.8037	57.0405	26.1313	35.0025	22.976	0.29	1	0.7889	-45.7143	0.6831	-63.6943	7.6308	0	1.436	20.5804		1	1	-1	1	0	0	1	0	0	0	1	1	0	-1	0.4286	0.1429	0.2857	yatay	63161021	2.7325
+AKENR	AKENERJI	7.56	2.9973	18.3099	3.5616	59.3163	0.0161	-0.1372	0.1532	6.6625	7.0128	9.9044	67.4449	62.948	271.9666	24.0038	41.6658	13.1052	1.58	1	1.0787	-33.4678	0.6608	-51.32	6.5814	0	6.3323	60.9431		1	1	-1	1	1	0	1	0	0	0	1	1	0	1	0.5714	0.4286	0.5	yatay	37220148	2.6431
 ```
