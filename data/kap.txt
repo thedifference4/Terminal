@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-08 10:37 Istanbul
+updated: 2026-12-08 11:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-08	ZOREN	Finansman	TRSZORN42717 ISIN Kodlu Tahvilin 8. Kupon Dönemine İlişkin Faiz Ödemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708263
+2026-12-08	TAC	Finansman	TRFTCMDA2617 Tac Bono İtfa Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708231
+2026-12-08	OTOSR	Finansman	TRFOTSR62722 ISIN Kodlu Finansman Bonosunun Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1708230
 2026-12-08	AKM	Finansman	TRFAKYM32714 Isın Kodlu Bono İhracı hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708227
 2026-12-08	OZGYO	Geri alım	07.12.2026 Tarihli Pay Geri Alım İşlemleri - Revize	KAP	https://www.kap.org.tr/tr/Bildirim/1708224
 2026-12-08	ISATR	Finansman	Nitelikli Yatırımcılara Özel Sektör Tahvili Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1708223
@@ -12,7 +15,6 @@ date	code	type	summary	source	url
 2026-12-08	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1708171
 2026-12-08	YGGYO	Sermaye	Bağlı Ortaklık Sermaye Artırımına İştirak Edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1708159
 2026-12-08	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı.	KAP	https://www.kap.org.tr/tr/Bildirim/1708156
-2026-12-08	TAC	Finansman	TRFTCMD32715 ISIN Kodlu Bono İhracı Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1708145
 2026-12-08	EKTVK	Finansman	TRDEVKS22764 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708144
 2026-12-08	TEZOL	Geri alım	Şirket paylarının geri alımına ilişkin programın başlatılması hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708133
 2026-12-08	MEYSU	Geri alım	07.12.2026 Tarihli Pay Alım İşlemleri hk	KAP	https://www.kap.org.tr/tr/Bildirim/1708131
@@ -61,10 +63,8 @@ date	code	type	summary	source	url
 2026-12-07	OTOSR	Finansman	TRFOTSRA2611 ISIN Kodlu Finansman Bonosunun 4. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707914
 2026-12-07	EXIMB	Finansman	XS3381700502 ISIN Kodlu Tahvil Kupon Ödemesi Hk (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707903
 2026-12-07	ALNUS	Finansman	TR0SRMD01PJ2 ISIN Kodlu Nitelikli Yatırımcıya Yapılandırılmış Borçlanma Aracının Kupon ve Anapara Ödemesinin Yapılamaması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707901
-2026-12-07	ISATR	Finansman	Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı kupon oranı açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1707890
 2026-12-07	ANSGR	Özel durum	11.2026 Dönemi Brüt Prim Üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1707856
 2026-12-07	MEDTR	Yeni iş	Fethiye Devlet Hastanesi İhalesinin Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707855
-2026-12-07	EMVAR	Finansman	Tertip İhraç Belgeleri	KAP	https://www.kap.org.tr/tr/Bildirim/1707847
 2026-12-07	ISGYO	Sermaye	Kayıtlı Sermaye Tavanı Süresinin Uzatılmasına Yönelik SPK Başvurusu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707791
 2026-12-07	ISMEN	Halka arz	İş Yatırım Varant İhracı (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707771
 2026-12-07	ALBTN	Özel durum	Bağış ve Yardım Politikası Kabul Edilmesi (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707728
