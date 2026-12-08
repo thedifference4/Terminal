@@ -59,7 +59,6 @@ def update(p):
         need, deep = DEEP[os.path.basename(p)]
         ds = [dt.datetime.strptime(x, '%d-%m-%Y').date() for x in order if re.fullmatch(r'\d\d-\d\d-\d{4}', x)]
         if ds and min(ds) > today - dt.timedelta(days=need): lb = deep
-    if os.path.basename(p) == 'hz_fin.txt' and len(order) < 60: lb = 2900  # Treasury financing flows (FIXED INCOME > AUCR): backfill from 2019 once
     start = (today - dt.timedelta(days=lb)).strftime('%d-%m-%Y')
     items = fetch(codes, start, today.strftime('%d-%m-%Y'))
     changed = 0
