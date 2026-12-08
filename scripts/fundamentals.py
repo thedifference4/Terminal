@@ -244,9 +244,43 @@ def kap_overlay(rows, fin):
         for k, v in new.items():
             r[k] = v
         r['net_ttm'], r['sales_ttm'], r['equity'], r['q_net'] = net, sales, eq, f.get('q_net')
+        if f['grp'] == 'XI_29':  # cash flow (trailing 12 months, as filed)
+            cfo, capex, fcf, dv, fe, dep = (f.get(k) for k in ('cfo', 'capex', 'fcf', 'div_paid', 'fin_exp', 'dep'))
+            r['cfo_ttm'], r['capex_ttm'], r['fcf_ttm'], r['div_ttm'] = cfo, capex, fcf, dv
+            r['fcf_yield'] = div(fcf, mc, 100) if mc else None
+            r['cfo_yield'] = div(cfo, mc, 100) if mc else None
+            r['cfo_ni'] = div(cfo, net) if net and net > 0 else None
+            r['cash_conv'] = div(cfo, f.get('ebitda'), 100) if f.get('ebitda') and f['ebitda'] > 0 else None
+            r['capex_sales'] = div(-capex, sales, 100) if capex is not None and sales and sales > 0 else None
+            r['capex_dep'] = div(-capex, dep) if capex is not None and dep and dep > 0 else None
+            nd = (f.get('fin_debt') or 0) - (f.get('cash') or 0)
+            r['nd_ebitda'] = div(nd, f.get('ebitda')) if f.get('ebitda') and f['ebitda'] > 0 else None
+            r['int_cov'] = div(f.get('ebitda'), -fe) if fe is not None and fe < 0 and f.get('ebitda') else None
+            r['div_fcf'] = div(-dv, fcf, 100) if dv and fcf and fcf > 0 else None
         r['fsrc'], r['fper'] = 'K', f['period']
         n += 1
     print(f'KAP overlay: {n}/{len(rows)} BIST stocks from KAP filings')
+
+
+def cf_score(rows):
+    """Cash-flow score 0–100 (percentile in the pool): FCF yield 35%, CFO / net profit 20%, cash conversion (CFO / EBITDA) 15%,
+    net debt / EBITDA 15% (lower better, net cash best), interest cover 15%. US rows: FCF yield and FCF margin only."""
+    def clip(v, lo, hi):
+        return None if v is None else max(lo, min(hi, v))
+    for r in rows.values():
+        if r.get('fcf_yield') is None and r.get('p_fcf'):
+            r['fcf_yield'] = 100 / r['p_fcf'] if r['p_fcf'] else None
+    parts = [('fcf_yield', 1, .35, None), ('cfo_ni', 1, .20, (-1, 2.5)), ('cash_conv', 1, .15, (-50, 150)), ('nd_ebitda', -1, .15, (-3, 8)), ('int_cov', 1, .15, (0, 30)), ('fcf_m', 1, .0, None)]
+    have = [p for p in parts if sum(1 for r in rows.values() if r.get(p[0]) is not None) >= 10]
+    if not any(p[0] in ('cfo_ni', 'cash_conv') for p in have):  # US: FCF yield + FCF margin
+        have = [('fcf_yield', 1, .6, None), ('fcf_m', 1, .4, None)]
+    ranks = {k: pct_rank({s: clip(r.get(k), *rng) if rng else r.get(k) for s, r in rows.items()}, d, False) for k, d, w, rng in have}
+    for s, r in rows.items():
+        num = den = 0.0
+        for k, d, w, rng in have:
+            if s in ranks[k] and w:
+                num += ranks[k][s] * w; den += w
+        r['cf_score'] = round(num / den, 1) if den >= .5 else None
 
 
 def read_uni(name):
@@ -271,7 +305,8 @@ def fmt(v):
 
 COLS = ['symbol', 'name', 'sector', 'mcap', 'pe', 'pb', 'ev_ebitda', 'ps', 'dy', 'roe', 'roa', 'net_margin', 'op_margin', 'rev_g', 'eps_g', 'de', 'cr', 'fcf_m',
         'p_fcf', 'roic', 'gross_margin', 'piotroski', 'altman', 'peg', 'sec_pe', 'sec_pb', 'sec_ev', 'pe_rel', 'pb_rel',
-        's_val', 's_prof', 's_growth', 's_health', 'fscore', 'in100', 'fsrc', 'fper', 'fxpos', 'exp_share', 'net_ttm', 'sales_ttm', 'ebitda_ttm', 'equity', 'net_debt', 'q_net']
+        's_val', 's_prof', 's_growth', 's_health', 'fscore', 'in100', 'fsrc', 'fper', 'fxpos', 'exp_share', 'net_ttm', 'sales_ttm', 'ebitda_ttm', 'equity', 'net_debt', 'q_net',
+        'cfo_ttm', 'capex_ttm', 'fcf_ttm', 'div_ttm', 'fcf_yield', 'cfo_yield', 'cfo_ni', 'cash_conv', 'capex_sales', 'capex_dep', 'nd_ebitda', 'int_cov', 'div_fcf', 'cf_score']
 SCOLS = ['sector', 'n', 'n100', 'mcap', 'pe', 'pe_w', 'pb', 'ev_ebitda', 'roe', 'net_margin', 'rev_g', 'dy', 'de', 'fscore', 'cheap', 'rich']
 
 
@@ -328,6 +363,7 @@ def build(market, prefix, uni, in100, fname, label):
     if market == 'turkey':
         kap_overlay(rows, read_fin())
     score(rows)
+    cf_score(rows)
     secs = sector_stats(rows)
     now = dt.datetime.now(TZ)
     lines = ['## metadata', f'source: TradingView scanner ({market}); skorlar scripts/fundamentals.py', f'universe: {label}',

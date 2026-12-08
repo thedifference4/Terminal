@@ -92,7 +92,13 @@
           ['Net kâr (12 ay) · son çeyrek', BN(f.net_ttm) + ' · ' + BN(f.q_net), ud(f.net_ttm)],
           ['Satış · FAVÖK (12 ay)', BN(f.sales_ttm) + ' · ' + BN(f.ebitda_ttm)],
           ['Özkaynak · net borç', BN(f.equity) + ' · ' + BN(f.net_debt)],
-          ['Net YP pozisyonu / özkaynak · ihracat payı', PC(f.fxpos, 0) + ' · ' + (isN(f.exp_share) ? N(f.exp_share, 0) + '%' : '—'), isN(f.fxpos) && f.fxpos <= -50 ? 'dn' : '']] : []));
+          ['Net YP pozisyonu / özkaynak · ihracat payı', PC(f.fxpos, 0) + ' · ' + (isN(f.exp_share) ? N(f.exp_share, 0) + '%' : '—'), isN(f.fxpos) && f.fxpos <= -50 ? 'dn' : '']] : [])
+          .concat(isN(f.cfo_ttm) ? [
+            ['Faaliyet nakit akışı · yatırım harcaması', BN(f.cfo_ttm) + ' · ' + BN(f.capex_ttm), ud(f.cfo_ttm)],
+            ['Serbest nakit akışı · FCF verimi', BN(f.fcf_ttm) + ' · ' + PC(f.fcf_yield), ud(f.fcf_ttm)],
+            ['FNA / net kâr · FNA / FAVÖK', (isN(f.cfo_ni) ? N(f.cfo_ni, 2) + '×' : '—') + ' · ' + (isN(f.cash_conv) ? N(f.cash_conv, 0) + '%' : '—'), isN(f.cfo_ni) ? (f.cfo_ni >= 1 ? 'up' : f.cfo_ni < 0.5 ? 'dn' : '') : ''],
+            ['Net borç / FAVÖK · faiz karşılama', (isN(f.nd_ebitda) ? (f.nd_ebitda < 0 ? 'net nakit' : N(f.nd_ebitda, 1) + '×') : '—') + ' · ' + (isN(f.int_cov) ? N(f.int_cov, 1) + '×' : '—')],
+            ['Nakit akış skoru', isN(f.cf_score) ? N(f.cf_score, 0) + '/100' : '—', isN(f.cf_score) ? (f.cf_score >= 60 ? 'up' : f.cf_score <= 40 ? 'dn' : '') : '']] : []));
     } else R1 += '<p class="note">' + (o.mkt === 'us' ? 'Temel veri yalnız Nasdaq-100 hisseleri için hesaplanıyor.' : 'Bu hisse için temel veri yok.') + '</p>';
     R1 += '</div>';
     // fund ownership (BIST)
