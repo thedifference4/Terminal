@@ -191,13 +191,18 @@
     if (!s) { box.replaceChildren(); return; }
     kvGrid(box, [['SOFR', N(s.r, 2) + '%', 'vol ' + N(s.vol, 0) + ' bn · ' + dL(s.d)], ['SOFR − EFFR', e ? SN(Math.round((s.r - e.r) * 100), 0) + ' bp' : '—', 'repo above fed funds = collateral / reserve pressure', e ? -(s.r - e.r) : null],
       ['SOFR 99th pct − median', isN(s.p99) ? SN(Math.round((s.p99 - s.r) * 100), 0) + ' bp' : '—', 'tail of the repo distribution'], ['TGCR', t ? N(t.r, 2) + '%' : '—', 'tri-party GC'],
-      ['Fed ON RRP take-up', rrp ? 'USD ' + N(rrp[1], 1) + ' bn' : '—', rrp ? dL(rrp[0]) : ''], ['Fed target range', e && isN(e.lo) ? N(e.lo, 2) + '–' + N(e.hi, 2) + '%' : '—', e ? 'EFFR ' + SN(Math.round((e.r - (e.lo + e.hi) / 2) * 100), 0) + ' bp vs midpoint' : '']]);
+      ['Fed ON RRP take-up', rrp ? 'USD ' + N(rrp[1], 1) + ' bn' : '—', rrp ? dL(rrp[0]) : ''], ['Fed target range', e && isN(e.lo) ? N(e.lo, 2) + '–' + N(e.hi, 2) + '%' : '—', e ? 'EFFR ' + SN(Math.round((e.r - (e.lo + e.hi) / 2) * 100), 0) + ' bp vs midpoint' : ''],
+      ...(() => { const g = US().tga || []; if (!g.length) return []; const l = g[g.length - 1], p = g.filter((x) => x[0] <= new Date(D(l[0]) - 28 * 864e5).toISOString().slice(0, 10)).pop(); return [['Treasury General Account', 'USD ' + N(l[1], 0) + ' bn', dL(l[0]) + (p ? ' · 4w ' + SN(Math.round(l[1] - p[1]), 0) + ' bn' : '') + ' · rise drains reserves']]; })()]);
   });
   dash.draw('us-fund-ch', (host) => {
     const R = US().rates || {}; if (!R.SOFR) { host.innerHTML = '<div class="tt-empty">No data yet.</div>'; return; }
     const S = [['SOFR', '#ffa028', 2], ['TGCR', '#3cc8f0', 1.2], ['EFFR', '#2ee66b', 1.6]].map(([k, c, w]) => ({ name: k, color: c, width: w, values: (R[k] || []).map((x) => ({ x: D(x.d), y: x.r })) }));
     const E = R.EFFR || []; S.push({ name: 'Fed range', color: '#8a8a8a', width: 1, dash: true, step: true, values: E.filter((x) => isN(x.hi)).map((x) => ({ x: D(x.d), y: x.hi })) }); S.push({ name: '', color: '#8a8a8a', width: 1, dash: true, step: true, values: E.filter((x) => isN(x.lo)).map((x) => ({ x: D(x.d), y: x.lo })) });
     TT.chart(host, S, { height: 210, yFmt: (v) => N(v, 2) + '%', tipFmt: (v) => N(v, 2) + '%' });
+  });
+  dash.draw('us-tga', (host) => {
+    const g = US().tga || []; if (!g.length) { host.replaceChildren(); return; }
+    TT.chart(host, [{ name: 'Treasury General Account, USD bn', color: '#ffa028', width: 1.6, values: g.map(([d, v]) => ({ x: D(d), y: v })) }], { height: 160, yFmt: (v) => N(v, 0), tipFmt: (v) => 'USD ' + N(v, 0) + ' bn' });
   });
   dash.draw('us-rrp', (host) => {
     const r = (US().ops || {}).rrp || []; if (!r.length) { host.replaceChildren(); return; }
