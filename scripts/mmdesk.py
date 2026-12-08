@@ -246,17 +246,26 @@ def tga():
         rows = r.json().get('data', [])
     except ValueError:
         return None
-    out = {}
-    if rows:
-        log('tga sample', rows[0])
+    close, opening = {}, {}
     for x in rows:
         t = (x.get('account_type') or '').lower()
-        if 'closing balance' in t and ('general account' in t or 'tga' in t):
-            v = x.get('close_today_bal') or x.get('open_today_bal')
+        if 'general account' not in t and 'tga' not in t:
+            continue
+
+        def num(v):
             try:
-                out[x['record_date']] = round(float(v) / 1e3, 1)  # millions → billions
+                return round(float(v) / 1e3, 1)  # millions → billions
             except (TypeError, ValueError):
-                pass
+                return None
+        if 'closing balance' in t and num(x.get('close_today_bal')) is not None:
+            close[x['record_date']] = num(x.get('close_today_bal'))
+        elif 'opening balance' in t and num(x.get('open_today_bal')) is not None:
+            opening[x['record_date']] = num(x.get('open_today_bal'))
+    # since 2021 the statement reports only the opening balance: the opening of day D is the close of the previous business day
+    out = dict(close)
+    ds = sorted(opening)
+    for a, b in zip(ds, ds[1:]):
+        out.setdefault(a, opening[b])
     return sorted(out.items())
 
 
