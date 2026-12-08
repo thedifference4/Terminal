@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-08 11:05 Istanbul
+updated: 2026-12-08 12:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-08	TMKS	Finansman	TMKŞ Tarfin Birinci Varlık Finansmanı Fonu (TRPTMKTE2647) İtfa'nın Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1708367
+2026-12-08	NRBNK	Finansman	TRSNURL62738 ISIN Kodlu Tahvilin 1. Kupon Ödemesinin Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1708360
+2026-12-08	HUZFA	Özel durum	İzmit Şube Adres Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708357
+2026-12-08	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1708356
+2026-12-08	TURGG	Sermaye	Bedelli Sermaye Artırımından Elde Edilen Fonun Kullanımının Tamamlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708308
+2026-12-08	FIN	Finansman	Bankamızca sürdürülebilirlik bağlantılı sendikasyon kredisi temin edilmesi hk	KAP	https://www.kap.org.tr/tr/Bildirim/1708291
 2026-12-08	ZOREN	Finansman	TRSZORN42717 ISIN Kodlu Tahvilin 8. Kupon Dönemine İlişkin Faiz Ödemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708263
 2026-12-08	TAC	Finansman	TRFTCMDA2617 Tac Bono İtfa Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708231
 2026-12-08	OTOSR	Finansman	TRFOTSR62722 ISIN Kodlu Finansman Bonosunun Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1708230
@@ -60,9 +66,6 @@ date	code	type	summary	source	url
 2026-12-07	HFP	Ortak işlemi	Özel Durum Açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1708005
 2026-12-07	YKR	Yönetim	Olağanüstü Genel Kurul Daveti	KAP	https://www.kap.org.tr/tr/Bildirim/1707983
 2026-12-07	HDFFL	Finansman	TRFHDAK32718 ISIN Kodlu Tahvilin 3. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707966
-2026-12-07	OTOSR	Finansman	TRFOTSRA2611 ISIN Kodlu Finansman Bonosunun 4. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707914
-2026-12-07	EXIMB	Finansman	XS3381700502 ISIN Kodlu Tahvil Kupon Ödemesi Hk (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707903
-2026-12-07	ALNUS	Finansman	TR0SRMD01PJ2 ISIN Kodlu Nitelikli Yatırımcıya Yapılandırılmış Borçlanma Aracının Kupon ve Anapara Ödemesinin Yapılamaması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707901
 2026-12-07	ANSGR	Özel durum	11.2026 Dönemi Brüt Prim Üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1707856
 2026-12-07	MEDTR	Yeni iş	Fethiye Devlet Hastanesi İhalesinin Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707855
 2026-12-07	ISGYO	Sermaye	Kayıtlı Sermaye Tavanı Süresinin Uzatılmasına Yönelik SPK Başvurusu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707791
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-03	PA1	Ortak işlemi	Pay Alım Satım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1706190
 2026-12-03	HKTM	Temettü	1.01.2025-31.12.2025 hesap dönemi Olağan Genel Kurulu toplantısında onaylanan Kar Payı Dağıtım Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1706185
 2026-12-03	HPY	Ortak işlemi	03.12.2026 Tarihli Özel durum açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1706166
-2026-12-03	LINK	Temettü	Kar Dağıtılmamasına İlişkin Önerinin Genel Kurulda Onaylanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706149
-2026-12-03	SAHAR	Finansal	TMKŞ Fair Finansman İkinci Varlık Finansmanı Fonu İhraç Kredi Derecelendirme Not Güncellemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706131
-2026-12-03	HUNER	Özel durum	Yurt Dışı Güneş Enerjisi ve Batarya Projelerimizin Finansmanına İlişkin Gelişmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1706126
 ```
