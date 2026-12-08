@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-08 16:40 Istanbul
+updated: 2026-12-08 17:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-08	TMKS	Finansman	TMKŞ Fibabanka Altıncı Varlık Finansmanı Fonu (TRPTMFBA2630) İtfa Bildirimi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708741
+2026-12-08	VSNMD	Satış	Çelemli Fabrikası Mikronize Kireç Öğütme Hattının Devreye Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1708732
+2026-12-08	TKNSA	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisinin Atanması	KAP	https://www.kap.org.tr/tr/Bildirim/1708731
+2026-12-08	AKBNK	Finansman	US00971YAP51 ISIN Kodlu Sermaye Benzeri (Basel III uyumlu) (T2) Tahvilin Kupon Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708730
+2026-12-08	SMRVA	Finansman	TRFSUVYA2610 ISIN Kodlu Bono 4.Kupon Ödemesi ve İtfası (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708716
+2026-12-08	OTOSR	Finansman	TRSOTSRA2715 ISIN Kodlu Tahvilin 4.Kupon Oranının Belirlenmesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708710
+2026-12-08	ALNUS	Finansman	TR0SRMD01PJ2 ISIN Kodlu Nitelikli Yatırımcıya Yapılandırılmış Borçlanma Aracının Kupon ve Anapara Ödemesinin Yapılamaması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708709
 2026-12-08	TATEN	Özel durum	TEİAŞ RES Katkı Payı Davası (Bakır Enerji)	KAP	https://www.kap.org.tr/tr/Bildirim/1708700
 2026-12-08	GGBVK	Finansman	TRDGLVKA2613 ISIN kodlu kira sertifikasının itfası	KAP	https://www.kap.org.tr/tr/Bildirim/1708696
 2026-12-08	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1708692
@@ -16,7 +23,6 @@ date	code	type	summary	source	url
 2026-12-08	KGYO	Finansman	Finansman Bonosu Erken İtfa	KAP	https://www.kap.org.tr/tr/Bildirim/1708650
 2026-12-08	PBT	Özel durum	Varlık Finansman Fonları İç tüzük değişiklikleri hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708648
 2026-12-08	KGYO	Geri alım	Finansman Bonosu Geri Alımı Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1708647
-2026-12-08	OTOSR	Finansman	TRFOTSRA2611 ISIN Kodlu Finansman Bonosunun İtfası (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708646
 2026-12-08	DOGVY	Özel durum	QNB Bank A.Ş. Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1708642
 2026-12-08	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1708620
 2026-12-08	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1708604
@@ -24,13 +30,9 @@ date	code	type	summary	source	url
 2026-12-08	TURSG	Özel durum	2026 Kasım Sonu Brüt Prim Üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708598
 2026-12-08	QNBVK	Finansman	Tertip İhraç Belgesi (QNB Finansal Kiralama A.Ş., 750 mn TL) (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708520
 2026-12-08	PNSUT	Finansman	TRFPNSTA2630 ISIN Kodlu Finansman Bonosunun İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1708518
-2026-12-08	TMKS	Finansman	TMKŞ Tarfin Birinci Varlık Finansmanı Fonu (TRPTMKTE2647) İtfa'nın Tamamlanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708517
 2026-12-08	SSAAT	Birleşme	Tektaş Saatçilik Paylarının Olası Satın Alımına İlişkin Ön Görüşmelerdeki Gelişmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1708516
-2026-12-08	VAKVK	Finansman	TRDVVRK32736 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1708515
 2026-12-08	CITAS	Yönetim	Bilgi Güvenliği Sorumlusu Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1708514
 2026-12-08	REEDR	Yatırım	Ar-Ge ve Yapay Zekâ Yatırımları Kapsamında Operasyonel Verimlilik ve Ekonomik Katkı	KAP	https://www.kap.org.tr/tr/Bildirim/1708513
-2026-12-08	SMRVA	Finansman	TRSSUVYA2813 ISIN Nolu Borçlanma Aracı İhracının Gerçekleşmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1708508
-2026-12-08	FBB	Finansman	İlave Ana Sermayeye Dahil Edilecek Borçlanma Aracına İlişkin 32. Kupon Faiz Oranı Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708503
 2026-12-08	PSDTC	Sermaye	Bedelsiz Pay Alma Hakkı Kullanım Başlangıç Tarihi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708501
 2026-12-08	METEN	Ortak işlemi	Sermaye Piyasası Kurulu'nun Seri:II, No 15.1 Sayılı Özel Durumlar Tebliği'nin 12-(4). Maddesi Gereğince Yapılan Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1708470
 2026-12-08	TAVHL	Yatırım	Yatırımcı Bülteni (Kasım 2026)	KAP	https://www.kap.org.tr/tr/Bildirim/1708408
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-03	SMRTG	Özel durum	Yönetici Sorumluluk Sigortası Yenileme	KAP	https://www.kap.org.tr/tr/Bildirim/1706403
 2026-12-03	ULUFA	Özel durum	Sat-Geri Kirala Yöntemi İle Gayrimenkul Satılması	KAP	https://www.kap.org.tr/tr/Bildirim/1706401
 2026-12-03	VKING	Sermaye	Tahsisli Sermaye Artırımına İlişkin SPK Başvurusu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706369
-2026-12-03	ALFAS	Satış	AKİ Güç ve Enerji Sistemleri A.Ş. Paylarının Devredilmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706368
-2026-12-03	GEREL	Yeni iş	Sipariş Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1706307
 ```
