@@ -11,7 +11,7 @@ Sources, all public on hmb.gov.tr (WordPress REST under /portal/v2/, files on ms
   * the statistics page's Excel files: official domestic rollover ratios, monthly domestic and external repayment
     projections, the eurobond list, FX-denominated DİBS, gold bonds, currency composition, cost and maturity of
     borrowing.
-Writes data/hazine.json (what the page reads) and data/hazine_raw.json (sheet dumps and PDF text, used to keep the
+Writes data/hazine.txt (JSON, what the page reads) and data/hazine_raw.json (sheet dumps and PDF text, used to keep the
 parsers honest; not built into the page). Runs on GitHub Actions only.
 """
 import datetime as dt, html, io, json, math, re, sys, time
@@ -20,7 +20,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT, RAW = ROOT / 'data' / 'hazine.json', ROOT / 'data' / 'hazine_raw.json'
+OUT, RAW = ROOT / 'data' / 'hazine.txt', ROOT / 'data' / 'hazine_raw.json'
 API = 'https://www.hmb.gov.tr/portal/v2/'
 H = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36', 'Accept-Language': 'tr-TR,tr;q=0.9,en;q=0.8'}
 NOW = (dt.datetime.utcnow() + dt.timedelta(hours=3)).strftime('%Y-%m-%d %H:%M')
@@ -162,6 +162,17 @@ def parse_notice(t, url):
 
 
 # ---------- quarterly borrowing strategy ----------
+# The PDF's tables are letter-spaced and come out column by column, so every line is read with its spaces removed:
+# the financing table gives a label + first-month value per line and then the other months' columns as bare numbers;
+# the issuance calendar gives the auction dates, value dates and maturities as separate columns per month.
+FINLAB = {'Ödemeler': 'payments', 'İçBorçServisi': 'dom_service', 'DışBorçServisi': 'ext_service', 'Anapara': 'principal', 'Faiz': 'interest', 'Finansman': 'financing',
+          'BorçlanmaDışıKaynaklar': 'non_debt', 'Borçlanma': 'borrowing', 'DışBorçlanma': 'ext_borrowing', 'İçBorçlanma': 'dom_borrowing',
+          'PiyasadanİhaleYoluylaİçBorçlanma': 'auctions', 'DoğrudanSatışlar': 'direct_sales', 'KamuyaSatışlar': 'public_sales'}
+INSTR = [(r'LREFK', 'TLREFK-indexed lease certificate'), (r"LREF'e|LREFe", 'TLREF-indexed bond'), (r'ÜFE', 'CPI-linked bond'), (r'ltınaDayalı', 'Gold-backed lease certificate'),
+         (r'ltınTahv', 'Gold bond'), (r'ABDDolar.*Kira', 'USD lease certificate'), (r'ABDDolar', 'USD bond'), (r'(Avro|Euro).*Kira', 'EUR lease certificate'), (r'Avro|Euro', 'EUR bond'),
+         (r'Bonos', 'Treasury bill'), (r'Kuponsuz', 'Zero-coupon bond'), (r'Değişken', 'Floating-rate bond'), (r'abitKuponlu', 'Fixed-coupon bond'), (r'Kira', 'TL lease certificate')]
+
+
 def parse_strategy(t, title):
     mon = [(TRM[a.lower()], int(y)) for a, y in re.findall(r'(Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık)\s+(20\d\d)', title, re.I)]
     months = []
@@ -169,35 +180,69 @@ def parse_strategy(t, title):
         m0, y0 = mon[0]
         months = [f'{y0 + (m0 - 1 + i) // 12}-{(m0 - 1 + i) % 12 + 1:02d}' for i in range(3)]
     lines = [l.strip() for l in t.split('\n') if l.strip()]
-    red, fin, cal = [], [], []
+    col = lambda l: re.sub(r'\s+', '', l)
     num = r'(-?[\d.]+(?:,\d+)?|-)'
+    red = []
     for l in lines:
         m = re.fullmatch(r'(\d{1,2}\.\d{1,2}\.\d{4})\s+' + num + r'\s+' + num + r'\s+' + num, l)
-        if m and not re.search(r'\d\.\d\d\.\d{4}', ' '.join(m.groups()[1:])):
-            red.append([iso(m[1]), trnum(m[2]), trnum(m[3]), trnum(m[4])])
-            continue
-        m = re.fullmatch(r'(\d{1,2}\.\d{1,2}\.\d{4})(?:\s*[-–]\s*\d{1,2}\.\d{1,2}\.\d{4})?\s+(\d{1,2}\.\d{1,2}\.\d{4})\s+(\d{1,2}\.\d{1,2}\.\d{4})\s+(.+)', l)
         if m:
-            rest = m[4]
-            tn = re.search(r'(\d+)\s*(Yıl|Ay|Gün)\s*(?:/\s*(\d+)\s*Gün)?', rest)
-            meth = 'Direct sale' if re.search(r'Doğrudan', rest, re.I) else 'Auction' if re.search(r'İhale', rest) else ''
-            kind = 'New' if re.search(r'İlk', rest) else 'Re-opening' if re.search(r'Yeniden', rest, re.I) else ''
-            cal.append({'date': iso(m[1]), 'value': iso(m[2]), 'mat': iso(m[3]), 'desc': rest[:tn.start()].strip() if tn else rest, 'tenor': tn.group(0) if tn else '', 'method': meth, 'kind': kind, 'raw': rest})
-            continue
-        m = re.fullmatch(r'([^\d|]{3,80}?)\s+' + num + r'\s+' + num + r'\s+' + num + r'(?:\s+' + num + r')?', l)
-        if m and re.search(r'[A-Za-zÇĞİÖŞÜçğıöşü]{3}', m[1]):
-            fin.append([m[1].strip(' .:'), [trnum(x) for x in m.groups()[1:] if x is not None]])
-    return {'months': months, 'redemptions': red, 'fin': fin, 'calendar': cal}
-
-
-# ---------- FX / gold sales (post text) ----------
-def parse_fx_sale(t):
-    isins = sorted(set(re.findall(r'TR[A-Z0-9]{10}', t)))
-    dates = [iso(d) for d in re.findall(r'\d{1,2}\.\d{1,2}\.\d{4}', t)]
-    amts = [(trnum(a), c) for a, c in re.findall(r'([\d.]{5,}(?:,\d+)?)\s*(ABD Doları|ABD doları|Avro|Euro|EUR|USD|kg|kilogram|gram|TL)', t)]
-    ccy = 'USD' if re.search(r'ABD Dolar|USD', t) else 'EUR' if re.search(r'Avro|Euro|EUR', t) else 'XAU' if re.search(r'[Aa]ltın', t) else None
-    rates = [trnum(x) for x in re.findall(r'%\s*([\d,]+)', t)]
-    return {'isins': isins, 'dates': [d for d in dates if d], 'amounts': amts, 'ccy': ccy, 'rates': rates}
+            red.append([iso(m[1]), trnum(m[2]), trnum(m[3]), trnum(m[4])])
+    # headline: service vs borrowing per month, from the sentences
+    head = [[TRM.get(a.lower()), trnum(x), trnum(y)] for a, x, y in re.findall(r'(\w+) ayında toplam ([\d.,]+) milyar TL.{0,3}lik iç borç servisine karşılık toplam ([\d.,]+) milyar TL.{0,3}lik iç\s*borçlanma', t)]
+    # financing table
+    i0, i1 = t.find('B. FİNANSMAN'), t.find('C. İÇ BORÇ')
+    fin = {}
+    if i0 >= 0:
+        labs, first, rest = [], [], []
+        for l in t[i0:i1 if i1 > 0 else None].split('\n'):
+            c = col(l)
+            m = re.fullmatch(r"([A-Za-zÇĞİÖŞÜçğıöşü'/]+?)(-?[\d.]+,\d)", c)
+            if m and m[1] in FINLAB:
+                labs.append(m[1]); first.append(trnum(m[2])); continue
+            if re.fullmatch(r'-?[\d.]*\d,\d', c):
+                rest.append(trnum(c))
+        n = len(labs)
+        if n and len(rest) >= 2 * n:
+            grp = ''
+            for i, lab in enumerate(labs):
+                k = FINLAB[lab]
+                if k in ('dom_service', 'ext_service'):
+                    grp = 'dom_' if k == 'dom_service' else 'ext_'
+                elif k in ('principal', 'interest'):
+                    k = grp + k
+                fin[k] = [first[i], rest[i], rest[n + i]]
+    # issuance calendar
+    cal = []
+    i2 = t.find('C. İÇ BORÇ İHRAÇ')
+    if i2 >= 0:
+        g, cur, inst, meth = {'a': [], 'v': [], 'm': []}, None, [], []
+        for l in t[i2:].split('\n'):
+            c = col(l)
+            if 'alörTarih' in c:
+                cur = 'v'; g['v'].append([]); continue
+            if 'aleTarih' in c:
+                cur = 'a'; g['a'].append([]); continue
+            if 'tfaTarih' in c:
+                cur = 'm'; g['m'].append([]); continue
+            if re.fullmatch(r'\d{1,2}\.\d{1,2}\.\d{4}', c):
+                if cur:
+                    g[cur][-1].append(iso(c))
+                continue
+            cur = None if re.search(r'[A-Za-zÇĞİÖŞÜçğıöşü]{4}', c) and not re.search(r'Tarih', c) else cur
+            if re.search(r'Tahv|Bonos|Sertifik', c) and 'ödemeli' not in c and 'Senet' not in c:
+                inst.append(next((n for p, n in INSTR if re.search(p, c)), c))
+            elif re.search(r'Doğrudan', c):
+                meth.append(('Direct sale', ''))
+            elif re.search(r'ale/(İlk|Yeniden)|^/(İlk|Yeniden)', c):
+                meth.append(('Auction', 'New' if 'İlk' in c else 'Re-opening'))
+        A, V, M = sum(g['a'], []), sum(g['v'], []), sum(g['m'], [])
+        for i, a in enumerate(A):
+            v = V[i] if i < len(V) else None
+            mt = M[i] if i < len(M) else None
+            days = (dt.date.fromisoformat(mt) - dt.date.fromisoformat(v)).days if v and mt else None
+            cal.append({'date': a, 'value': v, 'mat': mt, 'days': days, 'desc': inst[i] if len(inst) == len(A) else '', 'method': meth[i][0] if len(meth) == len(A) else '', 'kind': meth[i][1] if len(meth) == len(A) else ''})
+        log('calendar cols', len(A), len(V), len(M), len(inst), len(meth))
+    return {'months': months, 'head': head, 'redemptions': red, 'fin': fin, 'calendar': cal}
 
 
 # ---------- statistics Excel files ----------
@@ -266,6 +311,195 @@ def sheets(url):
         out[str(name)] = rows[:15] + rows[15:][-700:] if len(rows) > 715 else rows
     return out
 
+# ---------- structured blocks from the statistics files ----------
+MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
+
+
+def mname(x):
+    m = re.match(r'\s*(' + '|'.join(MONTHS) + r')\b', str(x or ''))
+    return MONTHS.index(m[1]) + 1 if m else None
+
+
+def isnum(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def yr(x):
+    if isinstance(x, str):  # '2024 (2)' style year cells with a footnote marker
+        m = re.match(r'\s*((?:19|20)\d\d)\b', x)
+        return int(m[1]) if m else None
+    return int(x) if isnum(x) and 1990 < x < 2100 else None
+
+
+def years(sh, lo=2000):
+    return sorted((n for n in sh if re.fullmatch(r'20\d\d', n) and int(n) >= lo), key=int)
+
+
+def p_rollover(sh):
+    rows = next(iter(sh.values()), [])
+    ann, mon, y, note = [], [], None, None
+    for r in rows:
+        r = (list(r) + [None] * 8)[:8]
+        if yr(r[1]) and isnum(r[2]):
+            ann.append([yr(r[1])] + r[2:7]); continue
+        if yr(r[0]):
+            y = yr(r[0])
+        m = mname(r[1])
+        if y and m and isnum(r[2]) and '-' not in str(r[1]):
+            mon.append([f'{y}-{m:02d}'] + r[2:7] + ['*' in str(r[1])])
+        if isinstance(r[1], str) and 'TL cinsi iç borç çevirme' in r[1]:
+            note = r[1]
+    return {'annual': ann, 'monthly': mon, 'tl_note': note, 'units': 'TRY bn'}
+
+
+def p_nakit(sh):
+    out = {}
+    for name in years(sh, 2015):
+        rows, sec = sh[name], None
+        hdr = next((r for r in rows if sum(1 for c in r if mname(c)) >= 3), None)
+        if not hdr:
+            continue
+        cols = {i: mname(c) for i, c in enumerate(hdr) if mname(c)}
+        for r in rows:
+            lab, key = str(r[1] if len(r) > 1 else '' or '').strip(), None
+            if re.match(r'1\.\s*GELİRLER', lab): key = 'rev'
+            elif re.match(r'2\.\s*GİDERLER', lab): key = 'exp'
+            elif lab.startswith('FAİZ ÖDEMELERİ'): key = 'int'
+            elif re.match(r'3\.\s*FAİZ DIŞI DENGE', lab): key = 'prim'
+            elif re.match(r'5\.\s*NAKİT DENGESİ', lab): key = 'cash'
+            elif lab.startswith('DIŞ BORÇLANMA'): sec, key = 'x', 'xnet'
+            elif lab.startswith('İÇ BORÇLANMA'): sec, key = 'd', 'dnet'
+            elif lab == 'Kullanım' and sec: key = sec + 'use'
+            elif lab == 'Ödeme' and sec: key = sec + 'pay'
+            elif re.match(r'\d+\.', lab): sec = None
+            if not key:
+                continue
+            for i, m in cols.items():
+                v = r[i] if i < len(r) else None
+                if isnum(v):
+                    out.setdefault(f'{name}-{m:02d}', {})[key] = round(v, 1)
+    return [[k, out[k]] for k in sorted(out)]
+
+
+def p_proj(sh):
+    ys = years(sh)
+    if not ys:
+        return None
+    rows = sh[ys[-1]]
+    h = next((i for i, r in enumerate(rows) if sum(1 for c in r if mname(c)) >= 12), None)
+    if h is None:
+        return None
+    yrow, cur, cols = rows[h - 1], None, {}
+    for i, c in enumerate(rows[h]):
+        if yr(yrow[i] if i < len(yrow) else None):
+            cur = yr(yrow[i])
+        if mname(c) and cur and i >= 4:
+            cols[i] = f'{cur}-{mname(c):02d}'
+    blk, last, made = None, {}, {}
+    for r in rows[h + 1:]:
+        if isinstance(r[1], str) and r[1].strip() in ('ANAPARA', 'FAİZ'):
+            blk = 'principal' if r[1].strip() == 'ANAPARA' else 'interest'
+        if blk and mname(r[3] if len(r) > 3 else None) and any(isnum(r[i]) for i in cols if i < len(r)):
+            last[blk] = r; made[blk] = mname(r[3])
+    if not last:
+        return None
+    keys = [cols[i] for i in sorted(cols)]
+    get = lambda r: [round(r[i], 1) if i < len(r) and isnum(r[i]) else None for i in sorted(cols)]
+    return {'made': f'{ys[-1]}-{made.get("principal", 1):02d}', 'months': keys, 'principal': get(last.get('principal', [])), 'interest': get(last.get('interest', []))}
+
+
+def p_ebonds(sh):
+    rows = next(iter(sh.values()), [])
+    agg = {}
+    for r in rows:
+        r = (list(r) + [None] * 10)[:10]
+        isin = str(r[9] or '').strip()
+        if not re.fullmatch(r'[A-Z]{2}[A-Z0-9]{9}\d', isin) or not isnum(r[5]):
+            continue
+        a = agg.setdefault(isin, {'isin': isin, 'first': r[1], 'mat': r[2], 'ccy': r[4], 'amt': 0, 'usd': 0, 'cpn': r[7], 'taps': 0})
+        a['amt'] += r[5]; a['usd'] += r[6] if isnum(r[6]) else 0; a['taps'] += 1
+        a['first'] = min(a['first'] or r[1], r[1] or a['first'])
+    return sorted(agg.values(), key=lambda a: a['mat'] or '')
+
+
+def p_issues(sh, kind):
+    out = []
+    for name in years(sh, 2022):
+        for r in sh[name]:
+            r = (list(r) + [None] * 10)[:10]
+            if not re.fullmatch(r'TR[A-Z0-9]{10}', str(r[0] or '').strip()):
+                continue
+            out.append({'isin': r[0], 'kind': kind, 'type': r[1], 'date': r[2], 'value': r[3], 'mat': r[4], 'days': r[5], 'rate': r[7], 'amt': r[8]})
+    return sorted(out, key=lambda x: str(x['date']))
+
+
+def p_ccy(sh):
+    out = []
+    for name in years(sh, 2018):
+        rows = sh[name]
+        g = next((i for i, r in enumerate(rows) if any(str(c or '').strip() == 'TL STOK' for c in r)), None)
+        if g is None:
+            continue
+        grp, sub, idx, cur = rows[g], rows[g + 1], {}, None
+        for i, c in enumerate(sub):
+            if i < len(grp) and grp[i]:
+                cur = str(grp[i]).strip()
+            if str(c or '').strip() == 'TOPLAM' and cur:
+                idx.setdefault(cur, i)
+        for r in rows[g + 2:]:
+            if str(r[1] or '').startswith('('):
+                break
+            m = mname(r[1])
+            if m and any(isnum(r[i]) for i in idx.values() if i < len(r)):
+                out.append([f'{name}-{m:02d}'] + [round(r[idx[k]] / 1e3, 1) if k in idx and isnum(r[idx[k]]) else None for k in ('İÇ BORÇ STOKU', 'DIŞ BORÇ STOKU', 'TL STOK', 'DÖVİZ STOK', 'TOPLAM STOK')])
+    return {'cols': ['domestic', 'external', 'TL', 'FX', 'total'], 'units': 'TRY bn', 'rows': out}
+
+
+def p_costmat(sh):
+    rows = next(iter(sh.values()), [])
+    out, y = [], None
+    for r in rows:
+        r = (list(r) + [None] * 9)[:9]
+        if yr(r[1]):
+            y = yr(r[1])
+        m = mname(r[2])
+        if y and m:
+            out.append([f'{y}-{m:02d}'] + [x if isnum(x) else None for x in r[3:9]])
+    return out
+
+
+def structure(xl):
+    S = {k: v.get('sheets', {}) for k, v in xl.items()}
+    out = {}
+    for k, src, f in (('rollover', 'rollover', p_rollover), ('cash', 'nakit', p_nakit), ('ccy', 'ccy', p_ccy), ('ebonds', 'ebond_list', p_ebonds)):
+        try:
+            if S.get(src):
+                out[k] = f(S[src])
+        except Exception as e:  # noqa: BLE001
+            log('structure', k, e)
+    for k, src in (('dproj', 'dproj_m'), ('xproj', 'xproj_m')):
+        try:
+            if S.get(src):
+                out[k] = p_proj(S[src])
+        except Exception as e:  # noqa: BLE001
+            log('structure', k, e)
+    iss = []
+    for src, kind in (('fx_dibs', 'FX bond'), ('fx_kira', 'FX lease certificate'), ('gold', 'Gold bond'), ('gold_kira', 'Gold lease certificate')):
+        try:
+            if S.get(src):
+                iss += p_issues(S[src], kind)
+        except Exception as e:  # noqa: BLE001
+            log('structure', src, e)
+    out['fx_issues'] = sorted(iss, key=lambda x: str(x['date']))
+    for k in ('cost', 'avgmat'):
+        try:
+            if S.get(k):
+                out[k] = p_costmat(S[k])[-60:]
+        except Exception as e:  # noqa: BLE001
+            log('structure', k, e)
+    return out
+
+
 
 def main():
     old = {}
@@ -274,7 +508,7 @@ def main():
     except Exception:  # noqa: BLE001
         pass
     raw = {'asof': NOW}
-    out = {'asof': NOW, 'source': 'Ministry of Treasury and Finance (hmb.gov.tr): auction press releases, borrowing strategy, statistics', 'auctions': old.get('auctions', []), 'notices': [], 'strategy': old.get('strategy'), 'fxsales': old.get('fxsales', []), 'stock': old.get('stock', [])}
+    out = {'asof': NOW, 'source': 'Ministry of Treasury and Finance (hmb.gov.tr): auction press releases, borrowing strategy, statistics', 'auctions': old.get('auctions', []), 'notices': [], 'strategy': old.get('strategy'), 'stats': old.get('stats', {})}
     done = {a.get('src') for a in out['auctions']}
     since = (dt.date.today() - dt.timedelta(days=550)).isoformat() + 'T00:00:00'
     ps = posts('ihale', pages=4, after=since)
@@ -314,37 +548,6 @@ def main():
             s.update({'title': title, 'date': p.get('date', '')[:10], 'src': u})
             out['strategy'] = s
             log('strategy', title, len(s['redemptions']), len(s['fin']), len(s['calendar']))
-    # FX / gold sales results
-    fx = []
-    for q in ('Döviz Cinsi', 'ABD Doları Cinsi', 'Avro Cinsi', 'Altın Tahvili', 'Altına Dayalı'):
-        fx += posts(q, pages=1, after=since)
-    seen = set()
-    sales = []
-    for p in sorted(fx, key=lambda x: x.get('date', ''), reverse=True):
-        if p['id'] in seen:
-            continue
-        seen.add(p['id'])
-        title = text(p['title']['rendered'])
-        if not re.search(r'Sonu[cç]', title):
-            continue
-        t = text(p['content']['rendered'])
-        d = parse_fx_sale(t)
-        d.update({'date': p.get('date', '')[:10], 'title': title, 'text': t[:1500]})
-        sales.append(d)
-    if sales:
-        out['fxsales'] = sales[:40]
-    # debt stock press release
-    stock = []
-    for p in posts('Merkezi Yönetim Borç Stoku', pages=1):
-        title = text(p['title']['rendered'])
-        m = re.match(r'(\d{1,2})\s+(\w+)\s+(20\d\d)\s+Tarihi İtibarıyla Merkezi Yönetim Borç Stoku', title)
-        if not m or m[2].lower() not in TRM:
-            continue
-        t = text(p['content']['rendered'])
-        nums = [trnum(x) for x in re.findall(r'([\d.]+,\d+)\s*milyar', t)]
-        stock.append({'date': f'{m[3]}-{TRM[m[2].lower()]:02d}-{int(m[1]):02d}', 'nums': nums, 'text': t[:1200]})
-    if stock:
-        out['stock'] = sorted(stock, key=lambda x: x['date'])
     # statistics Excel files
     links = stat_links()
     log('stat links', len(links))
@@ -356,10 +559,16 @@ def main():
             log('no link for', k); continue
         raw['xls'][k] = {'title': hit[0], 'url': hit[1], 'sheets': sheets(hit[1])}
         log('xls', k, hit[0], {n: len(v) for n, v in raw['xls'][k]['sheets'].items()})
+    st = structure(raw['xls'])
+    if st:
+        out['stats'] = {**out.get('stats', {}), **{k: v for k, v in st.items() if v}}
+        out['stats_links'] = {k: v['url'] for k, v in raw['xls'].items()}
+    # keep only sheet heads in the raw file: enough to notice a layout change without committing ~1 MB a run
+    raw['xls'] = {k: {'title': v['title'], 'url': v['url'], 'heads': {n: rows[:8] for n, rows in list(v['sheets'].items())[-2:]}} for k, v in raw['xls'].items()}
     if out['auctions'] or out['strategy']:
         OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     RAW.write_text(json.dumps(raw, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-    log('auctions', len(out['auctions']), 'notices', len(out['notices']), 'fx sales', len(out['fxsales']), 'stock', len(out['stock']))
+    log('auctions', len(out['auctions']), 'notices', len(out['notices']), 'stats', {k: (len(v) if hasattr(v, '__len__') else 1) for k, v in out['stats'].items()})
     return 0
 
 

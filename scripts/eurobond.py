@@ -3,7 +3,7 @@
 
 Source: the public daily eurobond price list of a Turkish bank (iktisatbank.com/eurobonds-prices: bank bid/ask,
 dirty, per ISIN, updated each afternoon). Keeps the Republic of Türkiye lines and appends a daily snapshot to
-data/eurobond_hist.json so yields and spreads can be charted over time. Yields are recomputed on the page from the
+data/eurobond_hist.txt (JSON) so yields and spreads can be charted over time. Yields are recomputed on the page from the
 mid price; the bank's own yield column is kept for reference. Runs on GitHub Actions only.
 """
 import datetime as dt, html, json, re, sys, time
@@ -12,7 +12,7 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT, HIST = ROOT / 'data' / 'eurobond.json', ROOT / 'data' / 'eurobond_hist.json'
+OUT, HIST = ROOT / 'data' / 'eurobond.txt', ROOT / 'data' / 'eurobond_hist.txt'
 URL = 'https://www.iktisatbank.com/eurobonds-prices'
 H = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36', 'Accept-Language': 'en-US,en;q=0.9,tr;q=0.8'}
 

@@ -1,7 +1,7 @@
 name: Treasury borrowing and eurobonds
 # FIXED INCOME > AUCR / EURO: scripts/hazine.py (hmb.gov.tr auction results and announcements, borrowing strategy,
-# FX/gold DİBS sales, debt stock, statistics Excel files) → data/hazine.json; scripts/eurobond.py (Türkiye eurobond
-# bid/ask list) → data/eurobond.json + data/eurobond_hist.json. Weekdays after the afternoon auction results and
+# FX/gold DİBS sales, debt stock, statistics Excel files) → data/hazine.txt; scripts/eurobond.py (Türkiye eurobond
+# bid/ask list) → data/eurobond.txt + data/eurobond_hist.txt. Weekdays after the afternoon auction results and
 # after the eurobond list update. No Claude involvement. Manual: Actions › Treasury borrowing and eurobonds › Run workflow.
 on:
   schedule:
@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "treasury-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/hazine.json data/hazine_raw.json data/eurobond.json data/eurobond_hist.json index.html
+          git add data/hazine.txt data/hazine_raw.json data/eurobond.txt data/eurobond_hist.txt index.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Treasury borrowing and eurobonds $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
           for i in 1 2 3; do
