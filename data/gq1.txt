@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ^IRX, ^FVX, ^TNX, ^TYX, TLT, IEF, SHY, EMB, EMLC, HYG
-timestamp: 2026-12-08T16:03:24.628236
+timestamp: 2026-12-08T16:18:26.175289
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-^IRX	13 WEEK TREASURY BILL	us	USD	4.25					4.255	3.507	
-^FVX	Treasury Yield 5 Years	us	USD	4.83					5.153	3.507	
-^TNX	CBOE Interest Rate 10 Year T No	us	USD	4.987					5.364	3.956	
-^TYX	Treasury Yield 30 Years	us	USD	5.345					5.732	4.627	
-TLT	iShares 20+ Year Treasury Bond 	us	USD	80.98	6827340		0.54	4.8	90.86	76.43	42022920
-IEF	iShares 7-10 Year Treasury Bond	us	USD	91.14	2451154		0.78	4.06	98.05	88.64	11596700
-SHY	iShares 1-3 Year Treasury Bond 	us	USD	81.2841	1278946	3694.73	0.94	3.6	83.2	80.95	4975101
-EMB	iShares J.P. Morgan USD Emergin	us	USD	90.085	1420072			5.41	97.8	89.62	8321192
-EMLC	VanEck J. P. Morgan EM Local Cu	us	USD	23.885	2336817			6.13	26.63	23.84	2388833
-HYG	iShares iBoxx $ High Yield Corp	us	USD	76.16	8277402	10.47	0.87	6.12	81.24	76.12	50793969
+symbol	name	market	currency	current_price	volume	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
+^IRX	13 WEEK TREASURY BILL	us	USD	4.247				4.255	3.507	
+^FVX	Treasury Yield 5 Years	us	USD	4.816				5.153	3.507	
+^TNX	CBOE Interest Rate 10 Year T No	us	USD	4.975				5.364	3.956	
+^TYX	Treasury Yield 30 Years	us	USD	5.337				5.732	4.627	
+TLT	iShares 20+ Year Treasury Bond 	us	USD	80.96	7581664	0.54	4.8	90.86	76.43	42022920
+IEF	iShares 7-10 Year Treasury Bond	us	USD	91.145	2617421		4.06	98.05	88.64	11596700
+SHY	iShares 1-3 Year Treasury Bond 	us	USD	81.285	1437713		3.6	83.2	80.95	4975101
+EMB	iShares J.P. Morgan USD Emergin	us	USD	90.085	1668530		5.41	97.8	89.62	8321192
+EMLC	VanEck J. P. Morgan EM Local Cu	us	USD	23.9	2429936		6.13	26.63	23.84	2388833
+HYG	iShares iBoxx $ High Yield Corp	us	USD	76.16	9163720		6.12	81.24	76.12	50793969
 ```
