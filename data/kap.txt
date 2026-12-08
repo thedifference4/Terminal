@@ -1,9 +1,17 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-08 20:06 Istanbul
+updated: 2026-12-08 21:04 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-08	METEN	Finansman	Borçlanma Aracı İhracına İlişkin Yönetim Kurulu Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1708973
+2026-12-08	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708972
+2026-12-08	ATSYH	Temettü	Kar Payı Dağıtımı İşlemlerine ilişkin bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1708971
+2026-12-08	TNZTP	Yatırım	Yatırım Teşvik Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1708970
+2026-12-08	TNZTP	Özel durum	Balçova Projesi hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708969
+2026-12-08	TNZTP	Geri alım	08.12.2026 tarihli pay geri alım işlemleri (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708968
+2026-12-08	ATSYH	Yönetim	2025 Yılı II.Olağan genel kurul toplantısı sonuçları hakkında yapılan bildirim. sayın paydaşlarımıza ve kamoyuna bilgilerine arz edeeriz	KAP	https://www.kap.org.tr/tr/Bildirim/1708967
+2026-12-08	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifi Sürecine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1708966
 2026-12-08	ULUUN	Yönetim	Güncel Esas Sözleşme Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708965
 2026-12-08	MERKO	Geri alım	Pay Geri Alım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708964
 2026-12-08	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708963
@@ -27,9 +35,7 @@ date	code	type	summary	source	url
 2026-12-08	ICUGS	Satış	Şirketimizin İştiraki olan Laska Teknoloji A.Ş. nin sermayesindeki payların tamamının veya bir kısmının devrine ilişkin yetkilendirme.	KAP	https://www.kap.org.tr/tr/Bildirim/1708926
 2026-12-08	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708925
 2026-12-08	GRSEL	Geri alım	Bugün gönderilen 08.12.2026 tarihli pay geri alım işlemleri açıklamamızın hatalı yazılım nedeniyle tekrar gönderimidir. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708924
-2026-12-08	BORSK	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708923
 2026-12-08	HLGYO	Sermaye	Bedelsiz Pay Alma Hakkı Kullanım Başlangıç Tarihi	KAP	https://www.kap.org.tr/tr/Bildirim/1708920
-2026-12-08	TTKOM	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708919
 2026-12-08	KSFIN	Finansman	TRSKFTF32819 ISIN KODLU 552,000,000- TL NOMİNAL TUTARLI TAHVİL İHRACININ SATIŞI TAMAMLANMIŞTIR	KAP	https://www.kap.org.tr/tr/Bildirim/1708915
 2026-12-08	GSDHO	Özel durum	GSD Varlık Yönetim A.Ş. tarafından Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1708914
 2026-12-08	CELHA	Yatırım	Uluslararası Büyüme Stratejisi ve Stratejik Yatırım Fırsatları Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708912
@@ -59,7 +65,6 @@ date	code	type	summary	source	url
 2026-12-08	GGBVK	Finansman	TRDGLVKA2613 ISIN kodlu kira sertifikasının itfası	KAP	https://www.kap.org.tr/tr/Bildirim/1708696
 2026-12-08	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1708692
 2026-12-08	AKSEN	Finansman	TKYB ile imzalanan kredi sözleşmesi hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708687
-2026-12-08	CAGFA	Finansman	TRSCGDF32719 ISIN Kodlu İhracın 3.Kupon Faiz Oranının Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708686
 2026-12-08	PBT	Özel durum	Varlık Finansman Fonları İç tüzük değişiklikleri hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708648
 2026-12-08	DOGVY	Özel durum	QNB Bank A.Ş. Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1708642
 2026-12-08	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1708620
@@ -122,7 +127,6 @@ date	code	type	summary	source	url
 2026-12-07	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1707525
 2026-12-07	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1707463
 2026-12-07	PSDTC	Sermaye	Bedelsiz Sermaye Artırımına İlişkin Şirket Esas Sözleşmesinin Tescil ve İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1707462
-2026-12-07	BINHO	Yönetim	Şirketimizin Ortaklık Yapısı ve Yönetim Kurulu Hakkında Kamuoyu Bilgilendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707453
 2026-12-07	TURGG	Sermaye	Esas Sözleşmenin Tescili (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707385
 2026-12-07	NTHOL	Yatırım	KKTC'de Turistik Tesis ve Güneş Enerjisi Yatırımları Kapsamında Uzun Vadeli Kira Sözleşmesi İmzalanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707382
 2026-12-07	ARMGD	Yatırım	Kazakistan?da 100.000 m2 Arazi Edinimi ve Bakliyat, Hububat ve Yağlı Tohumlar Tesisi Yatırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707346
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-12-04	HKTM	Temettü	Kar Payı Dağıtım Kararının Görüşüldüğü Olağan Genel Kurulu Toplantısının Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1706777
 2026-12-04	BESLR	Sermaye	Kayıtlı Sermaye Tavanı Artırımı ve Şirket Esas Sözleşme Tadili Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706751
 2026-12-04	EUREN	Yatırım	Romanya Fabrika Binası Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1706714
-2026-12-04	BUCIM	Sermaye	Bedelli ve Bedelsiz Sermaye Artırımına İlişkin Rüçhan Hakkı Kullanım Tarihleri	KAP	https://www.kap.org.tr/tr/Bildirim/1706661
-2026-12-04	VKING	Sermaye	Tahsisli Sermaye Artırımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1706636
-2026-12-04	HLGYO	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1706633
-2026-12-04	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1706585
 ```
