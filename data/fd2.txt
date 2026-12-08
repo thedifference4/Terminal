@@ -1,7 +1,7 @@
 ## metadata
 market: fund
 symbols: AFT
-timestamp: 2026-12-08T10:29:24
+timestamp: 2026-12-08T11:40:47
 source: TEFAS (tefas.gov.tr)
 successful_count: 1
 failed_count: 0
@@ -32,14 +32,12 @@ order_open_time: 09:00
 buy_valor_days: 1
 sell_valor_days: 2
 ## portfolio
-date: 2026-12-07
+date: 2026-12-08
 ### allocation
 ```tsv
 code	label	weight
-yhs	Yabancı Hisse Senedi	99.83
-yyf	Yatırım Fonları Katılma Payları	0.15
-tr	Ters-Repo	0.01
-vmtl	Mevduat (TL)	0.01
+yhs	Yabancı Hisse Senedi	99.86
+yyf	Yatırım Fonları Katılma Payları	0.14
 ```
 ## recent_prices
 ```tsv
