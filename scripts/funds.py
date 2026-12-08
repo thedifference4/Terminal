@@ -75,7 +75,7 @@ def update(p):
     m = re.search(r'^## metadata\n(.*?)^## (\w+)\n```tsv\n(.*?)\n(.*?)```', txt, re.M | re.S)
     meta = dict(l.split(': ', 1) for l in m.group(1).strip().split('\n') if ': ' in l)
     sect, cols = m.group(2), m.group(3).split('\t')
-    n = len([l for l in m.group(4).split('\n') if l.strip()])
+    n = int(meta.get('rows') or len([l for l in m.group(4).split('\n') if l.strip()]))  # 'rows:' in the metadata fixes the size (fmm_all: every money-market fund)
     codes = [x.strip() for x in meta['symbols'].split(',')] if 'symbols' in meta else None
     recs = by_codes(codes) if codes else screen(meta, n)
     rows = [[fmt(val(r, c)) for c in cols] for r in recs]
@@ -94,7 +94,7 @@ def main():
     except Exception: pass
     only = set(sys.argv[1:])
     files = [f for f in sorted(glob.glob(os.path.join(D, '*.txt')))
-             if re.fullmatch(r'(fq\d+|fmm|fdebt|fc_\w+)', os.path.basename(f)[:-4])]
+             if re.fullmatch(r'(fq\d+|fmm|fmm_all|fdebt|fc_\w+)', os.path.basename(f)[:-4])]
     for p in files:
         f = os.path.basename(p)[:-4]
         if only and f not in only: continue

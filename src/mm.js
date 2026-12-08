@@ -47,7 +47,7 @@
     add('CBRT', 'Avg funding cost (AWFC)', ser(rr, 'aofm'));
     add('Market', 'BIST-TLREF', ser(rr, 'tlref'), 'O/N reference rate');
     add('Market', 'BIST O/N repo, wtd avg', ser(rr, 'repo'));
-    (egri || []).slice(0, 1).concat((egri || []).slice(-1)).forEach((b, i) => out.push({ grp: 'T-bills', name: 'T-bill ' + b.kod.replace('TRB', '').slice(0, 6).replace(/(\d\d)(\d\d)(\d\d)/, '$1.$2.$3') + ' (' + b.gun + 'd), simple', value: b.ois_esdegeri, date: b.tarih, c1: null, c5: null, c21: null, cy: null, c1y: null, note: 'CBRT indicative price', freq: 'daily', spark: [] }));
+    // T-bills: shown with every other bill and bond in MONEY MKTS › OIS 3 (no longer repeated here)
     add('Bank funding', 'TRY deposits ≤1M (new business)', ser(w, 'd1m'), null, 'w');
     add('Bank funding', 'TRY deposits ≤3M', ser(w, 'd3m'), null, 'w');
     add('Bank funding', 'TRY deposits ≤6M', ser(w, 'd6m'), null, 'w');
