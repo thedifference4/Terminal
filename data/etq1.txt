@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: SPY, QQQ, IWM, VTI, ACWI, EFA, EEM, VEA, VWO, VXUS
-timestamp: 2026-12-08T16:32:54.848150
+timestamp: 2026-12-08T16:32:59.727047
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-SPY	State Street SPDR S&P 500 ETF T	us	USD	719.855	10968788	21.84	1.68	1.03	781.62	629.28	49491314
-QQQ	Invesco QQQ Trust, Series 1	us	USD	644.3882	14263240	24.2	1.8	0.47	762.86	555.6	45337769
-IWM	iShares Russell 2000 Index Fund	us	USD	269.245	8345886	14.11	1.23	1	305.18	238.69	25270482
-VTI	Vanguard Morningstar Total Stoc	us	USD	355.445	1093359	21.81	2.55	1.09	385.12	310.4	3621358
+SPY	State Street SPDR S&P 500 ETF T	us	USD	719.96	10974190	21.84	1.68	1.03	781.62	629.28	49491314
+QQQ	Invesco QQQ Trust, Series 1	us	USD	644.5	14264829	24.21	1.8	0.47	762.86	555.6	45337769
+IWM	iShares Russell 2000 Index Fund	us	USD	269.265	8346718	14.11	1.23	1	305.18	238.69	25270482
+VTI	Vanguard Morningstar Total Stoc	us	USD	355.49	1093483	21.82		1.09	385.12	310.4	3621358
 ACWI	iShares MSCI ACWI ETF	us	USD	149.67	1116829	18.79		1.48	162.8	133.65	2771957
-EFA	iShares MSCI EAFE ETF	us	USD	101	3863633	16.82	1.39	3.35	108.89	93.08	15255515
-EEM	iShares MSCI Emerging Index Fun	us	USD	57.995	6637093	4.26	1.1	1.86	71.57	52.58	25627088
-VEA	Vanguard FTSE Developed Markets	us	USD	67.415	6402238	15.2		2.54	74.04	61.67	11271523
-VWO	Vanguard FTSE Emerging Markets 	us	USD	53.515	3692846	13.34	1.11	2.21	61.54	50.5	9662128
-VXUS	Vanguard Total International St	us	USD	79.835	2022616	14.69		2.48	88.62	74.3	6172944
+EFA	iShares MSCI EAFE ETF	us	USD	101.01	3863987	16.82	1.39	3.35	108.89	93.08	15255515
+EEM	iShares MSCI Emerging Index Fun	us	USD	57.995	6637093	4.26		1.86	71.57	52.58	25627088
+VEA	Vanguard FTSE Developed Markets	us	USD	67.415	6402433	15.2		2.54	74.04	61.67	11271523
+VWO	Vanguard FTSE Emerging Markets 	us	USD	53.515	3692896	13.34	1.11	2.21	61.54	50.5	9662128
+VXUS	Vanguard Total International St	us	USD	79.835	2022743	14.69		2.48	88.62	74.3	6172944
 ```

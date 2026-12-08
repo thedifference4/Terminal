@@ -1,9 +1,18 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-08 19:04 Istanbul
+updated: 2026-12-08 19:29 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-08	PCILT	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708939
+2026-12-08	EGPRO	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708938
+2026-12-08	HATSN	Özel durum	Gemi Tamir, Bakım ve Onarım Projesinin Teslimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708937
+2026-12-08	AKSGY	Geri alım	Hisse Geri Alım Programı?nın Sonlandırılması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708936
+2026-12-08	GLYHO	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708935
+2026-12-08	SOKE	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708934
+2026-12-08	ULUUN	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708932
+2026-12-08	QUICK	Özel durum	2026 Kasım Ayı Denetimden Geçmemiş Brüt Prim Üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708931
+2026-12-08	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708929
 2026-12-08	QUICK	Geri alım	Pay Geri Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708928
 2026-12-08	ICUGS	Satış	Şirketimizin İştiraki olan Laska Teknoloji A.Ş. nin sermayesindeki payların tamamının veya bir kısmının devrine ilişkin yetkilendirme.	KAP	https://www.kap.org.tr/tr/Bildirim/1708926
 2026-12-08	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708925
@@ -18,13 +27,7 @@ date	code	type	summary	source	url
 2026-12-08	SANFM	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708913
 2026-12-08	CELHA	Yatırım	Uluslararası Büyüme Stratejisi ve Stratejik Yatırım Fırsatları Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708912
 2026-12-08	AYES	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708911
-2026-12-08	RNPOL	Geri alım	Pay Geri Alım35	KAP	https://www.kap.org.tr/tr/Bildirim/1708910
 2026-12-08	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708909
-2026-12-08	ENERY	Geri alım	8.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708886
-2026-12-08	AHGAZ	Geri alım	8.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708885
-2026-12-08	ULUFA	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708883
-2026-12-08	DOFER	Geri alım	Payların Geri Alınması İşlemi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708882
-2026-12-08	KPEKS	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1708881
 2026-12-08	ATAVK	Finansman	Fikret Petrol Gerçekleşmeyen Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1708874
 2026-12-08	CLKMT	Yönetim	Genel Kurul İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1708869
 2026-12-08	TRENJ	Özel durum	Batman ilindeki petrol işletme ruhsatının süresinin 25.11.2034 tarihine kadar uzatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1708868
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-04	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1706583
 2026-12-04	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1706581
 2026-12-04	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1706579
-2026-12-04	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1706568
-2026-12-04	TCKRC	Yeni iş	Bulgaristan'da Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1706558
-2026-12-04	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1706514
 ```
