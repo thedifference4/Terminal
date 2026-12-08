@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-07 23:39 Istanbul
+updated: 2026-12-08 09:07 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-08	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1708122
+2026-12-08	GENTS	Özel durum	Bağlı Ortaklıktan Maddi Duran Varlık Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1708106
+2026-12-08	KLYPV	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1708104
+2026-12-08	TNZTP	Geri alım	07.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708103
+2026-12-08	SUNTK	Geri alım	07.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708102
+2026-12-08	TCKRC	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1708101
 2026-12-07	KLYPV	Yatırım	Amerika Birleşik Devletleri'nde İştirak Şirket Kuruluşu hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708100
 2026-12-07	KLYPV	Geri alım	Payların Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708099
 2026-12-07	YYAPI	Yönetim	Bağımsız Denetim Kuruluşu Seçiminin Tescil ve İlanı Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708098
@@ -23,13 +29,9 @@ date	code	type	summary	source	url
 2026-12-07	MEYSU	Birleşme	GES Tesislerinin Bulunduğu Arsanın Satın Alınmasına İlişkin Yönetim Kurulu Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1708075
 2026-12-07	TABGD	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708074
 2026-12-07	PGSUS	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708073
-2026-12-07	TTKOM	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708072
 2026-12-07	TTKOM	Finansman	Eurobond İşlemleri Hakkında Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1708071
 2026-12-07	TEKTU	Temettü	2025 YILI KAR PAYI DAĞITIM İŞLEMLERİ HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1708070
 2026-12-07	TEKTU	Yönetim	Yönetim Kurulu Başkan ve Başkan Vekili Seçimi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708069
-2026-12-07	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708062
-2026-12-07	ATATP	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708061
-2026-12-07	DOFER	Geri alım	Payların Geri Alınması İşlemi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708056
 2026-12-07	IZINV	Yönetim	Bağımsız Yönetim Kurulu Üyesi Olarak Atanan Turkay Özdemir?in Bağımsızlık Beyanı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708054
 2026-12-07	LYDYE	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1708051
 2026-12-07	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708050
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-03	BUCIM	Sermaye	Şirketimiz Bedelli ve Bedelsiz Sermaye Artırımına İlişkin SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706008
 2026-12-03	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1705962
 2026-12-03	TUCLK	Sermaye	Kayıtlı Sermaye Tavanı Kabul Edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1705960
-2026-12-03	ALBRK	Sermaye	Esas Sözleşme Değişikliğine İlişkin BDDK Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1705877
-2026-12-03	BOBET	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1705854
 ```
