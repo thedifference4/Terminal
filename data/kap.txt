@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-08 10:07 Istanbul
+updated: 2026-12-08 10:37 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-08	AKM	Finansman	TRFAKYM32714 Isın Kodlu Bono İhracı hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708227
+2026-12-08	OZGYO	Geri alım	07.12.2026 Tarihli Pay Geri Alım İşlemleri - Revize	KAP	https://www.kap.org.tr/tr/Bildirim/1708224
+2026-12-08	ISATR	Finansman	Nitelikli Yatırımcılara Özel Sektör Tahvili Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1708223
+2026-12-08	CAGFA	Finansman	TRFCGDF32716 ISIN Kodlu İhracın 3.Kupon Ödemesinin Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1708210
+2026-12-08	HUNER	Geri alım	Şirket Paylarının Geri Alınmasına İlişkin Yeni Geri Alım Programının Başlatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1708189
 2026-12-08	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1708171
 2026-12-08	YGGYO	Sermaye	Bağlı Ortaklık Sermaye Artırımına İştirak Edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1708159
 2026-12-08	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı.	KAP	https://www.kap.org.tr/tr/Bildirim/1708156
@@ -31,10 +36,8 @@ date	code	type	summary	source	url
 2026-12-07	TMKS	Finansman	Türkiye Menkul Kıymetleştirme Şirketi Fibabanka İkinci Varlık Finansmanı Fonu (TRPTMKSA2618) Kupon Oranı Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708092
 2026-12-07	AZTEK	Geri alım	07.12.2026 Tarihli Pay Geri Alım İşlemleri (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708091
 2026-12-07	OZKGY	Özel durum	Maddi Duran Varlık Satımı	KAP	https://www.kap.org.tr/tr/Bildirim/1708090
-2026-12-07	DAGI	Geri alım	07 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708089
 2026-12-07	ULUUN	Yönetim	Esas Sözleşme Değişikliğinin Tescil Edilmesi Hakkında (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708088
 2026-12-07	TTRAK	Yönetim	Yönetim Kurulu Üyesinin Görevinden Ayrılması	KAP	https://www.kap.org.tr/tr/Bildirim/1708087
-2026-12-07	EKDMR	Geri alım	07.12.2026 tarihli geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708083
 2026-12-07	MEYSU	Birleşme	GES Tesislerinin Bulunduğu Arsanın Satın Alınmasına İlişkin Yönetim Kurulu Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1708075
 2026-12-07	TTKOM	Finansman	Eurobond İşlemleri Hakkında Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1708071
 2026-12-07	TEKTU	Temettü	2025 YILI KAR PAYI DAĞITIM İŞLEMLERİ HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1708070
@@ -62,11 +65,8 @@ date	code	type	summary	source	url
 2026-12-07	ANSGR	Özel durum	11.2026 Dönemi Brüt Prim Üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1707856
 2026-12-07	MEDTR	Yeni iş	Fethiye Devlet Hastanesi İhalesinin Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707855
 2026-12-07	EMVAR	Finansman	Tertip İhraç Belgeleri	KAP	https://www.kap.org.tr/tr/Bildirim/1707847
-2026-12-07	SMRVA	Finansman	TRFSUVYA2610 ISIN Kodlu Finansman Bonosunun 4.Kupon Oranı Belirlenmesine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1707808
 2026-12-07	ISGYO	Sermaye	Kayıtlı Sermaye Tavanı Süresinin Uzatılmasına Yönelik SPK Başvurusu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707791
 2026-12-07	ISMEN	Halka arz	İş Yatırım Varant İhracı (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707771
-2026-12-07	NRBNK	Finansman	TRSNURL62738 ISIN Kodlu Tahvilin 1. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1707752
-2026-12-07	VAKVK	Finansman	Tertip İhraç Belgesi (Nitelikli, 3 Milyar TL)	KAP	https://www.kap.org.tr/tr/Bildirim/1707736
 2026-12-07	ALBTN	Özel durum	Bağış ve Yardım Politikası Kabul Edilmesi (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707728
 2026-12-07	AKSFA	Yönetim	Şirketimize CEO, Genel Müdür ve CFO Atanması Hakkında Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1707721
 2026-12-07	AHSGY	Yönetim	Bilgi Güvenliği Sorumlusu Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1707685

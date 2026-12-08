@@ -2,16 +2,16 @@
 market: fx
 symbols: calendar
 source: doviz.com ekonomik takvim (borsapy)
-timestamp: 2026-12-07T23:45:17
+timestamp: 2026-12-08T10:42:54
 period: this_week
 country_filter: US, EU, DE, GB, JP, CN
 importance: high ve üstü
 ## events
 ```tsv
 date	time	country	event	importance	actual	forecast	previous
-2026-12-08	2026-12-08 06:00:00	CN	Dış Ticaret Dengesi	high			105,28
-2026-12-08	2026-12-08 06:00:00	CN	İhracat (Yıllık)	high			%35,2
-2026-12-08	2026-12-08 06:00:00	CN	İthalat (Yıllık)	high			%41,6
+2026-12-08	2026-12-08 06:00:00	CN	Dış Ticaret Dengesi	high	117,54		105,28
+2026-12-08	2026-12-08 06:00:00	CN	İhracat (Yıllık)	high	%30,2		%35,2
+2026-12-08	2026-12-08 06:00:00	CN	İthalat (Yıllık)	high	%41,8		%41,6
 2026-12-09	2026-12-09 04:30:00	CN	Enflasyon Oranı (Yıllık)	high			%0,7
 2026-12-09	2026-12-09 10:00:00	DE	Dış Ticaret Dengesi	high			15,6
 2026-12-09	2026-12-09 18:00:00	US	Mevcut Konut Satışları	high			3,75
