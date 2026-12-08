@@ -1,10 +1,12 @@
 ## metadata
 source: KAP www.kap.org.tr (disclosure/members/byCriteria, BIST şirketleri)
 window: son 7 gün
-updated: 2026-12-08 16:05 Istanbul
+updated: 2026-12-08 16:08 Istanbul
 ## data
 ```tsv
 time	code	company	subject	summary	class	category	period	late	corrective	attach	index
+2026-12-08 16:07	FIN,QNBTR	QNB BANK A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	MTN programı kapsamında yurtdışında ihraç edilen borçlanma aracının itfası	Özel durum	STT	-				1708661
+2026-12-08 16:07	FIN,QNBTR	QNB BANK A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	MTN programı kapsamında yurtdışında ihraç edilen borçlanma aracının ihracı	Özel durum	STT	-				1708660
 2026-12-08 16:04	KGYO	KORAY GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	Finansman Bonosu Erken İtfa	Özel durum	STT	-				1708650
 2026-12-08 16:02	PBT,PBTR	PASHA YATIRIM BANKASI A.Ş.	Özel Durum Açıklaması (Genel)	Varlık Finansman Fonları İç tüzük değişiklikleri hakkında	Özel durum	ODA	-			1	1708648
 2026-12-08 16:02	KGYO	KORAY GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.	Pay Dışı Sermaye Piyasası Aracı Alım Satım Bildirimi	Finansman Bonosu Geri Alımı Hk	Özel durum	ODA	-				1708647
@@ -909,6 +911,4 @@ time	code	company	subject	summary	class	category	period	late	corrective	attach	i
 2026-12-01 21:06	GWIND	GALATA WIND ENERJİ A.Ş.	Şirket Genel Bilgi Formu		Diğer	STT	-				1704889
 2026-12-01 20:31	GARAN,TGB	TÜRKİYE GARANTİ BANKASI A.Ş.	Payların Geri Alınmasına İlişkin Bildirim	Günlük Pay Geri Alım İşlemleri	Özel durum	STT	-				1704888
 2026-12-01 20:30	ZGYO	Z GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.	Kar Payı Dağıtım İşlemlerine İlişkin Bildirim	Kar Payı Dağıtım İşlemlerine İlişkin Bildirim	Özel durum	STT	-				1704887
-2026-12-01 19:56	EKIM	EKİM TURİZM TİCARET VE SANAYİ A.Ş.	Payların Geri Alınmasına İlişkin Bildirim	01 Aralık 2026 tairhli pay geri alım işlemleri	Özel durum	STT	-				1704886
-2026-12-01 19:32	BRKO	BİRKO BİRLEŞİK KOYUNLULULAR MENSUCAT TİCARET VE SANAYİ A.Ş.	Özel Durum Açıklaması (Genel)	NEVA CAPİTAL ALIMI HAKKINDA	Özel durum	ODA	-				1704885
 ```
