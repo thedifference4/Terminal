@@ -120,7 +120,7 @@
     kvGrid(box, [['Mutual MMF assets', 'TRY ' + N(aum / 1e12, 2) + ' tn', f.length + ' funds · top 5 hold ' + N(top5 * 100, 0) + '% · ' + N(d3.sum(f, (r) => r.investors || 0) / 1e6, 1) + ' mn investors'],
       ['AUM-weighted yield, 1M', N(w, 1) + '%', SN(Math.round(ex * 100), 0) + ' bp vs TLREF' + (d1 ? ' · ' + SN(Math.round((w - d1.value) * 100), 0) + ' bp vs ≤1M deposit rate' : ''), ex],
       ['Pension MMF assets', 'TRY ' + N(d3.sum(pe, (r) => r.size) / 1e9, 0) + ' bn', pe.length + ' pension funds · yield ' + (pw.length ? N(d3.sum(pw, (r) => r.size * r.a1) / d3.sum(pw, (r) => r.size), 1) + '%' : '—')],
-      ['Funds left out of the yield', N(f.length - g.length, 0), N((aum - ga) / 1e9, 1) + ' bn: negative or implausible 1-month return']]);
+      ['Left out of yield', N(f.length - g.length, 0), N((aum - ga) / 1e9, 1) + ' bn: negative or implausible 1-month return']]);
   });
   dash.draw('mmf-mix', (tb) => {
     tb.replaceChildren(); const f = MMF().filter((r) => r.kind === 'YAT'); if (!f.length) return; const m = mixOf(f), info = m.pop();
@@ -146,7 +146,7 @@
   // behind) + ratio table (zko.pdf) + remuneration rule; the periods since the last published one are rolled forward on
   // the two-week cycle and the TL requirement estimated from the weekly deposits subject to reserves (EVDS, zk_w).
   const addD = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
-  const BK = ['Demand, notice, private current', 'Deposits ≤1M', 'Deposits ≤3M', 'Deposits ≤6M', 'Deposits ≤1Y', 'Deposits >1Y', 'Other liabilities ≤1Y', 'Other liabilities ≤3Y', 'Other liabilities >3Y'];
+  const BK = ['Demand & current', 'Deposits ≤1M', 'Deposits ≤3M', 'Deposits ≤6M', 'Deposits ≤1Y', 'Deposits >1Y', 'Other ≤1Y', 'Other ≤3Y', 'Other >3Y'];
   const TLI = [2, 3, 4, 5, 6, 7, 11, 12, 13]; // bucket → column of the TL ratio row (KKM and the funds-from-abroad columns have no bucket of their own)
   const EVB = ['TLDTHVADE_KB1', 'TLDTHVADE_KB2', 'TLDTHVADE_KB3', 'TLDTHVADE_KB4', 'TLDTHVADE_KB5', 'TLDTHVADE_KB5'];
   function RR() {
@@ -175,14 +175,14 @@
     const af = last(series('rates', 'aofm')), M = remNow(), dq = M.dep(M.cur), rem = dq && af ? af.v * dq.factor : null, c = R.cur, f = R.fm[R.fm.length - 1], w = R.wa[R.wa.length - 1];
     const day = Math.round((Date.parse(today) - Date.parse(c.st)) / 864e5) + 1, req = isN(c.req) ? c.req : R.pub[3];
     const r3 = R.ratio(2);
-    kvGrid(box, [['Maintenance period now', dL(c.st) + ' – ' + dL(c.en), 'day ' + Math.min(14, Math.max(1, day)) + '/14 · liabilities of ' + dL(c.calc)],
-      ['TL required, this period', 'TRY ' + N(req / 1e6, 2) + ' tn', (c.k === 0 ? 'published' : isN(c.req) ? 'estimate' : 'last published') + ' · published ' + N(R.pub[3] / 1e6, 2) + ' tn on ' + dL(R.pub[0])],
-      ['FX required, last published', f ? 'TRY ' + N(f[3] / 1e6, 2) + ' tn eq.' : '—', f ? 'held $' + N(f[4] / 1e3, 0) + ' bn FX + $' + N(f[5] / 1e3, 0) + ' bn gold' : ''],
-      ['Weighted avg ratio, TL / FX', w ? N(w[3], 1) + '% / ' + N(w[4], 1) + '%' : '—', w ? 'liabilities of ' + dL(w[0]) : ''],
+    kvGrid(box, [['Maintenance period', dL(c.st) + ' – ' + dL(c.en), 'day ' + Math.min(14, Math.max(1, day)) + '/14 · liabilities of ' + dL(c.calc)],
+      ['TL required, now', 'TRY ' + N(req / 1e6, 2) + ' tn', (c.k === 0 ? 'published' : isN(c.req) ? 'estimate' : 'last published') + ' · published ' + N(R.pub[3] / 1e6, 2) + ' tn on ' + dL(R.pub[0])],
+      ['FX required', f ? 'TRY ' + N(f[3] / 1e6, 2) + ' tn eq.' : '—', f ? 'published ' + dL(f[0]) + ' · held $' + N(f[4] / 1e3, 0) + ' bn FX + $' + N(f[5] / 1e3, 0) + ' bn gold' : ''],
+      ['Avg ratio TL / FX', w ? N(w[3], 1) + '% / ' + N(w[4], 1) + '%' : '—', w ? 'liabilities of ' + dL(w[0]) : ''],
       ['TL remuneration now', isN(rem) ? N(rem, 2) + '%' : '—', dq ? 'AWFC ' + (af ? N(af.v, 2) + '% ' : '') + '× ' + N(dq.factor, 2) + ' on deposits' : ''],
-      ['Next remuneration change', M.nxt ? dL(M.nxt.from) : 'none announced', M.nxt ? ruleTxt(M.nxt, M.notes).replace(/AWFC × 0\.90 on deposits · /, 'deposits unchanged · ') : ''],
-      ['Interest paid per period', isN(rem) ? 'TRY ' + N(req * rem / 100 * 14 / 365 / 1e3, 0) + ' bn' : '—', 'liquidity injected every 2 weeks'],
-      ['Reserve cost of a ≤3M deposit', isN(rem) && isN(r3) && af ? N(r3 / 100 * (af.v - rem) * 100, 0) + ' bp' : '—', isN(r3) ? N(r3, 0) + '% × (AWFC − remuneration)' : '']]);
+      ['Next change', M.nxt ? dL(M.nxt.from) : 'none announced', M.nxt ? ruleTxt(M.nxt, M.notes).replace(/AWFC × 0\.90 on deposits · /, 'deposits unchanged · ') : ''],
+      ['Interest per period', isN(rem) ? 'TRY ' + N(req * rem / 100 * 14 / 365 / 1e3, 0) + ' bn' : '—', 'liquidity injected every 2 weeks'],
+      ['Reserve cost, ≤3M dep.', isN(rem) && isN(r3) && af ? N(r3 / 100 * (af.v - rem) * 100, 0) + ' bp' : '—', isN(r3) ? N(r3, 0) + '% × (AWFC − remuneration)' : '']]);
   });
   dash.draw('rr-per', (tb) => {
     tb.replaceChildren(); const R = RR(); if (!R) { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.className = 'mu'; td.textContent = 'Waiting for the reserve-requirement feed.'; return; }
@@ -200,10 +200,10 @@
     const a = R.W[R.pub[0]], z = R.W[R.cur.calc] || R.lw;
     BK.forEach((name, i) => { const b = R.base[i], r = R.ratio(i), q = isN(b) && isN(r) ? b * r / 100 : null; if (isN(q)) sreq += q; const tr = tb.insertRow(); cell(tr, name, 'hi');
       cell(tr, N(b / 1e3, 0), 'r'); cell(tr, isN(r) ? N(r, 1) + '%' : '—', 'r yl'); cell(tr, isN(q) ? N(q / 1e3, 0) : '—', 'r');
-      const g = i < 6 && a && z && isN(a[EVB[i]]) && a[EVB[i]] > 0 ? (z[EVB[i]] / a[EVB[i]] - 1) * 100 : null; tone(cell(tr, isN(g) && i !== 5 ? SN(g, 1) + '%' : i === 5 ? '(in ≤1Y)' : '—', 'r mu'), i === 5 ? null : g);
+      const g = i < 6 && a && z && isN(a[EVB[i]]) && a[EVB[i]] > 0 ? (z[EVB[i]] / a[EVB[i]] - 1) * 100 : null; tone(cell(tr, isN(g) && i !== 5 ? SN(g, 1) + '%' : i === 5 ? 'in ≤1Y' : '—', 'r mu'), i === 5 ? null : g);
       const fb = R.fbase[i], fr = R.fxr(i); cell(tr, isN(fb) ? N(fb / 1e3, 0) : '—', 'r'); cell(tr, isN(fr) ? N(fr, 0) + '%' : '—', 'r mu'); });
-    const tr = tb.insertRow(); cell(tr, 'Funds from abroad, FX-protected, exemptions', 'mu'); cell(tr, '', ''); cell(tr, '', ''); tone(cell(tr, SN((R.pub[3] - sreq) / 1e3, 0), 'r mu'), 0); cell(tr, '', ''); cell(tr, '', ''); cell(tr, '', '');
-    const t2 = tb.insertRow(); t2.style.fontWeight = '600'; cell(t2, 'Total · liabilities of ' + dL(R.pub[0]), 'hi'); cell(t2, N(tot / 1e3, 0), 'r'); cell(t2, R.wa.length ? N(R.wa[R.wa.length - 1][3], 1) + '%' : '', 'r yl'); cell(t2, N(R.pub[3] / 1e3, 0), 'r'); cell(t2, '', ''); cell(t2, N(ftot / 1e3, 0), 'r'); cell(t2, R.wa.length ? N(R.wa[R.wa.length - 1][4], 1) + '%' : '', 'r mu');
+    const tr = tb.insertRow(); cell(tr, 'Abroad, KKM, other', 'mu').title = 'Funds from abroad (14–20%), FX-protected accounts (22–40%) and exemptions: the requirement beyond the bucket ratios'; cell(tr, '', ''); cell(tr, '', ''); tone(cell(tr, SN((R.pub[3] - sreq) / 1e3, 0), 'r mu'), 0); cell(tr, '', ''); cell(tr, '', ''); cell(tr, '', '');
+    const t2 = tb.insertRow(); t2.style.fontWeight = '600'; cell(t2, 'Total, ' + dL(R.pub[0]), 'hi'); cell(t2, N(tot / 1e3, 0), 'r'); cell(t2, R.wa.length ? N(R.wa[R.wa.length - 1][3], 1) + '%' : '', 'r yl'); cell(t2, N(R.pub[3] / 1e3, 0), 'r'); cell(t2, '', ''); cell(t2, N(ftot / 1e3, 0), 'r'); cell(t2, R.wa.length ? N(R.wa[R.wa.length - 1][4], 1) + '%' : '', 'r mu');
   });
   dash.draw('rr-tl-note', (p) => { const rr = MD().rr || {}, r = rr.tl_ratios, f = rr.fx_ratios, R = RR();
     p.textContent = (r ? 'TL ratios: communiqué ' + r.communique + ' (from ' + dL(r.from) + '); ' : '') + (f ? 'FX: ' + f.communique + ' (from ' + dL(f.from) + '), FX other-liability ratios by maturity on the CBRT table. ' : '')
