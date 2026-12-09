@@ -1,6 +1,6 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-09 17:03 Istanbul
+updated: 2026-12-09 18:04 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
@@ -30,11 +30,11 @@ bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı Ekim'de %3,24, 
 fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Aralık 2026 vadesinde 51,991'den, Kasım 2027 vadesinde 67,537'den işlem görüyor.	piyasa	deriv	VPPK	2	
 metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %4,70 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
 metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %1,48 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
-vix	OYNAKLIK	Wall Street'in korku endeksi VIX 21,9'da bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
+vix	OYNAKLIK	Wall Street'in korku endeksi VIX 21,6'da bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
 cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 262 baz puan seviyesinde; son bir aydaki değişim %3,3.	piyasa	credit		2	
-breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %10 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 38, teknik görünümü olumlu hisse sayısı 8.	ısı	heat	BIST	2	
-breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %48 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
-fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde AHGAZ, ENERY ve TUPRS yer alıyor.	skor	heat	TEMEL	2	
+breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %11 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 39, teknik görünümü olumlu hisse sayısı 11.	ısı	heat	BIST	2	
+breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %50 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
+fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde AHGAZ, TUPRS ve ENERY yer alıyor.	skor	heat	TEMEL	2	
 fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: ANSGR, MAVI, ANHYT, GRSEL. Bu hisselerde temel skor 100 üzerinden 79 puana kadar çıkıyor.	skor	heat	TEMEL	1	
 fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,6 medyan F/K ile Finans, en pahalısı 22,1 F/K ile Metal ve madencilik oldu.	skor	heat	TEMEL	1	
 funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%64), değişken fonlarında SGT (%59), katılım fonlarında ZA2 (%58), serbest fonlarında ZCA (%158).	tefas	funds		1	
