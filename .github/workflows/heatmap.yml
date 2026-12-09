@@ -89,6 +89,11 @@ jobs:
       - name: Quotes (every 15 min)
         if: steps.pick.outputs.q == '1'
         run: python3 scripts/quotes.py || echo "quotes.py failed"
+      - name: BIST overnight repo, intraday (every 15 min in session; mm.yml's hourly schedule is often skipped)
+        if: steps.pick.outputs.q == '1'
+        run: |
+          t=$((10#$(TZ=Europe/Istanbul date +%H%M)))
+          if [ "$t" -ge 920 ] && [ "$t" -le 1745 ]; then python3 scripts/mmdesk.py live || echo "mmdesk live failed"; fi
       - name: KAP disclosures and KAP list (hourly)
         if: steps.pick.outputs.k == '1'
         run: |

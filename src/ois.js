@@ -146,7 +146,7 @@
   kv('ois-k-gap', () => { const p = P(); return isN(p.gap_bp) && { text: BP(p.gap_bp) + ' bp', tone: p.gap_bp }; });
   kv('ois-k-gap-c', () => { const p = P(); return isN(p.gap_bp) && { text: '3M bills vs realised TLREF · 6M median · 1Y ' + BP(p.gap_all) }; });
   kv('ois-k-m1', () => { const p = P().now; const m = p && p.meets[0]; return m && { text: BP(m.chg_bp) + ' bp', tone: -m.chg_bp }; });
-  kv('ois-k-m1-c', () => { const p = P(); const m = p.now && p.now.meets[0]; return m && { text: 'vs today’s funding rate · ' + fmtDs(D(m.date)) + ' MPC → ' + N(m.policy) + '%' + (isN(p.policy) ? ' (' + BP(Math.round((m.policy - p.policy) * 100)) + ' bp vs the ' + N(p.policy) + '% policy rate)' : '') + ' · survey ' + (p.survey ? N(p.survey.ppk_ilk) + '%' : '—') }; });
+  kv('ois-k-m1-c', () => { const p = P(); const m = p.now && p.now.meets[0]; return m && { text: 'vs today’s funding rate · ' + fmtDs(D(m.date)) + ' MPC → ' + N(m.policy) + '%' + (isN(p.policy) ? ' (' + BP(Math.round((m.policy - p.policy) * 100)) + ' bp vs the ' + N(p.policy) + '% policy rate)' : '') + ' · ' + (() => { const q = polls().filter((z) => z.meeting === m.date); return q.length ? 'economists ' + N(q[0].median) + '% (' + q.map((z) => z.source).join(', ') + ')' : 'survey ' + (p.survey ? N(p.survey.ppk_ilk) + '%' : '—'); })() }; });
   kv('ois-k-6m', () => { const m = at(P().now, 6.5); return m && { text: BP(m.cum_bp) + ' bp', tone: -m.cum_bp }; });
   kv('ois-k-6m-c', () => { const m = at(P().now, 6.5); return m && { text: 'cumulative to ' + fmtD(D(m.date)) + ' · policy ' + N(m.policy) + '%' }; });
   kv('ois-k-12', () => { const m = at(P().now, 12); return m && { text: N(m.policy) + '%' }; });
@@ -159,83 +159,107 @@
     add('CBRT funding rate '); add(N(n.aofm) + '%', 1); add(' (TLREF ' + N(n.tlref) + '%), policy rate ' + (isN(p.policy) ? N(p.policy) + '%' : '—') + '. After removing the usual bill richness (' + Math.abs(p.adj_bp || 0) + ' bp), bills and bonds price the funding rate '); add(BP(m1.chg_bp) + ' bp', 1); add(' lower after the ' + fmtDs(D(m1.date)) + ' meeting, i.e. ' + N(m1.policy) + '% in 1-week repo terms' + (isN(p.policy) ? ' (' + BP(Math.round((m1.policy - p.policy) * 100)) + ' bp vs the policy rate)' : '') + '; part of this is the funding rate returning from the top of the corridor towards the policy rate');
     if (m6) { add(', '); add(BP(m6.cum_bp) + ' bp', 1); add(' in total by ' + fmtD(D(m6.date))); }
     if (m12) { add(' and a policy rate of '); add(N(m12.policy) + '%', 1); add(' in a year'); }
-    add('. Survey: '); add(s ? N(s.ppk_ilk) + '%' : '—', 1); add(' at the next meeting, '); add(s ? N(s.ppk_12a) + '%' : '—', 1); add(' in 12 months.');
+    const pq = polls().filter((z) => z.meeting === m1.date);
+    if (pq.length) { add('. Economists polled before the meeting (' + pq.map((z) => z.source + ', ' + fmtDs(D(z.date)) + ', n=' + z.n).join('; ') + ') expect '); add(N(pq[0].median) + '%', 1); add(' (' + pq[0].detail + ')'); }
+    add('. CBRT survey (' + (s ? d3.utcFormat('%B %Y')(D(s.tarih)) : '—') + '): '); add(s ? N(s.ppk_ilk) + '%' : '—', 1); add(' at the next meeting, '); add(s ? N(s.ppk_12a) + '%' : '—', 1); add(' in 12 months.');
     if (p.raw && p.raw.meets[0]) { add(' Unadjusted bills would imply '); add(BP(p.raw.meets[0].chg_bp) + ' bp', 1); add(', but over the past six months bills priced the 3-month overnight rate ' + Math.abs(p.gap_bp || 0) + ' bp below what TLREF then averaged; the yellow line removes that bias (fully up to 3 months, fading out by one year). Beyond March 2027 the path comes from bonds and includes term premium.'); }
   });
 
-  // OIS 1: policy path chart. The raw-bill and 1-month-ago lines are off by default (buttons above the chart)
+  // PPK 2: policy path chart. Last four months of what happened (TLREF, CBRT funding) next to the next twelve months the
+  // market prices (step path between meetings), with survey and economist-poll markers. Raw bills / 1M ago are toggles.
   const PX = { raw: false, ago: false };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-ppkx]'); if (!b) return; PX[b.dataset.ppkx] = !PX[b.dataset.ppkx]; b.setAttribute('aria-pressed', String(PX[b.dataset.ppkx])); dash.draw('ois-path'); });
+  const polls = () => { try { const j = JSON.parse((window.TT_RAW || {}).ppk_poll || 'null'); return (j && j.polls) || []; } catch (e) { return []; } };
+  window.OISpolls = polls;
   dash.draw('ois-path', (el) => {
     d3.select(el).selectAll('*').remove();
     const p = P(), n = p.now; if (!n) { el.innerHTML = '<div class="tt-empty">No data.</div>'; return; }
+    const C = { tl: '#e8e8e8', aw: '#9a9a9a', path: '#ffd23c', pol: '#2ee66b', smp: '#3cc8f0', poll: '#ff8c3c', raw: '#b05a5a', ago: '#8a8a8a' };
+    const t0 = n.t0, DAYMS = 864e5, back = 122, ahead = 372;
+    const showM = n.meets.filter((mt) => mt.days <= ahead), endT = t0 + Math.max(ahead, (showM.length ? showM[showM.length - 1].days : 0) + 40) * DAYMS;
+    const pl = polls().filter((q) => q.meeting >= new Date(t0).toISOString().slice(0, 10) && q.meeting <= new Date(endT).toISOString().slice(0, 10));
     const lg = d3.select(el).append('div').attr('class', 'tt-legend');
-    [['TLREF, last 3 months (actual)', '#e8e8e8'], ['Market-implied (bill richness removed)', '#ffd23c'], ...(PX.raw ? [['Raw: bills as quoted', '#b05a5a', 1]] : []), ...(PX.ago ? [['1 month ago', '#8a8a8a', 1]] : []), ['Policy rate (1-week repo)', '#2ee66b', 1], ['Next 3M, adjusted for the usual bill gap', '#ff8c3c', 1], ['Survey (CBRT SMP)', '#3cc8f0'], ['CBRT funding rate', '#5a5a5a', 1]].forEach(([t, c, d]) => lg.append('span').attr('class', d ? 'dash' : null).style('--sw', c).text(t));
-    const W = Math.max(320, el.clientWidth), H = 320, m = { t: 22, r: 16, b: 36, l: 44 };
-    const t0 = n.t0, tEnd = t0 + 745 * 864e5;
-    const step = (q) => { if (!q) return []; const v = [{ x: new Date(q.t0), y: q.aofm }]; q.meets.forEach((x) => v.push({ x: D(x.date), y: x.policy })); v.push({ x: new Date(Math.max(tEnd, q.t0)), y: q.meets.length ? q.meets[q.meets.length - 1].policy : q.aofm }); return v; };
+    [['TLREF (actual)', C.tl], ['CBRT funding rate, AWFC (actual)', C.aw], ['Market-implied, 1-week repo terms', C.path], ...(PX.raw ? [['Raw bills', C.raw, 1]] : []), ...(PX.ago ? [['1 month ago', C.ago, 1]] : []), ['Policy rate', C.pol, 1], ['CBRT survey (SMP)', C.smp], ...(pl.length ? [['Economist polls', C.poll]] : [])].forEach(([t, c, d]) => lg.append('span').attr('class', d ? 'dash' : null).style('--sw', c).text(t));
+    const W = Math.max(320, el.clientWidth), H = 340 + (window.TT.fillOf ? TT.fillOf(el) : 0), m = { t: 16, r: 74, b: 26, l: 44 };
+    const step = (q) => { if (!q) return []; const v = [{ x: new Date(q.t0), y: q.aofm }]; q.meets.filter((mt) => mt.days <= ahead).forEach((x) => v.push({ x: D(x.date), y: x.policy })); v.push({ x: new Date(endT), y: v[v.length - 1].y }); return v; };
     const clip = (v) => { if (!v.length) return v; const before = v.filter((q) => +q.x <= t0).pop(); return [{ x: new Date(t0), y: before ? before.y : v[0].y }].concat(v.filter((q) => +q.x > t0)); };
-    const sv = step(n), sa = PX.ago && p.ago ? clip(step(p.ago)) : [], hl = rows('ois_hist').slice(-1)[0], g3 = isN(p.gap_bp) && hl ? window.OISconv.onToWk(hl.cm3 - p.gap_bp / 100 - n.basis_bp / 100) : null, sj = isN(g3) ? [{ x: new Date(t0), y: g3 }, { x: new Date(t0 + 91 * 864e5), y: g3 }] : [];
+    const sv = step(n), sa = PX.ago && p.ago ? clip(step(p.ago)) : [], sr = PX.raw && p.raw ? clip(step(p.raw)) : [];
+    // history: TLREF and AWFC, last four months
+    const hm = new Map(); rows('rates_hist').concat(rows('rates')).forEach((r) => { if (!r || !r.tarih) return; const d = String(r.tarih).slice(0, 10), tl = isN(r.tlref) ? r.tlref : r.BISTTLREF_ORAN, aw = isN(r.aofm) ? r.aofm : r.APIFON4; const o = hm.get(d) || {}; if (isN(tl)) o.tl = tl; if (isN(aw)) o.aw = aw; hm.set(d, o); });
+    const H0 = Array.from(hm, ([d, o]) => ({ x: D(d), ...o })).filter((v) => +v.x >= t0 - back * DAYMS && +v.x <= t0 + DAYMS).sort((a, b) => a.x - b.x);
+    const real = H0.filter((v) => isN(v.tl)).map((v) => ({ x: v.x, y: v.tl })), awh = H0.filter((v) => isN(v.aw)).map((v) => ({ x: v.x, y: v.aw }));
+    // survey markers (SMP): next meeting, year-end, 12 months
     const s = p.survey, sd = s ? D(s.tarih) : null;
-    const surv = s ? [{ x: new Date(t0), y: n.aofm, lab: '' }, { x: D(n.meets[0].date), y: s.ppk_ilk, lab: 'next MPC ' + N(s.ppk_ilk) }, { x: new Date(Date.UTC(sd.getUTCFullYear(), 11, 31)), y: s.ppk_ys, lab: 'year-end ' + N(s.ppk_ys) }, { x: new Date(Date.UTC(sd.getUTCFullYear() + 1, sd.getUTCMonth(), 1)), y: s.ppk_12a, lab: '12M ' + N(s.ppk_12a) }].filter((v) => +v.x >= t0).sort((a, b) => a.x - b.x) : [];
-    for (let i = surv.length - 1; i > 1; i--) if (surv[i].x - surv[i - 1].x < 40 * 864e5 && Math.abs(surv[i].y - surv[i - 1].y) < 0.3) { surv[i - 1].lab = surv[i - 1].lab.replace(/ [\d.]+$/, '') + ' / ' + surv[i].lab; surv.splice(i, 1); }
-    // realised TLREF over the last ~3 months, so the current level (and any recent jump) is visible next to the priced path
-    const rmap = new Map(); rows('rates_hist').concat(rows('rates')).forEach((r) => { const v = r && (isN(r.tlref) ? r.tlref : r.BISTTLREF_ORAN); if (r && r.tarih && isN(v)) rmap.set(String(r.tarih).slice(0, 10), v); });
-    const real = Array.from(rmap, ([d, v]) => ({ x: D(d), y: v })).filter((v) => +v.x >= t0 - 92 * 864e5 && +v.x <= t0 + 864e5).sort((a, b) => a.x - b.x);
-    const sr = PX.raw && p.raw ? clip(step(p.raw)) : [];
-    const ys = sv.concat(sa, sj, surv, real, sr).map((v) => v.y).concat([n.aofm]).concat(isN(p.policy) ? [p.policy] : []);
-    const y = d3.scaleLinear().domain([d3.min(ys) - 1, d3.max(ys) + 1]).nice().range([H - m.b, m.t]);
-    const x = d3.scaleUtc().domain([new Date(t0 - (real.length ? 92 : 3) * 864e5), new Date(tEnd)]).range([m.l, W - m.r]);
+    let smp = s ? [{ x: D(n.meets[0].date), y: s.ppk_ilk, lab: 'next' }, { x: new Date(Date.UTC(sd.getUTCFullYear(), 11, 31)), y: s.ppk_ys, lab: 'year-end' }, { x: new Date(Date.UTC(sd.getUTCFullYear() + 1, sd.getUTCMonth(), 15)), y: s.ppk_12a, lab: '12M' }].filter((v) => +v.x >= t0 && +v.x <= endT) : [];
+    smp = smp.filter((v, i) => !(i > 0 && Math.abs(v.x - smp[i - 1].x) < 30 * DAYMS && Math.abs(v.y - smp[i - 1].y) < 0.05));
+    const ys = sv.concat(sa, sr, real, awh, smp).map((v) => v.y).concat(pl.map((q) => q.median)).concat(isN(p.policy) ? [p.policy] : []);
+    const y = d3.scaleLinear().domain([d3.min(ys) - 0.6, d3.max(ys) + 0.6]).nice().range([H - m.b, m.t]);
+    const x = d3.scaleUtc().domain([new Date(t0 - back * DAYMS), new Date(endT)]).range([m.l, W - m.r]);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Market-implied CBRT policy path');
-    const lb = n.t0 + n.last_bill_days * 864e5;
-    svg.append('rect').attr('x', x(new Date(lb))).attr('y', m.t).attr('width', Math.max(0, W - m.r - x(new Date(lb)))).attr('height', H - m.b - m.t).style('fill', '#ffffff').style('opacity', 0.025);
-    svg.append('text').attr('x', x(new Date(lb)) + 6).attr('y', m.t + 11).style('fill', '#6a6a6a').style('font-size', '10px').text('beyond the last bill (' + fmtDs(new Date(lb)) + '): fitted bond curve, approximate');
-    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickSize(-(W - m.l - m.r)).tickFormat(''));
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat((v) => v + '%'));
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(d3.utcMonth.every(3)).tickFormat(d3.utcFormat('%b %y')).tickSizeOuter(0));
-    if (real.length > 1) {
-      svg.append('path').datum(real).attr('d', d3.line().x((v) => x(v.x)).y((v) => y(v.y)).curve(d3.curveStepAfter)).style('fill', 'none').style('stroke', '#e8e8e8').style('stroke-width', 1.6);
-      const lr = real[real.length - 1];
-      svg.append('text').attr('x', x(lr.x) - 4).attr('y', y(lr.y) - 6).attr('text-anchor', 'end').style('fill', '#e8e8e8').style('font-size', '10px').text('TLREF ' + N(lr.y) + '% (' + fmtDs(lr.x) + ')');
-      svg.append('line').attr('x1', x(new Date(t0))).attr('x2', x(new Date(t0))).attr('y1', m.t).attr('y2', H - m.b).style('stroke', '#e8e8e8').style('stroke-dasharray', '2,3').style('opacity', 0.5);
-      svg.append('text').attr('x', x(new Date(t0)) + 4).attr('y', H - m.b - 4).style('fill', '#8a8a8a').style('font-size', '10px').text('today');
-    }
-    // meeting markers
-    const mg = svg.append('g');
-    n.meets.forEach((mt) => { const xx = x(D(mt.date)); mg.append('line').attr('x1', xx).attr('x2', xx).attr('y1', m.t).attr('y2', H - m.b).style('stroke', mt.official ? '#3a3a3a' : '#262626').style('stroke-dasharray', mt.official ? null : '2 3'); });
-    svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').style('fill', '#6a6a6a').style('font-size', '10px').text('vertical lines: MPC meetings (solid official, dotted assumed after Jun 2027)');
-    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(n.aofm)).attr('y2', y(n.aofm)).style('stroke', '#6a6a6a').style('stroke-dasharray', '5 3');
-    svg.append('text').attr('x', W - m.r - 4).attr('y', y(n.aofm) - 4).attr('text-anchor', 'end').style('fill', '#8a8a8a').style('font-size', '10px').text('funding rate today ' + N(n.aofm) + '%');
+    // shading: future; and the part beyond the last bill (bond curve, approximate)
+    const xt = x(new Date(t0)), lb = n.t0 + n.last_bill_days * DAYMS, xb = Math.min(W - m.r, x(new Date(lb)));
+    svg.append('rect').attr('x', xt).attr('y', m.t).attr('width', Math.max(0, W - m.r - xt)).attr('height', H - m.b - m.t).style('fill', '#ffd23c').style('opacity', 0.025);
+    if (xb < W - m.r) svg.append('rect').attr('x', xb).attr('y', m.t).attr('width', W - m.r - xb).attr('height', H - m.b - m.t).style('fill', '#ffffff').style('opacity', 0.02);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(7).tickSize(-(W - m.l - m.r)).tickFormat(''));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(7).tickFormat((v) => v + '%'));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(d3.utcMonth.every(2)).tickFormat(d3.utcFormat('%b %y')).tickSizeOuter(0));
+    // meetings: tick marks at the top with dates (official solid, assumed dotted)
+    showM.forEach((mt) => { const xx = x(D(mt.date)); svg.append('line').attr('x1', xx).attr('x2', xx).attr('y1', m.t).attr('y2', H - m.b).style('stroke', '#2a2a2a').style('stroke-dasharray', mt.official ? null : '2 3');
+      svg.append('text').attr('x', xx).attr('y', m.t - 4).attr('text-anchor', 'middle').style('fill', mt.official ? '#7a7a7a' : '#4a4a4a').style('font-size', '9px').text(fmtDs(D(mt.date)) + (mt.official ? '' : '*')); });
+    svg.append('line').attr('x1', xt).attr('x2', xt).attr('y1', m.t).attr('y2', H - m.b).style('stroke', '#e8e8e8').style('opacity', 0.35);
+    svg.append('text').attr('x', xt - 4).attr('y', H - m.b - 5).attr('text-anchor', 'end').style('fill', '#7a7a7a').style('font-size', '10px').text('actual ◂');
+    svg.append('text').attr('x', xt + 4).attr('y', H - m.b - 5).style('fill', '#7a7a7a').style('font-size', '10px').text('▸ priced');
+    if (xb < W - m.r - 60) svg.append('text').attr('x', xb + 4).attr('y', H - m.b - 5).style('fill', '#5a5a5a').style('font-size', '10px').text('after ' + fmtDs(new Date(lb)) + ': bond curve, approximate');
+    // right-hand labels for horizontal references
+    const rlab = (v, t, c) => svg.append('text').attr('x', W - m.r + 4).attr('y', y(v) + 3).style('fill', c).style('font-size', '10px').text(t);
+    if (isN(p.policy)) { svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(p.policy)).attr('y2', y(p.policy)).style('stroke', C.pol).style('stroke-dasharray', '6 4').style('opacity', 0.55); rlab(p.policy, 'policy ' + N(p.policy, 0), C.pol); }
     const line = d3.line().x((d) => x(d.x)).y((d) => y(d.y)).curve(d3.curveStepAfter);
-    if (sr.length) svg.append('path').datum(sr).attr('d', line).style('fill', 'none').style('stroke', '#b05a5a').style('stroke-width', 1.2).style('stroke-dasharray', '2 3');
-    if (isN(p.policy)) { svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(p.policy)).attr('y2', y(p.policy)).style('stroke', '#2ee66b').style('stroke-dasharray', '6 4').style('opacity', 0.7);
-      svg.append('text').attr('x', W - m.r - 4).attr('y', y(p.policy) - 4).attr('text-anchor', 'end').style('fill', '#2ee66b').style('font-size', '10px').text('policy rate ' + N(p.policy) + '% (1-week repo)'); }
-    if (sa.length) svg.append('path').datum(sa).attr('d', line).style('fill', 'none').style('stroke', '#8a8a8a').style('stroke-width', 1.4).style('stroke-dasharray', '5 3');
-    if (sj.length) { svg.append('path').datum(sj).attr('d', d3.line().x((d) => x(d.x)).y((d) => y(d.y))).style('fill', 'none').style('stroke', '#ff8c3c').style('stroke-width', 2.2).style('stroke-dasharray', '6 3'); svg.append('text').attr('x', x(sj[1].x) + 4).attr('y', y(g3) + 3).style('fill', '#ff8c3c').style('font-size', '10px').text(N(g3) + '% avg (gap ' + BP(p.gap_bp) + ' bp removed)'); }
-    const pth = svg.append('path').datum(sv).attr('d', line).style('fill', 'none').style('stroke', '#ffd23c').style('stroke-width', 2.6);
-    if (TT.anim && TT.motion()) { const len = pth.node().getTotalLength(); pth.style('stroke-dasharray', len + ' ' + len).style('stroke-dashoffset', len).transition().duration(1400).ease(d3.easeCubicOut).style('stroke-dashoffset', 0); }
-    // change labels at official meetings and every second assumed one
-    n.meets.forEach((mt, i) => { if (!mt.official && i % 2) return; if (Math.abs(mt.chg_bp) < 5) return; svg.append('text').attr('x', x(D(mt.date)) + 3).attr('y', y(mt.policy) + (mt.chg_bp < 0 ? 13 : -5)).style('fill', mt.chg_bp < 0 ? '#2ee66b' : '#ff6b6b').style('font-size', '10px').text(BP(mt.chg_bp)); });
-    if (surv.length) {
-      svg.append('path').datum(surv).attr('d', d3.line().x((d) => x(d.x)).y((d) => y(d.y))).style('fill', 'none').style('stroke', '#3cc8f0').style('stroke-width', 1.2).style('opacity', 0.7);
-      const g = svg.append('g').selectAll('g').data(surv.filter((v) => v.lab)).join('g').attr('transform', (d) => `translate(${x(d.x)},${y(d.y)})`);
-      g.append('circle').attr('r', 4.5).style('fill', '#000').style('stroke', '#3cc8f0').style('stroke-width', 2);
-      g.append('text').attr('x', 7).attr('y', -6).style('fill', '#3cc8f0').style('font-size', '10px').text((d) => d.lab);
-    }
+    if (awh.length > 1) svg.append('path').datum(awh).attr('d', line).style('fill', 'none').style('stroke', C.aw).style('stroke-width', 1.3).style('stroke-dasharray', '4 2');
+    if (real.length > 1) svg.append('path').datum(real).attr('d', d3.line().x((d) => x(d.x)).y((d) => y(d.y))).style('fill', 'none').style('stroke', C.tl).style('stroke-width', 1.5);
+    // what changed the funding rate recently: start of the current AWFC level, if it sits well away from the policy rate
+    if (awh.length > 5 && isN(p.policy)) { const la = awh[awh.length - 1].y, side = Math.sign(la - p.policy); let i = awh.length - 1; while (i > 0 && (awh[i - 1].y - p.policy) * side >= 1) i--; const st = awh[i];
+      if (i > 0 && Math.abs(la - p.policy) >= 1) { const xx = x(st.x); svg.append('circle').attr('cx', xx).attr('cy', y(la)).attr('r', 3).style('fill', C.aw);
+        svg.append('text').attr('x', xx - 6).attr('y', y(la) + 14).attr('text-anchor', 'end').style('fill', '#bdbdbd').style('font-size', '10px').text((la > p.policy ? 'above policy since ' : 'below policy since ') + fmtDs(st.x)); } }
+    if (sr.length) svg.append('path').datum(sr).attr('d', line).style('fill', 'none').style('stroke', C.raw).style('stroke-width', 1.2).style('stroke-dasharray', '2 3');
+    if (sa.length) svg.append('path').datum(sa).attr('d', line).style('fill', 'none').style('stroke', C.ago).style('stroke-width', 1.4).style('stroke-dasharray', '5 3');
+    // market path: area to the policy line + step line; beyond the last bill drawn lighter
+    const svIn = sv.filter((v) => +v.x <= lb + 1), svOut = sv.filter((v) => +v.x >= lb);
+    if (svIn.length && svOut.length && +svIn[svIn.length - 1].x < lb) svIn.push({ x: new Date(lb), y: svIn[svIn.length - 1].y });
+    if (svOut.length && +svOut[0].x > lb) svOut.unshift({ x: new Date(lb), y: svIn.length ? svIn[svIn.length - 1].y : svOut[0].y });
+    if (isN(p.policy)) svg.append('path').datum(sv).attr('d', d3.area().x((d) => x(d.x)).y0(y(p.policy)).y1((d) => y(d.y)).curve(d3.curveStepAfter)).style('fill', C.path).style('opacity', 0.07);
+    const pth = svg.append('path').datum(svIn).attr('d', line).style('fill', 'none').style('stroke', C.path).style('stroke-width', 2.6);
+    if (svOut.length > 1) svg.append('path').datum(svOut).attr('d', line).style('fill', 'none').style('stroke', C.path).style('stroke-width', 2).style('opacity', 0.55).style('stroke-dasharray', '6 3');
+    if (TT.anim && TT.motion()) { const len = pth.node().getTotalLength(); pth.style('stroke-dasharray', len + ' ' + len).style('stroke-dashoffset', len).transition().duration(1200).ease(d3.easeCubicOut).style('stroke-dashoffset', 0); }
+    rlab(sv[sv.length - 1].y, 'path ' + N(sv[sv.length - 1].y, 1), C.path);
+    // level labels at official meetings (rate, and the step below it)
+    showM.filter((mt) => mt.official).forEach((mt, i) => { const xx = x(D(mt.date)), yy = y(mt.policy), nx = showM[showM.indexOf(mt) + 1], wpx = (nx ? x(D(nx.date)) : W - m.r) - xx; if (wpx < 34) return;
+      svg.append('text').attr('x', xx + 4).attr('y', yy - 6).style('fill', C.path).style('font-size', '10px').text(N(mt.policy, 1));
+      if (Math.abs(mt.chg_bp) >= 10) svg.append('text').attr('x', xx + 4).attr('y', yy + 13).style('fill', mt.chg_bp < 0 ? '#2ee66b' : '#ff6b6b').style('font-size', '9px').text(BP(mt.chg_bp)); });
+    // survey (SMP) and polls: markers only, no lines between different questions
+    const sg = svg.append('g').selectAll('g').data(smp).join('g').attr('transform', (d) => `translate(${x(d.x)},${y(d.y)})`);
+    sg.append('circle').attr('r', 4.5).style('fill', '#000').style('stroke', C.smp).style('stroke-width', 2);
+    sg.append('text').attr('x', 7).attr('y', 4).style('fill', C.smp).style('font-size', '10px').text((d) => 'SMP ' + d.lab + ' ' + N(d.y));
+    pl.forEach((q, i) => { const xx = x(D(q.meeting)) + (i ? 0 : 0), yy = y(q.median); if (i && pl[i - 1].meeting === q.meeting) return; const k = pl.filter((z) => z.meeting === q.meeting);
+      svg.append('path').attr('d', d3.symbol(d3.symbolDiamond, 70)()).attr('transform', `translate(${xx},${yy})`).style('fill', C.poll);
+      svg.append('text').attr('x', xx + 8).attr('y', yy + 4).style('fill', C.poll).style('font-size', '10px').text(k.map((z) => z.source).join(', ') + ' ' + N(q.median) + ' (' + fmtDs(D(q.date)) + ')'); });
     // tooltip on meetings
     const tip = d3.select(el).append('div').attr('class', 'tt-tip').style('display', 'none');
     const rule = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', '#ffa028').style('stroke-opacity', 0.6).style('display', 'none');
     svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
       .on('mousemove', (ev) => {
-        const [mx] = d3.pointer(ev); const t = x.invert(mx); const mt = n.meets.filter((q) => D(q.date) <= t).pop(); if (!mt) { tip.style('display', 'none'); rule.style('display', 'none'); return; }
+        const [mx] = d3.pointer(ev); const t = x.invert(mx);
+        if (+t < t0) { const hv = H0.filter((v) => v.x <= t).pop(); if (!hv) return; rule.style('display', null).attr('x1', x(hv.x)).attr('x2', x(hv.x)); tip.style('display', 'block').style('left', Math.min(mx + 14, W - 230) + 'px').style('top', '40px').html('');
+          tip.append('div').attr('class', 'd').text(fmtD(hv.x)); tip.append('div').text('TLREF: ' + N(hv.tl) + '%'); tip.append('div').text('CBRT funding (AWFC): ' + N(hv.aw) + '%'); return; }
+        const mt = showM.filter((q) => D(q.date) <= t).pop(); if (!mt) { tip.style('display', 'none'); rule.style('display', 'none'); return; }
         const ag = p.ago ? p.ago.meets.find((q) => q.date === mt.date) : null;
         rule.style('display', null).attr('x1', x(D(mt.date))).attr('x2', x(D(mt.date)));
         tip.style('display', 'block').style('left', Math.min(mx + 14, W - 230) + 'px').style('top', '40px').html('');
         tip.append('div').attr('class', 'd').text('MPC ' + fmtD(D(mt.date)) + (mt.official ? '' : ' (assumed date)'));
-        tip.append('div').text('Implied policy: ' + N(mt.policy) + '%');
-        tip.append('div').text('Change at meeting: ' + BP(mt.chg_bp) + ' bp');
-        tip.append('div').text('Cumulative: ' + BP(mt.cum_bp) + ' bp');
+        tip.append('div').text('Implied rate after: ' + N(mt.policy) + '% (1-week repo terms)');
+        tip.append('div').text('Step: ' + BP(mt.chg_bp) + ' bp · vs AWFC today: ' + BP(mt.cum_bp) + ' bp');
+        if (isN(p.policy)) tip.append('div').text('vs policy rate: ' + BP(Math.round((mt.policy - p.policy) * 100)) + ' bp');
         if (ag) tip.append('div').text('1M ago: ' + N(ag.policy) + '%');
+        polls().filter((q) => q.meeting === mt.date).forEach((q) => tip.append('div').text(q.source + ' poll (' + fmtDs(D(q.date)) + ', n=' + q.n + '): ' + N(q.median) + '%'));
         tip.append('div').text('Source: ' + mt.src);
       }).on('mouseleave', () => { tip.style('display', 'none'); rule.style('display', 'none'); });
   });
@@ -247,7 +271,7 @@
     tb.replaceChildren(); const p = P(), n = p.now; if (!n) return; const s = p.survey, pol = p.policy, base = isN(n.aofm) ? n.aofm : pol; // reference: CBRT effective funding rate (AWFC)
     const vi = new Map(rows('fx_path').map((r) => [String(r.meeting).slice(0, 10), r.rate_after]));
     let prev = base;
-    n.meets.filter((mt) => mt.days <= 400).forEach((mt, i) => { // 12 months ahead; the full path is in PPK 2
+    n.meets.filter((mt) => mt.days <= 372).forEach((mt, i) => { // 12 months ahead; the full path is in PPK 2
       const tr = tb.insertRow(); if (!mt.official) tr.style.opacity = 0.72;
       const step = isN(prev) ? Math.round((mt.policy - prev) * 100) : null, cum = isN(base) ? Math.round((mt.policy - base) * 100) : null, vp = isN(pol) ? Math.round((mt.policy - pol) * 100) : null; prev = mt.policy;
       cell(tr, fmtD(D(mt.date)) + (mt.official ? '' : '*'), mt.official ? 'yl' : 'mu'); cell(tr, N(mt.days, 0), 'r mu');
@@ -256,7 +280,10 @@
       const dv = ag ? Math.round((mt.policy - ag.policy) * 100) : null; tone(cell(tr, BP(dv), 'r'), dv == null ? null : -dv);
       const v = vi.get(String(mt.date).slice(0, 10)); cell(tr, isN(v) ? N(v) + '%' : '—', 'r');
       cell(tr, isN(v) ? BP(Math.round((mt.policy - v) * 100)) : '—', 'r mu');
-      cell(tr, i === 0 && s ? N(s.ppk_ilk) + '%' : '—', 'r cy'); cell(tr, mt.src, 'mu').style.fontSize = '10px';
+      const pq = polls().filter((z) => z.meeting === mt.date), t12 = s ? Date.UTC(+s.tarih.slice(0, 4) + 1, +s.tarih.slice(5, 7) - 1, 15) : null;
+      const sc = cell(tr, pq.length ? N(pq[0].median) + '%' : i === 0 && s ? N(s.ppk_ilk) + '%' : s && Math.abs(+D(mt.date) - t12) < 25 * 864e5 ? N(s.ppk_12a) + '% ·12M' : '—', 'r cy');
+      sc.title = (pq.length ? pq.map((z) => z.source + ' ' + z.date + ', n=' + z.n + ': ' + z.detail).join('\n') + '\n' : '') + (s ? 'CBRT survey ' + s.tarih.slice(0, 7) + ': next MPC ' + N(s.ppk_ilk) + '%, year-end ' + N(s.ppk_ys) + '%, 12 months ' + N(s.ppk_12a) + '%' : '');
+      cell(tr, mt.src, 'mu').style.fontSize = '10px';
     });
   });
   dash.draw('ois-cum', (el) => { const p = P(), n = p.now; if (!n || !isN(n.aofm)) return; TT.bars(el, n.meets.map((m) => ({ x: D(m.date), y: Math.round((m.policy - n.aofm) * 100) }))
