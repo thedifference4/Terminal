@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-09 16:06 Istanbul
+updated: 2026-12-09 16:57 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-09	SARTN	Finansman	SARTEN AMBALAJ SANAYİ VE TİCARET A.Ş. tarafından ihraç edilen TRSSRTN62818 ISIN kodlu özel sektör tahviline ilişkin 2.kupon faiz oranının %10,0246 olarak açıklanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709399
+2026-12-09	AKBNK	Finansman	XS3404574710 ISIN Kodlu Tahvilin Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709396
+2026-12-09	DEVA	Finansman	TRSDEVAA2719 ISIN Kodlu tahvilin dördüncü kupon faiz oranı hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709390
+2026-12-09	TRYKI	Finansman	TRSTRYK92710 ISIN Kodlu Tahvilin 3.Kupon Dönemine İlişkin Faiz Oranı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709382
+2026-12-09	FONET	Yeni iş	Sivas İl Sağlık Müdürlüğü ile İmzalanan Sözleşme Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709347
+2026-12-09	HRKET	Sermaye	Bağlı Ortaklık Sermaye Artırımı Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1709342
 2026-12-09	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1709341
 2026-12-09	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1709340
 2026-12-09	MEKAG	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1709339
@@ -26,15 +32,11 @@ date	code	type	summary	source	url
 2026-12-09	CAGFA	Finansman	TRSCGDF32719 ISIN Kodlu İhracın 3.Kupon Ödemesinin Gerçekleştirilmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709097
 2026-12-09	PBT	Finansman	Yurtiçi borçlanma aracı ihraç belgesi onayı hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709093
 2026-12-09	VAKVK	Finansman	TRDVVRKA2717 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709092
-2026-12-09	TAMFA	Finansman	TRFTAMF32730 ISIN Kodlu Finansman Bonosunun 1. Kupon Ödemesinin Yapılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709084
-2026-12-09	ISATR	Finansman	Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı kupon ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709080
 2026-12-09	BUCIM	Yönetim	Grup Finans ve Mali İşler Müdürü Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1709064
-2026-12-09	NRBNK	Finansman	TRSNURLA2710 ISIN Kodlu Tahvil Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709051
 2026-12-09	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709042
 2026-12-09	ZERGY	Geri alım	Geri alınan payların bir kısmının elden çıkartılması	KAP	https://www.kap.org.tr/tr/Bildirim/1709022
 2026-12-09	KRDMA	Birleşme	Karçimsa paylarının devralınmasına ilişkin görüşmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1709020
 2026-12-09	ARDYZ	Geri alım	08.12.2026 Tarihli Hisse Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709016
-2026-12-09	LIDFA	Finansman	TRFLDFK32727 ISIN Kodlu Bono Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709003
 2026-12-09	OZYSR	Geri alım	8 Aralık 2026 Tarihli Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709002
 2026-12-09	SUNTK	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708982
 2026-12-09	NETGL	Yönetim	2026 OLAĞANÜSTÜ GENEL KURUL ÇAĞRI İLANI	KAP	https://www.kap.org.tr/tr/Bildirim/1708981
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-04	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1707015
 2026-12-04	MZHLD	Özel durum	Ege Dünya Ticaret Merkezi Ticari ve İktisadi Bütünlüğü İhalesinin Sonucu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707002
 2026-12-04	EPLAS	Özel durum	Ege Dünya Ticaret Merkezi Ticari ve İktisadi Bütünlüğü İhalesinin Sonucu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707001
-2026-12-04	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706976
-2026-12-04	AVGYO	Yatırım	İstanbul İli Arnavutköy ilçesi, Deliyunus Mahallesinde bulunan 944 -261 nolu parsellerin kiraya verilmesi hk	KAP	https://www.kap.org.tr/tr/Bildirim/1706973
 ```
