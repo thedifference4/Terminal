@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: LQD, BWX, BNDX, TIP, AGG, IGOV, JNK, VWOB, DX-Y.NYB, ^VIX
-timestamp: 2026-12-09T16:18:31.750681
+timestamp: 2026-12-09T16:33:22.647246
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-LQD	iShares iBoxx $ Investment Grad	us	USD	103.63	5787427	31.34	0.77	4.85	111.93	101.2	32024093
-BWX	State Street SPDR Bloomberg Int	us	USD	21.105	142995			2.5	23.12	20.83	647087
-BNDX	Vanguard Total International Bo	us	USD	47.815	1482652			4.63	49.31	46.63	5357476
-TIP	iShares TIPS Bond ETF	us	USD	104.7415	469172	11.77	0.84	4.27	111.98	103.76	2229406
-AGG	iShares Core U.S. Aggregate Bon	us	USD	95.8562	3428361	122.27	0.83	4.14	101.46	93.84	12063809
-IGOV	iShares International Treasury 	us	USD	39.71	64390			1.48	43.12	39.23	259760
-JNK	State Street SPDR Bloomberg Hig	us	USD	91.51	1127061	19.17	0.84	6.9	98.03	91.25	4145661
-VWOB	Vanguard Emerging Markets Gover	us	USD	62.825	227788			6.16	68.41	62.34	663182
-DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	104.669					105.31	95.55	
-^VIX	CBOE Volatility Index	us	USD	21.31					40.03	13.38	
+LQD	iShares iBoxx $ Investment Grad	us	USD	103.625	5905850	31.34	0.77	4.85	111.93	101.2	32024093
+BWX	State Street SPDR Bloomberg Int	us	USD	21.1	529950			2.5	23.12	20.83	647087
+BNDX	Vanguard Total International Bo	us	USD	47.805	1610715			4.63	49.31	46.63	5357476
+TIP	iShares TIPS Bond ETF	us	USD	104.745	482899	11.77	0.84	4.27	111.98	103.76	2229406
+AGG	iShares Core U.S. Aggregate Bon	us	USD	95.8638	3597523	122.28	0.83	4.14	101.46	93.84	12063809
+IGOV	iShares International Treasury 	us	USD	39.735	78126			1.48	43.12	39.23	259760
+JNK	State Street SPDR Bloomberg Hig	us	USD	91.465	1295933	19.16	0.84	6.9	98.03	91.25	4145661
+VWOB	Vanguard Emerging Markets Gover	us	USD	62.825	243031			6.16	68.41	62.34	663182
+DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	104.689					105.31	95.55	
+^VIX	CBOE Volatility Index	us	USD	21.3					40.03	13.38	
 ```
