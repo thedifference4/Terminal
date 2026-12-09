@@ -1,7 +1,7 @@
 ## metadata
 market: bist
 symbols: XU100
-timestamp: 2026-12-08T20:24:37.759270
+timestamp: 2026-12-09T08:09:15.142998
 source: yfinance
 successful_count: 1
 failed_count: 0
@@ -11,6 +11,8 @@ timeframe: 1d
 ## stocks
 ```tsv
 symbol	name	close	change	volume	additional_indicators
-TURSG	TURSG	2.72	4.62	299096786	{}
+GLRMK	GLRMK	110.7	3.65	424604	{}
+MPARK	MPARK	424.5	3.28	30208	{}
+ALBRK	ALBRK	7	3.09	2055552	{}
 ```
-total_count: 1
+total_count: 3
