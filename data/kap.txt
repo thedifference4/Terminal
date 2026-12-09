@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-09 09:06 Istanbul
+updated: 2026-12-09 10:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-09	PBT	Finansman	PASHA Yatırım Bankası A.Ş. VDMK İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1709044
+2026-12-09	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709042
+2026-12-09	CAGFA	Finansman	Ek İhraç Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709023
+2026-12-09	ZERGY	Geri alım	Geri alınan payların bir kısmının elden çıkartılması	KAP	https://www.kap.org.tr/tr/Bildirim/1709022
+2026-12-09	KRDMA	Birleşme	Karçimsa paylarının devralınmasına ilişkin görüşmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1709020
+2026-12-09	ARDYZ	Geri alım	08.12.2026 Tarihli Hisse Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709016
 2026-12-09	LIDFA	Finansman	TRFLDFK32727 ISIN Kodlu Bono Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709003
 2026-12-09	OZYSR	Geri alım	8 Aralık 2026 Tarihli Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709002
 2026-12-09	SUNTK	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708982
@@ -34,8 +40,6 @@ date	code	type	summary	source	url
 2026-12-08	EGPRO	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708938
 2026-12-08	HATSN	Özel durum	Gemi Tamir, Bakım ve Onarım Projesinin Teslimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708937
 2026-12-08	AKSGY	Geri alım	Hisse Geri Alım Programı?nın Sonlandırılması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708936
-2026-12-08	GLYHO	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708935
-2026-12-08	SOKE	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708934
 2026-12-08	QUICK	Özel durum	2026 Kasım Ayı Denetimden Geçmemiş Brüt Prim Üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708931
 2026-12-08	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708929
 2026-12-08	ICUGS	Satış	Şirketimizin İştiraki olan Laska Teknoloji A.Ş. nin sermayesindeki payların tamamının veya bir kısmının devrine ilişkin yetkilendirme.	KAP	https://www.kap.org.tr/tr/Bildirim/1708926
@@ -63,8 +67,6 @@ date	code	type	summary	source	url
 2026-12-08	TKNSA	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisinin Atanması	KAP	https://www.kap.org.tr/tr/Bildirim/1708731
 2026-12-08	AKBNK	Finansman	US00971YAP51 ISIN Kodlu Sermaye Benzeri (Basel III uyumlu) (T2) Tahvilin Kupon Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708730
 2026-12-08	SMRVA	Finansman	TRFSUVYA2610 ISIN Kodlu Bono 4.Kupon Ödemesi ve İtfası (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708716
-2026-12-08	OTOSR	Finansman	TRSOTSRA2715 ISIN Kodlu Tahvilin 4.Kupon Oranının Belirlenmesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708710
-2026-12-08	ALNUS	Finansman	TR0SRMD01PJ2 ISIN Kodlu Nitelikli Yatırımcıya Yapılandırılmış Borçlanma Aracının Kupon ve Anapara Ödemesinin Yapılamaması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708709
 2026-12-08	TATEN	Özel durum	TEİAŞ RES Katkı Payı Davası (Bakır Enerji)	KAP	https://www.kap.org.tr/tr/Bildirim/1708700
 2026-12-08	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1708692
 2026-12-08	PBT	Özel durum	Varlık Finansman Fonları İç tüzük değişiklikleri hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708648
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-04	KPEKS	Yeni iş	İhale Sonucu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706826
 2026-12-04	LUKSK	Birleşme	Maddi Duran Varlık Satın Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706805
 2026-12-04	SDTTR	Yeni iş	Yeni İş İlişkisi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706791
-2026-12-04	HKTM	Temettü	Kar Payı Dağıtım Kararının Görüşüldüğü Olağan Genel Kurulu Toplantısının Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1706777
-2026-12-04	BESLR	Sermaye	Kayıtlı Sermaye Tavanı Artırımı ve Şirket Esas Sözleşme Tadili Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706751
 ```
