@@ -107,8 +107,9 @@
     line('Survey 12-month depreciation expectation', P(c.exp_dep), 'CBRT Survey of Market Participants · ' + N(c.usd12, 2));
     line('Net USD return if the survey is right', isN(c.exp_dep) ? PP(((1 + c.tlref / 100) / (1 + c.exp_dep / 100) - 1) * 100 - c.us) + ' pp' : '—', 'if USD/TRY rises as much as the survey expects', isN(c.exp_dep) ? ((1 + c.tlref / 100) / (1 + c.exp_dep / 100) - 1) * 100 - c.us : 0);
     line('USD/TRY volatility (annualised)', P(c.vol, 1), '6M realised, weekly returns: same measure as FRD 6 and FXV 2');
-    line('Carry-to-volatility', N(c.ratio, 1), 'above 1 is usually seen as attractive. TLREF-based here; FRD 6 uses the policy rate. Realised volatility is low because the lira is managed, so the ratio comes out very high', c.ratio >= 1 ? 1 : 0);
+    line('Carry-to-volatility', N(c.ratio, 1), 'above 1 is usually seen as attractive. TLREF-based here; FRD 6 uses the CBRT funding rate. Realised volatility is low because the lira is managed, so the ratio comes out very high', c.ratio >= 1 ? 1 : 0);
     line('1-year breakeven USD/TRY', N(c.be, 4), 'staying in TRY pays as long as USD/TRY stays below this');
+    [...tb.rows].forEach((r) => { if (r.cells[2]) { r.cells[2].style.whiteSpace = 'normal'; r.cells[2].classList.add('mu'); } });
   });
 
 
