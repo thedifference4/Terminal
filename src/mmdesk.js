@@ -239,7 +239,7 @@
     const o = rows('ois_path')[0]; ((o && o.now && o.now.meets) || []).filter((m) => m.official).forEach((m) => inR(m.date) && ev.push([m.date, 'MPC', 'CBRT rate decision (14:00)', null, 'hi']));
     const hz = json('hazine') || {}, st = hz.strategy || {};
     (st.calendar || []).forEach((c) => { if (inR(c.date)) ev.push([c.date, 'Auction', (c.desc || 'DİBS') + ' ' + (c.method === 'Direct sale' ? 'direct sale' : 'auction') + ', settles ' + dL(c.value), null, 'yl']); });
-    (st.redemptions || []).forEach(([d, mkt, pub, tot]) => { if (inR(d)) ev.push([d, 'Redemption', 'Treasury domestic debt payment (market ' + N(mkt / 1e3, 1) + ' bn, public ' + N(pub / 1e3, 1) + ' bn)', tot / 1e3, 'up']); });
+    (st.redemptions || []).forEach(([d, mkt, pub, tot]) => { if (inR(d) && tot / 1e3 >= 2) ev.push([d, 'Redemption', 'Treasury domestic debt payment (market ' + N(mkt / 1e3, 1) + ' bn, public ' + N(pub / 1e3, 1) + ' bn)', tot / 1e3, 'up']); });
     const tm = ((MD().rr || {}).tl_maint || []).slice(-1)[0];
     if (tm) for (let i = 1; i < 12; i++) { const c = addD(tm[0], 14 * i), st = addD(c, 14); if (inR(st)) ev.push([st, 'Reserves', 'Reserve maintenance period ' + dL(st) + '–' + dL(addD(st, 13)) + ' starts (liabilities of ' + dL(c) + ')', null, 'mu']); }
     for (let i = 0; i < 5; i++) { const b = new Date(Date.parse(today.slice(0, 8) + '01T00:00:00Z')); b.setUTCMonth(b.getUTCMonth() + i); const y = b.getUTCFullYear(), m = b.getUTCMonth() + 1, mm = String(m).padStart(2, '0');
