@@ -1,13 +1,13 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-09 11:10 Istanbul
+updated: 2026-12-09 12:13 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
 cpi	ENFLASYON	Yıllık enflasyon Kasım'da %29,77'den %30,08'e yükseldi. Aylık bazda fiyatlar %1,11 arttı.	evds	eco	INFL	3	2026-11
 pka	BEKLENTİ	TCMB Piyasa Katılımcıları Anketi'nde yıl sonu enflasyon beklentisi %29,63'ten %30,04'e yükseldi. Katılımcılar 12 ay sonra doların 60,77 lira olmasını bekliyor.	evds	eco	ECO	2	2026-11
 unemp	İSTİHDAM	İşsizlik oranı Eylül'de %8,4'e yükseldi; bir önceki ay %7,9 seviyesindeydi.	evds	eco	ACT	2	2026-09
-ip	SANAYİ	Sanayi üretimi Eylül'de aylık %2,1 arttı; yıllık bazda değişim %2,4 oldu.	evds	eco	ACT	2	2026-09
+ip	SANAYİ	Sanayi üretimi Eylül'de aylık %2,3 arttı; yıllık bazda değişim %2,4 oldu.	evds	eco	ACT	2	2026-09
 kko	KAPASİTE	İmalat sanayinde kapasite kullanım oranı Kasım'da %74,1 oldu; önceki ay %74,3 seviyesindeydi.	evds	eco	ACT	1	2026-11
 conf	GÜVEN	Tüketici güven endeksi Kasım'da 84,8'den 86,8'e yükseldi. Endeksin 100'ün altında kalması tüketicilerin kötümser olduğuna işaret ediyor.	evds	eco	ACT	1	2026-11
 gdp	BÜYÜME	Türkiye ekonomisi 2026 yılının 3. çeyreğinde yıllık %2,2 büyüdü.	evds	eco	GDP	2	2026-Q3
@@ -30,12 +30,12 @@ bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı Ekim'de %3,24, 
 fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Aralık 2026 vadesinde 52,018'den, Aralık 2027 vadesinde 68,992'den işlem görüyor.	piyasa	deriv	VPPK	2	
 metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %5,09 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
 metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %2,18 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
-vix	OYNAKLIK	Wall Street'in korku endeksi VIX 21,8'de bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
+vix	OYNAKLIK	Wall Street'in korku endeksi VIX 22,6'da bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
 cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 262 baz puan seviyesinde; son bir aydaki değişim %3,3.	piyasa	credit		2	
-breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %10 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 37, teknik görünümü olumlu hisse sayısı 4.	ısı	heat	BIST	2	
+breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %10 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 38, teknik görünümü olumlu hisse sayısı 6.	ısı	heat	BIST	2	
 breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %48 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
-fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde AHGAZ, CCOLA ve ENERY yer alıyor.	skor	heat	TEMEL	2	
-fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: ANSGR, ANHYT, GRSEL, LMKDC. Bu hisselerde temel skor 100 üzerinden 79 puana kadar çıkıyor.	skor	heat	TEMEL	1	
+fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde CCOLA, AHGAZ ve ENERY yer alıyor.	skor	heat	TEMEL	2	
+fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: ANSGR, MAVI, GUBRF, ANHYT. Bu hisselerde temel skor 100 üzerinden 79 puana kadar çıkıyor.	skor	heat	TEMEL	1	
 fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,6 medyan F/K ile Finans, en pahalısı 22,1 F/K ile Metal ve madencilik oldu.	skor	heat	TEMEL	1	
 funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%64), değişken fonlarında SGT (%59), katılım fonlarında ZA2 (%58), serbest fonlarında ZCA (%158).	tefas	funds		1	
 fmm	PARA PİYASASI FONU	Para piyasası fonlarında son bir ayın lideri %3,33 getiriyle PTP oldu; bu tempo yıllık yaklaşık %48'e denk geliyor.	tefas	funds		1	
