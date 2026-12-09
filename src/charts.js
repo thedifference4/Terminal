@@ -16,6 +16,8 @@
   };
 
   // Generic line chart. series: [{name, color, dash, step, values:[{x:Date,y}]}]
+  // extra height handed to a chart by the layout filler (src/fill.js) so it closes the gap under a shorter column
+  window.TT.fillOf = (el) => { el.__ttc = true; const f = +(el.dataset && el.dataset.fillh); return isFinite(f) && f > 0 ? f : 0; };
   window.TT.chart = function (el, series, o) {
     o = o || {};
     d3.select(el).selectAll('*').remove();
@@ -23,7 +25,7 @@
     if (!all.length) { const p = document.createElement('div'); p.className = 'tt-empty'; p.textContent = o.empty || 'No data.'; el.appendChild(p); return; }
     const lg = d3.select(el).append('div').attr('class', 'tt-legend');
     series.forEach((s) => lg.append('span').attr('class', s.dash ? 'dash' : null).style('--sw', s.color).text(s.name));
-    const W = Math.max(260, el.clientWidth), H = o.height || 240;
+    const W = Math.max(260, el.clientWidth), H = (o.height || 240) + TT.fillOf(el);
     const yExt = d3.extent(all.concat((o.refs || []).map((r) => ({ y: r.y }))), (d) => d.y);
     const pad = Math.max(0.25, (yExt[1] - yExt[0]) * 0.08);
     const y = o.log && yExt[0] > 0 ? d3.scaleLog().domain([yExt[0] / 1.08, yExt[1] * 1.08]) : d3.scaleLinear().domain([yExt[0] - pad, yExt[1] + pad]).nice();
@@ -93,7 +95,7 @@
     if (!data.length) return;
     const lg = d3.select(el).append('div').attr('class', 'tt-legend');
     lg.append('span').style('--sw', o.color).text(o.label || '');
-    const W = Math.max(260, el.clientWidth), H = o.height || 110;
+    const W = Math.max(260, el.clientWidth), H = (o.height || 110) + TT.fillOf(el);
     const yF = o.yFmt || ((v) => TT.f1(v) + '%'), tF = o.tipFmt || ((v) => TT.f2(v) + '%');
     const spanD = data.length > 1 ? Math.abs(data[data.length - 1].x - data[0].x) / 864e5 : 0; const xF = spanD > 0 && spanD < 150 ? TT.dShort : TT.mShort;
     const m = { t: 6, r: 14, b: 22, l: 40 };
@@ -125,7 +127,7 @@
     if (!all.length) return;
     const lg = d3.select(el).append('div').attr('class', 'tt-legend');
     series.forEach((s) => lg.append('span').attr('class', s.dash ? 'dash' : null).style('--sw', s.color).text(s.name));
-    const W = Math.max(280, el.clientWidth), H = o.height || 260, m = { t: 8, r: 16, b: 24, l: 44 };
+    const W = Math.max(280, el.clientWidth), H = (o.height || 260) + TT.fillOf(el), m = { t: 8, r: 16, b: 24, l: 44 };
     // x starts at 0 for maturity curves; series with negative x or o.xFit use their own extent
     const xe = d3.extent(all, (d) => d.x), xFit = o.xFit || xe[0] < 0;
     const x = d3.scaleLinear().domain(xFit ? [xe[0], xe[1]] : [0, xe[1] * 1.03]).range([m.l, W - m.r]);
