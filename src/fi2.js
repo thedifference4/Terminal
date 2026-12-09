@@ -133,7 +133,7 @@
 
   // ---------- WB: world government bond monitor ----------
   let wbFilter = 'ALL', wbSort = { k: 'y10', dir: -1 };
-  const inGroup = (r) => wbFilter === 'ALL' || r.group === wbFilter || (wbFilter === 'DM' && (r.group === 'US' || r.group === 'EZ'));
+  const inGroup = (r) => !r.stale && (wbFilter === 'ALL' || r.group === wbFilter || (wbFilter === 'DM' && (r.group === 'US' || r.group === 'EZ')));
   dash.draw('wb-table', (tb) => {
     tb.replaceChildren();
     rows('wb').filter(inGroup).sort((a, b) => ((a[wbSort.k] ?? -1e9) > (b[wbSort.k] ?? -1e9) ? 1 : -1) * wbSort.dir).forEach((r) => {
@@ -189,7 +189,7 @@
   dash.draw('wb-age', (el) => {
     const raw = (window.TT_RAW && window.TT_RAW.wgb) || ''; const m = /fetched:\s*(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/.exec(raw);
     const w = rows('wb'); const st = w.filter((r) => r.stale).length;
-    el.textContent = m ? 'Updated ' + m[3] + '.' + m[2] + '.' + m[1] + ' ' + m[4] + ':' + m[5] + (st ? ' · ' + st + ' of ' + w.length + ' countries have no live source and show their last snapshot (greyed, * in WB 2) ·' : ' ·') : '';
+    el.textContent = m ? 'Updated ' + m[3] + '.' + m[2] + '.' + m[1] + ' ' + m[4] + ':' + m[5] + (st ? ' · ' + st + ' of ' + w.length + ' countries without a quote in the last four days are left out (' + w.filter((r) => r.stale).map((r) => r.country).join(', ') + ') ·' : ' ·') : '';
   });
   // KPIs on the WB page
   const kv = (name, fn) => dash.draw(name, (el) => { const r = fn(); el.textContent = r && r.text != null ? r.text : '—'; if (r && 'tone' in r) tone(el, r.tone, r.inv); });
