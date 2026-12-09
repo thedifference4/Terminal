@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-09 21:07 Istanbul
+updated: 2026-12-09 22:09 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-09	ATAKP	Yönetim	Olağanüstü Genel Kurul Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1709602
+2026-12-09	TOASO	Özel durum	Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709600
+2026-12-09	TOASO	Yeni iş	Stellantis Europe S.P.A ile araç üretimine ilişkin sözleşmenin imzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709597
+2026-12-09	DENGE	Sermaye	Tahsisli sermaye artırımına katılacak kişi değişikliği hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709596
+2026-12-09	AAGYO	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1709595
+2026-12-09	SMRTG	Finansman	TRFSMARA2614 ISIN Kodlu Finansman Bonosu İkinci Kupon Ödemesi Faiz Oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1709594
+2026-12-09	LMKDC	Özel durum	2026 Yılı Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Rapor Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1709593
 2026-12-09	EKIM	Geri alım	9 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709592
 2026-12-09	SSAAT	Özel durum	Bağlı ortaklığımızın esas sözleşme değişikliğinin tescil edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709591
 2026-12-09	MERKO	Geri alım	Pay Geri Alım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709590
@@ -33,7 +40,6 @@ date	code	type	summary	source	url
 2026-12-09	ULUUN	Geri alım	09.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709527
 2026-12-09	TTKOM	Finansman	26 Ekim 2026 Tarihli Kulüp Kredisi Anlaşması / İki Yeni Banka Eklenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709524
 2026-12-09	ULUFA	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709522
-2026-12-09	AHGAZ	Geri alım	9.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709521
 2026-12-09	SISE	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1709513
 2026-12-09	AGHOL	Yönetim	Genel Kurul Toplantısında alınan bazı kararlara ilişkin dava açılması	KAP	https://www.kap.org.tr/tr/Bildirim/1709506
 2026-12-09	MAVI	Yatırım	1 Şubat 2026 - 31 Ekim 2026 Finansal Sonuçlar Yatırımcı Sunumu	KAP	https://www.kap.org.tr/tr/Bildirim/1709505
@@ -56,7 +62,6 @@ date	code	type	summary	source	url
 2026-12-09	HPY	Ortak işlemi	08.12.2026 Tarihli Özel durum açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1709423
 2026-12-09	LIDFA	Finansman	TRFLDFK42718 ISIN Kodlu Bono Kupon Oranı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709412
 2026-12-09	SARTN	Finansman	SARTEN AMBALAJ SANAYİ VE TİCARET A.Ş. tarafından ihraç edilen TRSSRTN62818 ISIN kodlu özel sektör tahviline ilişkin 2.kupon faiz oranının %10,0246 olarak açıklanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709399
-2026-12-09	AKBNK	Finansman	XS3404574710 ISIN Kodlu Tahvilin Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709396
 2026-12-09	FONET	Yeni iş	Sivas İl Sağlık Müdürlüğü ile İmzalanan Sözleşme Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709347
 2026-12-09	HRKET	Sermaye	Bağlı Ortaklık Sermaye Artırımı Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1709342
 2026-12-09	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1709341
@@ -149,7 +154,6 @@ date	code	type	summary	source	url
 2026-12-07	ANHYT	Özel durum	01.01.2026-30.11.2026 dönemine ait prim üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708021
 2026-12-07	KRDMA	Özel durum	Cezayir'e ray tedariki için imzalanan iki sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1708017
 2026-12-07	QUICK	Yönetim	Olağanüstü Genel Kurul Kararlarının Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1708015
-2026-12-07	KARCL	Yönetim	Yönetim Kurulu Üyeliğindeki Değişiklik Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708014
 2026-12-07	ANSGR	Özel durum	11.2026 Dönemi Brüt Prim Üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1707856
 2026-12-07	MEDTR	Yeni iş	Fethiye Devlet Hastanesi İhalesinin Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707855
 2026-12-07	ISGYO	Sermaye	Kayıtlı Sermaye Tavanı Süresinin Uzatılmasına Yönelik SPK Başvurusu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707791
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-12-07	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1707570
 2026-12-07	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1707557
 2026-12-07	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1707525
-2026-12-07	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1707463
-2026-12-07	PSDTC	Sermaye	Bedelsiz Sermaye Artırımına İlişkin Şirket Esas Sözleşmesinin Tescil ve İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1707462
-2026-12-07	TURGG	Sermaye	Esas Sözleşmenin Tescili (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707385
-2026-12-07	NTHOL	Yatırım	KKTC'de Turistik Tesis ve Güneş Enerjisi Yatırımları Kapsamında Uzun Vadeli Kira Sözleşmesi İmzalanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707382
 ```
