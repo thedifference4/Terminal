@@ -8,14 +8,14 @@
   const PC = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 1 : d) + '%' : '—';
   const S = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), 2) : '—';
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-  const LABEL = (s) => !isN(s) ? '—' : s > 0.5 ? 'Güçlü pozitif' : s >= 0.1 ? 'Pozitif' : s <= -0.5 ? 'Güçlü negatif' : s <= -0.1 ? 'Negatif' : 'Nötr';
+  const LABEL = (s) => !isN(s) ? '—' : s > 0.5 ? 'Strong positive' : s >= 0.1 ? 'Positive' : s <= -0.5 ? 'Strong negative' : s <= -0.1 ? 'Negative' : 'Neutral';
   const COLOR = (s) => !isN(s) ? '#2a2a2a' : s > 0.5 ? '#0f8a3c' : s >= 0.3 ? '#16723a' : s >= 0.1 ? '#22543a' : s > -0.1 ? '#3a3a3a' : s > -0.3 ? '#5c2a2a' : s > -0.5 ? '#8a2626' : '#c42020';
   const VOTES = [['v_sma20', 'SMA20'], ['v_sma50', 'SMA50'], ['v_sma200', 'SMA200'], ['v_st', 'Supertrend'], ['v_adx', 'ADX/DMI'], ['v_ichi', 'Ichimoku'], ['v_psar', 'Parabolic SAR'],
     ['v_rsi', 'RSI(14)'], ['v_stoch', 'Stokastik'], ['v_cci', 'CCI(20)'], ['v_macd', 'MACD'], ['v_mom', 'Momentum'], ['v_mfi', 'MFI(14)'], ['v_obv', 'OBV']];
-  const HEAT = { hb: ['heat_bist', 'BIST 100', 'bist'], hx: ['heat_bistx', 'BIST 100 dışı', 'bist'], hn: ['heat_ndx', 'Nasdaq-100', 'us'], hu: ['heat_usx', 'ABD · NDX dışı', 'us'] };
+  const HEAT = { hb: ['heat_bist', 'BIST 100', 'bist'], hx: ['heat_bistx', 'BIST ex-100', 'bist'], hn: ['heat_ndx', 'Nasdaq-100', 'us'], hu: ['heat_usx', 'US · ex-NDX', 'us'] };
   const rows = (id) => { const d = dash.data(id); return d && d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
   const find = (id, s) => rows(id).find((r) => String(r.symbol) === s);
-  const PER = (p) => { const m = /^(\d{4})\/(\d{2})$/.exec(String(p || '')); return m ? m[1] + '/' + ({ '03': 'Ç1', '06': 'Ç2', '09': 'Ç3', '12': 'Ç4' }[m[2]] || m[2]) : '—'; };
+  const PER = (p) => { const m = /^(\d{4})\/(\d{2})$/.exec(String(p || '')); return m ? m[1] + '/' + ({ '03': 'Q1', '06': 'Q2', '09': 'Q3', '12': 'Q4' }[m[2]] || m[2]) : '—'; };
 
   function locate(sym, ctx) {
     // ctx: 'bist' | 'us' | '' ; technical row from the matching heat files, fundamentals from fa_*
@@ -55,68 +55,68 @@
       '<div class="fu-h"><b>' + esc(sym) + '</b> ' + esc(name) + ' <a href="#" class="hi" data-dcf="' + esc(sym) + '" title="Open A · ANALYSIS › DCF for this stock" style="font-size:11px;margin-left:8px">DCF / analysis →</a></div>' +
       '<div class="fu-s">' + esc([f.sector, o.src ? o.src[1] : '', o.mkt === 'us' ? 'Nasdaq / NYSE' : 'Borsa İstanbul'].filter(Boolean).join(' · ')) + '</div>' +
       '<div class="sc-top"><div class="sc-px">' + N(price) + ' <small>' + (cur === '$' ? 'USD' : 'TL') + '</small></div>' +
-      [['1G', t.chg1d], ['1H', t.chg1w], ['1A', t.chg1m]].map(([l, v]) => '<div class="sc-ch"><span>' + l + '</span><b class="' + ud(v) + '">' + PC(v) + '</b></div>').join('') +
-      (isN(f.mcap) ? '<div class="sc-ch"><span>Piyasa değeri</span><b>' + BN(f.mcap, cur) + '</b></div>' : '') +
+      [['1D', t.chg1d], ['1W', t.chg1w], ['1M', t.chg1m]].map(([l, v]) => '<div class="sc-ch"><span>' + l + '</span><b class="' + ud(v) + '">' + PC(v) + '</b></div>').join('') +
+      (isN(f.mcap) ? '<div class="sc-ch"><span>Market cap</span><b>' + BN(f.mcap, cur) + '</b></div>' : '') +
       (isN(t.hi52) ? '<div class="sc-ch"><span>52H zirveden</span><b class="' + ud(t.hi52) + '">' + PC(t.hi52) + '</b></div>' : '') + '</div>' +
-      '<div class="sc-gs">' + gauge(comb, 'Birleşik (½ teknik + ½ temel)') + gauge(tech, 'Teknik derece') + gauge(fund, 'Temel skor ' + (isN(f.fscore) ? N(f.fscore, 0) + '/100' : '')) + '</div><div class="sc-chart"></div>';
+      '<div class="sc-gs">' + gauge(comb, 'Combined (½ technical + ½ fundamental)') + gauge(tech, 'Technical rating') + gauge(fund, 'Fundamental score ' + (isN(f.fscore) ? N(f.fscore, 0) + '/100' : '')) + '</div><div class="sc-chart"></div>';
     // technical
-    let L1 = '<div><h3>TEKNİK</h3>';
+    let L1 = '<div><h3>TECHNICAL</h3>';
     if (o.tech) {
       L1 += '<div class="sc-votes">' + VOTES.filter(([k]) => isN(t[k])).map(([k, n]) => '<span class="' + (t[k] > 0 ? 'up' : t[k] < 0 ? 'dn' : 'mu') + '">' + (t[k] > 0 ? '▲' : t[k] < 0 ? '▼' : '•') + ' ' + n + '</span>').join('') + '</div>' +
-        tbl([['Trend / osilatör derecesi', S(t.ma_rating) + ' / ' + S(t.osc_rating)],
-          ['RSI(14)', N(t.rsi, 1) + (isN(t.rsi) ? (t.rsi >= 70 ? ' · aşırı alım' : t.rsi <= 30 ? ' · aşırı satım' : '') : ''), isN(t.rsi) ? (t.rsi >= 70 ? 'dn' : t.rsi <= 30 ? 'up' : '') : ''],
+        tbl([['Trend / oscillator rating', S(t.ma_rating) + ' / ' + S(t.osc_rating)],
+          ['RSI(14)', N(t.rsi, 1) + (isN(t.rsi) ? (t.rsi >= 70 ? ' · overbought' : t.rsi <= 30 ? ' · oversold' : '') : ''), isN(t.rsi) ? (t.rsi >= 70 ? 'dn' : t.rsi <= 30 ? 'up' : '') : ''],
           ['Stokastik %K · CCI · MFI', N(t.stoch_k, 0) + ' · ' + N(t.cci, 0) + ' · ' + N(t.mfi, 0)],
-          ['ADX (+DI / −DI)', isN(t.adx) ? N(t.adx, 0) + ' (' + N(t.pdi, 0) + ' / ' + N(t.mdi, 0) + ')' + (t.adx >= 25 ? (t.pdi > t.mdi ? ' · güçlü yükseliş' : ' · güçlü düşüş') : '') : '—'],
+          ['ADX (+DI / −DI)', isN(t.adx) ? N(t.adx, 0) + ' (' + N(t.pdi, 0) + ' / ' + N(t.mdi, 0) + ')' + (t.adx >= 25 ? (t.pdi > t.mdi ? ' · strong uptrend' : ' · strong downtrend') : '') : '—'],
           ['MACD histogram', N(t.macd_hist, 3), ud(t.macd_hist)],
-          ['20G / 50G / 200G ortalamaya uzaklık', PC(vs(t.ma20)) + ' / ' + PC(vs(t.ma50)) + ' / ' + PC(vs(t.ma200))],
-          ['Ichimoku · Supertrend · SAR', (isN(t.ichimoku) ? (t.ichimoku > 0 ? 'bulut üstü' : t.ichimoku < 0 ? 'bulut altı' : 'bulut içi') : '—') + ' · ' + (isN(t.supertrend) ? (t.supertrend > 0 ? '▲' : '▼') : '—') + ' · ' + (isN(t.psar) ? (t.price > t.psar ? '▲ ' : '▼ ') + N(t.psar) : '—')],
+          ['Distance to the 20/50/200-day averages', PC(vs(t.ma20)) + ' / ' + PC(vs(t.ma50)) + ' / ' + PC(vs(t.ma200))],
+          ['Ichimoku · Supertrend · SAR', (isN(t.ichimoku) ? (t.ichimoku > 0 ? 'above cloud' : t.ichimoku < 0 ? 'below cloud' : 'in cloud') : '—') + ' · ' + (isN(t.supertrend) ? (t.supertrend > 0 ? '▲' : '▼') : '—') + ' · ' + (isN(t.psar) ? (t.price > t.psar ? '▲ ' : '▼ ') + N(t.psar) : '—')],
           ['Bollinger %B · ATR %', N(t.bbp, 2) + ' · ' + N(t.atrp, 1)],
           ['Hacim (20G ortalamaya)', isN(t.relvol) ? N(t.relvol, 1) + '×' : '—', isN(t.relvol) && t.relvol >= 2 ? 'yl' : ''],
-          ['SMA50 / SMA200 kesişimi', t.cross === 'golden' ? 'Golden cross (son 10 gün)' : t.cross === 'death' ? 'Death cross (son 10 gün)' : '—', t.cross === 'golden' ? 'up' : t.cross === 'death' ? 'dn' : ''],
+          ['SMA50 / SMA200 cross', t.cross === 'golden' ? 'Golden cross (last 10 days)' : t.cross === 'death' ? 'Death cross (last 10 days)' : '—', t.cross === 'golden' ? 'up' : t.cross === 'death' ? 'dn' : ''],
           ['Trend', esc(t.trend || '—')]]);
-    } else L1 += '<p class="note">Bu hisse teknik ısı haritası evreninde yok.</p>';
+    } else L1 += '<p class="note">This stock is not in the technical heat-map universe.</p>';
     L1 += '</div>';
     // fundamentals
     let R1 = '<div><h3>TEMEL' + (f.fsrc === 'K' ? ' · KAP ' + PER(f.fper) + ' · son 12 ay' : f.fsrc === 'T' ? ' · TradingView' : '') + '</h3>';
     if (o.fa) {
-      R1 += '<div class="sc-ps">' + pill(f.s_val, 'Değerleme') + pill(f.s_prof, 'Karlılık') + pill(f.s_growth, 'Büyüme') + pill(f.s_health, 'Sağlamlık') + pill(f.s_cash, 'Nakit akışı') + '</div>' +
-        '<table class="tb"><thead><tr><th></th><th class="r">Hisse</th><th class="r">Sektör medyanı</th></tr></thead>' +
-        [['F/K', N(f.pe, 1), N(f.sec_pe, 1)], ['PD/DD', N(f.pb, 2), N(f.sec_pb, 2)], ['FD/FAVÖK', N(f.ev_ebitda, 1), N(f.sec_ev, 1)], ['PEG', N(f.peg, 2), ''], ['F/Satış · F/SNA', N(f.ps, 2) + ' · ' + N(f.p_fcf, 1), '']]
+      R1 += '<div class="sc-ps">' + pill(f.s_val, 'Valuation') + pill(f.s_prof, 'Profitability') + pill(f.s_growth, 'Growth') + pill(f.s_health, 'Health') + pill(f.s_cash, 'Cash flow') + '</div>' +
+        '<table class="tb"><thead><tr><th></th><th class="r">Stock</th><th class="r">Sector median</th></tr></thead>' +
+        [['F/K', N(f.pe, 1), N(f.sec_pe, 1)], ['PD/DD', N(f.pb, 2), N(f.sec_pb, 2)], ['EV/EBITDA', N(f.ev_ebitda, 1), N(f.sec_ev, 1)], ['PEG', N(f.peg, 2), ''], ['P/S · P/FCF', N(f.ps, 2) + ' · ' + N(f.p_fcf, 1), '']]
           .map(([a, b, c]) => '<tr><td class="mu">' + a + '</td><td class="r">' + b + '</td><td class="r mu">' + c + '</td></tr>').join('') + '</table>' +
         tbl([['ROE · ROA · ROIC', PC(f.roe) + ' · ' + PC(f.roa) + ' · ' + PC(f.roic)],
-          ['Brüt · faaliyet · net marj', PC(f.gross_margin) + ' · ' + PC(f.op_margin) + ' · ' + PC(f.net_margin)],
-          ['Gelir / kâr büyümesi', PC(f.rev_g) + ' / ' + PC(f.eps_g), ud(f.eps_g)],
-          ['Borç / özkaynak · cari oran', N(f.de, 2) + ' · ' + N(f.cr, 2)],
-          ['Temettü verimi', PC(f.dy, 2)],
+          ['Gross · operating · net margin', PC(f.gross_margin) + ' · ' + PC(f.op_margin) + ' · ' + PC(f.net_margin)],
+          ['Revenue / profit growth', PC(f.rev_g) + ' / ' + PC(f.eps_g), ud(f.eps_g)],
+          ['Debt / equity · current ratio', N(f.de, 2) + ' · ' + N(f.cr, 2)],
+          ['Dividend yield', PC(f.dy, 2)],
           ['Piotroski F · Altman Z', N(f.piotroski, 0) + '/9 · ' + N(f.altman, 1)]].concat(f.fsrc === 'K' ? [
-          ['Net kâr (12 ay) · son çeyrek', BN(f.net_ttm) + ' · ' + BN(f.q_net), ud(f.net_ttm)],
-          ['Satış · FAVÖK (12 ay)', BN(f.sales_ttm) + ' · ' + BN(f.ebitda_ttm)],
-          ['Özkaynak · net borç', BN(f.equity) + ' · ' + BN(f.net_debt)],
-          ['Net YP pozisyonu / özkaynak · ihracat payı', PC(f.fxpos, 0) + ' · ' + (isN(f.exp_share) ? N(f.exp_share, 0) + '%' : '—'), isN(f.fxpos) && f.fxpos <= -50 ? 'dn' : '']] : [])
+          ['Net profit (12M) · last quarter', BN(f.net_ttm) + ' · ' + BN(f.q_net), ud(f.net_ttm)],
+          ['Sales · EBITDA (12M)', BN(f.sales_ttm) + ' · ' + BN(f.ebitda_ttm)],
+          ['Equity · net debt', BN(f.equity) + ' · ' + BN(f.net_debt)],
+          ['Net FX position / equity · export share', PC(f.fxpos, 0) + ' · ' + (isN(f.exp_share) ? N(f.exp_share, 0) + '%' : '—'), isN(f.fxpos) && f.fxpos <= -50 ? 'dn' : '']] : [])
           .concat(isN(f.cfo_ttm) ? [
-            ['Faaliyet nakit akışı · yatırım harcaması', BN(f.cfo_ttm) + ' · ' + BN(f.capex_ttm), ud(f.cfo_ttm)],
-            ['Serbest nakit akışı · FCF verimi', BN(f.fcf_ttm) + ' · ' + PC(f.fcf_yield), ud(f.fcf_ttm)],
-            ['FNA / net kâr · FNA / FAVÖK', (isN(f.cfo_ni) ? N(f.cfo_ni, 2) + '×' : '—') + ' · ' + (isN(f.cash_conv) ? N(f.cash_conv, 0) + '%' : '—'), isN(f.cfo_ni) ? (f.cfo_ni >= 1 ? 'up' : f.cfo_ni < 0.5 ? 'dn' : '') : ''],
-            ['Net borç / FAVÖK · faiz karşılama', (isN(f.nd_ebitda) ? (f.nd_ebitda < 0 ? 'net nakit' : N(f.nd_ebitda, 1) + '×') : '—') + ' · ' + (isN(f.int_cov) ? N(f.int_cov, 1) + '×' : '—')],
-            ['Son çeyrek net kâr / satış (yıllık)', (f.q_turn || PC(f.q_net_yoy, 0)) + ' / ' + PC(f.q_sales_yoy, 0), f.q_turn === 'zarardan kâra' ? 'up' : f.q_turn === 'kârdan zarara' ? 'dn' : ud(f.q_net_yoy)],
-            ['Nakit akış skoru', isN(f.cf_score) ? N(f.cf_score, 0) + '/100' : '—', isN(f.cf_score) ? (f.cf_score >= 60 ? 'up' : f.cf_score <= 40 ? 'dn' : '') : '']] : []));
-    } else R1 += '<p class="note">' + (o.mkt === 'us' ? 'Temel veri yalnız Nasdaq-100 hisseleri için hesaplanıyor.' : 'Bu hisse için temel veri yok.') + '</p>';
+            ['Operating cash flow · capex', BN(f.cfo_ttm) + ' · ' + BN(f.capex_ttm), ud(f.cfo_ttm)],
+            ['Free cash flow · FCF yield', BN(f.fcf_ttm) + ' · ' + PC(f.fcf_yield), ud(f.fcf_ttm)],
+            ['OCF / net profit · OCF / EBITDA', (isN(f.cfo_ni) ? N(f.cfo_ni, 2) + '×' : '—') + ' · ' + (isN(f.cash_conv) ? N(f.cash_conv, 0) + '%' : '—'), isN(f.cfo_ni) ? (f.cfo_ni >= 1 ? 'up' : f.cfo_ni < 0.5 ? 'dn' : '') : ''],
+            ['Net debt / EBITDA · interest cover', (isN(f.nd_ebitda) ? (f.nd_ebitda < 0 ? 'net nakit' : N(f.nd_ebitda, 1) + '×') : '—') + ' · ' + (isN(f.int_cov) ? N(f.int_cov, 1) + '×' : '—')],
+            ['Last-quarter net profit / sales (y/y)', (f.q_turn || PC(f.q_net_yoy, 0)) + ' / ' + PC(f.q_sales_yoy, 0), f.q_turn === 'zarardan kâra' ? 'up' : f.q_turn === 'kârdan zarara' ? 'dn' : ud(f.q_net_yoy)],
+            ['Cash-flow score', isN(f.cf_score) ? N(f.cf_score, 0) + '/100' : '—', isN(f.cf_score) ? (f.cf_score >= 60 ? 'up' : f.cf_score <= 40 ? 'dn' : '') : '']] : []));
+    } else R1 += '<p class="note">' + (o.mkt === 'us' ? 'Fundamentals are computed for Nasdaq-100 stocks only.' : 'No fundamental data for this stock.') + '</p>';
     R1 += '</div>';
     // fund ownership (BIST)
     let F1 = '';
     const fh = o.mkt === 'bist' ? find('fund_hold_top', sym) : null;
     if (fh) {
       const hs = String(fh.holders || '').split(',').filter(Boolean).map((x) => x.split(':'));
-      F1 = '<h3>FONLARDAKİ PAY · KAP PORTFÖY RAPORLARI</h3><div class="sc-top"><div class="sc-ch"><span>Fonlardaki değer</span><b>' + BN(fh.value) + '</b></div><div class="sc-ch"><span>Fon sayısı</span><b>' + N(fh.funds, 0) + '</b></div>' +
-        (isN(f.mcap) && f.mcap > 0 ? '<div class="sc-ch"><span>Piyasa değerine oranı</span><b>' + N(fh.value / f.mcap * 100, 2) + '%</b></div>' : '') +
-        '<div class="sc-ch"><span>En yüksek ağırlık</span><b>' + hs.map(([c, w]) => esc(c) + ' ' + N(+w, 1) + '%').join(' · ') + '</b></div></div>' +
-        '<p class="note"><a href="#" data-sc-go="1">Bu hisseyi tutan tüm fonlar: Funds &amp; ETFs › FHLD ↗</a></p>';
+      F1 = '<h3>HELD BY FUNDS · KAP PORTFOLIO REPORTS</h3><div class="sc-top"><div class="sc-ch"><span>Value held by funds</span><b>' + BN(fh.value) + '</b></div><div class="sc-ch"><span>Funds holding</span><b>' + N(fh.funds, 0) + '</b></div>' +
+        (isN(f.mcap) && f.mcap > 0 ? '<div class="sc-ch"><span>Share of market cap</span><b>' + N(fh.value / f.mcap * 100, 2) + '%</b></div>' : '') +
+        '<div class="sc-ch"><span>Largest weight</span><b>' + hs.map(([c, w]) => esc(c) + ' ' + N(+w, 1) + '%').join(' · ') + '</b></div></div>' +
+        '<p class="note"><a href="#" data-sc-go="1">All funds holding this stock: Funds &amp; ETFs › FHLD ↗</a></p>';
     }
     const links = o.mkt === 'us'
       ? '<a href="https://www.tradingview.com/symbols/' + encodeURIComponent(sym) + '/" target="_blank" rel="noopener">TradingView ↗</a>'
-      : '<a href="https://www.tradingview.com/symbols/BIST-' + encodeURIComponent(sym) + '/" target="_blank" rel="noopener">TradingView ↗</a> · <a href="https://www.kap.org.tr/tr/arama/' + encodeURIComponent(sym) + '" target="_blank" rel="noopener">KAP ↗</a> · <a href="https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/sirket-karti.aspx?hisse=' + encodeURIComponent(sym) + '" target="_blank" rel="noopener">İş Yatırım şirket kartı ↗</a>';
+      : '<a href="https://www.tradingview.com/symbols/BIST-' + encodeURIComponent(sym) + '/" target="_blank" rel="noopener">TradingView ↗</a> · <a href="https://www.kap.org.tr/tr/arama/' + encodeURIComponent(sym) + '" target="_blank" rel="noopener">KAP ↗</a> · <a href="https://www.isyatirim.com.tr/tr-tr/analiz/hisse/Sayfalar/sirket-karti.aspx?hisse=' + encodeURIComponent(sym) + '" target="_blank" rel="noopener">İş Yatırım company card ↗</a>';
     h += '<div class="fu-g">' + L1 + R1 + '</div>' + F1 + '<p class="note">' + links + '</p>' +
-      '<p class="note">Teknik: günlük kapanışlar, 14 gösterge, TradingView Technical Ratings kuralları (−1…+1). Temel: 0–100 havuz içi yüzdelik; BIST’te mali tablolar KAP finansal raporlarından. Birleşik skor = ½ teknik + ½ (temel − 50) / 50.</p></div>';
+      '<p class="note">Technical: daily closes, 14 indicators, TradingView Technical Ratings rules (−1…+1). Fundamental: 0–100 percentile within the pool; BIST financials from KAP reports. Combined score = ½ technical + ½ (fundamental − 50) / 50.</p></div>';
     box.innerHTML = h; box.hidden = false; box.scrollTop = 0;
     const ch = box.querySelector('.sc-chart'); if (ch && window.STchart) window.STchart(ch, sym);
     return true;

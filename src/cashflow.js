@@ -14,14 +14,14 @@
   const st = { uni: 'b100', color: 'cf_score', sort: 'cf_score', dir: -1 };
   // metric: [label, format, scale for colour (value → −1…+1), better]
   const M = {
-    cf_score: ['Nakit akış skoru', (v) => N(v, 0), (v) => (v - 50) / 35],
+    cf_score: ['Cash-flow score', (v) => N(v, 0), (v) => (v - 50) / 35],
     fcf_yield: ['FCF verimi', (v) => PC(v), (v) => v / 10],
-    cfo_ni: ['Faaliyet nakit akışı / net kâr', (v) => X(v, 2), (v) => (v - 1) / 0.8],
-    cash_conv: ['Nakde dönüşüm (FNA / FAVÖK)', (v) => N(v, 0) + '%', (v) => (v - 70) / 50],
-    nd_ebitda: ['Net borç / FAVÖK', (v) => X(v), (v) => -(v - 1.5) / 2.5],
-    int_cov: ['Faiz karşılama (FAVÖK / finansman gid.)', (v) => X(v), (v) => (v - 3) / 4],
-    capex_sales: ['Yatırım harcaması / satış', (v) => N(v, 1) + '%', (v) => -(v - 6) / 10],
-    fcf_m: ['FCF marjı', (v) => PC(v), (v) => v / 12],
+    cfo_ni: ['Operating cash flow / net profit', (v) => X(v, 2), (v) => (v - 1) / 0.8],
+    cash_conv: ['Cash conversion (OCF / EBITDA)', (v) => N(v, 0) + '%', (v) => (v - 70) / 50],
+    nd_ebitda: ['Net debt / EBITDA', (v) => X(v), (v) => -(v - 1.5) / 2.5],
+    int_cov: ['Interest cover (EBITDA / finance costs)', (v) => X(v), (v) => (v - 3) / 4],
+    capex_sales: ['Capital expenditure / sales', (v) => N(v, 1) + '%', (v) => -(v - 6) / 10],
+    fcf_m: ['FCF margin', (v) => PC(v), (v) => v / 12],
   };
   const COLOR = (s) => !isN(s) ? '#2a2a2a' : s > 0.6 ? '#0f8a3c' : s >= 0.3 ? '#16723a' : s >= 0.1 ? '#22543a' : s > -0.1 ? '#3a3a3a' : s > -0.3 ? '#5c2a2a' : s > -0.6 ? '#8a2626' : '#c42020';
   function pool() {
@@ -34,34 +34,34 @@
   const lab = (el, t) => { const s = document.createElement('span'); s.className = 'mu'; s.style.margin = '0 4px 0 8px'; s.textContent = t; el.appendChild(s); };
 
   dash.draw('cf-ctl', (el) => {
-    el.replaceChildren(); lab(el, 'Evren:');
-    [['b100', 'BIST 100'], ['ball', 'BIST tümü (KAP)'], ['ndx', 'Nasdaq-100']].forEach(([k, t]) => btn(el, t, st.uni === k, () => { st.uni = k; if (k === 'ndx' && !['cf_score', 'fcf_yield', 'fcf_m'].includes(st.color)) st.color = 'cf_score'; redraw(); }));
-    lab(el, 'Renk:');
+    el.replaceChildren(); lab(el, 'Universe:');
+    [['b100', 'BIST 100'], ['ball', 'All BIST (KAP)'], ['ndx', 'Nasdaq-100']].forEach(([k, t]) => btn(el, t, st.uni === k, () => { st.uni = k; if (k === 'ndx' && !['cf_score', 'fcf_yield', 'fcf_m'].includes(st.color)) st.color = 'cf_score'; redraw(); }));
+    lab(el, 'Colour:');
     Object.entries(M).filter(([k]) => st.uni !== 'ndx' ? k !== 'fcf_m' : ['cf_score', 'fcf_yield', 'fcf_m'].includes(k)).forEach(([k, m]) => btn(el, m[0], st.color === k, () => { st.color = k; redraw(); }));
   });
   dash.draw('cf-k', (el) => {
     const P = pool(), us = st.uni === 'ndx';
     const set = (k, v, c) => { const x = el.querySelector('[data-k="' + k + '"]'); if (x) { x.textContent = v; if (c != null) x.className = 'v ' + c; } };
     const fy = med(P.map((x) => x.fcf_yield)), neg = P.filter((x) => isN(x.fcf_ttm != null ? x.fcf_ttm : x.fcf_m) && (x.fcf_ttm != null ? x.fcf_ttm : x.fcf_m) < 0).length;
-    set('fy', PC(fy), fy > 0 ? 'up' : 'dn'); set('fyc', P.length + ' şirket · medyan');
-    set('neg', P.length ? N(neg / P.length * 100, 0) + '%' : '—'); set('negc', neg + ' şirket negatif serbest nakit akışı');
-    set('cn', us ? '—' : X(med(P.map((x) => x.cfo_ni)), 2)); set('cnc', us ? 'yalnız BIST (KAP)' : 'medyan · 1× üstü: kâr nakde dönüyor');
-    set('nd', us ? '—' : X(med(P.map((x) => x.nd_ebitda)))); set('ndc', us ? 'yalnız BIST (KAP)' : 'medyan · negatif = net nakit');
+    set('fy', PC(fy), fy > 0 ? 'up' : 'dn'); set('fyc', P.length + ' companies · median');
+    set('neg', P.length ? N(neg / P.length * 100, 0) + '%' : '—'); set('negc', neg + ' companies with negative free cash flow');
+    set('cn', us ? '—' : X(med(P.map((x) => x.cfo_ni)), 2)); set('cnc', us ? 'BIST only (KAP)' : 'median · above 1×: profit turns into cash');
+    set('nd', us ? '—' : X(med(P.map((x) => x.nd_ebitda)))); set('ndc', us ? 'BIST only (KAP)' : 'medyan · negatif = net nakit');
   });
   dash.draw('cf-grid', (el) => {
     el.replaceChildren(); const P = pool(), m = M[st.color]; const us = st.uni === 'ndx';
-    if (!P.length) { el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: 'Nakit akış verisi yok (fundamentals.yml sabah 07:30’da yazar).' })); return; }
+    if (!P.length) { el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: 'No cash-flow data (fundamentals.yml writes it at 07:30).' })); return; }
     P.slice().sort((a, b) => (isN(b[st.color]) ? b[st.color] : -1e9) - (isN(a[st.color]) ? a[st.color] : -1e9)).forEach((x) => {
       const t = document.createElement('div'); t.className = 'ht-tile'; t.style.cursor = 'pointer'; const v = x[st.color];
       t.style.background = isN(v) ? COLOR(Math.max(-1, Math.min(1, m[2](v)))) : '#222';
-      t.title = x.symbol + ' · ' + (x.name || '') + '\n' + x.sector + '\nFCF ' + BN(x.fcf_ttm, us) + ' · FCF verimi ' + PC(x.fcf_yield) + (us ? '' : ' · FNA/net kâr ' + X(x.cfo_ni, 2) + ' · net borç/FAVÖK ' + X(x.nd_ebitda)) + '\nTıkla: hisse kartı';
+      t.title = x.symbol + ' · ' + (x.name || '') + '\n' + x.sector + '\nFCF ' + BN(x.fcf_ttm, us) + ' · FCF verimi ' + PC(x.fcf_yield) + (us ? '' : ' · FNA/net kâr ' + X(x.cfo_ni, 2) + ' · net debt/EBITDA ' + X(x.nd_ebitda)) + '\nClick: stock card';
       const b = document.createElement('b'); b.textContent = x.symbol; const s = document.createElement('span'); s.textContent = isN(v) ? m[1](v) : '—';
       t.append(b, s); t.addEventListener('click', (e) => { e.stopPropagation(); if (window.STcard) window.STcard(x.symbol, x.mk); }); el.appendChild(t);
     });
   });
-  const COLS = [['symbol', 'Kod'], ['sector', 'Sektör'], ['cf_score', 'Skor', 'r'], ['cfo_ttm', 'Faaliyet NA', 'r'], ['capex_ttm', 'Yatırım harc.', 'r'], ['fcf_ttm', 'Serbest NA', 'r'], ['fcf_yield', 'FCF verimi', 'r'],
-    ['cfo_ni', 'FNA / net kâr', 'r'], ['cash_conv', 'FNA / FAVÖK', 'r'], ['capex_sales', 'Yatırım / satış', 'r'], ['capex_dep', 'Yatırım / amortisman', 'r'], ['nd_ebitda', 'Net borç / FAVÖK', 'r'], ['int_cov', 'Faiz karşılama', 'r'], ['div_fcf', 'Temettü / FCF', 'r'], ['fper', 'Dönem']];
-  const USCOLS = [['symbol', 'Kod'], ['sector', 'Sektör'], ['cf_score', 'Skor', 'r'], ['fcf_yield', 'FCF verimi', 'r'], ['fcf_m', 'FCF marjı', 'r'], ['p_fcf', 'F / FCF', 'r'], ['net_margin', 'Net marj', 'r'], ['de', 'Borç / özkaynak', 'r']];
+  const COLS = [['symbol', 'Code'], ['sector', 'Sector'], ['cf_score', 'Skor', 'r'], ['cfo_ttm', 'Faaliyet NA', 'r'], ['capex_ttm', 'Capex', 'r'], ['fcf_ttm', 'Serbest NA', 'r'], ['fcf_yield', 'FCF verimi', 'r'],
+    ['cfo_ni', 'FNA / net kâr', 'r'], ['cash_conv', 'OCF / EBITDA', 'r'], ['capex_sales', 'Capex / sales', 'r'], ['capex_dep', 'Capex / depreciation', 'r'], ['nd_ebitda', 'Net debt / EBITDA', 'r'], ['int_cov', 'Interest cover', 'r'], ['div_fcf', 'Dividend / FCF', 'r'], ['fper', 'Period']];
+  const USCOLS = [['symbol', 'Code'], ['sector', 'Sector'], ['cf_score', 'Skor', 'r'], ['fcf_yield', 'FCF verimi', 'r'], ['fcf_m', 'FCF margin', 'r'], ['p_fcf', 'F / FCF', 'r'], ['net_margin', 'Net marj', 'r'], ['de', 'Debt / equity', 'r']];
   const cols = () => st.uni === 'ndx' ? USCOLS : COLS;
   dash.draw('cf-head', (tr) => {
     tr.replaceChildren(); cols().forEach(([k, t, c]) => { const th = document.createElement('th'); th.textContent = t + (st.sort === k ? (st.dir < 0 ? ' ▼' : ' ▲') : ''); if (c) th.className = c; th.style.cursor = 'pointer';
@@ -74,7 +74,7 @@
       const tr = tb.insertRow();
       cols().forEach(([c]) => {
         const v = x[c]; let t = '—', cls = 'r';
-        if (c === 'symbol') { const td = cell(tr, x.symbol, 'hi'); td.style.cursor = 'pointer'; td.title = (x.name || '') + ' · tıkla: hisse kartı'; td.addEventListener('click', (e) => { e.stopPropagation(); if (window.STcard) window.STcard(x.symbol, x.mk); }); return; }
+        if (c === 'symbol') { const td = cell(tr, x.symbol, 'hi'); td.style.cursor = 'pointer'; td.title = (x.name || '') + ' · click: stock card'; td.addEventListener('click', (e) => { e.stopPropagation(); if (window.STcard) window.STcard(x.symbol, x.mk); }); return; }
         if (c === 'sector') { cell(tr, String(x.sector || '').slice(0, 24), 'mu'); return; }
         if (c === 'fper') { cell(tr, String(x.fper || '—'), 'mu'); return; }
         if (c === 'cfo_ttm' || c === 'capex_ttm' || c === 'fcf_ttm') { t = BN(v, us); cls += isN(v) && v < 0 ? ' dn' : ''; }

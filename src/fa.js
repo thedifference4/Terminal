@@ -10,11 +10,11 @@
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
   const S = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), 2) : '—';
   const PC = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 1 : d) + '%' : '—';
-  const LABEL = (s) => !isN(s) ? '—' : s > 0.5 ? 'Güçlü pozitif' : s >= 0.1 ? 'Pozitif' : s <= -0.5 ? 'Güçlü negatif' : s <= -0.1 ? 'Negatif' : 'Nötr';
+  const LABEL = (s) => !isN(s) ? '—' : s > 0.5 ? 'Strong positive' : s >= 0.1 ? 'Positive' : s <= -0.5 ? 'Strong negative' : s <= -0.1 ? 'Negative' : 'Neutral';
   const COLOR = (s) => !isN(s) ? '#2a2a2a' : s > 0.5 ? '#0f8a3c' : s >= 0.3 ? '#16723a' : s >= 0.1 ? '#22543a' : s > -0.1 ? '#3a3a3a' : s > -0.3 ? '#5c2a2a' : s > -0.5 ? '#8a2626' : '#c42020';
   const UNI = {
     bist: { heat: 'heat_bist', fa: 'fa_bist', sec: 'fa_sec_bist', label: 'BIST 100', cur: 'TL' },
-    bistx: { heat: 'heat_bistx', fa: 'fa_bist', sec: 'fa_sec_bist', label: 'BIST 100 dışı · hacim liderleri', cur: 'TL' },
+    bistx: { heat: 'heat_bistx', fa: 'fa_bist', sec: 'fa_sec_bist', label: 'BIST ex-100 · volume leaders', cur: 'TL' },
     ndx: { heat: 'heat_ndx', fa: 'fa_ndx', sec: 'fa_sec_ndx', label: 'Nasdaq-100', cur: '$' },
   };
   const st = { uni: 'bist', color: 'comb', sort: 'comb', filter: '' };
@@ -48,45 +48,45 @@
   const kv = (name, fn) => dash.draw(name, (el) => { const r = data(); el.textContent = r.length ? fn(r) : '—'; });
   const cnt = (r, f) => r.filter(f).length;
   kv('fa-k-n', (r) => String(r.length));
-  kv('fa-k-n-c', (r) => UNI[st.uni].label + ' · temel verisi ' + cnt(r, (x) => isN(x.fund)) + ' hisse');
+  kv('fa-k-n-c', (r) => UNI[st.uni].label + ' · temel verisi ' + cnt(r, (x) => isN(x.fund)) + ' stocks');
   kv('fa-k-f', (r) => N(d3.mean(r.filter((x) => isN(x.fscore)), (x) => x.fscore), 0));
-  kv('fa-k-f-c', () => 'ortalama temel skor (0–100, havuz medyanı ≈ 50) · ' + (meta(UNI[st.uni].fa) || '—'));
+  kv('fa-k-f-c', () => 'average fundamental score (0–100, pool median ≈ 50) · ' + (meta(UNI[st.uni].fa) || '—'));
   kv('fa-k-c', (r) => cnt(r, (x) => x.comb >= 0.1) + ' / ' + cnt(r, (x) => x.comb <= -0.1));
-  kv('fa-k-c-c', (r) => 'birleşik pozitif / negatif · güçlü: ' + cnt(r, (x) => x.comb > 0.5) + ' / ' + cnt(r, (x) => x.comb <= -0.5));
+  kv('fa-k-c-c', (r) => 'combined positive / negative · strong: ' + cnt(r, (x) => x.comb > 0.5) + ' / ' + cnt(r, (x) => x.comb <= -0.5));
   kv('fa-k-top', (r) => r.filter((x) => isN(x.comb)).sort((a, b) => b.comb - a.comb).slice(0, 3).map((x) => x.symbol).join(' · ') || '—');
-  kv('fa-k-top-c', (r) => 'en yüksek birleşik skor · ' + r.filter((x) => isN(x.comb)).sort((a, b) => b.comb - a.comb).slice(0, 3).map((x) => S(x.comb)).join(' / '));
+  kv('fa-k-top-c', (r) => 'highest combined score · ' + r.filter((x) => isN(x.comb)).sort((a, b) => b.comb - a.comb).slice(0, 3).map((x) => S(x.comb)).join(' / '));
   kv('fa-k-agr', (r) => cnt(r, FILTER.both) + ' / ' + cnt(r, FILTER.bothneg));
-  kv('fa-k-agr-c', (r) => 'teknik ve temel ikisi de pozitif / ikisi de negatif · ayrışan ' + cnt(r, FILTER.div));
+  kv('fa-k-agr-c', (r) => 'technical and fundamental both positive / both negative · divergent ' + cnt(r, FILTER.div));
   kv('fa-k-bot', (r) => r.filter((x) => isN(x.comb)).sort((a, b) => a.comb - b.comb).slice(0, 3).map((x) => x.symbol).join(' · ') || '—');
-  kv('fa-k-bot-c', () => 'en düşük birleşik skor');
+  kv('fa-k-bot-c', () => 'lowest combined score');
 
   dash.draw('fa-ctl', (el) => {
     el.replaceChildren();
     const lab = (t) => { const s = document.createElement('span'); s.className = 'mu'; s.textContent = t; s.style.margin = '0 4px 0 8px'; el.appendChild(s); };
     const mk = (label, key, val) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(st[key] === val));
       b.addEventListener('click', () => { st[key] = val; redraw(); }); el.appendChild(b); };
-    lab('Evren:'); mk('BIST 100', 'uni', 'bist'); mk('BIST 100 dışı · hacim', 'uni', 'bistx'); mk('Nasdaq-100', 'uni', 'ndx');
-    lab('Renk:'); mk('Birleşik', 'color', 'comb'); mk('Temel', 'color', 'fund'); mk('Teknik', 'color', 'tech');
-    lab('Sırala:'); mk('Birleşik', 'sort', 'comb'); mk('Temel', 'sort', 'fund'); mk('Teknik', 'sort', 'tech'); mk('Değerleme', 'sort', 'val'); mk('Karlılık', 'sort', 'prof'); mk('Büyüme', 'sort', 'growth'); mk('Sağlamlık', 'sort', 'health'); mk('Nakit akışı', 'sort', 'cash'); mk('Sektöre göre ucuz', 'sort', 'cheap'); mk('A–Z', 'sort', 'az');
-    lab('Göster:'); mk('Tümü', 'filter', ''); mk('Birleşik +', 'filter', 'pos'); mk('Birleşik −', 'filter', 'neg'); mk('İkisi de +', 'filter', 'both'); mk('İkisi de −', 'filter', 'bothneg'); mk('Ayrışan', 'filter', 'div');
+    lab('Universe:'); mk('BIST 100', 'uni', 'bist'); mk('BIST ex-100 · volume', 'uni', 'bistx'); mk('Nasdaq-100', 'uni', 'ndx');
+    lab('Colour:'); mk('Combined', 'color', 'comb'); mk('Fundamental', 'color', 'fund'); mk('Technical', 'color', 'tech');
+    lab('Sort:'); mk('Combined', 'sort', 'comb'); mk('Fundamental', 'sort', 'fund'); mk('Technical', 'sort', 'tech'); mk('Valuation', 'sort', 'val'); mk('Profitability', 'sort', 'prof'); mk('Growth', 'sort', 'growth'); mk('Health', 'sort', 'health'); mk('Cash flow', 'sort', 'cash'); mk('Cheap for its sector', 'sort', 'cheap'); mk('A–Z', 'sort', 'az');
+    lab('Show:'); mk('All', 'filter', ''); mk('Combined +', 'filter', 'pos'); mk('Combined −', 'filter', 'neg'); mk('Both +', 'filter', 'both'); mk('Both −', 'filter', 'bothneg'); mk('Divergent', 'filter', 'div');
   });
-  const PER = (p) => { const m = /^(\d{4})\/(\d{2})$/.exec(String(p || '')); return m ? m[1] + '/' + ({ '03': 'Ç1', '06': 'Ç2', '09': 'Ç3', '12': 'Ç4' }[m[2]] || m[2]) : '—'; };
+  const PER = (p) => { const m = /^(\d{4})\/(\d{2})$/.exec(String(p || '')); return m ? m[1] + '/' + ({ '03': 'Q1', '06': 'Q2', '09': 'Q3', '12': 'Q4' }[m[2]] || m[2]) : '—'; };
   const BN = (v) => isN(v) ? (Math.abs(v) >= 1e9 ? N(v / 1e9, 1) + ' mr TL' : N(v / 1e6, 0) + ' mn TL') : '—';
   const tip = (x) => x.symbol + (x.name ? ' · ' + x.name : '') + (x.sector ? '\n' + x.sector : '') +
-    '\nBirleşik ' + S(x.comb) + ' (' + LABEL(x.comb) + ') = ½ teknik ' + S(x.tech) + ' + ½ temel ' + S(x.fund) +
-    '\nTemel skor ' + N(x.fscore, 0) + '/100 · değerleme ' + N(x.s_val, 0) + ' · karlılık ' + N(x.s_prof, 0) + ' · büyüme ' + N(x.s_growth, 0) + ' · sağlamlık ' + N(x.s_health, 0) + ' · nakit akışı ' + N(x.s_cash, 0) +
-    '\nF/K ' + N(x.pe, 1) + ' · PD/DD ' + N(x.pb, 2) + ' · FD/FAVÖK ' + N(x.ev_ebitda, 1) + ' · ROE ' + PC(x.roe) + ' · net marj ' + PC(x.net_margin) +
-    '\nSektör medyanı: F/K ' + N(x.sec_pe, 1) + ' · PD/DD ' + N(x.sec_pb, 2) + ' · FD/FAVÖK ' + N(x.sec_ev, 1) + (isN(x.pe_rel) ? ' · hisse F/K sektöre göre ' + PC(x.pe_rel, 0) : '') +
+    '\nCombined ' + S(x.comb) + ' (' + LABEL(x.comb) + ') = ½ teknik ' + S(x.tech) + ' + ½ temel ' + S(x.fund) +
+    '\nTemel skor ' + N(x.fscore, 0) + '/100 · valuation ' + N(x.s_val, 0) + ' · profitability ' + N(x.s_prof, 0) + ' · growth ' + N(x.s_growth, 0) + ' · health ' + N(x.s_health, 0) + ' · cash flow ' + N(x.s_cash, 0) +
+    '\nF/K ' + N(x.pe, 1) + ' · PD/DD ' + N(x.pb, 2) + ' · EV/EBITDA ' + N(x.ev_ebitda, 1) + ' · ROE ' + PC(x.roe) + ' · net marj ' + PC(x.net_margin) +
+    '\nSector median: P/E ' + N(x.sec_pe, 1) + ' · PD/DD ' + N(x.sec_pb, 2) + ' · EV/EBITDA ' + N(x.sec_ev, 1) + (isN(x.pe_rel) ? ' · stock P/E vs sector ' + PC(x.pe_rel, 0) : '') +
     '\nPEG ' + N(x.peg, 2) + ' · F/SNA ' + N(x.p_fcf, 1) + ' · ROIC ' + PC(x.roic) + ' · Piotroski ' + N(x.piotroski, 0) + '/9 · Altman Z ' + N(x.altman, 1) +
-    '\nGelir büyümesi ' + PC(x.rev_g) + ' · HBK büyümesi ' + PC(x.eps_g) + ' · borç/özkaynak ' + N(x.de, 2) + ' · temettü ' + PC(x.dy, 2) +
-    (x.fsrc === 'K' ? '\nKAP ' + PER(x.fper) + ' · son 12 ay net kâr ' + BN(x.net_ttm) + ' · satış ' + BN(x.sales_ttm) + (isN(x.ebitda_ttm) ? ' · FAVÖK ' + BN(x.ebitda_ttm) : '') + ' · özkaynak ' + BN(x.equity) + (isN(x.net_debt) ? ' · net borç ' + BN(x.net_debt) : '') + (isN(x.q_net) ? ' · son çeyrek net kâr ' + BN(x.q_net) : '') + (isN(x.fxpos) ? ' · net YP poz./öz. ' + PC(x.fxpos, 0) : '') : '\nFinansallar: TradingView (KAP verisi yok)') +
+    '\nRevenue growth ' + PC(x.rev_g) + ' · EPS growth ' + PC(x.eps_g) + ' · debt/equity ' + N(x.de, 2) + ' · dividend ' + PC(x.dy, 2) +
+    (x.fsrc === 'K' ? '\nKAP ' + PER(x.fper) + ' · son 12 ay net kâr ' + BN(x.net_ttm) + ' · sales ' + BN(x.sales_ttm) + (isN(x.ebitda_ttm) ? ' · EBITDA ' + BN(x.ebitda_ttm) : '') + ' · equity ' + BN(x.equity) + (isN(x.net_debt) ? ' · net debt ' + BN(x.net_debt) : '') + (isN(x.q_net) ? ' · last-quarter net profit ' + BN(x.q_net) : '') + (isN(x.fxpos) ? ' · net FX pos./equity ' + PC(x.fxpos, 0) : '') : '\nFinancials: TradingView (no KAP data)') +
     '\nFiyat ' + N(x.price) + ' · 1G ' + PC(x.chg1d) + ' · 1A ' + PC(x.chg1m);
   dash.draw('fa-grid', (el) => {
     el.replaceChildren(); const r = view();
-    if (!data().length) return el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: 'Veri yok (data/' + UNI[st.uni].heat + '.txt, data/' + UNI[st.uni].fa + '.txt).' }));
-    if (!r.length) return el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: 'Bu filtreye uyan hisse yok.' }));
+    if (!data().length) return el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: 'No data (data/' + UNI[st.uni].heat + '.txt, data/' + UNI[st.uni].fa + '.txt).' }));
+    if (!r.length) return el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: 'No stock fits this filter.' }));
     r.forEach((x) => {
-      const t = document.createElement('div'); t.className = 'ht-tile'; t.style.background = COLOR(x[st.color]); t.title = x.symbol + (x.name ? ' · ' + x.name : '') + ' · birleşik ' + S(x.comb) + '\nTıkla: hisse kartı';
+      const t = document.createElement('div'); t.className = 'ht-tile'; t.style.background = COLOR(x[st.color]); t.title = x.symbol + (x.name ? ' · ' + x.name : '') + ' · combined ' + S(x.comb) + '\nClick: stock card';
       const b = document.createElement('b'); b.textContent = x.symbol;
       const v = document.createElement('span'); v.textContent = S(x[st.color]);
       const i = document.createElement('i'); i.textContent = 'T ' + S(x.tech) + ' · F ' + S(x.fund);
@@ -97,8 +97,8 @@
     el.replaceChildren(); const r = view().filter((x) => isN(x.tech) && isN(x.fund)); if (!r.length) return;
     const W = Math.max(320, el.clientWidth || 520), H = 360, m = { l: 40, r: 12, t: 12, b: 34 };
     const x = d3.scaleLinear().domain([-1, 1]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([-1, 1]).range([H - m.b, m.t]);
-    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Temel ve teknik skor dağılımı');
-    const q = [[0, 1, 'Teknik + · Temel −', 'start'], [1, 1, 'İkisi de pozitif', 'end'], [0, -1, 'İkisi de negatif', 'start'], [1, -1, 'Temel + · Teknik −', 'end']];
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Fundamental and technical score distribution');
+    const q = [[0, 1, 'Teknik + · Temel −', 'start'], [1, 1, 'Both positive', 'end'], [0, -1, 'Both negative', 'start'], [1, -1, 'Temel + · Teknik −', 'end']];
     q.forEach(([qx, qy, t, a]) => svg.append('text').attr('x', qx ? W - m.r - 4 : m.l + 4).attr('y', qy > 0 ? m.t + 12 : H - m.b - 6).attr('text-anchor', a).attr('fill', '#777').attr('font-size', 10).text(t));
     svg.append('g').attr('transform', 'translate(0,' + y(0) + ')').attr('stroke', '#444').append('line').attr('x1', m.l).attr('x2', W - m.r);
     svg.append('g').attr('transform', 'translate(' + x(0) + ',0)').attr('stroke', '#444').append('line').attr('y1', m.t).attr('y2', H - m.b);
@@ -133,18 +133,18 @@
       const pf = c(isN(x.piotroski) ? N(x.piotroski, 0) : '—', 'r'); if (isN(x.piotroski)) pf.classList.add(x.piotroski >= 7 ? 'up' : x.piotroski <= 3 ? 'dn' : 'mu');
       const fx = c(isN(x.fxpos) ? PC(x.fxpos, 0) : '—', 'r'); if (isN(x.fxpos)) fx.classList.add(x.fxpos <= -50 ? 'dn' : x.fxpos >= 20 ? 'up' : 'mu');
       c(isN(x.exp_share) ? N(x.exp_share, 0) + '%' : '—', 'r mu');
-      const pr = c(x.fsrc === 'K' ? PER(x.fper) : x.fsrc === 'T' ? 'TV' : '—', x.fsrc === 'K' ? 'mu' : 'dn'); pr.title = x.fsrc === 'K' ? 'KAP finansal raporu, ' + PER(x.fper) + ' dönemi (son 12 ay)' : 'KAP verisi yok: TradingView';
+      const pr = c(x.fsrc === 'K' ? PER(x.fper) : x.fsrc === 'T' ? 'TV' : '—', x.fsrc === 'K' ? 'mu' : 'dn'); pr.title = x.fsrc === 'K' ? 'KAP finansal raporu, ' + PER(x.fper) + ' period (trailing 12 months)' : 'No KAP data: TradingView';
       c(isN(x.mcap) ? N(x.mcap / 1e9, 1) : '—', 'r mu');
       ud(c(PC(x.chg1d), 'r'), x.chg1d);
     });
   });
   // Sector view: medians over the whole pool (BIST: ~575 stocks; Nasdaq-100)
-  const SEC = { pe: 'Medyan F/K', pe_w: 'Ağırlıklı F/K', pb: 'Medyan PD/DD', ev_ebitda: 'Medyan FD/FAVÖK', roe: 'Medyan ROE', fscore: 'Temel skor' };
+  const SEC = { pe: 'Medyan F/K', pe_w: 'Weighted P/E', pb: 'Medyan PD/DD', ev_ebitda: 'Median EV/EBITDA', roe: 'Medyan ROE', fscore: 'Fundamental score' };
   st.secm = 'pe';
   const secRows = () => rows(UNI[st.uni].sec).filter((r) => r.sector);
   dash.draw('fa-sec', (tb) => {
     tb.replaceChildren(); const r = secRows();
-    if (!r.length) { const td = tb.insertRow().insertCell(); td.colSpan = 13; td.className = 'mu'; td.textContent = 'Sektör verisi bekleniyor (fundamentals.yml).'; return; }
+    if (!r.length) { const td = tb.insertRow().insertCell(); td.colSpan = 13; td.className = 'mu'; td.textContent = 'Waiting for sector data (fundamentals.yml).'; return; }
     r.forEach((x) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
       const s0 = c(x.sector, 'hi'); s0.style.fontWeight = 700; c(String(x.n) + (st.uni !== 'ndx' ? ' (' + x.n100 + ')' : ''), 'r mu'); c(isN(x.mcap) ? N(x.mcap / 1e9, 0) : '—', 'r mu');
       c(N(x.pe, 1), 'r yl'); c(N(x.pe_w, 1), 'r'); c(N(x.pb, 2), 'r'); c(N(x.ev_ebitda, 1), 'r'); c(PC(x.roe), 'r'); c(PC(x.net_margin), 'r'); c(PC(x.rev_g, 0), 'r'); c(isN(x.dy) ? N(x.dy, 2) + '%' : '—', 'r mu');

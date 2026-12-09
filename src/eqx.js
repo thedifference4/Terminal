@@ -10,7 +10,7 @@
   const S = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), 2) : '—';
   const rows = (id) => { const d = dash.data(id); return d && d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
   const ud = (v) => isN(v) ? (v > 0 ? 'up' : v < 0 ? 'dn' : '') : '';
-  const TRM = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  const TRM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const tFmt = (d) => d.getMonth() === 0 && d.getDate() <= 7 ? String(d.getFullYear()) : TRM[d.getMonth()] + (d.getDate() > 7 ? ' ' + d.getDate() : '');
   const cell = (tr, t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
   const btn = (el, label, on, fn, title) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(!!on)); if (title) b.title = title; b.onclick = fn; el.appendChild(b); return b; };
@@ -61,15 +61,15 @@
 
   // ---------- strategies: position wanted after the close of bar i (1 long, 0 flat). Executed at the next bar's open. ----------
   const STRATS = {
-    sma: { name: 'Hareketli ortalama kesişimi (SMA)', p: [['Hızlı', 20], ['Yavaş', 50]], f: (px, [a, b]) => { const c = px.map((r) => r.c), f = sma(c, a), s = sma(c, b); return c.map((_, i) => f[i] > s[i] ? 1 : 0); } },
-    ema: { name: 'Üssel ortalama kesişimi (EMA)', p: [['Hızlı', 12], ['Yavaş', 26]], f: (px, [a, b]) => { const c = px.map((r) => r.c), f = ema(c, a), s = ema(c, b); return c.map((_, i) => i >= b && f[i] > s[i] ? 1 : 0); } },
-    rsi: { name: 'RSI dönüş (aşırı satımda al, aşırı alımda sat)', p: [['Periyot', 14], ['Al <', 30], ['Sat >', 70]], f: (px, [n, lo, hi]) => { const r = rsi(px.map((x) => x.c), n); let pos = 0; return r.map((v) => { if (v < lo) pos = 1; else if (v > hi) pos = 0; return pos; }); } },
-    macd: { name: 'MACD sinyal kesişimi', p: [['Hızlı', 12], ['Yavaş', 26], ['Sinyal', 9]], f: (px, [a, b, s]) => { const c = px.map((r) => r.c), ea = ema(c, a), eb = ema(c, b), m = ea.map((x, i) => x - eb[i]), sg = ema(m, s); return m.map((x, i) => i >= b + s && x > sg[i] ? 1 : 0); } },
-    donch: { name: 'Kırılım (Donchian: N gün zirvesi al, M gün dibi sat)', p: [['Giriş N', 20], ['Çıkış M', 10]], f: (px, [n, m]) => { let pos = 0; return px.map((r, i) => { if (i > n && r.c > d3.max(px.slice(i - n, i), (x) => x.h)) pos = 1; else if (i > m && r.c < d3.min(px.slice(i - m, i), (x) => x.l)) pos = 0; return pos; }); } },
-    st: { name: 'Supertrend', p: [['ATR', 10], ['Çarpan', 3]], f: (px, [n, m]) => supertrend(px, n, m).map((d) => d > 0 ? 1 : 0) },
-    bb: { name: 'Bollinger ortalamaya dönüş (alt bantta al, ortada sat)', p: [['Periyot', 20], ['Std', 2]], f: (px, [n, k]) => { const c = px.map((r) => r.c), m = sma(c, n); let pos = 0; return c.map((x, i) => { if (i < n) return 0; const sd = d3.deviation(c.slice(i + 1 - n, i + 1)); if (x < m[i] - k * sd) pos = 1; else if (x > m[i]) pos = 0; return pos; }); } },
-    trend: { name: '200 günlük ortalamanın üstünde tut', p: [['Ortalama', 200]], f: (px, [n]) => { const c = px.map((r) => r.c), m = sma(c, n); return c.map((x, i) => x > m[i] ? 1 : 0); } },
-    hold: { name: 'Al ve tut', p: [], f: (px) => px.map(() => 1) },
+    sma: { name: 'Moving-average cross (SMA)', p: [['Fast', 20], ['Slow', 50]], f: (px, [a, b]) => { const c = px.map((r) => r.c), f = sma(c, a), s = sma(c, b); return c.map((_, i) => f[i] > s[i] ? 1 : 0); } },
+    ema: { name: 'Exponential moving-average cross (EMA)', p: [['Fast', 12], ['Slow', 26]], f: (px, [a, b]) => { const c = px.map((r) => r.c), f = ema(c, a), s = ema(c, b); return c.map((_, i) => i >= b && f[i] > s[i] ? 1 : 0); } },
+    rsi: { name: 'RSI reversal (buy oversold, sell overbought)', p: [['Periyot', 14], ['Al <', 30], ['Sat >', 70]], f: (px, [n, lo, hi]) => { const r = rsi(px.map((x) => x.c), n); let pos = 0; return r.map((v) => { if (v < lo) pos = 1; else if (v > hi) pos = 0; return pos; }); } },
+    macd: { name: 'MACD signal cross', p: [['Fast', 12], ['Slow', 26], ['Signal', 9]], f: (px, [a, b, s]) => { const c = px.map((r) => r.c), ea = ema(c, a), eb = ema(c, b), m = ea.map((x, i) => x - eb[i]), sg = ema(m, s); return m.map((x, i) => i >= b + s && x > sg[i] ? 1 : 0); } },
+    donch: { name: 'Breakout (Donchian: buy the N-day high, sell the M-day low)', p: [['Entry N', 20], ['Exit M', 10]], f: (px, [n, m]) => { let pos = 0; return px.map((r, i) => { if (i > n && r.c > d3.max(px.slice(i - n, i), (x) => x.h)) pos = 1; else if (i > m && r.c < d3.min(px.slice(i - m, i), (x) => x.l)) pos = 0; return pos; }); } },
+    st: { name: 'Supertrend', p: [['ATR', 10], ['Multiplier', 3]], f: (px, [n, m]) => supertrend(px, n, m).map((d) => d > 0 ? 1 : 0) },
+    bb: { name: 'Bollinger mean reversion (buy at the lower band, sell at the middle)', p: [['Periyot', 20], ['Std', 2]], f: (px, [n, k]) => { const c = px.map((r) => r.c), m = sma(c, n); let pos = 0; return c.map((x, i) => { if (i < n) return 0; const sd = d3.deviation(c.slice(i + 1 - n, i + 1)); if (x < m[i] - k * sd) pos = 1; else if (x > m[i]) pos = 0; return pos; }); } },
+    trend: { name: 'Hold above the 200-day average', p: [['Ortalama', 200]], f: (px, [n]) => { const c = px.map((r) => r.c), m = sma(c, n); return c.map((x, i) => x > m[i] ? 1 : 0); } },
+    hold: { name: 'Buy and hold', p: [], f: (px) => px.map(() => 1) },
   };
 
   function backtest(px, want, costBps) {
@@ -87,7 +87,7 @@
       eq *= day; rets.push(day - 1); peak = Math.max(peak, eq); const d = eq / peak - 1; maxdd = Math.min(maxdd, d);
       curve.push(eq); dd.push(d);
     }
-    if (entry) { const r = px[px.length - 1]; trades.push({ in: entry.d, out: '(açık)', pin: entry.px, pout: r.c, ret: r.c / entry.px * (1 - cost) - 1, days: px.length - 1 - entry.i, open: true }); }
+    if (entry) { const r = px[px.length - 1]; trades.push({ in: entry.d, out: '(open)', pin: entry.px, pout: r.c, ret: r.c / entry.px * (1 - cost) - 1, days: px.length - 1 - entry.i, open: true }); }
     const n = px.length, yrs = (px[n - 1].d - px[0].d) / 3.156e10, tot = eq - 1;
     const m = d3.mean(rets), sd = d3.deviation(rets), dn = d3.deviation(rets.map((x) => Math.min(0, x)));
     const wins = trades.filter((t) => t.ret > 0), loss = trades.filter((t) => t.ret <= 0);
@@ -98,7 +98,7 @@
   }
 
   // ---------- merged stock rows for SCRN / TMAP ----------
-  const SETS = [['heat_bist', 'BIST 100', 'bist', 'fa_bist'], ['heat_bistx', 'BIST dışı · hacim', 'bist', 'fa_bist'], ['heat_ndx', 'Nasdaq-100', 'us', 'fa_ndx'], ['heat_usx', 'ABD · hacim', 'us', 'fa_ndx']];
+  const SETS = [['heat_bist', 'BIST 100', 'bist', 'fa_bist'], ['heat_bistx', 'BIST ex-100 · volume', 'bist', 'fa_bist'], ['heat_ndx', 'Nasdaq-100', 'us', 'fa_ndx'], ['heat_usx', 'US · volume', 'us', 'fa_ndx']];
   function merged() {
     const out = [];
     SETS.forEach(([id, label, mk, faid]) => {
@@ -111,24 +111,24 @@
 
   // ---------- SCRN ----------
   const IDEAS = [
-    ['all', 'Tümü', () => true, null],
-    ['gain', 'Günün kazananları', (x) => x.chg1d > 0, 'chg1d'],
-    ['lose', 'Günün kaybedenleri', (x) => x.chg1d < 0, '-chg1d'],
-    ['vol', 'Olağandışı hacim (≥2×)', (x) => x.relvol >= 2, 'relvol'],
-    ['hi52', '52 hafta zirvesine yakın (≤%3)', (x) => isN(x.hi52) && x.hi52 >= -3, 'hi52'],
-    ['lo52', 'Zirveden %40+ aşağıda', (x) => isN(x.hi52) && x.hi52 <= -40, '-hi52'],
-    ['os', 'RSI aşırı satım (≤30)', (x) => x.rsi <= 30, '-rsi'],
-    ['ob', 'RSI aşırı alım (≥70)', (x) => x.rsi >= 70, 'rsi'],
+    ['all', 'All', () => true, null],
+    ['gain', 'Day’s gainers', (x) => x.chg1d > 0, 'chg1d'],
+    ['lose', 'Day’s losers', (x) => x.chg1d < 0, '-chg1d'],
+    ['vol', 'Unusual volume (≥2×)', (x) => x.relvol >= 2, 'relvol'],
+    ['hi52', 'Near the 52-week high (≤3%)', (x) => isN(x.hi52) && x.hi52 >= -3, 'hi52'],
+    ['lo52', '40%+ below the peak', (x) => isN(x.hi52) && x.hi52 <= -40, '-hi52'],
+    ['os', 'RSI oversold (≤30)', (x) => x.rsi <= 30, '-rsi'],
+    ['ob', 'RSI overbought (≥70)', (x) => x.rsi >= 70, 'rsi'],
     ['golden', 'Golden cross', (x) => x.cross === 'golden', 'rating'],
     ['death', 'Death cross', (x) => x.cross === 'death', '-rating'],
-    ['trend', 'Güçlü yükseliş trendi', (x) => x.price > x.ma200 && x.adx >= 25 && x.pdi > x.mdi, 'adx'],
-    ['cheap', 'Sektörüne göre ucuz ve kârlı', (x) => isN(x.pe_rel) && x.pe_rel <= -20 && x.roe >= 15 && x.pe > 0, '-pe_rel'],
-    ['qual', 'Temeli güçlü + teknik pozitif', (x) => x.fscore >= 65 && x.rating >= 0.1, 'comb'],
-    ['div', 'Temel güçlü, fiyat zayıf', (x) => x.fund >= 0.2 && x.rating <= -0.2, 'fund'],
-    ['divx', 'Fiyat güçlü, temel zayıf', (x) => isN(x.fund) && x.fund <= -0.2 && x.rating >= 0.2, 'rating'],
+    ['trend', 'Strong uptrend', (x) => x.price > x.ma200 && x.adx >= 25 && x.pdi > x.mdi, 'adx'],
+    ['cheap', 'Cheap for its sector and profitable', (x) => isN(x.pe_rel) && x.pe_rel <= -20 && x.roe >= 15 && x.pe > 0, '-pe_rel'],
+    ['qual', 'Strong fundamentals + positive technicals', (x) => x.fscore >= 65 && x.rating >= 0.1, 'comb'],
+    ['div', 'Strong fundamentals, weak price', (x) => x.fund >= 0.2 && x.rating <= -0.2, 'fund'],
+    ['divx', 'Strong price, weak fundamentals', (x) => isN(x.fund) && x.fund <= -0.2 && x.rating >= 0.2, 'rating'],
   ];
   const sc = { idea: 'all', uni: '', sector: '', q: '', sort: 'chg1d', dir: -1 };
-  const COLS = [['symbol', 'Kod'], ['uni', 'Liste'], ['sector', 'Sektör'], ['price', 'Fiyat', 'r'], ['chg1d', '1G', 'r'], ['chg1w', '1H', 'r'], ['chg1m', '1A', 'r'], ['hi52', '52H zirveye', 'r'], ['rsi', 'RSI', 'r'], ['relvol', 'Hacim×', 'r'], ['adx', 'ADX', 'r'], ['rating', 'Teknik', 'r'], ['fscore', 'Temel', 'r'], ['comb', 'Birleşik', 'r'], ['pe', 'F/K', 'r'], ['pb', 'PD/DD', 'r'], ['roe', 'ROE', 'r'], ['mcap', 'Piy. değ.', 'r']];
+  const COLS = [['symbol', 'Code'], ['uni', 'List'], ['sector', 'Sector'], ['price', 'Price', 'r'], ['chg1d', '1D', 'r'], ['chg1w', '1W', 'r'], ['chg1m', '1M', 'r'], ['hi52', 'To 52W high', 'r'], ['rsi', 'RSI', 'r'], ['relvol', 'Vol ×', 'r'], ['adx', 'ADX', 'r'], ['rating', 'Technical', 'r'], ['fscore', 'Fundamental', 'r'], ['comb', 'Combined', 'r'], ['pe', 'F/K', 'r'], ['pb', 'PD/DD', 'r'], ['roe', 'ROE', 'r'], ['mcap', 'Mkt cap', 'r']];
   function scView() {
     const all = merged(); const idea = IDEAS.find((i) => i[0] === sc.idea) || IDEAS[0];
     let r = all.filter((x) => (!sc.uni || x.uni === sc.uni) && (!sc.sector || x.sector === sc.sector) && (!sc.q || (x.symbol + ' ' + (x.name || '')).toUpperCase().includes(sc.q.toUpperCase())));
@@ -145,9 +145,9 @@
     const a = document.createElement('div'); a.className = 'nw-bar'; a.style.marginBottom = '4px';
     IDEAS.forEach(([k, t]) => btn(a, t + ' · ' + counts[k], sc.idea === k, () => { sc.idea = k; sc.sortAuto = true; redrawSc(); }));
     const b = document.createElement('div'); b.className = 'nw-bar';
-    lab(b, 'Liste:'); btn(b, 'Hepsi', !sc.uni, () => { sc.uni = ''; redrawSc(); }); SETS.forEach(([, l]) => btn(b, l, sc.uni === l, () => { sc.uni = l; redrawSc(); }));
-    lab(b, 'Sektör:'); const sel = document.createElement('select'); sel.innerHTML = '<option value="">Hepsi</option>' + Array.from(new Set(all.map((x) => x.sector).filter(Boolean))).sort((x, y) => x.localeCompare(y, 'tr')).map((s) => '<option' + (s === sc.sector ? ' selected' : '') + '>' + s.replace(/</g, '') + '</option>').join(''); sel.onchange = () => { sc.sector = sel.value; redrawSc(); }; b.appendChild(sel);
-    lab(b, 'Ara:'); const q = Object.assign(document.createElement('input'), { type: 'text', value: sc.q, placeholder: 'kod / ad' }); q.style.width = '120px'; q.oninput = () => { sc.q = q.value; clearTimeout(q.__t); q.__t = setTimeout(() => window.TTredraw('sc-tbl'), 200); }; b.appendChild(q);
+    lab(b, 'List:'); btn(b, 'All', !sc.uni, () => { sc.uni = ''; redrawSc(); }); SETS.forEach(([, l]) => btn(b, l, sc.uni === l, () => { sc.uni = l; redrawSc(); }));
+    lab(b, 'Sector:'); const sel = document.createElement('select'); sel.innerHTML = '<option value="">Hepsi</option>' + Array.from(new Set(all.map((x) => x.sector).filter(Boolean))).sort((x, y) => x.localeCompare(y, 'tr')).map((s) => '<option' + (s === sc.sector ? ' selected' : '') + '>' + s.replace(/</g, '') + '</option>').join(''); sel.onchange = () => { sc.sector = sel.value; redrawSc(); }; b.appendChild(sel);
+    lab(b, 'Search:'); const q = Object.assign(document.createElement('input'), { type: 'text', value: sc.q, placeholder: 'code / name' }); q.style.width = '120px'; q.oninput = () => { sc.q = q.value; clearTimeout(q.__t); q.__t = setTimeout(() => window.TTredraw('sc-tbl'), 200); }; b.appendChild(q);
     el.append(a, b);
   });
   dash.draw('sc-head', (tr) => {
@@ -155,10 +155,10 @@
   });
   dash.draw('sc-tbl', (tb) => {
     tb.replaceChildren(); const { r } = scView();
-    const k = document.querySelector('[data-draw="sc-n"]'); if (k) k.textContent = r.length + ' hisse';
-    if (!r.length) { const td = tb.insertRow().insertCell(); td.colSpan = COLS.length; td.className = 'mu'; td.textContent = 'Bu fikre uyan hisse yok.'; return; }
+    const k = document.querySelector('[data-draw="sc-n"]'); if (k) k.textContent = r.length + ' stocks';
+    if (!r.length) { const td = tb.insertRow().insertCell(); td.colSpan = COLS.length; td.className = 'mu'; td.textContent = 'No stock fits this idea.'; return; }
     r.slice(0, 300).forEach((x) => {
-      const tr = tb.insertRow(); const c0 = cell(tr, x.symbol, 'hi'); c0.title = (x.name || '') + ' · tıkla: hisse kartı'; c0.style.cursor = 'pointer'; c0.onclick = () => card(x.symbol, x.mk);
+      const tr = tb.insertRow(); const c0 = cell(tr, x.symbol, 'hi'); c0.title = (x.name || '') + ' · click: stock card'; c0.style.cursor = 'pointer'; c0.onclick = () => card(x.symbol, x.mk);
       cell(tr, x.uni, 'mu'); cell(tr, (x.sector || '').slice(0, 22), 'mu'); cell(tr, N(x.price), 'r yl');
       ['chg1d', 'chg1w', 'chg1m'].forEach((q) => cell(tr, PC(x[q]), 'r ' + ud(x[q])));
       cell(tr, PC(x.hi52), 'r ' + (x.hi52 >= -3 ? 'up' : x.hi52 <= -40 ? 'dn' : 'mu'));
@@ -173,22 +173,22 @@
 
   // ---------- TMAP ----------
   const tm = { uni: 'bist', color: 'chg1d' };
-  const TMC = [['chg1d', '1 gün'], ['chg1w', '1 hafta'], ['chg1m', '1 ay'], ['hi52', '52H zirveye'], ['rating', 'Teknik'], ['fund', 'Temel'], ['comb', 'Birleşik']];
+  const TMC = [['chg1d', '1 day'], ['chg1w', '1 week'], ['chg1m', '1 month'], ['hi52', 'To 52W high'], ['rating', 'Technical'], ['fund', 'Fundamental'], ['comb', 'Combined']];
   const tmScale = (k) => k === 'chg1d' ? 4 : k === 'chg1w' ? 8 : k === 'chg1m' ? 15 : k === 'hi52' ? 40 : 1;
   const tmCol = (k, v) => { if (!isN(v)) return '#2a2a2a'; const s = k === 'hi52' ? (v + 20) / 20 : v / tmScale(k); return COLOR(Math.max(-1, Math.min(1, s)) * 0.9 + (s > 0 ? 0.05 : s < 0 ? -0.05 : 0)); };
   dash.draw('tm-ctl', (el) => {
-    el.replaceChildren(); lab(el, 'Evren:'); btn(el, 'BIST 100', tm.uni === 'bist', () => { tm.uni = 'bist'; redrawTm(); }); btn(el, 'Nasdaq-100', tm.uni === 'ndx', () => { tm.uni = 'ndx'; redrawTm(); });
-    lab(el, 'Renk:'); TMC.forEach(([k, t]) => btn(el, t, tm.color === k, () => { tm.color = k; redrawTm(); }));
+    el.replaceChildren(); lab(el, 'Universe:'); btn(el, 'BIST 100', tm.uni === 'bist', () => { tm.uni = 'bist'; redrawTm(); }); btn(el, 'Nasdaq-100', tm.uni === 'ndx', () => { tm.uni = 'ndx'; redrawTm(); });
+    lab(el, 'Colour:'); TMC.forEach(([k, t]) => btn(el, t, tm.color === k, () => { tm.color = k; redrawTm(); }));
   });
   dash.draw('tm-map', (el) => {
     el.replaceChildren(); const id = tm.uni === 'bist' ? 'heat_bist' : 'heat_ndx';
     const r = merged().filter((x) => x.uni === (tm.uni === 'bist' ? 'BIST 100' : 'Nasdaq-100') && isN(x.mcap) && x.mcap > 0);
-    if (!r.length) { el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: 'Veri yok (data/' + id + '.txt + piyasa değeri).' })); return; }
+    if (!r.length) { el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: 'No data (data/' + id + '.txt + market cap).' })); return; }
     const W = Math.max(600, el.clientWidth || 1200), H = Math.round(Math.max(460, Math.min(720, W * 0.5)));
     const by = d3.group(r, (x) => x.sector || 'Diğer');
     const root = d3.hierarchy({ children: Array.from(by, ([k, v]) => ({ name: k, children: v })) }).sum((d) => d.mcap || 0).sort((a, b) => b.value - a.value);
     d3.treemap().size([W, H]).paddingTop(14).paddingInner(1).paddingOuter(1).round(true)(root);
-    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Piyasa değerine göre sektör haritası');
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Sector map by market cap');
     svg.selectAll('g.sec').data(root.children).join('g').each(function (s) {
       const g = d3.select(this);
       g.append('rect').attr('x', s.x0).attr('y', s.y0).attr('width', s.x1 - s.x0).attr('height', s.y1 - s.y0).attr('fill', '#0d0d0d').attr('stroke', '#333');
@@ -196,7 +196,7 @@
     });
     const leaf = svg.selectAll('g.lf').data(root.leaves()).join('g').attr('transform', (d) => 'translate(' + d.x0 + ',' + d.y0 + ')').style('cursor', 'pointer').on('click', (e, d) => card(d.data.symbol, d.data.mk));
     leaf.append('rect').attr('width', (d) => Math.max(0, d.x1 - d.x0)).attr('height', (d) => Math.max(0, d.y1 - d.y0)).attr('fill', (d) => tmCol(tm.color, d.data[tm.color]));
-    leaf.append('title').text((d) => d.data.symbol + ' · ' + (d.data.name || '') + '\n' + d.data.sector + '\nPiyasa değeri ' + N(d.data.mcap / 1e9, 1) + ' mr · 1G ' + PC(d.data.chg1d) + ' · 1H ' + PC(d.data.chg1w) + ' · 1A ' + PC(d.data.chg1m) + '\nTeknik ' + S(d.data.rating) + ' · Temel ' + N(d.data.fscore, 0) + ' · Birleşik ' + S(d.data.comb) + '\nTıkla: hisse kartı');
+    leaf.append('title').text((d) => d.data.symbol + ' · ' + (d.data.name || '') + '\n' + d.data.sector + '\nMarket cap ' + N(d.data.mcap / 1e9, 1) + ' mr · 1G ' + PC(d.data.chg1d) + ' · 1H ' + PC(d.data.chg1w) + ' · 1A ' + PC(d.data.chg1m) + '\nTeknik ' + S(d.data.rating) + ' · Temel ' + N(d.data.fscore, 0) + ' · Combined ' + S(d.data.comb) + '\nClick: stock card');
     leaf.filter((d) => d.x1 - d.x0 > 34 && d.y1 - d.y0 > 18).append('text').attr('x', (d) => (d.x1 - d.x0) / 2).attr('y', (d) => (d.y1 - d.y0) / 2 - ((d.y1 - d.y0) > 34 ? 3 : -4)).attr('text-anchor', 'middle').attr('fill', '#fff')
       .attr('font-size', (d) => Math.max(9, Math.min(20, (d.x1 - d.x0) / 5))).attr('font-weight', 700).text((d) => d.data.symbol);
     leaf.filter((d) => d.x1 - d.x0 > 40 && d.y1 - d.y0 > 34).append('text').attr('x', (d) => (d.x1 - d.x0) / 2).attr('y', (d) => (d.y1 - d.y0) / 2 + Math.max(9, Math.min(16, (d.x1 - d.x0) / 7)))
@@ -219,26 +219,26 @@
   function runBt() {
     bt.busy = true; bt.err = ''; redrawBt();
     PX.load(bt.sym).then((px) => { const p = px.slice(-bt.period); const want = STRATS[bt.strat].f(p, pv(bt.strat)); bt.px = p; bt.res = backtest(p, want, bt.cost); bt.busy = false; redrawBt(); })
-      .catch((e) => { bt.err = bt.sym + ' için fiyat geçmişi yok (' + e.message + ').'; bt.res = null; bt.busy = false; redrawBt(); });
+      .catch((e) => { bt.err = bt.sym + ': no price history (' + e.message + ').'; bt.res = null; bt.busy = false; redrawBt(); });
   }
   dash.draw('bt-ctl', (el) => {
     if (el.__m) return; el.__m = true; el.classList.add('nw-bar');
-    lab(el, 'Hisse:'); const s = Object.assign(document.createElement('input'), { type: 'text', value: bt.sym }); s.style.cssText = 'width:90px;text-transform:uppercase'; s.setAttribute('list', 'bt-list');
+    lab(el, 'Stock:'); const s = Object.assign(document.createElement('input'), { type: 'text', value: bt.sym }); s.style.cssText = 'width:90px;text-transform:uppercase'; s.setAttribute('list', 'bt-list');
     const dl = Object.assign(document.createElement('datalist'), { id: 'bt-list' }); PX.list().then((l) => l.forEach((x) => { const o = document.createElement('option'); o.value = x; dl.appendChild(o); }));
     s.onchange = () => { bt.sym = s.value.trim().toUpperCase(); runBt(); }; el.append(s, dl);
-    lab(el, 'Strateji:'); const st = document.createElement('select'); st.innerHTML = Object.entries(STRATS).map(([k, v]) => '<option value="' + k + '">' + v.name + '</option>').join(''); st.value = bt.strat;
+    lab(el, 'Strategy:'); const st = document.createElement('select'); st.innerHTML = Object.entries(STRATS).map(([k, v]) => '<option value="' + k + '">' + v.name + '</option>').join(''); st.value = bt.strat;
     const pw = document.createElement('span');
     const drawP = () => { pw.replaceChildren(); STRATS[bt.strat].p.forEach(([n], i) => { lab(pw, n); const x = Object.assign(document.createElement('input'), { type: 'number', value: pv(bt.strat)[i], step: 'any' }); x.style.width = '54px'; x.onchange = () => { const a = pv(bt.strat).slice(); a[i] = +x.value; bt.params[bt.strat] = a; runBt(); }; pw.appendChild(x); }); };
     st.onchange = () => { bt.strat = st.value; drawP(); runBt(); }; el.append(st, pw); drawP();
-    lab(el, 'Komisyon (baz puan, tek yön):'); const c = Object.assign(document.createElement('input'), { type: 'number', value: bt.cost, step: 1 }); c.style.width = '50px'; c.onchange = () => { bt.cost = +c.value || 0; runBt(); }; el.appendChild(c);
-    lab(el, 'Dönem:'); const per = document.createElement('select'); per.innerHTML = [[126, '6 ay'], [252, '1 yıl'], [504, '2 yıl']].map(([v, t]) => '<option value="' + v + '"' + (v === bt.period ? ' selected' : '') + '>' + t + '</option>').join(''); per.onchange = () => { bt.period = +per.value; runBt(); }; el.appendChild(per);
+    lab(el, 'Commission (bp, one way):'); const c = Object.assign(document.createElement('input'), { type: 'number', value: bt.cost, step: 1 }); c.style.width = '50px'; c.onchange = () => { bt.cost = +c.value || 0; runBt(); }; el.appendChild(c);
+    lab(el, 'Period:'); const per = document.createElement('select'); per.innerHTML = [[126, '6 months'], [252, '1 year'], [504, '2 years']].map(([v, t]) => '<option value="' + v + '"' + (v === bt.period ? ' selected' : '') + '>' + t + '</option>').join(''); per.onchange = () => { bt.period = +per.value; runBt(); }; el.appendChild(per);
     setTimeout(runBt, 50);
   });
-  const KP = [['Strateji getirisi', (r) => PC(r.tot * 100), (r) => ud(r.tot)], ['Al-tut getirisi', (r) => PC(r.bh * 100), (r) => ud(r.bh)], ['Yıllık (CAGR)', (r) => PC(r.cagr * 100), (r) => ud(r.cagr)], ['Azami düşüş', (r) => PC(r.maxdd * 100) + ' (al-tut ' + PC(r.bhdd * 100, 0) + ')', () => 'dn'],
-    ['Sharpe · Sortino', (r) => N(r.sharpe, 2) + ' · ' + N(r.sortino, 2)], ['İşlem · kazanma oranı', (r) => r.trades.length + ' · ' + (isN(r.win) ? N(r.win * 100, 0) + '%' : '—')], ['Kâr faktörü · ort. işlem', (r) => (isFinite(r.pf) ? N(r.pf, 2) : '∞') + ' · ' + PC(r.avg * 100)], ['Piyasada kalma', (r) => N(r.exposure * 100, 0) + '%'],
-    ['Bugünkü durum', (r) => r.pos ? 'POZİSYONDA (al)' : 'NAKİTTE (bekle)', (r) => r.pos ? 'up' : 'mu']];
+  const KP = [['Strategy return', (r) => PC(r.tot * 100), (r) => ud(r.tot)], ['Buy-and-hold return', (r) => PC(r.bh * 100), (r) => ud(r.bh)], ['Annual (CAGR)', (r) => PC(r.cagr * 100), (r) => ud(r.cagr)], ['Max drawdown', (r) => PC(r.maxdd * 100) + ' (al-tut ' + PC(r.bhdd * 100, 0) + ')', () => 'dn'],
+    ['Sharpe · Sortino', (r) => N(r.sharpe, 2) + ' · ' + N(r.sortino, 2)], ['Trades · win rate', (r) => r.trades.length + ' · ' + (isN(r.win) ? N(r.win * 100, 0) + '%' : '—')], ['Profit factor · avg trade', (r) => (isFinite(r.pf) ? N(r.pf, 2) : '∞') + ' · ' + PC(r.avg * 100)], ['Piyasada kalma', (r) => N(r.exposure * 100, 0) + '%'],
+    ['Today', (r) => r.pos ? 'IN POSITION (long)' : 'IN CASH (wait)', (r) => r.pos ? 'up' : 'mu']];
   dash.draw('bt-kpi', (el) => {
-    el.replaceChildren(); const r = bt.res; if (bt.busy) { el.textContent = 'Hesaplanıyor…'; return; } if (bt.err) { el.textContent = bt.err; return; } if (!r) return;
+    el.replaceChildren(); const r = bt.res; if (bt.busy) { el.textContent = 'Calculating…'; return; } if (bt.err) { el.textContent = bt.err; return; } if (!r) return;
     const g = document.createElement('div'); g.className = 'sc-top';
     KP.forEach(([l, f, c]) => { const d = document.createElement('div'); d.className = 'sc-ch'; d.innerHTML = '<span>' + l + '</span><b class="' + (c ? c(r) : '') + '">' + f(r) + '</b>'; g.appendChild(d); }); el.appendChild(g);
   });
@@ -246,7 +246,7 @@
     el.replaceChildren(); const r = bt.res, px = bt.px; if (!r || !px) return;
     const W = Math.max(500, el.clientWidth || 900), H1 = 250, H2 = 150, H3 = 80, m = { l: 52, r: 10, t: 8, b: 18 };
     const x = d3.scaleTime().domain(d3.extent(px, (d) => d.d)).range([m.l, W - m.r]);
-    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H1 + H2 + H3 + 30).attr('role', 'img').attr('aria-label', 'Backtest grafiği');
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H1 + H2 + H3 + 30).attr('role', 'img').attr('aria-label', 'Backtest chart');
     const ax = (g, y, h, f) => { g.append('g').attr('transform', 'translate(0,' + (h) + ')').call(d3.axisBottom(x).ticks(8).tickSizeOuter(0).tickFormat(tFmt)).call((s) => s.selectAll('text').attr('fill', '#888')).call((s) => s.selectAll('line,path').attr('stroke', '#333'));
       g.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(4).tickFormat(f)).call((s) => s.selectAll('text').attr('fill', '#888')).call((s) => s.selectAll('line,path').attr('stroke', '#333')); };
     // price + trades
@@ -254,17 +254,17 @@
     g1.append('path').attr('d', d3.line().x((d) => x(d.d)).y((d) => y1(d.c))(px)).attr('fill', 'none').attr('stroke', '#ffa028').attr('stroke-width', 1.2);
     r.trades.forEach((t) => { const a = px.find((p) => p.ds === t.in), b = t.open ? null : px.find((p) => p.ds === t.out);
       if (a) g1.append('path').attr('d', d3.symbol(d3.symbolTriangle, 46)()).attr('transform', 'translate(' + x(a.d) + ',' + (y1(t.pin) + 9) + ')').attr('fill', '#2ee66b').append('title').text('AL ' + t.in + ' · ' + N(t.pin));
-      if (b) g1.append('path').attr('d', d3.symbol(d3.symbolTriangle, 46)()).attr('transform', 'translate(' + x(b.d) + ',' + (y1(t.pout) - 9) + ') rotate(180)').attr('fill', '#ff4d4d').append('title').text('SAT ' + t.out + ' · ' + N(t.pout) + ' · işlem ' + PC(t.ret * 100)); });
-    g1.append('text').attr('x', m.l + 4).attr('y', m.t + 10).attr('fill', '#888').attr('font-size', 10).text(bt.sym + ' kapanış · ▲ al (ertesi gün açılış) · ▼ sat');
+      if (b) g1.append('path').attr('d', d3.symbol(d3.symbolTriangle, 46)()).attr('transform', 'translate(' + x(b.d) + ',' + (y1(t.pout) - 9) + ') rotate(180)').attr('fill', '#ff4d4d').append('title').text('SAT ' + t.out + ' · ' + N(t.pout) + ' · trades ' + PC(t.ret * 100)); });
+    g1.append('text').attr('x', m.l + 4).attr('y', m.t + 10).attr('fill', '#888').attr('font-size', 10).text(bt.sym + ' close · ▲ buy (next day’s open) · ▼ sell');
     // equity vs buy & hold
     const bh = px.map((p) => p.c / px[0].c); const y2 = d3.scaleLinear().domain(d3.extent(r.curve.concat(bh))).nice().range([H1 + H2 - m.b, H1 + m.t]); const g2 = svg.append('g'); ax(g2, y2, H1 + H2 - m.b, (v) => N((v - 1) * 100, 0) + '%');
     g2.append('path').attr('d', d3.line().x((d, i) => x(px[i].d)).y((d) => y2(d))(bh)).attr('fill', 'none').attr('stroke', '#777').attr('stroke-dasharray', '3 3');
     g2.append('path').attr('d', d3.line().x((d, i) => x(px[i].d)).y((d) => y2(d))(r.curve)).attr('fill', 'none').attr('stroke', '#2ee66b').attr('stroke-width', 1.5);
-    g2.append('text').attr('x', m.l + 4).attr('y', H1 + m.t + 10).attr('fill', '#888').attr('font-size', 10).text('Getiri eğrisi · yeşil strateji · kesikli al-tut');
+    g2.append('text').attr('x', m.l + 4).attr('y', H1 + m.t + 10).attr('fill', '#888').attr('font-size', 10).text('Equity curve · green strategy · dashed buy-and-hold');
     // drawdown
     const y3 = d3.scaleLinear().domain([d3.min(r.dd), 0]).nice().range([H1 + H2 + H3 + 10 - m.b, H1 + H2 + m.t]); const g3 = svg.append('g'); ax(g3, y3, H1 + H2 + H3 + 10 - m.b, (v) => N(v * 100, 0) + '%');
     g3.append('path').attr('d', d3.area().x((d, i) => x(px[i].d)).y0(y3(0)).y1((d) => y3(d))(r.dd)).attr('fill', 'rgba(255,77,77,.35)').attr('stroke', '#ff4d4d').attr('stroke-width', 0.8);
-    g3.append('text').attr('x', m.l + 4).attr('y', H1 + H2 + m.t + 10).attr('fill', '#888').attr('font-size', 10).text('Düşüş (zirveden)');
+    g3.append('text').attr('x', m.l + 4).attr('y', H1 + H2 + m.t + 10).attr('fill', '#888').attr('font-size', 10).text('Drawdown (from peak)');
   });
   dash.draw('bt-trades', (tb) => {
     tb.replaceChildren(); const r = bt.res; if (!r) return;
@@ -277,38 +277,38 @@
     let k = 0; const next = () => {
       if (k >= syms.length) { bt.scanBusy = false; redrawBt(); return; }
       const s = syms[k++];
-      PX.load(s).then((px) => { const p = px.slice(-bt.period); if (p.length > 60) { const w = STRATS[bt.strat].f(p, pv(bt.strat)); const r = backtest(p, w, bt.cost); const ch = w[w.length - 1] !== w[w.length - 2]; bt.scan.push({ s, r, sig: ch ? (w[w.length - 1] ? 'YENİ AL' : 'YENİ SAT') : (w[w.length - 1] ? 'pozisyonda' : 'nakitte'), mk: list === 'ndx' ? 'us' : 'bist' }); } })
+      PX.load(s).then((px) => { const p = px.slice(-bt.period); if (p.length > 60) { const w = STRATS[bt.strat].f(p, pv(bt.strat)); const r = backtest(p, w, bt.cost); const ch = w[w.length - 1] !== w[w.length - 2]; bt.scan.push({ s, r, sig: ch ? (w[w.length - 1] ? 'NEW BUY' : 'NEW SELL') : (w[w.length - 1] ? 'pozisyonda' : 'nakitte'), mk: list === 'ndx' ? 'us' : 'bist' }); } })
         .catch(() => {}).then(() => { if (k % 10 === 0) window.TTredraw('bt-scan'); next(); });
     }; for (let i = 0; i < 4; i++) next();
   }
   dash.draw('bt-scan-ctl', (el) => {
     el.replaceChildren(); el.classList.add('nw-bar');
-    btn(el, bt.scanBusy ? 'Taranıyor… ' + (bt.scan || []).length : 'BIST 100’de tara', false, () => { if (!bt.scanBusy) runScan('bist'); });
+    btn(el, bt.scanBusy ? 'Scanning… ' + (bt.scan || []).length : 'BIST 100’de tara', false, () => { if (!bt.scanBusy) runScan('bist'); });
     btn(el, 'Nasdaq-100’de tara', false, () => { if (!bt.scanBusy) runScan('ndx'); });
-    lab(el, 'Seçili strateji ve parametrelerle; sıralama Sharpe oranına göre. Koda tıkla: o hisseyi test et.');
+    lab(el, 'Selected strategy and parameters; sorted by Sharpe ratio. Click a code to test that stock.');
   });
   dash.draw('bt-scan', (tb) => {
     tb.replaceChildren(); const s = (bt.scan || []).slice().sort((a, b) => (isN(b.r.sharpe) ? b.r.sharpe : -9) - (isN(a.r.sharpe) ? a.r.sharpe : -9));
     s.forEach((x) => { const tr = tb.insertRow(); const c = cell(tr, x.s, 'hi'); c.style.cursor = 'pointer'; c.onclick = () => { bt.sym = x.s; const i = document.querySelector('[data-draw="bt-ctl"] input'); if (i) i.value = x.s; runBt(); document.querySelector('[data-draw="bt-chart"]').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-      cell(tr, PC(x.r.tot * 100), 'r ' + ud(x.r.tot)); cell(tr, PC(x.r.bh * 100), 'r ' + ud(x.r.bh)); cell(tr, PC((x.r.tot - x.r.bh) * 100), 'r ' + ud(x.r.tot - x.r.bh)); cell(tr, PC(x.r.maxdd * 100), 'r dn'); cell(tr, N(x.r.sharpe, 2), 'r'); cell(tr, String(x.r.trades.length), 'r mu'); cell(tr, isN(x.r.win) ? N(x.r.win * 100, 0) + '%' : '—', 'r'); cell(tr, x.sig, x.sig === 'YENİ AL' ? 'up' : x.sig === 'YENİ SAT' ? 'dn' : x.sig === 'pozisyonda' ? '' : 'mu'); });
+      cell(tr, PC(x.r.tot * 100), 'r ' + ud(x.r.tot)); cell(tr, PC(x.r.bh * 100), 'r ' + ud(x.r.bh)); cell(tr, PC((x.r.tot - x.r.bh) * 100), 'r ' + ud(x.r.tot - x.r.bh)); cell(tr, PC(x.r.maxdd * 100), 'r dn'); cell(tr, N(x.r.sharpe, 2), 'r'); cell(tr, String(x.r.trades.length), 'r mu'); cell(tr, isN(x.r.win) ? N(x.r.win * 100, 0) + '%' : '—', 'r'); cell(tr, x.sig, x.sig === 'NEW BUY' ? 'up' : x.sig === 'NEW SELL' ? 'dn' : x.sig === 'pozisyonda' ? '' : 'mu'); });
   });
   const redrawBt = () => ['bt-kpi', 'bt-chart', 'bt-trades', 'bt-scan-ctl', 'bt-scan'].forEach((n) => window.TTredraw(n));
 
   // ---------- price chart in the stock card ----------
   window.STchart = function (el, sym) {
-    el.innerHTML = '<div class="nw-bar sc-rng"></div><div class="sc-cv mu">Fiyat geçmişi yükleniyor…</div>';
+    el.innerHTML = '<div class="nw-bar sc-rng"></div><div class="sc-cv mu">Loading price history…</div>';
     const bar = el.querySelector('.sc-rng'), cv = el.querySelector('.sc-cv'); let n = 126;
     PX.load(sym).then((all) => {
       const draw = () => {
         bar.replaceChildren(); [[63, '3A'], [126, '6A'], [252, '1Y'], [504, '2Y']].forEach(([v, t]) => btn(bar, t, n === v, () => { n = v; draw(); }));
-        lab(bar, 'mum grafik · SMA50 (mavi) · SMA200 (mor) · hacim');
+        lab(bar, 'candles · SMA50 (blue) · SMA200 (purple) · volume');
         const c = all.map((r) => r.c), m50 = sma(c, 50), m200 = sma(c, 200), off = Math.max(0, all.length - n), px = all.slice(off);
         cv.replaceChildren(); cv.className = 'sc-cv';
         const W = Math.max(420, cv.clientWidth || el.clientWidth || 900), H = 230, HV = 46, m = { l: 48, r: 8, t: 6, b: 18 };
         const x = d3.scaleBand().domain(px.map((r) => r.ds)).range([m.l, W - m.r]).padding(0.25);
         const lo = d3.min(px, (r) => r.l), hi = d3.max(px, (r) => r.h); const y = d3.scaleLinear().domain([lo, hi]).nice().range([H - m.b, m.t]);
         const yv = d3.scaleLinear().domain([0, d3.max(px, (r) => r.v) || 1]).range([H + HV, H + 4]);
-        const svg = d3.select(cv).append('svg').attr('width', W).attr('height', H + HV + 4).attr('role', 'img').attr('aria-label', sym + ' fiyat grafiği');
+        const svg = d3.select(cv).append('svg').attr('width', W).attr('height', H + HV + 4).attr('role', 'img').attr('aria-label', sym + ' price chart');
         svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(5).tickFormat((v) => N(v, v < 10 ? 2 : 0))).call((s) => s.selectAll('text').attr('fill', '#888')).call((s) => s.selectAll('line,path').attr('stroke', '#333'));
         const step = Math.ceil(px.length / 8); svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).tickValues(px.filter((_, i) => i % step === 0).map((r) => r.ds)).tickFormat((d) => d.slice(5).split('-').reverse().join('.') + (n > 252 ? '.' + d.slice(2, 4) : ''))).call((s) => s.selectAll('text').attr('fill', '#888')).call((s) => s.selectAll('line,path').attr('stroke', '#333'));
         const g = svg.append('g'), bw = x.bandwidth();
@@ -318,12 +318,12 @@
           g.append('rect').attr('x', x(r.ds)).attr('width', Math.max(1, bw)).attr('y', yv(r.v)).attr('height', Math.max(0, H + HV - yv(r.v))).attr('fill', up ? 'rgba(46,230,107,.3)' : 'rgba(255,77,77,.3)'); });
         [[m50, '#3cc8f0'], [m200, '#c86bff']].forEach(([a, col]) => { const pts = px.map((r, i) => [x(r.ds) + bw / 2, a[off + i]]).filter((p) => isFinite(p[1])); if (pts.length) svg.append('path').attr('d', d3.line()(pts.map((p) => [p[0], y(p[1])]))).attr('fill', 'none').attr('stroke', col).attr('stroke-width', 1.2); });
         const last = px[px.length - 1], first = px[0];
-        svg.append('text').attr('x', W - m.r).attr('y', m.t + 10).attr('text-anchor', 'end').attr('fill', last.c >= first.c ? '#2ee66b' : '#ff4d4d').attr('font-size', 11).text('dönem ' + PC((last.c / first.c - 1) * 100) + ' · son ' + last.ds.split('-').reverse().join('.'));
+        svg.append('text').attr('x', W - m.r).attr('y', m.t + 10).attr('text-anchor', 'end').attr('fill', last.c >= first.c ? '#2ee66b' : '#ff4d4d').attr('font-size', 11).text('period ' + PC((last.c / first.c - 1) * 100) + ' · son ' + last.ds.split('-').reverse().join('.'));
         // hover readout
         const hov = svg.append('text').attr('x', m.l + 4).attr('y', m.t + 10).attr('fill', '#ccc').attr('font-size', 10.5);
-        svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H + HV).attr('fill', 'transparent').on('mousemove', (e) => { const [mx] = d3.pointer(e); const i = Math.max(0, Math.min(px.length - 1, Math.floor((mx - m.l) / (x.step())))); const r = px[i]; hov.text(r.ds.split('-').reverse().join('.') + '  A ' + N(r.o) + '  Y ' + N(r.h) + '  D ' + N(r.l) + '  K ' + N(r.c) + '  hacim ' + N(r.v / 1e6, 1) + ' mn'); }).on('mouseleave', () => hov.text(''));
+        svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H + HV).attr('fill', 'transparent').on('mousemove', (e) => { const [mx] = d3.pointer(e); const i = Math.max(0, Math.min(px.length - 1, Math.floor((mx - m.l) / (x.step())))); const r = px[i]; hov.text(r.ds.split('-').reverse().join('.') + '  A ' + N(r.o) + '  Y ' + N(r.h) + '  D ' + N(r.l) + '  K ' + N(r.c) + '  volume ' + N(r.v / 1e6, 1) + ' mn'); }).on('mouseleave', () => hov.text(''));
       };
       draw();
-    }).catch(() => { cv.textContent = 'Bu hisse için fiyat geçmişi henüz yok (her gün 23:40’ta güncellenir).'; });
+    }).catch(() => { cv.textContent = 'No price history for this stock yet (updated daily at 23:40).'; });
   };
 })();
