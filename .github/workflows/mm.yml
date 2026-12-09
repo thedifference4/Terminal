@@ -35,7 +35,7 @@ jobs:
           EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
         run: |
           python3 scripts/mmdesk.py || echo "mmdesk failed"
-          python3 scripts/evds.py rates mm_daily funding mm_on || echo "evds failed"
+          python3 scripts/evds.py rates mm_daily funding mm_on zk_w || echo "evds failed"
       - name: Build page
         run: python3 build.py
       - name: Commit and push

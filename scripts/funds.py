@@ -94,7 +94,7 @@ def main():
     except Exception: pass
     only = set(sys.argv[1:])
     files = [f for f in sorted(glob.glob(os.path.join(D, '*.txt')))
-             if re.fullmatch(r'(fq\d+|fmm|fmm_all|fdebt|fc_\w+)', os.path.basename(f)[:-4])]
+             if re.fullmatch(r'(fq\d+|fmm|fdebt|fc_\w+)', os.path.basename(f)[:-4])]
     for p in files:
         f = os.path.basename(p)[:-4]
         if only and f not in only: continue

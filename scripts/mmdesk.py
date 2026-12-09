@@ -172,6 +172,12 @@ def rr(raw):
             if m:
                 row = {'communique': m[1], 'values': [trn(x) for x in m[2].split()], 'from': m[3], 'to': m[4]}
         out['tl_ratios'] = row
+        fx = None
+        for l in (t[i_fx:] if i_fx > 0 else '').split('\n'):
+            m = re.match(r'^(\d{4}/\d+)\s*(?:\(\d+\))?\s+((?:\d+,\d+\s+)+)(\d{1,2}\.\d{2}\.\d{4})\s*-\s*(\d{1,2}\.\d{2}\.\d{4})?\s*$', l.strip())
+            if m:
+                fx = {'communique': m[1], 'values': [trn(x) for x in m[2].split()], 'from': m[3], 'to': m[4]}
+        out['fx_ratios'] = fx
     if links.get('data'):
         d = get(links['data'])
         if d is not None:
@@ -190,6 +196,14 @@ def rr(raw):
                 out['tl_maint'] = [[r[0], r[1], r[2], r[3], r[4]] for r in tail('TLZK Tesis')]
                 out['fx_maint'] = [[r[0], r[1], r[2], r[3], r[4], r[5]] for r in tail('YPZK Tesis')]
                 out['wavg'] = [[r[0], r[1], r[2], r[3], r[4]] for r in tail('ZK Ağırlıklı Ortalama Oran')]
+
+                def head(name):  # column titles of a sheet: the row that starts with 'Yükümlülük Tarihi'
+                    rows = next((v for k, v in dump.items() if k.strip().lower() == name.lower()), [])
+                    h = next((r for r in rows if r and str(r[0]).strip().startswith('Yükümlülük')), [])
+                    return [re.sub(r'\s+', ' ', str(x)).strip() for x in h if x is not None]
+                for key, sheet in (('tl_liab', 'TLZK Kal'), ('fx_liab', 'YPZK Kal')):
+                    h = head(sheet)
+                    out[key] = {'cols': h[3:], 'rows': [[v for v in r[:len(h)]] for r in tail(sheet, 12)]}
             except Exception as e:  # noqa: BLE001
                 log('rr xlsx', str(e)[:100])
     return out
