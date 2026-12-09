@@ -116,6 +116,7 @@ def main():
 <script>{read('src/pricing4.js')}</script>
 <script>{read('src/treasury.js')}</script>
 <script>{read('src/mmdesk.js')}</script>
+<script>{read('src/fill.js')}</script>
 <script>{read('src/nav.js')}</script>
 </body>
 </html>

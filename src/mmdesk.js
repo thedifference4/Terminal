@@ -79,6 +79,15 @@
       const v = vi && T <= vi.lastT + 0.05 ? onEq(vi.f, T) : null; cell(tr, N(v, 2), 'r'); const bs = isN(v) ? Math.round((v - onEq(df, T)) * 100) : null; tone(cell(tr, isN(bs) ? SN(bs, 0) : '—', 'r mu'), bs);
       cell(tr, T <= 0.3 ? 'bills' : T <= 1.25 ? 'bills + bonds' : 'govt + spread', 'mu'); });
   });
+  dash.draw('ois-xy', (host) => {
+    const df = curveNow(), o = rows('ois_path')[0]; if (!df) { host.replaceChildren(); return; }
+    const T = d3.range(1, 61).map((m) => m / 12), ago = o && o.ago ? pathDf(o.ago) : null, vi = viopDf();
+    const S = [{ name: 'O/N equivalent, today', color: '#ffa028', width: 2, values: T.map((t) => ({ x: t, y: onEq(df, t) })) },
+    ];
+    if (ago) S.push({ name: 'O/N equiv., a month ago', color: '#8a8a8a', width: 1, dash: true, values: T.filter((t) => t <= 1.5).map((t) => ({ x: t, y: onEq(ago, t) })) });
+    if (vi) S.push({ name: 'VİOP-implied O/N', color: '#2ee66b', width: 1.4, values: T.filter((t) => t <= vi.lastT + 0.05).map((t) => ({ x: t, y: onEq(vi.f, t) })) });
+    TT.xy(host, S, { height: 170, xFmt: (v) => v < 1 ? Math.round(v * 12) + 'M' : Math.abs(v - Math.round(v)) < 0.01 ? Math.round(v) + 'Y' : N(v, 1) + 'Y', yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%' });
+  });
   dash.draw('ois-fwd', (tb) => {
     tb.replaceChildren(); const df = curveNow(); if (!df) return;
     const F = [['1M × 2M', 1 / 12, 2 / 12], ['2M × 3M', 2 / 12, 0.25], ['3M × 6M', 0.25, 0.5], ['6M × 9M', 0.5, 0.75], ['9M × 12M', 0.75, 1], ['1Y × 2Y', 1, 2], ['2Y × 3Y', 2, 3], ['3Y × 5Y', 3, 5]];
@@ -103,7 +112,7 @@
   dash.draw('mmf-tbl', (tb) => {
     tb.replaceChildren(); const f = MMF().filter((r) => r.kind === 'YAT'); if (!f.length) { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.className = 'mu'; td.textContent = 'No TEFAS data.'; return; }
     const aum = d3.sum(f, (r) => r.size);
-    f.sort((a, b) => b.size - a.size).slice(0, 12).forEach((r) => { const tr = tb.insertRow(); cell(tr, r.code, 'yl'); const c = cell(tr, String(r.name || '').replace(/ PORTFÖY| YÖNETİMİ| A\.Ş\.| PARA PİYASASI| \(TL\)| FONU| SERBEST/g, '').trim().slice(0, 22), 'hi'); c.title = r.name + ' · data ' + dL(r.d);
+    f.sort((a, b) => b.size - a.size).slice(0, 10 + Math.floor((+tb.dataset.fillh || 0) / 22)).forEach((r) => { const tr = tb.insertRow(); cell(tr, r.code, 'yl'); const c = cell(tr, String(r.name || '').replace(/ PORTFÖY| YÖNETİMİ| A\.Ş\.| PARA PİYASASI| \(TL\)| FONU| SERBEST/g, '').trim().slice(0, 22), 'hi'); c.title = r.name + ' · data ' + dL(r.d);
       cell(tr, N(r.size / 1e9, 0), 'r'); cell(tr, N(r.size / aum * 100, 1) + '%', 'r mu'); cell(tr, N(r.a1, 1) + '%', 'r'); cell(tr, N(r.a3, 1) + '%', 'r mu');
       tone(cell(tr, isN(r.ex) ? SN(Math.round(r.ex * 100), 0) : '—', 'r'), r.ex); cell(tr, isN(r.investors) ? N(r.investors / 1e3, 0) + 'k' : '—', 'r mu'); });
   });
@@ -226,14 +235,14 @@
   // ======================= LIQ: liquidity calendar =======================
   const wd = (d) => { const x = new Date(d + 'T00:00:00Z'); while (x.getUTCDay() === 0 || x.getUTCDay() === 6) x.setUTCDate(x.getUTCDate() + 1); return x.toISOString().slice(0, 10); };
   function calendar() {
-    const ev = [], end = new Date(Date.parse(today) + 45 * 864e5).toISOString().slice(0, 10), inR = (d) => d && d >= today && d <= end;
+    const ev = [], end = new Date(Date.parse(today) + 100 * 864e5).toISOString().slice(0, 10), inR = (d) => d && d >= today && d <= end;
     const o = rows('ois_path')[0]; ((o && o.now && o.now.meets) || []).filter((m) => m.official).forEach((m) => inR(m.date) && ev.push([m.date, 'MPC', 'CBRT rate decision (14:00)', null, 'hi']));
     const hz = json('hazine') || {}, st = hz.strategy || {};
     (st.calendar || []).forEach((c) => { if (inR(c.date)) ev.push([c.date, 'Auction', (c.desc || 'DİBS') + ' ' + (c.method === 'Direct sale' ? 'direct sale' : 'auction') + ', settles ' + dL(c.value), null, 'yl']); });
     (st.redemptions || []).forEach(([d, mkt, pub, tot]) => { if (inR(d)) ev.push([d, 'Redemption', 'Treasury domestic debt payment (market ' + N(mkt / 1e3, 1) + ' bn, public ' + N(pub / 1e3, 1) + ' bn)', tot / 1e3, 'up']); });
     const tm = ((MD().rr || {}).tl_maint || []).slice(-1)[0];
     if (tm) for (let i = 1; i < 12; i++) { const c = addD(tm[0], 14 * i), st = addD(c, 14); if (inR(st)) ev.push([st, 'Reserves', 'Reserve maintenance period ' + dL(st) + '–' + dL(addD(st, 13)) + ' starts (liabilities of ' + dL(c) + ')', null, 'mu']); }
-    for (let i = 0; i < 3; i++) { const b = new Date(Date.parse(today.slice(0, 8) + '01T00:00:00Z')); b.setUTCMonth(b.getUTCMonth() + i); const y = b.getUTCFullYear(), m = b.getUTCMonth() + 1, mm = String(m).padStart(2, '0');
+    for (let i = 0; i < 5; i++) { const b = new Date(Date.parse(today.slice(0, 8) + '01T00:00:00Z')); b.setUTCMonth(b.getUTCMonth() + i); const y = b.getUTCFullYear(), m = b.getUTCMonth() + 1, mm = String(m).padStart(2, '0');
       const cpi = wd(`${y}-${mm}-03`); if (inR(cpi)) ev.push([cpi, 'Data', 'CPI (TÜİK, 10:00)', null, 'hi']);
       const kdv = wd(`${y}-${mm}-26`); if (inR(kdv)) ev.push([kdv, 'Tax', 'VAT, withholding and SCT payments (26th): liquidity drain into the Treasury account', null, 'dn']);
       if ([2, 5, 8, 11].includes(m)) { const g = wd(`${y}-${mm}-17`); if (inR(g)) ev.push([g, 'Tax', 'Provisional corporate/income tax (17th)', null, 'dn']); }
@@ -243,7 +252,7 @@
   }
   dash.draw('liq-cal', (tb) => {
     tb.replaceChildren(); const ev = calendar(); if (!ev.length) return; let lastD = null;
-    ev.forEach(([d, k, t, amt, cls]) => { const tr = tb.insertRow(); if (d === today) tr.style.background = 'rgba(255,160,40,0.12)'; const wk = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(d + 'T00:00:00Z').getUTCDay()];
+    ev.slice(0, 16 + Math.floor((+tb.dataset.fillh || 0) / 24)).forEach(([d, k, t, amt, cls]) => { const tr = tb.insertRow(); if (d === today) tr.style.background = 'rgba(255,160,40,0.12)'; const wk = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(d + 'T00:00:00Z').getUTCDay()];
       cell(tr, d === lastD ? '' : wk + ' ' + dL(d), 'mu'); cell(tr, k, cls); cell(tr, t, '').style.whiteSpace = 'normal'; cell(tr, isN(amt) ? N(amt, 1) : '', 'r'); lastD = d; });
   });
 
