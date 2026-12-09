@@ -1,8 +1,8 @@
-// Layout filler for side-by-side panels (MONEY MKTS): when two columns of a .g.w2 row end at different heights, the
+// Layout filler for side-by-side panels (money markets, fixed income, FX, derivatives): when two columns of a .g.w2 row end at different heights, the
 // shorter column's last chart (TT.chart / TT.bars / TT.xy) gets the difference as extra height, or a table marked
 // data-fillrows gets extra rows, so no panel ends in an empty block. Runs after every draw pass (tt-run).
 (function () {
-  const ROOTS = ['#mm', '#fixed', '#fx'];
+  const ROOTS = ['#mm', '#fixed', '#fx', '#deriv'];
   const LEAF = 'tr, p, .tt-chart, [data-draw="ois-path"], .kv > div, .kv-grid > div, .seg, summary, h2, .tt-empty, .news, .nt';
   const vis = (e) => !e.closest('[hidden]');
   // layout positions (offsetTop chain), not getBoundingClientRect: panels may be mid entry-animation (transform)
@@ -25,7 +25,12 @@
         const free = Math.floor(gb - contentBottom(c) - 8); if (free < 18) return;
         const t = [...c.querySelectorAll('.tt-chart, [data-fillrows]')].filter((e) => fillable(e) && e.closest('.g.w2') === g).pop()
           || [...c.querySelectorAll('.tt-chart, [data-fillrows]')].filter(fillable).pop();
-        if (!t) return; t.dataset.fillh = (+t.dataset.fillh || 0) + free; changed.add(t);
+        if (!t) { // no chart: spread the gap over the rows of the column's last table (at most 14 px a row)
+          const tb = [...c.querySelectorAll('table.tb tbody')].filter((e) => vis(e) && e.closest('.g.w2') === g).pop(); if (!tb || !tb.rows.length) return;
+          const add = Math.min(14, free / tb.rows.length); if (add < 1) return;
+          [...tb.rows].forEach((r) => { r.dataset.padh = '1'; r.style.height = (r.offsetHeight + add) + 'px'; }); return;
+        }
+        t.dataset.fillh = (+t.dataset.fillh || 0) + free; changed.add(t);
       });
     });
     return changed;
@@ -38,6 +43,7 @@
       ROOTS.forEach((sel) => {
         const root = document.querySelector(sel); if (!root || !vis(root)) return;
         const old = [...root.querySelectorAll('[data-fillh]')]; old.forEach((e) => { delete e.dataset.fillh; }); redraw(old);
+        root.querySelectorAll('tr[data-padh]').forEach((r) => { r.style.height = ''; delete r.dataset.padh; });
         for (let i = 0; i < 3; i++) { const ch = pass(root); if (!ch.size) break; redraw(ch); }
       });
     } finally { busy = false; }
