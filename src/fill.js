@@ -2,7 +2,7 @@
 // shorter column's last chart (TT.chart / TT.bars / TT.xy) gets the difference as extra height, or a table marked
 // data-fillrows gets extra rows, so no panel ends in an empty block. Runs after every draw pass (tt-run).
 (function () {
-  const ROOTS = ['#mm', '#fixed', '#fx', '#deriv'];
+  const ROOTS = ['#mm', '#fixed', '#fx', '#deriv', '#cmdty'];
   const LEAF = 'tr, p, .tt-chart, [data-draw="ois-path"], .kv > div, .kv-grid > div, .seg, summary, h2, .tt-empty, .news, .nt';
   const vis = (e) => !e.closest('[hidden]');
   // layout positions (offsetTop chain), not getBoundingClientRect: panels may be mid entry-animation (transform)
