@@ -130,7 +130,7 @@
   });
   dash.draw('fp-prob', (tb) => {
     tb.replaceChildren(); const u = usd(); const s = sigma(); const S = meta('fx_fwd', 'spot_usdtry');
-    const thead = tb.closest('table').tHead; const MULT = [0.98, 1, 1.02, 1.05, 1.10, 1.20];
+    const thead = tb.closest('table').tHead; const MULT = [0.98, 1.02, 1.05, 1.10, 1.20]; // P(> F) left out: about 50% by construction
     if (thead) { const h = thead.rows[0]; h.replaceChildren(); ['Expiry', 'Forward', 'P5', 'P25', 'Median', 'P75', 'P95'].concat(st.K ? ['P(> ' + N(st.K, 2) + ')'] : []).concat(MULT.map((m) => 'P(> F' + (m === 1 ? '' : (m > 1 ? '+' : '−') + N(Math.abs(m - 1) * 100, 0) + '%') + ')'))
       .forEach((t, i) => { const th = document.createElement('th'); th.textContent = t; if (i) th.className = 'r'; h.appendChild(th); }); }
     if (!u.length || !isN(s)) { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 13; td.className = 'mu'; td.textContent = 'No data.'; return; }

@@ -29,9 +29,12 @@
       const rets = []; for (let i = 1; i < s.length; i++) rets.push(Math.log(val(s[i].close) / val(s[i - 1].close)));
       const vol = rets.length > 4 ? R2(std(rets) * Math.sqrt(52) * 100) : null;
       const p = bis ? (pol || []).find((x) => x.code === bis) : null;
-      const carry = p && isN(us3m) ? R2(p.rate - us3m) : null;
+      // TRY: the CBRT's effective funding rate (AWFC), which is what TRY deposits and repo actually earn; it has sat
+      // well above the policy rate whenever the one-week repo auctions are paused
+      const aw = code === 'TRY' ? (((dash.data('rates').data || {}).rows || dash.data('rates').data || []).filter ? (((dash.data('rates').data || {}).rows || dash.data('rates').data || []).filter((x) => x && isN(x.aofm)).slice(-1)[0] || {}).aofm : null) : null, rate = isN(aw) ? aw : p ? p.rate : null;
+      const carry = isN(rate) && isN(us3m) ? R2(rate - us3m) : null;
       const lo = inv ? r.week_52_low : 1 / r.week_52_high, hi = inv ? r.week_52_high : 1 / r.week_52_low; // in value terms
-      return { code, name, region, sym, quote: r.current_price, inv, w1: chg(back(1)), m1: chg(back(4)), m3: chg(back(13)), m6: s.length ? chg(val(s[0].close)) : null, vol, policy: p ? p.rate : null, carry, carry_vol: carry != null && vol ? R2(carry / vol) : null, pos52: hi > lo ? R2((v0 - lo) / (hi - lo) * 100) : null, spark: s.map((x) => val(x.close)) };
+      return { code, name, region, sym, quote: r.current_price, inv, w1: chg(back(1)), m1: chg(back(4)), m3: chg(back(13)), m6: s.length ? chg(val(s[0].close)) : null, vol, policy: rate, awfc: isN(aw), carry, carry_vol: carry != null && vol ? R2(carry / vol) : null, pos52: hi > lo ? R2((v0 - lo) / (hi - lo) * 100) : null, spark: s.map((x) => val(x.close)) };
     }).filter(Boolean);
   } });
 
@@ -169,7 +172,7 @@
     d3.select(el).selectAll('*').remove();
     const d = rows('wcrs').filter((r) => wReg === 'ALL' || r.region === wReg).filter((r) => r[wPer] != null).sort((a, b) => b[wPer] - a[wPer]);
     if (!d.length) return;
-    const Wd = Math.max(300, el.clientWidth), rowH = 16, m = { t: 6, r: 12, b: 22, l: 172 }, H = m.t + m.b + d.length * rowH;
+    const Wd = Math.max(300, el.clientWidth), rowH = Math.min(28, 16 + TT.fillOf(el) / Math.max(1, d.length)), m = { t: 6, r: 12, b: 22, l: 172 }, H = m.t + m.b + d.length * rowH;
     const ext = d3.max(d, (r) => Math.abs(r[wPer])) || 1;
     // 25% headroom each side so the value label of the longest bar never runs into the currency names
     const x = d3.scaleLinear().domain([-ext * 1.25, ext * 1.25]).range([m.l, Wd - m.r]);
@@ -180,7 +183,7 @@
     const g = svg.append('g').selectAll('g').data(d).join('g').attr('transform', (r, i) => `translate(0,${m.t + i * rowH})`);
     g.append('text').attr('x', m.l - 6).attr('y', rowH / 2 + 3.5).attr('text-anchor', 'end').style('fill', (r) => r.code === 'TRY' ? '#ffd23c' : '#cfcfcf').style('font-size', '10.5px').text((r) => r.code + ' · ' + r.name);
     const an = TT.anim && TT.motion();
-    const b = g.append('rect').attr('y', 2).attr('height', rowH - 4).style('fill', (r) => r[wPer] >= 0 ? '#2ee66b' : '#ff4545').style('opacity', 0.85).attr('x', an ? x(0) : (r) => Math.min(x(0), x(r[wPer]))).attr('width', an ? 0 : (r) => Math.abs(x(r[wPer]) - x(0)));
+    const b = g.append('rect').attr('y', (rowH - Math.min(rowH - 4, 14)) / 2).attr('height', Math.min(rowH - 4, 14)).style('fill', (r) => r[wPer] >= 0 ? '#2ee66b' : '#ff4545').style('opacity', 0.85).attr('x', an ? x(0) : (r) => Math.min(x(0), x(r[wPer]))).attr('width', an ? 0 : (r) => Math.abs(x(r[wPer]) - x(0)));
     if (an) b.transition().delay((r, i) => i * 20).duration(600).ease(d3.easeCubicOut).attr('x', (r) => Math.min(x(0), x(r[wPer]))).attr('width', (r) => Math.abs(x(r[wPer]) - x(0)));
     g.append('text').attr('x', (r) => r[wPer] >= 0 ? x(r[wPer]) + 4 : x(r[wPer]) - 4).attr('text-anchor', (r) => r[wPer] >= 0 ? 'start' : 'end').attr('y', rowH / 2 + 3.5).style('fill', '#e8e8e8').style('font-size', '10px').text((r) => PC(r[wPer]));
   });
@@ -218,7 +221,7 @@
   dash.draw('fx-carry', (tb) => {
     tb.replaceChildren(); const cvMax = Math.max(0.3, d3.max(rows('wcrs').filter((r) => r.code !== 'TRY' && r.carry_vol != null), (r) => Math.abs(r.carry_vol)) || 1);
     rows('wcrs').filter((r) => r.carry != null).sort((a, b) => ((a[cSort.k] ?? -1e9) > (b[cSort.k] ?? -1e9) ? 1 : -1) * cSort.dir).forEach((r) => {
-      const tr = tb.insertRow(); cell(tr, r.code, r.code === 'TRY' ? 'yl' : 'hi'); cell(tr, r.name, 'mu'); cell(tr, N(r.policy, 2) + '%', 'r'); tone(cell(tr, sgn(r.carry) + N(Math.abs(r.carry), 2) + ' pp', 'r'), r.carry);
+      const tr = tb.insertRow(); cell(tr, r.code, r.code === 'TRY' ? 'yl' : 'hi'); cell(tr, r.name, 'mu'); const pc = cell(tr, N(r.policy, 2) + '%', 'r'); if (r.awfc) pc.title = 'CBRT effective funding rate (AWFC), not the policy rate'; tone(cell(tr, sgn(r.carry) + N(Math.abs(r.carry), 2) + ' pp', 'r'), r.carry);
       cell(tr, r.vol == null ? '—' : N(r.vol, 1) + '%', 'r'); const c = cell(tr, r.carry_vol == null ? '—' : N(r.carry_vol, 2), 'r yl'); c.style.background = heat(r.carry_vol, cvMax); if (r.code === 'TRY') c.title = 'TRY is off the scale: managed-float volatility is very low, so the colours are scaled to the other currencies';
       const td = cell(tr, PC(r.m6), 'r'); tone(td, r.m6);
       const tot = r.m6 != null && r.carry != null ? r.m6 + r.carry / 2 : null; tone(cell(tr, PC(tot), 'r'), tot);
