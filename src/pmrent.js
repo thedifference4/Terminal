@@ -10,7 +10,7 @@
   const PC = (v, d) => isN(v) ? '%' + N(v, d == null ? 1 : d) : '—';
   const rows = (id) => { const d = dash.data(id); const x = d.status === 'ok' ? d.data : []; return Array.isArray(x) ? x : []; };
   const qd = (t) => { const m = /(\d{4})-Q(\d)/.exec(String(t)); return m ? Date.UTC(+m[1], (+m[2]) * 3 - 2, 15) : null; };
-  const qlab = (t) => String(t).replace('-Q', ' Ç');
+  const qlab = (t) => String(t).replace('-Q', ' Q');
   const CITIES = [['Türkiye', 'BK_TR', 'BIRIMFIYAT_TR', '#ffd23c'], ['İstanbul', 'BK_ISTANBUL', 'BIRIMFIYAT_IST', '#ff6b6b'], ['Ankara', 'BK_ANKARA', 'BIRIMFIYAT_ANK', '#4fc3f7'], ['İzmir', 'BK_IZMIR', 'BIRIMFIYAT_IZM', '#2ee66b']];
 
   dash.calc('pm_kira', { inputs: ['pm_rent', 'inflation'], title: 'pm_kira', fn: (r, inf) => {
@@ -33,13 +33,13 @@
   const pay = (a, n) => { const m = Math.pow(1 + a / 100, 1 / 12) - 1; return 1e6 * m / (1 - Math.pow(1 + m, -n)); };
   const kv = (n, f) => dash.draw(n, (el) => { const v = f(); el.textContent = v == null ? '—' : v; });
   kv('kr-k-y', () => { const x = last(); return x ? PC(x.y_BK_TR, 2) : null; });
-  kv('kr-k-y-c', () => { const x = last(); return x ? 'brüt kira getirisi · ' + qlab(x.q) + ' · ' + N(x.rent_m2, 0) + ' TL/m² kira, ' + N(x.price_m2, 0) + ' TL/m² fiyat' : null; });
-  kv('kr-k-pr', () => { const x = last(); return x ? N(100 / x.y_BK_TR, 1) + ' yıl' : null; });
-  kv('kr-k-pr-c', () => { const x = last(); return x ? 'fiyat/kira: evin kendini kirayla ödeme süresi · İstanbul ' + N(100 / x.y_BK_ISTANBUL, 1) + ' yıl' : null; });
+  kv('kr-k-y-c', () => { const x = last(); return x ? 'gross rental yield · ' + qlab(x.q) + ' · rent ' + N(x.rent_m2, 0) + ' TRY/m², price ' + N(x.price_m2, 0) + ' TRY/m²' : null; });
+  kv('kr-k-pr', () => { const x = last(); return x ? N(100 / x.y_BK_TR, 1) + ' years' : null; });
+  kv('kr-k-pr-c', () => { const x = last(); return x ? 'price/rent: years of rent to pay for the home · İstanbul ' + N(100 / x.y_BK_ISTANBUL, 1) + ' years' : null; });
   kv('kr-k-m', () => { const r = rate(); return r ? PC(r.house, 2) : null; });
-  kv('kr-k-m-c', () => { const r = rate(); return r ? 'konut kredisi faizi · 1 mn TL, 120 ay taksit ' + N(pay(r.house, 120), 0) + ' TL/ay' : null; });
+  kv('kr-k-m-c', () => { const r = rate(); return r ? 'mortgage rate · TRY 1 mn over 120 months: ' + N(pay(r.house, 120), 0) + ' TRY a month' : null; });
   kv('kr-k-g', () => { const x = rows('pm_kira').filter((z) => isN(z.real_price)).pop(); return x ? PC(x.real_price, 1) : null; });
-  kv('kr-k-g-c', () => { const x = rows('pm_kira').filter((z) => isN(z.real_price)).pop(); return x ? 'reel m² fiyatı (yıllık, TÜFE ile) · kira reel ' + PC(x.real_rent, 1) : null; });
+  kv('kr-k-g-c', () => { const x = rows('pm_kira').filter((z) => isN(z.real_price)).pop(); return x ? 'real price per m² (y/y, CPI-deflated) · real rent ' + PC(x.real_rent, 1) : null; });
 
   dash.draw('kr-yield', (el) => {
     const r = rows('pm_kira');
@@ -48,7 +48,7 @@
   });
   dash.draw('kr-real', (el) => {
     const r = rows('pm_kira');
-    const S = [['Konut m² fiyatı, reel', 'real_price', '#ffd23c', 2.2], ['Kira, reel', 'real_rent', '#ff6b6b', 1.8], ['Ticari gayrimenkul (TGFE), reel', 'real_cre', '#4fc3f7', 1.6]];
+    const S = [['House price per m², real', 'real_price', '#ffd23c', 2.2], ['Rent, real', 'real_rent', '#ff6b6b', 1.8], ['Commercial property (TGFE), real', 'real_cre', '#4fc3f7', 1.6]];
     TT.chart(el, S.map(([n, k, c, w]) => ({ name: n, color: c, width: w, values: r.filter((x) => isN(x[k])).map((x) => ({ x: qd(x.q), y: x[k] })) })).filter((s) => s.values.length),
       { height: 250, yFmt: (v) => '%' + N(v, 0), tipFmt: (v) => '%' + N(v, 1), refs: [{ y: 0, label: '0' }], empty: 'Veri bekleniyor.' });
   });
@@ -56,13 +56,13 @@
     tb.replaceChildren(); const x = last(), r = rate(), z = rows('pm_kira').filter((q) => isN(q.price_yoy)).pop();
     if (!x) { const td = tb.insertRow().insertCell(); td.colSpan = 3; td.className = 'mu'; td.textContent = 'Veri bekleniyor.'; return; }
     const line = (a, b, note, tone) => { const tr = tb.insertRow(); const p = tr.insertCell(); p.textContent = a; p.className = 'hi'; const q = tr.insertCell(); q.textContent = b; q.className = 'r' + (tone > 0 ? ' up' : tone < 0 ? ' dn' : ''); const s = tr.insertCell(); s.textContent = note || ''; s.className = 'mu'; };
-    line('Brüt kira getirisi (Türkiye)', PC(x.y_BK_TR, 2), qlab(x.q) + ' · yıllık kira ÷ m² fiyatı');
+    line('Gross rental yield (Türkiye)', PC(x.y_BK_TR, 2), qlab(x.q) + ' · annual rent ÷ price per m²');
     CITIES.slice(1).forEach(([n, rk]) => { if (isN(x['y_' + rk])) line('· ' + n, PC(x['y_' + rk], 2), ''); });
-    if (z) { line('m² fiyatı, yıllık', PC(z.price_yoy, 1), 'reel ' + PC(z.real_price, 1), z.real_price); line('Kira, yıllık', PC(z.rent_yoy, 1), 'reel ' + PC(z.real_rent, 1), z.real_rent);
-      line('Toplam getiri (kira + değer artışı)', PC(x.y_BK_TR + z.price_yoy, 1), 'brüt, vergi ve masraf öncesi'); }
-    if (r) { line('Konut kredisi faizi', PC(r.house, 2), 'yeni kullandırım, haftalık');
-      line('TL mevduat faizi', PC(r.dep, 2), 'alternatif getiri');
-      line('Kira getirisi − mevduat', isN(r.dep) ? N(x.y_BK_TR - r.dep, 1) + ' puan' : '—', 'kira tek başına mevduatla yarışamıyor; getiri değer artışına bağlı', x.y_BK_TR - r.dep);
-      line('1 mn TL kredi taksiti (120 ay)', N(pay(r.house, 120), 0) + ' TL', 'aynı tutardaki evin aylık kirası ≈ ' + N(1e6 * x.y_BK_TR / 100 / 12, 0) + ' TL'); }
+    if (z) { line('Price per m², y/y', PC(z.price_yoy, 1), 'real ' + PC(z.real_price, 1), z.real_price); line('Rent, y/y', PC(z.rent_yoy, 1), 'real ' + PC(z.real_rent, 1), z.real_rent);
+      line('Total return (rent + price gain)', PC(x.y_BK_TR + z.price_yoy, 1), 'gross, before tax and costs'); }
+    if (r) { line('Mortgage rate', PC(r.house, 2), 'new loans, weekly');
+      line('TRY deposit rate', PC(r.dep, 2), 'the alternative return');
+      line('Rental yield − deposit rate', isN(r.dep) ? N(x.y_BK_TR - r.dep, 1) + ' pp' : '—', 'rent alone cannot compete with deposits; the return depends on price gains', x.y_BK_TR - r.dep);
+      line('Instalment on a TRY 1 mn loan (120 months)', N(pay(r.house, 120), 0) + ' TRY', 'monthly rent on a home of the same value ≈ ' + N(1e6 * x.y_BK_TR / 100 / 12, 0) + ' TRY'); }
   });
 })();

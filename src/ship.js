@@ -169,8 +169,8 @@
   draw('sh-red', (el) => { const ids = ['chokepoint1', 'chokepoint4', 'chokepoint6', 'chokepoint7']; TT.chart(el, ids.map(CK).filter(Boolean).map((c) => ({ name: c.name, color: c.color, width: 1.8, values: c.d.filter((x) => x.n_7 != null).map((x) => ({ x: D(x.date), y: x.n_7 })) })), { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' gemi/gün' }); });
 
   // DTIC: monthly seaborne trade + EVDS external balance
-  draw('sh-mon-exp', (el) => TT.bars(el, S.mon.filter((x) => isN(x.exp_y)).map((x) => ({ x: D(x.m + '-01'), y: x.exp_y })), { label: 'Deniz yolu ihracat tonajı, yıllık %', signColor: true, height: 150, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => PC(v) }));
-  draw('sh-mon-imp', (el) => TT.bars(el, S.mon.filter((x) => isN(x.imp_y)).map((x) => ({ x: D(x.m + '-01'), y: x.imp_y })), { label: 'Deniz yolu ithalat tonajı, yıllık %', signColor: true, height: 150, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => PC(v) }));
+  draw('sh-mon-exp', (el) => TT.bars(el, S.mon.filter((x) => isN(x.exp_y)).map((x) => ({ x: D(x.m + '-01'), y: x.exp_y })), { label: 'Seaborne export tonnage, y/y %', signColor: true, height: 150, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => PC(v) }));
+  draw('sh-mon-imp', (el) => TT.bars(el, S.mon.filter((x) => isN(x.imp_y)).map((x) => ({ x: D(x.m + '-01'), y: x.imp_y })), { label: 'Seaborne import tonnage, y/y %', signColor: true, height: 150, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => PC(v) }));
   draw('sh-mon-tbl', (tb) => {
     tb.replaceChildren();
     S.mon.slice().reverse().slice(0, 13).forEach((x) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };

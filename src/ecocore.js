@@ -14,7 +14,7 @@
   const tone = (el, v, good) => { if (!isN(v) || !good) return; el.classList.toggle('up', v * good > 0.004); el.classList.toggle('dn', v * good < -0.004); };
   const head = (tb, cols) => { const h = tb.closest('table').querySelector('thead tr'); if (!h) return; h.replaceChildren(); cols.forEach((t, i) => { const th = document.createElement('th'); th.textContent = t; if (i) th.className = 'r'; h.appendChild(th); }); };
   const lines = (name, src, specs, o) => dash.draw(name, (el) => {
-    const c = get(src); if (!c) return; const s = c.rows;
+    const c = get(src); if (!c) return; const s = o && o.since ? c.rows.filter((r) => String(r.date || r.q || '') >= o.since) : c.rows;
     TT.chart(el, specs.map(([lbl, k, color, w, dsh]) => ({ name: lbl, color, width: w || 1.8, dash: dsh, values: s.filter((r) => isN(r[k])).map((r) => ({ x: D(r.date || qd(r.q)), y: r[k] })) })).filter((x) => x.values.length),
       Object.assign({ height: 230, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 1) + '%' }, o || {}));
   });
@@ -72,7 +72,7 @@
     if (last) { const tr = tb.insertRow(); cell(tr, '12-month average D-PPI (reference for administered prices and tax indexation)', 'am'); const td = cell(tr, N(last.mma) + '%', 'r yl'); td.colSpan = 6; }
   });
   lines('ic-ppi-ch', 'ppi', [['Domestic PPI', 'yoy', '#ffd23c', 2.2], ['12-month average', 'mma', '#ffd23c', 1.2, true], ['Intermediate', 'Intermediate goods', '#3cc8f0', 1.4], ['Energy', 'Energy', '#ff6b6b', 1.4],
-    ['Durable consumer', 'Durable consumer goods', '#2ee66b', 1.4], ['Non-durable consumer', 'Non-durable consumer goods', '#c86bff', 1.4], ['Capital goods', 'Capital goods', '#ff9a5c', 1.4]], { height: 220 });
+    ['Durable consumer', 'Durable consumer goods', '#2ee66b', 1.4], ['Non-durable consumer', 'Non-durable consumer goods', '#c86bff', 1.4], ['Capital goods', 'Capital goods', '#ff9a5c', 1.4]], { height: 220, since: String(new Date().getUTCFullYear() - 4) }); // last four-plus years: the 2022 energy spike (400%) flattened everything else
 
   // ---------- GDP 4: non-agricultural GDP ----------
   dash.draw('gc-nonagri', (el) => {
