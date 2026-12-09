@@ -1,9 +1,17 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-09 19:04 Istanbul
+updated: 2026-12-09 20:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-09	KERVN	Özel durum	Şirketimiz Hakim Ortağı Zeynep Tümer'in Sahibi Olduğu Paylar Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709584
+2026-12-09	AYES	Geri alım	09.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709583
+2026-12-09	MARBL	Finansman	Kredi Temini Hakkında Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1709581
+2026-12-09	PCILT	Geri alım	09.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709564
+2026-12-09	BORSK	Geri alım	09.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709561
+2026-12-09	TURSG	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709560
+2026-12-09	DAGI	Geri alım	09 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709559
+2026-12-09	KZGYO	Geri alım	09.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709558
 2026-12-09	EKDMR	Yönetim	2027 yılına ilişkin olarak Bağımsız Denetim Kuruluşunun seçilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709557
 2026-12-09	GEDZA	Geri alım	Pay Geri alımı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709556
 2026-12-09	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709555
@@ -22,13 +30,7 @@ date	code	type	summary	source	url
 2026-12-09	AHGAZ	Geri alım	9.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709521
 2026-12-09	ENERY	Geri alım	9.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709520
 2026-12-09	RNPOL	Geri alım	Pay Geri Alım36	KAP	https://www.kap.org.tr/tr/Bildirim/1709519
-2026-12-09	AKFIS	Geri alım	09.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709518
-2026-12-09	BESTE	Geri alım	09.12.2026 tarihi Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709516
-2026-12-09	SANKO	Geri alım	9.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709515
-2026-12-09	KPEKS	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1709514
 2026-12-09	SISE	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1709513
-2026-12-09	OFSYM	Geri alım	09.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709512
-2026-12-09	GEDIK	Geri alım	09.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709511
 2026-12-09	AGHOL	Yönetim	Genel Kurul Toplantısında alınan bazı kararlara ilişkin dava açılması	KAP	https://www.kap.org.tr/tr/Bildirim/1709506
 2026-12-09	MAVI	Yatırım	1 Şubat 2026 - 31 Ekim 2026 Finansal Sonuçlar Yatırımcı Sunumu	KAP	https://www.kap.org.tr/tr/Bildirim/1709505
 2026-12-09	BRMEN	Özel durum	BRMEN TTK 376 BİLANÇO	KAP	https://www.kap.org.tr/tr/Bildirim/1709504
@@ -51,7 +53,6 @@ date	code	type	summary	source	url
 2026-12-09	LIDFA	Finansman	TRFLDFK42718 ISIN Kodlu Bono Kupon Oranı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709412
 2026-12-09	SARTN	Finansman	SARTEN AMBALAJ SANAYİ VE TİCARET A.Ş. tarafından ihraç edilen TRSSRTN62818 ISIN kodlu özel sektör tahviline ilişkin 2.kupon faiz oranının %10,0246 olarak açıklanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709399
 2026-12-09	AKBNK	Finansman	XS3404574710 ISIN Kodlu Tahvilin Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709396
-2026-12-09	DEVA	Finansman	TRSDEVAA2719 ISIN Kodlu tahvilin dördüncü kupon faiz oranı hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709390
 2026-12-09	FONET	Yeni iş	Sivas İl Sağlık Müdürlüğü ile İmzalanan Sözleşme Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709347
 2026-12-09	HRKET	Sermaye	Bağlı Ortaklık Sermaye Artırımı Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1709342
 2026-12-09	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1709341
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-07	ARMGD	Yatırım	Kazakistan?da 100.000 m2 Arazi Edinimi ve Bakliyat, Hububat ve Yağlı Tohumlar Tesisi Yatırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707346
 2026-12-07	KBORU	Özel durum	"Kuzey Rotası 2030" Stratejik Öncelikleri ve Geleceğe Yönelik Beklentileri	KAP	https://www.kap.org.tr/tr/Bildirim/1707342
 2026-12-07	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1707157
-2026-12-07	TKFEN	Özel durum	Tekfen İnşaat Yeni Proje hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707143
 ```
