@@ -1,9 +1,19 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-09 15:05 Istanbul
+updated: 2026-12-09 16:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-09	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1709341
+2026-12-09	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1709340
+2026-12-09	MEKAG	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1709339
+2026-12-09	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709336
+2026-12-09	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1709335
+2026-12-09	ALNUS	Finansman	TR0SRMD01PJ2 ISIN Kodlu Nitelikli Yatırımcıya Yapılandırılmış Borçlanma Aracının Kupon ve Anapara Ödemesinin Yapılamaması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709330
+2026-12-09	TCKRC	Özel durum	Öncelikli Finansman Belgesi Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1709328
+2026-12-09	KOTON	Özel durum	AYD Tarafından Verilen "En Beğenilen Kadın Giyim Markası" Ödülü Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1709323
+2026-12-09	AKSFA	Finansman	TRFAKFTA2619 ISIN Kodlu Bononun İtfası ve 4.Kupon ödemesi yapılmıştır. Kamuoyuna saygı ile duyurulur.	KAP	https://www.kap.org.tr/tr/Bildirim/1709315
+2026-12-09	BMSTL	Yeni iş	Yeni İhracat Siparişleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709314
 2026-12-09	DVRLK	Finansman	Tertip İhraç Belgesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709232
 2026-12-09	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1709225
 2026-12-09	OTOSR	Finansman	TRSOTSRA2715 ISIN Kodlu Tahvilin 4.Kupon Ödemesinin Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709203
@@ -30,9 +40,7 @@ date	code	type	summary	source	url
 2026-12-09	NETGL	Yönetim	2026 OLAĞANÜSTÜ GENEL KURUL ÇAĞRI İLANI	KAP	https://www.kap.org.tr/tr/Bildirim/1708981
 2026-12-09	SARAE	Yeni iş	Yurt Dışında Yerleşik Bir Müşteri ile Yüksek Gerilim Hattı Çelik Direk Temini Siparişi hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708980
 2026-12-08	DAGI	Geri alım	08 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708979
-2026-12-08	VAKVK	Finansman	TRDVVRKA2634 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının İtfa ve Kupon Ödemesi (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708977
 2026-12-08	TUKAS	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1708974
-2026-12-08	METEN	Finansman	Borçlanma Aracı İhracına İlişkin Yönetim Kurulu Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1708973
 2026-12-08	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708972
 2026-12-08	ATSYH	Temettü	Kar Payı Dağıtımı İşlemlerine ilişkin bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1708971
 2026-12-08	TNZTP	Yatırım	Yatırım Teşvik Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1708970
@@ -156,12 +164,4 @@ date	code	type	summary	source	url
 2026-12-04	EPLAS	Özel durum	Ege Dünya Ticaret Merkezi Ticari ve İktisadi Bütünlüğü İhalesinin Sonucu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707001
 2026-12-04	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706976
 2026-12-04	AVGYO	Yatırım	İstanbul İli Arnavutköy ilçesi, Deliyunus Mahallesinde bulunan 944 -261 nolu parsellerin kiraya verilmesi hk	KAP	https://www.kap.org.tr/tr/Bildirim/1706973
-2026-12-04	UMPAS	Finansal	Faaliyet Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706968
-2026-12-04	KZGYO	Özel durum	Bağlı ortaklığa sermaye taahhütü ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1706960
-2026-12-04	RNPOL	Yatırım	İlişkili Taraf Şirketi Devir Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1706955
-2026-12-04	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ	KAP	https://www.kap.org.tr/tr/Bildirim/1706948
-2026-12-04	MNDTR	Özel durum	Bağlı Ortaklığımız Doğal Kağıt Hammaddeleri Sanayi ve Ticaret Ltd. Şti.'nin Adana Şubesi ' nin Kapatılmasının Tescili Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706947
-2026-12-04	ALBTN	Temettü	2025 Yılı Kâr Dağıtımı ile ilgili Genel Kurul Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1706934
-2026-12-04	FONET	Yeni iş	Denizli İl Sağlık Müdürlüğü Tarafından Yapılan İhalenin Sonucu Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1706901
-2026-12-04	KPEKS	Yeni iş	İhale Sonucu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706826
 ```
