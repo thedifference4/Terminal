@@ -1,11 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-09 11:05 Istanbul
+updated: 2026-12-09 12:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-09	TMKS	Finansman	TMKŞ Fair Finansman İkinci Varlık Finansmanı Fonu'nun TRPTMF2A2622 ISIN kodlu ihracının derecelendirme notu "kısmi temerrüt (FD)" olarak güncellenmiştir. (+6 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709178
+2026-12-09	ONRYT	Yatırım	Yatırımlar İle İlgili Gelişmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1709177
+2026-12-09	CEMTS	Yönetim	Grup Finans ve Mali İşler Müdürü Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1709154
+2026-12-09	ISMEN	Finansman	Borçlanma Aracı İhracı-Satışın Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709103
+2026-12-09	HALKB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil Kupon İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1709101
 2026-12-09	CAGFA	Finansman	TRSCGDF32719 ISIN Kodlu İhracın 3.Kupon Ödemesinin Gerçekleştirilmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709097
-2026-12-09	TMKS	Finansman	TMKŞ Fair Finansman İkinci Varlık Finansmanı Fonu'nun TRPTMF2A2614 ISIN kodlu ihracının derecelendirme notu "kısmi temerrüt (FD)" olarak güncellenmiştir. (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709095
 2026-12-09	PBT	Finansman	Yurtiçi borçlanma aracı ihraç belgesi onayı hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709093
 2026-12-09	VAKVK	Finansman	TRDVVRKA2717 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709092
 2026-12-09	TAMFA	Finansman	TRFTAMF32730 ISIN Kodlu Finansman Bonosunun 1. Kupon Ödemesinin Yapılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709084
@@ -61,8 +65,6 @@ date	code	type	summary	source	url
 2026-12-08	GLCVY	Özel durum	Tahsili Gecikmiş Alacak Portföyü Alımı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708863
 2026-12-08	AKSFA	Finansman	TRFAKFTA2619 ISIN Kodlu Bononun 4.Kupon Faiz hesaplaması yapılmıştır. Kamuoyuna saygı ile duyurulur.	KAP	https://www.kap.org.tr/tr/Bildirim/1708855
 2026-12-08	TAMFA	Sermaye	Sermaye artırımı yönetim kurulu kararı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708840
-2026-12-08	HALKB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil Kupon Oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1708829
-2026-12-08	NURVK	Finansman	TRDNVKAA2617 ISIN Kodlu Kira Sertifikasının 4. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1708828
 2026-12-08	BINBN	Yönetim	Yönetim Kurulu Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1708782
 2026-12-08	BINHO	Yönetim	Yönetim Kurulu Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1708776
 2026-12-08	THYAO	Özel durum	Kasım 2026 Trafik Sonuçları	KAP	https://www.kap.org.tr/tr/Bildirim/1708751
@@ -122,7 +124,6 @@ date	code	type	summary	source	url
 2026-12-07	ISMEN	Halka arz	İş Yatırım Varant İhracı (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707771
 2026-12-07	ALBTN	Özel durum	Bağış ve Yardım Politikası Kabul Edilmesi (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707728
 2026-12-07	AKSFA	Yönetim	Şirketimize CEO, Genel Müdür ve CFO Atanması Hakkında Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1707721
-2026-12-07	AHSGY	Yönetim	Bilgi Güvenliği Sorumlusu Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1707685
 2026-12-07	GOODY	Yatırım	Yatırımcı İlişkileri Personeli	KAP	https://www.kap.org.tr/tr/Bildirim/1707644
 2026-12-07	ATLFA	Özel durum	Şube Kapanışı	KAP	https://www.kap.org.tr/tr/Bildirim/1707615
 2026-12-07	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1707570
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-04	FONET	Yeni iş	Denizli İl Sağlık Müdürlüğü Tarafından Yapılan İhalenin Sonucu Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1706901
 2026-12-04	KPEKS	Yeni iş	İhale Sonucu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706826
 2026-12-04	LUKSK	Birleşme	Maddi Duran Varlık Satın Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706805
-2026-12-04	SDTTR	Yeni iş	Yeni İş İlişkisi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1706791
 ```
