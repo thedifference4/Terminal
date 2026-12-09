@@ -247,7 +247,7 @@
     tb.replaceChildren(); const p = P(), n = p.now; if (!n) return; const s = p.survey, pol = p.policy, base = isN(n.aofm) ? n.aofm : pol; // reference: CBRT effective funding rate (AWFC)
     const vi = new Map(rows('fx_path').map((r) => [String(r.meeting).slice(0, 10), r.rate_after]));
     let prev = base;
-    n.meets.forEach((mt, i) => {
+    n.meets.filter((mt) => mt.days <= 400).forEach((mt, i) => { // 12 months ahead; the full path is in PPK 2
       const tr = tb.insertRow(); if (!mt.official) tr.style.opacity = 0.72;
       const step = isN(prev) ? Math.round((mt.policy - prev) * 100) : null, cum = isN(base) ? Math.round((mt.policy - base) * 100) : null, vp = isN(pol) ? Math.round((mt.policy - pol) * 100) : null; prev = mt.policy;
       cell(tr, fmtD(D(mt.date)) + (mt.official ? '' : '*'), mt.official ? 'yl' : 'mu'); cell(tr, N(mt.days, 0), 'r mu');

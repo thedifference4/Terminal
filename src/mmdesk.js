@@ -6,7 +6,7 @@
 (function () {
   const P = window.TTparse;
   dash.loader('mm_on', { description: '', fn: P.md(null) });
-  dash.loader('fmm_all', { description: '', fn: P.tsv });
+  dash.loader('zk_w', { description: '', fn: P.md(null) });
   const isN = (v) => typeof v === 'number' && isFinite(v);
   const LC = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? LC.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
@@ -27,35 +27,28 @@
   const last = (s) => s[s.length - 1];
 
   // ======================= BTMM 3: overnight market =======================
+  // only what BTMM 1 does not show: today's BIST repo print, low/high and volumes, the interbank market and the auction's bids
+  const liveON = () => { const lv = MD().live; return lv && (lv.rows || []).find((r) => r.market === 'outright' && r.days === 1); };
   dash.draw('on-mkt', (tb) => {
-    tb.replaceChildren(); const lv = MD().live, on = lv && (lv.rows || []).find((r) => r.market === 'outright' && r.days === 1);
-    const row = (grp) => { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 8; td.className = 'grp'; td.textContent = grp; };
+    tb.replaceChildren(); const lv = MD().live, on = liveON();
     const put = (name, rate, lo, hi, vol, d1, asof, note) => { const tr = tb.insertRow(); const c = cell(tr, name, 'hi'); if (note) c.title = note; cell(tr, isN(rate) ? N(rate, 2) + '%' : '—', 'r yl'); cell(tr, N(lo, 2), 'r mu'); cell(tr, N(hi, 2), 'r mu');
-      cell(tr, isN(vol) ? N(vol, 1) : '—', 'r'); tone(cell(tr, isN(d1) ? SN(d1, 0) : '—', 'r'), d1, true); cell(tr, asof || '—', 'mu'); };
+      cell(tr, isN(vol) ? N(vol, 0) : '—', 'r'); tone(cell(tr, isN(d1) ? SN(d1, 0) : '—', 'r'), d1, true); cell(tr, asof || '—', 'mu'); };
     const prevD = (s) => s.length > 1 ? Math.round((last(s).v - s[s.length - 2].v) * 100) : null;
-    row('TODAY · BIST repo-reverse repo market (delayed)');
-    if (on) { const cl = lv.closes || {}, ds = Object.keys(cl).sort(), pv = ds.length > 1 ? cl[ds[ds.length - 2]] : null;
-      put('BIST O/N repo, value ' + on.value, on.avg, on.min, on.max, on.vol / 1e9, pv && isN(pv.avg) && ds[ds.length - 1] === today ? Math.round((on.avg - pv.avg) * 100) : null, 'last trade ' + on.time + ' · ' + (lv.asof || '').slice(11), 'Borsa İstanbul repo-reverse repo market, outright market, 1-day; via finans.cnnturk.com (Foreks), ~15 min delayed');
-      (lv.rows || []).filter((r) => r !== on).forEach((r) => put('BIST repo ' + r.days + 'D (' + r.market + ')', r.avg, r.min, r.max, isN(r.vol) ? r.vol / 1e9 : null, null, r.time)); }
-    else { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 8; td.className = 'mu'; td.textContent = 'No intraday repo print yet today (hourly 09:20–17:20).'; }
-    row('PREVIOUS SESSION · EVDS (CBRT / BIST), updated in the evening');
-    const tl = series('rates', 'tlref'), rp = series('rates', 'bist_repo'), rv = series('funding', 'IHBAP');
-    put('BIST TLREF (reference rate)', last(tl) && last(tl).v, null, null, null, prevD(tl), last(tl) && dL(last(tl).d));
-    put('BIST O/N repo, weighted average', last(rp) && last(rp).v, null, null, last(rv) ? last(rv).v / 1e9 : null, prevD(rp), last(rp) && dL(last(rp).d));
+    const rp = series('rates', 'bist_repo'), rv = series('funding', 'IHBAP');
+    if (on && (lv.asof || '').slice(0, 10) === today) { const cl = lv.closes || {}, ds = Object.keys(cl).sort(), pv = ds.length > 1 ? cl[ds[ds.length - 2]] : null, isT = ds[ds.length - 1] === today && (lv.asof || '').slice(0, 10) === today;
+      put('BIST O/N repo · intraday', on.avg, on.min, on.max, on.vol / 1e9, isT && pv && isN(pv.avg) ? Math.round((on.avg - pv.avg) * 100) : null, (isT ? on.time.slice(0, 5) : dL((lv.asof || '').slice(0, 10))), 'Borsa İstanbul repo-reverse repo market, outright, 1-day, value ' + on.value + '; via finans.cnnturk.com (Foreks), delayed; read hourly 09:20–17:20'); }
+    put('BIST O/N repo · close', last(rp) && last(rp).v, null, null, last(rv) ? last(rv).v / 1e9 : null, prevD(rp), last(rp) && dL(last(rp).d), 'Weighted average and volume of the previous session (EVDS)');
     const ib = series('mm_daily', 'PY_P06_ON'), ibv = series('mm_daily', 'PY_P03_ON'), lo = series('mm_on', 'PY_P04_ON'), hi = series('mm_on', 'PY_P05_ON');
-    put('CBRT interbank O/N (TL depo)', last(ib) && last(ib).v, last(lo) && last(lo).v, last(hi) && last(hi).v, last(ibv) ? last(ibv).v / 1e6 : null, prevD(ib), last(ib) && dL(last(ib).d), 'Interbank TL deposit market at the CBRT, both-way volume');
+    put('CBRT interbank O/N', last(ib) && last(ib).v, last(lo) && last(lo).v, last(hi) && last(hi).v, last(ibv) ? last(ibv).v / 1e6 : null, prevD(ib), last(ib) && dL(last(ib).d), 'Interbank TL deposit market at the CBRT, both-way volume');
     const da = series('mm_daily', 'PY_P06_ONI'), dlo = series('mm_on', 'PY_P04_ONI'), dhi = series('mm_on', 'PY_P05_ONI'), dacc = series('mm_on', 'PY_P07_ONI'), dbid = series('mm_on', 'PY_P10_ONI'), doff = series('mm_on', 'PY_P09_ONI');
-    put('CBRT O/N deposit auction (absorbs)', last(da) && last(da).v, last(dlo) && last(dlo).v, last(dhi) && last(dhi).v, last(dacc) ? last(dacc).v / 1e6 : null, prevD(da), last(da) && dL(last(da).d),
-      last(dbid) && last(doff) ? 'bids ' + N(last(dbid).v / 1e6, 0) + ' bn for a ' + N(last(doff).v / 1e6, 0) + ' bn auction' : '');
-    const af = series('rates', 'aofm'); put('CBRT average funding cost (AWFC)', last(af) && last(af).v, null, null, null, prevD(af), last(af) && dL(last(af).d));
+    put('CBRT O/N deposit auction', last(da) && last(da).v, last(dlo) && last(dlo).v, last(dhi) && last(dhi).v, last(dacc) ? last(dacc).v / 1e6 : null, prevD(da), last(da) && dL(last(da).d),
+      last(dbid) && last(doff) ? 'accepted volume; bids ' + N(last(dbid).v / 1e6, 0) + ' bn for a ' + N(last(doff).v / 1e6, 0) + ' bn auction' : '');
+    const nb = tb.insertRow(), td = nb.insertCell(); td.colSpan = 7; td.className = 'mu'; td.style.whiteSpace = 'normal';
+    const bid = last(dbid), off = last(doff), acc = last(dacc);
+    td.textContent = bid && off ? 'Deposit auction ' + dL(last(dbid).d) + ': ' + N(bid.v / 1e6, 0) + ' bn bid against ' + N(off.v / 1e6, 0) + ' bn announced (' + N(bid.v / off.v, 2) + '×), ' + N((acc || {}).v / 1e6, 0) + ' bn accepted' + (acc && acc.v >= bid.v - 1 ? ' (all bids)' : '') + ': the surplus banks park at the CBRT overnight.' + (on && (lv.asof || '').slice(0, 10) !== today ? ' No intraday repo print yet today.' : '') : '';
   });
-  dash.draw('on-mkt-k', (box) => {
-    const lv = MD().live, on = lv && (lv.rows || []).find((r) => r.market === 'outright' && r.days === 1), tl = last(series('rates', 'tlref')), af = last(series('rates', 'aofm'));
-    const da = last(series('mm_daily', 'PY_P06_ONI')), acc = last(series('mm_on', 'PY_P07_ONI')), bid = last(series('mm_on', 'PY_P10_ONI'));
-    kvGrid(box, [['BIST O/N repo, today', on ? N(on.avg, 2) + '%' : '—', on ? N(on.vol / 1e9, 1) + ' bn TRY · last trade ' + on.time : 'no print yet'],
-      ['TLREF, last fixing', tl ? N(tl.v, 2) + '%' : '—', tl ? dL(tl.d) + (af ? ' · ' + SN(Math.round((tl.v - af.v) * 100), 0) + ' bp vs AWFC' : '') : ''],
-      ['O/N deposit auction', da ? N(da.v, 2) + '%' : '—', acc && bid ? N(acc.v / 1e6, 0) + ' bn accepted of ' + N(bid.v / 1e6, 0) + ' bn bid' : '']]);
-  });
+  dash.draw('mm-k-on', (e) => { const on = liveON(); e.textContent = on ? N(on.avg, 2) + '%' : '—'; });
+  dash.draw('mm-k-on-c', (e) => { const on = liveON(), lv = MD().live || {}, af = last(series('rates', 'aofm')); e.textContent = on ? ((lv.asof || '').slice(0, 10) === today ? on.time.slice(0, 5) : dL((lv.asof || '').slice(0, 10))) + ' · ' + N(on.vol / 1e9, 0) + ' bn' + (af ? ' · ' + SN(Math.round((on.avg - af.v) * 100), 0) + ' bp vs AWFC' : '') : 'no print yet'; });
 
   // ======================= OIS: TLREF OIS curve =======================
   const yf = (a, b) => (a - b) / 864e5 / 365;
@@ -84,7 +77,7 @@
       const cmp = isN(r) ? (T <= 1 ? (Math.pow(1 + r / 100 * T, 1 / T) - 1) * 100 : r) : null; cell(tr, N(cmp, 2) + '%', 'r mu');
       const a = ago && T <= 1.5 ? onEq(ago, T) : null, ch = isN(a) ? Math.round((onEq(df, T) - a) * 100) : null; tone(cell(tr, isN(ch) ? SN(ch, 0) : '—', 'r'), ch, true);
       const v = vi && T <= vi.lastT + 0.05 ? onEq(vi.f, T) : null; cell(tr, N(v, 2), 'r'); const bs = isN(v) ? Math.round((v - onEq(df, T)) * 100) : null; tone(cell(tr, isN(bs) ? SN(bs, 0) : '—', 'r mu'), bs);
-      cell(tr, T <= 0.3 ? 'MPC path (bills)' : T <= 1.25 ? 'MPC path (bills + bonds)' : 'govt curve + spread', 'mu'); });
+      cell(tr, T <= 0.3 ? 'bills' : T <= 1.25 ? 'bills + bonds' : 'govt + spread', 'mu'); });
   });
   dash.draw('ois-fwd', (tb) => {
     tb.replaceChildren(); const df = curveNow(); if (!df) return;
@@ -93,31 +86,46 @@
     F.forEach(([k, a, b]) => { const f = (b - a <= 1 ? (df(a) / df(b) - 1) / (b - a) : Math.pow(df(a) / df(b), 1 / (b - a)) - 1) * 100, fo = 365 * (Math.pow(df(a) / df(b), 1 / (365 * (b - a))) - 1) * 100; const tr = tb.insertRow(); cell(tr, k, 'hi'); cell(tr, N(f, 2) + '%', 'r yl'); cell(tr, N(fo, 2) + '%', 'r');
       tone(cell(tr, SN(Math.round((fo - spot) * 100), 0), 'r'), fo - spot, true); });
   });
-  dash.draw('ois-k', (box) => {
-    const df = curveNow(); if (!df) { box.replaceChildren(); return; } const r = (T) => oisRate(df, T), o = (T) => onEq(df, T);
-    const s = o(1) - o(1 / 12);
-    kvGrid(box, [['1M OIS', N(r(1 / 12), 2) + '%', 'O/N equiv. ' + N(o(1 / 12), 2) + '%'], ['3M OIS', N(r(0.25), 2) + '%', 'O/N equiv. ' + N(o(0.25), 2) + '%'], ['6M OIS', N(r(0.5), 2) + '%', 'O/N equiv. ' + N(o(0.5), 2) + '%'],
-      ['1Y OIS', N(r(1), 2) + '%', 'O/N equiv. ' + N(o(1), 2) + '%'], ['2Y OIS', N(r(2), 2) + '%', 'annual fixed vs TLREF'], ['1M–1Y slope', SN(Math.round(s * 100), 0) + ' bp', s < 0 ? 'inverted: easing priced' : 'upward: tightening priced', -s]]);
-  });
+  dash.draw('ois-k-1y', (e) => { const df = curveNow(); e.textContent = df ? N(oisRate(df, 1), 2) + '%' : '—'; });
+  dash.draw('ois-k-1y-c', (e) => { const df = curveNow(); if (!df) { e.textContent = ''; return; } const sl = onEq(df, 1) - onEq(df, 1 / 12); e.textContent = 'O/N equiv. ' + N(onEq(df, 1), 2) + '% · 1M–1Y ' + SN(Math.round(sl * 100), 0) + ' bp'; });
 
   // ======================= BTMM 5: money-market funds =======================
-  // TLREF compounded daily over the last 30 calendar days (the same window as the funds' 1-month return), simple-annualised
-  const tl30 = () => { const s = series('rates', 'tlref'); if (!s.length) return null; const end = Date.parse(last(s).d), st = end - 30 * 864e5; let g = 1, k = s.length - 1;
-    for (let t = end; t > st; t -= 864e5) { while (k > 0 && Date.parse(s[k].d) > t) k--; g *= 1 + s[k].v / 100 / 365; } return (g - 1) * 365 / 30 * 100; };
-  dash.draw('mmf-tbl', (tb) => {
-    tb.replaceChildren(); const f = (rows('fmm_all').length > rows('fmm').length ? rows('fmm_all') : rows('fmm')).filter((r) => isN(r.fund_size) && isN(r.return_1m)); if (!f.length) { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.className = 'mu'; td.textContent = 'No TEFAS data.'; return; }
-    const ann = (r, d) => isN(r) ? r * 365 / d : null, tlc = tl30();
-    const top = f.slice().sort((a, b) => b.fund_size - a.fund_size).slice(0, 15);
-    top.forEach((r) => { const tr = tb.insertRow(); cell(tr, r.code, 'yl'); const c = cell(tr, String(r.name || '').replace(/ PORTFÖY| PARA PİYASASI| \(TL\)| FONU/g, '').trim(), 'hi'); c.title = r.name;
-      cell(tr, N(r.fund_size / 1e9, 1), 'r'); cell(tr, N(ann(r.weekly_return, 7), 1) + '%', 'r mu'); const a1 = ann(r.return_1m, 30); cell(tr, N(a1, 1) + '%', 'r'); cell(tr, N(ann(r.return_3m, 91), 1) + '%', 'r mu');
-      tone(cell(tr, isN(a1) && isN(tlc) ? SN(Math.round((a1 - tlc) * 100), 0) : '—', 'r'), isN(a1) && isN(tlc) ? a1 - tlc : null); cell(tr, N(r.investor_count, 0), 'r mu'); });
+  // every TEFAS money-market fund from the fund universe (data/fund_all.txt, refreshed twice a day): mutual funds (YAT)
+  // and pension funds (EMK). TLREF is compounded over each fund's own 1-month window, so ~0 bp = overnight repo less nothing.
+  const tlWin = (from, to) => { const s = series('rates', 'tlref'); if (!s.length) return null; const a = Date.parse(from + 'T00:00:00Z'), z = Date.parse(to + 'T00:00:00Z'); let g = 1, k = s.length - 1;
+    for (let t = z - 864e5; t >= a; t -= 864e5) { while (k > 0 && Date.parse(s[k].d) > t) k--; g *= 1 + s[k].v / 100 / 365; } return (g - 1) * 365 / ((z - a) / 864e5) * 100; };
+  const mAgo = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCMonth(x.getUTCMonth() - n); return x.toISOString().slice(0, 10); };
+  const MMF = () => rows('fund_all').filter((r) => /^Para Piyasası/.test(String(r.category || '')) && isN(r.size) && r.size > 0 && isN(r.r1m)).map((r) => {
+    const d = iso(r.det_date) || today, f1 = mAgo(d, 1), f3 = mAgo(d, 3), n1 = (Date.parse(d) - Date.parse(f1)) / 864e5, n3 = (Date.parse(d) - Date.parse(f3)) / 864e5;
+    const a1 = r.r1m * 365 / n1, tl = tlWin(f1, d);
+    return { ...r, d, a1, a3: isN(r.r3m) ? r.r3m * 365 / n3 : null, tl, ex: isN(tl) ? a1 - tl : null };
   });
+  dash.draw('mmf-tbl', (tb) => {
+    tb.replaceChildren(); const f = MMF().filter((r) => r.kind === 'YAT'); if (!f.length) { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.className = 'mu'; td.textContent = 'No TEFAS data.'; return; }
+    const aum = d3.sum(f, (r) => r.size);
+    f.sort((a, b) => b.size - a.size).slice(0, 12).forEach((r) => { const tr = tb.insertRow(); cell(tr, r.code, 'yl'); const c = cell(tr, String(r.name || '').replace(/ PORTFÖY| YÖNETİMİ| A\.Ş\.| PARA PİYASASI| \(TL\)| FONU| SERBEST/g, '').trim().slice(0, 22), 'hi'); c.title = r.name + ' · data ' + dL(r.d);
+      cell(tr, N(r.size / 1e9, 0), 'r'); cell(tr, N(r.size / aum * 100, 1) + '%', 'r mu'); cell(tr, N(r.a1, 1) + '%', 'r'); cell(tr, N(r.a3, 1) + '%', 'r mu');
+      tone(cell(tr, isN(r.ex) ? SN(Math.round(r.ex * 100), 0) : '—', 'r'), r.ex); cell(tr, isN(r.investors) ? N(r.investors / 1e3, 0) + 'k' : '—', 'r mu'); });
+  });
+  const MIX = [['Reverse repo & money market', ['tr', 'r', 'tpp', 'bpp', 'btaa', 'btas']], ['Deposits & participation accounts', ['vm', 'vmtl', 'vmd', 'kh', 'khtl', 'khd']],
+    ['Government bills & bonds, lease certificates', ['dt', 'db', 'hb', 'dot', 'eut', 'kba', 'kibd', 'kks', 'kkstl', 'kksd']], ['Corporate & bank paper', ['ost', 'fb', 'bb', 'osks', 'vdm']], ['Other', []]];
+  const mixOf = (f) => { const tot = d3.sum(f, (r) => r.size), acc = MIX.map(() => 0);
+    f.forEach((r) => String(r.alloc || '').split(';').forEach((kv) => { const [k, v] = kv.split(':'); const w = parseFloat(v); if (!k || !isFinite(w)) return; let i = MIX.findIndex((m) => m[1].includes(k)); if (i < 0) i = MIX.length - 1; acc[i] += r.size * w / 100; }));
+    const cov = d3.sum(acc); return MIX.map((m, i) => ({ name: m[0], v: acc[i], sh: cov ? acc[i] / cov * 100 : null })).concat([{ tot, cov }]); };
+  const okY = (r) => isN(r.a1) && r.a1 > 0 && r.a1 < 80;
   dash.draw('mmf-k', (box) => {
-    const f = (rows('fmm_all').length > rows('fmm').length ? rows('fmm_all') : rows('fmm')).filter((r) => isN(r.fund_size) && isN(r.return_1m)); if (!f.length) { box.replaceChildren(); return; }
-    const aum = d3.sum(f, (r) => r.fund_size), w = d3.sum(f, (r) => r.fund_size * r.return_1m) / aum * 365 / 30, med = d3.median(f, (r) => r.return_1m) * 365 / 30;
-    const tl = tl30(), d1 = rows('mm_tbl').find((r) => /deposits ≤1M/.test(r.name || ''));
-    kvGrid(box, [['Money-market funds, AUM', 'TRY ' + N(aum / 1e9, 0) + ' bn', f.length + ' funds in the feed · TEFAS'], ['AUM-weighted yield, 1M', N(w, 1) + '%', 'net of fees, simple annualised · median ' + N(med, 1) + '%'],
-      ['vs TLREF, same 30 days', isN(tl) ? SN(Math.round((w - tl) * 100), 0) + ' bp' : '—', isN(tl) ? 'TLREF compounded ' + N(tl, 2) + '% (simple ann.)' : ''], ['vs ≤1M deposits', d1 ? SN(Math.round((w - d1.value) * 100), 0) + ' bp' : '—', d1 ? 'deposit rate ' + N(d1.value, 2) + '% (weekly, gross)' : '']]);
+    const all = MMF(), f = all.filter((r) => r.kind === 'YAT'), pe = all.filter((r) => r.kind === 'EMK'); if (!f.length) { box.replaceChildren(); return; }
+    const aum = d3.sum(f, (r) => r.size), g = f.filter(okY), ga = d3.sum(g, (r) => r.size), w = d3.sum(g, (r) => r.size * r.a1) / ga, gx = g.filter((r) => isN(r.ex)), ex = d3.sum(gx, (r) => r.size * r.ex) / d3.sum(gx, (r) => r.size);
+    const top5 = d3.sum(f.slice().sort((a, b) => b.size - a.size).slice(0, 5), (r) => r.size) / aum, d1 = rows('mm_tbl').find((r) => /deposits ≤1M/.test(r.name || '')), pw = pe.filter(okY);
+    kvGrid(box, [['Mutual MMF assets', 'TRY ' + N(aum / 1e12, 2) + ' tn', f.length + ' funds · top 5 hold ' + N(top5 * 100, 0) + '% · ' + N(d3.sum(f, (r) => r.investors || 0) / 1e6, 1) + ' mn investors'],
+      ['AUM-weighted yield, 1M', N(w, 1) + '%', SN(Math.round(ex * 100), 0) + ' bp vs TLREF' + (d1 ? ' · ' + SN(Math.round((w - d1.value) * 100), 0) + ' bp vs ≤1M deposit rate' : ''), ex],
+      ['Pension MMF assets', 'TRY ' + N(d3.sum(pe, (r) => r.size) / 1e9, 0) + ' bn', pe.length + ' pension funds · yield ' + (pw.length ? N(d3.sum(pw, (r) => r.size * r.a1) / d3.sum(pw, (r) => r.size), 1) + '%' : '—')],
+      ['Funds left out of the yield', N(f.length - g.length, 0), N((aum - ga) / 1e9, 1) + ' bn: negative or implausible 1-month return']]);
+  });
+  dash.draw('mmf-mix', (tb) => {
+    tb.replaceChildren(); const f = MMF().filter((r) => r.kind === 'YAT'); if (!f.length) return; const m = mixOf(f), info = m.pop();
+    m.forEach((x) => { if (!x.v) return; const tr = tb.insertRow(); cell(tr, x.name, 'hi'); cell(tr, N(x.sh, 1) + '%', 'r yl'); cell(tr, N(x.v / 1e9, 0), 'r'); });
+    const tr = tb.insertRow(), td = tr.insertCell(); td.colSpan = 3; td.className = 'mu'; td.style.whiteSpace = 'normal'; td.textContent = 'Latest TEFAS portfolio breakdown of each fund, weighted by assets; covers ' + N(info.cov / info.tot * 100, 0) + '% of assets.';
   });
 
   // ======================= LIQ: Treasury account & autonomous factors =======================
@@ -133,24 +141,86 @@
       { height: 200, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 0) + ' bn' });
   });
 
-  // ======================= LIQ: reserve requirements =======================
-  const TLR = ['FX-protected (KKM) ≤6M', 'FX-protected (KKM) ≥1Y', 'Demand, notice, private current', 'Deposits ≤1M', 'Deposits ≤3M', 'Deposits ≤6M', 'Deposits ≤1Y', 'Deposits ≥1Y', 'Repo & loans from abroad ≤1M', 'Repo & loans from abroad ≤3M', 'From abroad ≤1Y (incl. bank deposits)', 'Other liabilities ≤1Y', 'Other liabilities ≤3Y', 'Other liabilities >3Y'];
-  dash.draw('rr-tl', (tb) => {
-    tb.replaceChildren(); const r = (MD().rr || {}).tl_ratios; if (!r) { const td = tb.insertRow().insertCell(); td.colSpan = 2; td.className = 'mu'; td.textContent = 'Waiting for the reserve-requirement feed.'; return; }
-    const lab = r.values.length === TLR.length ? TLR : r.values.map((v, i) => 'Column ' + (i + 1));
-    r.values.forEach((v, i) => { const tr = tb.insertRow(); cell(tr, lab[i], 'hi'); cell(tr, N(v, 1) + '%', 'r yl'); });
-  });
-  dash.draw('rr-tl-note', (p) => { const r = (MD().rr || {}).tl_ratios; p.textContent = r ? 'Communiqué ' + r.communique + ', in force from ' + dL(r.from) + (r.to ? ' to ' + dL(r.to) : '') + '. Read from the CBRT ratio table (zko.pdf) on every evening run; columns follow the table’s current layout.' : ''; });
+  // ======================= LIQ 7: reserve requirements =======================
+  // CBRT reserve data set (TRZK verileri.xlsx: liabilities by maturity, required and held, weighted ratios; about a month
+  // behind) + ratio table (zko.pdf) + remuneration rule; the periods since the last published one are rolled forward on
+  // the two-week cycle and the TL requirement estimated from the weekly deposits subject to reserves (EVDS, zk_w).
+  const addD = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const BK = ['Demand, notice, private current', 'Deposits ≤1M', 'Deposits ≤3M', 'Deposits ≤6M', 'Deposits ≤1Y', 'Deposits >1Y', 'Other liabilities ≤1Y', 'Other liabilities ≤3Y', 'Other liabilities >3Y'];
+  const TLI = [2, 3, 4, 5, 6, 7, 11, 12, 13]; // bucket → column of the TL ratio row (KKM and the funds-from-abroad columns have no bucket of their own)
+  const EVB = ['TLDTHVADE_KB1', 'TLDTHVADE_KB2', 'TLDTHVADE_KB3', 'TLDTHVADE_KB4', 'TLDTHVADE_KB5', 'TLDTHVADE_KB5'];
+  function RR() {
+    const rr = MD().rr || {}, tm = rr.tl_maint || [], fm = rr.fx_maint || [], wa = rr.wavg || [], L = rr.tl_liab || {}, F = rr.fx_liab || {};
+    const pub = tm[tm.length - 1]; if (!pub) return null;
+    const tr = (rr.tl_ratios || {}).values || [], ratio = (i) => tr.length === 14 ? tr[TLI[i]] : null;
+    const lr = (L.rows || []).find((r) => r[0] === pub[0]) || (L.rows || []).slice(-1)[0], base = lr ? lr.slice(4, 13) : [];
+    const fr = (F.rows || []).find((r) => r[0] === pub[0]) || (F.rows || []).slice(-1)[0], fbase = fr ? fr.slice(4, 13) : [];
+    const fv = (rr.fx_ratios || {}).values || [], fo = fv.length === 9 ? 1 : 0, fxr = (i) => fv.length >= 8 ? (i <= 1 ? fv[fo] : i <= 5 ? fv[fo + 1] : null) : null;
+    // weekly deposits subject to reserves, by maturity (EVDS, thousand TRY), keyed by Friday
+    const W = {}; rows('zk_w').forEach((r) => { const d = iso(r.tarih); if (d) W[d] = r; });
+    const est = (calc) => { const a = W[pub[0]], z = W[calc]; if (!a || !z || base.length < 6) return null; let dlt = 0;
+      for (let i = 0; i < 6; i++) { const k = EVB[i], r = ratio(i); if (!isN(a[k]) || !isN(z[k]) || !isN(r) || !isN(base[i]) || a[k] <= 0) return null; dlt += r / 100 * base[i] * (z[k] / a[k] - 1); }
+      return pub[3] + dlt; };
+    const per = []; for (let k = 0; k < 8; k++) { const calc = addD(pub[0], 14 * k), st = addD(calc, 14), en = addD(st, 13); if (st > addD(today, 14)) break; per.push({ calc, st, en, k, req: k === 0 ? pub[3] : est(calc), held: k === 0 ? pub[4] : null }); }
+    const cur = per.find((p) => p.st <= today && p.en >= today) || per[per.length - 1];
+    const wk = Object.keys(W).sort(), lw = W[wk[wk.length - 1]];
+    return { rr, tm, fm, wa, pub, per, cur, base, fbase, ratio, fxr, lw, lwd: wk[wk.length - 1], W };
+  }
+  const remNow = () => { const rr = MD().rr || {}, rules = Array.isArray(rr.tl_rem) ? rr.tl_rem : [], notes = rr.tl_rem_notes || {};
+    const on = (d) => rules.find((x) => x.from <= d && (!x.to || x.to >= d)); const dep = (x) => x && (x.rules.find((q) => !q.note || /mevduat/.test(notes[q.note] || 'mevduat')) || x.rules[0]);
+    return { rules, notes, cur: on(today), nxt: rules.filter((x) => x.from > today).pop(), dep }; };
+  const ruleTxt = (x, notes) => x ? x.rules.map((q) => (q.base === 'AWFC' ? 'AWFC' : 'policy') + ' × ' + N(q.factor, 2) + (q.note && notes[q.note] ? (/1 yıldan uzun vadeli diğer/.test(notes[q.note]) ? ' on non-deposit >1Y' : /mevduat/.test(notes[q.note]) ? ' on deposits' : '') : '')).join(' · ') : '—';
   dash.draw('rr-k', (box) => {
-    const rr = MD().rr || {}, rules = Array.isArray(rr.tl_rem) ? rr.tl_rem : [], notes = rr.tl_rem_notes || {}, af = last(series('rates', 'aofm'));
-    const cur = rules.find((x) => x.from <= today && (!x.to || x.to >= today)), nxt = rules.filter((x) => x.from > today).pop();
-    const rule = (x) => x ? x.rules.map((q) => (q.base === 'AWFC' ? 'AWFC' : 'policy') + ' × ' + N(q.factor, 2) + (q.note && notes[q.note] ? (/1 yıldan uzun vadeli diğer/.test(notes[q.note]) ? ' (non-deposit >1Y)' : /mevduat/.test(notes[q.note]) ? ' (deposits)' : '') : '')).join(' · ') : '—';
-    const dep = cur && cur.rules.find((q) => !q.note || /mevduat/.test(notes[q.note] || 'mevduat'));
-    const wa = (rr.wavg || []).slice(-1)[0], tm = (rr.tl_maint || []).slice(-1)[0];
-    kvGrid(box, [['TL reserve remuneration', dep && af ? N(af.v * dep.factor, 2) + '%' : '—', rule(cur) + (cur ? ' since ' + dL(cur.from) : '')],
-      ['Next change', nxt ? dL(nxt.from) : 'none announced', nxt ? rule(nxt) : ''],
-      ['Weighted avg ratio, TL / FX', wa ? N(wa[3], 1) + '% / ' + N(wa[4], 1) + '%' : '—', wa ? 'liabilities of ' + dL(wa[0]) : ''],
-      ['TL required reserves', tm ? 'TRY ' + N(tm[3] / 1e6, 2) + ' tn' : '—', tm ? 'maintained ' + N(tm[4] / 1e6, 2) + ' tn · period ' + dL(tm[1]) + '–' + dL(tm[2]) : '']]);
+    const R = RR(); if (!R) { box.replaceChildren(); return; }
+    const af = last(series('rates', 'aofm')), M = remNow(), dq = M.dep(M.cur), rem = dq && af ? af.v * dq.factor : null, c = R.cur, f = R.fm[R.fm.length - 1], w = R.wa[R.wa.length - 1];
+    const day = Math.round((Date.parse(today) - Date.parse(c.st)) / 864e5) + 1, req = isN(c.req) ? c.req : R.pub[3];
+    const r3 = R.ratio(2);
+    kvGrid(box, [['Maintenance period now', dL(c.st) + ' – ' + dL(c.en), 'day ' + Math.min(14, Math.max(1, day)) + '/14 · liabilities of ' + dL(c.calc)],
+      ['TL required, this period', 'TRY ' + N(req / 1e6, 2) + ' tn', (c.k === 0 ? 'published' : isN(c.req) ? 'estimate' : 'last published') + ' · published ' + N(R.pub[3] / 1e6, 2) + ' tn on ' + dL(R.pub[0])],
+      ['FX required, last published', f ? 'TRY ' + N(f[3] / 1e6, 2) + ' tn eq.' : '—', f ? 'held $' + N(f[4] / 1e3, 0) + ' bn FX + $' + N(f[5] / 1e3, 0) + ' bn gold' : ''],
+      ['Weighted avg ratio, TL / FX', w ? N(w[3], 1) + '% / ' + N(w[4], 1) + '%' : '—', w ? 'liabilities of ' + dL(w[0]) : ''],
+      ['TL remuneration now', isN(rem) ? N(rem, 2) + '%' : '—', dq ? 'AWFC ' + (af ? N(af.v, 2) + '% ' : '') + '× ' + N(dq.factor, 2) + ' on deposits' : ''],
+      ['Next remuneration change', M.nxt ? dL(M.nxt.from) : 'none announced', M.nxt ? ruleTxt(M.nxt, M.notes).replace(/AWFC × 0\.90 on deposits · /, 'deposits unchanged · ') : ''],
+      ['Interest paid per period', isN(rem) ? 'TRY ' + N(req * rem / 100 * 14 / 365 / 1e3, 0) + ' bn' : '—', 'liquidity injected every 2 weeks'],
+      ['Reserve cost of a ≤3M deposit', isN(rem) && isN(r3) && af ? N(r3 / 100 * (af.v - rem) * 100, 0) + ' bp' : '—', isN(r3) ? N(r3, 0) + '% × (AWFC − remuneration)' : '']]);
+  });
+  dash.draw('rr-per', (tb) => {
+    tb.replaceChildren(); const R = RR(); if (!R) { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.className = 'mu'; td.textContent = 'Waiting for the reserve-requirement feed.'; return; }
+    const pubs = R.tm.slice(-4).reverse().map((t) => { const f = R.fm.find((x) => x[0] === t[0]), w = R.wa.find((x) => x[0] === t[0]); return { calc: t[0], st: t[1], en: t[2], req: t[3], held: t[4], f, w, pub: true }; });
+    const rowsP = R.per.filter((p) => p.k > 0).reverse().concat(pubs);
+    rowsP.forEach((p) => { const tr = tb.insertRow(), isC = p.st <= today && p.en >= today; if (isC) tr.style.background = 'rgba(255,160,40,0.12)';
+      cell(tr, dL(p.st) + ' – ' + dL(p.en), isC ? 'yl' : 'hi'); cell(tr, dL(p.calc), 'mu'); cell(tr, p.pub ? 'published' : p.st > today ? 'next · est.' : isC ? 'current · est.' : 'estimate', p.pub ? 'mu' : 'yl');
+      cell(tr, isN(p.req) ? N(p.req / 1e6, 3) : '—', 'r'); cell(tr, isN(p.held) ? N(p.held / 1e6, 3) : '—', 'r mu');
+      const sp = isN(p.held) && isN(p.req) ? (p.held - p.req) / 1e3 : null; tone(cell(tr, isN(sp) ? SN(sp, 0) : '—', 'r'), sp);
+      cell(tr, p.w ? N(p.w[3], 2) + '%' : '—', 'r mu'); cell(tr, p.f ? N((p.f[4] + p.f[5]) / 1e3, 1) : '—', 'r mu'); });
+  });
+  dash.draw('rr-tl', (tb) => {
+    tb.replaceChildren(); const R = RR(); if (!R || R.base.length < 9) { const td = tb.insertRow().insertCell(); td.colSpan = 7; td.className = 'mu'; td.textContent = 'Waiting for the reserve data set (liabilities by maturity).'; return; }
+    const tot = d3.sum(R.base.filter(isN)), ftot = d3.sum(R.fbase.filter(isN)); let sreq = 0;
+    const a = R.W[R.pub[0]], z = R.W[R.cur.calc] || R.lw;
+    BK.forEach((name, i) => { const b = R.base[i], r = R.ratio(i), q = isN(b) && isN(r) ? b * r / 100 : null; if (isN(q)) sreq += q; const tr = tb.insertRow(); cell(tr, name, 'hi');
+      cell(tr, N(b / 1e3, 0), 'r'); cell(tr, isN(r) ? N(r, 1) + '%' : '—', 'r yl'); cell(tr, isN(q) ? N(q / 1e3, 0) : '—', 'r');
+      const g = i < 6 && a && z && isN(a[EVB[i]]) && a[EVB[i]] > 0 ? (z[EVB[i]] / a[EVB[i]] - 1) * 100 : null; tone(cell(tr, isN(g) && i !== 5 ? SN(g, 1) + '%' : i === 5 ? '(in ≤1Y)' : '—', 'r mu'), i === 5 ? null : g);
+      const fb = R.fbase[i], fr = R.fxr(i); cell(tr, isN(fb) ? N(fb / 1e3, 0) : '—', 'r'); cell(tr, isN(fr) ? N(fr, 0) + '%' : '—', 'r mu'); });
+    const tr = tb.insertRow(); cell(tr, 'Funds from abroad, FX-protected, exemptions', 'mu'); cell(tr, '', ''); cell(tr, '', ''); tone(cell(tr, SN((R.pub[3] - sreq) / 1e3, 0), 'r mu'), 0); cell(tr, '', ''); cell(tr, '', ''); cell(tr, '', '');
+    const t2 = tb.insertRow(); t2.style.fontWeight = '600'; cell(t2, 'Total · liabilities of ' + dL(R.pub[0]), 'hi'); cell(t2, N(tot / 1e3, 0), 'r'); cell(t2, R.wa.length ? N(R.wa[R.wa.length - 1][3], 1) + '%' : '', 'r yl'); cell(t2, N(R.pub[3] / 1e3, 0), 'r'); cell(t2, '', ''); cell(t2, N(ftot / 1e3, 0), 'r'); cell(t2, R.wa.length ? N(R.wa[R.wa.length - 1][4], 1) + '%' : '', 'r mu');
+  });
+  dash.draw('rr-tl-note', (p) => { const rr = MD().rr || {}, r = rr.tl_ratios, f = rr.fx_ratios, R = RR();
+    p.textContent = (r ? 'TL ratios: communiqué ' + r.communique + ' (from ' + dL(r.from) + '); ' : '') + (f ? 'FX: ' + f.communique + ' (from ' + dL(f.from) + '), FX other-liability ratios by maturity on the CBRT table. ' : '')
+      + 'Funds from abroad carry 14–20% and FX-protected accounts 22–40%, so the residual row is the requirement beyond the bucket ratios. Deposit change: EVDS deposits subject to reserves, ' + (R ? dL(R.pub[0]) + ' → ' + dL(R.W[R.cur.calc] ? R.cur.calc : R.lwd) : '') + '.'; });
+  dash.draw('rr-ch', (host) => {
+    const R = RR(); if (!R) { host.innerHTML = '<div class="tt-empty">No data yet.</div>'; return; }
+    const S = [{ name: 'TL required, tn', color: '#ffa028', width: 1.8, step: true, values: R.tm.map((t) => ({ x: D(t[1]), y: t[3] / 1e6 })) },
+      { name: 'TL held (average), tn', color: '#3cc8f0', width: 1.2, step: true, values: R.tm.map((t) => ({ x: D(t[1]), y: t[4] / 1e6 })) },
+      { name: 'Estimate since', color: '#ffa028', width: 1.4, dash: true, step: true, values: [R.per[0]].concat(R.per.slice(1).filter((p) => isN(p.req))).map((p) => ({ x: D(p.st), y: p.req / 1e6 })) },
+      { name: 'FX required, TRY tn eq.', color: '#a78bfa', width: 1.2, step: true, values: R.fm.map((t) => ({ x: D(t[1]), y: t[3] / 1e6 })) }];
+    TT.chart(host, S, { height: 190, yFmt: (v) => N(v, 1), tipFmt: (v) => N(v, 3) + ' tn' });
+  });
+  dash.draw('rr-blk', (host) => {
+    const s = rows('zk_w').filter((r) => isN(r.BL071)).map((r) => ({ d: iso(r.tarih), tl: r.BL071 / 1e9, fx: isN(r.BL087) ? r.BL087 / 1e9 : null })).sort((a, b) => a.d < b.d ? -1 : 1).slice(-110);
+    if (!s.length) { host.innerHTML = '<div class="tt-empty">Weekly CBRT balance sheet: waiting for the evening EVDS run.</div>'; return; }
+    TT.chart(host, [{ name: 'Blocked reserve accounts at the CBRT, TL, tn', color: '#ffa028', width: 1.6, values: s.map((x) => ({ x: D(x.d), y: x.tl })) }, { name: 'FX and gold, TRY tn eq.', color: '#a78bfa', width: 1.2, values: s.filter((x) => isN(x.fx)).map((x) => ({ x: D(x.d), y: x.fx })) }],
+      { height: 150, yFmt: (v) => N(v, 1), tipFmt: (v) => N(v, 2) + ' tn' });
   });
 
   // ======================= LIQ: liquidity calendar =======================
@@ -162,7 +232,7 @@
     (st.calendar || []).forEach((c) => { if (inR(c.date)) ev.push([c.date, 'Auction', (c.desc || 'DİBS') + ' ' + (c.method === 'Direct sale' ? 'direct sale' : 'auction') + ', settles ' + dL(c.value), null, 'yl']); });
     (st.redemptions || []).forEach(([d, mkt, pub, tot]) => { if (inR(d)) ev.push([d, 'Redemption', 'Treasury domestic debt payment (market ' + N(mkt / 1e3, 1) + ' bn, public ' + N(pub / 1e3, 1) + ' bn)', tot / 1e3, 'up']); });
     const tm = ((MD().rr || {}).tl_maint || []).slice(-1)[0];
-    if (tm) { let s = tm[1]; for (let i = 0; i < 6; i++) { s = new Date(Date.parse(s + 'T00:00:00Z') + 14 * 864e5).toISOString().slice(0, 10); const e = new Date(Date.parse(s + 'T00:00:00Z') + 13 * 864e5).toISOString().slice(0, 10); if (inR(s)) ev.push([s, 'Reserves', 'Reserve maintenance period starts (to ' + dL(e) + ')', null, 'mu']); } }
+    if (tm) for (let i = 1; i < 12; i++) { const c = addD(tm[0], 14 * i), st = addD(c, 14); if (inR(st)) ev.push([st, 'Reserves', 'Reserve maintenance period ' + dL(st) + '–' + dL(addD(st, 13)) + ' starts (liabilities of ' + dL(c) + ')', null, 'mu']); }
     for (let i = 0; i < 3; i++) { const b = new Date(Date.parse(today.slice(0, 8) + '01T00:00:00Z')); b.setUTCMonth(b.getUTCMonth() + i); const y = b.getUTCFullYear(), m = b.getUTCMonth() + 1, mm = String(m).padStart(2, '0');
       const cpi = wd(`${y}-${mm}-03`); if (inR(cpi)) ev.push([cpi, 'Data', 'CPI (TÜİK, 10:00)', null, 'hi']);
       const kdv = wd(`${y}-${mm}-26`); if (inR(kdv)) ev.push([kdv, 'Tax', 'VAT, withholding and SCT payments (26th): liquidity drain into the Treasury account', null, 'dn']);
@@ -174,7 +244,7 @@
   dash.draw('liq-cal', (tb) => {
     tb.replaceChildren(); const ev = calendar(); if (!ev.length) return; let lastD = null;
     ev.forEach(([d, k, t, amt, cls]) => { const tr = tb.insertRow(); if (d === today) tr.style.background = 'rgba(255,160,40,0.12)'; const wk = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(d + 'T00:00:00Z').getUTCDay()];
-      cell(tr, d === lastD ? '' : wk + ' ' + dL(d), 'mu'); cell(tr, k, cls); cell(tr, t, ''); cell(tr, isN(amt) ? N(amt, 1) : '', 'r'); lastD = d; });
+      cell(tr, d === lastD ? '' : wk + ' ' + dL(d), 'mu'); cell(tr, k, cls); cell(tr, t, '').style.whiteSpace = 'normal'; cell(tr, isN(amt) ? N(amt, 1) : '', 'r'); lastD = d; });
   });
 
   // ======================= USMM: US funding monitor =======================
