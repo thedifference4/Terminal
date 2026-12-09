@@ -1,9 +1,22 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-09 17:05 Istanbul
+updated: 2026-12-09 18:07 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-09	TMKS	Finansman	Türkiye Menkul Kıymetleştirme Şirketi Fibabanka İkinci Varlık Finansmanı Fonu (TRPTMKSA2626) İtfa Bildirimi (+7 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709490
+2026-12-09	BIENY	Finansman	TRFBNYP62724 ISIN Finansman Bonosu Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709488
+2026-12-09	MINTF	Finansman	TRFMINT32711 ISIN Kodlu Kıymetin 1. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709484
+2026-12-09	MTRKS	Özel durum	Revize Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709480
+2026-12-09	HDFFL	Finansman	TRSHDAKA2719 ISIN Kodlu Tahvil İhracının 2. Kupon Oranının Belirlenmesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709479
+2026-12-09	TABGD	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709469
+2026-12-09	EMVAR	Finansman	TRDEMVK72713 ISIN Kodlu Kira Sertifikasının 6. Dönemsel Getiri Ödemesi Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709467
+2026-12-09	AHGAZ	Özel durum	Bağlı Ortaklık Lisans Genişlemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709450
+2026-12-09	ENERY	Özel durum	Bağlı Ortaklık Lisans Genişlemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709449
+2026-12-09	KATVK	Finansman	TRDKTLMA2619 Yurtiçi Kira Sertifikası İhracının 4. Kupon Oranının Belirlenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709448
+2026-12-09	NURVK	Finansman	Gerçekleşmeyen İtfa/Getiri Ödemesi (WorqCompany Dış Ticaret A.Ş.)	KAP	https://www.kap.org.tr/tr/Bildirim/1709446
+2026-12-09	DNYVA	Finansman	TRSDVYS32814 ISIN Kodlu tahvilin 3.kupon ödemesinin gerçekleştirilememesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709443
+2026-12-09	HPY	Ortak işlemi	08.12.2026 Tarihli Özel durum açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1709423
 2026-12-09	LIDFA	Finansman	TRFLDFK42718 ISIN Kodlu Bono Kupon Oranı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709412
 2026-12-09	SARTN	Finansman	SARTEN AMBALAJ SANAYİ VE TİCARET A.Ş. tarafından ihraç edilen TRSSRTN62818 ISIN kodlu özel sektör tahviline ilişkin 2.kupon faiz oranının %10,0246 olarak açıklanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709399
 2026-12-09	AKBNK	Finansman	XS3404574710 ISIN Kodlu Tahvilin Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709396
@@ -21,17 +34,9 @@ date	code	type	summary	source	url
 2026-12-09	KOTON	Özel durum	AYD Tarafından Verilen "En Beğenilen Kadın Giyim Markası" Ödülü Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1709323
 2026-12-09	AKSFA	Finansman	TRFAKFTA2619 ISIN Kodlu Bononun İtfası ve 4.Kupon ödemesi yapılmıştır. Kamuoyuna saygı ile duyurulur.	KAP	https://www.kap.org.tr/tr/Bildirim/1709315
 2026-12-09	BMSTL	Yeni iş	Yeni İhracat Siparişleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709314
-2026-12-09	DVRLK	Finansman	Tertip İhraç Belgesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709232
 2026-12-09	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1709225
-2026-12-09	OTOSR	Finansman	TRSOTSRA2715 ISIN Kodlu Tahvilin 4.Kupon Ödemesinin Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709203
-2026-12-09	FBB	Finansman	İlave Ana Sermayeye Dahil Edilecek Borçlanma Aracına İlişkin 31. Kupon Faiz Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709184
-2026-12-09	TMKS	Finansman	TMKŞ Fair Finansman İkinci Varlık Finansmanı Fonu'nun TRPTMF2A2622 ISIN kodlu ihracının derecelendirme notu "kısmi temerrüt (FD)" olarak güncellenmiştir. (+6 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709178
 2026-12-09	ONRYT	Yatırım	Yatırımlar İle İlgili Gelişmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1709177
 2026-12-09	CEMTS	Yönetim	Grup Finans ve Mali İşler Müdürü Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1709154
-2026-12-09	ISMEN	Finansman	Borçlanma Aracı İhracı-Satışın Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709103
-2026-12-09	HALKB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil Kupon İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1709101
-2026-12-09	CAGFA	Finansman	TRSCGDF32719 ISIN Kodlu İhracın 3.Kupon Ödemesinin Gerçekleştirilmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709097
-2026-12-09	PBT	Finansman	Yurtiçi borçlanma aracı ihraç belgesi onayı hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709093
 2026-12-09	BUCIM	Yönetim	Grup Finans ve Mali İşler Müdürü Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1709064
 2026-12-09	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709042
 2026-12-09	ZERGY	Geri alım	Geri alınan payların bir kısmının elden çıkartılması	KAP	https://www.kap.org.tr/tr/Bildirim/1709022
@@ -63,7 +68,6 @@ date	code	type	summary	source	url
 2026-12-08	PCILT	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1708939
 2026-12-08	EGPRO	Geri alım	08.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708938
 2026-12-08	HATSN	Özel durum	Gemi Tamir, Bakım ve Onarım Projesinin Teslimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708937
-2026-12-08	AKSGY	Geri alım	Hisse Geri Alım Programı?nın Sonlandırılması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708936
 2026-12-08	QUICK	Özel durum	2026 Kasım Ayı Denetimden Geçmemiş Brüt Prim Üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708931
 2026-12-08	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708929
 2026-12-08	ICUGS	Satış	Şirketimizin İştiraki olan Laska Teknoloji A.Ş. nin sermayesindeki payların tamamının veya bir kısmının devrine ilişkin yetkilendirme.	KAP	https://www.kap.org.tr/tr/Bildirim/1708926
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-12-04	ULUUN	Temettü	2025 Yılı Kar Payı Dağıtımı Genel Kurul Sonucu Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1707042
 2026-12-04	TCELL	Özel durum	Proje Bazlı Devlet Yardımı Alınması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707036
 2026-12-04	AKSGY	Özel durum	Enerji tedarik sözleşmesi imzalanması hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707035
-2026-12-04	GSDHO	Özel durum	GSD Varlık Yönetimi A.Ş. tarafından Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1707019
-2026-12-04	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1707015
-2026-12-04	MZHLD	Özel durum	Ege Dünya Ticaret Merkezi Ticari ve İktisadi Bütünlüğü İhalesinin Sonucu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707002
-2026-12-04	EPLAS	Özel durum	Ege Dünya Ticaret Merkezi Ticari ve İktisadi Bütünlüğü İhalesinin Sonucu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1707001
 ```
