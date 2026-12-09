@@ -324,7 +324,7 @@ window.FI = (function () {
   function draw(el) {
     const data = scenario().sort((a, b) => a.years - b.years);
     if (!data.length) return fail(el, 'No bonds.');
-    const W = Math.max(300, el.clientWidth), bh = 15, H = data.length * (bh + 5) + 34, ml = 112, mr = 120;
+    const W = Math.max(300, el.clientWidth), pitch = Math.min(36, 20 + TT.fillOf(el) / Math.max(1, data.length)), bh = Math.min(22, pitch - 5), H = data.length * pitch + 34, ml = 112, mr = 120;
     let svg = d3.select(el).select('svg');
     if (svg.empty()) { d3.select(el).selectAll('*').remove(); svg = d3.select(el).append('svg').attr('role', 'img').attr('aria-label', 'Scenario total returns'); }
     svg.attr('width', W).attr('height', H);
@@ -333,7 +333,7 @@ window.FI = (function () {
     svg.selectAll('g.ax').data([0]).join('g').attr('class', 'axis ax').attr('transform', `translate(0,${H - 18})`).call(d3.axisBottom(x).ticks(6).tickFormat((v) => v + '%').tickSizeOuter(0));
     svg.selectAll('line.zero').data([0]).join('line').attr('class', 'zero').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 4).attr('y2', H - 18).style('stroke', '#5a5a5a');
     const g = svg.selectAll('g.row').data(data, (d) => d.isin).join((en) => { const gg = en.append('g').attr('class', 'row'); gg.append('text').attr('class', 'nm'); gg.append('rect').attr('class', 'tot'); gg.append('rect').attr('class', 'ins'); gg.append('text').attr('class', 'vl'); return gg; });
-    g.attr('transform', (d, i) => `translate(0,${i * (bh + 5) + 6})`);
+    g.attr('transform', (d, i) => `translate(0,${i * pitch + 6})`);
     g.select('text.nm').attr('x', 0).attr('y', bh - 3).style('fill', '#ffa028').style('font-size', '10.5px').text((d) => d.isin + ' ' + N(d.years, 1) + 'Y');
     const T = (s) => TT.motion() ? s.transition().duration(350).ease(d3.easeCubicOut) : s;
     T(g.select('rect.tot')).attr('x', (d) => x(Math.min(0, d.total))).attr('width', (d) => Math.abs(x(d.total) - x(0))).attr('y', 0).attr('height', bh).style('fill', (d) => d.total >= 0 ? '#22d160' : '#ff3b3b');
