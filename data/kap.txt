@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-09 13:07 Istanbul
+updated: 2026-12-09 14:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-09	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1709225
+2026-12-09	OTOSR	Finansman	TRSOTSRA2715 ISIN Kodlu Tahvilin 4.Kupon Ödemesinin Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709203
 2026-12-09	FBB	Finansman	İlave Ana Sermayeye Dahil Edilecek Borçlanma Aracına İlişkin 31. Kupon Faiz Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709184
 2026-12-09	TMKS	Finansman	TMKŞ Fair Finansman İkinci Varlık Finansmanı Fonu'nun TRPTMF2A2622 ISIN kodlu ihracının derecelendirme notu "kısmi temerrüt (FD)" olarak güncellenmiştir. (+6 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709178
 2026-12-09	ONRYT	Yatırım	Yatırımlar İle İlgili Gelişmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1709177
@@ -59,7 +61,6 @@ date	code	type	summary	source	url
 2026-12-08	GSDHO	Özel durum	GSD Varlık Yönetim A.Ş. tarafından Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1708914
 2026-12-08	CELHA	Yatırım	Uluslararası Büyüme Stratejisi ve Stratejik Yatırım Fırsatları Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708912
 2026-12-08	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708909
-2026-12-08	ATAVK	Finansman	Fikret Petrol Gerçekleşmeyen Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1708874
 2026-12-08	CLKMT	Yönetim	Genel Kurul İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1708869
 2026-12-08	TRENJ	Özel durum	Batman ilindeki petrol işletme ruhsatının süresinin 25.11.2034 tarihine kadar uzatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1708868
 2026-12-08	GARAN	Özel durum	Finansal Takvim (2026 Yıl Sonu) (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708864
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-04	ALBTN	Temettü	2025 Yılı Kâr Dağıtımı ile ilgili Genel Kurul Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1706934
 2026-12-04	FONET	Yeni iş	Denizli İl Sağlık Müdürlüğü Tarafından Yapılan İhalenin Sonucu Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1706901
 2026-12-04	KPEKS	Yeni iş	İhale Sonucu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1706826
-2026-12-04	LUKSK	Birleşme	Maddi Duran Varlık Satın Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1706805
 ```
