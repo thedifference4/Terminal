@@ -54,7 +54,7 @@ html, body { margin: 0; background: #000; }
 .news b { color: var(--yl); font-weight: 600; }
 .tt-chart { position: relative; min-height: 230px; }
 .tt-chart.sm { min-height: 150px; }
-#mm .tt-chart, #mm .tt-chart.sm, #fixed .tt-chart, #fixed .tt-chart.sm, #fx .tt-chart, #fx .tt-chart.sm, #deriv .tt-chart, #deriv .tt-chart.sm, #cmdty .tt-chart, #cmdty .tt-chart.sm, #eco .tt-chart, #eco .tt-chart.sm, #equity .tt-chart, #equity .tt-chart.sm, #funds .tt-chart, #funds .tt-chart.sm, #credit .tt-chart, #credit .tt-chart.sm { min-height: 0; }
+#mm .tt-chart, #mm .tt-chart.sm, #fixed .tt-chart, #fixed .tt-chart.sm, #fx .tt-chart, #fx .tt-chart.sm, #deriv .tt-chart, #deriv .tt-chart.sm, #cmdty .tt-chart, #cmdty .tt-chart.sm, #eco .tt-chart, #eco .tt-chart.sm, #equity .tt-chart, #equity .tt-chart.sm, #funds .tt-chart, #funds .tt-chart.sm, #credit .tt-chart, #credit .tt-chart.sm, #ship .tt-chart, #ship .tt-chart.sm { min-height: 0; }
 .tt-chart svg { display: block; overflow: visible; }
 .tt-chart .axis text { fill: var(--mu); font-size: 10px; font-family: inherit; }
 /* one typeface everywhere: d3 axes set font-family="sans-serif" on their <g>, and form controls default to the system font */
@@ -1010,6 +1010,8 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 10-12-2026\n\n| Tarih | TP_BISTTLRE
   <!-- 10 PRIVATE MARKETS -->
   
   <section class="page" id="ship" hidden>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="SEA" aria-selected="true"><b>SEA</b>Ports · chokepoints</button><button data-fn="AIR" aria-selected="false"><b>AIR</b>Airports · road · freight</button><button data-fn="LIVE" aria-selected="false"><b>LIVE</b>Live maps</button></div>
+<div class="fsub" data-fn="SEA">
 <div class="kv">
       <div><div class="l">TÜRKİYE PORT CALLS</div><div class="v" data-draw="sh-k-calls">—</div><div class="c" data-draw="sh-k-calls-c">—</div></div>
       <div><div class="l">EXPORT TONNAGE</div><div class="v" data-draw="sh-k-exp">—</div><div class="c" data-draw="sh-k-exp-c">—</div></div>
@@ -1018,52 +1020,52 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 10-12-2026\n\n| Tarih | TP_BISTTLRE
       <div><div class="l">BOSPHORUS</div><div class="v" data-draw="sh-k-bos">—</div><div class="c" data-draw="sh-k-bos-c">—</div></div>
       <div><div class="l">SUEZ</div><div class="v" data-draw="sh-k-suez">—</div><div class="c" data-draw="sh-k-suez-c">—</div></div>
     </div>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="SEA" aria-selected="true"><b>SEA</b>Ports · chokepoints</button><button data-fn="NAVL" aria-selected="false"><b>NAVL</b>Freight</button><button data-fn="AIR" aria-selected="false"><b>AIR</b>Airports · road</button><button data-fn="LIVE" aria-selected="false"><b>LIVE</b>Live maps</button></div>
-<div class="fsub" data-fn="SEA">
-<div class="g w2" style="margin-top:4px">
-<div class="pn"><h2><span class="n">SEA 1</span>Seaborne export and import tonnage<span class="s">'000 t/day · 7-day average · AIS estimate</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-tr-ton" aria-label="Türkiye deniz yolu tonajı"></div></div></div>
-<div class="pn"><h2><span class="n">SEA 2</span>Port calls by vessel type<span class="s">daily · 7-day average</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-tr-type" aria-label="Gemi tipine göre liman çağrıları"></div></div></div>
+<div class="g w2">
+<div class="pn"><h2><span class="n">SEA 1</span>Seaborne export and import tonnage<span class="s">'000 t/day · 7-day average · AIS estimate</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-tr-ton" aria-label="Türkiye seaborne tonnage"></div></div></div>
+<div class="pn"><h2><span class="n">SEA 2</span>Port calls by vessel type<span class="s">daily · 7-day average</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-tr-type" aria-label="Port calls by vessel type"></div></div></div>
 </div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">SEA 3</span>Port monitor<span class="live"><i class="blink">●</i> CANLI</span><span class="s" data-draw="sh-ports-s">last 4 weeks</span></h2><div class="bd"><div class="tw"><table class="tb sticky"><thead><tr><th>#</th><th>Port</th><th class="r">Calls</th><th class="r">Y/Y</th><th class="r">Exports '000 t</th><th class="r">Imports '000 t</th><th class="r">Exp/Imp</th><th class="r">Tonnage y/y</th><th class="r">Tanker</th><th class="r">Konteyner</th></tr></thead><tbody data-draw="sh-ports"></tbody></table></div>
-<p class="note">IMF PortWatch (Oxford Üniversitesi ile; uydu ve kıyı AIS sinyalleri). İhracat/ithalat, gemilerin su çekimi değişiminden tahmin edilen yük tonudur; TÜİK gümrük verisi değildir, değer (USD) değil hacimdir. Veri genelde 5–10 gün gecikmeli gelir.</p></div></div>
-
-<div class="pn" style="margin-top:4px"><h2><span class="n">SEA 4</span>Chokepoints<span class="s">daily transits · y/y vs the 7-day average 364 days earlier</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Chokepoint</th><th class="r">7G ort.</th><th class="r">30G ort.</th><th class="r">1Y ago</th><th class="r">Y/Y</th><th class="r">Tanker share</th><th class="r">Capacity 7D (DWT)</th><th>Latest data</th></tr></thead><tbody data-draw="sh-chk"></tbody></table></div></div></div>
-<div class="g w2" style="margin-top:4px">
-<div class="pn"><h2><span class="n">SEA 5</span>Bosphorus<span class="s">tanker, cargo and total · 7-day avg. · dashed = last year</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-bos" aria-label="İstanbul Boğazı geçişleri"></div></div></div>
-<div class="pn"><h2><span class="n">SEA 6</span>Year-on-year change<span class="s">latest 7-day average vs the same period last year</span></h2><div class="bd"><div data-draw="sh-chk-yoy" aria-label="Geçiş noktaları yıllık değişim"></div></div></div>
+<div class="pn"><h2><span class="n">SEA 3</span>Port monitor<span class="live"><i class="blink">●</i> CANLI</span><span class="s" data-draw="sh-ports-s">last 4 weeks</span></h2><div class="bd"><div class="tw"><table class="tb sticky"><thead><tr><th>#</th><th>Port</th><th class="r">Calls</th><th class="r">Y/Y</th><th class="r">Exports '000 t</th><th class="r">Imports '000 t</th><th class="r">Exp/Imp</th><th class="r">Tonnage y/y</th><th class="r">Tanker</th><th class="r">Konteyner</th></tr></thead><tbody data-draw="sh-ports"></tbody></table></div>
+<p class="note">IMF PortWatch (with Oxford University; satellite and coastal AIS signals). Exports and imports are cargo tonnes estimated from the change in vessel draught; they are not TÜİK customs data and measure volume, not value (USD). Data usually arrives 5–10 days late.</p></div></div>
+<div class="g w2">
+<div class="pn"><h2><span class="n">SEA 4</span>Chokepoints<span class="s">daily transits · y/y vs the 7-day average 364 days earlier</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Chokepoint</th><th class="r">7G ort.</th><th class="r">30G ort.</th><th class="r">1Y ago</th><th class="r">Y/Y</th><th class="r">Tanker share</th><th class="r">Capacity 7D (DWT)</th><th>Latest data</th></tr></thead><tbody data-draw="sh-chk"></tbody></table></div></div></div>
+<div class="pn"><h2><span class="n">SEA 6</span>Year-on-year change<span class="s">latest 7-day average vs the same period last year</span></h2><div class="bd"><div data-draw="sh-chk-yoy" aria-label="Chokepoint year-on-year change"></div></div></div>
 </div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">SEA 7</span>Red Sea · Gulf route<span class="s">Suez, Bab el-Mandeb, Hormuz and the Cape · vessels/day, 7-day avg.</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-red" aria-label="Kızıldeniz ve Körfez geçişleri"></div>
-<p class="note">Süveyş ve Bab el-Mandeb düşerken Ümit Burnu yükseliyorsa Asya–Avrupa yükü Afrika'yı dolaşıyor demektir: navlun ve teslim süresi uzar, Asya'dan ara malı ithalatı pahalanır. Hürmüz, petrol ve LNG maliyeti için izlenir.</p></div></div>
+<div class="g w2">
+<div class="pn"><h2><span class="n">SEA 5</span>Bosphorus<span class="s">tanker, cargo and total · 7-day avg. · dashed = last year</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-bos" aria-label="Bosphorus transits"></div></div></div>
+<div class="pn"><h2><span class="n">SEA 7</span>Red Sea · Gulf route<span class="s">Suez, Bab el-Mandeb, Hormuz and the Cape · vessels/day, 7-day avg.</span></h2><div class="bd"><div class="tt-chart" data-draw="sh-red" aria-label="Red Sea and Gulf transits"></div>
+<p class="note">When Suez and Bab el-Mandeb fall while the Cape of Good Hope rises, Asia–Europe cargo is going round Africa: freight and delivery times lengthen and intermediate-goods imports from Asia get dearer. Hormuz is watched for oil and LNG costs.</p></div></div>
 </div>
-<div class="fsub" data-fn="NAVL" hidden>
-<div class="pn" style="margin-top:4px"><h2><span class="n">NAVL 1</span>Freight and shipping<span class="s">BDRY and BWET freight-futures ETFs · daily proxy for the Baltic indices</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Kod</th><th>Indicator</th><th class="r">Last $</th><th class="r">1A</th><th class="r">3A</th><th class="r">1Y</th><th class="r">In 52W range</th><th class="r">52W low – high</th></tr></thead><tbody data-draw="nv-tbl"></tbody></table></div></div></div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">NAVL 2</span>Last 12 months<span class="s">start = 100 · bold: freight ETFs, dashed: shipping stocks</span></h2><div class="bd"><div class="tt-chart" data-draw="nv-chart" aria-label="Navlun ve denizcilik hisseleri"></div>
-<details class="nt"><summary>Method &amp; sources</summary><p class="note">BDRY, Capesize/Panamax/Supramax navlun vadelilerini (Baltık Kuru Yük endekslerine bağlı) tutar; BWET tanker navlun vadelilerini. Navlun yükselişi Türkiye için ithal hammadde ve enerjinin daha pahalı gelmesi, ihracatçının teslim maliyetinin artması demektir. Yahoo Finance, Borsa üzerinden.</p></details></div></div>
 </div>
 <div class="fsub" data-fn="AIR" hidden>
-<div class="kv" style="margin-top:4px"><div><div class="l">YOLCU</div><div class="v" data-draw="hv-k-pax">—</div><div class="c" data-draw="hv-k-pax-c">—</div></div><div><div class="l">INTERNATIONAL PAX</div><div class="v" data-draw="hv-k-int">—</div><div class="c" data-draw="hv-k-int-c">—</div></div><div><div class="l">DOMESTIC PAX</div><div class="v" data-draw="hv-k-dom">—</div><div class="c" data-draw="hv-k-dom-c">—</div></div><div><div class="l">KARGO</div><div class="v" data-draw="hv-k-cg">—</div><div class="c" data-draw="hv-k-cg-c">—</div></div><div><div class="l">COMMERCIAL FLIGHTS</div><div class="v" data-draw="hv-k-ac">—</div><div class="c" data-draw="hv-k-ac-c">—</div></div><div><div class="l">ISTANBUL (IST)</div><div class="v" data-draw="hv-k-ist">—</div><div class="c" data-draw="hv-k-ist-c">—</div></div><div><div class="l">KARAYOLU NAVLUNU</div><div class="v" data-draw="ky-k-road">—</div><div class="c" data-draw="ky-k-road-c">—</div></div><div><div class="l">ROAD − SEA</div><div class="v" data-draw="ky-k-gap">—</div><div class="c" data-draw="ky-k-gap-c">—</div></div><div><div class="l">COMMERCIAL VEHICLE OUTPUT</div><div class="v" data-draw="ky-k-comm">—</div><div class="c" data-draw="ky-k-comm-c">—</div></div><div><div class="l">12M OUTPUT</div><div class="v" data-draw="ky-k-12">—</div><div class="c" data-draw="ky-k-12-c">—</div></div></div>
-
-<div class="g w2" style="margin-top:4px">
-<div class="pn" style="margin-top:4px"><h2><span class="n">AIR 1</span>Monthly passengers, Türkiye<span class="s"><span data-draw="hv-asof"></span> · million</span></h2><div class="bd"><div class="tt-chart" data-draw="hv-pax" aria-label="Aylık yolcu"></div></div></div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">AIR 2</span>Year-on-year change, monthly<span class="s">passengers (domestic/international), cargo and aircraft · vs the same month last year</span></h2><div class="bd"><div class="tt-chart" data-draw="hv-yoy" aria-label="Yıllık değişim"></div></div></div>
+<div class="kv" style="margin-top:4px"><div><div class="l">TOTAL PASSENGERS</div><div class="v" data-draw="hv-k-pax">—</div><div class="c" data-draw="hv-k-pax-c">—</div></div><div><div class="l">INTERNATIONAL PAX</div><div class="v" data-draw="hv-k-int">—</div><div class="c" data-draw="hv-k-int-c">—</div></div><div><div class="l">DOMESTIC PAX</div><div class="v" data-draw="hv-k-dom">—</div><div class="c" data-draw="hv-k-dom-c">—</div></div><div><div class="l">CARGO</div><div class="v" data-draw="hv-k-cg">—</div><div class="c" data-draw="hv-k-cg-c">—</div></div><div><div class="l">COMMERCIAL FLIGHTS</div><div class="v" data-draw="hv-k-ac">—</div><div class="c" data-draw="hv-k-ac-c">—</div></div><div><div class="l">ISTANBUL (IST)</div><div class="v" data-draw="hv-k-ist">—</div><div class="c" data-draw="hv-k-ist-c">—</div></div><div><div class="l">ROAD FREIGHT PPI</div><div class="v" data-draw="ky-k-road">—</div><div class="c" data-draw="ky-k-road-c">—</div></div><div><div class="l">ROAD − SEA</div><div class="v" data-draw="ky-k-gap">—</div><div class="c" data-draw="ky-k-gap-c">—</div></div><div><div class="l">COMM. VEHICLES</div><div class="v" data-draw="ky-k-comm">—</div><div class="c" data-draw="ky-k-comm-c">—</div></div><div><div class="l">12M OUTPUT</div><div class="v" data-draw="ky-k-12">—</div><div class="c" data-draw="ky-k-12-c">—</div></div></div>
+<div class="g w2">
+<div class="pn"><h2><span class="n">AIR 1</span>Monthly passengers, Türkiye<span class="s"><span data-draw="hv-asof"></span> · million</span></h2><div class="bd"><div class="tt-chart" data-draw="hv-pax" aria-label="Monthly passengers"></div></div></div>
+<div class="pn"><h2><span class="n">AIR 2</span>Year-on-year change, monthly<span class="s">passengers (domestic/international), cargo and aircraft · vs the same month last year</span></h2><div class="bd"><div class="tt-chart" data-draw="hv-yoy" aria-label="Year-on-year change"></div></div></div>
 </div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">AIR 3</span>Largest airports, last 3 months<span class="s">monthly passengers and y/y change</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Airport</th></tr></thead><tbody data-draw="hv-ap-m"></tbody></table></div></div></div>
-<div class="pn" style="margin-top:4px"><h2><span class="n">AIR 4</span>Airport table<span class="s">year to date · ranked by passengers · bar: passenger share</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Airport</th><th class="r">Yolcu</th><th class="r">y/y</th><th class="r">Intl. share</th><th class="r">y/y intl.</th><th class="r">Kargo</th><th class="r">y/y</th><th class="r">Commercial flights</th><th class="r">y/y</th></tr></thead><tbody data-draw="hv-tbl"></tbody></table></div><p class="note" data-draw="hv-src"></p></div></div>
-
-
-<div class="g w2" style="margin-top:4px"><div class="pn"><h2><span class="n">AIR 5</span>Transport prices<span class="s">y/y % · TÜİK services producer price index</span></h2><div class="bd"><div class="tt-chart" data-draw="ky-ppi" aria-label="Taşımacılık fiyatları"></div><p class="note">Karayolu yük taşımacılığı (H494), deniz ve kıyı taşımacılığı (H501–502), depolama ve destek hizmetleri (H52). Karayolu navlunu dış ticarette ihracatçının teslim maliyetini, yurt içinde dağıtım maliyetini gösterir.</p></div></div><div class="pn"><h2><span class="n">AIR 6</span>Motor vehicle production<span class="s">monthly · '000 units</span></h2><div class="bd"><div class="" data-draw="ky-prod" aria-label="Araç üretimi"></div><div class="tt-chart" data-draw="ky-comm12" aria-label="12 aylık üretim"></div></div></div></div>
-<p class="note">Kaynak: TCMB EVDS (TP.HUFE.GK18200/18202/18204; TP.UR.S08–S14, OSD). EVDS'deki çekici serisi sıfır geldiği için gösterilmiyor. Karayolu trafik ve geçiş istatistikleri (KGM) EVDS'de bulunmuyor.</p>
+<div class="pn"><h2><span class="n">AIR 3</span>Largest airports, last 3 months<span class="s">monthly passengers and y/y change</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Airport</th></tr></thead><tbody data-draw="hv-ap-m"></tbody></table></div></div></div>
+<div class="pn"><h2><span class="n">AIR 4</span>Airport table<span class="s">year to date · ranked by passengers · bar: passenger share</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Airport</th><th class="r">Passengers</th><th class="r">y/y</th><th class="r">Intl. share</th><th class="r">y/y intl.</th><th class="r">Cargo</th><th class="r">y/y</th><th class="r">Commercial flights</th><th class="r">y/y</th></tr></thead><tbody data-draw="hv-tbl"></tbody></table></div><p class="note" data-draw="hv-src"></p></div></div>
+<div class="g w2">
+<div class="pn"><h2><span class="n">AIR 5</span>Transport prices<span class="s">y/y % · TÜİK services producer price index</span></h2><div class="bd"><div class="tt-chart" data-draw="ky-ppi" aria-label="Transport prices"></div><p class="note">Road freight (H494), sea and coastal transport (H501–502), warehousing and support services (H52). Road freight reflects the exporter’s delivery cost in foreign trade and distribution cost at home.</p></div></div>
+<div class="pn"><h2><span class="n">AIR 6</span>Motor vehicle production<span class="s">monthly · '000 units</span></h2><div class="bd"><div class="" data-draw="ky-prod" aria-label="Vehicle production"></div><div class="tt-chart" data-draw="ky-comm12" aria-label="12-month production"></div></div></div>
+</div>
+<div class="g w2">
+<div class="pn"><h2><span class="n">NAVL 1</span>Freight and shipping<span class="s">freight-futures ETFs (BDRY, BWET) and shipping stocks · proxy for the Baltic indices</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Code</th><th>Indicator</th><th class="r">Last $</th><th class="r">1M</th><th class="r">3M</th><th class="r">1Y</th><th class="r">52W range</th></tr></thead><tbody data-draw="nv-tbl"></tbody></table></div></div></div>
+<div class="pn"><h2><span class="n">NAVL 2</span>Last 12 months<span class="s">start = 100 · bold: freight ETFs, dashed: shipping stocks</span></h2><div class="bd"><div class="tt-chart" data-draw="nv-chart" aria-label="Navlun ve denizcilik hisseleri"></div>
+<details class="nt"><summary>Method &amp; sources</summary><p class="note">BDRY holds Capesize/Panamax/Supramax freight futures (tied to the Baltic dry indices); BWET holds tanker freight futures. Rising freight means dearer imported raw materials and energy for Türkiye and higher delivery costs for exporters. Chart on a log scale, weekly closes, rebased to 100. Source: Yahoo Finance.</p></details></div></div>
+</div>
+<p class="note">Source: CBRT EVDS (TP.HUFE.GK18200/18202/18204; TP.UR.S08–S14, OSD). The tractor series is zero in EVDS, so it is not shown. Road traffic and crossing statistics (KGM) are not in EVDS.</p>
 </div>
 <div class="fsub" data-fn="LIVE" hidden>
 <div class="seg live-seg" style="margin-top:4px"><button data-live-btn="SEA" aria-pressed="true">Vessels · AIS</button><button data-live-btn="AIR" aria-pressed="false">Flights · ADS-B</button></div>
 <div data-live="SEA">
-<div class="pn" style="margin-top:4px"><h2><span class="n">LIVE 1</span>Live vessel map<span class="live"><i class="blink">●</i> CANLI</span><span class="s">VesselFinder · click a vessel for flag, type and destination</span></h2><div class="bd"><div class="sh-btns" data-draw="sh-ais-btn"></div><div data-draw="sh-ais" aria-label="Canlı AIS haritası"></div>
-<p class="note">Harita VesselFinder'ın ücretsiz gömme aracıdır (kıyı AIS kapsamı). Görünmüyorsa tarayıcı eklentisi üçüncü taraf içeriği engelliyor olabilir.</p></div></div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">LIVE 1</span>Live vessel map<span class="live"><i class="blink">●</i> CANLI</span><span class="s">VesselFinder · click a vessel for flag, type and destination</span></h2><div class="bd"><div class="sh-btns" data-draw="sh-ais-btn"></div><div data-draw="sh-ais" aria-label="Live AIS map"></div>
+<p class="note">Free VesselFinder embed (coastal AIS coverage). If it does not appear, a browser extension may be blocking third-party content.</p></div></div>
 </div>
 <div data-live="AIR" hidden>
-<div class="pn" style="margin-top:4px"><h2><span class="n">LIVE 2</span>Live flight map<span class="s">● LIVE adsb.lol · click an aircraft for type, route and altitude</span></h2><div class="bd"><div class="sh-btns" data-draw="fl-map-btn"></div><div data-draw="fl-map" aria-label="Canlı uçuş haritası"></div><p class="note">Harita adsb.lol’un açık haritasıdır (gönüllü alıcı ağı; kapsam Türkiye’de sınırlı olabilir). Görünmüyorsa tarayıcı eklentisi üçüncü taraf içeriği engelliyor olabilir.</p></div></div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">LIVE 2</span>Live flight map<span class="s">● LIVE adsb.lol · click an aircraft for type, route and altitude</span></h2><div class="bd"><div class="sh-btns" data-draw="fl-map-btn"></div><div data-draw="fl-map" aria-label="Live flight map"></div><p class="note">Open adsb.lol map (volunteer receiver network; coverage in Türkiye may be limited). If it does not appear, a browser extension may be blocking third-party content.</p></div></div>
 </div>
 </div>
+
 
 <p class="note" style="margin-top:4px">Sources: IMF PortWatch (daily snapshot, live in the browser as a fallback), VesselFinder, CBRT EVDS, DHMİ, adsb.lol.</p>
   </section>
@@ -5885,9 +5887,9 @@ window.FI = (function () {
 // via its public ArcGIS REST API; VesselFinder's free embed for the live AIS map; EVDS balance of payments already in the page.
 (function () {
   const BASE = 'https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/';
-  const CHOKE = [['chokepoint3', 'İstanbul Boğazı', '#ff4545'], ['chokepoint1', 'Süveyş Kanalı', '#ffa028'], ['chokepoint4', 'Bab el-Mandeb', '#c86bff'], ['chokepoint6', 'Hürmüz Boğazı', '#3cc8f0'],
-    ['chokepoint8', 'Cebelitarık', '#2ee66b'], ['chokepoint7', 'Ümit Burnu', '#e8e8e8'], ['chokepoint2', 'Panama Kanalı', '#ff6b9a'], ['chokepoint28', 'Kerç Boğazı', '#ffd23c'], ['chokepoint5', 'Malakka Boğazı', '#8a8aff']];
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const CHOKE = [['chokepoint3', 'Bosphorus', '#ff4545'], ['chokepoint1', 'Suez Canal', '#ffa028'], ['chokepoint4', 'Bab el-Mandeb', '#c86bff'], ['chokepoint6', 'Strait of Hormuz', '#3cc8f0'],
+    ['chokepoint8', 'Gibraltar', '#2ee66b'], ['chokepoint7', 'Cape of Good Hope', '#e8e8e8'], ['chokepoint2', 'Panama Canal', '#ff6b9a'], ['chokepoint28', 'Kerch Strait', '#ffd23c'], ['chokepoint5', 'Strait of Malacca', '#8a8aff']];
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => v == null || !isFinite(v) ? '—' : L.format(',.' + (d == null ? 1 : d) + 'f')(v);
   const isN = (v) => typeof v === 'number' && isFinite(v);
   const sgn = (v) => v > 0 ? '+' : v < 0 ? '−' : '';
@@ -5957,7 +5959,7 @@ window.FI = (function () {
       const portRows = (await pool(TR_PORTS, 3, async (id) => {
         try { const rows = []; for (let off = 0; off < 3000; off += 1000) { const r = await q('Daily_Ports_Data', { where: `portid = '${id}' AND date >= DATE '${d0}'`, outFields: PO, orderByFields: 'date', resultOffset: off, resultRecordCount: 1000 }); rows.push(...r.rows); if (!r.more) break; } return rows; } catch (e) { console.warn('ship port', id, e); return null; }
       }));
-      const okPorts = portRows.filter(Boolean); if (okPorts.length < TR_PORTS.length / 2) throw new Error('liman sorgularının çoğu başarısız (' + okPorts.length + '/' + TR_PORTS.length + ')');
+      const okPorts = portRows.filter(Boolean); if (okPorts.length < TR_PORTS.length / 2) throw new Error('most port queries failed (' + okPorts.length + '/' + TR_PORTS.length + ')');
       S.portsMissing = TR_PORTS.length - okPorts.length;
       allPort = okPorts.flat();
       const trBy = new Map(); allPort.forEach((r) => { const k = dkey(r.date); const o = trBy.get(k) || (trBy.set(k, { date: k }), trBy.get(k)); PF.forEach((f) => { o[f] = (o[f] || 0) + (r[f] || 0); }); });
@@ -5966,7 +5968,7 @@ window.FI = (function () {
 
       // dense daily Türkiye series
       const by = new Map(tr.map((r) => [dkey(r.date), r]));
-      const keys = Array.from(by.keys()).sort(); if (!keys.length) throw new Error('PortWatch boş döndü');
+      const keys = Array.from(by.keys()).sort(); if (!keys.length) throw new Error('PortWatch returned nothing');
       const days = []; for (let t = Date.parse(keys[0]); t <= Date.parse(keys[keys.length - 1]); t += DAY) { const r = by.get(iso(t)) || {}; const o = { date: iso(t), t }; PF.forEach((f) => { o[f] = r[f] || 0; }); days.push(o); }
       PF.forEach((f) => { const m = roll(days, f, 7); days.forEach((d, i) => { d[f + '_7'] = m[i]; }); });
       S.tr = days; S.last = days[days.length - 1].date;
@@ -6001,7 +6003,7 @@ window.FI = (function () {
   document.addEventListener('DOMContentLoaded', () => setTimeout(() => { if (S.st === 'idle') load(); }, 1500));
   const ensure = () => { if (S.st === 'idle') load(); return S.st === 'ok'; };
   const NAMES = [];
-  const draw = (name, fn) => { NAMES.push(name); dash.draw(name, (el) => { if (!ensure()) { if (!el.closest('.kv')) { el.replaceChildren(); const p = document.createElement('div'); p.className = 'tt-empty'; p.textContent = S.st === 'err' ? 'PortWatch verisi alınamadı: ' + S.err : 'PortWatch verisi yükleniyor…'; el.appendChild(p); } else el.textContent = S.st === 'err' ? '—' : '…'; return; } fn(el); }); };
+  const draw = (name, fn) => { NAMES.push(name); dash.draw(name, (el) => { if (!ensure()) { if (!el.closest('.kv')) { el.replaceChildren(); const p = document.createElement('div'); p.className = 'tt-empty'; p.textContent = S.st === 'err' ? 'PortWatch data unavailable: ' + S.err : 'Loading PortWatch data…'; el.appendChild(p); } else el.textContent = S.st === 'err' ? '—' : '…'; return; } fn(el); }); };
   function redraw() { NAMES.forEach((n) => window.TTredraw && window.TTredraw(n)); }
   const tone = (el, v) => { el.classList.toggle('up', isN(v) && v > 0.05); el.classList.toggle('dn', isN(v) && v < -0.05); };
   const kv = (name, fn) => draw(name, (el) => { const r = fn(); el.textContent = r && r.text != null ? r.text : '—'; if (r && 'tone' in r) tone(el, r.tone); });
@@ -6010,33 +6012,33 @@ window.FI = (function () {
   const D = (s) => TT.parseD(s);
 
   // KPIs
-  kv('sh-k-calls', () => ({ text: N(TRL().portcalls_7, 0) + '/gün' }));
-  kv('sh-k-calls-c', () => { const y = TRY(); const v = y && pch(TRL().portcalls_7, y.portcalls_7); return { text: 'TR liman çağrısı, 7G ort. · yıllık ' + PC(v), tone: v }; });
-  kv('sh-k-exp', () => ({ text: N(TRL().export_7 / 1000, 0) + ' bin t' }));
-  kv('sh-k-exp-c', () => { const y = TRY(); const v = y && pch(TRL().export_7, y.export_7); return { text: 'deniz yolu ihracat/gün · yıllık ' + PC(v), tone: v }; });
-  kv('sh-k-imp', () => ({ text: N(TRL().import_7 / 1000, 0) + ' bin t' }));
-  kv('sh-k-imp-c', () => { const y = TRY(); const v = y && pch(TRL().import_7, y.import_7); return { text: 'deniz yolu ithalat/gün · yıllık ' + PC(v) }; });
+  kv('sh-k-calls', () => ({ text: N(TRL().portcalls_7, 0) + '/day' }));
+  kv('sh-k-calls-c', () => { const y = TRY(); const v = y && pch(TRL().portcalls_7, y.portcalls_7); return { text: 'TR port calls, 7D avg · y/y ' + PC(v), tone: v }; });
+  kv('sh-k-exp', () => ({ text: N(TRL().export_7 / 1000, 0) + 'k t' }));
+  kv('sh-k-exp-c', () => { const y = TRY(); const v = y && pch(TRL().export_7, y.export_7); return { text: 'seaborne exports/day · y/y ' + PC(v), tone: v }; });
+  kv('sh-k-imp', () => ({ text: N(TRL().import_7 / 1000, 0) + 'k t' }));
+  kv('sh-k-imp-c', () => { const y = TRY(); const v = y && pch(TRL().import_7, y.import_7); return { text: 'seaborne imports/day · y/y ' + PC(v) }; });
   kv('sh-k-ratio', () => ({ text: N(TRL().export_7 / TRL().import_7, 2) + '×' }));
-  kv('sh-k-ratio-c', () => { const y = TRY(); return { text: 'ihracat/ithalat tonaj · 1Y önce ' + (y ? N(y.export_7 / y.import_7, 2) + '×' : '—') }; });
-  kv('sh-k-bos', () => { const c = CK('chokepoint3'); return c && { text: N(c.n7, 0) + '/gün' }; });
-  kv('sh-k-bos-c', () => { const c = CK('chokepoint3'); return c && { text: 'İstanbul Boğazı geçişi · yıllık ' + PC(c.yoy), tone: c.yoy }; });
-  kv('sh-k-suez', () => { const c = CK('chokepoint1'); return c && { text: N(c.n7, 0) + '/gün' }; });
-  kv('sh-k-suez-c', () => { const c = CK('chokepoint1'); return c && { text: 'Süveyş geçişi · yıllık ' + PC(c.yoy) + ' · veri ' + TT.dt(c.last), tone: c.yoy }; });
+  kv('sh-k-ratio-c', () => { const y = TRY(); return { text: 'export/import tonnage · 1Y ago ' + (y ? N(y.export_7 / y.import_7, 2) + '×' : '—') }; });
+  kv('sh-k-bos', () => { const c = CK('chokepoint3'); return c && { text: N(c.n7, 0) + '/day' }; });
+  kv('sh-k-bos-c', () => { const c = CK('chokepoint3'); return c && { text: 'Bosphorus transits · y/y ' + PC(c.yoy), tone: c.yoy }; });
+  kv('sh-k-suez', () => { const c = CK('chokepoint1'); return c && { text: N(c.n7, 0) + '/day' }; });
+  kv('sh-k-suez-c', () => { const c = CK('chokepoint1'); return c && { text: 'Suez transits · y/y ' + PC(c.yoy) + ' · veri ' + TT.dt(c.last), tone: c.yoy }; });
 
   // TRPT: Türkiye ports
   const last365 = (a) => a.filter((x) => x.t >= Date.parse(S.last) - 365 * DAY);
   draw('sh-tr-ton', (el) => { const d = last365(S.tr); TT.chart(el, [
-    { name: 'İhracat (bin t/gün, 7G)', color: '#2ee66b', width: 2.2, values: d.map((x) => ({ x: D(x.date), y: x.export_7 / 1000 })) },
-    { name: 'İthalat (bin t/gün, 7G)', color: '#ff6b6b', width: 2.2, values: d.map((x) => ({ x: D(x.date), y: x.import_7 / 1000 })) },
-    { name: 'İhracat, 1Y önce', color: '#2ee66b', dash: true, width: 1, values: d.map((x) => { const y = S.tr.find((z) => z.t === x.t - 364 * DAY); return { x: D(x.date), y: y && y.export_7 != null ? y.export_7 / 1000 : null }; }) }],
-  { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 0) + ' bin t' }); });
-  draw('sh-tr-type', (el) => { const d = last365(S.tr); const f = (k, n, c, w) => ({ name: n, color: c, width: w || 1.6, values: d.map((x) => ({ x: D(x.date), y: x[k + '_7'] })) }); TT.chart(el, [f('portcalls', 'Toplam', '#ffa028', 2.4), f('portcalls_general_cargo', 'Genel kargo', '#e8e8e8'), f('portcalls_tanker', 'Tanker', '#ff4545'), f('portcalls_dry_bulk', 'Dökme', '#c86bff'), f('portcalls_container', 'Konteyner', '#3cc8f0'), f('portcalls_roro', 'Ro-Ro', '#2ee66b')], { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' çağrı' }); });
+    { name: 'Exports (k t/day, 7D)', color: '#2ee66b', width: 2.2, values: d.map((x) => ({ x: D(x.date), y: x.export_7 / 1000 })) },
+    { name: 'Imports (k t/day, 7D)', color: '#ff6b6b', width: 2.2, values: d.map((x) => ({ x: D(x.date), y: x.import_7 / 1000 })) },
+    { name: 'Exports, 1Y ago', color: '#2ee66b', dash: true, width: 1, values: d.map((x) => { const y = S.tr.find((z) => z.t === x.t - 364 * DAY); return { x: D(x.date), y: y && y.export_7 != null ? y.export_7 / 1000 : null }; }) }],
+  { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 0) + 'k t' }); });
+  draw('sh-tr-type', (el) => { const d = last365(S.tr); const f = (k, n, c, w) => ({ name: n, color: c, width: w || 1.6, values: d.map((x) => ({ x: D(x.date), y: x[k + '_7'] })) }); TT.chart(el, [f('portcalls', 'Total', '#ffa028', 2.4), f('portcalls_general_cargo', 'General cargo', '#e8e8e8'), f('portcalls_tanker', 'Tanker', '#ff4545'), f('portcalls_dry_bulk', 'Dry bulk', '#c86bff'), f('portcalls_container', 'Container', '#3cc8f0'), f('portcalls_roro', 'Ro-Ro', '#2ee66b')], { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' calls' }); });
   draw('sh-ports', (tb) => {
     tb.replaceChildren();
     S.ports.slice(0, 25).forEach((r, i) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
       c((i + 1) + '.', 'mu'); c(r.name, 'hi'); c(N(r.calls, 0), 'r yl'); tone(c(PC(r.calls_y), 'r'), r.calls_y); c(N(r.exp / 1000, 0), 'r'); c(N(r.imp / 1000, 0), 'r'); c(r.imp ? N(r.exp / r.imp, 2) + '×' : '—', 'r'); tone(c(PC(r.ton_y), 'r'), r.ton_y); c(N(r.tank, 0) + '%', 'r mu'); c(N(r.cont, 0) + '%', 'r mu'); });
   });
-  draw('sh-ports-s', (el) => { el.textContent = 'son 4 hafta · ' + TT.dt(S.last) + '\'e kadar · tonaj bin t · yıllık = geçen yılın aynı 4 haftası'; });
+  draw('sh-ports-s', (el) => { el.textContent = 'last 4 weeks to ' + TT.dt(S.last) + ' · tonnage k t · y/y = same 4 weeks last year'; });
 
   // CHKP: chokepoints
   draw('sh-chk', (tb) => {
@@ -6046,9 +6048,9 @@ window.FI = (function () {
   });
   draw('sh-chk-yoy', (el) => { TT.hbars(el, S.chk.filter((r) => isN(r.yoy)).sort((a, b) => b.yoy - a.yoy).map((r) => ({ label: r.name, v: r.yoy, hl: r.id === 'chokepoint3' })), { lw: 130, rh: 20, fmt: (v) => PC(v) }); });
   draw('sh-bos', (el) => { const c = CK('chokepoint3'); if (!c) return; const d = c.d.filter((x) => x.t >= Date.parse(c.last) - 365 * DAY);
-    TT.chart(el, [{ name: 'Toplam (7G)', color: '#ff4545', width: 2.4, values: d.map((x) => ({ x: D(x.date), y: x.n_7 })) }, { name: 'Tanker', color: '#ffa028', width: 1.6, values: d.map((x) => ({ x: D(x.date), y: x.tank_7 })) }, { name: 'Kargo', color: '#3cc8f0', width: 1.6, values: d.map((x) => ({ x: D(x.date), y: x.cargo_7 })) },
-      { name: 'Toplam, 1Y önce', color: '#ff4545', dash: true, width: 1, values: d.map((x) => { const y = c.d.find((z) => z.t === x.t - 364 * DAY); return { x: D(x.date), y: y ? y.n_7 : null }; }) }], { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' gemi' }); });
-  draw('sh-red', (el) => { const ids = ['chokepoint1', 'chokepoint4', 'chokepoint6', 'chokepoint7']; TT.chart(el, ids.map(CK).filter(Boolean).map((c) => ({ name: c.name, color: c.color, width: 1.8, values: c.d.filter((x) => x.n_7 != null).map((x) => ({ x: D(x.date), y: x.n_7 })) })), { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' gemi/gün' }); });
+    TT.chart(el, [{ name: 'Toplam (7G)', color: '#ff4545', width: 2.4, values: d.map((x) => ({ x: D(x.date), y: x.n_7 })) }, { name: 'Tanker', color: '#ffa028', width: 1.6, values: d.map((x) => ({ x: D(x.date), y: x.tank_7 })) }, { name: 'Cargo', color: '#3cc8f0', width: 1.6, values: d.map((x) => ({ x: D(x.date), y: x.cargo_7 })) },
+      { name: 'Total, 1Y ago', color: '#ff4545', dash: true, width: 1, values: d.map((x) => { const y = c.d.find((z) => z.t === x.t - 364 * DAY); return { x: D(x.date), y: y ? y.n_7 : null }; }) }], { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' gemi' }); });
+  draw('sh-red', (el) => { const ids = ['chokepoint1', 'chokepoint4', 'chokepoint6', 'chokepoint7']; TT.chart(el, ids.map(CK).filter(Boolean).map((c) => ({ name: c.name, color: c.color, width: 1.8, values: c.d.filter((x) => x.n_7 != null).map((x) => ({ x: D(x.date), y: x.n_7 })) })), { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' ships/day' }); });
 
   // DTIC: monthly seaborne trade + EVDS external balance
   draw('sh-mon-exp', (el) => TT.bars(el, S.mon.filter((x) => isN(x.exp_y)).map((x) => ({ x: D(x.m + '-01'), y: x.exp_y })), { label: 'Seaborne export tonnage, y/y %', signColor: true, height: 150, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => PC(v) }));
@@ -6061,10 +6063,10 @@ window.FI = (function () {
   // EVDS balance of payments, already embedded (not dependent on PortWatch)
   dash.draw('sh-ca', (el) => { const d = dash.data('e_ext'); const s = d.status === 'ok' ? d.data.filter((r) => isN(r.ca)) : []; if (!s.length) return;
     const f = (k, n, c, w, ds) => ({ name: n, color: c, width: w, dash: ds, values: s.filter((r) => isN(r[k])).map((r) => ({ x: D(r.date), y: r[k] / 1000 })) });
-    TT.chart(el, [f('ca_12m', 'Cari denge, 12A', '#ffd23c', 2.4), f('energy_12m', 'Enerji dengesi, 12A', '#ff6b6b', 1.6), f('core_12m', 'Altın & enerji hariç, 12A', '#2ee66b', 1.6), f('gold_12m', 'Altın dengesi, 12A', '#ffa028', 1.2, true)], { height: 230, yFmt: (v) => '$' + N(v, 0) + 'mr', tipFmt: (v) => '$' + N(v, 1) + 'mr', refs: [{ y: 0, label: '0' }] }); });
+    TT.chart(el, [f('ca_12m', 'Current account, 12M', '#ffd23c', 2.4), f('energy_12m', 'Energy balance, 12M', '#ff6b6b', 1.6), f('core_12m', 'Ex gold & energy, 12M', '#2ee66b', 1.6), f('gold_12m', 'Gold balance, 12M', '#ffa028', 1.2, true)], { height: 230, yFmt: (v) => '$' + N(v, 0) + 'mr', tipFmt: (v) => '$' + N(v, 1) + 'mr', refs: [{ y: 0, label: '0' }] }); });
 
   // AIS: VesselFinder live map in a sandboxed srcdoc iframe
-  const AREAS = { BOS: ['İstanbul Boğazı', 41.12, 29.06, 11], CNK: ['Çanakkale', 40.2, 26.45, 10], MRM: ['Marmara · Ambarlı', 40.85, 28.7, 9], IZT: ['İzmit Körfezi', 40.74, 29.65, 11], ALI: ['İzmir · Aliağa', 38.7, 26.85, 10], MER: ['Mersin', 36.75, 34.65, 11], ISK: ['İskenderun · Ceyhan', 36.75, 35.95, 10], KRD: ['Karadeniz', 43.0, 34.0, 6], SUE: ['Süveyş', 30.3, 32.45, 8], BAB: ['Bab el-Mandeb', 12.8, 43.3, 8], HOR: ['Hürmüz', 26.4, 56.4, 8] };
+  const AREAS = { BOS: ['Bosphorus', 41.12, 29.06, 11], CNK: ['Dardanelles', 40.2, 26.45, 10], MRM: ['Marmara · Ambarlı', 40.85, 28.7, 9], IZT: ['Gulf of İzmit', 40.74, 29.65, 11], ALI: ['İzmir · Aliağa', 38.7, 26.85, 10], MER: ['Mersin', 36.75, 34.65, 11], ISK: ['İskenderun · Ceyhan', 36.75, 35.95, 10], KRD: ['Karadeniz', 43.0, 34.0, 6], SUE: ['Suez', 30.3, 32.45, 8], BAB: ['Bab el-Mandeb', 12.8, 43.3, 8], HOR: ['Hormuz', 26.4, 56.4, 8] };
   let area = 'BOS'; try { area = localStorage.getItem('tl-ais') || 'BOS'; } catch (e) { /* ignore */ }
   dash.draw('sh-ais-btn', (el) => {
     if (el.childElementCount) return;
@@ -6073,7 +6075,7 @@ window.FI = (function () {
   dash.draw('sh-ais', (el) => {
     if (el.offsetParent === null || el.dataset.area === area) return;
     el.dataset.area = area; const a = AREAS[area];
-    const f = document.createElement('iframe'); f.title = 'Canlı AIS gemi haritası · ' + a[0]; f.loading = 'lazy'; f.style.cssText = 'width:100%;height:560px;border:0;display:block;background:#0a0a0a';
+    const f = document.createElement('iframe'); f.title = 'Live AIS vessel map · ' + a[0]; f.loading = 'lazy'; f.style.cssText = 'width:100%;height:560px;border:0;display:block;background:#0a0a0a';
     f.srcdoc = `<!DOCTYPE html><html><body style="margin:0;background:#0a0a0a"><script>var width="100%";var height="560";var latitude="${a[1]}";var longitude="${a[2]}";var zoom="${a[3]}";var names=${a[3] >= 10};<\/script><script src="https://www.vesselfinder.com/aismap.js"><\/script></body></html>`;
     el.replaceChildren(f);
   });
@@ -6083,7 +6085,7 @@ window.FI = (function () {
 // HVLM: KPIs, monthly passengers / y-y change (months differenced from DHMİ's cumulative files), full airport table. HAVA: adsb.lol globe.
 (function () {
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => v == null || !isFinite(v) ? '—' : L.format(',.' + (d == null ? 1 : d) + 'f')(v);
   const sgn = (v) => v > 0 ? '+' : v < 0 ? '−' : '';
   const PC = (v) => isN(v) ? sgn(v) + N(Math.abs(v), 1) + '%' : '—';
@@ -6092,9 +6094,9 @@ window.FI = (function () {
   const tr = (tb) => { const t = tb.insertRow(); return (x, cls) => { const td = t.insertCell(); td.textContent = x; if (cls) td.className = cls; return td; }; };
   const empty = (el, msg) => { el.replaceChildren(); const p = document.createElement('div'); p.className = 'tt-empty'; p.textContent = msg; el.appendChild(p); };
   const kv = (name, fn) => dash.draw(name, (el) => { let r = null; try { r = fn(); } catch (e) { r = null; } el.textContent = r && r.text != null ? r.text : '—'; if (r && 'tone' in r) tone(el, r.tone); });
-  const NOD = 'DHMİ verisi henüz yok: data/flights.txt bekleniyor (Actions › Flight radar).';
-  const MN = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
-  const MNF = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+  const NOD = 'No DHMİ data yet: waiting for data/flights.txt (Actions › Flight radar).';
+  const MN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const MNF = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   let FC = null, FS = null;
   const DH = () => { const s = (window.TT_RAW || {}).flights || ''; if (s !== FS) { FS = s; try { FC = s.trim() ? (JSON.parse(s).dhmi || null) : null; } catch (e) { FC = null; } } return FC; };
   const up = (s) => String(s).replace(/İ/g, 'I').replace(/ı/g, 'I').toUpperCase();
@@ -6106,20 +6108,20 @@ window.FI = (function () {
   const PX = () => sheet('YOLCU'), CG = () => sheet('KARGO'), AC = () => sheet('TİCARİ UÇAK');
   const find = (s, pre) => { const k = s.order.find((n) => up(n).startsWith(up(pre))); return k ? s.map[k] : null; };
   const ptot = (s) => s.map[TOT] || null;
-  const label = () => { const d = DH(); return d ? MNF[d.month - 1] + ' ' + d.year + ' sonu' : ''; };
-  const mil = (v) => N(v / 1e6, 1) + ' mn';
+  const label = () => { const d = DH(); return d ? MNF[d.month - 1] + ' ' + d.year + ' end' : ''; };
+  const mil = (v) => N(v / 1e6, 1) + 'm';
 
   // ---------- KPI ----------
   const K = (name, sheetFn, f, sub) => { kv(name, () => { const t = ptot(sheetFn()); return t && { text: f(t.b[2]) }; }); kv(name + '-c', () => { const t = ptot(sheetFn()); return t && { text: sub + ' · y/y ' + PC(t.p[2]), tone: t.p[2] }; }); };
-  K('hv-k-pax', PX, mil, 'toplam yolcu');
+  K('hv-k-pax', PX, mil, 'total passengers');
   kv('hv-k-int', () => { const t = ptot(PX()); return t && { text: mil(t.b[1]) }; });
-  kv('hv-k-int-c', () => { const t = ptot(PX()); return t && { text: 'dış hat yolcu · y/y ' + PC(t.p[1]), tone: t.p[1] }; });
+  kv('hv-k-int-c', () => { const t = ptot(PX()); return t && { text: 'international · y/y ' + PC(t.p[1]), tone: t.p[1] }; });
   kv('hv-k-dom', () => { const t = ptot(PX()); return t && { text: mil(t.b[0]) }; });
-  kv('hv-k-dom-c', () => { const t = ptot(PX()); return t && { text: 'iç hat yolcu · y/y ' + PC(t.p[0]), tone: t.p[0] }; });
-  K('hv-k-cg', CG, (v) => N(v / 1000, 0) + ' bin t', 'kargo (ton)');
-  K('hv-k-ac', AC, (v) => N(v / 1000, 0) + ' bin', 'ticari uçak');
+  kv('hv-k-dom-c', () => { const t = ptot(PX()); return t && { text: 'domestic · y/y ' + PC(t.p[0]), tone: t.p[0] }; });
+  K('hv-k-cg', CG, (v) => N(v / 1000, 0) + 'k t', 'cargo (tonnes)');
+  K('hv-k-ac', AC, (v) => N(v / 1000, 0) + 'k', 'commercial flights');
   kv('hv-k-ist', () => { const t = find(PX(), 'İstanbul (*)'); return t && { text: mil(t.b[2]) }; });
-  kv('hv-k-ist-c', () => { const t = find(PX(), 'İstanbul (*)'); return t && { text: 'İstanbul (IST) · y/y ' + PC(t.p[2]), tone: t.p[2] }; });
+  kv('hv-k-ist-c', () => { const t = find(PX(), 'İstanbul (*)'); return t && { text: 'IST airport · y/y ' + PC(t.p[2]), tone: t.p[2] }; });
   dash.draw('hv-asof', (el) => { el.textContent = DH() ? label() + ' · year to date' : ''; });
 
   // ---------- monthly series (differenced cumulative) ----------
@@ -6129,28 +6131,28 @@ window.FI = (function () {
     return out; };
   const X = (m) => new Date(2026, m - 1, 15);
   dash.draw('hv-pax', (el) => {
-    const s = monthly('YOLCU', 'TR'); if (s.length < 2) return empty(el, DH() ? 'Aylık seri birikiyor.' : NOD);
+    const s = monthly('YOLCU', 'TR'); if (s.length < 2) return empty(el, DH() ? 'Monthly series is still building.' : NOD);
     TT.chart(el, [{ name: '2025', color: '#8a8aff', width: 1.6, dash: true, values: s.map((r) => ({ x: X(r.m), y: r.a[2] / 1e6 })) }, { name: '2026', color: '#ffa028', width: 2.6, values: s.map((r) => ({ x: X(r.m), y: r.b[2] / 1e6 })) },
-      { name: '2026 dış hat', color: '#3cc8f0', width: 1.4, values: s.map((r) => ({ x: X(r.m), y: r.b[1] / 1e6 })) }, { name: '2026 iç hat', color: '#2ee66b', width: 1.4, values: s.map((r) => ({ x: X(r.m), y: r.b[0] / 1e6 })) }],
-      { height: 240, yFmt: (v) => N(v, 0) + ' mn', tipFmt: (v) => N(v, 2) + ' mn' });
+      { name: '2026 international', color: '#3cc8f0', width: 1.4, values: s.map((r) => ({ x: X(r.m), y: r.b[1] / 1e6 })) }, { name: '2026 domestic', color: '#2ee66b', width: 1.4, values: s.map((r) => ({ x: X(r.m), y: r.b[0] / 1e6 })) }],
+      { height: 240, yFmt: (v) => N(v, 0) + 'm', tipFmt: (v) => N(v, 2) + 'm' });
   });
   dash.draw('hv-yoy', (el) => {
     const mk = (sh, name, color, w, i) => { const s = monthly(sh, 'TR'); return { name, color, width: w, values: s.filter((r) => isN(pch(r.b[i], r.a[i]))).map((r) => ({ x: X(r.m), y: pch(r.b[i], r.a[i]) })) }; };
-    const ser = [mk('YOLCU', 'Yolcu · dış hat', '#3cc8f0', 2.2, 1), mk('YOLCU', 'Yolcu · iç hat', '#2ee66b', 1.6, 0), mk('KARGO', 'Kargo (ton)', '#ffa028', 2.2, 2), mk('TİCARİ UÇAK', 'Ticari uçak', '#e8e8e8', 1.2, 2)];
-    if (!ser[0].values.length) return empty(el, DH() ? 'Aylık seri birikiyor.' : NOD);
+    const ser = [mk('YOLCU', 'Passengers · international', '#3cc8f0', 2.2, 1), mk('YOLCU', 'Passengers · domestic', '#2ee66b', 1.6, 0), mk('KARGO', 'Cargo (tonnes)', '#ffa028', 2.2, 2), mk('TİCARİ UÇAK', 'Commercial flights', '#e8e8e8', 1.2, 2)];
+    if (!ser[0].values.length) return empty(el, DH() ? 'Monthly series is still building.' : NOD);
     TT.chart(el, ser, { height: 240, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 1) + '%', refs: [{ y: 0, label: '0' }] });
   });
   dash.draw('hv-ap-m', (tb) => { // monthly table for the main airports (passengers, y/y)
     tb.replaceChildren(); const d = DH(); if (!d || !d.series) { const td = tr(tb)(NOD, 'mu'); td.colSpan = 8; return; }
     const A = [['TR', 'Türkiye'], ['IST', 'İstanbul'], ['SAW', 'Sabiha Gökçen'], ['AYT', 'Antalya'], ['ESB', 'Ankara'], ['ADB', 'İzmir']];
-    const last = monthly('YOLCU', 'TR').slice(-3); if (!last.length) { const td = tr(tb)('Aylık seri birikiyor.', 'mu'); td.colSpan = 8; return; }
-    const hd = tb.parentNode.tHead.rows[0]; hd.replaceChildren(); const th = (t, r) => { const e = document.createElement('th'); e.textContent = t; if (r) e.className = 'r'; hd.appendChild(e); }; th('Havalimanı'); last.forEach((r) => { th(MN[r.m - 1] + ' yolcu', 1); th('y/y', 1); });
+    const last = monthly('YOLCU', 'TR').slice(-3); if (!last.length) { const td = tr(tb)('Monthly series is still building.', 'mu'); td.colSpan = 8; return; }
+    const hd = tb.parentNode.tHead.rows[0]; hd.replaceChildren(); const th = (t, r) => { const e = document.createElement('th'); e.textContent = t; if (r) e.className = 'r'; hd.appendChild(e); }; th('Airport'); last.forEach((r) => { th(MN[r.m - 1] + ' passengers', 1); th('y/y', 1); });
     A.forEach(([k, nm]) => { const s = monthly('YOLCU', k), c = tr(tb); c(nm, 'hi'); last.forEach((r) => { const x = s.find((z) => z.m === r.m); c(x ? mil(x.b[2]) : '—', 'r yl'); tone(c(x ? PC(pch(x.b[2], x.a[2])) : '—', 'r'), x ? pch(x.b[2], x.a[2]) : null); }); });
   });
 
   // ---------- airport league table ----------
   const SKIP = ['TOPLAM', 'GENEL', 'TRANSIT'];
-  const bytes = (v, big, sm) => !isN(v) ? '—' : v >= 1e6 ? N(v / 1e6, 2) + ' mn' : v >= 1e3 ? N(v / 1e3, big) + ' bin' : N(v, sm);
+  const bytes = (v, big, sm) => !isN(v) ? '—' : v >= 1e6 ? N(v / 1e6, 2) + 'm' : v >= 1e3 ? N(v / 1e3, big) + 'k' : N(v, sm);
   dash.draw('hv-tbl', (tb) => {
     tb.replaceChildren(); const px = PX(); if (!px.order.length) { const td = tr(tb)(NOD, 'mu'); td.colSpan = 10; return; }
     const cg = CG(), ac = AC(); const rows = px.order.filter((n) => !SKIP.some((s) => up(n).includes(s)) && px.map[n].b[2] > 0).sort((a, b) => px.map[b].b[2] - px.map[a].b[2]);
@@ -6162,10 +6164,10 @@ window.FI = (function () {
     if (tot) row('TÜRKİYE', tot, ptot(cg), ptot(ac), true);
     rows.forEach((nm) => row(nm, px.map[nm], cg.map[nm], ac.map[nm]));
   });
-  dash.draw('hv-src', (el) => { const d = DH(); el.textContent = d ? 'Kaynak: DHMİ havalimanı istatistikleri (dosya ' + d.id + '). ' + label() + '; yılbaşından bu yana kümülatif ve kesin değil. Aylık seriler, ardışık ayların kümülatif dosyalarının farkıdır (geçmiş ay revizeleri dahil değildir). Yük = bagaj + kargo + posta; kargo ayrı sütundur. İstanbul = IST; Atatürk kapalı.' : NOD; });
+  dash.draw('hv-src', (el) => { const d = DH(); el.textContent = d ? 'Source: DHMİ airport statistics (file ' + d.id + '). ' + label() + '; year-to-date cumulative and not final. Monthly series are differences between successive cumulative files (earlier-month revisions are not included). Freight = baggage + cargo + mail; cargo is a separate column. Istanbul = IST; Atatürk is closed.' : NOD; });
 
   // ---------- HAVA: adsb.lol live globe ----------
-  const AREAS = { TR: ['Türkiye', 39.0, 35.0, 6], IST: ['İstanbul', 41.1, 29.0, 9], AYT: ['Antalya', 36.9, 30.8, 9], ESB: ['Ankara', 40.1, 33.0, 9], ADB: ['İzmir', 38.3, 27.2, 9], EUR: ['Avrupa–Asya koridoru', 42.0, 32.0, 5] };
+  const AREAS = { TR: ['Türkiye', 39.0, 35.0, 6], IST: ['İstanbul', 41.1, 29.0, 9], AYT: ['Antalya', 36.9, 30.8, 9], ESB: ['Ankara', 40.1, 33.0, 9], ADB: ['İzmir', 38.3, 27.2, 9], EUR: ['Europe–Asia corridor', 42.0, 32.0, 5] };
   let area = 'TR';
   dash.draw('fl-map-btn', (el) => {
     if (el.childElementCount) return;
@@ -6174,7 +6176,7 @@ window.FI = (function () {
   dash.draw('fl-map', (el) => {
     if (el.offsetParent === null || el.dataset.area === area) return;
     el.dataset.area = area; const a = AREAS[area];
-    const f = document.createElement('iframe'); f.title = 'Canlı uçuş haritası · ' + a[0]; f.loading = 'lazy'; f.style.cssText = 'width:100%;height:600px;border:0;display:block;background:#0a0a0a';
+    const f = document.createElement('iframe'); f.title = 'Live flight map · ' + a[0]; f.loading = 'lazy'; f.style.cssText = 'width:100%;height:600px;border:0;display:block;background:#0a0a0a';
     f.src = 'https://globe.adsb.lol/?lat=' + a[1] + '&lon=' + a[2] + '&zoom=' + a[3] + '&hideSidebar&hideButtons';
     el.replaceChildren(f);
   });
@@ -6205,25 +6207,26 @@ window.FI = (function () {
   const pch = (a, b) => isN(a) && isN(b) && b ? (a / b - 1) * 100 : null;
 
   // ---------- 1. NAVL: freight & shipping equities ----------
-  const NAV = { BDRY: ['Kuru dökme navlun (Capesize/Panamax/Supramax vadeli)', '#ffa028'], BWET: ['Tanker navlunu (ham petrol/ürün vadeli)', '#ff4545'], ZIM: ['ZIM · konteyner hattı', '#3cc8f0'], MATX: ['Matson · konteyner (Pasifik)', '#8a8aff'], DAC: ['Danaos · konteyner kiralama', '#c86bff'], SBLK: ['Star Bulk · dökme yük', '#e8e8e8'], FRO: ['Frontline · tanker', '#ff6b9a'] };
+  const NAV = { BDRY: ['Dry bulk freight (Capesize/Panamax/Supramax futures)', '#ffa028'], BWET: ['Tanker freight (crude/product futures)', '#ff4545'], ZIM: ['ZIM · container line', '#3cc8f0'], MATX: ['Matson · container (Pacific)', '#8a8aff'], DAC: ['Danaos · container charter', '#c86bff'], SBLK: ['Star Bulk · dry bulk', '#e8e8e8'], FRO: ['Frontline · tanker', '#ff6b9a'] };
   const navHist = (s) => { const r = rows('nav_h').find((x) => x.symbol === s); return r && Array.isArray(r.data) ? r.data.filter((d) => isN(d.close)).map((d) => ({ date: d10(d.date), close: d.close })) : []; };
   dash.calc('nav_tbl', { inputs: ['nav_q', 'nav_h'], title: 'nav_tbl', fn: (q) => (q || []).filter((r) => NAV[r.symbol] && isN(r.current_price)).map((r) => {
     const h = navHist(r.symbol), px = r.current_price; const at = (days) => { if (!h.length) return null; const t = Date.parse(h[h.length - 1].date) - days * 864e5; const c = h.filter((x) => Date.parse(x.date) <= t); return c.length ? c[c.length - 1].close : null; };
     return { sym: r.symbol, name: NAV[r.symbol][0], color: NAV[r.symbol][1], px, hi: r.week_52_high, lo: r.week_52_low, m1: pch(px, at(30)), m3: pch(px, at(91)), y1: h.length ? pch(px, h[0].close) : null, hist: h };
   }) });
   const navOk = () => rows('nav_tbl').length > 0;
-  const NAVMSG = 'Navlun verisi henüz yok: data/nav_q.txt ve data/nav_h.txt bekleniyor (Borsa, us: BDRY, BWET, ZIM, MATX, DAC, SBLK, FRO).';
-  kv('nv-k-dry', () => { const r = rows('nav_tbl').find((x) => x.sym === 'BDRY'); return r && { text: N(r.px, 2) + ' $' }; });
-  kv('nv-k-dry-c', () => { const r = rows('nav_tbl').find((x) => x.sym === 'BDRY'); return r && { text: 'kuru dökme navlun · 1A ' + PC(r.m1), tone: r.m1 }; });
+  const NAVMSG = 'No freight data yet: waiting for data/nav_q.txt and data/nav_h.txt (Borsa, us: BDRY, BWET, ZIM, MATX, DAC, SBLK, FRO).';
+  const NEN = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] }), nN = (v, d) => isN(v) ? NEN.format(',.' + d + 'f')(v) : '—', nP = (v) => isN(v) ? sgn(v) + nN(Math.abs(v), 1) + '%' : '—';
+  kv('nv-k-dry', () => { const r = rows('nav_tbl').find((x) => x.sym === 'BDRY'); return r && { text: '$' + nN(r.px, 2) }; });
+  kv('nv-k-dry-c', () => { const r = rows('nav_tbl').find((x) => x.sym === 'BDRY'); return r && { text: 'dry bulk freight · 1M ' + nP(r.m1), tone: r.m1 }; });
   dash.draw('nv-tbl', (tb) => {
     tb.replaceChildren(); if (!navOk()) { const c = tr(tb); const td = c(NAVMSG, 'mu'); td.colSpan = 8; return; }
-    rows('nav_tbl').forEach((r) => { const c = tr(tb); const s = c(r.sym); s.style.color = r.color; s.style.fontWeight = 700; c(r.name, 'hi'); c(N(r.px, 2), 'r yl'); tone(c(PC(r.m1), 'r'), r.m1); tone(c(PC(r.m3), 'r'), r.m3); tone(c(PC(r.y1), 'r'), r.y1);
-      const pos = isN(r.hi) && isN(r.lo) && r.hi > r.lo ? (r.px - r.lo) / (r.hi - r.lo) * 100 : null; c(isN(pos) ? N(pos, 0) + '%' : '—', 'r mu'); c(N(r.lo, 2) + ' – ' + N(r.hi, 2), 'r mu'); });
+    rows('nav_tbl').forEach((r) => { const c = tr(tb); const s = c(r.sym); s.style.color = r.color; s.style.fontWeight = 700; c(r.name, 'hi'); c(nN(r.px, 2), 'r yl'); tone(c(nP(r.m1), 'r'), r.m1); tone(c(nP(r.m3), 'r'), r.m3); tone(c(nP(r.y1), 'r'), r.y1);
+      const pos = isN(r.hi) && isN(r.lo) && r.hi > r.lo ? (r.px - r.lo) / (r.hi - r.lo) * 100 : null; c(isN(pos) ? nN(pos, 0) + '%' : '—', 'r mu'); });
   });
   dash.draw('nv-chart', (el) => {
     if (!navOk()) return empty(el, NAVMSG);
     TT.chart(el, rows('nav_tbl').filter((r) => r.hist.length).map((r) => ({ name: r.sym, color: r.color, width: ['BDRY', 'BWET'].includes(r.sym) ? 2.6 : 1.2, dash: !['BDRY', 'BWET'].includes(r.sym), values: r.hist.map((d) => ({ x: D(d.date), y: d.close / r.hist[0].close * 100 })) })),
-      { height: 260, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1), refs: [{ y: 100, label: '100' }] });
+      { height: 260, log: true, yFmt: (v) => nN(v, 0), tipFmt: (v) => nN(v, 1), refs: [{ y: 100, label: '100' }] });
   });
 
   // ---------- 2. DTIC: TÜİK foreign trade, USD ----------
@@ -7929,7 +7932,7 @@ window.FI = (function () {
   ['cb_bs', 'usd_w', 'res_liq', 'liq_w', 'karayolu'].forEach((id) => dash.loader(id, { description: '', fn: opt(P.md()) }));
   dash.loader('bddk_liq', { description: '', fn: opt(P.tsv) });
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 1 : d) + 'f')(v) : '—';
   const sg = (v) => v > 0 ? '+' : v < 0 ? '−' : '';
   const SG = (v, d, u) => isN(v) ? sg(v) + N(Math.abs(v), d) + (u || '') : '—';
@@ -7962,7 +7965,7 @@ window.FI = (function () {
       svg.append('rect').attr('x', x(d.x)).attr('width', x.bandwidth()).attr('y', y(Math.max(a, b))).attr('height', Math.max(1, Math.abs(y(a) - y(b)))).attr('fill', c).append('title').text(tip(d)); });
       if (o.total) { const t = d3.sum(keys, ([k]) => d.v[k] || 0); svg.append('circle').attr('cx', x(d.x) + x.bandwidth() / 2).attr('cy', y(t)).attr('r', 2.6).attr('fill', '#fff').append('title').text(tip(d)); } });
   }
-  const mlab = (iso) => { const M = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']; return M[+iso.slice(5, 7) - 1] + ' ' + iso.slice(2, 4); };
+  const mlab = (iso) => { const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return M[+iso.slice(5, 7) - 1] + ' ' + iso.slice(2, 4); };
   const dlab = (iso) => iso.slice(8, 10) + '.' + iso.slice(5, 7);
 
   const LE = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
@@ -8064,9 +8067,9 @@ window.FI = (function () {
   dash.draw('lq-net', (el) => { const r = LQ(); if (!r.length) return empty(el, 'No liquidity data (data/liq_w.txt).');
     // one bar per observation: daily rows where the file has them, weekly (Friday) rows before that
     TT.bars(el, r.map((x) => ({ x: D(x.date), y: x.net })).filter((q) => q.x), { label: 'Net market liquidity, bn TRY, daily (weekly before the daily series starts) · up = deficit (CBRT funds), down = surplus', signColor: true, signInvert: true, height: 150, yFmt: (v) => NE(v, 0), tipFmt: (v) => (v >= 0 ? 'deficit ' : 'surplus ') + NE(Math.abs(v), 0) + ' bn TRY' }); });
-  dash.draw('lq-ops', (el) => { const r = LQ(); if (!r.length) return empty(el, 'Veri yok.');
+  dash.draw('lq-ops', (el) => { const r = LQ(); if (!r.length) return empty(el, 'No data.');
     TT.chart(el, [{ name: 'CBRT funding (repo + O/N window), bn TRY', color: '#ff6b6b', width: 2, values: r.map((x) => ({ x: D(x.date), y: x.fund })) }, { name: 'Absorbed (deposits + liquidity bills), bn TRY', color: '#2ee66b', width: 2, values: r.map((x) => ({ x: D(x.date), y: x.absorb })) }], { height: 190, yFmt: (v) => NE(v, 0), tipFmt: (v) => NE(v, 0) + ' bn TRY' }); });
-  dash.draw('lq-mm', (el) => { const r = MM(); if (!r.length) return empty(el, 'Veri yok.');
+  dash.draw('lq-mm', (el) => { const r = MM(); if (!r.length) return empty(el, 'No data.');
     const s = (k, n, c) => ({ name: n, color: c, width: 2, values: r.filter((x) => isN(x[k])).map((x) => ({ x: D(x.tarih), y: x[k] / 1e6 })) });
     TT.chart(el, [s('PPIBSM', 'Banks’ free reserves', '#3cc8f0'), s('PPIGBTL', 'Start-of-day total liquidity', '#ffd23c')], { height: 200, yFmt: (v) => NE(v, 1), tipFmt: (v) => NE(v, 2) + ' tn TRY' }); });
   dash.draw('lq-bddk', (tb) => { tb.replaceChildren(); const r = rows('bddk_liq');
@@ -8085,21 +8088,21 @@ window.FI = (function () {
   const KY = () => rows('ky');
   const lastWith = (k) => KY().filter((x) => isN(x[k])).pop();
   kv('ky-k-road', () => { const x = lastWith('road_y'); return x && { text: PC(x.road_y) }; });
-  kv('ky-k-road-c', () => { const x = lastWith('road_y'); return x && { text: 'karayolu yük taşıma fiyatları, yıllık (HÜFE H494) · ' + mlab(x.date) }; });
-  kv('ky-k-gap', () => { const x = lastWith('road_y'); return x && isN(x.sea_y) && { text: SG(x.road_y - x.sea_y, 1, ' puan'), tone: x.road_y - x.sea_y }; });
-  kv('ky-k-gap-c', () => { const x = lastWith('road_y'); return x && { text: 'karayolu − deniz yolu fiyat artışı · deniz ' + PC(x.sea_y) }; });
-  kv('ky-k-comm', () => { const x = lastWith('comm'); return x && { text: N(x.comm, 0) + ' adet' }; });
-  kv('ky-k-comm-c', () => { const x = lastWith('comm'); return x && { text: 'ticari araç üretimi (kamyon+kamyonet+otobüs) · ' + mlab(x.date) }; });
+  kv('ky-k-road-c', () => { const x = lastWith('road_y'); return x && { text: 'road freight PPI, y/y · ' + mlab(x.date) }; });
+  kv('ky-k-gap', () => { const x = lastWith('road_y'); return x && isN(x.sea_y) && { text: SG(x.road_y - x.sea_y, 1, ' pp'), tone: x.road_y - x.sea_y }; });
+  kv('ky-k-gap-c', () => { const x = lastWith('road_y'); return x && { text: 'road minus sea · sea ' + PC(x.sea_y) }; });
+  kv('ky-k-comm', () => { const x = lastWith('comm'); return x && { text: N(x.comm, 0) + ' units' }; });
+  kv('ky-k-comm-c', () => { const x = lastWith('comm'); return x && { text: 'trucks + vans + buses · ' + mlab(x.date) }; });
   kv('ky-k-12', () => { const x = lastWith('comm12_y'); return x && { text: PC(x.comm12_y), tone: x.comm12_y }; });
-  kv('ky-k-12-c', () => { const x = lastWith('comm12'); return x && { text: 'ticari araç üretimi 12A toplam yıllık · ' + N(x.comm12, 0) + ' adet' }; });
-  dash.draw('ky-ppi', (el) => { const r = KY().filter((x) => isN(x.road_y)); if (!r.length) return empty(el, 'Karayolu verisi yok (data/karayolu.txt).');
+  kv('ky-k-12-c', () => { const x = lastWith('comm12'); return x && { text: '12M total, y/y · ' + N(x.comm12, 0) + ' units' }; });
+  dash.draw('ky-ppi', (el) => { const r = KY().filter((x) => isN(x.road_y)); if (!r.length) return empty(el, 'No road data (data/karayolu.txt).');
     const s = (k, n, c, w) => ({ name: n, color: c, width: w, values: r.filter((x) => isN(x[k])).map((x) => ({ x: D(x.date), y: x[k] })) });
-    TT.chart(el, [s('road_y', 'Karayolu yük taşımacılığı', '#ffa028', 2.6), s('sea_y', 'Deniz ve kıyı taşımacılığı', '#3cc8f0', 1.8), s('store_y', 'Depolama ve destek hizmetleri', '#c86bff', 1.6)], { height: 230, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => PC(v), refs: [{ y: 0, label: '0' }] }); });
-  const VK = [['truck', 'Kamyon', '#ff6b6b'], ['van', 'Kamyonet', '#ffa028'], ['bus', 'Otobüs', '#c86bff'], ['car', 'Binek', '#3cc8f0']];
-  dash.draw('ky-prod', (el) => { const r = KY().filter((x) => isN(x.car)).slice(-24); if (!r.length) return empty(el, 'Veri yok.');
-    stack(el, r.map((x) => ({ x: x.date, v: Object.fromEntries(VK.map(([k]) => [k, (x[k] || 0) / 1000])) })), VK, { height: 230, xFmt: mlab, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' bin', total: true }); });
-  dash.draw('ky-comm12', (el) => { const r = KY().filter((x) => isN(x.comm12)); if (!r.length) return empty(el, 'Veri yok.');
-    TT.chart(el, [{ name: 'Ticari araç üretimi, 12A toplam (bin)', color: '#ffa028', width: 2.4, values: r.map((x) => ({ x: D(x.date), y: x.comm12 / 1000 })) }, { name: 'Tüm araçlar, 12A toplam (bin)', color: '#e8e8e8', width: 1.4, dash: true, values: r.map((x) => ({ x: D(x.date), y: x.all12 / 1000 })) }], { height: 200, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' bin adet' }); });
+    TT.chart(el, [s('road_y', 'Road freight', '#ffa028', 2.6), s('sea_y', 'Sea and coastal transport', '#3cc8f0', 1.8), s('store_y', 'Warehousing and support services', '#c86bff', 1.6)], { height: 230, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => PC(v), refs: [{ y: 0, label: '0' }] }); });
+  const VK = [['truck', 'Trucks', '#ff6b6b'], ['van', 'Vans', '#ffa028'], ['bus', 'Buses', '#c86bff'], ['car', 'Cars', '#3cc8f0']];
+  dash.draw('ky-prod', (el) => { const r = KY().filter((x) => isN(x.car)).slice(-24); if (!r.length) return empty(el, 'No data.');
+    stack(el, r.map((x) => ({ x: x.date, v: Object.fromEntries(VK.map(([k]) => [k, (x[k] || 0) / 1000])) })), VK, { height: 230, xFmt: mlab, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + 'k', total: true }); });
+  dash.draw('ky-comm12', (el) => { const r = KY().filter((x) => isN(x.comm12)); if (!r.length) return empty(el, 'No data.');
+    TT.chart(el, [{ name: 'Commercial vehicles, 12M total (k)', color: '#ffa028', width: 2.4, values: r.map((x) => ({ x: D(x.date), y: x.comm12 / 1000 })) }, { name: 'All vehicles, 12M total (k)', color: '#e8e8e8', width: 1.4, dash: true, values: r.map((x) => ({ x: D(x.date), y: x.all12 / 1000 })) }], { height: 200, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + 'k units' }); });
 })();
 </script>
 <script>// FX › FRD: market forwards from VİOP USD/TRY futures (data/fx_fwd.txt, fx_path.txt, fx_fwd_hist.txt; written by scripts/fxfwd.py on GitHub Actions).
@@ -12002,7 +12005,7 @@ window.Q = (function () {
 // shorter column's last chart (TT.chart / TT.bars / TT.xy) gets the difference as extra height, or a table marked
 // data-fillrows gets extra rows, so no panel ends in an empty block. Runs after every draw pass (tt-run).
 (function () {
-  const ROOTS = ['#mm', '#fixed', '#fx', '#deriv', '#cmdty', '#eco', '#equity', '#funds', '#credit'];
+  const ROOTS = ['#mm', '#fixed', '#fx', '#deriv', '#cmdty', '#eco', '#equity', '#funds', '#credit', '#ship'];
   const LEAF = 'tr, p, .tt-chart, [data-draw="ois-path"], .kv > div, .kv-grid > div, .seg, summary, h2, .tt-empty, .news, .nt';
   const vis = (e) => !e.closest('[hidden]');
   // layout positions (offsetTop chain), not getBoundingClientRect: panels may be mid entry-animation (transform)
@@ -12066,7 +12069,7 @@ window.Q = (function () {
     'funds/FSRT': ['funds', 'FUND'], 'funds/FCAT': ['funds', 'FUND'], 'funds/FDES': ['funds', 'FUND'], 'funds/BETF': ['fixed', 'WB'],
     'credit/NPL': ['credit', 'TRCR'], 'private/KIRA': ['eco', 'BOP'], 'private/TRPM': ['eco', 'BOP'], 'private/ALTS': ['funds', 'ETF'], 'private/RLAS': ['funds', 'ETF'], 'private/PCRD': ['credit', 'CRPR'],
     'mm/TLC': ['mm', 'BTMM'], 'mm/REAL': ['mm', 'BTMM'], 'mm/CP': ['mm', 'LIQ'],
-    'ship/TRPT': ['ship', 'SEA'], 'ship/CHKP': ['ship', 'SEA'], 'ship/HVLM': ['ship', 'AIR'], 'ship/KARA': ['ship', 'AIR'], 'ship/AIS': ['ship', 'LIVE', 'SEA'], 'ship/HAVA': ['ship', 'LIVE', 'AIR'], 'ship/DTIC': ['eco', 'BOP'], 'deriv/BSM': ['deriv', 'OVME'], 'fixed/NIM': ['fixed', 'AUCR'], 'deriv/ICVS': ['deriv', 'SWPM'], 'deriv/OVCV': ['deriv', 'OVME'], 'deriv/OVDV': ['deriv', 'VOL'], 'heat/HMAP': ['equity', 'HMAP'], 'heat/TEMEL': ['equity', 'HMAP', 'TT'], 'heat/BIST': ['equity', 'HMAP', 'BIST'], 'heat/BISTX': ['equity', 'HMAP', 'BISTX'], 'heat/NDX': ['equity', 'HMAP', 'NDX'], 'heat/USX': ['equity', 'HMAP', 'USX']
+    'ship/NAVL': ['ship', 'AIR'], 'ship/TRPT': ['ship', 'SEA'], 'ship/CHKP': ['ship', 'SEA'], 'ship/HVLM': ['ship', 'AIR'], 'ship/KARA': ['ship', 'AIR'], 'ship/AIS': ['ship', 'LIVE', 'SEA'], 'ship/HAVA': ['ship', 'LIVE', 'AIR'], 'ship/DTIC': ['eco', 'BOP'], 'deriv/BSM': ['deriv', 'OVME'], 'fixed/NIM': ['fixed', 'AUCR'], 'deriv/ICVS': ['deriv', 'SWPM'], 'deriv/OVCV': ['deriv', 'OVME'], 'deriv/OVDV': ['deriv', 'VOL'], 'heat/HMAP': ['equity', 'HMAP'], 'heat/TEMEL': ['equity', 'HMAP', 'TT'], 'heat/BIST': ['equity', 'HMAP', 'BIST'], 'heat/BISTX': ['equity', 'HMAP', 'BISTX'], 'heat/NDX': ['equity', 'HMAP', 'NDX'], 'heat/USX': ['equity', 'HMAP', 'USX']
   };
   // Logistics › LIVE: vessels or flights
   function setLive(u) {

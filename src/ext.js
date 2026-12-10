@@ -23,25 +23,26 @@
   const pch = (a, b) => isN(a) && isN(b) && b ? (a / b - 1) * 100 : null;
 
   // ---------- 1. NAVL: freight & shipping equities ----------
-  const NAV = { BDRY: ['Kuru dökme navlun (Capesize/Panamax/Supramax vadeli)', '#ffa028'], BWET: ['Tanker navlunu (ham petrol/ürün vadeli)', '#ff4545'], ZIM: ['ZIM · konteyner hattı', '#3cc8f0'], MATX: ['Matson · konteyner (Pasifik)', '#8a8aff'], DAC: ['Danaos · konteyner kiralama', '#c86bff'], SBLK: ['Star Bulk · dökme yük', '#e8e8e8'], FRO: ['Frontline · tanker', '#ff6b9a'] };
+  const NAV = { BDRY: ['Dry bulk freight (Capesize/Panamax/Supramax futures)', '#ffa028'], BWET: ['Tanker freight (crude/product futures)', '#ff4545'], ZIM: ['ZIM · container line', '#3cc8f0'], MATX: ['Matson · container (Pacific)', '#8a8aff'], DAC: ['Danaos · container charter', '#c86bff'], SBLK: ['Star Bulk · dry bulk', '#e8e8e8'], FRO: ['Frontline · tanker', '#ff6b9a'] };
   const navHist = (s) => { const r = rows('nav_h').find((x) => x.symbol === s); return r && Array.isArray(r.data) ? r.data.filter((d) => isN(d.close)).map((d) => ({ date: d10(d.date), close: d.close })) : []; };
   dash.calc('nav_tbl', { inputs: ['nav_q', 'nav_h'], title: 'nav_tbl', fn: (q) => (q || []).filter((r) => NAV[r.symbol] && isN(r.current_price)).map((r) => {
     const h = navHist(r.symbol), px = r.current_price; const at = (days) => { if (!h.length) return null; const t = Date.parse(h[h.length - 1].date) - days * 864e5; const c = h.filter((x) => Date.parse(x.date) <= t); return c.length ? c[c.length - 1].close : null; };
     return { sym: r.symbol, name: NAV[r.symbol][0], color: NAV[r.symbol][1], px, hi: r.week_52_high, lo: r.week_52_low, m1: pch(px, at(30)), m3: pch(px, at(91)), y1: h.length ? pch(px, h[0].close) : null, hist: h };
   }) });
   const navOk = () => rows('nav_tbl').length > 0;
-  const NAVMSG = 'Navlun verisi henüz yok: data/nav_q.txt ve data/nav_h.txt bekleniyor (Borsa, us: BDRY, BWET, ZIM, MATX, DAC, SBLK, FRO).';
-  kv('nv-k-dry', () => { const r = rows('nav_tbl').find((x) => x.sym === 'BDRY'); return r && { text: N(r.px, 2) + ' $' }; });
-  kv('nv-k-dry-c', () => { const r = rows('nav_tbl').find((x) => x.sym === 'BDRY'); return r && { text: 'kuru dökme navlun · 1A ' + PC(r.m1), tone: r.m1 }; });
+  const NAVMSG = 'No freight data yet: waiting for data/nav_q.txt and data/nav_h.txt (Borsa, us: BDRY, BWET, ZIM, MATX, DAC, SBLK, FRO).';
+  const NEN = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] }), nN = (v, d) => isN(v) ? NEN.format(',.' + d + 'f')(v) : '—', nP = (v) => isN(v) ? sgn(v) + nN(Math.abs(v), 1) + '%' : '—';
+  kv('nv-k-dry', () => { const r = rows('nav_tbl').find((x) => x.sym === 'BDRY'); return r && { text: '$' + nN(r.px, 2) }; });
+  kv('nv-k-dry-c', () => { const r = rows('nav_tbl').find((x) => x.sym === 'BDRY'); return r && { text: 'dry bulk freight · 1M ' + nP(r.m1), tone: r.m1 }; });
   dash.draw('nv-tbl', (tb) => {
     tb.replaceChildren(); if (!navOk()) { const c = tr(tb); const td = c(NAVMSG, 'mu'); td.colSpan = 8; return; }
-    rows('nav_tbl').forEach((r) => { const c = tr(tb); const s = c(r.sym); s.style.color = r.color; s.style.fontWeight = 700; c(r.name, 'hi'); c(N(r.px, 2), 'r yl'); tone(c(PC(r.m1), 'r'), r.m1); tone(c(PC(r.m3), 'r'), r.m3); tone(c(PC(r.y1), 'r'), r.y1);
-      const pos = isN(r.hi) && isN(r.lo) && r.hi > r.lo ? (r.px - r.lo) / (r.hi - r.lo) * 100 : null; c(isN(pos) ? N(pos, 0) + '%' : '—', 'r mu'); c(N(r.lo, 2) + ' – ' + N(r.hi, 2), 'r mu'); });
+    rows('nav_tbl').forEach((r) => { const c = tr(tb); const s = c(r.sym); s.style.color = r.color; s.style.fontWeight = 700; c(r.name, 'hi'); c(nN(r.px, 2), 'r yl'); tone(c(nP(r.m1), 'r'), r.m1); tone(c(nP(r.m3), 'r'), r.m3); tone(c(nP(r.y1), 'r'), r.y1);
+      const pos = isN(r.hi) && isN(r.lo) && r.hi > r.lo ? (r.px - r.lo) / (r.hi - r.lo) * 100 : null; c(isN(pos) ? nN(pos, 0) + '%' : '—', 'r mu'); });
   });
   dash.draw('nv-chart', (el) => {
     if (!navOk()) return empty(el, NAVMSG);
     TT.chart(el, rows('nav_tbl').filter((r) => r.hist.length).map((r) => ({ name: r.sym, color: r.color, width: ['BDRY', 'BWET'].includes(r.sym) ? 2.6 : 1.2, dash: !['BDRY', 'BWET'].includes(r.sym), values: r.hist.map((d) => ({ x: D(d.date), y: d.close / r.hist[0].close * 100 })) })),
-      { height: 260, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1), refs: [{ y: 100, label: '100' }] });
+      { height: 260, log: true, yFmt: (v) => nN(v, 0), tipFmt: (v) => nN(v, 1), refs: [{ y: 100, label: '100' }] });
   });
 
   // ---------- 2. DTIC: TÜİK foreign trade, USD ----------

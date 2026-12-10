@@ -8,7 +8,7 @@
   ['cb_bs', 'usd_w', 'res_liq', 'liq_w', 'karayolu'].forEach((id) => dash.loader(id, { description: '', fn: opt(P.md()) }));
   dash.loader('bddk_liq', { description: '', fn: opt(P.tsv) });
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 1 : d) + 'f')(v) : '—';
   const sg = (v) => v > 0 ? '+' : v < 0 ? '−' : '';
   const SG = (v, d, u) => isN(v) ? sg(v) + N(Math.abs(v), d) + (u || '') : '—';
@@ -41,7 +41,7 @@
       svg.append('rect').attr('x', x(d.x)).attr('width', x.bandwidth()).attr('y', y(Math.max(a, b))).attr('height', Math.max(1, Math.abs(y(a) - y(b)))).attr('fill', c).append('title').text(tip(d)); });
       if (o.total) { const t = d3.sum(keys, ([k]) => d.v[k] || 0); svg.append('circle').attr('cx', x(d.x) + x.bandwidth() / 2).attr('cy', y(t)).attr('r', 2.6).attr('fill', '#fff').append('title').text(tip(d)); } });
   }
-  const mlab = (iso) => { const M = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']; return M[+iso.slice(5, 7) - 1] + ' ' + iso.slice(2, 4); };
+  const mlab = (iso) => { const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; return M[+iso.slice(5, 7) - 1] + ' ' + iso.slice(2, 4); };
   const dlab = (iso) => iso.slice(8, 10) + '.' + iso.slice(5, 7);
 
   const LE = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
@@ -143,9 +143,9 @@
   dash.draw('lq-net', (el) => { const r = LQ(); if (!r.length) return empty(el, 'No liquidity data (data/liq_w.txt).');
     // one bar per observation: daily rows where the file has them, weekly (Friday) rows before that
     TT.bars(el, r.map((x) => ({ x: D(x.date), y: x.net })).filter((q) => q.x), { label: 'Net market liquidity, bn TRY, daily (weekly before the daily series starts) · up = deficit (CBRT funds), down = surplus', signColor: true, signInvert: true, height: 150, yFmt: (v) => NE(v, 0), tipFmt: (v) => (v >= 0 ? 'deficit ' : 'surplus ') + NE(Math.abs(v), 0) + ' bn TRY' }); });
-  dash.draw('lq-ops', (el) => { const r = LQ(); if (!r.length) return empty(el, 'Veri yok.');
+  dash.draw('lq-ops', (el) => { const r = LQ(); if (!r.length) return empty(el, 'No data.');
     TT.chart(el, [{ name: 'CBRT funding (repo + O/N window), bn TRY', color: '#ff6b6b', width: 2, values: r.map((x) => ({ x: D(x.date), y: x.fund })) }, { name: 'Absorbed (deposits + liquidity bills), bn TRY', color: '#2ee66b', width: 2, values: r.map((x) => ({ x: D(x.date), y: x.absorb })) }], { height: 190, yFmt: (v) => NE(v, 0), tipFmt: (v) => NE(v, 0) + ' bn TRY' }); });
-  dash.draw('lq-mm', (el) => { const r = MM(); if (!r.length) return empty(el, 'Veri yok.');
+  dash.draw('lq-mm', (el) => { const r = MM(); if (!r.length) return empty(el, 'No data.');
     const s = (k, n, c) => ({ name: n, color: c, width: 2, values: r.filter((x) => isN(x[k])).map((x) => ({ x: D(x.tarih), y: x[k] / 1e6 })) });
     TT.chart(el, [s('PPIBSM', 'Banks’ free reserves', '#3cc8f0'), s('PPIGBTL', 'Start-of-day total liquidity', '#ffd23c')], { height: 200, yFmt: (v) => NE(v, 1), tipFmt: (v) => NE(v, 2) + ' tn TRY' }); });
   dash.draw('lq-bddk', (tb) => { tb.replaceChildren(); const r = rows('bddk_liq');
@@ -164,19 +164,19 @@
   const KY = () => rows('ky');
   const lastWith = (k) => KY().filter((x) => isN(x[k])).pop();
   kv('ky-k-road', () => { const x = lastWith('road_y'); return x && { text: PC(x.road_y) }; });
-  kv('ky-k-road-c', () => { const x = lastWith('road_y'); return x && { text: 'karayolu yük taşıma fiyatları, yıllık (HÜFE H494) · ' + mlab(x.date) }; });
-  kv('ky-k-gap', () => { const x = lastWith('road_y'); return x && isN(x.sea_y) && { text: SG(x.road_y - x.sea_y, 1, ' puan'), tone: x.road_y - x.sea_y }; });
-  kv('ky-k-gap-c', () => { const x = lastWith('road_y'); return x && { text: 'karayolu − deniz yolu fiyat artışı · deniz ' + PC(x.sea_y) }; });
-  kv('ky-k-comm', () => { const x = lastWith('comm'); return x && { text: N(x.comm, 0) + ' adet' }; });
-  kv('ky-k-comm-c', () => { const x = lastWith('comm'); return x && { text: 'ticari araç üretimi (kamyon+kamyonet+otobüs) · ' + mlab(x.date) }; });
+  kv('ky-k-road-c', () => { const x = lastWith('road_y'); return x && { text: 'road freight PPI, y/y · ' + mlab(x.date) }; });
+  kv('ky-k-gap', () => { const x = lastWith('road_y'); return x && isN(x.sea_y) && { text: SG(x.road_y - x.sea_y, 1, ' pp'), tone: x.road_y - x.sea_y }; });
+  kv('ky-k-gap-c', () => { const x = lastWith('road_y'); return x && { text: 'road minus sea · sea ' + PC(x.sea_y) }; });
+  kv('ky-k-comm', () => { const x = lastWith('comm'); return x && { text: N(x.comm, 0) + ' units' }; });
+  kv('ky-k-comm-c', () => { const x = lastWith('comm'); return x && { text: 'trucks + vans + buses · ' + mlab(x.date) }; });
   kv('ky-k-12', () => { const x = lastWith('comm12_y'); return x && { text: PC(x.comm12_y), tone: x.comm12_y }; });
-  kv('ky-k-12-c', () => { const x = lastWith('comm12'); return x && { text: 'ticari araç üretimi 12A toplam yıllık · ' + N(x.comm12, 0) + ' adet' }; });
-  dash.draw('ky-ppi', (el) => { const r = KY().filter((x) => isN(x.road_y)); if (!r.length) return empty(el, 'Karayolu verisi yok (data/karayolu.txt).');
+  kv('ky-k-12-c', () => { const x = lastWith('comm12'); return x && { text: '12M total, y/y · ' + N(x.comm12, 0) + ' units' }; });
+  dash.draw('ky-ppi', (el) => { const r = KY().filter((x) => isN(x.road_y)); if (!r.length) return empty(el, 'No road data (data/karayolu.txt).');
     const s = (k, n, c, w) => ({ name: n, color: c, width: w, values: r.filter((x) => isN(x[k])).map((x) => ({ x: D(x.date), y: x[k] })) });
-    TT.chart(el, [s('road_y', 'Karayolu yük taşımacılığı', '#ffa028', 2.6), s('sea_y', 'Deniz ve kıyı taşımacılığı', '#3cc8f0', 1.8), s('store_y', 'Depolama ve destek hizmetleri', '#c86bff', 1.6)], { height: 230, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => PC(v), refs: [{ y: 0, label: '0' }] }); });
-  const VK = [['truck', 'Kamyon', '#ff6b6b'], ['van', 'Kamyonet', '#ffa028'], ['bus', 'Otobüs', '#c86bff'], ['car', 'Binek', '#3cc8f0']];
-  dash.draw('ky-prod', (el) => { const r = KY().filter((x) => isN(x.car)).slice(-24); if (!r.length) return empty(el, 'Veri yok.');
-    stack(el, r.map((x) => ({ x: x.date, v: Object.fromEntries(VK.map(([k]) => [k, (x[k] || 0) / 1000])) })), VK, { height: 230, xFmt: mlab, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' bin', total: true }); });
-  dash.draw('ky-comm12', (el) => { const r = KY().filter((x) => isN(x.comm12)); if (!r.length) return empty(el, 'Veri yok.');
-    TT.chart(el, [{ name: 'Ticari araç üretimi, 12A toplam (bin)', color: '#ffa028', width: 2.4, values: r.map((x) => ({ x: D(x.date), y: x.comm12 / 1000 })) }, { name: 'Tüm araçlar, 12A toplam (bin)', color: '#e8e8e8', width: 1.4, dash: true, values: r.map((x) => ({ x: D(x.date), y: x.all12 / 1000 })) }], { height: 200, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' bin adet' }); });
+    TT.chart(el, [s('road_y', 'Road freight', '#ffa028', 2.6), s('sea_y', 'Sea and coastal transport', '#3cc8f0', 1.8), s('store_y', 'Warehousing and support services', '#c86bff', 1.6)], { height: 230, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => PC(v), refs: [{ y: 0, label: '0' }] }); });
+  const VK = [['truck', 'Trucks', '#ff6b6b'], ['van', 'Vans', '#ffa028'], ['bus', 'Buses', '#c86bff'], ['car', 'Cars', '#3cc8f0']];
+  dash.draw('ky-prod', (el) => { const r = KY().filter((x) => isN(x.car)).slice(-24); if (!r.length) return empty(el, 'No data.');
+    stack(el, r.map((x) => ({ x: x.date, v: Object.fromEntries(VK.map(([k]) => [k, (x[k] || 0) / 1000])) })), VK, { height: 230, xFmt: mlab, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + 'k', total: true }); });
+  dash.draw('ky-comm12', (el) => { const r = KY().filter((x) => isN(x.comm12)); if (!r.length) return empty(el, 'No data.');
+    TT.chart(el, [{ name: 'Commercial vehicles, 12M total (k)', color: '#ffa028', width: 2.4, values: r.map((x) => ({ x: D(x.date), y: x.comm12 / 1000 })) }, { name: 'All vehicles, 12M total (k)', color: '#e8e8e8', width: 1.4, dash: true, values: r.map((x) => ({ x: D(x.date), y: x.all12 / 1000 })) }], { height: 200, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + 'k units' }); });
 })();
