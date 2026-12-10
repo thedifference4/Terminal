@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-10 13:05 Istanbul
+updated: 2026-12-10 13:17 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-10	BAHKM	Geri alım	Şirket Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1709770
+2026-12-10	REEDR	Yönetim	Esas Sözleşme Tadil Maddesi SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1709769
 2026-12-10	ZOREN	Finansman	TRSZORNA2613 ISIN Kodlu Tahvilin 4. Kupon Dönemine İlişkin Faiz Ödemesi ve Anapara Ödemesi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709768
 2026-12-10	HDFFL	Finansman	TRFHDAK32726 ISIN kodlu finansman bonosunun 2. Kupon Ödemesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709762
 2026-12-10	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1709749
@@ -49,7 +51,6 @@ date	code	type	summary	source	url
 2026-12-09	BORSK	Geri alım	09.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709561
 2026-12-09	TURSG	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709560
 2026-12-09	DAGI	Geri alım	09 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709559
-2026-12-09	KZGYO	Geri alım	09.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709558
 2026-12-09	EKDMR	Yönetim	2027 yılına ilişkin olarak Bağımsız Denetim Kuruluşunun seçilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709557
 2026-12-09	NETGL	Temettü	2026 Olağanüstü Genel Kurul Çağrı İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1709554
 2026-12-09	PLTUR	Özel durum	Pay Sahipleri Tarafından Pay Devir Sözleşmesi İptali hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709548
@@ -159,7 +160,6 @@ date	code	type	summary	source	url
 2026-12-07	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708050
 2026-12-07	GLYHO	Sermaye	Bağlı Ortaklıkların sermaye artırımlarına iştirak edilmesi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708049
 2026-12-07	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1708042
-2026-12-07	HALKB	Yönetim	Teşkilat Şeması Değişikliği ve Genel Müdür Yardımcısı Atamaları	KAP	https://www.kap.org.tr/tr/Bildirim/1708033
 2026-12-07	AGESA	Özel durum	01.01.2026 - 30.11.2026 Dönemine Ait Prim Üretimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708025
 2026-12-07	ANHYT	Özel durum	01.01.2026-30.11.2026 dönemine ait prim üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708021
 2026-12-07	KRDMA	Özel durum	Cezayir'e ray tedariki için imzalanan iki sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1708017
