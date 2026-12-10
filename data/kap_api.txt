@@ -1,10 +1,12 @@
 ## metadata
 source: KAP www.kap.org.tr (disclosure/members/byCriteria, BIST şirketleri)
 window: son 7 gün
-updated: 2026-12-10 14:05 Istanbul
+updated: 2026-12-10 14:21 Istanbul
 ## data
 ```tsv
 time	code	company	subject	summary	class	category	period	late	corrective	attach	index
+2026-12-10 14:15	MINTF	MİNT FİNANSMAN A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	TRFMINT32711 ISIN Kodlu Kıymetin 1. Kupon Ödemesi	Özel durum	STT	-				1709826
+2026-12-10 14:08	SMRTG	SMART GÜNEŞ ENERJİSİ TEKNOLOJİLERİ ARAŞTIRMA GELİŞTİRME ÜRETİM SANAYİ VE TİCARET A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	TRFSMARA2614 ISIN Kodlu Finansman Bonosu Anapara ve Kupon Ödemesi (İtfa)	Özel durum	STT	-				1709818
 2026-12-10 14:03	KATVK	KATILIM VARLIK KİRALAMA A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faizsiz)	TRDKTLMA2619 Yurtiçi Kira Sertifikası İhracının 4. Kupon ve Anapara Ödemesi Hk.	Özel durum	STT	-				1709816
 2026-12-10 14:00	ASELS	ASELSAN ELEKTRONİK SANAYİ VE TİCARET A.Ş.	Kurumsal Yönetim İlkelerine Uyum Derecelendirmesi	Kurumsal Yönetim İlkelerine Uyum Derecelendirmesi	Özel durum	ODA	-			2	1709813
 2026-12-10 13:55	TRKNT	TURKNET İLETİŞİM HİZMETLERİ A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	TRFTURK62718 ISIN Kodlu Finansman Bonosunun 2.Taksitli İtfa ve Kupon Ödemesi	Özel durum	STT	-				1709806
@@ -984,9 +986,4 @@ time	code	company	subject	summary	class	category	period	late	corrective	attach	i
 2026-12-03 18:06	ZGYO	Z GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.	Kar Dağıtım Politikası	Kar Dağıtım Politikası Hakkında	Özel durum	ODA	-			1	1706256
 2026-12-03 18:04		KAMUYU AYDINLATMA PLATFORMU	Pay Alım Satım Bildirimi	Pay Alım Satım Bildirimi	Borsa/kurum	ODA	-			1	1706254
 2026-12-03 18:01		KAMUYU AYDINLATMA PLATFORMU	Pay Alım Satım Bildirimi	Pay Alım Satım Bildirimi	Borsa/kurum	ODA	-			1	1706243
-2026-12-03 18:00	ZRGYO	ZİRAAT GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.	Değerleme Raporu	İstanbul Göktürk Projesi Yıl Sonu Değerleme Raporu	Diğer	ODA	-			1	1706242
-2026-12-03 17:59		MERKEZİ KAYIT KURULUŞU A.Ş.	SPK İşlem Yasağı Nedeniyle Pay Duyurusu	SPK İşlem Yasağı Nedeniyle Pay Duyurusu	Borsa/kurum	STT	-				1706241
-2026-12-03 17:57		MERKEZİ KAYIT KURULUŞU A.Ş.	Borçlanma Araçları, Yatırım Fonları ve Varant İtfa/Kupon/Getiri/ Nakdi Uzlaşı Ödeme İşlemleri	Borçlanma Araçları, Yatırım Fonları ve Varant İtfa/Kupon/Getiri/Nakdi Uzlaşı Ödeme İşlemleri	Borsa/kurum	STT	-				1706237
-2026-12-03 17:56	ISMEN,IYM	İŞ YATIRIM MENKUL DEĞERLER A.Ş.	İhraç Tavanına İlişkin Bildirim	Sermaye Piyasası Kurulu Başvurusu-Borçlanma Aracı	Özel durum	STT	-				1706235
-2026-12-03 17:54	ISMEN,IYM	İŞ YATIRIM MENKUL DEĞERLER A.Ş.	Piyasa Yapıcılığı Kapsamında Gerçekleştirilen İşlemler Bildirimi	Borsa Yatırım Fonu Piyasa Yapıcılığı İşlemleri	Diğer	ODA	-			1	1706231
 ```

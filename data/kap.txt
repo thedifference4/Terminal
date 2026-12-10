@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-10 14:05 Istanbul
+updated: 2026-12-10 14:21 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-10	MINTF	Finansman	TRFMINT32711 ISIN Kodlu Kıymetin 1. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709826
+2026-12-10	SMRTG	Finansman	TRFSMARA2614 ISIN Kodlu Finansman Bonosu Anapara ve Kupon Ödemesi (İtfa)	KAP	https://www.kap.org.tr/tr/Bildirim/1709818
 2026-12-10	KATVK	Finansman	TRDKTLMA2619 Yurtiçi Kira Sertifikası İhracının 4. Kupon ve Anapara Ödemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709816
 2026-12-10	TRKNT	Finansman	TRFTURK62718 ISIN Kodlu Finansman Bonosunun 2.Taksitli İtfa ve Kupon Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709806
 2026-12-10	BLS	Finansman	TRFBLLYA2646 ISIN Kodlu Finansman Bonosu Anapara ve Kupon Ödemesi/İtfası Gerçekleştirilememesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709802
@@ -61,13 +63,11 @@ date	code	type	summary	source	url
 2026-12-09	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 09.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709535
 2026-12-09	JANTS	Sermaye	Kayıtı Sermaye Tavanı Artışı ve Süre Uzatımı	KAP	https://www.kap.org.tr/tr/Bildirim/1709529
 2026-12-09	JANTS	Özel durum	Esas Sözleşme Madde 6 Kayıtlı Sermaye Tadili	KAP	https://www.kap.org.tr/tr/Bildirim/1709528
-2026-12-09	TTKOM	Finansman	26 Ekim 2026 Tarihli Kulüp Kredisi Anlaşması / İki Yeni Banka Eklenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709524
 2026-12-09	SISE	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1709513
 2026-12-09	AGHOL	Yönetim	Genel Kurul Toplantısında alınan bazı kararlara ilişkin dava açılması	KAP	https://www.kap.org.tr/tr/Bildirim/1709506
 2026-12-09	MAVI	Yatırım	1 Şubat 2026 - 31 Ekim 2026 Finansal Sonuçlar Yatırımcı Sunumu	KAP	https://www.kap.org.tr/tr/Bildirim/1709505
 2026-12-09	BRMEN	Özel durum	BRMEN TTK 376 BİLANÇO	KAP	https://www.kap.org.tr/tr/Bildirim/1709504
 2026-12-09	MAVI	Finansal	1 Şubat - 31 Ekim 2026 Ara Dönem Faaliyet Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709503
-2026-12-09	GARAN	Finansman	Sendikasyon kredisi hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709502
 2026-12-09	MAVI	Özel durum	2026 Finansal Yılı Yönetim Beklentileri Revizyonu	KAP	https://www.kap.org.tr/tr/Bildirim/1709501
 2026-12-09	CITAS	Özel durum	Sakarya Serdivan Şubesi Açılışı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709498
 2026-12-09	MTRKS	Özel durum	Revize Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709480
