@@ -8,7 +8,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['scripts/wgb.py', 'scripts/finews.py', '.github/workflows/wgb.yml']
+    paths: ['scripts/wgb.py', 'scripts/finews.py', 'scripts/cds.py', '.github/workflows/wgb.yml']
 permissions:
   contents: write
 concurrency:
@@ -23,9 +23,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install --quiet requests
+      - run: pip install --quiet requests curl_cffi lxml
       - name: World government bonds
         run: python3 scripts/wgb.py || echo "wgb.py failed"
+      - name: Sovereign CDS
+        run: |
+          H=$(date -u +%H)
+          if [ "${{ github.event_name }}" != "schedule" ] || [ "$H" = "15" ]; then python3 scripts/cds.py --deep || echo "cds.py failed"; else python3 scripts/cds.py || echo "cds.py failed"; fi
       - name: Fixed income news
         run: |
           H=$(date -u +%H)
@@ -38,7 +42,7 @@ jobs:
         run: |
           git config user.name "fi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/wgb.txt data/ust_par.txt data/news.txt index.html
+          git add data/wgb.txt data/ust_par.txt data/news.txt data/cds.txt data/cds_hist.txt index.html
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Fixed income feeds $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
           for i in 1 2 3; do

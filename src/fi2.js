@@ -382,7 +382,7 @@
     ['UST history', () => meta('us_yh'), 4, 'Yahoo Finance weekly closes, hourly feed'],
     ['Bond ETFs', () => meta('gq1'), 3, 'Yahoo Finance quotes'],
     ['News', () => meta('news'), 3, 'Google News RSS, four times a day'],
-    ['CDS', () => meta('cds'), 30, 'compiled snapshot (manual)'],
+    ['CDS', () => meta('cds'), 4, 'Investing.com, hourly on weekdays; rows keep their own quote date'],
     ['Ratings', () => meta('ratings'), 120, 'compiled snapshot (manual); agency actions are rare'],
   ];
   dash.draw('fi-status', (el) => {
