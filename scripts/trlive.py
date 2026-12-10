@@ -63,7 +63,10 @@ def main():
                 d = d.replace(year=d.year - 1)
         out.append([ten, f'{YEARS[ten]:g}', f'{nums[0]:.3f}', '' if nums[1] is None else f'{nums[1]:.3f}', tm, d.isoformat()])
     if len(out) < 3:
-        print('trlive: only', len(out), 'tenors parsed; file unchanged'); return 0
+        doc = lxml.html.fromstring(r.text)
+        print('trlive: only', len(out), 'tenors parsed; file unchanged;', len(r.text), 'bytes,', len(list(doc.iter('tr'))), 'rows,', 'title:', (doc.findtext('.//title') or '')[:80])
+        print('sample rows:', [re.sub(r'\s+', ' ', t.text_content()).strip()[:70] for t in list(doc.iter('tr'))[:6]])
+        return 0
     out.sort(key=lambda x: float(x[1]))
     F.write_text('## metadata\nsource: Investing.com Turkey government bond yields · scripts/trlive.py\n'
                  f'updated: {now.strftime("%Y-%m-%d %H:%M:%S")} Istanbul\n## data\n```tsv\ntenor\tyears\tyield\tprev\ttime\tdate\n'

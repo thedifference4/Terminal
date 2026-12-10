@@ -231,7 +231,8 @@ def main():
         jobs.append(('mmdesk', ['mmdesk.py', 'live'], 'mmdesk.txt'))
     for key, cmd, fn in jobs:
         try:
-            subprocess.run([sys.executable, os.path.join(here, cmd[0])] + cmd[1:], timeout=90, check=False, capture_output=True)
+            pr = subprocess.run([sys.executable, os.path.join(here, cmd[0])] + cmd[1:], timeout=90, check=False, capture_output=True, text=True)
+            print(key, 'rc', pr.returncode, (pr.stdout or '')[-300:].strip().replace('\n', ' | '), (pr.stderr or '')[-300:].strip().replace('\n', ' | '))
             txt = open(os.path.join(D, fn), encoding='utf-8').read()
             if txt.strip():
                 out[key] = txt
