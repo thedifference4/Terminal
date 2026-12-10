@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-10 18:06 Istanbul
+updated: 2026-12-10 18:13 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-10	A1CAP	Yönetim	Genel Müdür ve Genel Müdür Yardımcısı Atamaları Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710095
+2026-12-10	INFO	Geri alım	Finansman Bonosu Geri Alımı Hakkında Yönetim Kurulu Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1710094
+2026-12-10	GEDIK	Finansman	İhraç Belgesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710093
 2026-12-10	KRGYO	Özel durum	Torun Center Ofis Kira Sözleşmesi hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710079
 2026-12-10	HALKB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil Kupon Oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1710067
 2026-12-10	YKR	Yönetim	Olağanüstü Genel Kurul Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1710064
@@ -38,7 +41,6 @@ date	code	type	summary	source	url
 2026-12-10	REEDR	Özel durum	reeder W1 Unfold Yeni Ürün Segmenti ve Ticari Büyüme Hedefleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709845
 2026-12-10	AKBNK	Finansman	XS3092028649 ISIN Kodlu Tahvilin İtfası (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709843
 2026-12-10	EGEGY	Özel durum	Kekliktepe Projesi Yapı Kullanma İzin Belgesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709831
-2026-12-10	MINTF	Finansman	TRFMINT32711 ISIN Kodlu Kıymetin 1. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709826
 2026-12-10	BAHKM	Geri alım	Şirket Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1709770
 2026-12-10	REEDR	Yönetim	Esas Sözleşme Tadil Maddesi SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1709769
 2026-12-10	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1709749
@@ -75,7 +77,6 @@ date	code	type	summary	source	url
 2026-12-09	PCILT	Geri alım	09.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709564
 2026-12-09	BORSK	Geri alım	09.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709561
 2026-12-09	TURSG	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709560
-2026-12-09	DAGI	Geri alım	09 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709559
 2026-12-09	EKDMR	Yönetim	2027 yılına ilişkin olarak Bağımsız Denetim Kuruluşunun seçilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709557
 2026-12-09	NETGL	Temettü	2026 Olağanüstü Genel Kurul Çağrı İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1709554
 2026-12-09	PLTUR	Özel durum	Pay Sahipleri Tarafından Pay Devir Sözleşmesi İptali hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709548
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-08	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1708171
 2026-12-08	YGGYO	Sermaye	Bağlı Ortaklık Sermaye Artırımına İştirak Edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1708159
 2026-12-08	CLEBI	Yatırım	Şirketimizin Hindistan yatırımlarına ilişkin Uluslararası Yatırım Tahkimi Süreci	KAP	https://www.kap.org.tr/tr/Bildirim/1708130
-2026-12-08	ONCSM	Sermaye	Bedelsiz Pay Alma Hakkı Kullanım Başlangıç Tarihinin Belirlenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708129
 ```
