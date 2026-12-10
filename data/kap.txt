@@ -1,9 +1,13 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-10 11:15 Istanbul
+updated: 2026-12-10 12:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-10	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709741
+2026-12-10	JANTS	Sermaye	Kayıtı Sermaye Tavanı Artışı ve Süre Uzatımı	KAP	https://www.kap.org.tr/tr/Bildirim/1709730
+2026-12-10	JANTS	Yönetim	Esas Sözleşme Madde 6 Kayıtlı Sermaye Tadili	KAP	https://www.kap.org.tr/tr/Bildirim/1709729
+2026-12-10	MCARD	Yeni iş	Kurumsal kart hizmetlerine ilişkin yeni sözleşme imzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709725
 2026-12-10	AEFES	Finansman	TRFEFES62712 ISIN Kodlu Tahvilin 2. Kupon Faiz Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709715
 2026-12-10	AKBNK	Finansman	Nitelikli Yatırımcılara Yapılan Tahvil İhracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709682
 2026-12-10	TRKNT	Finansman	TRFTURK62718 ISIN KODLU FİNANSMAN BONOSUNUN 2.TAKSİT İTFA ÖDEME TUTARI	KAP	https://www.kap.org.tr/tr/Bildirim/1709657
@@ -159,9 +163,5 @@ date	code	type	summary	source	url
 2026-12-07	AGESA	Özel durum	01.01.2026 - 30.11.2026 Dönemine Ait Prim Üretimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708025
 2026-12-07	ANHYT	Özel durum	01.01.2026-30.11.2026 dönemine ait prim üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708021
 2026-12-07	KRDMA	Özel durum	Cezayir'e ray tedariki için imzalanan iki sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1708017
-2026-12-07	QUICK	Yönetim	Olağanüstü Genel Kurul Kararlarının Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1708015
 2026-12-07	ANSGR	Özel durum	11.2026 Dönemi Brüt Prim Üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1707856
-2026-12-07	MEDTR	Yeni iş	Fethiye Devlet Hastanesi İhalesinin Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707855
-2026-12-07	ISGYO	Sermaye	Kayıtlı Sermaye Tavanı Süresinin Uzatılmasına Yönelik SPK Başvurusu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707791
-2026-12-07	ISMEN	Halka arz	İş Yatırım Varant İhracı (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707771
 ```
