@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-10 21:05 Istanbul
+updated: 2026-12-10 22:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-10	DAGI	Geri alım	10 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710197
+2026-12-10	TKNSA	Sermaye	Sermaye Artırımından Elde Edilecek / Edilen Fonun Kullanımına İlişkin Raporun Güncellenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710196
+2026-12-10	MERKO	Geri alım	Pay Geri Alım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710195
+2026-12-10	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 10.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710194
+2026-12-10	HEKTS	Özel durum	Bağlı Ortaklığımız Ferbis Tarım Ticaret ve Sanayi A.Ş.'nin Esas Sözleşme Değişikliğinin Tescili hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710193
 2026-12-10	TNZTP	Geri alım	10.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710191
 2026-12-10	BRSAN	Yönetim	Bağımsız Yönetim Kurulu Üye Adayına İlişkin SPK Başvurusunun Sonuçlanması ve Atamalar	KAP	https://www.kap.org.tr/tr/Bildirim/1710188
 2026-12-10	KLYPV	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710187
@@ -40,8 +45,6 @@ date	code	type	summary	source	url
 2026-12-10	TTKOM	Finansman	Eurobond İşlemleri Hakkında Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710146
 2026-12-10	GSDHO	Satış	GSD Varlık Yönetim A.Ş. tarafından Tahsili Gecikmiş Alacak Portföyü Alımı- İhale Sonrası Portföy Satış Onay ve İptal Durumu	KAP	https://www.kap.org.tr/tr/Bildirim/1710145
 2026-12-10	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710144
-2026-12-10	BAHKM	Geri alım	10 Aralık 2026 Tarihinde Geri Alınan Paylar Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710143
-2026-12-10	RNPOL	Geri alım	Pay Geri Alım37	KAP	https://www.kap.org.tr/tr/Bildirim/1710141
 2026-12-10	BVSAN	Yatırım	Finansal Duran Varlık Edinimi	KAP	https://www.kap.org.tr/tr/Bildirim/1710137
 2026-12-10	VRGYO	Satış	İstanbul İli, Kartal İlçesi, Çavuşoğlu Mahallesi 2796 Ada 366 Parsel'de Yer Alan Taşınmaza İlişkin Satış Sözleşmesinin Feshi ve İade Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710136
 2026-12-10	LILAK	Yatırım	Manisa GES Yatırımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710135
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-08	CELHA	Yatırım	Uluslararası Büyüme Stratejisi ve Stratejik Yatırım Fırsatları Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708912
 2026-12-08	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708909
 2026-12-08	TRENJ	Özel durum	Batman ilindeki petrol işletme ruhsatının süresinin 25.11.2034 tarihine kadar uzatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1708868
-2026-12-08	GARAN	Özel durum	Finansal Takvim (2026 Yıl Sonu) (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708864
-2026-12-08	GLCVY	Özel durum	Tahsili Gecikmiş Alacak Portföyü Alımı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708863
-2026-12-08	TAMFA	Sermaye	Sermaye artırımı yönetim kurulu kararı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708840
 ```
