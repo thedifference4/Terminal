@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ^VIX9D, ^VIX, ^VIX3M, ^VIX6M, ^VIX1Y, ^VVIX, ^SKEW, ^MOVE, ^VXN, ^VXD
-timestamp: 2026-12-10T17:04:42.344510
+timestamp: 2026-12-10T17:19:13.171738
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	week_52_high	week_52_low
-^VIX9D	CBOE S&P 500 9 Day Volatility I	us	USD	25.99	46.21	8.99
-^VIX	CBOE Volatility Index	us	USD	24.29	40.03	13.38
-^VIX3M	CBOE S&P 500 3-Month Volatility	us	USD	24.56	33.31	17.21
-^VIX6M	CBOE S&P 500 6 Month Volatility	us	USD	24.92	31.3	19.57
-^VIX1Y	Cboe S&P 500 One Year Volatilit	us	USD	24.83	32.08	21.24
-^VVIX	CBOE VIX VOLATILITY INDEX	us	USD	110.42	146.55	81.51
+^VIX9D	CBOE S&P 500 9 Day Volatility I	us	USD	25.19	46.21	8.99
+^VIX	CBOE Volatility Index	us	USD	23.77	40.03	13.38
+^VIX3M	CBOE S&P 500 3-Month Volatility	us	USD	24.37	33.31	17.21
+^VIX6M	CBOE S&P 500 6 Month Volatility	us	USD	24.73	31.3	19.57
+^VIX1Y	Cboe S&P 500 One Year Volatilit	us	USD	24.67	32.08	21.24
+^VVIX	CBOE VIX VOLATILITY INDEX	us	USD	110.2	146.55	81.51
 ^SKEW	CBOE SKEW INDEX	us	USD	137.02	168.59	126.41
-^MOVE	Northern Trust iBoxx 5-Year Tar	us	USD	83.5234	115.02	55.77
-^VXN	CBOE NASDAQ 100 Voltility	us	USD	33	48.74	17.09
-^VXD	DJIA VOLATILITY	us	USD	20.07	42.71	2.43
+^MOVE	Northern Trust iBoxx 5-Year Tar	us	USD	84.443	115.02	55.77
+^VXN	CBOE NASDAQ 100 Voltility	us	USD	32.47	48.74	17.09
+^VXD	DJIA VOLATILITY	us	USD	19.69	42.71	2.43
 ```
