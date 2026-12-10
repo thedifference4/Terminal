@@ -18,7 +18,7 @@
   // where a row leads when clicked
   const GO = { tr: ['equity'], us: ['equity', 'WEI'], eu: ['equity', 'WEI'], as: ['equity', 'WEI'], rt: ['fixed', 'WB'], fx: ['fx', 'WCRS'], cm: ['cmdty', 'GLCO'], vo: ['deriv', 'VOL'], cr: ['fx'] };
   const GO_LAB = { 'USD/TRY': ['fx', 'FXC'], 'EUR/TRY': ['fx', 'FXC'], 'Gram gold, TRY': ['cmdty', 'METL'], 'Türkiye 2Y': ['fixed', 'GOVT'], 'Türkiye 10Y': ['fixed', 'GOVT'],
-    'TLREF O/N': ['mm', 'BTMM'], 'Türkiye 5Y CDS': ['credit', 'WCDS'], 'Bund 10Y': ['fixed', 'WB'], 'Gilt 10Y': ['fixed', 'WB'], 'JGB 10Y': ['fixed', 'WB'] };
+    'TLREF O/N': ['mm', 'BTMM'], 'Türkiye 5Y CDS': ['credit', 'CRPR'], 'Bund 10Y': ['fixed', 'WB'], 'Gilt 10Y': ['fixed', 'WB'], 'JGB 10Y': ['fixed', 'WB'] };
   const SEC = [['tr', 'Türkiye'], ['us', 'US equities'], ['eu', 'Europe'], ['as', 'Asia & EM'], ['rt', 'Rates · yields %, changes bp'], ['fx', 'FX'], ['cm', 'Commodities · front month'], ['vo', 'Volatility'], ['cr', 'Crypto · USD'], ['ir', 'Money market · reference rates %, changes bp']];
 
   // rows from the rest of the terminal, in the same shape as watch rows
