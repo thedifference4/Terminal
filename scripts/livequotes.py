@@ -225,6 +225,8 @@ def main():
     t = now.hour * 100 + now.minute
     here = os.path.dirname(os.path.abspath(__file__))
     jobs = [('wgb', ['wgb.py', '--fast'], 'wgb.txt')]
+    if now.weekday() < 5 and 930 <= t <= 1815:
+        jobs.append(('trlive', ['trlive.py'], 'trlive.txt'))
     if now.weekday() < 5 and 920 <= t <= 1745:
         jobs.append(('mmdesk', ['mmdesk.py', 'live'], 'mmdesk.txt'))
     for key, cmd, fn in jobs:

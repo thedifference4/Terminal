@@ -3,6 +3,7 @@
 (function () {
   const P = window.TTparse;
   ['bonds', 'coupons1', 'coupons2', 'funding', 'frn', 'frn_coupons'].forEach((id) => dash.loader(id, { description: '', fn: P.md(null) }));
+  dash.loader('trlive', { description: '', fn: (a) => (typeof a.answer === 'string' && !a.answer.trim()) ? [] : P.tsv(a) }); // live benchmark yields (scripts/trlive.py via live.json)
   dash.loader('polrates1', { description: '', fn: P.md(null) });
   dash.loader('polrates2', { description: '', fn: P.md(null) });
   dash.loader('nonres', { description: '', fn: P.md({ TP_MKNETHAR_M2: 'gdds_stock', TP_MKNETHAR_M8: 'gdds_flow', TP_MKNETHAR_M1: 'equity_stock', TP_MKNETHAR_M16: 'eurobond_stock' }) });
@@ -221,8 +222,13 @@ window.FI = (function () {
     const series = Object.keys(col).filter((n) => curveSel[n]).map((n) => ({ name: n + ' (fitted)', color: col[n], dash: n !== 'Today', width: n === 'Today' ? 2.5 : 1.5, values: c.filter((r) => r.curve === n).map((r) => ({ x: r.tenor, y: r.yield })) }));
     series.push({ name: 'Bonds', color: C[6], dots: true, width: 0, values: b.filter((r) => r.type === 'Bond').map((r) => ({ x: r.years, y: r.ytm })) });
     series.push({ name: 'Bills', color: C[4], dots: true, width: 0, values: b.filter((r) => r.type === 'Bill').map((r) => ({ x: r.years, y: r.ytm })) });
+    const lv = (dash.data('trlive') || {}).data; const live = Array.isArray(lv) ? lv.filter((x) => typeof x.yield === 'number' && typeof x.years === 'number') : [];
+    if (live.length) series.push({ name: 'Live benchmarks', color: '#ffffff', dots: true, width: 0, values: live.map((x) => ({ x: x.years, y: x.yield })) });
     TT.xy(el, series, { height: 300, xFmt: (v) => v === 0 ? '0' : N(v, v < 1 ? 1 : 0) + 'Y', yFmt: (v) => N(v, 0) + '%', tipX: (v) => N(v, 2) + ' yrs', tipY: (v) => N(v, 2) + '%' });
   });
+  dash.draw('fi-live-s', (el) => { const lv = (dash.data('trlive') || {}).data; const r = Array.isArray(lv) ? lv : []; const raw = (window.TT_RAW && window.TT_RAW.trlive) || '';
+    const up = /updated: \S+ (\d{2}:\d{2})/.exec(raw);
+    el.textContent = r.length ? ' · live ' + r.filter((x) => ['2Y', '5Y', '10Y'].includes(x.tenor)).map((x) => x.tenor + ' ' + N(x.yield, 2) + '%').join(' · ') + (up ? ' (' + up[1] + ')' : '') : ''; });
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-curve]'); if (!b) return;
     curveSel[b.dataset.curve] = !curveSel[b.dataset.curve]; b.setAttribute('aria-pressed', String(curveSel[b.dataset.curve]));
