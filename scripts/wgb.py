@@ -176,17 +176,19 @@ def read_old():
 
 
 def main():
-    try:
-        print('ust_par:', ust_par(), 'days')
-    except Exception as e:  # noqa: BLE001
-        print(f'ust_par failed: {str(e)[:120]}')
+    fast = '--fast' in sys.argv  # live-quote refresh (scripts/livequotes.py, every ~5 min): CNBC only, no Treasury CSV or central banks
+    if not fast:
+        try:
+            print('ust_par:', ust_par(), 'days')
+        except Exception as e:  # noqa: BLE001
+            print(f'ust_par failed: {str(e)[:120]}')
     old = read_old()
     snap_date = ''
     m = re.search(r'(?:snapshot|fetched): (\d{4}-\d{2}-\d{2})', F.read_text(encoding='utf-8')) if F.exists() else None
     if m:
         snap_date = m.group(1)
     fresh = {k: v + ('CNBC',) for k, v in cnbc().items()}
-    for fn, tag in ((bundesbank, 'Bundesbank'), (boc, 'Bank of Canada'), (rba, 'RBA'), (boe, 'Bank of England')):
+    for fn, tag in (() if fast else ((bundesbank, 'Bundesbank'), (boc, 'Bank of Canada'), (rba, 'RBA'), (boe, 'Bank of England'))):
         try:
             for k, v in fn().items():
                 fresh.setdefault(k, v + (tag,))
