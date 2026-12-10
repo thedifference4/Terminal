@@ -3,15 +3,15 @@
   const P = window.TTparse;
   dash.loader('fund_all', { description: '', fn: P.tsv });
   // TEFAS asset-type codes (dagilimSiraliGetirT columns)
-  const LB = { hs: 'Hisse senedi', yhs: 'Yabancı hisse senedi', dt: 'Devlet tahvili', db: 'Devlet bonosu', hb: 'Hazine bonosu', dot: 'Döviz ödemeli tahvil', eut: 'Eurobond',
-    kba: 'Kamu dış borçlanma araçları', kibd: 'Kamu iç borçlanma (döviz)', kks: 'Kamu kira sertifikası', kkstl: 'Kamu kira sertifikası (TL)', kksd: 'Kamu kira sertifikası (döviz)',
-    kksyd: 'Kamu yurt dışı kira sertifikası', ost: 'Özel sektör tahvili', fb: 'Finansman bonosu', bb: 'Banka bonosu', osdb: 'Özel sektör dış borçlanma', osks: 'Özel sektör kira sertifikası',
-    oksyd: 'Özel sektör yurt dışı kira sertifikası', vdm: 'Varlığa dayalı menkul kıymet', ybkb: 'Yabancı kamu borçlanma', ybosb: 'Yabancı özel sektör borçlanma', yba: 'Yabancı borçlanma araçları',
-    tr: 'Ters repo', r: 'Repo', tpp: 'Takasbank para piyasası', bpp: 'Borsa İstanbul para piyasası', btaa: 'BİST taahhütlü işlem (alım)', btas: 'BİST taahhütlü işlem (satım)',
-    vm: 'Vadeli mevduat', vmtl: 'Mevduat (TL)', vmd: 'Mevduat (döviz)', vmau: 'Mevduat (altın)', kh: 'Katılma hesabı', khtl: 'Katılma hesabı (TL)', khd: 'Katılma hesabı (döviz)', khau: 'Katılma hesabı (altın)',
-    km: 'Kıymetli madenler', kmbyf: 'Kıymetli maden BYF', kmkba: 'Kıymetli maden kamu borçlanma', kmkks: 'Kıymetli maden kamu kira sertifikası',
-    byf: 'Borsa yatırım fonu', ybyf: 'Yabancı borsa yatırım fonu', yyf: 'Yatırım fonu katılma payı', fkb: 'Fon katılma belgesi', gykb: 'Gayrimenkul YF katılma payı', gsykb: 'Girişim sermayesi YF katılma payı',
-    gyy: 'Gayrimenkul yatırımları', gsyy: 'Girişim sermayesi yatırımları', gas: 'Gayrimenkul sertifikası', vint: 'Vadeli işlem nakit teminatı', t: 'Türev araçlar', d: 'Diğer', ymk: 'Yabancı menkul kıymet' };
+  const LB = { hs: 'Equities', yhs: 'Foreign equities', dt: 'Government bonds', db: 'Government bills', hb: 'Treasury bills', dot: 'FX-linked government bonds', eut: 'Eurobonds',
+    kba: 'Government external debt', kibd: 'Government domestic FX debt', kks: 'Government lease certificates', kkstl: 'Government lease certificates (TRY)', kksd: 'Government lease certificates (FX)',
+    kksyd: 'Government lease certificates abroad', ost: 'Corporate bonds', fb: 'Commercial paper', bb: 'Bank bills', osdb: 'Corporate external debt', osks: 'Corporate lease certificates',
+    oksyd: 'Corporate lease certificates abroad', vdm: 'Asset-backed securities', ybkb: 'Foreign government debt', ybosb: 'Foreign corporate debt', yba: 'Foreign debt securities',
+    tr: 'Reverse repo', r: 'Repo', tpp: 'Takasbank money market', bpp: 'Borsa İstanbul money market', btaa: 'BIST committed trades (buy)', btas: 'BIST committed trades (sell)',
+    vm: 'Term deposits', vmtl: 'Deposits (TRY)', vmd: 'Deposits (FX)', vmau: 'Deposits (gold)', kh: 'Participation accounts', khtl: 'Participation accounts (TRY)', khd: 'Participation accounts (FX)', khau: 'Participation accounts (gold)',
+    km: 'Precious metals', kmbyf: 'Precious-metal ETFs', kmkba: 'Precious-metal government debt', kmkks: 'Precious-metal government lease certificates',
+    byf: 'Exchange-traded funds', ybyf: 'Foreign ETFs', yyf: 'Investment fund units', fkb: 'Fund units', gykb: 'Real-estate fund units', gsykb: 'Venture-capital fund units',
+    gyy: 'Real-estate investments', gsyy: 'Venture-capital investments', gas: 'Real-estate certificates', vint: 'Futures cash margin', t: 'Derivatives', d: 'Other', ymk: 'Foreign securities' };
   const GR = [['Equity', '#ffa028', ['hs', 'yhs']], ['Government debt', '#3cc8f0', ['dt', 'db', 'hb', 'dot', 'eut', 'kba', 'kibd', 'kks', 'kkstl', 'kksd', 'kksyd', 'ybkb']],
     ['Corporate debt', '#7fd4ff', ['ost', 'fb', 'bb', 'osdb', 'osks', 'oksyd', 'vdm', 'ybosb', 'yba']], ['Cash & money market', '#2ee66b', ['tr', 'r', 'tpp', 'bpp', 'btaa', 'btas', 'vm', 'vmtl', 'vmd', 'kh', 'khtl', 'khd', 'vint']],
     ['Gold & metals', '#ffd23c', ['km', 'kmbyf', 'kmkba', 'kmkks', 'vmau', 'khau']], ['Funds', '#c86bff', ['byf', 'ybyf', 'yyf', 'fkb', 'gykb', 'gsykb']], ['Other', '#8a8a8a', []]];

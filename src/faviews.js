@@ -68,7 +68,7 @@
         ['pe', 'F/K', 'r', (v) => N(v, 1)], ['div_fcf', 'Dividend / FCF', 'r', (v) => isN(v) ? N(v, 0) + '%' : '—'], ['mcap', 'Mkt cap', 'r', (v, x) => BN(v, x.mk === 'us')]],
       sec: [['dy', 'Dividend', (v) => P0(v, 2)], ['ey', 'Kâr verimi', (v) => P0(v)], ['fcf_yield', 'FCF verimi', (v) => PC(v)]],
     },
-    fh: {
+    hl: { // was 'fh', which collided with the fund-holdings draws (fh-head, fh-tbl, fh-k) on Funds › FHLD
       unis: [['b100', 'BIST 100'], ['ball', 'All BIST'], ['ndx', 'Nasdaq-100']],
       metrics: {
         s_health: ['Health score', (v) => N(v, 0), (v) => clamp((v - 50) / 35)],
@@ -88,7 +88,7 @@
       sec: [['piotroski', 'Piotroski F', (v) => N(v, 1)], ['altman', 'Altman Z', (v) => N(v, 2)], ['de', 'Debt / equity', (v) => X(v, 2)]],
     },
   };
-  const ST = { ern: { uni: 'b100', color: 'q_net_yoy', sort: 'q_net_yoy', dir: -1 }, yld: { uni: 'b100', color: 'tot', sort: 'tot', dir: -1 }, fh: { uni: 'b100', color: 's_health', sort: 's_health', dir: -1 } };
+  const ST = { ern: { uni: 'b100', color: 'q_net_yoy', sort: 'q_net_yoy', dir: -1 }, yld: { uni: 'b100', color: 'tot', sort: 'tot', dir: -1 }, hl: { uni: 'b100', color: 's_health', sort: 's_health', dir: -1 } };
 
   Object.entries(VIEWS).forEach(([id, V]) => {
     const st = ST[id];
