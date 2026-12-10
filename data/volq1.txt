@@ -1,7 +1,7 @@
 ## metadata
 market: us
 symbols: ^VIX9D, ^VIX, ^VIX3M, ^VIX6M, ^VIX1Y, ^VVIX, ^SKEW, ^MOVE, ^VXN, ^VXD
-timestamp: 2026-12-10T11:38:34.430076
+timestamp: 2026-12-10T11:50:38.325210
 source: yfinance
 successful_count: 10
 failed_count: 0
@@ -9,7 +9,7 @@ failed_count: 0
 ```tsv
 symbol	name	market	currency	current_price	week_52_high	week_52_low
 ^VIX9D	CBOE S&P 500 9 Day Volatility I	us	USD	21.69	46.21	8.99
-^VIX	CBOE Volatility Index	us	USD	21	40.03	13.38
+^VIX	CBOE Volatility Index	us	USD	21.19	40.03	13.38
 ^VIX3M	CBOE S&P 500 3-Month Volatility	us	USD	22.08	33.31	17.21
 ^VIX6M	CBOE S&P 500 6 Month Volatility	us	USD	23.18	31.3	19.57
 ^VIX1Y	Cboe S&P 500 One Year Volatilit	us	USD	23.67	32.08	21.24
