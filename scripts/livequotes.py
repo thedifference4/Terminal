@@ -12,6 +12,7 @@ import datetime as dt
 import json
 import os
 import re
+import subprocess
 import sys
 
 import pandas as pd
@@ -220,6 +221,20 @@ def main():
         open(os.path.join(D, 'band.txt'), 'w', encoding='utf-8').write(out['band'])
     except Exception as e:  # noqa: BLE001
         print('band failed:', str(e)[:120])
+    # MONEY MKTS live: BIST repo (mmdesk live, session hours) and CNBC benchmark yields (wgb --fast) go out in the same file
+    t = now.hour * 100 + now.minute
+    here = os.path.dirname(os.path.abspath(__file__))
+    jobs = [('wgb', ['wgb.py', '--fast'], 'wgb.txt')]
+    if now.weekday() < 5 and 920 <= t <= 1745:
+        jobs.append(('mmdesk', ['mmdesk.py', 'live'], 'mmdesk.txt'))
+    for key, cmd, fn in jobs:
+        try:
+            subprocess.run([sys.executable, os.path.join(here, cmd[0])] + cmd[1:], timeout=90, check=False, capture_output=True)
+            txt = open(os.path.join(D, fn), encoding='utf-8').read()
+            if txt.strip():
+                out[key] = txt
+        except Exception as e:  # noqa: BLE001
+            print(key, 'failed:', str(e)[:120])
     stamp = now.strftime('%d.%m.%Y %H:%M')
     json.dump({'updated': stamp, 'updated_iso': now.isoformat(timespec='seconds'), 'files': out}, open(os.path.join(D, 'live.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, separators=(',', ':'))
