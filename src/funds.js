@@ -50,12 +50,16 @@
     return { win: w, start: r0.start_date || null, end: r0.end_date || null, usdtry: xs.length ? R2(d3.median(xs) * 100) : null };
   }) });
 
-  dash.calc('fu_bench', { inputs: ['fu_key', 'fu_fx', 'inflation', 'fmm'], title: 'fu_bench', fn: (k, fx, inf, mm) => {
+  dash.calc('fu_bench', { inputs: ['fu_key', 'fu_fx', 'inflation', 'fmm', 'fund_all'], title: 'fu_bench', fn: (k, fx, inf, mm, all) => {
+    // money-market benchmark: every TEFAS mutual money-market fund, weighted by assets (the fmm list is the top funds by
+    // 1-month return, so its median overstates what a typical holder earned); funds with a negative month are left out
+    const MM = (all || []).filter((r) => r && r.kind === 'YAT' && /^Para Piyasası/.test(String(r.category || '')) && isN(r.size) && r.size > 0 && isN(r.r1m) && r.r1m > 0);
+    const wav = (key) => { const v = MM.filter((r) => isN(r[key])); const w = d3.sum(v, (r) => r.size); return w ? R2(d3.sum(v, (r) => r.size * r[key]) / w) : null; };
     const cpi = (inf || []).filter((r) => isN(r.rate)).sort((a, b) => a.date < b.date ? 1 : -1)[0];
     const f = (w) => ((fx || []).find((r) => r.win === w) || {}).usdtry;
     const med = (key) => { const v = (mm || []).map((r) => r[key]).filter(isN); return v.length ? R2(d3.median(v)) : null; };
     const K = (c) => (k || []).find((r) => r.code === c) || {};
-    return [{ cpi: cpi ? cpi.rate : null, cpi_date: cpi ? cpi.date : null, usd_w1: f('1w'), usd_m1: f('1m'), usd_m3: f('3m'), usd_ytd: f('ytd'), usd_y1: f('1y'), mm_w1: med('weekly_return'), mm_m1: med('return_1m'), mm_m3: med('return_3m'), mm_m6: med('return_6m'), mm_y1: med('return_1y'), gold: K('GTA'), eq: K('TI2'), fe: K('TMG') }];
+    return [{ cpi: cpi ? cpi.rate : null, cpi_date: cpi ? cpi.date : null, usd_w1: f('1w'), usd_m1: f('1m'), usd_m3: f('3m'), usd_ytd: f('ytd'), usd_y1: f('1y'), mm_w1: MM.length ? null : med('weekly_return'), mm_m1: MM.length ? wav('r1m') : med('return_1m'), mm_m3: MM.length ? wav('r3m') : med('return_3m'), mm_m6: MM.length ? wav('r6m') : med('return_6m'), mm_y1: MM.length ? wav('r1y') : med('return_1y'), mm_n: MM.length, gold: K('GTA'), eq: K('TI2'), fe: K('TMG') }];
   } });
 
   const LB = (r) => (r.name ? short(r.name) : r.code);
@@ -170,12 +174,12 @@
   dash.draw('fu-bars', (el) => {
     const k = fuper(), b = B(); const map = { m1: 'usd_m1', m3: 'usd_m3', ytd: 'usd_ytd', y1: 'usd_y1' };
     const d = rows('fu_key').filter((r) => isN(r[k])).sort((x, y) => y[k] - x[k]).map((r) => ({ label: r.code + ' · ' + (r.name.length > 26 ? r.name.slice(0, 25) + '…' : r.name), v: r[k] }));
-    const refs = [{ v: b[map[k]], label: 'USD/TRY', color: '#3cc8f0' }]; if (k === 'y1') refs.push({ v: b.cpi, label: 'CPI', color: '#ffa028' }); if (k === 'm1' || k === 'm3' || k === 'y1') refs.push({ v: b['mm_' + k], label: 'MMF median', color: '#c86bff' });
+    const refs = [{ v: b[map[k]], label: 'USD/TRY', color: '#3cc8f0' }]; if (k === 'y1') refs.push({ v: b.cpi, label: 'CPI', color: '#ffa028' }); if (k === 'm1' || k === 'm3' || k === 'y1') refs.push({ v: b['mm_' + k], label: 'MMF avg', color: '#c86bff' });
     hbars(el, d, { refs, lw: 230 });
   });
   dash.draw('fu-bench', (tb) => {
     tb.replaceChildren(); const b = B(); const K = (o, k) => o && isN(o[k]) ? o[k] : null;
-    [['USD/TRY (change)', b.usd_w1, b.usd_m1, b.usd_m3, b.usd_ytd, b.usd_y1], ['Money market funds (median of leaders)', b.mm_w1, b.mm_m1, b.mm_m3, null, b.mm_y1], ['Gold fund · GTA', K(b.gold, 'w1'), K(b.gold, 'm1'), K(b.gold, 'm3'), K(b.gold, 'ytd'), K(b.gold, 'y1')], ['TR equity fund · TI2', K(b.eq, 'w1'), K(b.eq, 'm1'), K(b.eq, 'm3'), K(b.eq, 'ytd'), K(b.eq, 'y1')], ['Foreign equity fund · TMG', K(b.fe, 'w1'), K(b.fe, 'm1'), K(b.fe, 'm3'), K(b.fe, 'ytd'), K(b.fe, 'y1')], ['Consumer prices (CPI, y/y)', null, null, null, null, b.cpi]]
+    [['USD/TRY (change)', b.usd_w1, b.usd_m1, b.usd_m3, b.usd_ytd, b.usd_y1], [b.mm_n ? 'Money market funds (all, asset-weighted)' : 'Money market funds (median of leaders)', b.mm_w1, b.mm_m1, b.mm_m3, null, b.mm_y1], ['Gold fund · GTA', K(b.gold, 'w1'), K(b.gold, 'm1'), K(b.gold, 'm3'), K(b.gold, 'ytd'), K(b.gold, 'y1')], ['TR equity fund · TI2', K(b.eq, 'w1'), K(b.eq, 'm1'), K(b.eq, 'm3'), K(b.eq, 'ytd'), K(b.eq, 'y1')], ['Foreign equity fund · TMG', K(b.fe, 'w1'), K(b.fe, 'm1'), K(b.fe, 'm3'), K(b.fe, 'ytd'), K(b.fe, 'y1')], ['Consumer prices (CPI, y/y)', null, null, null, null, b.cpi]]
       .forEach(([n, ...v]) => { const tr = tb.insertRow(); cell(tr, n, 'hi'); v.forEach((x) => tone(cell(tr, PC(x), 'r'), x)); });
   });
 
