@@ -84,7 +84,7 @@
       { k: 'FX RESERVES', v: isN(m.rez) ? '$' + m.rez.toFixed(1) + 'bn' : '—', c: isN(m.rez_chg) ? sgn(m.rez_chg, 1, 'bn') + ' in the latest week · gross' : '', t: m.rez_chg, link: 'fx' },
       { k: 'BIST 100', v: xu ? Math.round(xu.px).toLocaleString('en-US') : '—', c: xu ? 'YTD ' + sgn(xu.ytd, 1, '%') + ' TRY · USD/TRY YTD ' + sgn(b.usd_ytd, 1, '%') : '', t: xu && xu.ytd, link: 'equity' },
       { k: 'COMMERCIAL LOAN RATE', v: c ? c.comm.toFixed(2) + '%' : '—', c: c ? 'deposit ' + (isN(c.dep) ? c.dep.toFixed(2) + '%' : '—') + ' · spread ' + (isN(c.sp_comm) ? c.sp_comm.toFixed(1) + ' pp' : '—') : '', t: null, link: 'credit/TRCR' },
-      { k: 'LOAN GROWTH', v: l ? sgn(l.total_13, 1, '%') : '—', c: l ? '13W annualised · 52W ' + sgn(l.total_52, 1, '%') : '', t: null, link: 'credit/LOAN' },
+      { k: 'LOAN GROWTH', v: l ? sgn(l.total_13, 1, '%') : '—', c: l ? '13W annualised · 52W ' + sgn(l.total_52, 1, '%') : '', t: null, link: 'credit/TRCR' },
       { k: 'HOME SALES', v: h ? sgn(h.yoy, 1, '%') : '—', c: h ? 'y/y · ' + TT.mShort(TT.parseD(h.date)) + ' · house prices ' + sgn(h.kfe_yoy, 1, '%') : '', t: h && h.yoy, link: 'private/TRPM' }];
   } });
 
