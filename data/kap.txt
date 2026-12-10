@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-10 10:05 Istanbul
+updated: 2026-12-10 11:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-10	AEFES	Finansman	TRFEFES62712 ISIN Kodlu Tahvilin 2. Kupon Faiz Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709715
+2026-12-10	AKBNK	Finansman	Nitelikli Yatırımcılara Yapılan Tahvil İhracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709682
 2026-12-10	TRKNT	Finansman	TRFTURK62718 ISIN KODLU FİNANSMAN BONOSUNUN 2.TAKSİT İTFA ÖDEME TUTARI	KAP	https://www.kap.org.tr/tr/Bildirim/1709657
 2026-12-10	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709640
 2026-12-10	PAHOL	Özel durum	Bağlı Ortaklığımız ADEN Pellet?in İtalyan Bir Şirket ile Uzun Dönemli Pellet Tedarik Anlaşması İmzalaması	KAP	https://www.kap.org.tr/tr/Bildirim/1709639
@@ -63,10 +65,8 @@ date	code	type	summary	source	url
 2026-12-09	MINTF	Finansman	TRFMINT32711 ISIN Kodlu Kıymetin 1. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709484
 2026-12-09	MTRKS	Özel durum	Revize Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709480
 2026-12-09	HDFFL	Finansman	TRSHDAKA2719 ISIN Kodlu Tahvil İhracının 2. Kupon Oranının Belirlenmesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709479
-2026-12-09	EMVAR	Finansman	TRDEMVK72713 ISIN Kodlu Kira Sertifikasının 6. Dönemsel Getiri Ödemesi Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709467
 2026-12-09	AHGAZ	Özel durum	Bağlı Ortaklık Lisans Genişlemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709450
 2026-12-09	ENERY	Özel durum	Bağlı Ortaklık Lisans Genişlemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709449
-2026-12-09	KATVK	Finansman	TRDKTLMA2619 Yurtiçi Kira Sertifikası İhracının 4. Kupon Oranının Belirlenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709448
 2026-12-09	HPY	Ortak işlemi	08.12.2026 Tarihli Özel durum açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1709423
 2026-12-09	FONET	Yeni iş	Sivas İl Sağlık Müdürlüğü ile İmzalanan Sözleşme Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709347
 2026-12-09	HRKET	Sermaye	Bağlı Ortaklık Sermaye Artırımı Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1709342
