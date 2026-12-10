@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-10 20:05 Istanbul
+updated: 2026-12-10 20:52 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-10	KLYPV	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710187
+2026-12-10	HURGZ	Yönetim	Esas Sözleşme Tadili	KAP	https://www.kap.org.tr/tr/Bildirim/1710185
+2026-12-10	HURGZ	Sermaye	Kayıtlı Sermaye Tavanı Süresi Uzatılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710184
+2026-12-10	ASTOR	Yönetim	Bağımsız Yönetim Kurulu Üyesi İstifası	KAP	https://www.kap.org.tr/tr/Bildirim/1710183
+2026-12-10	AKGRT	Özel durum	Aksigorta A.Ş. 01.01.2026 - 30.11.2026 Tarihleri Arası Brüt Yazılan Prim	KAP	https://www.kap.org.tr/tr/Bildirim/1710182
+2026-12-10	PGSUS	Özel durum	2026 yılı Kasım ayı trafik verileri ve karbon emisyonu istatistikleri ektedir.	KAP	https://www.kap.org.tr/tr/Bildirim/1710181
+2026-12-10	EKDMR	Geri alım	10.12.2026 tarihli geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710180
 2026-12-10	EKIM	Geri alım	10 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710179
 2026-12-10	VERTU	Özel durum	Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710177
 2026-12-10	VERUS	Özel durum	Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710175
@@ -34,8 +41,6 @@ date	code	type	summary	source	url
 2026-12-10	BAHKM	Geri alım	10 Aralık 2026 Tarihinde Geri Alınan Paylar Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710143
 2026-12-10	RNPOL	Geri alım	Pay Geri Alım37	KAP	https://www.kap.org.tr/tr/Bildirim/1710141
 2026-12-10	BESTE	Geri alım	10.12.2026 tarihi Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710140
-2026-12-10	ENERY	Geri alım	10.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710139
-2026-12-10	AHGAZ	Geri alım	10.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710138
 2026-12-10	BVSAN	Yatırım	Finansal Duran Varlık Edinimi	KAP	https://www.kap.org.tr/tr/Bildirim/1710137
 2026-12-10	VRGYO	Satış	İstanbul İli, Kartal İlçesi, Çavuşoğlu Mahallesi 2796 Ada 366 Parsel'de Yer Alan Taşınmaza İlişkin Satış Sözleşmesinin Feshi ve İade Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710136
 2026-12-10	LILAK	Yatırım	Manisa GES Yatırımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710135
@@ -145,7 +150,6 @@ date	code	type	summary	source	url
 2026-12-08	ULUUN	Yönetim	Güncel Esas Sözleşme Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708965
 2026-12-08	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708963
 2026-12-08	IZMDC	Özel durum	İcra Kurulu Üyesinin Ayrılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708961
-2026-12-08	IZENR	Yönetim	Yönetim Kurulu Üyesi Seçimi ve İcra Kurulu Üyesi Ataması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708958
 2026-12-08	HEKTS	Sermaye	Tahsisli Sermaye Artırımına İlişkin Esas Sözleşme Tadil Tasarısı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1708956
 2026-12-08	ALKIM	Özel durum	Alkim Kağıt Sanayi ve Ticaret A.Ş.?ye Sermaye Avansının Kalan Kısmının Ödenmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708955
 2026-12-08	HATSN	Özel durum	Gemi Tamir, Bakım ve Onarım Projesinin Teslimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708937
@@ -156,12 +160,8 @@ date	code	type	summary	source	url
 2026-12-08	GSDHO	Özel durum	GSD Varlık Yönetim A.Ş. tarafından Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1708914
 2026-12-08	CELHA	Yatırım	Uluslararası Büyüme Stratejisi ve Stratejik Yatırım Fırsatları Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708912
 2026-12-08	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708909
-2026-12-08	CLKMT	Yönetim	Genel Kurul İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1708869
 2026-12-08	TRENJ	Özel durum	Batman ilindeki petrol işletme ruhsatının süresinin 25.11.2034 tarihine kadar uzatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1708868
 2026-12-08	GARAN	Özel durum	Finansal Takvim (2026 Yıl Sonu) (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708864
 2026-12-08	GLCVY	Özel durum	Tahsili Gecikmiş Alacak Portföyü Alımı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708863
 2026-12-08	TAMFA	Sermaye	Sermaye artırımı yönetim kurulu kararı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708840
-2026-12-08	THYAO	Özel durum	Kasım 2026 Trafik Sonuçları	KAP	https://www.kap.org.tr/tr/Bildirim/1708751
-2026-12-08	VSNMD	Satış	Çelemli Fabrikası Mikronize Kireç Öğütme Hattının Devreye Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1708732
-2026-12-08	TKNSA	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisinin Atanması	KAP	https://www.kap.org.tr/tr/Bildirim/1708731
 ```
