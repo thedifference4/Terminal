@@ -221,15 +221,8 @@ window.FI = (function () {
     const series = Object.keys(col).filter((n) => curveSel[n]).map((n) => ({ name: n + ' (fitted)', color: col[n], dash: n !== 'Today', width: n === 'Today' ? 2.5 : 1.5, values: c.filter((r) => r.curve === n).map((r) => ({ x: r.tenor, y: r.yield })) }));
     series.push({ name: 'Bonds', color: C[6], dots: true, width: 0, values: b.filter((r) => r.type === 'Bond').map((r) => ({ x: r.years, y: r.ytm })) });
     series.push({ name: 'Bills', color: C[4], dots: true, width: 0, values: b.filter((r) => r.type === 'Bill').map((r) => ({ x: r.years, y: r.ytm })) });
-    const live = trLive(); if (live.length) series.push({ name: 'CNBC benchmarks (live)', color: '#ffffff', dots: true, width: 0, values: live.map((x) => ({ x: x.years, y: x.yield })) });
     TT.xy(el, series, { height: 300, xFmt: (v) => v === 0 ? '0' : N(v, v < 1 ? 1 : 0) + 'Y', yFmt: (v) => N(v, 0) + '%', tipX: (v) => N(v, 2) + ' yrs', tipY: (v) => N(v, 2) + '%' });
   });
-  // Live Turkish benchmarks: CNBC quotes in the world-bond file (refreshed every ~5 min through live.json); only rows quoted on the latest day
-  const trLive = () => { const w = (dash.data('wgb') || {}).data; if (!Array.isArray(w)) return [];
-    const tr = w.filter((x) => x.country === 'Turkey' && x.src === 'CNBC' && typeof x.yield === 'number' && /^\d{4}-\d{2}-\d{2}$/.test(String(x.date))); if (!tr.length) return [];
-    const day = tr.map((x) => x.date).sort().pop(); return tr.filter((x) => x.date === day).map((x) => ({ tenor: x.tenor, years: /M$/.test(x.tenor) ? parseInt(x.tenor, 10) / 12 : parseInt(x.tenor, 10), yield: x.yield, date: x.date })); };
-  dash.draw('fi-live-s', (el) => { const r = trLive(); const raw = (window.TT_RAW && window.TT_RAW.wgb) || ''; const up = /fetched: \S+ (\d{2}:\d{2})/.exec(raw);
-    el.textContent = r.length ? ' · live ' + r.map((x) => x.tenor + ' ' + N(x.yield, 2) + '%').join(' · ') + (up ? ' (' + up[1] + ')' : '') : ''; });
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-curve]'); if (!b) return;
     curveSel[b.dataset.curve] = !curveSel[b.dataset.curve]; b.setAttribute('aria-pressed', String(curveSel[b.dataset.curve]));
