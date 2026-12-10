@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ZQ=F, SR3=F, ZF=F, UB=F, MBB, VMBS, JAAA, CMBS, BKLN, FLOT
-timestamp: 2026-12-10T11:35:07.924140
+timestamp: 2026-12-10T11:38:20.605093
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	dividend_yield	week_52_high	week_52_low	avg_volume
-ZQ=F	30 Day Federal Funds Futures,Fe	us	USD	95.67	17761		96.3825	95.67	70632
-SR3=F	Three-Month SOFR Futures,Dec-20	us	USD	95.7	107819		99.98	95.695	37
-ZF=F	5-Year T-Note Futures,Mar-2027	us	USD	104.4453	241312		110.2188	103.0312	1355080
-UB=F	Ultra U.S. Treasury Bond Future	us	USD	108.625	65847		122.9062	102.0312	437586
+ZQ=F	30 Day Federal Funds Futures,Fe	us	USD	95.67	18813		96.3825	95.67	70632
+SR3=F	Three-Month SOFR Futures,Dec-20	us	USD	95.7025	116985		99.98	95.695	37
+ZF=F	5-Year T-Note Futures,Mar-2027	us	USD	104.4609	242011		110.2188	103.0312	1355080
+UB=F	Ultra U.S. Treasury Bond Future	us	USD	108.6875	66229		122.9062	102.0312	437586
 MBB	iShares MBS ETF	us	USD	91.27	6838491	4.44	96.97	88.58	5889868
 VMBS	Vanguard Mortgage-Backed Securi	us	USD	45.26	2486070	4.33	47.9	43.95	2362142
 JAAA	Janus Henderson AAA CLO ETF	us	USD	50.55	7260046	5.23	50.82	50.32	7818582
 CMBS	iShares CMBS Bond ETF	us	USD	47.71	26765	3.71	49.89	47.09	65615
-BKLN	Invesco Senior Loan ETF	us	USD	20.51	7816417	6.39	21.07	20.11	12460698
-FLOT	iShares Floating Rate Bond ETF	us	USD	50.86	2921793	4.24	51.08	50.67	2192073
+BKLN	Invesco Senior Loan ETF	us	USD	20.51	7816417	6.39	21.07	20.11	12454722
+FLOT	iShares Floating Rate Bond ETF	us	USD	50.86	2921793	4.24	51.08	50.67	2209939
 ```
