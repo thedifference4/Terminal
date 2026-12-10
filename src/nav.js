@@ -12,7 +12,7 @@
     'funds/FSRT': ['funds', 'FUND'], 'funds/FCAT': ['funds', 'FUND'], 'funds/FDES': ['funds', 'FUND'], 'funds/BETF': ['fixed', 'WB'],
     'credit/NPL': ['credit', 'TRCR'], 'private/KIRA': ['eco', 'BOP'], 'private/TRPM': ['eco', 'BOP'], 'private/ALTS': ['funds', 'ETF'], 'private/RLAS': ['funds', 'ETF'], 'private/PCRD': ['credit', 'CRPR'],
     'mm/TLC': ['mm', 'BTMM'], 'mm/REAL': ['mm', 'BTMM'], 'mm/CP': ['mm', 'LIQ'],
-    'ship/TRPT': ['ship', 'SEA'], 'ship/CHKP': ['ship', 'SEA'], 'ship/HVLM': ['ship', 'AIR'], 'ship/KARA': ['ship', 'AIR'], 'ship/AIS': ['ship', 'LIVE', 'SEA'], 'ship/HAVA': ['ship', 'LIVE', 'AIR'], 'ship/DTIC': ['eco', 'BOP'], 'deriv/BSM': ['deriv', 'OVME'], 'fixed/NIM': ['fixed', 'AUCR'], 'deriv/ICVS': ['deriv', 'SWPM'], 'deriv/OVCV': ['deriv', 'OVME'], 'deriv/OVDV': ['deriv', 'VOL'], 'heat/HMAP': ['equity', 'HMAP'], 'heat/TEMEL': ['equity', 'HMAP', 'TT'], 'heat/BIST': ['equity', 'HMAP', 'BIST'], 'heat/BISTX': ['equity', 'HMAP', 'BISTX'], 'heat/NDX': ['equity', 'HMAP', 'NDX'], 'heat/USX': ['equity', 'HMAP', 'USX']
+    'ship/NAVL': ['ship', 'AIR'], 'ship/TRPT': ['ship', 'SEA'], 'ship/CHKP': ['ship', 'SEA'], 'ship/HVLM': ['ship', 'AIR'], 'ship/KARA': ['ship', 'AIR'], 'ship/AIS': ['ship', 'LIVE', 'SEA'], 'ship/HAVA': ['ship', 'LIVE', 'AIR'], 'ship/DTIC': ['eco', 'BOP'], 'deriv/BSM': ['deriv', 'OVME'], 'fixed/NIM': ['fixed', 'AUCR'], 'deriv/ICVS': ['deriv', 'SWPM'], 'deriv/OVCV': ['deriv', 'OVME'], 'deriv/OVDV': ['deriv', 'VOL'], 'heat/HMAP': ['equity', 'HMAP'], 'heat/TEMEL': ['equity', 'HMAP', 'TT'], 'heat/BIST': ['equity', 'HMAP', 'BIST'], 'heat/BISTX': ['equity', 'HMAP', 'BISTX'], 'heat/NDX': ['equity', 'HMAP', 'NDX'], 'heat/USX': ['equity', 'HMAP', 'USX']
   };
   // Logistics › LIVE: vessels or flights
   function setLive(u) {

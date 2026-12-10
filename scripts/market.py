@@ -4,7 +4,7 @@
   usd, gold_hist                daily OHLC, 3 months            borsapy FX (same source as Borsa MCP)
   xu100_daily, xu100_hist, bist XU100 daily / weekly / summary  borsapy Index
   gainers, losers               BIST 100 stocks moving ≥ 3 %    yfinance (universe = heat_bist.txt)
-  nav_h                         shipping names, monthly closes  yfinance
+  nav_h                         shipping names, weekly closes  yfinance
   etr*, wir*, b30r*, pmr*, pmrt return tables per window        yfinance (+ USD/TRY for the currency leg)
   bsa*                          sector-index base closes        borsapy Index
 Every file keeps its layout; a file whose data cannot be built is left untouched. `python3 scripts/market.py usd xu100 returns` runs only those parts (usd, gold_hist, xu100, movers, nav_h, returns, bsa).
@@ -193,10 +193,11 @@ def nav_h(name='nav_h'):
         c = cl[s][cl[s].index >= pd.Timestamp(start)]
         if len(c) < 20:
             continue
-        pts = [c.index[0]] + list(c.groupby([c.index.year, c.index.month]).apply(lambda x: x.index[-1]))
+        iso = c.index.isocalendar()  # last close of each ISO week (the page's 1M / 3M / 1Y changes read these points)
+        pts = [c.index[0]] + list(c.groupby([iso.year.values, iso.week.values]).apply(lambda x: x.index[-1]))
         pts = sorted(set(pts))
         data = [{'date': p.strftime('%Y-%m-%d'), 'close': round(float(c[p]), 4)} for p in pts]
-        rows.append([s, data[0]['date'], data[-1]['date'], json.dumps(data, ensure_ascii=False), str(len(data)), '1mo'])
+        rows.append([s, data[0]['date'], data[-1]['date'], json.dumps(data, ensure_ascii=False), str(len(data)), '1wk'])
     if not rows:
         raise RuntimeError('veri yok')
     meta = set_meta(meta_block(txt), timestamp=stamp(), source='yfinance')

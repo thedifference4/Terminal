@@ -3,9 +3,9 @@
 // via its public ArcGIS REST API; VesselFinder's free embed for the live AIS map; EVDS balance of payments already in the page.
 (function () {
   const BASE = 'https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/';
-  const CHOKE = [['chokepoint3', 'İstanbul Boğazı', '#ff4545'], ['chokepoint1', 'Süveyş Kanalı', '#ffa028'], ['chokepoint4', 'Bab el-Mandeb', '#c86bff'], ['chokepoint6', 'Hürmüz Boğazı', '#3cc8f0'],
-    ['chokepoint8', 'Cebelitarık', '#2ee66b'], ['chokepoint7', 'Ümit Burnu', '#e8e8e8'], ['chokepoint2', 'Panama Kanalı', '#ff6b9a'], ['chokepoint28', 'Kerç Boğazı', '#ffd23c'], ['chokepoint5', 'Malakka Boğazı', '#8a8aff']];
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const CHOKE = [['chokepoint3', 'Bosphorus', '#ff4545'], ['chokepoint1', 'Suez Canal', '#ffa028'], ['chokepoint4', 'Bab el-Mandeb', '#c86bff'], ['chokepoint6', 'Strait of Hormuz', '#3cc8f0'],
+    ['chokepoint8', 'Gibraltar', '#2ee66b'], ['chokepoint7', 'Cape of Good Hope', '#e8e8e8'], ['chokepoint2', 'Panama Canal', '#ff6b9a'], ['chokepoint28', 'Kerch Strait', '#ffd23c'], ['chokepoint5', 'Strait of Malacca', '#8a8aff']];
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => v == null || !isFinite(v) ? '—' : L.format(',.' + (d == null ? 1 : d) + 'f')(v);
   const isN = (v) => typeof v === 'number' && isFinite(v);
   const sgn = (v) => v > 0 ? '+' : v < 0 ? '−' : '';
@@ -75,7 +75,7 @@
       const portRows = (await pool(TR_PORTS, 3, async (id) => {
         try { const rows = []; for (let off = 0; off < 3000; off += 1000) { const r = await q('Daily_Ports_Data', { where: `portid = '${id}' AND date >= DATE '${d0}'`, outFields: PO, orderByFields: 'date', resultOffset: off, resultRecordCount: 1000 }); rows.push(...r.rows); if (!r.more) break; } return rows; } catch (e) { console.warn('ship port', id, e); return null; }
       }));
-      const okPorts = portRows.filter(Boolean); if (okPorts.length < TR_PORTS.length / 2) throw new Error('liman sorgularının çoğu başarısız (' + okPorts.length + '/' + TR_PORTS.length + ')');
+      const okPorts = portRows.filter(Boolean); if (okPorts.length < TR_PORTS.length / 2) throw new Error('most port queries failed (' + okPorts.length + '/' + TR_PORTS.length + ')');
       S.portsMissing = TR_PORTS.length - okPorts.length;
       allPort = okPorts.flat();
       const trBy = new Map(); allPort.forEach((r) => { const k = dkey(r.date); const o = trBy.get(k) || (trBy.set(k, { date: k }), trBy.get(k)); PF.forEach((f) => { o[f] = (o[f] || 0) + (r[f] || 0); }); });
@@ -84,7 +84,7 @@
 
       // dense daily Türkiye series
       const by = new Map(tr.map((r) => [dkey(r.date), r]));
-      const keys = Array.from(by.keys()).sort(); if (!keys.length) throw new Error('PortWatch boş döndü');
+      const keys = Array.from(by.keys()).sort(); if (!keys.length) throw new Error('PortWatch returned nothing');
       const days = []; for (let t = Date.parse(keys[0]); t <= Date.parse(keys[keys.length - 1]); t += DAY) { const r = by.get(iso(t)) || {}; const o = { date: iso(t), t }; PF.forEach((f) => { o[f] = r[f] || 0; }); days.push(o); }
       PF.forEach((f) => { const m = roll(days, f, 7); days.forEach((d, i) => { d[f + '_7'] = m[i]; }); });
       S.tr = days; S.last = days[days.length - 1].date;
@@ -119,7 +119,7 @@
   document.addEventListener('DOMContentLoaded', () => setTimeout(() => { if (S.st === 'idle') load(); }, 1500));
   const ensure = () => { if (S.st === 'idle') load(); return S.st === 'ok'; };
   const NAMES = [];
-  const draw = (name, fn) => { NAMES.push(name); dash.draw(name, (el) => { if (!ensure()) { if (!el.closest('.kv')) { el.replaceChildren(); const p = document.createElement('div'); p.className = 'tt-empty'; p.textContent = S.st === 'err' ? 'PortWatch verisi alınamadı: ' + S.err : 'PortWatch verisi yükleniyor…'; el.appendChild(p); } else el.textContent = S.st === 'err' ? '—' : '…'; return; } fn(el); }); };
+  const draw = (name, fn) => { NAMES.push(name); dash.draw(name, (el) => { if (!ensure()) { if (!el.closest('.kv')) { el.replaceChildren(); const p = document.createElement('div'); p.className = 'tt-empty'; p.textContent = S.st === 'err' ? 'PortWatch data unavailable: ' + S.err : 'Loading PortWatch data…'; el.appendChild(p); } else el.textContent = S.st === 'err' ? '—' : '…'; return; } fn(el); }); };
   function redraw() { NAMES.forEach((n) => window.TTredraw && window.TTredraw(n)); }
   const tone = (el, v) => { el.classList.toggle('up', isN(v) && v > 0.05); el.classList.toggle('dn', isN(v) && v < -0.05); };
   const kv = (name, fn) => draw(name, (el) => { const r = fn(); el.textContent = r && r.text != null ? r.text : '—'; if (r && 'tone' in r) tone(el, r.tone); });
@@ -128,33 +128,33 @@
   const D = (s) => TT.parseD(s);
 
   // KPIs
-  kv('sh-k-calls', () => ({ text: N(TRL().portcalls_7, 0) + '/gün' }));
-  kv('sh-k-calls-c', () => { const y = TRY(); const v = y && pch(TRL().portcalls_7, y.portcalls_7); return { text: 'TR liman çağrısı, 7G ort. · yıllık ' + PC(v), tone: v }; });
-  kv('sh-k-exp', () => ({ text: N(TRL().export_7 / 1000, 0) + ' bin t' }));
-  kv('sh-k-exp-c', () => { const y = TRY(); const v = y && pch(TRL().export_7, y.export_7); return { text: 'deniz yolu ihracat/gün · yıllık ' + PC(v), tone: v }; });
-  kv('sh-k-imp', () => ({ text: N(TRL().import_7 / 1000, 0) + ' bin t' }));
-  kv('sh-k-imp-c', () => { const y = TRY(); const v = y && pch(TRL().import_7, y.import_7); return { text: 'deniz yolu ithalat/gün · yıllık ' + PC(v) }; });
+  kv('sh-k-calls', () => ({ text: N(TRL().portcalls_7, 0) + '/day' }));
+  kv('sh-k-calls-c', () => { const y = TRY(); const v = y && pch(TRL().portcalls_7, y.portcalls_7); return { text: 'TR port calls, 7D avg · y/y ' + PC(v), tone: v }; });
+  kv('sh-k-exp', () => ({ text: N(TRL().export_7 / 1000, 0) + 'k t' }));
+  kv('sh-k-exp-c', () => { const y = TRY(); const v = y && pch(TRL().export_7, y.export_7); return { text: 'seaborne exports/day · y/y ' + PC(v), tone: v }; });
+  kv('sh-k-imp', () => ({ text: N(TRL().import_7 / 1000, 0) + 'k t' }));
+  kv('sh-k-imp-c', () => { const y = TRY(); const v = y && pch(TRL().import_7, y.import_7); return { text: 'seaborne imports/day · y/y ' + PC(v) }; });
   kv('sh-k-ratio', () => ({ text: N(TRL().export_7 / TRL().import_7, 2) + '×' }));
-  kv('sh-k-ratio-c', () => { const y = TRY(); return { text: 'ihracat/ithalat tonaj · 1Y önce ' + (y ? N(y.export_7 / y.import_7, 2) + '×' : '—') }; });
-  kv('sh-k-bos', () => { const c = CK('chokepoint3'); return c && { text: N(c.n7, 0) + '/gün' }; });
-  kv('sh-k-bos-c', () => { const c = CK('chokepoint3'); return c && { text: 'İstanbul Boğazı geçişi · yıllık ' + PC(c.yoy), tone: c.yoy }; });
-  kv('sh-k-suez', () => { const c = CK('chokepoint1'); return c && { text: N(c.n7, 0) + '/gün' }; });
-  kv('sh-k-suez-c', () => { const c = CK('chokepoint1'); return c && { text: 'Süveyş geçişi · yıllık ' + PC(c.yoy) + ' · veri ' + TT.dt(c.last), tone: c.yoy }; });
+  kv('sh-k-ratio-c', () => { const y = TRY(); return { text: 'export/import tonnage · 1Y ago ' + (y ? N(y.export_7 / y.import_7, 2) + '×' : '—') }; });
+  kv('sh-k-bos', () => { const c = CK('chokepoint3'); return c && { text: N(c.n7, 0) + '/day' }; });
+  kv('sh-k-bos-c', () => { const c = CK('chokepoint3'); return c && { text: 'Bosphorus transits · y/y ' + PC(c.yoy), tone: c.yoy }; });
+  kv('sh-k-suez', () => { const c = CK('chokepoint1'); return c && { text: N(c.n7, 0) + '/day' }; });
+  kv('sh-k-suez-c', () => { const c = CK('chokepoint1'); return c && { text: 'Suez transits · y/y ' + PC(c.yoy) + ' · veri ' + TT.dt(c.last), tone: c.yoy }; });
 
   // TRPT: Türkiye ports
   const last365 = (a) => a.filter((x) => x.t >= Date.parse(S.last) - 365 * DAY);
   draw('sh-tr-ton', (el) => { const d = last365(S.tr); TT.chart(el, [
-    { name: 'İhracat (bin t/gün, 7G)', color: '#2ee66b', width: 2.2, values: d.map((x) => ({ x: D(x.date), y: x.export_7 / 1000 })) },
-    { name: 'İthalat (bin t/gün, 7G)', color: '#ff6b6b', width: 2.2, values: d.map((x) => ({ x: D(x.date), y: x.import_7 / 1000 })) },
-    { name: 'İhracat, 1Y önce', color: '#2ee66b', dash: true, width: 1, values: d.map((x) => { const y = S.tr.find((z) => z.t === x.t - 364 * DAY); return { x: D(x.date), y: y && y.export_7 != null ? y.export_7 / 1000 : null }; }) }],
-  { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 0) + ' bin t' }); });
-  draw('sh-tr-type', (el) => { const d = last365(S.tr); const f = (k, n, c, w) => ({ name: n, color: c, width: w || 1.6, values: d.map((x) => ({ x: D(x.date), y: x[k + '_7'] })) }); TT.chart(el, [f('portcalls', 'Toplam', '#ffa028', 2.4), f('portcalls_general_cargo', 'Genel kargo', '#e8e8e8'), f('portcalls_tanker', 'Tanker', '#ff4545'), f('portcalls_dry_bulk', 'Dökme', '#c86bff'), f('portcalls_container', 'Konteyner', '#3cc8f0'), f('portcalls_roro', 'Ro-Ro', '#2ee66b')], { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' çağrı' }); });
+    { name: 'Exports (k t/day, 7D)', color: '#2ee66b', width: 2.2, values: d.map((x) => ({ x: D(x.date), y: x.export_7 / 1000 })) },
+    { name: 'Imports (k t/day, 7D)', color: '#ff6b6b', width: 2.2, values: d.map((x) => ({ x: D(x.date), y: x.import_7 / 1000 })) },
+    { name: 'Exports, 1Y ago', color: '#2ee66b', dash: true, width: 1, values: d.map((x) => { const y = S.tr.find((z) => z.t === x.t - 364 * DAY); return { x: D(x.date), y: y && y.export_7 != null ? y.export_7 / 1000 : null }; }) }],
+  { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 0) + 'k t' }); });
+  draw('sh-tr-type', (el) => { const d = last365(S.tr); const f = (k, n, c, w) => ({ name: n, color: c, width: w || 1.6, values: d.map((x) => ({ x: D(x.date), y: x[k + '_7'] })) }); TT.chart(el, [f('portcalls', 'Total', '#ffa028', 2.4), f('portcalls_general_cargo', 'General cargo', '#e8e8e8'), f('portcalls_tanker', 'Tanker', '#ff4545'), f('portcalls_dry_bulk', 'Dry bulk', '#c86bff'), f('portcalls_container', 'Container', '#3cc8f0'), f('portcalls_roro', 'Ro-Ro', '#2ee66b')], { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' calls' }); });
   draw('sh-ports', (tb) => {
     tb.replaceChildren();
     S.ports.slice(0, 25).forEach((r, i) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
       c((i + 1) + '.', 'mu'); c(r.name, 'hi'); c(N(r.calls, 0), 'r yl'); tone(c(PC(r.calls_y), 'r'), r.calls_y); c(N(r.exp / 1000, 0), 'r'); c(N(r.imp / 1000, 0), 'r'); c(r.imp ? N(r.exp / r.imp, 2) + '×' : '—', 'r'); tone(c(PC(r.ton_y), 'r'), r.ton_y); c(N(r.tank, 0) + '%', 'r mu'); c(N(r.cont, 0) + '%', 'r mu'); });
   });
-  draw('sh-ports-s', (el) => { el.textContent = 'son 4 hafta · ' + TT.dt(S.last) + '\'e kadar · tonaj bin t · yıllık = geçen yılın aynı 4 haftası'; });
+  draw('sh-ports-s', (el) => { el.textContent = 'last 4 weeks to ' + TT.dt(S.last) + ' · tonnage k t · y/y = same 4 weeks last year'; });
 
   // CHKP: chokepoints
   draw('sh-chk', (tb) => {
@@ -164,9 +164,9 @@
   });
   draw('sh-chk-yoy', (el) => { TT.hbars(el, S.chk.filter((r) => isN(r.yoy)).sort((a, b) => b.yoy - a.yoy).map((r) => ({ label: r.name, v: r.yoy, hl: r.id === 'chokepoint3' })), { lw: 130, rh: 20, fmt: (v) => PC(v) }); });
   draw('sh-bos', (el) => { const c = CK('chokepoint3'); if (!c) return; const d = c.d.filter((x) => x.t >= Date.parse(c.last) - 365 * DAY);
-    TT.chart(el, [{ name: 'Toplam (7G)', color: '#ff4545', width: 2.4, values: d.map((x) => ({ x: D(x.date), y: x.n_7 })) }, { name: 'Tanker', color: '#ffa028', width: 1.6, values: d.map((x) => ({ x: D(x.date), y: x.tank_7 })) }, { name: 'Kargo', color: '#3cc8f0', width: 1.6, values: d.map((x) => ({ x: D(x.date), y: x.cargo_7 })) },
-      { name: 'Toplam, 1Y önce', color: '#ff4545', dash: true, width: 1, values: d.map((x) => { const y = c.d.find((z) => z.t === x.t - 364 * DAY); return { x: D(x.date), y: y ? y.n_7 : null }; }) }], { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' gemi' }); });
-  draw('sh-red', (el) => { const ids = ['chokepoint1', 'chokepoint4', 'chokepoint6', 'chokepoint7']; TT.chart(el, ids.map(CK).filter(Boolean).map((c) => ({ name: c.name, color: c.color, width: 1.8, values: c.d.filter((x) => x.n_7 != null).map((x) => ({ x: D(x.date), y: x.n_7 })) })), { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' gemi/gün' }); });
+    TT.chart(el, [{ name: 'Toplam (7G)', color: '#ff4545', width: 2.4, values: d.map((x) => ({ x: D(x.date), y: x.n_7 })) }, { name: 'Tanker', color: '#ffa028', width: 1.6, values: d.map((x) => ({ x: D(x.date), y: x.tank_7 })) }, { name: 'Cargo', color: '#3cc8f0', width: 1.6, values: d.map((x) => ({ x: D(x.date), y: x.cargo_7 })) },
+      { name: 'Total, 1Y ago', color: '#ff4545', dash: true, width: 1, values: d.map((x) => { const y = c.d.find((z) => z.t === x.t - 364 * DAY); return { x: D(x.date), y: y ? y.n_7 : null }; }) }], { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' gemi' }); });
+  draw('sh-red', (el) => { const ids = ['chokepoint1', 'chokepoint4', 'chokepoint6', 'chokepoint7']; TT.chart(el, ids.map(CK).filter(Boolean).map((c) => ({ name: c.name, color: c.color, width: 1.8, values: c.d.filter((x) => x.n_7 != null).map((x) => ({ x: D(x.date), y: x.n_7 })) })), { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 1) + ' ships/day' }); });
 
   // DTIC: monthly seaborne trade + EVDS external balance
   draw('sh-mon-exp', (el) => TT.bars(el, S.mon.filter((x) => isN(x.exp_y)).map((x) => ({ x: D(x.m + '-01'), y: x.exp_y })), { label: 'Seaborne export tonnage, y/y %', signColor: true, height: 150, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => PC(v) }));
@@ -179,10 +179,10 @@
   // EVDS balance of payments, already embedded (not dependent on PortWatch)
   dash.draw('sh-ca', (el) => { const d = dash.data('e_ext'); const s = d.status === 'ok' ? d.data.filter((r) => isN(r.ca)) : []; if (!s.length) return;
     const f = (k, n, c, w, ds) => ({ name: n, color: c, width: w, dash: ds, values: s.filter((r) => isN(r[k])).map((r) => ({ x: D(r.date), y: r[k] / 1000 })) });
-    TT.chart(el, [f('ca_12m', 'Cari denge, 12A', '#ffd23c', 2.4), f('energy_12m', 'Enerji dengesi, 12A', '#ff6b6b', 1.6), f('core_12m', 'Altın & enerji hariç, 12A', '#2ee66b', 1.6), f('gold_12m', 'Altın dengesi, 12A', '#ffa028', 1.2, true)], { height: 230, yFmt: (v) => '$' + N(v, 0) + 'mr', tipFmt: (v) => '$' + N(v, 1) + 'mr', refs: [{ y: 0, label: '0' }] }); });
+    TT.chart(el, [f('ca_12m', 'Current account, 12M', '#ffd23c', 2.4), f('energy_12m', 'Energy balance, 12M', '#ff6b6b', 1.6), f('core_12m', 'Ex gold & energy, 12M', '#2ee66b', 1.6), f('gold_12m', 'Gold balance, 12M', '#ffa028', 1.2, true)], { height: 230, yFmt: (v) => '$' + N(v, 0) + 'mr', tipFmt: (v) => '$' + N(v, 1) + 'mr', refs: [{ y: 0, label: '0' }] }); });
 
   // AIS: VesselFinder live map in a sandboxed srcdoc iframe
-  const AREAS = { BOS: ['İstanbul Boğazı', 41.12, 29.06, 11], CNK: ['Çanakkale', 40.2, 26.45, 10], MRM: ['Marmara · Ambarlı', 40.85, 28.7, 9], IZT: ['İzmit Körfezi', 40.74, 29.65, 11], ALI: ['İzmir · Aliağa', 38.7, 26.85, 10], MER: ['Mersin', 36.75, 34.65, 11], ISK: ['İskenderun · Ceyhan', 36.75, 35.95, 10], KRD: ['Karadeniz', 43.0, 34.0, 6], SUE: ['Süveyş', 30.3, 32.45, 8], BAB: ['Bab el-Mandeb', 12.8, 43.3, 8], HOR: ['Hürmüz', 26.4, 56.4, 8] };
+  const AREAS = { BOS: ['Bosphorus', 41.12, 29.06, 11], CNK: ['Dardanelles', 40.2, 26.45, 10], MRM: ['Marmara · Ambarlı', 40.85, 28.7, 9], IZT: ['Gulf of İzmit', 40.74, 29.65, 11], ALI: ['İzmir · Aliağa', 38.7, 26.85, 10], MER: ['Mersin', 36.75, 34.65, 11], ISK: ['İskenderun · Ceyhan', 36.75, 35.95, 10], KRD: ['Karadeniz', 43.0, 34.0, 6], SUE: ['Suez', 30.3, 32.45, 8], BAB: ['Bab el-Mandeb', 12.8, 43.3, 8], HOR: ['Hormuz', 26.4, 56.4, 8] };
   let area = 'BOS'; try { area = localStorage.getItem('tl-ais') || 'BOS'; } catch (e) { /* ignore */ }
   dash.draw('sh-ais-btn', (el) => {
     if (el.childElementCount) return;
@@ -191,7 +191,7 @@
   dash.draw('sh-ais', (el) => {
     if (el.offsetParent === null || el.dataset.area === area) return;
     el.dataset.area = area; const a = AREAS[area];
-    const f = document.createElement('iframe'); f.title = 'Canlı AIS gemi haritası · ' + a[0]; f.loading = 'lazy'; f.style.cssText = 'width:100%;height:560px;border:0;display:block;background:#0a0a0a';
+    const f = document.createElement('iframe'); f.title = 'Live AIS vessel map · ' + a[0]; f.loading = 'lazy'; f.style.cssText = 'width:100%;height:560px;border:0;display:block;background:#0a0a0a';
     f.srcdoc = `<!DOCTYPE html><html><body style="margin:0;background:#0a0a0a"><script>var width="100%";var height="560";var latitude="${a[1]}";var longitude="${a[2]}";var zoom="${a[3]}";var names=${a[3] >= 10};<\/script><script src="https://www.vesselfinder.com/aismap.js"><\/script></body></html>`;
     el.replaceChildren(f);
   });
