@@ -1,14 +1,14 @@
 ## metadata
 market: us
 symbols: ARCC, OBDC, BXSL, FSK, MAIN, HTGC, GBDC, PSEC, BIZD, PSP
-timestamp: 2026-12-10T11:50:02.998284
+timestamp: 2026-12-10T12:04:27.266520
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	market_cap	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume	roe	beta	forward_pe
-ARCC	Ares Capital Corporation	us	USD	18.57	4637316	13411160064	15.47	0.96	10.36	21.14	17.4	4486422	0.0619	0.64	9.55
+ARCC	Ares Capital Corporation	us	USD	18.57	4637316	13411160064	15.47	0.96	10.36	21.14	17.4	4491850	0.0619	0.64	9.55
 OBDC	Blue Owl Capital Corporation	us	USD	10.41	4542128	5101208576	15.31	0.73	12.74	13.45	9.813	4157350	0.0466	0.67	7.64
 BXSL	Blackstone Secured Lending Fund	us	USD	22.12	2254408	5160255488	18.75	0.88	13.94	28.59	21.91	1597257	0.0457	0.45	8.73
 FSK	FS KKR Capital Corp.	us	USD	10.98	1926751	3003389696		0.6	15.94	15.771	9.72	2195558	-0.0913	0.91	7.42

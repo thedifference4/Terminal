@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-10 14:31 Istanbul
+updated: 2026-12-10 15:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-10	DEVA	Finansman	TRSDEVAA2719 ISIN kodlu tahvilin dördüncü kupon ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709866
+2026-12-10	REEDR	Özel durum	reeder W1 Unfold Yeni Ürün Segmenti ve Ticari Büyüme Hedefleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709845
+2026-12-10	AKBNK	Finansman	XS3092028649 ISIN Kodlu Tahvilin İtfası (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709843
 2026-12-10	EGEGY	Özel durum	Kekliktepe Projesi Yapı Kullanma İzin Belgesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709831
 2026-12-10	MINTF	Finansman	TRFMINT32711 ISIN Kodlu Kıymetin 1. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709826
 2026-12-10	SMRTG	Finansman	TRFSMARA2614 ISIN Kodlu Finansman Bonosu Anapara ve Kupon Ödemesi (İtfa)	KAP	https://www.kap.org.tr/tr/Bildirim/1709818
@@ -20,7 +23,6 @@ date	code	type	summary	source	url
 2026-12-10	JANTS	Yönetim	Esas Sözleşme Madde 6 Kayıtlı Sermaye Tadili	KAP	https://www.kap.org.tr/tr/Bildirim/1709729
 2026-12-10	MCARD	Yeni iş	Kurumsal kart hizmetlerine ilişkin yeni sözleşme imzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709725
 2026-12-10	AEFES	Finansman	TRFEFES62712 ISIN Kodlu Tahvilin 2. Kupon Faiz Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709715
-2026-12-10	AKBNK	Finansman	Nitelikli Yatırımcılara Yapılan Tahvil İhracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709682
 2026-12-10	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709640
 2026-12-10	PAHOL	Özel durum	Bağlı Ortaklığımız ADEN Pellet?in İtalyan Bir Şirket ile Uzun Dönemli Pellet Tedarik Anlaşması İmzalaması	KAP	https://www.kap.org.tr/tr/Bildirim/1709639
 2026-12-10	BLUME	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1709638
@@ -59,7 +61,6 @@ date	code	type	summary	source	url
 2026-12-09	EKDMR	Yönetim	2027 yılına ilişkin olarak Bağımsız Denetim Kuruluşunun seçilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709557
 2026-12-09	NETGL	Temettü	2026 Olağanüstü Genel Kurul Çağrı İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1709554
 2026-12-09	PLTUR	Özel durum	Pay Sahipleri Tarafından Pay Devir Sözleşmesi İptali hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709548
-2026-12-09	METEN	Finansman	TRFMTGNA2611 ISIN Kodlu Kıymet Anapara ve Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709539
 2026-12-09	MTRKS	Finansal	2026 Yılı 3.Çeyrek Dönemi Revize Faaliyet Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709536
 2026-12-09	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 09.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709535
 2026-12-09	JANTS	Sermaye	Kayıtı Sermaye Tavanı Artışı ve Süre Uzatımı	KAP	https://www.kap.org.tr/tr/Bildirim/1709529
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-07	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1708042
 2026-12-07	AGESA	Özel durum	01.01.2026 - 30.11.2026 Dönemine Ait Prim Üretimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708025
 2026-12-07	ANHYT	Özel durum	01.01.2026-30.11.2026 dönemine ait prim üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708021
-2026-12-07	KRDMA	Özel durum	Cezayir'e ray tedariki için imzalanan iki sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1708017
 ```
