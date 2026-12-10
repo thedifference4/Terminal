@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-10 14:57 Istanbul
+updated: 2026-12-10 16:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-10	TRYKI	Finansman	TRSTRYK92710 ISIN Kodlu Tahvilin 3.Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709939
+2026-12-10	DUNYH	Yatırım	Yatırımcı İlişkileri Bölümü Yöneticisi ve Bu Göreve Bağlı Olarak Kurumsal Yönetim Komite Üyesi Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1709922
+2026-12-10	DTRND	Finansman	TRFDGTR32715 ISIN Kodlu Finansman Bonosunun 1. Kupon Dönemi İçin Kupon Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709917
+2026-12-10	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1709915
+2026-12-10	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1709914
+2026-12-10	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1709913
+2026-12-10	CEMTS	Yatırım	Hassas Ölçü Haddeleme Sistemi yatırımı	KAP	https://www.kap.org.tr/tr/Bildirim/1709912
 2026-12-10	DEVA	Finansman	TRSDEVAA2719 ISIN kodlu tahvilin dördüncü kupon ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709866
 2026-12-10	REEDR	Özel durum	reeder W1 Unfold Yeni Ürün Segmenti ve Ticari Büyüme Hedefleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709845
 2026-12-10	AKBNK	Finansman	XS3092028649 ISIN Kodlu Tahvilin İtfası (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709843
@@ -27,7 +34,6 @@ date	code	type	summary	source	url
 2026-12-10	PAHOL	Özel durum	Bağlı Ortaklığımız ADEN Pellet?in İtalyan Bir Şirket ile Uzun Dönemli Pellet Tedarik Anlaşması İmzalaması	KAP	https://www.kap.org.tr/tr/Bildirim/1709639
 2026-12-10	BLUME	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1709638
 2026-12-10	MPARK	Finansman	TRSMLPCA2814 ISIN Kodlu 4.000.000.000 TL Tutarında Özel Sektör Tahvili İhracı Hakkında Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1709637
-2026-12-10	DTRND	Finansman	TRFDGTR32715 ISIN Kodlu Finansman Bonosunun 1. Kupon Dönemi İçin Faiz Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709636
 2026-12-10	DCTTR	Özel durum	Bağlı Ortaklık Tedarik Sözleşmesi Yenilemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709633
 2026-12-10	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1709632
 2026-12-10	ARDYZ	Geri alım	09.12.2026 Tarihli Hisse Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709628
@@ -53,7 +59,6 @@ date	code	type	summary	source	url
 2026-12-09	ATLAS	Ortak işlemi	Pay Satım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1709585
 2026-12-09	KERVN	Özel durum	Şirketimiz Hakim Ortağı Zeynep Tümer'in Sahibi Olduğu Paylar Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709584
 2026-12-09	AYES	Geri alım	09.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709583
-2026-12-09	MARBL	Finansman	Kredi Temini Hakkında Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1709581
 2026-12-09	PCILT	Geri alım	09.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709564
 2026-12-09	BORSK	Geri alım	09.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709561
 2026-12-09	TURSG	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709560
@@ -159,9 +164,4 @@ date	code	type	summary	source	url
 2026-12-07	TEKTU	Yönetim	Yönetim Kurulu Başkan ve Başkan Vekili Seçimi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708069
 2026-12-07	IZINV	Yönetim	Bağımsız Yönetim Kurulu Üyesi Olarak Atanan Turkay Özdemir?in Bağımsızlık Beyanı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1708054
 2026-12-07	LYDYE	Sermaye	Bedelsiz Sermaye Artırımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1708051
-2026-12-07	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708050
-2026-12-07	GLYHO	Sermaye	Bağlı Ortaklıkların sermaye artırımlarına iştirak edilmesi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1708049
-2026-12-07	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1708042
-2026-12-07	AGESA	Özel durum	01.01.2026 - 30.11.2026 Dönemine Ait Prim Üretimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708025
-2026-12-07	ANHYT	Özel durum	01.01.2026-30.11.2026 dönemine ait prim üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708021
 ```
