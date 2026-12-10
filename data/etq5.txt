@@ -1,14 +1,14 @@
 ## metadata
 market: us
 symbols: ARKK, XBI, ITA, KRE, XHB, TAN, ICLN, URA, LIT, COPX
-timestamp: 2026-12-10T10:03:30.011889
+timestamp: 2026-12-10T10:18:37.629761
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-ARKK	ARK Innovation ETF	us	USD	72.06	3254178	46.51	0	94.82	62.685	5352311
+ARKK	ARK Innovation ETF	us	USD	72.06	3254178	38.05	0	94.82	62.685	5352311
 XBI	State Street SPDR S&P Biotech E	us	USD	160.52	6144063		0.34	169.89	118.19	9254646
 ITA	iShares U.S. Aerospace & Defens	us	USD	74	2140952	30.41	0.26	85.5333	65.7867	2493241
 KRE	State Street SPDR S&P Regional 	us	USD	65.15	34534702	11.03	2.32	78.35	61.8	16457731
