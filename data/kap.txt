@@ -1,9 +1,18 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-10 09:05 Istanbul
+updated: 2026-12-10 10:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-10	TRKNT	Finansman	TRFTURK62718 ISIN KODLU FİNANSMAN BONOSUNUN 2.TAKSİT İTFA ÖDEME TUTARI	KAP	https://www.kap.org.tr/tr/Bildirim/1709657
+2026-12-10	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709640
+2026-12-10	PAHOL	Özel durum	Bağlı Ortaklığımız ADEN Pellet?in İtalyan Bir Şirket ile Uzun Dönemli Pellet Tedarik Anlaşması İmzalaması	KAP	https://www.kap.org.tr/tr/Bildirim/1709639
+2026-12-10	BLUME	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1709638
+2026-12-10	MPARK	Finansman	TRSMLPCA2814 ISIN Kodlu 4.000.000.000 TL Tutarında Özel Sektör Tahvili İhracı Hakkında Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1709637
+2026-12-10	DTRND	Finansman	TRFDGTR32715 ISIN Kodlu Finansman Bonosunun 1. Kupon Dönemi İçin Faiz Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709636
+2026-12-10	DCTTR	Özel durum	Bağlı Ortaklık Tedarik Sözleşmesi Yenilemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709633
+2026-12-10	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1709632
+2026-12-10	ARDYZ	Geri alım	09.12.2026 Tarihli Hisse Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709628
 2026-12-10	AVOD	Özel durum	Basında Yer Alan Haber ve İddialara İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1709615
 2026-12-10	LIDFA	Finansman	TRFLDFK42718 ISIN Kodlu Bono Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709613
 2026-12-10	ZERGY	Geri alım	Geri alınan payların elden çıkartılması hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709607
@@ -33,8 +42,6 @@ date	code	type	summary	source	url
 2026-12-09	DAGI	Geri alım	09 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709559
 2026-12-09	KZGYO	Geri alım	09.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709558
 2026-12-09	EKDMR	Yönetim	2027 yılına ilişkin olarak Bağımsız Denetim Kuruluşunun seçilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709557
-2026-12-09	GEDZA	Geri alım	Pay Geri alımı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709556
-2026-12-09	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709555
 2026-12-09	NETGL	Temettü	2026 Olağanüstü Genel Kurul Çağrı İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1709554
 2026-12-09	PLTUR	Özel durum	Pay Sahipleri Tarafından Pay Devir Sözleşmesi İptali hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709548
 2026-12-09	METEN	Finansman	TRFMTGNA2611 ISIN Kodlu Kıymet Anapara ve Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709539
@@ -60,10 +67,7 @@ date	code	type	summary	source	url
 2026-12-09	AHGAZ	Özel durum	Bağlı Ortaklık Lisans Genişlemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709450
 2026-12-09	ENERY	Özel durum	Bağlı Ortaklık Lisans Genişlemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709449
 2026-12-09	KATVK	Finansman	TRDKTLMA2619 Yurtiçi Kira Sertifikası İhracının 4. Kupon Oranının Belirlenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709448
-2026-12-09	NURVK	Finansman	Gerçekleşmeyen İtfa/Getiri Ödemesi (WorqCompany Dış Ticaret A.Ş.)	KAP	https://www.kap.org.tr/tr/Bildirim/1709446
-2026-12-09	DNYVA	Finansman	TRSDVYS32814 ISIN Kodlu tahvilin 3.kupon ödemesinin gerçekleştirilememesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709443
 2026-12-09	HPY	Ortak işlemi	08.12.2026 Tarihli Özel durum açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1709423
-2026-12-09	LIDFA	Finansman	TRFLDFK42718 ISIN Kodlu Bono Kupon Oranı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709412
 2026-12-09	FONET	Yeni iş	Sivas İl Sağlık Müdürlüğü ile İmzalanan Sözleşme Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709347
 2026-12-09	HRKET	Sermaye	Bağlı Ortaklık Sermaye Artırımı Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1709342
 2026-12-09	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1709341
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-12-07	MEDTR	Yeni iş	Fethiye Devlet Hastanesi İhalesinin Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707855
 2026-12-07	ISGYO	Sermaye	Kayıtlı Sermaye Tavanı Süresinin Uzatılmasına Yönelik SPK Başvurusu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1707791
 2026-12-07	ISMEN	Halka arz	İş Yatırım Varant İhracı (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707771
-2026-12-07	ALBTN	Özel durum	Bağış ve Yardım Politikası Kabul Edilmesi (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1707728
-2026-12-07	GOODY	Yatırım	Yatırımcı İlişkileri Personeli	KAP	https://www.kap.org.tr/tr/Bildirim/1707644
-2026-12-07	ATLFA	Özel durum	Şube Kapanışı	KAP	https://www.kap.org.tr/tr/Bildirim/1707615
-2026-12-07	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1707570
 ```
