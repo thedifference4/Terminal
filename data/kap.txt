@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-11 12:06 Istanbul
+updated: 2026-12-11 13:00 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-11	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1710344
+2026-12-11	GYVAR	Finansman	TRDGYVR92716 ISIN Kodlu Kira Sertifikası 1. Dönem Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710340
 2026-12-11	HALKB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil Kupon İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1710311
 2026-12-11	FIN	Finansman	QNB Bank A.Ş Bono İtfasına İlişkin Kamuoyuna Duyuru (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710309
 2026-12-11	ISATR	Finansman	TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Bono Kupon ve İtfa Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710285
@@ -78,7 +80,6 @@ date	code	type	summary	source	url
 2026-12-10	KRGYO	Özel durum	Torun Center Ofis Kira Sözleşmesi hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710079
 2026-12-10	HALKB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil Kupon Oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1710067
 2026-12-10	YKR	Yönetim	Olağanüstü Genel Kurul Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1710064
-2026-12-10	AKTVK	Finansman	İhraç Belgesi ve Hukuki Durum Değerlendirme Raporu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710063
 2026-12-10	DURDO	Yatırım	Yatırımcı İlişkileri Yöneticisi ve Kurumsal Yönetim Komitesi Üyesi Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1710036
 2026-12-10	NURVK	Özel durum	WorqCompany Dış Ticaret A.Ş. İşlemine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710031
 2026-12-10	BETAE	Yönetim	Üst Düzey Yönetici Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1710028
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-08	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708963
 2026-12-08	IZMDC	Özel durum	İcra Kurulu Üyesinin Ayrılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708961
 2026-12-08	HEKTS	Sermaye	Tahsisli Sermaye Artırımına İlişkin Esas Sözleşme Tadil Tasarısı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1708956
-2026-12-08	ALKIM	Özel durum	Alkim Kağıt Sanayi ve Ticaret A.Ş.?ye Sermaye Avansının Kalan Kısmının Ödenmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708955
 ```
