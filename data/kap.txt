@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-11 11:05 Istanbul
+updated: 2026-12-11 12:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-11	HALKB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil Kupon İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1710311
+2026-12-11	FIN	Finansman	QNB Bank A.Ş Bono İtfasına İlişkin Kamuoyuna Duyuru (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710309
 2026-12-11	ISATR	Finansman	TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Bono Kupon ve İtfa Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710285
 2026-12-11	DGGYO	Özel durum	Sürdürülebilirlik Danışmanlığı Hizmet Sözleşmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710280
 2026-12-11	TRKNT	Finansman	TRFTURKA2611 ISIN Kodlu Finansman Bonosunun İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1710279
@@ -81,10 +83,8 @@ date	code	type	summary	source	url
 2026-12-10	NURVK	Özel durum	WorqCompany Dış Ticaret A.Ş. İşlemine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710031
 2026-12-10	BETAE	Yönetim	Üst Düzey Yönetici Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1710028
 2026-12-10	EKOS	Yeni iş	ULUDAĞ ELEKTRİK DAĞITIM A.Ş. 2026 Yılı 3. Etap Yatırım Malzemeleri Alım İhaleleri Sonucu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710012
-2026-12-10	LIDFA	Finansman	TRFLDFK32743 ISIN Kodlu Bono Kupon Oranı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710011
 2026-12-10	GSRAY	Yönetim	Yönetim Kurulu İstifası Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710008
 2026-12-10	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1710006
-2026-12-10	ISATR	Finansman	TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Finansman Bonosu kupon oranı açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1710005
 2026-12-10	ENPRA	Satış	Takipteki Kredi Portföyünden Satış	KAP	https://www.kap.org.tr/tr/Bildirim/1709995
 2026-12-10	FIN	Satış	Takipteki krediler portföyünde izlenen tahsili gecikmiş bir kısım alacağın satışı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709990
 2026-12-10	FONET	Yeni iş	İstanbul Kartal Koşuyolu Yüksek İhtisas Eğitim ve Araştırma Hastanesi tarafından yapılan ihale hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709960

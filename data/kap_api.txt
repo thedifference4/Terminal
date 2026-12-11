@@ -1,10 +1,17 @@
 ## metadata
 source: KAP www.kap.org.tr (disclosure/members/byCriteria, BIST şirketleri)
 window: son 7 gün
-updated: 2026-12-11 11:04 Istanbul
+updated: 2026-12-11 12:06 Istanbul
 ## data
 ```tsv
 time	code	company	subject	summary	class	category	period	late	corrective	attach	index
+2026-12-11 11:57	ZKBVR	ZKB VARLIK KİRALAMA A.Ş.	İhraç Tavanına İlişkin Bildirim	Kira Sertifikası İhracına İlişkin Yönetim Kurulu Kararı Alınması	Özel durum	STT	-				1710326
+2026-12-11 11:28	HALKB,THL	TÜRKİYE HALK BANKASI A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil Kupon İtfası	Özel durum	STT	-				1710311
+2026-12-11 11:24	FIN,QNBTR	QNB BANK A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	QNB Bank A.Ş Bono İtfasına İlişkin Kamuoyuna Duyuru	Özel durum	STT	-				1710309
+2026-12-11 11:24	FIN,QNBTR	QNB BANK A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	QNB Bank A.Ş. Borçlanma Aracı Satışın Tamamlanması hk.	Özel durum	STT	-				1710308
+2026-12-11 11:06	ISMEN,IYM	İŞ YATIRIM MENKUL DEĞERLER A.Ş.	Piyasa Yapıcılığı Kapsamında Gerçekleştirilen İşlemler Bildirimi	Borsa Yatırım Fonu Piyasa Yapıcılığı İşlemleri	Diğer	ODA	-			1	1710302
+2026-12-11 11:05	ISMEN,IYM	İŞ YATIRIM MENKUL DEĞERLER A.Ş.	Piyasa Yapıcılığı Kapsamında Gerçekleştirilen İşlemler Bildirimi	Borsa Yatırım Fonu Piyasa Yapıcılığı İşlemleri	Diğer	ODA	-				1710301
+2026-12-11 11:04	ISMEN,IYM	İŞ YATIRIM MENKUL DEĞERLER A.Ş.	Piyasa Yapıcılığı Kapsamında Gerçekleştirilen İşlemler Bildirimi	Borsa Yatırım Fonu Piyasa Yapıcılığı İşlemleri	Diğer	ODA	-			1	1710300
 2026-12-11 11:03	ISMEN,IYM	İŞ YATIRIM MENKUL DEĞERLER A.Ş.	Yatırım Kuruluşu Varant - Sertifika - Senetlerine İlişkin Bildirim	İş Yatırım Sertifika ve Varant Alım Satım İşlemleri	Özel durum	ODA	-			1	1710298
 2026-12-11 10:53	ISATR,ISBTR,ISCTR,ISKUR,TIB	TÜRKİYE İŞ BANKASI A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Bono Kupon ve İtfa Ödemesi	Özel durum	STT	-				1710285
 2026-12-11 10:53	ISATR,ISBTR,ISCTR,ISKUR,TIB	TÜRKİYE İŞ BANKASI A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	Nitelikli Yatırımcılara Özel Sektör Tahvili Satışının Tamamlanması	Özel durum	STT	-				1710284
@@ -1012,11 +1019,4 @@ time	code	company	subject	summary	class	category	period	late	corrective	attach	i
 2026-12-04 17:40	FONET	FONET BİLGİ TEKNOLOJİLERİ A.Ş.	İhale Süreci / Sonucu	Denizli İl Sağlık Müdürlüğü Tarafından Yapılan İhalenin Sonucu Hakkında.	Özel durum	ODA	-				1706901
 2026-12-04 17:39	ALBTN	ALBAYRAK HAZIR BETON SANAYİ VE TİCARET A.Ş.	Genel Kurul İşlemlerine İlişkin Bildirim	2025 Yılı Olağan Genel Kurul Toplantı Sonucu	Özel durum	STT	-			6	1706900
 2026-12-04 17:39	SMRFA	SÜMER FAKTORİNG A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	TRFSUMFA2614 ISIN Kodlu Değişken Faizli Finansman Bonosunun 2.Kupon Ödemesinin Yapılması, Anapara Ödemesinin Yapılamaması Hakkında	Özel durum	STT	-				1706899
-2026-12-04 17:38		BORSA İSTANBUL A.Ş.	Borçlanma Araçlarının / Kira Sertifikalarının İşlem Görmeye Başlaması	Borçlanma Araçlarının / Kira Sertifikalarının İşlem Görmeye Başlaması	Borsa/kurum	ODA	-				1706898
-2026-12-04 17:30	SMRFA	SÜMER FAKTORİNG A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	TRFSUMF32714 ISIN Kodlu Değişken Faizli Finansman Bonosunun 3.Kupon Ödemesinin Yapılması Hakkında	Özel durum	STT	-				1706892
-2026-12-04 17:16	MRBAS,MRS	MARBAŞ MENKUL DEĞERLER A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	Finansman Bonosu Kupon Faiz Oranı Belirlenmesi Hakkında	Özel durum	STT	-				1706885
-2026-12-04 17:14	YKR,YKYAT	YAPI KREDİ YATIRIM MENKUL DEĞERLER A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	Borçlanma Aracının İtfası	Özel durum	STT	-				1706864
-2026-12-04 17:02		MERKEZİ KAYIT KURULUŞU A.Ş.	Borsada İşlem Gören Tipe Dönüşüm Duyurusu	DÖNÜŞÜM	Borsa/kurum	STT	-				1706852
-2026-12-04 17:02	ALBRK,ALK	ALBARAKA TÜRK KATILIM BANKASI A.Ş.	Şirket Genel Bilgi Formu		Diğer	STT	-				1706851
-2026-12-04 17:00		BORSA İSTANBUL A.Ş.	Hak Kullanımı		Borsa/kurum	STT	-				1706849
 ```
