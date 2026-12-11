@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-11 18:50 Istanbul
+updated: 2026-12-11 19:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-11	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710702
+2026-12-11	TKNSA	Sermaye	Tahsisli Sermaye Artırımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1710701
+2026-12-11	TTKOM	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710700
+2026-12-11	GLYHO	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710699
+2026-12-11	KRVGD	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710697
 2026-12-11	INVEO	Sermaye	Bağlı Ortaklığımız Inveo Portföy Yönetimi AŞ Sermaye Artırımı Tescili Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710696
 2026-12-11	KZGYO	Geri alım	11.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710695
 2026-12-11	SANFM	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710694
@@ -19,15 +24,11 @@ date	code	type	summary	source	url
 2026-12-11	ENERY	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710677
 2026-12-11	KPEKS	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1710676
 2026-12-11	ANELE	Özel durum	Tahkim kararına ilişkin Şirketimiz aleyhine açılan tanıma ve tenfiz davası hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710674
-2026-12-11	ULUFA	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710672
 2026-12-11	ADEL	Yönetim	Bağımsız Yönetim Kurulu Üyesinin Atanması ve Komitelere Yapılan Atamalar Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710670
 2026-12-11	SEK	Finansman	TRSSKBK52818 ISIN kodlu sermaye benzeri tahvilin yüz üçüncü kupon ödemesi yapılmıştır. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710669
-2026-12-11	ARSAN	Geri alım	11 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710667
 2026-12-11	RNPOL	Yatırım	İLİŞKİLİ TARAF ŞİRKET DEVİR ALINMASI	KAP	https://www.kap.org.tr/tr/Bildirim/1710666
-2026-12-11	RNPOL	Geri alım	Pay Geri Alım38	KAP	https://www.kap.org.tr/tr/Bildirim/1710665
 2026-12-11	KARCL	Özel durum	Kar Dağıtım Politikası (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710664
 2026-12-11	KARCL	Yönetim	Esas Sözleşme (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710662
-2026-12-11	LMKDC	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710661
 2026-12-11	INM	Halka arz	Zeray Gayrimenkul Yatırım Ortaklığı A.Ş.- Fiyat Tespit Raporuna İlişkin 2. Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1710657
 2026-12-11	EUHOL	Yönetim	İstanbul 3.Asliye Ticaret Mahkemesine Açılan Dava Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710656
 2026-12-11	TRALT	Özel durum	Koza Ltd.Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710647
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-09	CITAS	Özel durum	Sakarya Serdivan Şubesi Açılışı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709498
 2026-12-09	MTRKS	Özel durum	Revize Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709480
 2026-12-09	AHGAZ	Özel durum	Bağlı Ortaklık Lisans Genişlemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709450
-2026-12-09	ENERY	Özel durum	Bağlı Ortaklık Lisans Genişlemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709449
 ```
