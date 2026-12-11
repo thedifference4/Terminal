@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-11 09:06 Istanbul
+updated: 2026-12-11 10:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-11	AKSEN	Özel durum	Yönetici Sorumluluk Sigortası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710228
+2026-12-11	HALKI	Halka arz	Akhan Un Fabrikası ve Tarım Ürünleri Gıda Sanayi Ticaret A.Ş. Fiyat Tespit Raporuna İlişkin 2.Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1710226
+2026-12-11	EKTVK	Finansman	TRDEVKSA2618 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk. - Düzeltme	KAP	https://www.kap.org.tr/tr/Bildirim/1710222
 2026-12-11	BLUME	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1710216
 2026-12-11	ZOREN	Birleşme	Şirketimizin %100 sahip olduğu Zorlu Yenilenebilir A.Ş. ile Kolaylaştırılmış Usulde Birleşme Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1710214
 2026-12-11	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı.	KAP	https://www.kap.org.tr/tr/Bildirim/1710204
@@ -80,7 +83,6 @@ date	code	type	summary	source	url
 2026-12-10	ENPRA	Satış	Takipteki Kredi Portföyünden Satış	KAP	https://www.kap.org.tr/tr/Bildirim/1709995
 2026-12-10	FIN	Satış	Takipteki krediler portföyünde izlenen tahsili gecikmiş bir kısım alacağın satışı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709990
 2026-12-10	SARTN	Finansman	TRSSRTN62818 ISIN kodlu 350.000.000 TL tahvilin 2.kupon ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709989
-2026-12-10	DNYVA	Finansman	TRSDVYS92719 ISIN kodlu tahvilin 5.kupon oranına ilişkin açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1709987
 2026-12-10	FONET	Yeni iş	İstanbul Kartal Koşuyolu Yüksek İhtisas Eğitim ve Araştırma Hastanesi tarafından yapılan ihale hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709960
 2026-12-10	TATEN	Yönetim	Bağımsız Yönetim Kurulu Üyesi Ataması ve Komite Görevlendirmeleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709958
 2026-12-10	IZMDC	Satış	Pay Satış Bilgi Formu Başvurusunun Geri Çekilmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709946
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-08	QUICK	Özel durum	2026 Kasım Ayı Denetimden Geçmemiş Brüt Prim Üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708931
 2026-12-08	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708929
 2026-12-08	ICUGS	Satış	Şirketimizin İştiraki olan Laska Teknoloji A.Ş. nin sermayesindeki payların tamamının veya bir kısmının devrine ilişkin yetkilendirme.	KAP	https://www.kap.org.tr/tr/Bildirim/1708926
-2026-12-08	HLGYO	Sermaye	Bedelsiz Pay Alma Hakkı Kullanım Başlangıç Tarihi	KAP	https://www.kap.org.tr/tr/Bildirim/1708920
-2026-12-08	GSDHO	Özel durum	GSD Varlık Yönetim A.Ş. tarafından Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1708914
 ```
