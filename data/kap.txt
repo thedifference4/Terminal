@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-10 23:40 Istanbul
+updated: 2026-12-11 09:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-11	BLUME	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1710216
+2026-12-11	ZOREN	Birleşme	Şirketimizin %100 sahip olduğu Zorlu Yenilenebilir A.Ş. ile Kolaylaştırılmış Usulde Birleşme Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1710214
+2026-12-11	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı.	KAP	https://www.kap.org.tr/tr/Bildirim/1710204
+2026-12-11	LIDFA	Finansman	TRFLDFK32743 ISIN Kodlu Bono Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710203
+2026-12-11	HRKET	Yeni iş	Yeni İş İlişkisi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710202
+2026-12-11	SUNTK	Geri alım	10.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710201
+2026-12-11	AKGRT	Özel durum	Sel Olayının Etkileri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710200
 2026-12-10	HURGZ	Yönetim	Esas Sözleşme Tadili (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710199
 2026-12-10	AYES	Geri alım	10.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710198
 2026-12-10	DAGI	Geri alım	10 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710197
@@ -37,9 +44,6 @@ date	code	type	summary	source	url
 2026-12-10	SOKE	Geri alım	10.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710158
 2026-12-10	SISE	Özel durum	Toplu İş Sözleşmesi Görüşmeleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710157
 2026-12-10	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1710154
-2026-12-10	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710153
-2026-12-10	BOBET	Geri alım	10.12.2026 Tarihli Pay Geri Alım işlemleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710152
-2026-12-10	ULUUN	Geri alım	10.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710151
 2026-12-10	BRISA	Özel durum	Yönetici Sorumluluk Sigortası	KAP	https://www.kap.org.tr/tr/Bildirim/1710150
 2026-12-10	ALKIM	Sermaye	Alkim Kağıt'ın Bedelli Sermaye Artırımı Kapsamında Satın Alma Taahhüdü Verilmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710149
 2026-12-10	TTKOM	Finansman	Eurobond İşlemleri Hakkında Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710146
@@ -77,7 +81,6 @@ date	code	type	summary	source	url
 2026-12-10	FIN	Satış	Takipteki krediler portföyünde izlenen tahsili gecikmiş bir kısım alacağın satışı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709990
 2026-12-10	SARTN	Finansman	TRSSRTN62818 ISIN kodlu 350.000.000 TL tahvilin 2.kupon ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709989
 2026-12-10	DNYVA	Finansman	TRSDVYS92719 ISIN kodlu tahvilin 5.kupon oranına ilişkin açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1709987
-2026-12-10	EMVAR	Finansman	TRDEMVK62748 ISIN Kodlu Kira Sertifikası İhracının 7. Kupon Oranının Belirlenmesi Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709978
 2026-12-10	FONET	Yeni iş	İstanbul Kartal Koşuyolu Yüksek İhtisas Eğitim ve Araştırma Hastanesi tarafından yapılan ihale hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709960
 2026-12-10	TATEN	Yönetim	Bağımsız Yönetim Kurulu Üyesi Ataması ve Komite Görevlendirmeleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709958
 2026-12-10	IZMDC	Satış	Pay Satış Bilgi Formu Başvurusunun Geri Çekilmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709946
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-08	ICUGS	Satış	Şirketimizin İştiraki olan Laska Teknoloji A.Ş. nin sermayesindeki payların tamamının veya bir kısmının devrine ilişkin yetkilendirme.	KAP	https://www.kap.org.tr/tr/Bildirim/1708926
 2026-12-08	HLGYO	Sermaye	Bedelsiz Pay Alma Hakkı Kullanım Başlangıç Tarihi	KAP	https://www.kap.org.tr/tr/Bildirim/1708920
 2026-12-08	GSDHO	Özel durum	GSD Varlık Yönetim A.Ş. tarafından Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1708914
-2026-12-08	CELHA	Yatırım	Uluslararası Büyüme Stratejisi ve Stratejik Yatırım Fırsatları Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708912
-2026-12-08	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708909
-2026-12-08	TRENJ	Özel durum	Batman ilindeki petrol işletme ruhsatının süresinin 25.11.2034 tarihine kadar uzatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1708868
 ```
