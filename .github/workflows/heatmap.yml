@@ -83,6 +83,14 @@ jobs:
             cd "$GITHUB_WORKSPACE"
           }
           python3 scripts/livequotes.py && push_live || echo "live prices failed"
+          # all US stocks: every run during the US session (16:25-23:35 Istanbul, weekdays), to the `usall` branch
+          ut=$(TZ=Europe/Istanbul date +%H%M | sed 's/^0*//'); ud=$(TZ=Europe/Istanbul date +%u)
+          if [ "$ud" -le 5 ] && [ "${ut:-0}" -ge 1625 ] && [ "${ut:-0}" -le 2335 ]; then
+            ( python3 scripts/usall.py && rm -rf /tmp/ua && mkdir -p /tmp/ua/data && cp data/usall.json /tmp/ua/data/ && cd /tmp/ua \
+              && git init -q && git config user.name "usall-bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" \
+              && git add data/usall.json && git commit -q -m "US all $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')" \
+              && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:usall && echo "usall branch updated" ) || echo "usall failed"
+          fi
       - name: Compute heatmap
         if: steps.pick.outputs.m != '' && steps.pick.outputs.m != ' '
         run: python3 scripts/heatmap.py ${{ steps.pick.outputs.m }}
@@ -133,4 +141,12 @@ jobs:
             target=$((LIVE_T0 + 300 * k)); now=$(date +%s)
             if [ "$target" -gt "$now" ]; then sleep $((target - now)); fi
             python3 scripts/livequotes.py && push_live || echo "live prices failed"
+          # all US stocks: every run during the US session (16:25-23:35 Istanbul, weekdays), to the `usall` branch
+          ut=$(TZ=Europe/Istanbul date +%H%M | sed 's/^0*//'); ud=$(TZ=Europe/Istanbul date +%u)
+          if [ "$ud" -le 5 ] && [ "${ut:-0}" -ge 1625 ] && [ "${ut:-0}" -le 2335 ]; then
+            ( python3 scripts/usall.py && rm -rf /tmp/ua && mkdir -p /tmp/ua/data && cp data/usall.json /tmp/ua/data/ && cd /tmp/ua \
+              && git init -q && git config user.name "usall-bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" \
+              && git add data/usall.json && git commit -q -m "US all $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')" \
+              && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:usall && echo "usall branch updated" ) || echo "usall failed"
+          fi
           done

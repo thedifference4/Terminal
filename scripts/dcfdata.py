@@ -87,9 +87,10 @@ def write_json(path, obj):
 
 
 def universe():
-    """[(sym, name, market)] for BIST (uni_bist + uni_bistx) and US (uni_ndx + uni_usx)."""
+    """[(sym, name, market)] for BIST (uni_bist + uni_bistx) and US (uni_ndx + uni_usx + every other US common stock / ADR
+    with a market cap of $50 mn or more in uni_usall, scripts/usall.py)."""
     out, seen = [], set()
-    for f, mkt in (('uni_bist.txt', 'BIST'), ('uni_bistx.txt', 'BIST'), ('uni_ndx.txt', 'US'), ('uni_usx.txt', 'US')):
+    for f, mkt in (('uni_bist.txt', 'BIST'), ('uni_bistx.txt', 'BIST'), ('uni_ndx.txt', 'US'), ('uni_usx.txt', 'US'), ('uni_usall.txt', 'US')):
         for r in tsv(f):
             s = (r.get('symbol') or '').strip()
             if s and (s, mkt) not in seen:
@@ -290,10 +291,22 @@ def yf_one(sym):
     return None
 
 
+US_BUDGET = float(os.environ.get('US_BUDGET_MIN', '40')) * 60  # seconds per run for Yahoo statements
+
+
 def us_yahoo(syms):
+    """Statements per stock from Yahoo; with ~4,500 US stocks one run cannot do them all, so stocks without a file come
+    first, then the oldest files, and the run stops after US_BUDGET (the rest continues on the next run)."""
+    def age(s):
+        p = OUT / 'us' / f'{s}.json'
+        return p.stat().st_mtime if p.exists() else 0
+    syms = sorted(syms, key=age)
     n = ok = 0
     t0 = time.time()
     for s in syms:
+        if time.time() - t0 > US_BUDGET:
+            log(f'US (Yahoo): time budget reached after {n} stocks; the rest next run')
+            break
         res = yf_one(s.replace('.', '-'))
         n += 1
         time.sleep(0.3)
@@ -507,7 +520,7 @@ def lists():
         tv = (tvb if mkt == 'BIST' else tvu).get(s if mkt == 'BIST' else s.replace('-', '.'), {})
         f = fa.get(s, {})
         b, r2 = beta_of(px_file(s), xu if mkt == 'BIST' else spx) if (D / 'px' / f'{s}.tsv').exists() else (None, None)
-        row = {'s': s, 'n': tv.get('name') or f.get('name') or name, 'm': mkt, 'u': {'uni_bist.txt': 'BIST100', 'uni_bistx.txt': 'BISTX', 'uni_ndx.txt': 'NDX', 'uni_usx.txt': 'USX'}[src],
+        row = {'s': s, 'n': tv.get('name') or f.get('name') or name, 'm': mkt, 'u': {'uni_bist.txt': 'BIST100', 'uni_bistx.txt': 'BISTX', 'uni_ndx.txt': 'NDX', 'uni_usx.txt': 'USX', 'uni_usall.txt': 'USALL'}[src],
                'sec': tv.get('sector') or f.get('sector'), 'ind': tv.get('industry'), 'px': tv.get('close'), 'mc': tv.get('mcap') or fnum(f.get('mcap')),
                'sh': tv.get('shares'), 'hi': tv.get('hi52'), 'lo': tv.get('lo52'), 'bt': b, 'r2': r2, 'btv': tv.get('beta'), 'emp': tv.get('emp'),
                'dy': tv.get('dy'), 'pe': fnum(f.get('pe')), 'pb': fnum(f.get('pb')), 'eve': fnum(f.get('ev_ebitda')), 'grp': (fin.get(s) or {}).get('grp') if mkt == 'BIST' else 'US',
@@ -526,11 +539,14 @@ def main():
     if mode in ('full', 'update'):
         bist(mode, only)
         usyms = [s for s, _, mkt, _ in universe() if mkt == 'US']
-        if mode == 'full' or not (OUT / 'us').exists() or NOW.weekday() == 5:
-            if os.environ.get('SEC_USER_AGENT'):
-                us(usyms)
-            else:
-                us_yahoo(usyms)
+        if os.environ.get('SEC_USER_AGENT') and (mode == 'full' or not (OUT / 'us').exists() or NOW.weekday() == 5):
+            us(usyms)  # SEC frames: every company in a few dozen requests
+        elif not os.environ.get('SEC_USER_AGENT'):
+            # Yahoo: missing files every run (time budget), all files on full runs and Saturdays
+            have = {p.stem for p in (OUT / 'us').glob('*.json')} if (OUT / 'us').exists() else set()
+            todo = usyms if (mode == 'full' or NOW.weekday() == 5) else [s for s in usyms if s not in have]
+            if todo:
+                us_yahoo(todo)
     elif mode == 'us':
         us_yahoo([s for s, _, mkt, _ in universe() if mkt == 'US' and (not only or s in only)])
     lists()
