@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-11 16:57 Istanbul
+updated: 2026-12-11 17:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-11	CAGFA	Finansman	TRFCGDFA2611 ISIN Kodlu İhracın 2.Kupon Faiz Oranının Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710585
+2026-12-11	FZLGY	Özel durum	Olağan Dışı Fiyat ve Miktar Hareketi (ODFM)	KAP	https://www.kap.org.tr/tr/Bildirim/1710583
 2026-12-11	SEKUR	Yönetim	Yönetim Kurulu Üye Değişikliği ve Görev Dağılımı Hakkında Güncelleme	KAP	https://www.kap.org.tr/tr/Bildirim/1710577
 2026-12-11	EMVAR	Finansman	TRDEMVK62748 ISIN Kodlu Kira Sertifikası İhracının 7. Kupon Oranının Belirlenmesi Hk. (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710576
 2026-12-11	TARKM	Yönetim	Göreve Atamalar Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710569
@@ -43,7 +45,6 @@ date	code	type	summary	source	url
 2026-12-11	GYVAR	Finansman	TRDGYVR92716 ISIN Kodlu Kira Sertifikası 1. Dönem Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710340
 2026-12-11	HALKB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil Kupon İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1710311
 2026-12-11	FIN	Finansman	QNB Bank A.Ş Bono İtfasına İlişkin Kamuoyuna Duyuru (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710309
-2026-12-11	ISATR	Finansman	TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Bono Kupon ve İtfa Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710285
 2026-12-11	DGGYO	Özel durum	Sürdürülebilirlik Danışmanlığı Hizmet Sözleşmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710280
 2026-12-11	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1710278
 2026-12-11	BOBET	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710269
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-09	MEKAG	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1709339
 2026-12-09	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709336
 2026-12-09	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1709335
-2026-12-09	TCKRC	Özel durum	Öncelikli Finansman Belgesi Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1709328
 ```
