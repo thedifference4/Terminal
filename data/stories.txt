@@ -1,6 +1,6 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-11 18:56 Istanbul
+updated: 2026-12-11 20:52 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
@@ -29,11 +29,11 @@ bddk_ratios	BANKACILIK	Bankacılık sektörünün özkaynak kârlılığı Ekim'
 bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı Ekim'de %3,24, kredilerin mevduata oranı %92,8 oldu.	bddk	data	BDDK	1	2026-10
 fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Aralık 2026 vadesinde 51,957'den, Kasım 2027 vadesinde 67,356'dan işlem görüyor.	piyasa	deriv	VPPK	2	
 metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %4,56 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
-metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %3,97 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
-vix	OYNAKLIK	Wall Street'in korku endeksi VIX 24,5'te bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
+metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %4,81 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
+vix	OYNAKLIK	Wall Street'in korku endeksi VIX 23,4'te bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
 cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 283 baz puan seviyesinde; son bir aydaki değişim %—.	piyasa	credit		2	
 breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %9 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 39, teknik görünümü olumlu hisse sayısı 6.	ısı	heat	BIST	2	
-breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %45 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
+breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %46 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
 fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde AHGAZ, ENERY ve MPARK yer alıyor.	skor	heat	TEMEL	2	
 fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: ANSGR, TUPRS, MAVI, GUBRF. Bu hisselerde temel skor 100 üzerinden 80 puana kadar çıkıyor.	skor	heat	TEMEL	1	
 fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,6 medyan F/K ile Finans, en pahalısı 22,7 F/K ile Metal ve madencilik oldu.	skor	heat	TEMEL	1	
