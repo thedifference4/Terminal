@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLRE, SMH, IBIT, GLD, SLV, USO, VUG, VTV, SCHD, MTUM
-timestamp: 2026-12-11T14:33:24.822521
+timestamp: 2026-12-11T14:46:29.132336
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLRE	State Street Real Estate Select	us	USD	43.64	675487	29.14		3.3	46.455	39.725	7451211
-SMH	VanEck Semiconductor ETF	us	USD	418.24	400843	22.58		0.25	671.83	338.06	9920439
-IBIT	iShares Bitcoin Trust ETF	us	USD	26.32	7624103			0	55.6	26.05	56805530
-GLD	SPDR Gold Shares	us	USD	340.9138	807747		2.01	0	509.7	313.96	9422188
-SLV	iShares Silver Trust	us	USD	39.18	3545443			0	109.83	34.48	19924384
-USO	United States Oil Fund	us	USD	129.01	943706			0	171.82	65.99	4724817
-VUG	Vanguard Morningstar Growth ETF	us	USD	77.63	279629	26.14		0.42	93	69.6333	7430933
-VTV	Vanguard Morningstar Value ETF	us	USD	218.26	93351	18.61	2.88	1.87	231.99	190.47	2960725
-SCHD	Schwab US Dividend Equity ETF	us	USD	34.165	2163067	18.38		2.98	36.38	27.28	24741490
-MTUM	iShares MSCI USA Momentum Facto	us	USD	63.705	85114	23.62		0.71	86.3975	57.355	5026179
+XLRE	State Street Real Estate Select	us	USD	43.52	1650116	29.06		3.3	46.455	39.725	7451211
+SMH	VanEck Semiconductor ETF	us	USD	415.405	760117	22.43		0.25	671.83	338.06	9920439
+IBIT	iShares Bitcoin Trust ETF	us	USD	25.97	11129528			0	55.6	25.9201	56805530
+GLD	SPDR Gold Shares	us	USD	340.08	1079520		2	0	509.7	313.96	9422188
+SLV	iShares Silver Trust	us	USD	38.9871	4708066			0	109.83	34.48	19924384
+USO	United States Oil Fund	us	USD	127.9704	1347730			0	171.82	65.99	4724817
+VUG	Vanguard Morningstar Growth ETF	us	USD	77.415	779329	26.07		0.42	93	69.6333	7430933
+VTV	Vanguard Morningstar Value ETF	us	USD	218.24	166305	18.61	2.88	1.87	231.99	190.47	2960725
+SCHD	Schwab US Dividend Equity ETF	us	USD	34.1801	3458398	18.39		2.98	36.38	27.28	24741490
+MTUM	iShares MSCI USA Momentum Facto	us	USD	63.665	132329	23.6		0.71	86.3975	57.355	5026179
 ```
