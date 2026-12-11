@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-11 21:06 Istanbul
+updated: 2026-12-11 22:04 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-11	MERKO	Geri alım	Pay Geri Alım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710729
+2026-12-11	KARTN	Yönetim	Yönetim Kurulu Üyelerinin Seçimi ve İstifası Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710727
 2026-12-11	EKIM	Geri alım	11 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710721
 2026-12-11	ALTNY	Sermaye	Sermaye Artırımından Elde Edilen Fonun Tamamının Kullanımına İlişkin Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1710719
 2026-12-11	GENTS	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710718
@@ -25,7 +27,6 @@ date	code	type	summary	source	url
 2026-12-11	SANFM	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710694
 2026-12-11	PCILT	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710693
 2026-12-11	TMKS	Finansman	TMKŞ Fair Finansman İkinci Varlık Finansmanı Fonu (TRPTMF232711) Kupon ödemesi, fon hesabında yeterli bakiyenin oluşmaması nedeniyle yapılamamıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1710692
-2026-12-11	GEDIK	Geri alım	11.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710691
 2026-12-11	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710683
 2026-12-11	ANELE	Özel durum	Tahkim kararına ilişkin Şirketimiz aleyhine açılan tanıma ve tenfiz davası hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710674
 2026-12-11	ADEL	Yönetim	Bağımsız Yönetim Kurulu Üyesinin Atanması ve Komitelere Yapılan Atamalar Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710670
@@ -66,7 +67,6 @@ date	code	type	summary	source	url
 2026-12-11	REEDR	Özel durum	Reeder Dijital Uygulama Dağıtım Platformu ve Yeni Gelir Modeli Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710471
 2026-12-11	DGNMO	Yönetim	Bağımsız Yönetim Kurulu Üyeliğine Atama	KAP	https://www.kap.org.tr/tr/Bildirim/1710464
 2026-12-11	CEMAS	Sermaye	Sermaye Artışından Sağlanacak Fonun Kullanımına İlişkin Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1710448
-2026-12-11	KARTN	Yönetim	Olağanüstü Genel Kurul Toplantı Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1710440
 2026-12-11	DNYVA	Finansman	TRSDVYS92719 ISIN Kodlu tahvilin 5.kupon ödemesinin gerçekleştirilememesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710436
 2026-12-11	LIDER	Finansman	TRFLDRT32715 ISIN Kodlu Finansman Bonosu 1. Kupon Faiz Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710407
 2026-12-11	AKBNK	Finansman	XS3092065500 ISIN Kodlu Tahvilin İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1710393
