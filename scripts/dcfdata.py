@@ -86,7 +86,7 @@ def write_json(path, obj):
     return True
 
 
-USALL_MAX = int(os.environ.get('USALL_MAX', '50'))   # cap on 'other US' companies (mid/small/micro) in the DCF/VCR universe
+USALL_MAX = int(os.environ.get('USALL_MAX', '100000'))   # optional cap on 'other US' companies in the DCF/VCR universe (default: all)
 
 
 def universe():
