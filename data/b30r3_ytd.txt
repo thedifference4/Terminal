@@ -1,20 +1,20 @@
 ## metadata
-window: 2025-12-31 .. 2026-12-10
+window: 2025-12-31 .. 2026-12-11
 base_currency: TRY
 fx_series: USD (borsapy/canlidoviz)
 resolved: TAVHL=bist, TCELL=bist, THYAO=bist, TOASO=bist, TRALT=bist, TRMET=bist, TTKOM=bist, TUPRS=bist, VAKBN=bist, YKBNK=bist
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-TUPRS	bist	TRY	last	2025-12-31	2026-12-10	174.0176	332.25	0.9093	0.605
-TOASO	bist	TRY	last	2025-12-31	2026-12-10	231.0774	276	0.1944	0.0041
-THYAO	bist	TRY	last	2025-12-31	2026-12-10	268.5	314	0.1695	-0.0169
-TRMET	bist	TRY	last	2025-12-31	2026-12-10	104.4	106.8	0.023	-0.14
-TAVHL	bist	TRY	last	2025-12-31	2026-12-10	294.3594	282.5	-0.0403	-0.1932
-VAKBN	bist	TRY	last	2025-12-31	2026-12-10	30.68	28.72	-0.0639	-0.2131
-TCELL	bist	TRY	last	2025-12-31	2026-12-10	88.5335	78.9	-0.1088	-0.2508
-TRALT	bist	TRY	last	2025-12-31	2026-12-10	40.513	36.1	-0.1089	-0.2509
-YKBNK	bist	TRY	last	2025-12-31	2026-12-10	36.22	31.5	-0.1303	-0.2689
-TTKOM	bist	TRY	last	2025-12-31	2026-12-10	57.5	41.8	-0.273	-0.3889
+TUPRS	bist	TRY	last	2025-12-31	2026-12-11	174.0176	324	0.8619	0.5619
+THYAO	bist	TRY	last	2025-12-31	2026-12-11	268.5	320.25	0.1927	0.0005
+TOASO	bist	TRY	last	2025-12-31	2026-12-11	231.0774	275	0.1901	-0.0017
+TRMET	bist	TRY	last	2025-12-31	2026-12-11	104.4	103.8	-0.0057	-0.166
+TAVHL	bist	TRY	last	2025-12-31	2026-12-11	294.3594	284.75	-0.0326	-0.1885
+VAKBN	bist	TRY	last	2025-12-31	2026-12-11	30.68	28.36	-0.0756	-0.2246
+TCELL	bist	TRY	last	2025-12-31	2026-12-11	88.5335	77.85	-0.1207	-0.2624
+TRALT	bist	TRY	last	2025-12-31	2026-12-11	40.513	35.54	-0.1228	-0.2641
+YKBNK	bist	TRY	last	2025-12-31	2026-12-11	36.22	30.98	-0.1447	-0.2825
+TTKOM	bist	TRY	last	2025-12-31	2026-12-11	57.5	41.06	-0.2859	-0.401
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.

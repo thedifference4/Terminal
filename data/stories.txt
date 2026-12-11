@@ -1,6 +1,6 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-10 23:44 Istanbul
+updated: 2026-12-11 11:09 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
@@ -27,16 +27,16 @@ bddk_dep	BDDK	Toplam mevduat 33,08 trilyon lira oldu. Döviz mevduatının payı
 bddk_npl	BDDK	Bankacılıkta takipteki alacakların toplam kredilere oranı haftalık verilerle %3,36'ya ulaştı. Takibe düşen bireysel kredi kartı borcu 220,6 milyar lira.	bddk	data	BDDK	2	2026-11-27
 bddk_ratios	BANKACILIK	Bankacılık sektörünün özkaynak kârlılığı Ekim'de %21,0 oldu; bir yıl önce %25,5 seviyesindeydi. Sermaye yeterlilik oranı %16,8.	bddk	data	BDDK	2	2026-10
 bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı Ekim'de %3,24, kredilerin mevduata oranı %92,8 oldu.	bddk	data	BDDK	1	2026-10
-fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Aralık 2026 vadesinde 51,968'den, Kasım 2027 vadesinde 67,397'den işlem görüyor.	piyasa	deriv	VPPK	2	
-metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %4,22 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
-metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %5,69 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
-vix	OYNAKLIK	Wall Street'in korku endeksi VIX 26,1'de bulunuyor. Kısa vadeli oynaklığın üç aylığın üzerine çıkması piyasada stresin arttığına işaret ediyor.	piyasa	deriv		2	
+fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Aralık 2026 vadesinde 51,996'dan, Aralık 2027 vadesinde 68,822'den işlem görüyor.	piyasa	deriv	VPPK	2	
+metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %2,28 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
+metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %2,02 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
+vix	OYNAKLIK	Wall Street'in korku endeksi VIX 26,2'de bulunuyor. Kısa vadeli oynaklığın üç aylığın üzerine çıkması piyasada stresin arttığına işaret ediyor.	piyasa	deriv		2	
 cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 289 baz puan seviyesinde; son bir aydaki değişim %—.	piyasa	credit		2	
-breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %12 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 41, teknik görünümü olumlu hisse sayısı 9.	ısı	heat	BIST	2	
-breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %45 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
-fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde AHGAZ, ENERY ve CCOLA yer alıyor.	skor	heat	TEMEL	2	
-fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: MAVI, ANHYT, ALBRK, GRSEL. Bu hisselerde temel skor 100 üzerinden 72 puana kadar çıkıyor.	skor	heat	TEMEL	1	
+breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %10 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 38, teknik görünümü olumlu hisse sayısı 5.	ısı	heat	BIST	2	
+breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %44 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
+fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde AHGAZ, ENERY ve ISDMR yer alıyor.	skor	heat	TEMEL	2	
+fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: ANSGR, MAVI, GUBRF, ANHYT. Bu hisselerde temel skor 100 üzerinden 80 puana kadar çıkıyor.	skor	heat	TEMEL	1	
 fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,6 medyan F/K ile Finans, en pahalısı 22,7 F/K ile Metal ve madencilik oldu.	skor	heat	TEMEL	1	
-funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%65), değişken fonlarında SGT (%60), katılım fonlarında ZA2 (%58), serbest fonlarında ZCA (%158).	tefas	funds		1	
-fmm	PARA PİYASASI FONU	Para piyasası fonlarında son bir ayın lideri %3,29 getiriyle PTP oldu; bu tempo yıllık yaklaşık %47'ye denk geliyor.	tefas	funds		1	
+funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%67), değişken fonlarında SGT (%59), katılım fonlarında ZA2 (%58), serbest fonlarında ZCA (%158).	tefas	funds		1	
+fmm	PARA PİYASASI FONU	Para piyasası fonlarında son bir ayın lideri %3,24 getiriyle PTP oldu; bu tempo yıllık yaklaşık %47'ye denk geliyor.	tefas	funds		1	
 ```
