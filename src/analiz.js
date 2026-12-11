@@ -723,7 +723,7 @@
     if (!S.list) return;
     $('#an-asof').textContent = (S.listAsof || '').slice(0, 16);
     [...$('#an-m').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === S.f.m));
-    const U = S.f.m === 'BIST' ? [['', 'All'], ['BIST100', 'BIST 100'], ['BISTX', 'BIST Tüm-100']] : [['', 'All'], ['NDX', 'Nasdaq-100'], ['USX', 'US large caps']];
+    const U = S.f.m === 'BIST' ? [['', 'All'], ['BIST100', 'BIST 100'], ['BISTX', 'BIST Tüm-100']] : [['', 'All'], ['NDX', 'Nasdaq-100'], ['USX', 'US large caps'], ['USALL', 'Other US · mid, small & micro caps']];
     $('#an-u').innerHTML = U.map(([u, l]) => `<button data-u="${u}" aria-pressed="${S.f.u === u}">${l}</button>`).join('');
     const base = S.list.filter((r) => r.m === S.f.m && (!S.f.u || r.u === S.f.u));
     const secs = [...new Set(base.map((r) => r.sec).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
