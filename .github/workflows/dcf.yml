@@ -47,6 +47,7 @@ jobs:
             if [ "${{ github.event.schedule }}" = "47 3 * * 0" ]; then MODE=full; else MODE=update; fi
           fi
           python3 scripts/dcfdata.py "$MODE" ${{ github.event.inputs.only }}
+          python3 scripts/valcr.py
       - name: Commit and push
         run: |
           git config user.name "dcf-bot"

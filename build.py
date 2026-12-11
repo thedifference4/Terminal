@@ -109,6 +109,7 @@ def main():
 <script>{read('src/pulse.js')}</script>
 <script>{read('src/analiz.js')}</script>
 <script>{read('src/acad.js')}</script>
+<script>{read('src/vcr.js')}</script>
 <script>{read('src/qlib.js')}</script>
 <script>{read('src/pricing.js')}</script>
 <script>{read('src/pricing2.js')}</script>

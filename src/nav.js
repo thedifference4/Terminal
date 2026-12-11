@@ -94,6 +94,7 @@
   Object.keys(ALIAS).forEach((k) => { const t = ALIAS[k]; const mv = t[1] && MOVED[t[0] + '/' + t[1]]; if (mv) ALIAS[k] = mv; });
   Object.keys(MOVED).forEach((k) => { const c = k.split('/')[1]; if (!ALIAS[c] || MOVED[ALIAS[c][0] + '/' + ALIAS[c][1]]) ALIAS[c] = MOVED[k]; });
   ['DCF', 'ANALIZ', 'ANALYSIS', 'VALUATION', 'DEGERLEME', 'DEĞERLEME', 'EQRV', 'WACC'].forEach((k) => { ALIAS[k] = ['analiz', 'DCF']; });
+  ['VCR', 'ROIC', 'RONIC', 'EVA', 'VALUE'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'VCR']; });
   ['REF', 'DAMODARAN', 'DAMO', 'FRENCH', 'FAMA', 'FF', 'ERP', 'CRP', 'BETAS', 'RESEARCH'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'REF']; });
   ALIAS.BETF = MOVED['funds/BETF']; ALIAS.CARRY = ['fx', 'FRD']; ALIAS.HMAP = ['equity', 'HMAP']; ALIAS.TOP = ['piyasa', 'NEWS'];
   function go(text) {
@@ -130,7 +131,7 @@
     });
     const h = (location.hash || '#piyasa').slice(1).split('/');
     const legacy = { faiz: ['deriv', 'SWPM'], makro: ['eco', 'ECST'], hisse: ['equity', 'HMAP'], takvim: ['eco', 'ECST'], teknik: ['equity', 'BIST'] };
-    if (legacy[h[0]]) show(legacy[h[0]][0], legacy[h[0]][1]); else show(h[0], h[1] && h[1].toUpperCase());
+    if (legacy[h[0]]) show(legacy[h[0]][0], legacy[h[0]][1]); else show(h[0], h[1] && h[1].split('&')[0].toUpperCase());
     try { localStorage.removeItem('tlft-monitor'); } catch (e) { /* ignore */ }
   });
 })();

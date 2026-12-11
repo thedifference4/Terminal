@@ -1072,9 +1072,10 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 11-12-2026\n\n| Tarih | TP_BISTTLRE
 
   <!-- A ANALYSIS -->
   <section class="page" id="analiz" hidden>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="DCF" aria-selected="true"><b>DCF</b>Equity · analysis &amp; valuation</button><button data-fn="REF"><b>REF</b>Damodaran &amp; Fama-French · research data</button></div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="DCF" aria-selected="true"><b>DCF</b>Equity · analysis &amp; valuation</button><button data-fn="REF"><b>REF</b>Damodaran &amp; Fama-French · research data</button><button data-fn="VCR"><b>VCR</b>Value creation · ROIC, RONIC, WACC, reinvestment</button></div>
 <div class="fsub" data-fn="DCF"><div data-draw="an-root"></div></div>
 <div class="fsub" data-fn="REF" hidden><div data-draw="rf-root"></div></div>
+<div class="fsub" data-fn="VCR" hidden><div data-draw="vc-root"></div></div>
   </section>
 
   
@@ -1138,7 +1139,7 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 11-12-2026\n\n| Tarih | TP_BISTTLRE
     const nx = Math.max(2, Math.min(7, Math.floor(iw / 80)));
     const span = x.domain()[1] - x.domain()[0];
     const xFmt = span > 100 * 864e5 ? TT.mShort : TT.dShort;
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${m.t + ih})`).call(d3.axisBottom(x).ticks(nx).tickFormat(xFmt).tickSizeOuter(0));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${m.t + ih})`).call((o.xTicks ? d3.axisBottom(x).tickValues(o.xTicks) : d3.axisBottom(x).ticks(nx)).tickFormat(o.xTickFmt || xFmt).tickSizeOuter(0));
     (o.refs || []).forEach((r) => {
       svg.append('line').attr('x1', m.l).attr('x2', m.l + iw).attr('y1', y(r.y)).attr('y2', y(r.y)).style('stroke', '#5a5a5a').style('stroke-dasharray', '4 3');
       svg.append('text').attr('x', m.l + iw).attr('y', y(r.y) - 4).attr('text-anchor', 'end').style('fill', '#8a8a8a').style('font-size', '10.5px').text(r.label);
@@ -9320,6 +9321,19 @@ window.FI = (function () {
   });
   const num = (x) => { const v = parseFloat(x); return isFinite(v) ? v : null; };
   window.TTdcfState = () => S;
+  // the valuation engine for other screens (ANALYSIS › VCR): this stock's FCFF and equity models with the DCF page's assumptions
+  // (the user's edited ones when the stock is open there), loading the universe and market inputs if the DCF page never ran
+  window.TTdcfCompute = (sym) => {
+    const base = S.mkt && S.list ? Promise.resolve() : Promise.all([getJ('list.json'), getJ('market.json')]).then(([l, m]) => { if (!S.mkt) S.mkt = m; if (!S.list) S.list = l.rows.filter((r) => r.f); });
+    return base.then(() => {
+      const row = S.list.find((r) => r.s === sym); if (!row) throw new Error(sym + ' not in the DCF universe');
+      const use = (st) => { if (st.bank) return { bank: true, st, row };
+        const own = S.sym === sym && S.inp && S.st; const inp = own ? S.inp : (() => { const g = suggest(st, row, S.mkt); const x = JSON.parse(JSON.stringify(g)); delete x.why; return x; })();
+        const F = dcf(st, row, inp); return { st, row, inp, F, E: eqModels(st, row, inp, F), edited: !!own }; };
+      if (S.sym === sym && S.st) return use(S.st);
+      return getJ((row.m === 'BIST' ? 'bist/' : 'us/') + sym + '.json').then((raw) => use(row.m === 'BIST' ? stdTR(raw, S.mkt) : stdUS(raw, S.mkt, row)));
+    });
+  };
   // "DCF / analysis →" in the Equities stock card
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-dcf]'); if (!a) return; e.preventDefault(); const box = a.closest('.fu-in'); if (box && box.parentElement) box.parentElement.hidden = true; window.TTdcf(a.dataset.dcf); });
   window.TTdcf = (sym) => { window.__dcfWant = sym; if (window.TTshow) window.TTshow('analiz', 'DCF'); if (S.list) open(sym); };
@@ -10323,6 +10337,262 @@ window.FI = (function () {
   }
 
   window.TTref = (fam, reg) => { S.src = 'dam'; S.fam = fam; if (reg) S.reg = reg; if (window.TTshow) window.TTshow('analiz', 'REF'); if (S.idx) { side(); show(); } };
+})();
+</script>
+<script>// A · ANALYSIS › VCR: value creation. ROIC, RONIC and WACC, realised growth, actual vs required reinvestment, the
+// enterprise-to-equity bridge and the debt tax shield (APV) over time, for one company, one sector or a whole exchange,
+// always placed against its sector and exchange (median, quartiles, percentile).
+// Data: data/dcf/vc.json (scripts/valcr.py, run after scripts/dcfdata.py in the DCF workflow). The company's forward APV and
+// model bridge come from the DCF engine (window.TTdcfCompute in analiz.js), with the DCF page's assumptions.
+(function () {
+  'use strict';
+  const isN = (v) => typeof v === 'number' && isFinite(v);
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const LOC = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''], minus: '−' });
+  const nf = (v, d) => isN(v) ? LOC.format(',.' + (d == null ? 1 : d) + 'f')(v) : '—';
+  const pc = (v, d) => isN(v) ? '%' + nf(v, d == null ? 1 : d) : '—';
+  const sg = (v, d) => isN(v) ? (v > 0 ? '+' : '') + nf(v, d == null ? 1 : d) : '—';
+  const mn = (v) => isN(v) ? nf(v, Math.abs(v) >= 1e4 ? 0 : 1) : '—';
+  const tone = (v, lo, hi) => !isN(v) ? '' : v > (hi || 0) ? 'up' : v < (lo || 0) ? 'dn' : '';
+  const C = { co: '#ffa028', ro: '#3cc8f0', med: '#e8e8e8', q: '#444', ex: '#8a8a8a', w: '#ff6b9a', req: '#c86bff' };
+  let WANT = null; try { const h = (location.hash.match(/[#&]vcr=([^&]+)/) || [])[1]; if (h) WANT = decodeURIComponent(h); } catch (e) { /* ignore */ }
+  const S = { d: null, err: null, m: 'BIST', sec: '', q: '', subj: null, eng: null, sort: ['roic_r', -1] };
+  const CSS = `.vc-grid{display:grid;grid-template-columns:300px 1fr;gap:4px;align-items:start}@media(max-width:900px){.vc-grid{grid-template-columns:1fr}}
+.vc-pick .bd{padding:6px}.vc-pick select,.vc-pick input{font:inherit;font-size:11px;background:#000;color:var(--yl);border:1px solid #3a3a3a;padding:3px 5px;width:100%;margin-bottom:4px}
+.vc-seg{display:flex;gap:2px;margin-bottom:4px}.vc-seg button,.vc-btn{font:inherit;font-size:10px;background:#141414;color:var(--mu);border:1px solid #2a2a2a;padding:3px 7px;cursor:pointer}
+.vc-seg button[aria-pressed=true]{background:var(--am);color:#000;border-color:var(--am)}.vc-btn{color:var(--am);width:100%;text-align:left;margin-bottom:3px}.vc-btn:hover{border-color:var(--am)}
+.vc-list{max-height:560px;overflow:auto;border-top:1px solid #222}.vc-list div{display:grid;grid-template-columns:62px 1fr 52px;gap:4px;padding:2px 3px;cursor:pointer;font-size:11px;border-bottom:1px solid #161616}
+.vc-list div:hover,.vc-list div.on{background:#1d1505}.vc-list b{color:var(--am)}.vc-list span{color:var(--mu);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.vc-list i{font-style:normal;text-align:right}
+.vc-hd{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:6px 8px;border:1px solid var(--ln);background:#0b0b0b;margin-bottom:4px}.vc-hd .t{font-size:15px;color:var(--am);font-weight:700}.vc-hd .s{color:var(--mu);font-size:11px}
+.vc-g2{display:grid;grid-template-columns:1fr 1fr;gap:4px}@media(max-width:1100px){.vc-g2{grid-template-columns:1fr}}
+.vc-read{margin:4px 0 0;padding-left:16px;font-size:11.5px;line-height:1.55}.vc-tb td.r,.vc-tb th.r{text-align:right}.vc-tb tr.tot td{border-top:1px solid #444;color:var(--yl);font-weight:700}.vc-tb tr.sub td{color:var(--mu)}
+.vc-tb th[data-k]{cursor:pointer}.vc-tb tr[data-s]{cursor:pointer}.vc-tb tr[data-s]:hover{background:#1d1505}`;
+
+  // ---------------------------------------------------------------- data access
+  const Y = () => S.d.years;
+  const NS = () => S.d.years.length + 1;                 // year slots + LTM
+  const LT = () => S.d.years.length;                     // index of the LTM slot
+  const xOf = (i, ltm) => i < LT() ? new Date(Date.UTC(Y()[i], 11, 31)) : ltm ? new Date(Date.UTC(Math.floor(ltm), Math.round((ltm % 1) * 12) - 1, 28)) : null;
+  const pts = (a, ltm, clip) => (a || []).map((y, i) => ({ x: xOf(i, ltm), y: isN(y) ? (clip ? Math.max(clip[0], Math.min(clip[1], y)) : y) : null })).filter((p) => p.x && p.y != null);
+  const lastI = (a) => { for (let i = (a || []).length - 1; i >= 0; i--) if (isN(a[i])) return i; return -1; };
+  const lastV = (a) => { const i = lastI(a); return i >= 0 ? a[i] : null; };
+  const grp = (m, sec) => S.d.agg[sec ? m + '|' + sec : m];
+  const members = (m, sec) => Object.entries(S.d.co).filter(([, c]) => !c.fin && c.m === m && (!sec || c.sec === sec));
+  function pctile(k, i, m, sec, v) {
+    const xs = members(m, sec).map(([, c]) => c[k] && c[k][i]).filter(isN); if (!isN(v) || xs.length < 3) return null;
+    return Math.round(xs.filter((x) => x < v).length / xs.length * 100);
+  }
+  const KEYL = { roic_r: 'ROIC (real)', ronic_r: 'RONIC (real, incremental)', g_r: 'Revenue growth (real)', rr: 'Reinvestment rate, actual', rr_req: 'Reinvestment rate, required (g / ROIC)', ts_n: 'Interest tax shield / NOPAT' };
+
+  // ---------------------------------------------------------------- shell
+  let ROOT = null;
+  dash.draw('vc-root', (el) => {
+    if (ROOT === el && el.firstChild) { if (S.subj) charts(); return; }
+    ROOT = el;
+    if (!document.getElementById('vc-css')) { const st = document.createElement('style'); st.id = 'vc-css'; st.textContent = CSS; document.head.appendChild(st); }
+    el.innerHTML = '<div class="vc-grid"><div class="pn vc-pick"><h2><span class="n">VCR</span>Company, sector or exchange</h2><div class="bd" id="vc-pick">loading…</div></div><div id="vc-main"></div></div>';
+    $('#vc-main').innerHTML = '<div class="pn"><div class="bd"><p class="note">Value creation: does the company earn more on its capital (ROIC) than that capital costs (WACC), does new capital earn enough (RONIC), and is it reinvesting what its growth requires? Pick a company, a sector or a whole exchange on the left.</p></div></div>';
+    fetch('data/dcf/vc.json?v=' + new Date().toISOString().slice(0, 13), { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('vc.json · HTTP ' + r.status); return r.json(); }).then((d) => {
+      S.d = d; pick();
+      const k = WANT; if (k && S.d.co[k]) openCo(k); else if (k && S.d.agg[k]) openGrp(...k.split('|')); else openGrp('BIST');
+    }).catch((e) => { $('#vc-pick').innerHTML = `<p class="note">No value-creation data yet (${esc(e.message)}). The DCF data workflow builds data/dcf/vc.json.</p>`; });
+  });
+
+  function pick() {
+    const secs = [...new Set(members(S.m).map(([, c]) => c.sec).filter(Boolean))].sort();
+    const fold = (s) => String(s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+    const q = fold(S.q);
+    const list = members(S.m, S.sec).filter(([s, c]) => !q || fold(s).includes(q) || fold(c.n).includes(q)).sort((a, b) => (b[1].mc || 0) - (a[1].mc || 0));
+    const on = S.subj && S.subj.t === 'co' ? S.subj.k : null;
+    $('#vc-pick').innerHTML = `<div class="vc-seg">${['BIST', 'US'].map((m) => `<button data-m="${m}" aria-pressed="${S.m === m}">${m === 'BIST' ? 'Borsa İstanbul' : 'US (S&amp;P / Nasdaq)'}</button>`).join('')}</div>
+      <select id="vc-sec"><option value="">All sectors</option>${secs.map((s) => `<option${s === S.sec ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select>
+      <button class="vc-btn" data-g="${S.m}">▸ Analyse the whole exchange (${grp(S.m) ? grp(S.m).n : 0} companies)</button>
+      ${S.sec ? `<button class="vc-btn" data-g="${S.m}|${esc(S.sec)}">▸ Analyse the sector: ${esc(S.sec)} (${grp(S.m, S.sec) ? grp(S.m, S.sec).n : 0})</button>` : ''}
+      <input id="vc-q" placeholder="search company / ticker" value="${esc(S.q)}">
+      <div class="vc-list">${list.slice(0, 400).map(([s, c]) => { const r = lastV(c.roic_r), w = c.w && c.w.wacc_r; return `<div data-s="${s}"${s === on ? ' class="on"' : ''} title="${esc(c.n)} · ${esc(c.sec)}"><b>${s}</b><span>${esc(c.n)}</span><i class="${tone(isN(r) && isN(w) ? r - w : null)}">${pc(r, 1)}</i></div>`; }).join('')}</div>
+      <p class="note" style="margin-top:4px">Right column: latest real ROIC, green above the company's real WACC. Banks, insurers and holdings are valued on book equity (DCF › residual income) and are left out here.</p>`;
+    const P = $('#vc-pick');
+    P.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { S.m = b.dataset.m; S.sec = ''; pick(); openGrp(S.m); }; });
+    $('#vc-sec').onchange = (e) => { S.sec = e.target.value; pick(); if (S.sec) openGrp(S.m, S.sec); else openGrp(S.m); };
+    P.querySelectorAll('[data-g]').forEach((b) => { b.onclick = () => openGrp(...b.dataset.g.split('|')); });
+    const qi = $('#vc-q'); qi.oninput = () => { S.q = qi.value; const pos = qi.selectionStart; pick(); const n = $('#vc-q'); n.focus(); n.setSelectionRange(pos, pos); };
+    P.querySelectorAll('.vc-list [data-s]').forEach((r) => { r.onclick = () => openCo(r.dataset.s); });
+  }
+  const hash = (k) => { try { history.replaceState(null, '', '#analiz/VCR&vcr=' + encodeURIComponent(k)); } catch (e) { /* file:// */ } };
+
+  // ---------------------------------------------------------------- company
+  function openCo(sym) {
+    const c = S.d.co[sym]; if (!c || c.fin) return;
+    if (S.m !== c.m) { S.m = c.m; S.sec = ''; }
+    S.subj = { t: 'co', k: sym, c, sec: grp(c.m, c.sec), ex: grp(c.m) }; S.eng = null; hash(sym); pick();
+    const w = c.w, iR = lastI(c.roic_r), r = c.roic_r[iR], ron = lastV(c.ronic_r), spread = isN(r) && isN(w.wacc_r) ? r - w.wacc_r : null;
+    const pR = pctile('roic_r', iR, c.m, c.sec, r);
+    $('#vc-main').innerHTML = `<div class="vc-hd"><span class="t">${sym}</span><span>${esc(c.n)}</span><span class="s">${esc(c.sec)} · ${esc(c.ind)} · ${c.m === 'BIST' ? 'Borsa İstanbul' : 'US'} · amounts in ${c.cur} mn</span>
+        <span class="s" style="margin-left:auto"><a href="#" data-dcf="${sym}">DCF valuation →</a></span></div>
+      <div class="kv">${[['ROIC (REAL)', pc(r), (iR === LT() ? 'LTM' : 'FY' + Y()[iR]) + (isN(pR) ? ' · sector pctl ' + pR : ''), tone(spread)],
+        ['WACC (REAL, TODAY)', pc(w.wacc_r), 'USD ' + pc(w.wacc) + ' · β ' + nf(w.beta, 2) + ' · D/V ' + pc(w.dw, 0)],
+        ['ECONOMIC SPREAD', isN(spread) ? sg(spread) + ' pp' : '—', isN(spread) ? (spread > 0 ? 'creates value' : 'destroys value') : '', tone(spread)],
+        ['RONIC (REAL)', pc(ron), 'return on new capital, 2–3y'],
+        ['GROWTH (REAL)', pc(lastV(c.g_r)), 'revenue, latest year'],
+        ['REINVESTMENT', pc(lastV(c.rr), 0), 'required ' + pc(lastV(c.rr_req), 0)]].map(([l, v, cc, t]) => `<div><div class="l">${l}</div><div class="v ${t || ''}">${v}</div><div class="c">${cc}</div></div>`).join('')}</div>
+      ${panels()}`;
+    readCo(); charts(); tables();
+    if (window.TTdcfCompute) window.TTdcfCompute(sym).then((e) => { if (!S.subj || S.subj.k !== sym) return; S.eng = e; tables(); }).catch((e) => { const x = $('#vc-apv'); if (x) x.innerHTML = `<p class="note">DCF engine: ${esc(e.message)}</p>`; });
+  }
+
+  // ---------------------------------------------------------------- sector / exchange
+  function openGrp(m, sec) {
+    const a = grp(m, sec); if (!a) return;
+    if (S.m !== m) S.m = m; if (sec && S.sec !== sec) S.sec = sec;
+    S.subj = { t: sec ? 'sec' : 'ex', k: sec ? m + '|' + sec : m, m, secN: sec, a, sec: sec ? a : null, ex: grp(m) }; S.eng = null; hash(S.subj.k); pick();
+    const L = (k) => lastV(a.med[k]), r = lastV(a.sum.roic), w = a.med.wacc_r[LT()];
+    $('#vc-main').innerHTML = `<div class="vc-hd"><span class="t">${sec ? esc(sec) : m === 'BIST' ? 'Borsa İstanbul' : 'US market'}</span><span class="s">${sec ? (m === 'BIST' ? 'Borsa İstanbul' : 'US') + ' sector · ' : 'whole exchange · '}${a.n} non-financial companies · market cap ${nf(a.mc / 1e3, 0)} bn ${m === 'BIST' ? 'TRY' : 'USD'}</span></div>
+      <div class="kv">${[['ROIC, AGGREGATE', pc(r), 'Σ NOPAT / Σ invested capital'], ['ROIC, MEDIAN', pc(L('roic_r')), 'IQR ' + pc(lastV(a.q1.roic_r)) + ' – ' + pc(lastV(a.q3.roic_r))],
+        ['WACC, MEDIAN (REAL)', pc(w), 'today'], ['SPREAD (MEDIAN)', isN(L('roic_r')) && isN(w) ? sg(L('roic_r') - w) + ' pp' : '—', 'median ROIC − median WACC', tone(L('roic_r') - w)],
+        ['GROWTH (REAL)', pc(lastV(a.sum.g)), 'aggregate revenue · median ' + pc(L('g_r'))], ['REINVESTMENT', pc(lastV(a.sum.rr), 0), 'aggregate · median required ' + pc(L('rr_req'), 0)]].map(([l, v, cc, t]) => `<div><div class="l">${l}</div><div class="v ${t || ''}">${v}</div><div class="c">${cc}</div></div>`).join('')}</div>
+      ${panels()}
+      <div class="pn" style="margin-top:4px"><h2><span class="n">VCR 7</span>Companies<span class="s">latest values · click a header to sort, a row to open the company</span></h2><div class="bd"><div class="tw" style="max-height:520px;overflow:auto"><table class="tb vc-tb sticky" id="vc-mem"></table></div></div></div>`;
+    readGrp(); charts(); tables(); memTable();
+  }
+
+  function panels() {
+    const co = S.subj.t === 'co';
+    return `<div class="vc-g2" style="margin-top:4px">
+      <div class="pn"><h2><span class="n">VCR 1</span>Returns vs cost of capital<span class="s">real, % · ${co ? 'company vs sector median and quartiles, exchange median' : 'aggregate, median and quartiles'}</span></h2><div class="bd"><div class="tt-chart" id="vc-c1" style="min-height:260px"></div><ul class="vc-read" id="vc-read"></ul></div></div>
+      <div class="pn"><h2><span class="n">VCR 2</span>Realised growth<span class="s">real revenue growth, %</span></h2><div class="bd"><div class="tt-chart" id="vc-c2" style="min-height:260px"></div><p class="note">TRY: growth deflated by December CPI; IAS 29 years only (from FY2024, so both years are inflation-adjusted). US: nominal less 2.3% long-run inflation.</p></div></div>
+      <div class="pn"><h2><span class="n">VCR 3</span>Reinvestment: actual vs required<span class="s">% of NOPAT</span></h2><div class="bd"><div class="tt-chart" id="vc-c3" style="min-height:260px"></div><p class="note">Actual = change in invested capital / NOPAT (in this year's prices for TRY), so leased and acquired assets count, not only capex. Required = growth / ROIC (3-year averages): what the growth achieved would have needed at the return the business earns. Actual well above required: capital is going in faster than returns come out (or new capital earns less); below: growth from better returns or pricing. Clipped at −150% / +400%.</p></div></div>
+      <div class="pn"><h2><span class="n">VCR 4</span>Debt tax shield (APV component)<span class="s">interest × tax rate, % of NOPAT</span></h2><div class="bd"><div class="tt-chart" id="vc-c4" style="min-height:260px"></div></div></div>
+    </div>
+    <div class="vc-g2" style="margin-top:4px">
+      <div class="pn"><h2><span class="n">VCR 5</span>Enterprise value → equity value<span class="s">bridge, ${co ? S.subj.c.cur : S.subj.m === 'BIST' ? 'TRY' : 'USD'} mn</span></h2><div class="bd"><div class="tw" id="vc-br"></div></div></div>
+      <div class="pn"><h2><span class="n">VCR 6</span>${co ? 'APV over time' : 'Position'}<span class="s">${co ? 'unlevered value + tax shields, forecast years (DCF assumptions)' : 'latest values vs the exchange'}</span></h2><div class="bd"><div class="tw" id="vc-apv">${co ? '<p class="note">running the DCF engine…</p>' : ''}</div></div></div>
+    </div>
+    ${co ? '<div class="pn" style="margin-top:4px"><h2><span class="n">VCR 7</span>Where the company stands<span class="s">latest value vs its sector and exchange</span></h2><div class="bd"><div class="tw" id="vc-pos"></div></div></div>' : ''}
+    <details class="nt"><summary>Definitions &amp; method</summary><p class="note">NOPAT = EBIT × (1 − 25%). Invested capital = total equity + financial debt (incl. leases where reported) − cash − short-term investments, averaged over the year. ROIC = NOPAT / invested capital; for TRY reports from FY2023 (IAS 29, inflation-adjusted) the ratio is already real and last year's capital is restated by the year's CPI first; earlier historical-cost TRY years are left out because 60%+ inflation makes them incomparable. RONIC = change in NOPAT / change in invested capital over 3 years (2 if history is short), in this year's prices; skipped when capital moved less than 3%. WACC today = rf (US 10y) + β (Blume-adjusted regression) × (mature ERP + country risk premium = CDS × Damodaran equity/bond volatility ratio); Kd = rf + CDS + synthetic-rating spread from interest cover; weights at market value; converted to real with 2.3% US inflation, so it compares with real ROIC in both TRY and USD. It is a single, current figure (no history). Medians and quartiles are across the companies with a value that year; aggregates are sums of the same companies in both years. Companies reporting in USD (e.g. THY, Pegasus) are deflated like TRY reporters, which overstates their real growth. Source: KAP statements (İş Yatırım), SEC XBRL; market inputs as on the DCF page.</p></details>`;
+  }
+
+  // ---------------------------------------------------------------- charts
+  function charts() {
+    const s = S.subj; if (!s || !$('#vc-c1')) return;
+    const co = s.t === 'co', c = s.c, a = s.a, ltm = co ? c.ltm : null;
+    const ln = (name, color, values, o) => Object.assign({ name, color, values, width: 1.6 }, o || {});
+    const band = (g, k, pre) => g ? [ln(pre + ' median', C.med, pts(g.med[k]), { dash: true, width: 1.4 }), ln(pre + ' Q1', C.q, pts(g.q1[k]), { dash: true, width: 1 }), ln(pre + ' Q3', C.q, pts(g.q3[k]), { dash: true, width: 1 })] : [];
+    const exMed = (k) => s.ex && (co || s.t === 'sec') ? [ln('Exchange median', C.ex, pts(s.ex.med[k]), { dash: true, width: 1 })] : [];
+    const fmt = { yFmt: (v) => nf(v, 0) + '%', tipFmt: (v) => nf(v, 1) + '%', height: 260, xTickFmt: (x) => (x.getUTCMonth() === 11 ? 'FY' : 'LTM ') + String(x.getUTCFullYear()).slice(2) };
+    const draw = (id, ser, o) => { const el = $(id); if (!el) return; const ss = ser.filter((x) => x.values.length); if (!ss.length) { el.innerHTML = '<p class="note">Not enough history.</p>'; return; }
+      const xs = [...new Set(ss.flatMap((x) => x.values.map((p) => +p.x)))].sort((a, b) => a - b).map((t) => new Date(t));
+      TT.chart(el, ss, Object.assign({ xTicks: xs }, fmt, o || {})); };
+    const W = co ? c.w.wacc_r : a.med.wacc_r[LT()];
+    const wref = isN(W) ? [{ y: W, label: 'WACC real ' + nf(W, 1) + '%', color: C.w }] : [];
+    if (co) {
+      draw('#vc-c1', [ln('ROIC ' + s.k, C.co, pts(c.roic_r, ltm), { width: 2.6, dots: true }), ln('RONIC ' + s.k, C.ro, pts(c.ronic_r, ltm, [-100, 150]), { dots: true, width: 1.4 }), ...band(s.sec, 'roic_r', 'Sector ROIC'), ...exMed('roic_r')], { refs: wref });
+      draw('#vc-c2', [ln('Growth ' + s.k, C.co, pts(c.g_r, ltm), { width: 2.6, dots: true }), ...band(s.sec, 'g_r', 'Sector'), ...exMed('g_r')], { refs: [{ y: 0, label: '', color: '#444' }] });
+      draw('#vc-c3', [ln('Actual ' + s.k, C.co, pts(c.rr, ltm, [-150, 400]), { width: 2.6, dots: true }), ln('Required ' + s.k, C.req, pts(c.rr_req, ltm, [-150, 400]), { width: 1.8, dots: true }), ln('Sector median, actual', C.med, pts(s.sec && s.sec.med.rr, null, [-150, 400]), { dash: true, width: 1.2 }), ln('Sector median, required', C.ex, pts(s.sec && s.sec.med.rr_req, null, [-150, 400]), { dash: true, width: 1 })], { refs: [{ y: 0, label: '', color: '#444' }] });
+      draw('#vc-c4', [ln('Tax shield / NOPAT ' + s.k, C.co, pts(c.ts_n, ltm), { width: 2.6, dots: true }), ...band(s.sec, 'ts_n', 'Sector'), ...exMed('ts_n')]);
+    } else {
+      const P = s.t === 'sec' ? 'Sector' : 'Exchange';
+      draw('#vc-c1', [ln('ROIC aggregate', C.co, pts(a.sum.roic), { width: 2.6, dots: true }), ln('RONIC median', C.ro, pts(a.med.ronic_r, null, [-100, 150]), { dots: true, width: 1.4 }), ...band(a, 'roic_r', P + ' ROIC'), ...exMed('roic_r')], { refs: wref });
+      draw('#vc-c2', [ln('Growth aggregate', C.co, pts(a.sum.g), { width: 2.6, dots: true }), ...band(a, 'g_r', P), ...exMed('g_r')], { refs: [{ y: 0, label: '', color: '#444' }] });
+      draw('#vc-c3', [ln('Actual, aggregate', C.co, pts(a.sum.rr, null, [-150, 400]), { width: 2.6, dots: true }), ln('Actual, median', C.med, pts(a.med.rr, null, [-150, 400]), { dash: true, width: 1.4 }), ln('Required, median', C.req, pts(a.med.rr_req, null, [-150, 400]), { width: 1.8, dots: true })], { refs: [{ y: 0, label: '', color: '#444' }] });
+      draw('#vc-c4', [ln('Tax shield / NOPAT, aggregate', C.co, pts(a.sum.ts_n), { width: 2.6, dots: true }), ...band(a, 'ts_n', P), ...exMed('ts_n')]);
+    }
+  }
+
+  // ---------------------------------------------------------------- reading
+  function bullets(r, w, ron, g, rr, req, pR, who) {
+    const b = [];
+    if (isN(r) && isN(w)) b.push(r > w ? `<span class="up">ROIC ${pc(r)} &gt; WACC ${pc(w)}</span>: ${who} earns ${nf(r - w)} pp above its cost of capital, so growth adds value.` : `<span class="dn">ROIC ${pc(r)} &lt; WACC ${pc(w)}</span>: ${who} earns ${nf(w - r)} pp below its cost of capital; growth on these returns would destroy value.`);
+    if (isN(ron) && isN(r)) b.push(`New capital earns ${pc(ron)} (RONIC) vs ${pc(r)} on the existing base: returns are ${ron > r + 2 ? '<span class="up">improving at the margin</span>' : ron < r - 2 ? '<span class="dn">fading at the margin</span>' : 'stable at the margin'}${isN(w) ? (ron > w ? ', and new investment still clears WACC.' : ', and new investment does <span class="dn">not</span> clear WACC.') : '.'}`);
+    if (isN(rr) && isN(req)) b.push(`Reinvested ${pc(rr, 0)} of NOPAT vs ${pc(req, 0)} required for its ${pc(g)} real growth: ${rr > req + 15 ? 'investing ahead of growth (capacity build-up or low returns on new capital)' : rr < req - 15 ? 'growing on less capital than its returns imply (efficiency, pricing or under-investment)' : 'investment in line with growth'}.`);
+    if (isN(pR)) b.push(`ROIC is at the ${pR}th percentile of its sector.`);
+    return b.map((x) => `<li>${x}</li>`).join('');
+  }
+  function readCo() { const c = S.subj.c, iR = lastI(c.roic_r); $('#vc-read').innerHTML = bullets(c.roic_r[iR], c.w.wacc_r, lastV(c.ronic_r), lastV(c.g_r), lastV(c.rr), lastV(c.rr_req), pctile('roic_r', iR, c.m, c.sec, c.roic_r[iR]), 'the company'); }
+  function readGrp() { const a = S.subj.a; $('#vc-read').innerHTML = bullets(lastV(a.med.roic_r), a.med.wacc_r[LT()], lastV(a.med.ronic_r), lastV(a.sum.g), lastV(a.sum.rr), lastV(a.med.rr_req), null, 'the median company'); }
+
+  // ---------------------------------------------------------------- tables
+  const th = (h) => `<tr>${h.map((x, i) => `<th${i ? ' class="r"' : ''}>${x}</th>`).join('')}</tr>`;
+  const tr = (cells, cls) => `<tr${cls ? ` class="${cls}"` : ''}>${cells.map((x, i) => `<td${i ? ' class="r"' : ''}>${x}</td>`).join('')}</tr>`;
+  function tables() {
+    const s = S.subj; if (!s) return;
+    const co = s.t === 'co', src = co ? s.c : s.a.sum;
+    // bridge: historical balance-sheet items per year + market (and model) value today
+    const idx = Y().map((y, i) => i).filter((i) => isN(src.debt[i]) || isN(src.cash[i])).slice(-4);
+    const ltmI = isN(src.debt[LT()]) ? LT() : null; if (ltmI != null) idx.push(ltmI);
+    const lab = (i) => i === LT() ? (co && s.c.ltm ? 'LTM ' + Math.round((s.c.ltm % 1) * 12) + '/' + String(Math.floor(s.c.ltm)).slice(2) : 'Latest') : 'FY' + Y()[i];
+    const L = idx.length ? idx[idx.length - 1] : null;
+    const mc = co ? s.c.mc : s.a.mc, evM = co ? s.c.w.ev : s.a.ev;
+    const E = S.eng && !S.eng.bank ? S.eng : null, F = E && E.F, u = 1e6;
+    const col = (k, sign) => idx.map((i) => mn(isN(src[k][i]) ? sign * src[k][i] : null));
+    const mk = (k, sign) => L == null ? '—' : mn(isN(src[k][L]) ? sign * src[k][L] : null);
+    const head = ['', ...idx.map(lab), 'Market today', ...(co ? ['DCF model'] : [])];
+    const rows = [
+      ['<b>Enterprise value</b>', ...idx.map(() => '—'), mn(evM), ...(co ? [F ? mn(F.ev / u) : '…'] : [])],
+      ['+ Cash &amp; short-term investments', ...col('cash', 1), mk('cash', 1), ...(co ? [F ? mn((E.E.fcfe.cash0 || 0) / u) : '…'] : [])],
+      ['+ Non-operating investments', ...col('nonop', 1), mk('nonop', 1), ...(co ? [F ? mn(F.nonop / u) : '…'] : [])],
+      ['− Financial debt (incl. leases)', ...col('debt', -1), mk('debt', -1), ...(co ? [F ? mn(-(F.nd + (E.E.fcfe.cash0 || 0)) / u) : '…'] : [])],
+      ['− Minority interests', ...col('mi', -1), mk('mi', -1), ...(co ? [F ? mn(-F.mi / u) : '…'] : [])]];
+    const eqRow = ['<b>= Equity value</b>', ...idx.map((i) => mn(src.eqP[i]) + ' <span class="mu">book</span>'), mn(mc), ...(co ? [F ? mn(F.eq / u) : '…'] : [])];
+    let h = `<table class="tb vc-tb">${th(head)}${rows.map((r, k) => tr(r, k ? '' : 'tot')).join('')}${tr(eqRow, 'tot')}`;
+    if (co) {
+      const sh = s.c.sh;
+      h += tr(['÷ Shares (mn)', ...idx.map(() => ''), mn(sh / u), F ? mn(F.sh / u) : '…'], 'sub') + tr(['<b>= Value per share</b>', ...idx.map(() => ''), nf(s.c.px, 2), F ? nf(F.ps, 2) : '…'], 'tot');
+    }
+    const nd = L != null ? (src.debt[L] || 0) - (src.cash[L] || 0) - (src.nonop[L] || 0) + (src.mi[L] || 0) : null;
+    h += '</table>';
+    const ndev = isN(nd) && isN(evM) && evM ? nd / evM * 100 : null;
+    const secND = (() => { const g = co ? s.sec : null; if (!g) return null; const xs = members(s.c.m, s.c.sec).map(([, c]) => { const n = (c.debt[L] || 0) - (c.cash[L] || 0) - (c.nonop[L] || 0) + (c.mi[L] || 0); return c.w && c.w.ev ? n / c.w.ev * 100 : null; }).filter(isN).sort((x, y) => x - y); return xs.length ? xs[xs.length >> 1] : null; })();
+    h += `<p class="note">Net claims ahead of shareholders (debt − cash − investments + minorities) = <b>${pc(ndev)}</b> of today's enterprise value${isN(secND) ? `; sector median ${pc(secND)}` : ''}. Historical columns are balance-sheet items (book equity), the market column prices the equity at today's market cap${co ? ', the model column is the FCFF valuation with the DCF page\'s assumptions' + (E && E.edited ? ' (your edited ones)' : '') : ''}. TRY figures before FY2023 are historical cost.</p>`;
+    $('#vc-br').innerHTML = h;
+    if (co) { apvTable(); posTable(); } else posGrp();
+  }
+  function apvTable() {
+    const el = $('#vc-apv'); if (!el) return; const E = S.eng; if (!E) return;
+    if (E.bank) { el.innerHTML = '<p class="note">Valued on book equity (bank / holding): no APV.</p>'; return; }
+    const Y1 = E.E.Y, o = E.E.apv, u = 1e6, k = (a) => a.map((x) => mn(x / u));
+    const cum = []; Y1.pvTS.reduce((a, x, i) => (cum[i] = a + x), 0);
+    let h = `<table class="tb vc-tb">${th(['', ...Y1.year.map(String)])}`;
+    [['FCFF', k(Y1.fcff)], ['Ku (unlevered)', Y1.ku.map((x) => pc(x)), 'sub'], ['PV of FCFF at Ku', k(Y1.pvU)], ['Debt', k(Y1.debt), 'sub'], ['Interest', k(Y1.int), 'sub'], ['Tax shield (t × interest)', k(Y1.ts)], ['PV of tax shield', k(Y1.pvTS)], ['Cumulative PV of tax shields', k(cum), 'tot']].forEach(([l, a, c]) => { h += tr([l, ...a], c); });
+    h += '</table>';
+    const tot = o.vU + o.pvTS;
+    h += `<table class="tb vc-tb" style="max-width:460px;margin-top:6px">${tr(['Unlevered firm value (FCFF at Ku, incl. terminal)', mn(o.vU / u)])}${tr(['+ PV of tax shields (incl. terminal ' + mn(o.tvTS / u) + ')', mn(o.pvTS / u)])}${tr(['= Levered firm value (APV)', mn(tot / u)], 'tot')}${tr(['Tax shields as share of APV', pc(tot ? o.pvTS / tot * 100 : null)], 'sub')}${tr(['FCFF enterprise value (WACC)', mn(S.eng.F.ev / u)], 'sub')}${tr(['APV value per share', nf(o.ps, 2)], 'tot')}</table>
+      <p class="note">Forecast years and assumptions as on the DCF page${E.edited ? ' (your edited inputs)' : ' (suggested inputs)'}; tax shields discounted at Ku. VCR 4 shows the same shield over past years, from the reported interest expense.</p>`;
+    $('#vc-apv').innerHTML = h;
+  }
+  function posTable() {
+    const s = S.subj, c = s.c; const el = $('#vc-pos'); if (!el) return;
+    let h = `<table class="tb vc-tb">${th(['Metric', s.k, 'Sector Q1', 'Sector median', 'Sector Q3', 'Percentile in sector', 'Exchange median', 'Year'])}`;
+    Object.keys(KEYL).forEach((k) => { const i = lastI(c[k]); if (i < 0) return h += tr([KEYL[k], '—', '', '', '', '', '', '']);
+      const g = s.sec, p = pctile(k, i, c.m, c.sec, c[k][i]);
+      h += tr([KEYL[k], `<b>${pc(c[k][i])}</b>`, pc(g && g.q1[k][i]), pc(g && g.med[k][i]), pc(g && g.q3[k][i]), isN(p) ? p : '—', pc(s.ex.med[k][i]), i === LT() ? 'LTM' : 'FY' + Y()[i]]); });
+    h += tr(['WACC (real, today)', `<b>${pc(c.w.wacc_r)}</b>`, pc(s.sec && s.sec.q1.wacc_r[LT()]), pc(s.sec && s.sec.med.wacc_r[LT()]), pc(s.sec && s.sec.q3.wacc_r[LT()]), '', pc(s.ex.med.wacc_r[LT()]), 'today']);
+    el.innerHTML = h + `</table><p class="note">Sector = ${esc(c.sec)} on ${c.m === 'BIST' ? 'Borsa İstanbul' : 'the US list'} (${s.sec ? s.sec.n : 0} companies). Percentile: share of sector companies below this value in the same year.</p>`;
+  }
+  function posGrp() {
+    const s = S.subj, a = s.a, el = $('#vc-apv'); if (!el) return;
+    let h = `<table class="tb vc-tb">${th(['Metric', 'Aggregate', 'Q1', 'Median', 'Q3', ...(s.t === 'sec' ? ['Exchange median'] : []), 'N'])}`;
+    const AG = { roic_r: 'roic', g_r: 'g', rr: 'rr', ts_n: 'ts_n' };
+    Object.keys(KEYL).forEach((k) => { const i = lastI(a.med[k]); if (i < 0) return;
+      h += tr([KEYL[k], AG[k] ? pc(a.sum[AG[k]][lastI(a.sum[AG[k]])]) : '', pc(a.q1[k][i]), `<b>${pc(a.med[k][i])}</b>`, pc(a.q3[k][i]), ...(s.t === 'sec' ? [pc(s.ex.med[k][i])] : []), a.cnt[k][i]]); });
+    h += tr(['WACC (real, today)', '', pc(a.q1.wacc_r[LT()]), `<b>${pc(a.med.wacc_r[LT()])}</b>`, pc(a.q3.wacc_r[LT()]), ...(s.t === 'sec' ? [pc(s.ex.med.wacc_r[LT()])] : []), a.cnt.wacc_r[LT()]]);
+    h += '</table>';
+    // APV view of the group over time: debt, interest tax shield, t × debt (PV of a permanent shield)
+    const t = s.m === 'BIST' ? 0.25 : 0.23, idx = Y().map((y, i) => i).filter((i) => isN(a.sum.debt[i]) && a.sum.debt[i] > 0 && a.sum.nopat[i] > 0).slice(-5);
+    h += `<table class="tb vc-tb" style="margin-top:6px">${th(['Tax shield over time', ...idx.map((i) => 'FY' + Y()[i])])}${tr(['Financial debt', ...idx.map((i) => mn(a.sum.debt[i]))], 'sub')}${tr(['NOPAT', ...idx.map((i) => mn(a.sum.nopat[i]))], 'sub')}${tr(['Tax shield / NOPAT', ...idx.map((i) => pc(a.sum.ts_n[i]))])}${tr(['PV of permanent shield (t × debt)', ...idx.map((i) => mn(t * a.sum.debt[i]))], 'tot')}</table>
+      <p class="note">APV splits value into the business without debt plus the tax saved on interest. For a constant debt level the shield is worth t × D. ${s.m === 'BIST' ? 'TRY amounts in each year\'s prices.' : ''}</p>`;
+    el.innerHTML = h;
+  }
+  function memTable() {
+    const s = S.subj, el = $('#vc-mem'); if (!el) return;
+    const cols = [['s', 'Company'], ...(s.t === 'ex' ? [['sec', 'Sector']] : []), ['roic_r', 'ROIC'], ['ronic_r', 'RONIC'], ['wacc_r', 'WACC'], ['spr', 'Spread'], ['g_r', 'Growth'], ['rr', 'Reinv.'], ['rr_req', 'Req. reinv.'], ['ts_n', 'Shield/NOPAT'], ['mc', 'Mkt cap, bn']];
+    const rows = members(s.m, s.secN).map(([k, c]) => { const r = lastV(c.roic_r); return { s: k, n: c.n, sec: c.sec, roic_r: r, ronic_r: lastV(c.ronic_r), wacc_r: c.w.wacc_r, spr: isN(r) && isN(c.w.wacc_r) ? r - c.w.wacc_r : null, g_r: lastV(c.g_r), rr: lastV(c.rr), rr_req: lastV(c.rr_req), ts_n: lastV(c.ts_n), mc: c.mc ? c.mc / 1e3 : null }; });
+    const [k, d] = S.sort; rows.sort((x, y) => { const a = x[k], b = y[k]; if (typeof a === 'string' || typeof b === 'string') return d * String(a || '').localeCompare(String(b || '')); return (isN(a) ? (isN(b) ? d * (a - b) : -1) : 1); });
+    el.innerHTML = `<thead><tr>${cols.map(([c, l], i) => `<th data-k="${c}"${i ? ' class="r"' : ''}>${l}${S.sort[0] === c ? (S.sort[1] > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr data-s="${r.s}">${cols.map(([c], i) => i === 0 ? `<td><b class="yl">${r.s}</b> <span class="mu">${esc(String(r.n).slice(0, 34))}</span></td>` : c === 'sec' ? `<td class="r mu">${esc(r.sec)}</td>` : `<td class="r ${c === 'spr' ? tone(r.spr) : ''}">${c === 'mc' ? nf(r.mc, 1) : c === 'spr' ? sg(r.spr) : pc(r[c], c.startsWith('rr') ? 0 : 1)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    el.querySelectorAll('th[data-k]').forEach((h) => { h.onclick = () => { S.sort = [h.dataset.k, S.sort[0] === h.dataset.k ? -S.sort[1] : -1]; memTable(); }; });
+    el.querySelectorAll('tr[data-s]').forEach((r) => { r.onclick = () => openCo(r.dataset.s); });
+  }
+  window.TTvcr = (k) => { if (window.TTshow) window.TTshow('analiz', 'VCR'); if (S.d) { if (S.d.co[k]) openCo(k); else if (S.d.agg[k]) openGrp(...k.split('|')); } };
 })();
 </script>
 <script>// Quant library shared by the pricing functions (FIXED INCOME › YAS/OAS1/BVAL/YT, DERIVATIVES › ICVS/SWPM/OVME/OVDV/OMON/
@@ -12151,6 +12421,7 @@ window.Q = (function () {
   Object.keys(ALIAS).forEach((k) => { const t = ALIAS[k]; const mv = t[1] && MOVED[t[0] + '/' + t[1]]; if (mv) ALIAS[k] = mv; });
   Object.keys(MOVED).forEach((k) => { const c = k.split('/')[1]; if (!ALIAS[c] || MOVED[ALIAS[c][0] + '/' + ALIAS[c][1]]) ALIAS[c] = MOVED[k]; });
   ['DCF', 'ANALIZ', 'ANALYSIS', 'VALUATION', 'DEGERLEME', 'DEĞERLEME', 'EQRV', 'WACC'].forEach((k) => { ALIAS[k] = ['analiz', 'DCF']; });
+  ['VCR', 'ROIC', 'RONIC', 'EVA', 'VALUE'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'VCR']; });
   ['REF', 'DAMODARAN', 'DAMO', 'FRENCH', 'FAMA', 'FF', 'ERP', 'CRP', 'BETAS', 'RESEARCH'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'REF']; });
   ALIAS.BETF = MOVED['funds/BETF']; ALIAS.CARRY = ['fx', 'FRD']; ALIAS.HMAP = ['equity', 'HMAP']; ALIAS.TOP = ['piyasa', 'NEWS'];
   function go(text) {
@@ -12187,7 +12458,7 @@ window.Q = (function () {
     });
     const h = (location.hash || '#piyasa').slice(1).split('/');
     const legacy = { faiz: ['deriv', 'SWPM'], makro: ['eco', 'ECST'], hisse: ['equity', 'HMAP'], takvim: ['eco', 'ECST'], teknik: ['equity', 'BIST'] };
-    if (legacy[h[0]]) show(legacy[h[0]][0], legacy[h[0]][1]); else show(h[0], h[1] && h[1].toUpperCase());
+    if (legacy[h[0]]) show(legacy[h[0]][0], legacy[h[0]][1]); else show(h[0], h[1] && h[1].split('&')[0].toUpperCase());
     try { localStorage.removeItem('tlft-monitor'); } catch (e) { /* ignore */ }
   });
 })();

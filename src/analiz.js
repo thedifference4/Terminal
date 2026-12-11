@@ -684,6 +684,19 @@
   });
   const num = (x) => { const v = parseFloat(x); return isFinite(v) ? v : null; };
   window.TTdcfState = () => S;
+  // the valuation engine for other screens (ANALYSIS › VCR): this stock's FCFF and equity models with the DCF page's assumptions
+  // (the user's edited ones when the stock is open there), loading the universe and market inputs if the DCF page never ran
+  window.TTdcfCompute = (sym) => {
+    const base = S.mkt && S.list ? Promise.resolve() : Promise.all([getJ('list.json'), getJ('market.json')]).then(([l, m]) => { if (!S.mkt) S.mkt = m; if (!S.list) S.list = l.rows.filter((r) => r.f); });
+    return base.then(() => {
+      const row = S.list.find((r) => r.s === sym); if (!row) throw new Error(sym + ' not in the DCF universe');
+      const use = (st) => { if (st.bank) return { bank: true, st, row };
+        const own = S.sym === sym && S.inp && S.st; const inp = own ? S.inp : (() => { const g = suggest(st, row, S.mkt); const x = JSON.parse(JSON.stringify(g)); delete x.why; return x; })();
+        const F = dcf(st, row, inp); return { st, row, inp, F, E: eqModels(st, row, inp, F), edited: !!own }; };
+      if (S.sym === sym && S.st) return use(S.st);
+      return getJ((row.m === 'BIST' ? 'bist/' : 'us/') + sym + '.json').then((raw) => use(row.m === 'BIST' ? stdTR(raw, S.mkt) : stdUS(raw, S.mkt, row)));
+    });
+  };
   // "DCF / analysis →" in the Equities stock card
   document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-dcf]'); if (!a) return; e.preventDefault(); const box = a.closest('.fu-in'); if (box && box.parentElement) box.parentElement.hidden = true; window.TTdcf(a.dataset.dcf); });
   window.TTdcf = (sym) => { window.__dcfWant = sym; if (window.TTshow) window.TTshow('analiz', 'DCF'); if (S.list) open(sym); };

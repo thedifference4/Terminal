@@ -46,7 +46,7 @@
     const nx = Math.max(2, Math.min(7, Math.floor(iw / 80)));
     const span = x.domain()[1] - x.domain()[0];
     const xFmt = span > 100 * 864e5 ? TT.mShort : TT.dShort;
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${m.t + ih})`).call(d3.axisBottom(x).ticks(nx).tickFormat(xFmt).tickSizeOuter(0));
+    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${m.t + ih})`).call((o.xTicks ? d3.axisBottom(x).tickValues(o.xTicks) : d3.axisBottom(x).ticks(nx)).tickFormat(o.xTickFmt || xFmt).tickSizeOuter(0));
     (o.refs || []).forEach((r) => {
       svg.append('line').attr('x1', m.l).attr('x2', m.l + iw).attr('y1', y(r.y)).attr('y2', y(r.y)).style('stroke', '#5a5a5a').style('stroke-dasharray', '4 3');
       svg.append('text').attr('x', m.l + iw).attr('y', y(r.y) - 4).attr('text-anchor', 'end').style('fill', '#8a8a8a').style('font-size', '10.5px').text(r.label);
