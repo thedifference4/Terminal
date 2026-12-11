@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-11 10:05 Istanbul
+updated: 2026-12-11 11:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-11	ISATR	Finansman	TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Bono Kupon ve İtfa Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710285
+2026-12-11	DGGYO	Özel durum	Sürdürülebilirlik Danışmanlığı Hizmet Sözleşmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710280
+2026-12-11	TRKNT	Finansman	TRFTURKA2611 ISIN Kodlu Finansman Bonosunun İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1710279
+2026-12-11	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1710278
+2026-12-11	BOBET	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710269
+2026-12-11	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1710253
+2026-12-11	DKVRL	Finansman	TRDDKVR32718 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710245
 2026-12-11	AKSEN	Özel durum	Yönetici Sorumluluk Sigortası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710228
 2026-12-11	HALKI	Halka arz	Akhan Un Fabrikası ve Tarım Ürünleri Gıda Sanayi Ticaret A.Ş. Fiyat Tespit Raporuna İlişkin 2.Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1710226
 2026-12-11	EKTVK	Finansman	TRDEVKSA2618 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk. - Düzeltme	KAP	https://www.kap.org.tr/tr/Bildirim/1710222
@@ -78,11 +85,8 @@ date	code	type	summary	source	url
 2026-12-10	GSRAY	Yönetim	Yönetim Kurulu İstifası Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710008
 2026-12-10	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1710006
 2026-12-10	ISATR	Finansman	TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Finansman Bonosu kupon oranı açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1710005
-2026-12-10	LIDER	Finansman	TRFLDRT32715 ISIN Kodlu Finansman Bonosu 1. Kupon Faiz Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710002
-2026-12-10	TRKNT	Finansman	TRFTURKA2611 ISIN Finansman Bonosu 4. Kupon Dönemine İlişkin Faiz Oranı Hakkında (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710000
 2026-12-10	ENPRA	Satış	Takipteki Kredi Portföyünden Satış	KAP	https://www.kap.org.tr/tr/Bildirim/1709995
 2026-12-10	FIN	Satış	Takipteki krediler portföyünde izlenen tahsili gecikmiş bir kısım alacağın satışı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709990
-2026-12-10	SARTN	Finansman	TRSSRTN62818 ISIN kodlu 350.000.000 TL tahvilin 2.kupon ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709989
 2026-12-10	FONET	Yeni iş	İstanbul Kartal Koşuyolu Yüksek İhtisas Eğitim ve Araştırma Hastanesi tarafından yapılan ihale hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709960
 2026-12-10	TATEN	Yönetim	Bağımsız Yönetim Kurulu Üyesi Ataması ve Komite Görevlendirmeleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709958
 2026-12-10	IZMDC	Satış	Pay Satış Bilgi Formu Başvurusunun Geri Çekilmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709946
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-12-08	IZMDC	Özel durum	İcra Kurulu Üyesinin Ayrılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708961
 2026-12-08	HEKTS	Sermaye	Tahsisli Sermaye Artırımına İlişkin Esas Sözleşme Tadil Tasarısı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1708956
 2026-12-08	ALKIM	Özel durum	Alkim Kağıt Sanayi ve Ticaret A.Ş.?ye Sermaye Avansının Kalan Kısmının Ödenmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708955
-2026-12-08	HATSN	Özel durum	Gemi Tamir, Bakım ve Onarım Projesinin Teslimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708937
-2026-12-08	QUICK	Özel durum	2026 Kasım Ayı Denetimden Geçmemiş Brüt Prim Üretimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708931
-2026-12-08	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1708929
-2026-12-08	ICUGS	Satış	Şirketimizin İştiraki olan Laska Teknoloji A.Ş. nin sermayesindeki payların tamamının veya bir kısmının devrine ilişkin yetkilendirme.	KAP	https://www.kap.org.tr/tr/Bildirim/1708926
 ```
