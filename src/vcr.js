@@ -16,7 +16,7 @@
   const tone = (v, lo, hi) => !isN(v) ? '' : v > (hi || 0) ? 'up' : v < (lo || 0) ? 'dn' : '';
   const C = { co: '#ffa028', ro: '#3cc8f0', med: '#e8e8e8', q: '#444', ex: '#8a8a8a', w: '#ff6b9a', req: '#c86bff' };
   let WANT = null; try { const h = (location.hash.match(/[#&]vcr=([^&]+)/) || [])[1]; if (h) WANT = decodeURIComponent(h); } catch (e) { /* ignore */ }
-  const S = { d: null, err: null, m: 'BIST', sec: '', q: '', subj: null, eng: null, sort: ['roic_r', -1] };
+  const S = { d: null, err: null, m: 'BIST', sec: '', u: '', q: '', subj: null, eng: null, sort: ['roic_r', -1] };
   const CSS = `.vc-grid{display:grid;grid-template-columns:300px 1fr;gap:4px;align-items:start}@media(max-width:900px){.vc-grid{grid-template-columns:1fr}}
 .vc-pick .bd{padding:6px}.vc-pick select,.vc-pick input{font:inherit;font-size:11px;background:#000;color:var(--yl);border:1px solid #3a3a3a;padding:3px 5px;width:100%;margin-bottom:4px}
 .vc-seg{display:flex;gap:2px;margin-bottom:4px}.vc-seg button,.vc-btn{font:inherit;font-size:10px;background:#141414;color:var(--mu);border:1px solid #2a2a2a;padding:3px 7px;cursor:pointer}
@@ -38,6 +38,9 @@
   const lastV = (a) => { const i = lastI(a); return i >= 0 ? a[i] : null; };
   const grp = (m, sec) => S.d.agg[sec ? m + '|' + sec : m];
   const members = (m, sec) => Object.entries(S.d.co).filter(([, c]) => !c.fin && c.m === m && (!sec || c.sec === sec));
+  const UNI = { BIST: [['', 'All'], ['BIST100', 'BIST 100'], ['BISTX', 'BIST Tüm-100']], US: [['', 'All'], ['NDX', 'Nasdaq-100'], ['USX', 'US large caps'], ['USALL', 'Other US · mid, small & micro']] };
+  const LIST = () => window.TTdcfList || null;   // DCF stock list (has the universe tag) as a fallback for older vc.json
+  const uOf = (s, c) => c.u || (() => { const l = LIST(); const r = l && l.find((x) => x.s === s); return r ? r.u : ''; })();
   function pctile(k, i, m, sec, v) {
     const xs = members(m, sec).map(([, c]) => c[k] && c[k][i]).filter(isN); if (!isN(v) || xs.length < 3) return null;
     return Math.round(xs.filter((x) => x < v).length / xs.length * 100);
@@ -54,6 +57,7 @@
     $('#vc-main').innerHTML = '<div class="pn"><div class="bd"><p class="note">Value creation: does the company earn more on its capital (ROIC) than that capital costs (WACC), does new capital earn enough (RONIC), and is it reinvesting what its growth requires? Pick a company, a sector or a whole exchange on the left.</p></div></div>';
     fetch('data/dcf/vc.json?v=' + new Date().toISOString().slice(0, 13), { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('vc.json · HTTP ' + r.status); return r.json(); }).then((d) => {
       S.d = d; pick();
+      if (!window.TTdcfList && !Object.values(d.co).some((c) => c.u)) fetch('data/dcf/list.json', { cache: 'no-cache' }).then((r) => r.json()).then((l) => { window.TTdcfList = window.TTdcfList || l.rows; pick(); }).catch(() => {});
       const k = WANT; if (k && S.d.co[k]) openCo(k); else if (k && S.d.agg[k]) openGrp(...k.split('|')); else openGrp('BIST');
     }).catch((e) => { $('#vc-pick').innerHTML = `<p class="note">No value-creation data yet (${esc(e.message)}). The DCF data workflow builds data/dcf/vc.json.</p>`; });
   });
@@ -62,17 +66,19 @@
     const secs = [...new Set(members(S.m).map(([, c]) => c.sec).filter(Boolean))].sort();
     const fold = (s) => String(s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
     const q = fold(S.q);
-    const list = members(S.m, S.sec).filter(([s, c]) => !q || fold(s).includes(q) || fold(c.n).includes(q)).sort((a, b) => (b[1].mc || 0) - (a[1].mc || 0));
+    const list = members(S.m, S.sec).filter(([s, c]) => (!S.u || uOf(s, c) === S.u) && (!q || fold(s).includes(q) || fold(c.n).includes(q))).sort((a, b) => (b[1].mc || 0) - (a[1].mc || 0));
     const on = S.subj && S.subj.t === 'co' ? S.subj.k : null;
-    $('#vc-pick').innerHTML = `<div class="vc-seg">${['BIST', 'US'].map((m) => `<button data-m="${m}" aria-pressed="${S.m === m}">${m === 'BIST' ? 'Borsa İstanbul' : 'US (S&amp;P / Nasdaq)'}</button>`).join('')}</div>
+    $('#vc-pick').innerHTML = `<div class="vc-seg">${['BIST', 'US'].map((m) => `<button data-m="${m}" aria-pressed="${S.m === m}">${m === 'BIST' ? 'Borsa İstanbul' : 'ABD (tüm borsalar)'}</button>`).join('')}</div>
+      <div class="vc-seg" style="flex-wrap:wrap">${UNI[S.m].map(([u, l]) => `<button data-u="${u}" aria-pressed="${S.u === u}">${l}</button>`).join('')}</div>
       <select id="vc-sec"><option value="">All sectors</option>${secs.map((s) => `<option${s === S.sec ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select>
       <button class="vc-btn" data-g="${S.m}">▸ Analyse the whole exchange (${grp(S.m) ? grp(S.m).n : 0} companies)</button>
       ${S.sec ? `<button class="vc-btn" data-g="${S.m}|${esc(S.sec)}">▸ Analyse the sector: ${esc(S.sec)} (${grp(S.m, S.sec) ? grp(S.m, S.sec).n : 0})</button>` : ''}
       <input id="vc-q" placeholder="search company / ticker" value="${esc(S.q)}">
-      <div class="vc-list">${list.slice(0, 400).map(([s, c]) => { const r = lastV(c.roic_r), w = c.w && c.w.wacc_r; return `<div data-s="${s}"${s === on ? ' class="on"' : ''} title="${esc(c.n)} · ${esc(c.sec)}"><b>${s}</b><span>${esc(c.n)}</span><i class="${tone(isN(r) && isN(w) ? r - w : null)}">${pc(r, 1)}</i></div>`; }).join('')}</div>
+      <div class="vc-list">${list.slice(0, 400).map(([s, c]) => { const r = lastV(c.roic_r), w = c.w && c.w.wacc_r; return `<div data-s="${s}"${s === on ? ' class="on"' : ''} title="${esc(c.n)} · ${esc(c.sec)}"><b>${s}</b><span>${esc(c.n)}</span><i class="${tone(isN(r) && isN(w) ? r - w : null)}">${pc(r, 1)}</i></div>`; }).join('') || `<p class="note" style="padding:6px">${S.u === 'USALL' ? 'Diğer ABD hisselerinin (orta, küçük, mikro) mali tabloları DCF veri işiyle her çalışmada ~40 dakikalık dilimlerle ekleniyor; liste birkaç gün içinde dolacak.' : 'Eşleşen şirket yok.'}</p>`}</div>
       <p class="note" style="margin-top:4px">Right column: latest real ROIC, green above the company's real WACC. Banks, insurers and holdings are valued on book equity (DCF › residual income) and are left out here.</p>`;
     const P = $('#vc-pick');
-    P.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { S.m = b.dataset.m; S.sec = ''; pick(); openGrp(S.m); }; });
+    P.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { S.m = b.dataset.m; S.sec = ''; S.u = ''; pick(); openGrp(S.m); }; });
+    P.querySelectorAll('[data-u]').forEach((b) => { b.onclick = () => { S.u = b.dataset.u; pick(); }; });
     $('#vc-sec').onchange = (e) => { S.sec = e.target.value; pick(); if (S.sec) openGrp(S.m, S.sec); else openGrp(S.m); };
     P.querySelectorAll('[data-g]').forEach((b) => { b.onclick = () => openGrp(...b.dataset.g.split('|')); });
     const qi = $('#vc-q'); qi.oninput = () => { S.q = qi.value; const pos = qi.selectionStart; pick(); const n = $('#vc-q'); n.focus(); n.setSelectionRange(pos, pos); };

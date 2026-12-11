@@ -227,13 +227,13 @@ def main():
             raw = json.loads(p.read_text())
             cols = std_tr(raw) if r['m'] == 'BIST' else std_us(raw, r)
             if not cols:
-                co[r['s']] = {'n': r['n'], 'm': r['m'], 'sec': r.get('sec'), 'ind': r.get('ind'), 'fin': 1}
+                co[r['s']] = {'n': r['n'], 'm': r['m'], 'u': r.get('u'), 'sec': r.get('sec'), 'ind': r.get('ind'), 'fin': 1}
                 continue
             out, w = company(r, cols, mk, ref)
         except Exception as e:  # one bad file must not stop the rest
             print('skip', r['s'], e)
             continue
-        co[r['s']] = {'n': r['n'], 'm': r['m'], 'sec': r.get('sec'), 'ind': r.get('ind'), 'cur': r.get('cur'), 'px': r.get('px'), 'sh': r.get('sh'), 'mc': r.get('mc'), 'w': w, 'rows': out}
+        co[r['s']] = {'n': r['n'], 'm': r['m'], 'u': r.get('u'), 'sec': r.get('sec'), 'ind': r.get('ind'), 'cur': r.get('cur'), 'px': r.get('px'), 'sh': r.get('sh'), 'mc': r.get('mc'), 'w': w, 'rows': out}
         years.update(int(o['y']) for o in out if not o['ltm'])
     Y = sorted(y for y in years if y >= 2017)
     KEYS = ['roic_r', 'ronic_r', 'g_r', 'rr', 'rr_req', 'ts_n', 'roic', 'g']
@@ -243,10 +243,10 @@ def main():
     res = {'asof': lst.get('asof'), 'years': Y, 'keys': KEYS, 'amt': AMT, 'co': {}, 'agg': {}}
     for s, c in co.items():
         if c.get('fin'):
-            res['co'][s] = {k: c[k] for k in ('n', 'm', 'sec', 'ind')} | {'fin': 1}
+            res['co'][s] = {k: c.get(k) for k in ('n', 'm', 'u', 'sec', 'ind')} | {'fin': 1}
             continue
         by = {slot(o): o for o in c['rows']}
-        e = {k: c[k] for k in ('n', 'm', 'sec', 'ind', 'cur', 'px', 'sh')} | {'mc': r1(c['mc'] / 1e6, 0) if c.get('mc') else None, 'w': c['w'] | {'ev': r1(c['w']['ev'] / 1e6, 0) if c['w']['ev'] else None}}
+        e = {k: c.get(k) for k in ('n', 'm', 'u', 'sec', 'ind', 'cur', 'px', 'sh')} | {'mc': r1(c['mc'] / 1e6, 0) if c.get('mc') else None, 'w': c['w'] | {'ev': r1(c['w']['ev'] / 1e6, 0) if c['w']['ev'] else None}}
         e['ltm'] = next((o['y'] for o in c['rows'] if o['ltm']), None)
         for k in KEYS:
             e[k] = [r1(by[y].get(k)) if y in by else None for y in cols]

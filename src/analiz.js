@@ -674,7 +674,7 @@
     el.innerHTML = '<div class="an-grid"><div class="pn an-pick" id="an-pick"></div><div id="an-main"></div></div>';
     pickerShell(); mainEmpty();
     Promise.all([getJ('list.json'), getJ('market.json'), fetch('data/acad/ref.json?v=' + new Date().toISOString().slice(0, 10)).then((r) => (r.ok ? r.json() : null)).catch(() => null)]).then(([l, m, ref]) => {
-      S.mkt = m; S.ref = ref; S.list = l.rows.filter((r) => r.f);
+      S.mkt = m; S.ref = ref; S.list = l.rows.filter((r) => r.f); window.TTdcfList = S.list;
       const fa = {}; ['fa_bist', 'fa_ndx'].forEach((id) => { try { const d = dash.data(id); (d.data || []).forEach((r) => { fa[r.symbol] = r; }); } catch (e) { /* not loaded */ } });
       S.list.forEach((r) => { const f = fa[r.s]; if (f) { r.secpe = num(f.sec_pe); r.secpb = num(f.sec_pb); r.secev = num(f.sec_ev); } });
       S.listAsof = l.asof; renderList();
@@ -687,7 +687,7 @@
   // the valuation engine for other screens (ANALYSIS › VCR): this stock's FCFF and equity models with the DCF page's assumptions
   // (the user's edited ones when the stock is open there), loading the universe and market inputs if the DCF page never ran
   window.TTdcfCompute = (sym) => {
-    const base = S.mkt && S.list ? Promise.resolve() : Promise.all([getJ('list.json'), getJ('market.json')]).then(([l, m]) => { if (!S.mkt) S.mkt = m; if (!S.list) S.list = l.rows.filter((r) => r.f); });
+    const base = S.mkt && S.list ? Promise.resolve() : Promise.all([getJ('list.json'), getJ('market.json')]).then(([l, m]) => { if (!S.mkt) S.mkt = m; if (!S.list) S.list = l.rows.filter((r) => r.f); window.TTdcfList = S.list; });
     return base.then(() => {
       const row = S.list.find((r) => r.s === sym); if (!row) throw new Error(sym + ' not in the DCF universe');
       const use = (st) => { if (st.bank) return { bank: true, st, row };
