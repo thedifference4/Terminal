@@ -1,20 +1,20 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-11 11:09 Istanbul
+updated: 2026-12-11 12:11 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
 cpi	ENFLASYON	Yıllık enflasyon Kasım'da %29,77'den %30,08'e yükseldi. Aylık bazda fiyatlar %1,11 arttı.	evds	eco	INFL	3	2026-11
-pka	BEKLENTİ	TCMB Piyasa Katılımcıları Anketi'nde yıl sonu enflasyon beklentisi %29,63'ten %30,04'e yükseldi. Katılımcılar 12 ay sonra doların 60,77 lira olmasını bekliyor.	evds	eco	ECO	2	2026-11
+pka	BEKLENTİ	TCMB Piyasa Katılımcıları Anketi'nde yıl sonu enflasyon beklentisi %30,04'ten %29,93'e geriledi. Katılımcılar 12 ay sonra doların 61,89 lira olmasını bekliyor.	evds	eco	ECO	2	2026-12
 unemp	İSTİHDAM	İşsizlik oranı Eylül'de %8,4'e yükseldi; bir önceki ay %7,9 seviyesindeydi.	evds	eco	ACT	2	2026-09
 ip	SANAYİ	Sanayi üretimi Ekim'de aylık %0,5 azaldı; yıllık bazda değişim %2,9 oldu.	evds	eco	ACT	2	2026-10
 kko	KAPASİTE	İmalat sanayinde kapasite kullanım oranı Kasım'da %74,1 oldu; önceki ay %74,3 seviyesindeydi.	evds	eco	ACT	1	2026-11
 conf	GÜVEN	Tüketici güven endeksi Kasım'da 84,8'den 86,8'e yükseldi. Endeksin 100'ün altında kalması tüketicilerin kötümser olduğuna işaret ediyor.	evds	eco	ACT	1	2026-11
 gdp	BÜYÜME	Türkiye ekonomisi 2026 yılının 3. çeyreğinde yıllık %2,2 büyüdü.	evds	eco	GDP	2	2026-Q3
-ca	CARİ DENGE	Cari işlemler hesabı Eylül'de 2,72 milyar dolar fazla verdi. Yıllıklandırılmış cari açık 39,1 milyar dolar oldu.	evds	eco	BOP	2	2026-09
+ca	CARİ DENGE	Cari işlemler hesabı Ekim'de 1,04 milyar dolar fazla verdi. Yıllıklandırılmış cari açık 38,6 milyar dolar oldu.	evds	eco	BOP	2	2026-10
 res	TCMB REZERV	TCMB brüt rezervleri 4 Aralık ile biten haftada 3,6 milyar dolar artarak 140,2 milyar dolara çıktı. Son dört haftadaki değişim −20,8 milyar dolar.	evds	fx	REZV	2	2026-12-04
 nonres	YABANCI	Yurt dışı yerleşikler 4 Aralık ile biten haftada devlet tahvillerinde 635 milyon dolarlık net satış yaptı. Son dört haftada net çıkış 2.185 milyon dolar.	evds	fx	FLOW	2	2026-12-04
-tlref	PARA PİYASASI	Gecelik referans faiz TLREF bir haftada 0 baz puan düşerek %38,99'a geriledi. Piyasa faizi %36,00 olan politika faizinin 299 baz puan üzerinde oluşuyor.	evds	mm		2	2026-12-09
+tlref	PARA PİYASASI	Gecelik referans faiz TLREF bir haftada 0 baz puan düşerek %38,99'a geriledi. Piyasa faizi %36,00 olan politika faizinin 299 baz puan üzerinde oluşuyor.	evds	mm		2	2026-12-10
 real	REEL FAİZ	Politika faizi %36,00, yıllık enflasyon %30,08 ile reel faiz %4,5 seviyesinde pozitif bölgede.	evds	fixed		2	2026-10
 cb	MERKEZ BANKALARI	Küresel politika faizlerinde son tablo: Fed %3,88, ECB %2,50, İngiltere Merkez Bankası %3,75, Brezilya %13,75, Meksika %6,50.	evds	eco	CB	1	2026-10
 lrates	KREDİ FAİZİ	Bankaların ihtiyaç kredisi faizi son dört haftada 1,87 puan düşerek %60,42'ye geriledi. Ticari kredide faiz %52,89, TL mevduatta %43,31.	evds	credit		2	2026-12-04
@@ -30,12 +30,12 @@ bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı Ekim'de %3,24, 
 fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Aralık 2026 vadesinde 51,996'dan, Aralık 2027 vadesinde 68,822'den işlem görüyor.	piyasa	deriv	VPPK	2	
 metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %2,28 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
 metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %2,02 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
-vix	OYNAKLIK	Wall Street'in korku endeksi VIX 26,2'de bulunuyor. Kısa vadeli oynaklığın üç aylığın üzerine çıkması piyasada stresin arttığına işaret ediyor.	piyasa	deriv		2	
-cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 289 baz puan seviyesinde; son bir aydaki değişim %—.	piyasa	credit		2	
-breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %10 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 38, teknik görünümü olumlu hisse sayısı 5.	ısı	heat	BIST	2	
+vix	OYNAKLIK	Wall Street'in korku endeksi VIX 27,3'te bulunuyor. Kısa vadeli oynaklığın üç aylığın üzerine çıkması piyasada stresin arttığına işaret ediyor.	piyasa	deriv		2	
+cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 283 baz puan seviyesinde; son bir aydaki değişim %—.	piyasa	credit		2	
+breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %11 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 39, teknik görünümü olumlu hisse sayısı 7.	ısı	heat	BIST	2	
 breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %44 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
-fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde AHGAZ, ENERY ve ISDMR yer alıyor.	skor	heat	TEMEL	2	
-fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: ANSGR, MAVI, GUBRF, ANHYT. Bu hisselerde temel skor 100 üzerinden 80 puana kadar çıkıyor.	skor	heat	TEMEL	1	
+fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde AHGAZ, ISDMR ve ENERY yer alıyor.	skor	heat	TEMEL	2	
+fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: ANSGR, TUPRS, MAVI, GUBRF. Bu hisselerde temel skor 100 üzerinden 80 puana kadar çıkıyor.	skor	heat	TEMEL	1	
 fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,6 medyan F/K ile Finans, en pahalısı 22,7 F/K ile Metal ve madencilik oldu.	skor	heat	TEMEL	1	
 funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%67), değişken fonlarında SGT (%59), katılım fonlarında ZA2 (%58), serbest fonlarında ZCA (%158).	tefas	funds		1	
 fmm	PARA PİYASASI FONU	Para piyasası fonlarında son bir ayın lideri %3,24 getiriyle PTP oldu; bu tempo yıllık yaklaşık %47'ye denk geliyor.	tefas	funds		1	
