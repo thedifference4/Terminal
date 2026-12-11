@@ -86,14 +86,22 @@ def write_json(path, obj):
     return True
 
 
+USALL_MAX = int(os.environ.get('USALL_MAX', '50'))   # cap on 'other US' companies (mid/small/micro) in the DCF/VCR universe
+
+
 def universe():
     """[(sym, name, market)] for BIST (uni_bist + uni_bistx) and US (uni_ndx + uni_usx + every other US common stock / ADR
     with a market cap of $50 mn or more in uni_usall, scripts/usall.py)."""
     out, seen = [], set()
     for f, mkt in (('uni_bist.txt', 'BIST'), ('uni_bistx.txt', 'BIST'), ('uni_ndx.txt', 'US'), ('uni_usx.txt', 'US'), ('uni_usall.txt', 'US')):
+        extra = 0
         for r in tsv(f):
             s = (r.get('symbol') or '').strip()
             if s and (s, mkt) not in seen:
+                if f == 'uni_usall.txt':           # other US: only the largest USALL_MAX (list is in market-cap order)
+                    if extra >= USALL_MAX:
+                        break
+                    extra += 1
                 seen.add((s, mkt))
                 out.append((s, r.get('name') or s, mkt, f))
     return out
