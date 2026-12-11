@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-11 19:05 Istanbul
+updated: 2026-12-11 20:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-11	KLYPV	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710714
+2026-12-11	SANKO	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710713
+2026-12-11	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 11.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710710
+2026-12-11	HURGZ	Yönetim	Esas Sözleşme Tadili	KAP	https://www.kap.org.tr/tr/Bildirim/1710705
+2026-12-11	DAGI	Geri alım	11 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710704
+2026-12-11	GRSEL	Geri alım	11.12.2026 tarihindeki pay geri alım işlemleri.	KAP	https://www.kap.org.tr/tr/Bildirim/1710703
 2026-12-11	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710702
 2026-12-11	TKNSA	Sermaye	Tahsisli Sermaye Artırımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1710701
 2026-12-11	TTKOM	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710700
@@ -18,11 +24,7 @@ date	code	type	summary	source	url
 2026-12-11	BORSK	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710690
 2026-12-11	BESTE	Geri alım	11.12.2026 tarihi Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710689
 2026-12-11	ULUUN	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710687
-2026-12-11	MAVI	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710685
 2026-12-11	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710683
-2026-12-11	AHGAZ	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710678
-2026-12-11	ENERY	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710677
-2026-12-11	KPEKS	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1710676
 2026-12-11	ANELE	Özel durum	Tahkim kararına ilişkin Şirketimiz aleyhine açılan tanıma ve tenfiz davası hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710674
 2026-12-11	ADEL	Yönetim	Bağımsız Yönetim Kurulu Üyesinin Atanması ve Komitelere Yapılan Atamalar Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710670
 2026-12-11	SEK	Finansman	TRSSKBK52818 ISIN kodlu sermaye benzeri tahvilin yüz üçüncü kupon ödemesi yapılmıştır. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710669
@@ -117,7 +119,6 @@ date	code	type	summary	source	url
 2026-12-10	YKR	Yönetim	Olağanüstü Genel Kurul Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1710064
 2026-12-10	DURDO	Yatırım	Yatırımcı İlişkileri Yöneticisi ve Kurumsal Yönetim Komitesi Üyesi Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1710036
 2026-12-10	NURVK	Özel durum	WorqCompany Dış Ticaret A.Ş. İşlemine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710031
-2026-12-10	BETAE	Yönetim	Üst Düzey Yönetici Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1710028
 2026-12-10	EKOS	Yeni iş	ULUDAĞ ELEKTRİK DAĞITIM A.Ş. 2026 Yılı 3. Etap Yatırım Malzemeleri Alım İhaleleri Sonucu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710012
 2026-12-10	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1710006
 2026-12-10	ENPRA	Satış	Takipteki Kredi Portföyünden Satış	KAP	https://www.kap.org.tr/tr/Bildirim/1709995
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-09	MAVI	Özel durum	2026 Finansal Yılı Yönetim Beklentileri Revizyonu	KAP	https://www.kap.org.tr/tr/Bildirim/1709501
 2026-12-09	CITAS	Özel durum	Sakarya Serdivan Şubesi Açılışı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709498
 2026-12-09	MTRKS	Özel durum	Revize Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709480
-2026-12-09	AHGAZ	Özel durum	Bağlı Ortaklık Lisans Genişlemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709450
 ```
