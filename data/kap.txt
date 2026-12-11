@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-11 13:06 Istanbul
+updated: 2026-12-11 14:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-11	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1710355
+2026-12-11	HDFFL	Finansman	TRSHDAK62817 ISIN kodlu Tahvilin 2. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710351
 2026-12-11	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1710344
 2026-12-11	GYVAR	Finansman	TRDGYVR92716 ISIN Kodlu Kira Sertifikası 1. Dönem Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710340
 2026-12-11	HALKB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil Kupon İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1710311
@@ -78,7 +80,6 @@ date	code	type	summary	source	url
 2026-12-10	A1CAP	Yönetim	Genel Müdür ve Genel Müdür Yardımcısı Atamaları Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710095
 2026-12-10	GEDIK	Finansman	İhraç Belgesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710093
 2026-12-10	KRGYO	Özel durum	Torun Center Ofis Kira Sözleşmesi hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710079
-2026-12-10	HALKB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil Kupon Oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1710067
 2026-12-10	YKR	Yönetim	Olağanüstü Genel Kurul Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1710064
 2026-12-10	DURDO	Yatırım	Yatırımcı İlişkileri Yöneticisi ve Kurumsal Yönetim Komitesi Üyesi Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1710036
 2026-12-10	NURVK	Özel durum	WorqCompany Dış Ticaret A.Ş. İşlemine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710031
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-08	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifi Sürecine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1708966
 2026-12-08	IZENR	Ortak işlemi	IZMDC Paylarının Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708963
 2026-12-08	IZMDC	Özel durum	İcra Kurulu Üyesinin Ayrılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1708961
-2026-12-08	HEKTS	Sermaye	Tahsisli Sermaye Artırımına İlişkin Esas Sözleşme Tadil Tasarısı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1708956
 ```
