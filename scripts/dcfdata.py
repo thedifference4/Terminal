@@ -361,7 +361,7 @@ def us_yahoo(syms):
         if not ann or not ser.get('annualTotalRevenue'):
             if _YF_EMPTY[0] < 6:
                 _YF_EMPTY[0] += 1
-                log(f'  {s}: {len(res)} blocks, no annual revenue; types {sorted(ser)[:8]} · sample {json.dumps(res[0])[:300] if res else "-"}')
+                log(f'  {s}: {len(res)} blocks, no annual revenue; filled {sorted(k for k, v in ser.items() if v)[:40]} · revenue block {json.dumps([b for b in res if 'TotalRevenue' in str((b.get('meta') or {}).get('type'))][:2])[:600]}')
         if not ann:
             continue
         items = {}
