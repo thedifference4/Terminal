@@ -341,6 +341,11 @@ def us_yahoo(syms):
         p = OUT / 'us' / f'{s}.json'
         return p.stat().st_mtime if p.exists() else 0
     syms = sorted(syms, key=age)
+    nd_p = OUT / 'us_nodata.json'
+    try:
+        nodata = json.loads(nd_p.read_text())
+    except Exception:  # noqa: BLE001
+        nodata = {}
     n = ok = 0
     t0 = time.time()
     for s in syms:
@@ -351,6 +356,8 @@ def us_yahoo(syms):
         n += 1
         time.sleep(0.3)
         if not res:
+            if res is not None:
+                nodata[s] = NOW.strftime('%Y-%m-%d')
             continue
         ser = {}
         for blk in res:
@@ -374,6 +381,7 @@ def us_yahoo(syms):
                 _YF_EMPTY[0] += 1
                 log(f'  {s}: no annual revenue from Yahoo; filled {sorted(k for k, v in ser.items() if v)[:12]}')
         if not ann:
+            nodata[s] = NOW.strftime('%Y-%m-%d')
             continue
         items = {}
         for k, t in list(YF_FLOW.items()) + list(YF_BAL.items()):
@@ -405,7 +413,11 @@ def us_yahoo(syms):
                'fetched': NOW.strftime('%Y-%m-%d %H:%M')}
         if obj['items'].get('rev'):
             ok += write_json(OUT / 'us' / f'{s}.json', obj) or 1
+            nodata.pop(s, None)
+        else:
+            nodata[s] = NOW.strftime('%Y-%m-%d')
     log(f'US (Yahoo): {n} requested, {ok} with statements')
+    nd_p.write_text(json.dumps(dict(sorted(nodata.items())), separators=(',', ':')))
 
 
 # ------------------------------------------------------------------ list, beta, market inputs
@@ -609,6 +621,19 @@ def main():
             todo = usyms if (mode == 'full' or NOW.weekday() == 5) else [s for s in usyms if s not in have]
             if todo:
                 us_yahoo(todo)
+    elif mode == 'usnew':
+        # sync with the live US screen (uni_usall, refreshed just before by usall.py --uni): statements only for companies
+        # without a file; ones Yahoo had nothing for are retried after 7 days
+        have = {p.stem for p in (OUT / 'us').glob('*.json')} if (OUT / 'us').exists() else set()
+        try:
+            nodata = json.loads((OUT / 'us_nodata.json').read_text())
+        except Exception:  # noqa: BLE001
+            nodata = {}
+        cut = (NOW - dt.timedelta(days=7)).strftime('%Y-%m-%d')
+        todo = [s for s, _, mkt, _ in universe() if mkt == 'US' and s not in have and nodata.get(s, '0') < cut]
+        log(f'usnew: {len(todo)} US companies without statements')
+        if todo:
+            us_yahoo(todo)
     elif mode == 'us':
         us_yahoo([s for s, _, mkt, _ in universe() if mkt == 'US' and (not only or s in only)])
     lists()

@@ -9,10 +9,11 @@ on:
     - cron: '13 5 * * 1-5'    # 08:13 Istanbul, after Fundamentals (07:30)
     - cron: '13 15 * * 1-5'   # 18:13 Istanbul, filings during the day
     - cron: '47 3 * * 0'      # Sunday 06:47 Istanbul, full refresh
+    - cron: '29 1,4,7,10,13,16,19 * * *'   # every 3 hours: sync with the live US screen (new companies' statements only)
   workflow_dispatch:
     inputs:
       mode:
-        description: 'full | update | market'
+        description: 'full | update | usnew | us | market'
         default: 'update'
       only:
         description: 'comma-separated BIST symbols (optional, for a quick test)'
@@ -44,15 +45,20 @@ jobs:
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ -z "$MODE" ]; then
-            if [ "${{ github.event.schedule }}" = "47 3 * * 0" ]; then MODE=full; else MODE=update; fi
+            case "${{ github.event.schedule }}" in
+              "47 3 * * 0") MODE=full ;;
+              "29 "*) MODE=usnew ;;
+              *) MODE=update ;;
+            esac
           fi
+          if [ "$MODE" = "usnew" ]; then python3 scripts/usall.py --uni || echo "usall failed, previous list kept"; fi
           python3 scripts/dcfdata.py "$MODE" ${{ github.event.inputs.only }}
           python3 scripts/valcr.py
       - name: Commit and push
         run: |
           git config user.name "dcf-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/dcf
+          git add data/dcf data/uni_usall.txt
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -q -m "DCF data $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
           for i in 1 2 3 4 5; do
