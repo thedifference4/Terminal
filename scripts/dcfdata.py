@@ -305,7 +305,8 @@ def _yf_get(url):
 def yf_one(sym):
     """Annual, trailing and quarterly statement lines for one US stock; types are sent in chunks (one long URL can come
     back empty), the results merged."""
-    types = [f'annual{t}' for t in list(YF_FLOW.values()) + list(YF_BAL.values())] + [f'trailing{t}' for t in YF_FLOW.values()] + [f'quarterly{t}' for t in YF_BAL.values()]
+    types = [f'annual{t}' for t in list(YF_FLOW.values()) + list(YF_BAL.values())] + [f'trailing{t}' for t in YF_FLOW.values()] + [f'quarterly{t}' for t in YF_BAL.values()] \
+        + [f'quarterly{t}' for t in YF_FLOW.values()] + ['annualOperatingRevenue', 'trailingOperatingRevenue', 'quarterlyOperatingRevenue']
     base = (f'https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{sym}?symbol={sym}'
             f'&period1={int(dt.datetime(NOW.year - 7, 1, 1).timestamp())}&period2={int(NOW.timestamp())}&type=')
     out, failed = [], 0
@@ -357,21 +358,42 @@ def us_yahoo(syms):
             pts = [x for x in (blk.get(t) or []) if x and x.get('reportedValue')]
             if t:
                 ser[t] = {x['asOfDate']: x['reportedValue'].get('raw') for x in pts}
+        # revenue: Yahoo stopped filling TotalRevenue (Dec 2026); fall back to OperatingRevenue, then gross profit + cost of revenue
+        for sc in ('annual', 'trailing', 'quarterly'):
+            if not ser.get(sc + 'TotalRevenue'):
+                alt = dict(ser.get(sc + 'OperatingRevenue') or {})
+                g, c = ser.get(sc + 'GrossProfit') or {}, ser.get(sc + 'CostOfRevenue') or {}
+                for d in set(g) & set(c):
+                    if d not in alt and g[d] is not None and c[d] is not None:
+                        alt[d] = g[d] + c[d]
+                if alt:
+                    ser[sc + 'TotalRevenue'] = alt
         ann = sorted({d for k, v in ser.items() if k.startswith('annual') for d in v})
         if not ann or not ser.get('annualTotalRevenue'):
-            if _YF_EMPTY[0] < 6:
+            if _YF_EMPTY[0] < 3:
                 _YF_EMPTY[0] += 1
-                log(f'  {s}: {len(res)} blocks, no annual revenue; filled {sorted(k for k, v in ser.items() if v)[:40]} · revenue block {json.dumps([b for b in res if 'TotalRevenue' in str((b.get('meta') or {}).get('type'))][:2])[:600]}')
+                log(f'  {s}: no annual revenue from Yahoo; filled {sorted(k for k, v in ser.items() if v)[:12]}')
         if not ann:
             continue
         items = {}
         for k, t in list(YF_FLOW.items()) + list(YF_BAL.items()):
             items[k] = [ser.get('annual' + t, {}).get(d) for d in ann]
         periods = [d[:7] for d in ann]
-        # LTM: trailing twelve months for flows, latest quarter for the balance sheet
+        # LTM: trailing twelve months for flows (or the sum of the last four quarters when Yahoo leaves trailing empty),
+        # latest quarter for the balance sheet
         tr = {k: ser.get('trailing' + t, {}) for k, t in YF_FLOW.items()}
         qd = sorted({d for k, t in YF_BAL.items() for d in ser.get('quarterly' + t, {})})
         lt = max((d for v in tr.values() for d in v), default=None)
+        if not lt:
+            qf = sorted({d for t in YF_FLOW.values() for d in ser.get('quarterly' + t, {})})
+            if len(qf) >= 4:
+                last4 = qf[-4:]
+                tr = {}
+                for k, t in YF_FLOW.items():
+                    q = ser.get('quarterly' + t, {})
+                    vals = [q.get(d) for d in last4]
+                    tr[k] = {last4[-1]: sum(vals)} if all(v is not None for v in vals) else {}
+                lt = last4[-1]
         if lt and lt > ann[-1] and qd:
             q = qd[-1]
             for k in YF_FLOW:
