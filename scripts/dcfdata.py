@@ -283,20 +283,51 @@ YF_BAL = {'cash': 'CashAndCashEquivalents', 'sti': 'OtherShortTermInvestments', 
           'cl': 'CurrentLiabilities', 'assets': 'TotalAssets', 'shares': 'OrdinarySharesNumber', 'ppe': 'NetPPE', 'intang': 'GoodwillAndOtherIntangibleAssets'}
 
 
-def yf_one(sym):
-    types = [f'annual{t}' for t in list(YF_FLOW.values()) + list(YF_BAL.values())] + [f'trailing{t}' for t in YF_FLOW.values()] + [f'quarterly{t}' for t in YF_BAL.values()]
-    url = (f'https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{sym}?symbol={sym}&type={",".join(types)}'
-           f'&period1={int(dt.datetime(NOW.year - 7, 1, 1).timestamp())}&period2={int(NOW.timestamp())}')
-    for a in range(3):
+_YF = None
+_YF_EMPTY = [0]
+
+
+def _yf_get(url):
+    """GET through yfinance's session (cookie + crumb, which Yahoo now needs) when yfinance is installed, else plain requests."""
+    global _YF
+    if _YF is None:
         try:
-            r = requests.get(url, headers={'User-Agent': H['User-Agent']}, timeout=30)
-            if r.status_code == 200:
-                return r.json().get('timeseries', {}).get('result') or []
-            log(f'  yahoo fundamentals {sym}: HTTP {r.status_code}')
+            from yfinance.data import YfData
+            _YF = YfData()
         except Exception as e:  # noqa: BLE001
-            log(f'  yahoo fundamentals {sym}: {e}')
-        time.sleep(2 * (a + 1))
-    return None
+            log(f'  yfinance session unavailable ({e}); plain requests')
+            _YF = False
+    if _YF:
+        return _YF.get(url, timeout=30)
+    return requests.get(url, headers={'User-Agent': H['User-Agent']}, timeout=30)
+
+
+def yf_one(sym):
+    """Annual, trailing and quarterly statement lines for one US stock; types are sent in chunks (one long URL can come
+    back empty), the results merged."""
+    types = [f'annual{t}' for t in list(YF_FLOW.values()) + list(YF_BAL.values())] + [f'trailing{t}' for t in YF_FLOW.values()] + [f'quarterly{t}' for t in YF_BAL.values()]
+    base = (f'https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/{sym}?symbol={sym}'
+            f'&period1={int(dt.datetime(NOW.year - 7, 1, 1).timestamp())}&period2={int(NOW.timestamp())}&type=')
+    out, failed = [], 0
+    for k in range(0, len(types), 20):
+        url = base + ','.join(types[k:k + 20])
+        for a in range(3):
+            try:
+                r = _yf_get(url)
+                if r.status_code == 200:
+                    res = r.json().get('timeseries', {}).get('result') or []
+                    if not res and _YF_EMPTY[0] < 3:
+                        _YF_EMPTY[0] += 1
+                        log(f'  yahoo fundamentals {sym}: empty answer: {r.text[:200]}')
+                    out += res
+                    break
+                log(f'  yahoo fundamentals {sym}: HTTP {r.status_code}')
+            except Exception as e:  # noqa: BLE001
+                log(f'  yahoo fundamentals {sym}: {e}')
+            time.sleep(2 * (a + 1))
+        else:
+            failed += 1
+    return out if out or not failed else None
 
 
 US_BUDGET = float(os.environ.get('US_BUDGET_MIN', '40')) * 60  # seconds per run for Yahoo statements
@@ -348,9 +379,6 @@ def us_yahoo(syms):
                'fetched': NOW.strftime('%Y-%m-%d %H:%M')}
         if obj['items'].get('rev'):
             ok += write_json(OUT / 'us' / f'{s}.json', obj) or 1
-        if time.time() - t0 > 25 * 60:
-            log('  US time budget reached')
-            break
     log(f'US (Yahoo): {n} requested, {ok} with statements')
 
 
