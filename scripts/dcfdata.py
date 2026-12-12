@@ -358,6 +358,10 @@ def us_yahoo(syms):
             if t:
                 ser[t] = {x['asOfDate']: x['reportedValue'].get('raw') for x in pts}
         ann = sorted({d for k, v in ser.items() if k.startswith('annual') for d in v})
+        if not ann or not ser.get('annualTotalRevenue'):
+            if _YF_EMPTY[0] < 6:
+                _YF_EMPTY[0] += 1
+                log(f'  {s}: {len(res)} blocks, no annual revenue; types {sorted(ser)[:8]} · sample {json.dumps(res[0])[:300] if res else "-"}')
         if not ann:
             continue
         items = {}
