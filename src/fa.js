@@ -28,7 +28,7 @@
     if (!LZT.usall && window.USALLget) { LZT.usall = 1; window.USALLget((j) => { LZ.usall = (j.rows || []).map((r) => ({ symbol: r.s, name: r.n, price: r.px, chg1d: r.d1, chg1w: r.w1, chg1m: r.m1, rsi: r.rsi, rating: r.tr, cap: r.cap })); redraw(); }); } };
   document.addEventListener('usall-data', () => { if (st.uni === 'usall') { LZT.usall = 0; lazyLoad(); } });
   window.FAusall = { fa: (s) => (LZ.fa_us || []).find((r) => String(r.symbol) === s), tech: (s) => (LZ.usall || []).find((r) => r.symbol === s) };
-  const CAP = 600;   // tiles / table rows drawn for the ~3,900-stock US pool (the best by the chosen sort)
+  const CAP = 1e5;   // no cap: every US company of the VCR universe is drawn
   const st = { uni: 'bist', color: 'comb', sort: 'comb', filter: '', cap: '', q: '' };
   window.FAuni = () => st.uni;
   const rows = (id) => { if (id in LZ) { lazyLoad(); return LZ[id] || []; } const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };

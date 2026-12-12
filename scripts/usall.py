@@ -54,6 +54,32 @@ def scan(cols, rng=(0, 8000), filt=True):
     return None
 
 
+def scan_tickers(cols, tickers):
+    """Named tickers (EXCHANGE:SYM), no filter: VCR / DCF companies the screen misses (second share classes, ADRs flagged
+    as non-primary, CBOE-listed stocks)."""
+    body = {'columns': cols, 'symbols': {'query': {'types': []}, 'tickers': tickers}}
+    try:
+        r = requests.post(URL, headers=H, json=body, timeout=90)
+        return r.json() if r.status_code == 200 else None
+    except Exception as e:  # noqa: BLE001
+        print(f'scan tickers: {e}', file=sys.stderr)
+        return None
+
+
+def vcr_syms():
+    """US symbols of the DCF / VCR universe (data/dcf/list.json, plus the Nasdaq-100 and US large-cap lists)."""
+    out = set()
+    try:
+        out |= {r['s'] for r in json.loads((D / 'dcf' / 'list.json').read_text()).get('rows', []) if r.get('m') == 'US'}
+    except Exception:  # noqa: BLE001
+        pass
+    for f in ('uni_ndx.txt', 'uni_usx.txt'):
+        p = D / f
+        if p.exists():
+            out |= {ln.split('\t')[0].strip() for ln in p.read_text(encoding='utf-8').splitlines()[2:] if ln.strip()}
+    return out
+
+
 def valid():
     ok = {}
     for k, cands in COLS.items():
@@ -80,11 +106,23 @@ def main():
     if not j:
         sys.exit(1)
     rows = []
+    have = {(it.get('s') or ':').split(':', 1)[1].replace('/', '.') for it in j.get('data', [])}
+    miss = sorted(s for s in vcr_syms() - have if s)
+    if miss:   # every VCR company should be on the live screen too
+        tk = [f'{ex}:{m.replace(".", "/")}' for m in miss for ex in ('NASDAQ', 'NYSE', 'AMEX', 'CBOE')]
+        k2 = scan_tickers([ok[k] for k in keys], tk)
+        got = {}
+        for it in (k2 or {}).get('data', []):
+            sym = (it.get('s') or ':').split(':', 1)[1].replace('/', '.')
+            got.setdefault(sym, it)
+        j['data'] = j.get('data', []) + list(got.values())
+        print(f'VCR companies outside the screen: {len(miss)}, found by ticker: {len(got)}' + (f' · still missing {sorted(set(miss) - set(got))[:15]}' if set(miss) - set(got) else ''))
+    vset = set(vcr_syms())
     for it in j.get('data', []):
         ex, sym = (it.get('s') or ':').split(':', 1)
         v = dict(zip(keys, it.get('d') or []))
         ty = v.pop('ty', None) or []
-        if isinstance(ty, list) and ty and not any(t in ('common', 'dr') for t in ty):  # common shares and ADRs; skip preferreds, units, warrants, funds
+        if isinstance(ty, list) and ty and not any(t in ('common', 'dr') for t in ty) and sym.replace('/', '.') not in vset:  # common shares and ADRs; skip preferreds, units, warrants, funds
             continue
         if not v.get('px') or not v.get('mc'):
             continue
