@@ -18,9 +18,10 @@
     if (!force && st.d && Date.now() - st.t < 5 * 60e3) return;
     st.t = Date.now();
     fetch(SRC + '?t=' + Math.floor(Date.now() / 300e3), { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then((j) => { st.d = j; st.err = ''; redraw(); }).catch((e) => { st.err = String(e.message || e); redraw(); });
+      .then((j) => { st.d = j; st.err = ''; redraw(); (window.USALLwait || []).splice(0).forEach((f) => f(j)); document.dispatchEvent(new CustomEvent('usall-data')); }).catch((e) => { st.err = String(e.message || e); redraw(); });
   }
-  setInterval(() => { if (visible()) load(true); }, 5 * 60e3);
+  setInterval(() => { if (visible() || (window.FAuni && window.FAuni() === 'usall')) load(true); }, 5 * 60e3);
+  window.USALLget = (cb) => { if (st.d) { cb(st.d); load(); return; } (window.USALLwait = window.USALLwait || []).push(cb); load(); };
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-uni-btn="USA"]')) setTimeout(() => { load(); redraw(); }, 50); });
   const redraw = () => ['ua-k', 'ua-ctl', 'ua-map', 'ua-head', 'ua-tbl', 'ua-sec'].forEach((n) => window.TTredraw && window.TTredraw(n));
   const all = () => (st.d && st.d.rows) || [];

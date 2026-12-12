@@ -22,8 +22,10 @@
     const order = ctx === 'us' ? ['hn', 'hu', 'hb', 'hx'] : ['hb', 'hx', 'hn', 'hu'];
     let tech = null, src = null;
     for (const k of order) { const r = find(HEAT[k][0], sym); if (r) { tech = r; src = HEAT[k]; break; } }
+    const U = window.FAusall;
+    if (!tech && U && U.tech(sym) && ctx !== 'bist') { tech = U.tech(sym); src = ['usall', 'US · all stocks', 'us']; }
     const mkt = src ? src[2] : ctx || 'bist';
-    const fa = find(mkt === 'us' ? 'fa_ndx' : 'fa_bist', sym) || (ctx ? null : find(mkt === 'us' ? 'fa_bist' : 'fa_ndx', sym));
+    const fa = find(mkt === 'us' ? 'fa_ndx' : 'fa_bist', sym) || (mkt === 'us' && U ? U.fa(sym) : null) || (ctx ? null : find(mkt === 'us' ? 'fa_bist' : 'fa_ndx', sym));
     if (!tech && !fa) return null;
     return { sym, tech, src, fa, mkt, cur: mkt === 'us' ? '$' : 'TL' };
   }
@@ -100,7 +102,7 @@
             ['Net debt / EBITDA · interest cover', (isN(f.nd_ebitda) ? (f.nd_ebitda < 0 ? 'net nakit' : N(f.nd_ebitda, 1) + '×') : '—') + ' · ' + (isN(f.int_cov) ? N(f.int_cov, 1) + '×' : '—')],
             ['Last-quarter net profit / sales (y/y)', (f.q_turn || PC(f.q_net_yoy, 0)) + ' / ' + PC(f.q_sales_yoy, 0), f.q_turn === 'zarardan kâra' ? 'up' : f.q_turn === 'kârdan zarara' ? 'dn' : ud(f.q_net_yoy)],
             ['Cash-flow score', isN(f.cf_score) ? N(f.cf_score, 0) + '/100' : '—', isN(f.cf_score) ? (f.cf_score >= 60 ? 'up' : f.cf_score <= 40 ? 'dn' : '') : '']] : []));
-    } else R1 += '<p class="note">' + (o.mkt === 'us' ? 'Fundamentals are computed for Nasdaq-100 stocks only.' : 'No fundamental data for this stock.') + '</p>';
+    } else R1 += '<p class="note">' + (o.mkt === 'us' ? 'No fundamental data for this stock yet (US fundamentals: Nasdaq-100 and, in Equities › HMAP › TT › ABD · tüm şirketler, every US company).' : 'No fundamental data for this stock.') + '</p>';
     R1 += '</div>';
     // fund ownership (BIST)
     let F1 = '';
@@ -139,7 +141,7 @@
     const d = (host && host.closest('[data-draw]') || host || {}).dataset || {};
     const k = String(d.draw || '').slice(0, 2);
     let ctx = HEAT[k] ? HEAT[k][2] : '';
-    if (!ctx && /^fa/.test(d.draw || '')) ctx = window.FAuni && window.FAuni() === 'ndx' ? 'us' : 'bist';
+    if (!ctx && /^fa/.test(d.draw || '')) ctx = window.FAuni && /^(ndx|usall)$/.test(window.FAuni()) ? 'us' : 'bist';
     if (open(sym, ctx)) e.preventDefault();
   });
 })();

@@ -92,12 +92,14 @@ def valid_columns(market, probe):
 
 
 def fetch(market, prefix, syms):
-    probe = prefix + syms[0]
+    """prefix: 'NASDAQ:' for every symbol, or a dict symbol -> 'NYSE:' / 'NASDAQ:' / 'AMEX:'."""
+    pre = (lambda s: prefix.get(s, 'NASDAQ:')) if isinstance(prefix, dict) else (lambda s: prefix)
+    probe = pre(syms[0]) + syms[0]
     cols = valid_columns(market, probe)
     names = list(cols)
     out = {}
     for i in range(0, len(syms), 200):
-        chunk = [prefix + s for s in syms[i:i + 200]]
+        chunk = [pre(s) + s for s in syms[i:i + 200]]
         for attempt in range(3):
             r = scan(market, chunk, [cols[k] for k in names])
             if r.status_code == 200:
@@ -404,6 +406,21 @@ def main():
     ok = build('turkey', 'BIST:', pool, set(b100), 'fa_bist.txt', 'BIST 100 + BIST Tüm-100 (XTUMY)')
     ndx = read_uni('uni_ndx.txt')
     ok = build('america', 'NASDAQ:', ndx, set(ndx), 'fa_ndx.txt', 'Nasdaq-100') and ok
+    # every US company of the DCF / VCR universe (Nasdaq-100 + US large caps + all other US stocks ≥ $50 mn, uni_usall):
+    # scored against the whole US pool; fa_us.txt is read by the page on demand (not embedded)
+    usall, ex = {}, {}
+    p = D / 'uni_usall.txt'
+    if p.exists():
+        for line in p.read_text(encoding='utf-8').splitlines()[2:]:
+            c = line.split('\t')
+            if c and c[0].strip():
+                usall[c[0].strip()] = c[1].strip() if len(c) > 1 else ''
+                ex[c[0].strip()] = (c[2].strip() if len(c) > 2 and c[2].strip() else 'NASDAQ') + ':'
+    for f in ('uni_ndx.txt', 'uni_usx.txt'):
+        for k, v in read_uni(f).items():
+            usall.setdefault(k, v)
+    if usall:
+        build('america', ex, usall, set(ndx), 'fa_us.txt', 'ABD · tüm şirketler (DCF / VCR evreni)')
     if not ok:
         sys.exit(1)
 
