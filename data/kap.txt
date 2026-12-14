@@ -1,9 +1,18 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-14 09:12 Istanbul
+updated: 2026-12-14 10:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-14	KBORU	Yeni iş	Yurt dışı bayilik anlaşması hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710792
+2026-12-14	JANTS	Sermaye	Kayıtlı Sermaye Tavan Artırımı ve Süre Uzatımı Hakkında SPK ya başvuru yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1710790
+2026-12-14	EUHOL	Sermaye	Yürütülen Hukuki Süreç ve Tahsisli Sermaye Artırımı İade İşlemleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710789
+2026-12-14	ANELE	Özel durum	Olağan Dışı Fiyat ve Miktar Hareketleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710788
+2026-12-14	SSAAT	Özel durum	Bosna-Hersek'te Şirket Kurulması Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710787
+2026-12-14	VDFLO	Finansman	3.Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710785
+2026-12-14	BLUME	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1710782
+2026-12-14	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı.	KAP	https://www.kap.org.tr/tr/Bildirim/1710781
+2026-12-14	ARDYZ	Yeni iş	Güvenlik Bilişim Malzemelerinin Tedarikine ilişkin Sipariş alınması hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710780
 2026-12-14	ARDYZ	Geri alım	11.12.2026 Tarihli Hisse Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710779
 2026-12-14	OZYSR	Geri alım	11 Aralık 2026 Tarihli Geri Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1710778
 2026-12-14	ENDAE	Satış	Urla RES?te T6 ve T7 Türbinlerinin Devreye Alınmaları ve Kurulu Gücün 21,4 MWe / 23,4 MWm?ye Yükselmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710759
@@ -29,8 +38,6 @@ date	code	type	summary	source	url
 2026-12-11	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710702
 2026-12-11	TKNSA	Sermaye	Tahsisli Sermaye Artırımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1710701
 2026-12-11	TTKOM	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710700
-2026-12-11	GLYHO	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710699
-2026-12-11	KRVGD	Geri alım	11.12.2026 Tarihli Pay Geri Alım İşlemleri (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710697
 2026-12-11	INVEO	Sermaye	Bağlı Ortaklığımız Inveo Portföy Yönetimi AŞ Sermaye Artırımı Tescili Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710696
 2026-12-11	TMKS	Finansman	TMKŞ Fair Finansman İkinci Varlık Finansmanı Fonu (TRPTMF232711) Kupon ödemesi, fon hesabında yeterli bakiyenin oluşmaması nedeniyle yapılamamıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1710692
 2026-12-11	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710683
@@ -77,7 +84,6 @@ date	code	type	summary	source	url
 2026-12-11	LIDER	Finansman	TRFLDRT32715 ISIN Kodlu Finansman Bonosu 1. Kupon Faiz Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710407
 2026-12-11	AKBNK	Finansman	XS3092065500 ISIN Kodlu Tahvilin İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1710393
 2026-12-11	GUNDG	Yatırım	Yatırımcı İlişkileri Bölümü Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710390
-2026-12-11	KONTR	Finansman	TRSKNTR32719 ISIN Kodlu Borçlanma Aracının Ödemesinin Gerçekleştirilememesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710381
 2026-12-11	MIATK	Özel durum	Tripy ile Zelostech Arasında Tam Otonom Sürüş Teknolojileri ve Otonom Lojistik Araçlarına İlişkin Münhasır İş Birliği Anlaşması Hak.	KAP	https://www.kap.org.tr/tr/Bildirim/1710372
 2026-12-11	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1710355
 2026-12-11	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1710344
@@ -158,10 +164,4 @@ date	code	type	summary	source	url
 2026-12-09	ALVES	Finansal	Finansal Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1709587
 2026-12-09	ATLAS	Ortak işlemi	Pay Satım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1709585
 2026-12-09	KERVN	Özel durum	Şirketimiz Hakim Ortağı Zeynep Tümer'in Sahibi Olduğu Paylar Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709584
-2026-12-09	NETGL	Temettü	2026 Olağanüstü Genel Kurul Çağrı İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1709554
-2026-12-09	PLTUR	Özel durum	Pay Sahipleri Tarafından Pay Devir Sözleşmesi İptali hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709548
-2026-12-09	MTRKS	Finansal	2026 Yılı 3.Çeyrek Dönemi Revize Faaliyet Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709536
-2026-12-09	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 09.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1709535
-2026-12-09	JANTS	Sermaye	Kayıtı Sermaye Tavanı Artışı ve Süre Uzatımı	KAP	https://www.kap.org.tr/tr/Bildirim/1709529
-2026-12-09	JANTS	Özel durum	Esas Sözleşme Madde 6 Kayıtlı Sermaye Tadili	KAP	https://www.kap.org.tr/tr/Bildirim/1709528
 ```
