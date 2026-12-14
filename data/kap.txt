@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-14 14:08 Istanbul
+updated: 2026-12-14 15:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-14	AFB	Finansman	Satışın Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711092
+2026-12-14	QNBFF	Finansman	Onaylı ihraç belgesi ve eki	KAP	https://www.kap.org.tr/tr/Bildirim/1711088
+2026-12-14	GEDZA	Özel durum	Bağlı ortaklık Gediz Plastik Petrol Tur.Taş.San.Tic.A.Ş'nin Düz kesim şekillendirme makinesi Alımı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711086
+2026-12-14	EMIRV	Finansman	TRSEMIR32717 ISIN Kodlu Özel Sektör Tahvil İhracının 3. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711085
+2026-12-14	KPEKS	Yatırım	Çankırı Şok Tüp Üretim Hatlarına İlişkin Güncel Bilgi ve Kapasite Artışı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711083
+2026-12-14	GARAN	Halka arz	İzahname Özet (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711057
 2026-12-14	DOFER	Özel durum	Personelin İşten Ayrılması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710992
 2026-12-14	HDFYB	Finansman	TRFHYBAA2611 ISIN Kodlu Finansman Bonosu Kupon Ödemesi ve İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1710971
 2026-12-14	BESTE	Yönetim	Olağanüstü Genel Kurul Sürecinin Tamamlanması Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1710970
@@ -68,9 +74,6 @@ date	code	type	summary	source	url
 2026-12-11	INFO	Finansman	Finansman Bonosunun Erken İtfası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710613
 2026-12-11	DCTTR	Satış	Pamuk Satış Sözleşmesi İmzalanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710605
 2026-12-11	EMVAR	Finansman	TRDEMVK62730 ISIN Kodlu Kira Sertifikası İhracının 6. Kupon Ödemesi Hk. (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710604
-2026-12-11	TRKFN	Finansman	TRFTRFNA2617 ISIN Kodlu Finansman Bonosu 3. Kupon Dönemine İlişkin Faiz Oranı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710603
-2026-12-11	DGRVK	Finansman	TRDDGERA2617 ISIN Kodlu Tarfin Tarım A.Ş. Kira Sertifikasnın Gerçekleşmeyen İtfa/Getiri Ödemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710597
-2026-12-11	CAGFA	Finansman	TRFCGDFA2611 ISIN Kodlu İhracın 2.Kupon Faiz Oranının Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710585
 2026-12-11	FZLGY	Özel durum	Olağan Dışı Fiyat ve Miktar Hareketi (ODFM)	KAP	https://www.kap.org.tr/tr/Bildirim/1710583
 2026-12-11	SEKUR	Yönetim	Yönetim Kurulu Üye Değişikliği ve Görev Dağılımı Hakkında Güncelleme	KAP	https://www.kap.org.tr/tr/Bildirim/1710577
 2026-12-11	TARKM	Yönetim	Göreve Atamalar Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710569
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-10	AVOD	Özel durum	Basında Yer Alan Haber ve İddialara İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1709615
 2026-12-09	BAYRK	Özel durum	Merkez Adres Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1709603
 2026-12-09	TOASO	Özel durum	Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1709600
-2026-12-09	TOASO	Yeni iş	Stellantis Europe S.P.A ile araç üretimine ilişkin sözleşmenin imzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709597
-2026-12-09	DENGE	Sermaye	Tahsisli sermaye artırımına katılacak kişi değişikliği hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709596
-2026-12-09	LMKDC	Özel durum	2026 Yılı Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Rapor Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1709593
 ```
