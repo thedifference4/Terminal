@@ -2,14 +2,18 @@
 market: fx
 symbols: calendar
 source: doviz.com ekonomik takvim (borsapy)
-timestamp: 2026-12-11T23:42:53
+timestamp: 2026-12-14T11:45:28
 period: next_week
 country_filter: TR
 importance: mid ve üstü
 ## events
 ```tsv
 date	time	country	event	importance	actual	forecast	previous
-2026-12-15	2026-12-15 11:00:00	TR	Bütçe Dengesi	mid			-481
-2026-12-17	2026-12-17 14:30:00	TR	Döviz Rezervleri	mid			
+2026-12-21	2026-12-21 10:00:00	TR	İş Dünyası Güveni	high			99,2
+2026-12-21	2026-12-21 10:00:00	TR	Kapasite Kullanım Oranı	mid			%74,4
+2026-12-21	2026-12-21 10:00:00	TR	Tüketici Güveni	high			86,8
+2026-12-21	2026-12-21 17:30:00	TR	Merkezi Yönetim Borcu	mid			16,44
+2026-12-24	2026-12-24 14:30:00	TR	Döviz Rezervleri	mid			
+2026-12-25	2026-12-25 11:00:00	TR	Turist Gelişleri (Yıllık)	mid			%-5,23
 ```
 period: next_week

@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-14 11:05 Istanbul
+updated: 2026-12-14 11:41 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-14	KARTN	Özel durum	Ticari Faaliyetler Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710929
+2026-12-14	ARSNF	Finansman	TRFARSF62712 ISIN Kodlu Finansman Bonosu İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1710906
+2026-12-14	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1710905
 2026-12-14	CAGFA	Finansman	TRFCGDFA2611 ISIN Kodlu İhracın 2.Kupon Ödemesi ve İtfasının Gerçekleştirilmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710894
 2026-12-14	KATVK	Finansman	TRDKTLM62739 Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1710892
 2026-12-14	ERCB	Yönetim	Bağımsız Yönetim Kurulu Üye Atama Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710884
@@ -68,7 +71,6 @@ date	code	type	summary	source	url
 2026-12-11	SEKUR	Yönetim	Yönetim Kurulu Üye Değişikliği ve Görev Dağılımı Hakkında Güncelleme	KAP	https://www.kap.org.tr/tr/Bildirim/1710577
 2026-12-11	TARKM	Yönetim	Göreve Atamalar Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710569
 2026-12-11	EMIRV	Finansman	TRSEMIR32717 ISIN Kodlu Özel Sektör Tahvil İhracının 3. Kupon Oranına İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710568
-2026-12-11	EKTVK	Finansman	Şirketimiz Tarafından İhraç Edilmiş Olan TRDEVKSA2618 ISIN Kodlu Kira Sertifikasının İtfası Hk. (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710538
 2026-12-11	EKGYO	Özel durum	Muğla Bodrum Turgutreis İhale İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1710532
 2026-12-11	ZOREN	Birleşme	Birleşme İşlemi İçin SPK Başvurusu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710530
 2026-12-11	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1710525
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-09	LMKDC	Özel durum	2026 Yılı Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Rapor Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1709593
 2026-12-09	SSAAT	Özel durum	Bağlı ortaklığımızın esas sözleşme değişikliğinin tescil edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709591
 2026-12-09	MTRYO	Ortak işlemi	Pay Satım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1709589
-2026-12-09	ALVES	Finansal	Finansal Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1709587
-2026-12-09	ATLAS	Ortak işlemi	Pay Satım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1709585
 ```

@@ -1,20 +1,20 @@
 ## metadata
-window: 2026-12-04 .. 2026-12-11
+window: 2026-12-07 .. 2026-12-14
 base_currency: USD
 fx_series: USD (borsapy/canlidoviz)
 resolved: EWT=us, EWA=us, EWC=us, EWL=us, EWP=us, EWI=us, KSA=us, EZA=us, EPOL=us, VNM=us
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-VNM	us	USD	last	2026-12-04	2026-12-11	15.87	15.93	0.0081	0.0038
-EZA	us	USD	last	2026-12-04	2026-12-11	61.51	60.765	-0.0079	-0.0121
-KSA	us	USD	last	2026-12-04	2026-12-11	35.67	35.15	-0.0104	-0.0146
-EWI	us	USD	last	2026-12-04	2026-12-11	55.41	54.5801	-0.0108	-0.015
-EWP	us	USD	last	2026-12-04	2026-12-11	56.94	55.41	-0.0227	-0.0269
-EWL	us	USD	last	2026-12-04	2026-12-11	63.6	61.665	-0.0263	-0.0304
-EWC	us	USD	last	2026-12-04	2026-12-11	58.85	56.96	-0.028	-0.0321
-EWA	us	USD	last	2026-12-04	2026-12-11	28.67	27.4	-0.0402	-0.0443
-EPOL	us	USD	last	2026-12-04	2026-12-11	41.43	39.565	-0.0409	-0.045
-EWT	us	USD	last	2026-12-04	2026-12-11	89.84	82.39	-0.079	-0.0829
+VNM	us	USD	last	2026-12-07	2026-12-11	16.01	15.89	-0.0035	-0.0075
+KSA	us	USD	last	2026-12-07	2026-12-11	35.56	35.17	-0.007	-0.011
+EZA	us	USD	last	2026-12-07	2026-12-11	61.54	60.6	-0.0113	-0.0153
+EWC	us	USD	last	2026-12-07	2026-12-11	58.46	57	-0.0211	-0.025
+EWI	us	USD	last	2026-12-07	2026-12-11	55.95	54.53	-0.0215	-0.0254
+EWT	us	USD	last	2026-12-07	2026-12-11	84.87	82.39	-0.0253	-0.0292
+EWL	us	USD	last	2026-12-07	2026-12-11	63.79	61.58	-0.0308	-0.0346
+EWP	us	USD	last	2026-12-07	2026-12-11	57.61	55.4	-0.0345	-0.0384
+EWA	us	USD	last	2026-12-07	2026-12-11	28.65	27.38	-0.0405	-0.0443
+EPOL	us	USD	last	2026-12-07	2026-12-11	42.09	39.48	-0.0582	-0.062
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.
