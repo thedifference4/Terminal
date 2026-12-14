@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-14 19:05 Istanbul
+updated: 2026-12-14 19:08 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-14	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 14.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711347
+2026-12-14	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711346
 2026-12-14	AKFIS	Geri alım	14.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711344
 2026-12-14	GRSEL	Geri alım	14.12.2026 tarihindeki pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711343
 2026-12-14	OYA	Özel durum	Likidite Sağlayıcılığı Aracılık Sözleşmesi Feshi	KAP	https://www.kap.org.tr/tr/Bildirim/1711341
@@ -73,7 +75,6 @@ date	code	type	summary	source	url
 2026-12-14	EUHOL	Sermaye	Yürütülen Hukuki Süreç ve Tahsisli Sermaye Artırımı İade İşlemleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710789
 2026-12-14	ANELE	Özel durum	Olağan Dışı Fiyat ve Miktar Hareketleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710788
 2026-12-14	SSAAT	Özel durum	Bosna-Hersek'te Şirket Kurulması Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710787
-2026-12-14	BLUME	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1710782
 2026-12-14	ARDYZ	Yeni iş	Güvenlik Bilişim Malzemelerinin Tedarikine ilişkin Sipariş alınması hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710780
 2026-12-14	ENDAE	Satış	Urla RES?te T6 ve T7 Türbinlerinin Devreye Alınmaları ve Kurulu Gücün 21,4 MWe / 23,4 MWm?ye Yükselmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710759
 2026-12-13	ATSYH	Özel durum	Gönüllü Pay Alım Teklifi Süreci ve Yeniden Başvuru İradesi Hakkında Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710757
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-10	TCELL	Sermaye	Turktell Bilişim Servisleri A.Ş. Sermaye Artışı	KAP	https://www.kap.org.tr/tr/Bildirim/1710100
 2026-12-10	KRGYO	Özel durum	Torun Center Ofis Kira Sözleşmesi hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710079
 2026-12-10	DURDO	Yatırım	Yatırımcı İlişkileri Yöneticisi ve Kurumsal Yönetim Komitesi Üyesi Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1710036
-2026-12-10	NURVK	Özel durum	WorqCompany Dış Ticaret A.Ş. İşlemine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710031
 ```

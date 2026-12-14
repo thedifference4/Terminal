@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB, XLC
-timestamp: 2026-12-14T16:03:22.409662
+timestamp: 2026-12-14T16:06:10.979380
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLK	State Street Technology Select 	us	USD	157.56	3470865	24.24		0.52	203.25	126.68	11802749
-XLF	State Street Financial Select S	us	USD	54.21	11097210	15.4	1.59	1.45	60.04	47.67	37960498
-XLE	State Street Energy Select Sect	us	USD	58.56	13231170	12.91	1.12	2.45	70.15	43.77	33540001
-XLV	State Street Health Care Select	us	USD	179.28	4519324	30.66		1.39	192.32	141.97	10484114
-XLI	State Street Industrial Select 	us	USD	163.64	2844436	25.81	1.66	1.13	188.19	153.37	8441287
-XLY	State Street Consumer Discretio	us	USD	116.02	2670549	24.26		0.78	125.01	105.19	8125292
-XLP	State Street Consumer Staples S	us	USD	89.47	5197364	25.67	1.31	2.41	93.75	76.51	16510966
-XLU	State Street Utilities Select S	us	USD	42.2101	8990052	17.56	0.66	2.78	47.8	39.03	27652958
-XLB	State Street Materials Select S	us	USD	49.665	4503285	22.5	0.63	1.66	54.63	44.72	11952265
-XLC	State Street Communication Serv	us	USD	110.53	2520133	17.56		1.26	120.405	99.325	7000496
+XLK	State Street Technology Select 	us	USD	157.65	3520814	24.26	1.06	0.52	203.25	126.68	11802749
+XLF	State Street Financial Select S	us	USD	54.22	11188467	15.4	1.59	1.45	60.04	47.67	37960498
+XLE	State Street Energy Select Sect	us	USD	58.545	13388386	12.9	1.12	2.45	70.15	43.77	33540001
+XLV	State Street Health Care Select	us	USD	179.38	4543388	30.68	1.41	1.39	192.32	141.97	10484114
+XLI	State Street Industrial Select 	us	USD	163.68	2877072	25.82	1.66	1.13	188.19	153.37	8441287
+XLY	State Street Consumer Discretio	us	USD	116.15	2688494	24.29	0.69	0.78	125.01	105.19	8125292
+XLP	State Street Consumer Staples S	us	USD	89.5	5251721	25.68	1.31	2.41	93.75	76.51	16510966
+XLU	State Street Utilities Select S	us	USD	42.2217	9049521	17.56	0.66	2.78	47.8	39.03	27652958
+XLB	State Street Materials Select S	us	USD	49.705	4532736	22.52	0.63	1.66	54.63	44.72	11952265
+XLC	State Street Communication Serv	us	USD	110.715	2550415	16		1.26	120.405	99.325	7000496
 ```
