@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-14 11:41 Istanbul
+updated: 2026-12-14 12:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-14	KTSVK	Finansman	TRDKTSK62811 ISIN Kodlu Kira Sertifikası 2.Kupon Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710948
+2026-12-14	DCTTR	Özel durum	Pamuk Alım Anlaşması İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1710942
 2026-12-14	KARTN	Özel durum	Ticari Faaliyetler Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710929
 2026-12-14	ARSNF	Finansman	TRFARSF62712 ISIN Kodlu Finansman Bonosu İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1710906
 2026-12-14	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1710905
@@ -12,7 +14,6 @@ date	code	type	summary	source	url
 2026-12-14	ERCB	Yönetim	Bağımsız Yönetim Kurulu Üye Atama Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710884
 2026-12-14	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1710875
 2026-12-14	ISATR	Finansman	Yurtdışı Piyasalara Tahvil İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1710854
-2026-12-14	KTSVK	Finansman	TRDKTSK62811 ISIN Kodlu İhraç 2. Kupon Oranı Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710812
 2026-12-14	KBORU	Yeni iş	Yurt dışı bayilik anlaşması hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710792
 2026-12-14	JANTS	Sermaye	Kayıtlı Sermaye Tavan Artırımı ve Süre Uzatımı Hakkında SPK ya başvuru yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1710790
 2026-12-14	EUHOL	Sermaye	Yürütülen Hukuki Süreç ve Tahsisli Sermaye Artırımı İade İşlemleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710789
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-09	DENGE	Sermaye	Tahsisli sermaye artırımına katılacak kişi değişikliği hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1709596
 2026-12-09	LMKDC	Özel durum	2026 Yılı Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Rapor Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1709593
 2026-12-09	SSAAT	Özel durum	Bağlı ortaklığımızın esas sözleşme değişikliğinin tescil edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1709591
-2026-12-09	MTRYO	Ortak işlemi	Pay Satım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1709589
 ```
