@@ -1,9 +1,11 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: BIST 100 dışı · hacimle öne çıkanlar
-updated: 2026-12-14 10:16 Istanbul
+updated: 2026-12-14 10:32 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
-KMPUR	KIMTEKS POLIURETAN	10.8	2.3697	2.2727	-11.33	45.0121	-0.4421	-0.5539	0.1118	10.8425	11.9724	17.0784	51.4044	42.7081	-18.3558	16.3435	17.6588	19.031	0.75	-1	0.4853	-37.7358	7.9768	-56.2044	5.4619	-1	9.81	63.124		-1	-1	-1	-1	0	-1	1	0	0	0	1	1	0	1	-0.5714	0.4286	-0.0714	düşüş	105647492	31.9073
+KMPUR	KIMTEKS POLIURETAN	10.86	2.9384	2.8409	-10.8374	45.7832	-0.4373	-0.5529	0.1156	10.8455	11.9736	17.0787	52.6622	43.1274	-16.1467	16.3435	17.6588	19.031	0.81	-1	0.505	-33.9623	8.0463	-55.9611	5.4317	-1	9.81	63.292		1	-1	-1	-1	0	-1	1	0	0	0	1	1	0	1	-0.2857	0.4286	0.0714	düşüş	107160102	32.1854
+VERUS	VERUSA HOLDING	507	5.9561	5.0777	-0.9766	56.4329	-2.4537	-6.126	3.6723	471.6625	483.5	510.4643	45.2323	33.8034	76.3187	14.4894	28.7322	21.7231	78.25	-1	0.7836	-22.0049	1.0037	-33.6821	6.3104	0	525.5598	61.1737		1	1	-1	-1	0	0	-1	0	0	0	1	1	0	-1	-0.1429	0.1429	0	yatay	23918232	4.0146
+PATEK	PASIFIK TEKNOLOJI	8.51	2.5301	18.3588	-9.5643	49.3196	-0.5068	-0.6837	0.1769	8.2195	9.5832	17.8494	58.9945	40.9257	24.4181	13.1752	25.2203	24.0115	0.59	-1	0.6082	-15.6976	0.544	-71.6333	8.197	-1	7.1192	64.7958		1	-1	-1	-1	0	-1	1	0	0	0	1	1	0	1	-0.2857	0.4286	0.0714	düşüş	61682073	2.1758
 ```
