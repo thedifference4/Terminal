@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: LQD, BWX, BNDX, TIP, AGG, IGOV, JNK, VWOB, DX-Y.NYB, ^VIX
-timestamp: 2026-12-14T17:19:11.282632
+timestamp: 2026-12-14T17:33:36.363689
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-LQD	iShares iBoxx $ Investment Grad	us	USD	104.115	9835113	31.48	0.77	4.85	111.93	101.2	31807614
-BWX	State Street SPDR Bloomberg Int	us	USD	21.015	443671			2.5	23.12	20.83	790457
-BNDX	Vanguard Total International Bo	us	USD	48.125	3456937			4.63	49.31	46.63	5379715
-TIP	iShares TIPS Bond ETF	us	USD	105.1797	625433	11.82	0.84	4.27	111.98	103.76	2208915
-AGG	iShares Core U.S. Aggregate Bon	us	USD	96.455	4365095	123.03	0.84	4.14	101.46	93.84	12085168
-IGOV	iShares International Treasury 	us	USD	39.54	55728			1.48	43.12	39.23	258200
-JNK	State Street SPDR Bloomberg Hig	us	USD	91.0513	1552912	19.08	0.84	6.9	98.03	90.92	4115415
-VWOB	Vanguard Emerging Markets Gover	us	USD	62.7	325191			6.16	68.41	62.34	648698
-DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	105.944					105.961	95.55	
-^VIX	CBOE Volatility Index	us	USD	23.38					40.03	13.38	
+LQD	iShares iBoxx $ Investment Grad	us	USD	104.045	10723339	31.46	0.77	4.85	111.93	101.2	31807614
+BWX	State Street SPDR Bloomberg Int	us	USD	21.015	463815			2.5	23.12	20.83	790457
+BNDX	Vanguard Total International Bo	us	USD	48.105	3691703			4.63	49.31	46.63	5379715
+TIP	iShares TIPS Bond ETF	us	USD	105.1443	660231	11.81	0.84	4.27	111.98	103.76	2208915
+AGG	iShares Core U.S. Aggregate Bon	us	USD	96.405	4675194	122.97	0.84	4.14	101.46	93.84	12085168
+IGOV	iShares International Treasury 	us	USD	39.49	56622			1.48	43.12	39.23	258200
+JNK	State Street SPDR Bloomberg Hig	us	USD	91.04	1657399	19.07	0.84	6.9	98.03	90.92	4115415
+VWOB	Vanguard Emerging Markets Gover	us	USD	62.655	336580			6.16	68.41	62.34	648698
+DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	105.922					105.961	95.55	
+^VIX	CBOE Volatility Index	us	USD	24.47					40.03	13.38	
 ```
