@@ -1,9 +1,13 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-14 16:05 Istanbul
+updated: 2026-12-14 17:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-14	AKM	Finansman	Tahvil/Bono İhraç Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711185
+2026-12-14	AKBNK	Finansman	XS3065229570 ISIN Kodlu İpotek Teminatlı Menkul Kıymet İhracının Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711182
+2026-12-14	MEDTR	Yeni iş	Gazi Üniversitesi İhalesinin Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711163
+2026-12-14	KPEKS	Yeni iş	Sözleşme İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1711161
 2026-12-14	OZYSR	Satış	Bağlı Ortaklığımız Çokyaşar Halat Tarafından Birleşik Krallık'ta Acentelik ve Konsinye Satış Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1711137
 2026-12-14	KPEKS	Özel durum	Entegre Yönetim Sistemi Sertifikalarımızın Yenilenmesi ve Belgelendirme Kapsamının Genişletilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711133
 2026-12-14	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1711116
@@ -77,8 +81,6 @@ date	code	type	summary	source	url
 2026-12-11	EUHOL	Yönetim	İstanbul 3.Asliye Ticaret Mahkemesine Açılan Dava Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710656
 2026-12-11	TRALT	Özel durum	Koza Ltd.Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710647
 2026-12-11	TNZTP	Yönetim	Bağımsız Yönetim Kurulu Üyeliği hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710636
-2026-12-11	HDFVK	Finansman	Yurt İçi Kira Sertifikası İtfa ve Getiri Ödemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710615
-2026-12-11	INFO	Finansman	Finansman Bonosunun Erken İtfası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710613
 2026-12-11	DCTTR	Satış	Pamuk Satış Sözleşmesi İmzalanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710605
 2026-12-11	FZLGY	Özel durum	Olağan Dışı Fiyat ve Miktar Hareketi (ODFM)	KAP	https://www.kap.org.tr/tr/Bildirim/1710583
 2026-12-11	SEKUR	Yönetim	Yönetim Kurulu Üye Değişikliği ve Görev Dağılımı Hakkında Güncelleme	KAP	https://www.kap.org.tr/tr/Bildirim/1710577
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-10	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1709749
 2026-12-10	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709741
 2026-12-10	JANTS	Sermaye	Kayıtı Sermaye Tavanı Artışı ve Süre Uzatımı	KAP	https://www.kap.org.tr/tr/Bildirim/1709730
-2026-12-10	MCARD	Yeni iş	Kurumsal kart hizmetlerine ilişkin yeni sözleşme imzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1709725
-2026-12-10	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709640
 ```
