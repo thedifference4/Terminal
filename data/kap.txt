@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-14 10:05 Istanbul
+updated: 2026-12-14 11:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-14	CAGFA	Finansman	TRFCGDFA2611 ISIN Kodlu İhracın 2.Kupon Ödemesi ve İtfasının Gerçekleştirilmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710894
+2026-12-14	KATVK	Finansman	TRDKTLM62739 Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1710892
+2026-12-14	ERCB	Yönetim	Bağımsız Yönetim Kurulu Üye Atama Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710884
+2026-12-14	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1710875
+2026-12-14	ISATR	Finansman	Yurtdışı Piyasalara Tahvil İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1710854
+2026-12-14	KTSVK	Finansman	TRDKTSK62811 ISIN Kodlu İhraç 2. Kupon Oranı Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710812
 2026-12-14	KBORU	Yeni iş	Yurt dışı bayilik anlaşması hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710792
 2026-12-14	JANTS	Sermaye	Kayıtlı Sermaye Tavan Artırımı ve Süre Uzatımı Hakkında SPK ya başvuru yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1710790
 2026-12-14	EUHOL	Sermaye	Yürütülen Hukuki Süreç ve Tahsisli Sermaye Artırımı İade İşlemleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710789
@@ -63,7 +69,6 @@ date	code	type	summary	source	url
 2026-12-11	TARKM	Yönetim	Göreve Atamalar Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710569
 2026-12-11	EMIRV	Finansman	TRSEMIR32717 ISIN Kodlu Özel Sektör Tahvil İhracının 3. Kupon Oranına İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710568
 2026-12-11	EKTVK	Finansman	Şirketimiz Tarafından İhraç Edilmiş Olan TRDEVKSA2618 ISIN Kodlu Kira Sertifikasının İtfası Hk. (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710538
-2026-12-11	AKCVR	Finansman	TRFAKADA2612 ISIN Kodlu Finansman Bonosuna İlişkin BASK/Tertip Toplantısı Yapılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710533
 2026-12-11	EKGYO	Özel durum	Muğla Bodrum Turgutreis İhale İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1710532
 2026-12-11	ZOREN	Birleşme	Birleşme İşlemi İçin SPK Başvurusu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710530
 2026-12-11	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1710525
@@ -80,9 +85,6 @@ date	code	type	summary	source	url
 2026-12-11	REEDR	Özel durum	Reeder Dijital Uygulama Dağıtım Platformu ve Yeni Gelir Modeli Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710471
 2026-12-11	DGNMO	Yönetim	Bağımsız Yönetim Kurulu Üyeliğine Atama	KAP	https://www.kap.org.tr/tr/Bildirim/1710464
 2026-12-11	CEMAS	Sermaye	Sermaye Artışından Sağlanacak Fonun Kullanımına İlişkin Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1710448
-2026-12-11	DNYVA	Finansman	TRSDVYS92719 ISIN Kodlu tahvilin 5.kupon ödemesinin gerçekleştirilememesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710436
-2026-12-11	LIDER	Finansman	TRFLDRT32715 ISIN Kodlu Finansman Bonosu 1. Kupon Faiz Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710407
-2026-12-11	AKBNK	Finansman	XS3092065500 ISIN Kodlu Tahvilin İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1710393
 2026-12-11	GUNDG	Yatırım	Yatırımcı İlişkileri Bölümü Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710390
 2026-12-11	MIATK	Özel durum	Tripy ile Zelostech Arasında Tam Otonom Sürüş Teknolojileri ve Otonom Lojistik Araçlarına İlişkin Münhasır İş Birliği Anlaşması Hak.	KAP	https://www.kap.org.tr/tr/Bildirim/1710372
 2026-12-11	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1710355
@@ -128,7 +130,6 @@ date	code	type	summary	source	url
 2026-12-10	HTTBT	Yeni iş	Chair Airlines?ın Hitit Bilgisayar Hizmetleri A.Ş.?nin yazılım çözümlerini kullanmaya başlaması	KAP	https://www.kap.org.tr/tr/Bildirim/1710108
 2026-12-10	KCHOL	Yönetim	Bağımsız Yönetim Kurulu Üye Adayına İlişkin SPK Başvurusunun Sonuçlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1710105
 2026-12-10	TCELL	Sermaye	Turktell Bilişim Servisleri A.Ş. Sermaye Artışı	KAP	https://www.kap.org.tr/tr/Bildirim/1710100
-2026-12-10	A1CAP	Yönetim	Genel Müdür ve Genel Müdür Yardımcısı Atamaları Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710095
 2026-12-10	KRGYO	Özel durum	Torun Center Ofis Kira Sözleşmesi hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710079
 2026-12-10	DURDO	Yatırım	Yatırımcı İlişkileri Yöneticisi ve Kurumsal Yönetim Komitesi Üyesi Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1710036
 2026-12-10	NURVK	Özel durum	WorqCompany Dış Ticaret A.Ş. İşlemine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710031
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-09	MTRYO	Ortak işlemi	Pay Satım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1709589
 2026-12-09	ALVES	Finansal	Finansal Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1709587
 2026-12-09	ATLAS	Ortak işlemi	Pay Satım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1709585
-2026-12-09	KERVN	Özel durum	Şirketimiz Hakim Ortağı Zeynep Tümer'in Sahibi Olduğu Paylar Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1709584
 ```
