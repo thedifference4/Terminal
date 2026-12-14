@@ -1,7 +1,7 @@
 ## metadata
 market: fund
 symbols: GTA
-timestamp: 2026-12-11T18:01:52
+timestamp: 2026-12-14T10:29:30
 source: TEFAS (tefas.gov.tr)
 successful_count: 1
 failed_count: 0
@@ -10,21 +10,21 @@ code: GTA
 name: GARANTİ PORTFÖY ALTIN FONU
 category: Altın Fonu
 company: 
-price: 1.468882
-total_assets: 21253683361.28
-investor_count: 69209
-daily_return: 0.18
-weekly_return: 2.1655
-return_1m: -5.7822
-return_3m: -9.199
-return_6m: -0.8471
-return_ytd: -0.085
-return_1y: 5.2262
-return_3y: 189.778
-return_5y: 583.1723
+price: 1.447021
+total_assets: 20924820464.8
+investor_count: 69142
+daily_return: -1.4883
+weekly_return: 1.629
+return_1m: -2.9175
+return_3m: -9.5914
+return_6m: -2.7608
+return_ytd: -1.572
+return_1y: 1.3226
+return_3y: 192.6651
+return_5y: 549.1096
 category_rank: 16
 category_fund_count: 3
-market_share: 12.68
+market_share: 12.71
 isin: TRYGRAN00027
 kap_link: https://www.kap.org.tr/tr/fon-bilgileri/genel/gta-garanti-portfoy-altin-fonu
 order_cutoff_time: 17:45
@@ -32,25 +32,25 @@ order_open_time: 09:00
 buy_valor_days: 1
 sell_valor_days: 1
 ## portfolio
-date: 2026-12-11
+date: 2026-12-14
 ### allocation
 ```tsv
 code	label	weight
-kmkks	Kıymetli Madenler Cinsinden İhraç Edilen Kamu Kira Sertifikaları	52.94
-km	Kıymetli Madenler	43.97
-kmkba	Kıymetli Madenler Cinsinden İhraç Edilen Kamu Borçlanma Araçları	2.92
-vmtl	Mevduat (TL)	0.09
+kmkks	Kıymetli Madenler Cinsinden İhraç Edilen Kamu Kira Sertifikaları	52.82
+km	Kıymetli Madenler	44.12
+kmkba	Kıymetli Madenler Cinsinden İhraç Edilen Kamu Borçlanma Araçları	2.91
 vmd	Mevduat (Döviz)	0.07
+vmtl	Mevduat (TL)	0.06
 vint	Vadeli İşlemler Nakit Teminatları	0.01
 ```
 ## recent_prices
 ```tsv
 date	price
+2026-12-14	1.447021
 2026-12-11	1.468882
 2026-12-10	1.466243
 2026-12-09	1.471178
 2026-12-08	1.469757
 2026-12-07	1.423827
 2026-12-04	1.437748
-2026-12-03	1.424526
 ```
