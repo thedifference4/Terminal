@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-14 22:18 Istanbul
+updated: 2026-12-14 23:39 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-14	AYES	Geri alım	14.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711383
+2026-12-14	EBEBK	Yönetim	Yönetim Kurulu Üyesi Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1711381
 2026-12-14	VESTL	Finansman	Eurobond sahiplerine yönelik takas teklifi ve muvafakat talebi kapsamında 2032 vadeli yeni Eurobond ihracının tamamlanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711378
 2026-12-14	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1711375
 2026-12-14	ADGYO	Yönetim	Bağımsız Yönetim Kurulu Üyesi SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1711372
@@ -37,7 +39,6 @@ date	code	type	summary	source	url
 2026-12-14	GZNMI	Yönetim	Genel Müdür Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711325
 2026-12-14	GLCVY	Özel durum	Tahsili Gecikmiş Alacak Portföy Alımı İhale İptali Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711324
 2026-12-14	YKB	Halka arz	Yurtiçi borçlanma aracı ihraç tavanına ilişkin SPK onayına sunulan taslak Özet (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711321
-2026-12-14	BAHKM	Geri alım	14 Aralık 2026 Tarihinde Geri Alınan Paylar Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711317
 2026-12-14	HLVKS	Finansman	Yurtiçi Kira Sertifikası İhracı Nitelikli Yatırımcıya Satışın Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711315
 2026-12-14	GZNMI	Özel durum	Bağlı Ortaklığın Tasfiyesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711313
 2026-12-14	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ	KAP	https://www.kap.org.tr/tr/Bildirim/1711309
@@ -141,7 +142,6 @@ date	code	type	summary	source	url
 2026-12-11	HALKI	Halka arz	Akhan Un Fabrikası ve Tarım Ürünleri Gıda Sanayi Ticaret A.Ş. Fiyat Tespit Raporuna İlişkin 2.Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1710226
 2026-12-11	HRKET	Yeni iş	Yeni İş İlişkisi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710202
 2026-12-11	AKGRT	Özel durum	Sel Olayının Etkileri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710200
-2026-12-10	HURGZ	Yönetim	Esas Sözleşme Tadili (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710199
 2026-12-10	TKNSA	Sermaye	Sermaye Artırımından Elde Edilecek / Edilen Fonun Kullanımına İlişkin Raporun Güncellenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710196
 2026-12-10	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 10.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710194
 2026-12-10	HEKTS	Özel durum	Bağlı Ortaklığımız Ferbis Tarım Ticaret ve Sanayi A.Ş.'nin Esas Sözleşme Değişikliğinin Tescili hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710193

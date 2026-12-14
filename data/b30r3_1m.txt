@@ -6,15 +6,15 @@ resolved: TAVHL=bist, TCELL=bist, THYAO=bist, TOASO=bist, TRALT=bist, TRMET=bist
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-TOASO	bist	TRY	last	2026-11-13	2026-12-14	243	269.25	0.108	0.0877
-THYAO	bist	TRY	last	2026-11-13	2026-12-14	320.25	332.75	0.039	0.02
-TAVHL	bist	TRY	last	2026-11-13	2026-12-14	302.25	286	-0.0538	-0.0711
+TOASO	bist	TRY	last	2026-11-13	2026-12-14	243	269.25	0.108	0.0876
+THYAO	bist	TRY	last	2026-11-13	2026-12-14	320.25	332.75	0.039	0.0199
+TAVHL	bist	TRY	last	2026-11-13	2026-12-14	302.25	286	-0.0538	-0.0712
 TRMET	bist	TRY	last	2026-11-13	2026-12-14	110.8	101	-0.0884	-0.1052
 TRALT	bist	TRY	last	2026-11-13	2026-12-14	38.18	34.66	-0.0922	-0.1089
-TUPRS	bist	TRY	last	2026-11-13	2026-12-14	359	323.25	-0.0996	-0.1161
+TUPRS	bist	TRY	last	2026-11-13	2026-12-14	359	323.25	-0.0996	-0.1162
 TCELL	bist	TRY	last	2026-11-13	2026-12-14	92.2422	79.6	-0.1371	-0.1529
 VAKBN	bist	TRY	last	2026-11-13	2026-12-14	33.24	28.34	-0.1474	-0.1631
 YKBNK	bist	TRY	last	2026-11-13	2026-12-14	37.78	31.22	-0.1736	-0.1888
-TTKOM	bist	TRY	last	2026-11-13	2026-12-14	51.4	41.4	-0.1946	-0.2093
+TTKOM	bist	TRY	last	2026-11-13	2026-12-14	51.4	41.4	-0.1946	-0.2094
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.

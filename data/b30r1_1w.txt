@@ -7,14 +7,14 @@ resolved: AEFES=bist, AKBNK=bist, ASELS=bist, ASTOR=bist, BIMAS=bist, EKGYO=bist
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
 ASELS	bist	TRY	last	2026-12-07	2026-12-14	333.75	354.5	0.0622	0.0571
-BIMAS	bist	TRY	last	2026-12-07	2026-12-14	365.75	388	0.0608	0.0558
+BIMAS	bist	TRY	last	2026-12-07	2026-12-14	365.75	388	0.0608	0.0557
 AEFES	bist	TRY	last	2026-12-07	2026-12-14	15.02	15.43	0.0273	0.0224
 ASTOR	bist	TRY	last	2026-12-07	2026-12-14	155.6	158.5	0.0186	0.0138
 EKGYO	bist	TRY	last	2026-12-07	2026-12-14	15.08	15.21	0.0086	0.0038
 GARAN	bist	TRY	last	2026-12-07	2026-12-14	137.1	137.8	0.0051	0.0003
 EREGL	bist	TRY	last	2026-12-07	2026-12-14	30.06	30.18	0.004	-0.0008
-AKBNK	bist	TRY	last	2026-12-07	2026-12-14	56.35	56.05	-0.0053	-0.01
+AKBNK	bist	TRY	last	2026-12-07	2026-12-14	56.35	56.05	-0.0053	-0.0101
 ENKAI	bist	TRY	last	2026-12-07	2026-12-14	77.15	75	-0.0279	-0.0325
-FROTO	bist	TRY	last	2026-12-07	2026-12-14	65	60.8	-0.0646	-0.069
+FROTO	bist	TRY	last	2026-12-07	2026-12-14	65	60.8	-0.0646	-0.0691
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.
