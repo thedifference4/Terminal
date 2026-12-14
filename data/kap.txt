@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-14 19:52 Istanbul
+updated: 2026-12-14 20:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-14	HEKTS	Yönetim	AR-GE Direktörü Ataması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711365
+2026-12-14	HEKTS	Sermaye	Bağlı Ortaklığımız Ferbis Tarım Ticaret ve Sanayi A.Ş.'nin Sermaye Artırımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711364
+2026-12-14	ATATP	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711363
 2026-12-14	MAVI	Geri alım	14.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711355
 2026-12-14	ICUGS	Sermaye	Kayıtlı Sermaye Tavanı Artışının Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1711354
 2026-12-14	BALAT	Özel durum	Dörtel Fren Sistemleri Sanayi ve Ticaret A.Ş. Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711353
@@ -34,7 +37,6 @@ date	code	type	summary	source	url
 2026-12-14	RNPOL	Geri alım	Pay Geri Alım39	KAP	https://www.kap.org.tr/tr/Bildirim/1711314
 2026-12-14	GZNMI	Özel durum	Bağlı Ortaklığın Tasfiyesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711313
 2026-12-14	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ	KAP	https://www.kap.org.tr/tr/Bildirim/1711309
-2026-12-14	TUKAS	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1711307
 2026-12-14	INFO	Halka arz	Platform Turizm Taşımacılık Gıda İnşaat Temizlik Hizmetleri Sanayi Ve Ticaret A.Ş. Fiyat Tespit Raporuna İlişkin Analist Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711295
 2026-12-14	OZKGY	Yatırım	İngiltere'de Bağlı Ortaklık Kurulması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711290
 2026-12-14	OZKGY	Sermaye	Bağlı Ortaklık Sermaye Artırımına İştirak Edilmesi Hak.	KAP	https://www.kap.org.tr/tr/Bildirim/1711289
@@ -142,7 +144,6 @@ date	code	type	summary	source	url
 2026-12-10	HEKTS	Özel durum	Bağlı Ortaklığımız Ferbis Tarım Ticaret ve Sanayi A.Ş.'nin Esas Sözleşme Değişikliğinin Tescili hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710193
 2026-12-10	BRSAN	Yönetim	Bağımsız Yönetim Kurulu Üye Adayına İlişkin SPK Başvurusunun Sonuçlanması ve Atamalar	KAP	https://www.kap.org.tr/tr/Bildirim/1710188
 2026-12-10	HURGZ	Sermaye	Kayıtlı Sermaye Tavanı Süresi Uzatılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710184
-2026-12-10	ASTOR	Yönetim	Bağımsız Yönetim Kurulu Üyesi İstifası	KAP	https://www.kap.org.tr/tr/Bildirim/1710183
 2026-12-10	AKGRT	Özel durum	Aksigorta A.Ş. 01.01.2026 - 30.11.2026 Tarihleri Arası Brüt Yazılan Prim	KAP	https://www.kap.org.tr/tr/Bildirim/1710182
 2026-12-10	PGSUS	Özel durum	2026 yılı Kasım ayı trafik verileri ve karbon emisyonu istatistikleri ektedir.	KAP	https://www.kap.org.tr/tr/Bildirim/1710181
 2026-12-10	VERTU	Özel durum	Şirketimiz Hakkında Uygulanan Kayyımlık Tedbirinin Değiştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710177
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-10	VRGYO	Satış	İstanbul İli, Kartal İlçesi, Çavuşoğlu Mahallesi 2796 Ada 366 Parsel'de Yer Alan Taşınmaza İlişkin Satış Sözleşmesinin Feshi ve İade Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710136
 2026-12-10	LILAK	Yatırım	Manisa GES Yatırımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710135
 2026-12-10	TAMFA	Sermaye	Sermaye artırımı yönetim kurulu kararı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710132
-2026-12-10	MOBTL	Özel durum	Narwal Markalı Ürünlerin Türkiye Distribütörlüğü Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710109
 ```
