@@ -1,5 +1,5 @@
 // Markowitz portfolio builder (modern portfolio theory): mounted in A · ANALYSIS › PORT and Equities › HMAP › Portfolio.
-// The basket (US stocks of every size and BIST stocks) is shared by both tabs and kept in the browser (localStorage).
+// The basket (US stocks of every size, BIST stocks and ETFs: US-listed and BIST) is shared by both tabs and kept in the browser (localStorage).
 // Inputs: weekly adjusted closes, up to 3 years (data/pxw/us|bist/<SYM>.tsv, scripts/pxweek.py, refreshed every trading day),
 // USD/TRY to put both markets in one currency. Long-only, weights summing to 100%, optional cap per stock.
 // Expected return = mean weekly return × 52; risk = annualised standard deviation from the covariance matrix
@@ -13,12 +13,14 @@
   const pc = (v, d) => isN(v) ? nf(v * 100, d == null ? 1 : d) + '%' : '—';
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const KEY = 'tt-mpt-basket-v1';
-  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]').filter((x) => x && x.s && (x.m === 'us' || x.m === 'bist')); } catch (e) { return []; } };
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]').filter((x) => x && x.s && (x.m === 'us' || x.m === 'bist' || x.m === 'etf')); } catch (e) { return []; } };
   const save = (b) => { try { localStorage.setItem(KEY, JSON.stringify(b)); } catch (e) { /* private mode */ } document.dispatchEvent(new Event('mpt-basket')); };
   const PRESETS = [
     ['Mag 7', [['AAPL', 'us'], ['MSFT', 'us'], ['NVDA', 'us'], ['AMZN', 'us'], ['GOOGL', 'us'], ['META', 'us'], ['TSLA', 'us']]],
     ['ABD karma (büyük + küçük)', [['AAPL', 'us'], ['JPM', 'us'], ['XOM', 'us'], ['JNJ', 'us'], ['COST', 'us'], ['CELH', 'us'], ['CROX', 'us'], ['AXON', 'us'], ['SMCI', 'us'], ['ELF', 'us']]],
     ['BIST 10', [['THYAO', 'bist'], ['ASELS', 'bist'], ['BIMAS', 'bist'], ['TUPRS', 'bist'], ['AKBNK', 'bist'], ['KCHOL', 'bist'], ['EREGL', 'bist'], ['FROTO', 'bist'], ['SISE', 'bist'], ['TCELL', 'bist']]],
+    ['ETF karma (hisse · tahvil · altın)', [['SPY', 'etf'], ['QQQ', 'etf'], ['IWM', 'etf'], ['EFA', 'etf'], ['EEM', 'etf'], ['TLT', 'etf'], ['IEF', 'etf'], ['GLD', 'etf'], ['VNQ', 'etf']]],
+    ['Hisse + ETF', [['AAPL', 'us'], ['MSFT', 'us'], ['NVDA', 'us'], ['THYAO', 'bist'], ['SPY', 'etf'], ['TLT', 'etf'], ['GLD', 'etf'], ['EEM', 'etf']]],
     ['BIST + ABD', [['THYAO', 'bist'], ['ASELS', 'bist'], ['BIMAS', 'bist'], ['TUPRS', 'bist'], ['AAPL', 'us'], ['MSFT', 'us'], ['NVDA', 'us'], ['JPM', 'us']]],
   ];
   const RISK = [['min', 'En düşük risk', 0], ['low', 'Düşük', 0.25], ['mid', 'Orta', 0.5], ['high', 'Yüksek', 0.75], ['max', 'En yüksek getiri', 1], ['sharpe', 'En iyi risk/getiri (Sharpe)', null]];
@@ -31,8 +33,9 @@
     p.catch(() => cache.delete(k)); cache.set(k, p); return p;
   }
   let IDX = null;
-  const index = () => IDX || (IDX = Promise.all(['us', 'bist'].map((m) => fetch('data/pxw/' + m + '/index.txt?v=' + new Date().toISOString().slice(0, 10)).then((r) => r.ok ? r.text() : '').catch(() => '')))
-    .then(([u, b]) => ({ us: u.split('\n').filter(Boolean), bist: b.split('\n').filter(Boolean) })));
+  const index = () => IDX || (IDX = Promise.all(['us', 'bist', 'etf'].map((m) => fetch('data/pxw/' + m + '/index.txt?v=' + new Date().toISOString().slice(0, 10)).then((r) => r.ok ? r.text() : '').catch(() => '')))
+    .then(([u, b, e]) => ({ us: u.split('\n').filter(Boolean), bist: b.split('\n').filter(Boolean), etf: e.split('\n').filter(Boolean) })));
+  const MKL = (m) => ({ us: 'ABD', bist: 'BIST', etf: 'ETF' }[m] || m);
   const rows = (id) => { const d = dash.data(id); return d && d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
   const rfOf = (cur) => {
     if (cur === 'TRY') { const r = rows('rates').filter((x) => isN(x.tlref)).sort((a, b) => a.tarih < b.tarih ? -1 : 1); return r.length ? r[r.length - 1].tlref / 100 : 0.35; }
@@ -97,7 +100,7 @@
     if (!document.getElementById('mpt-css')) { const st = document.createElement('style'); st.id = 'mpt-css'; st.textContent = CSS; document.head.appendChild(st); }
     const S = { cur: 'USD', years: 3, cap: 0.4, risk: 'sharpe', tgt: null, data: null, front: null, busy: false, err: '', amt: 100000 };
     root.innerHTML = `<div class="mpt"><div><div class="bx"><h4>Sepet</h4><div class="chips" data-k="chips"></div>
-      <div style="display:flex;gap:3px;margin-top:5px"><input data-k="add" placeholder="Hisse ekle: AAPL, THYAO…" list="mpt-dl-${root.id}" style="flex:1;text-transform:uppercase"><select data-k="mk"><option value="auto">Otomatik</option><option value="us">ABD</option><option value="bist">BIST</option></select></div><datalist id="mpt-dl-${root.id}"></datalist>
+      <div style="display:flex;gap:3px;margin-top:5px"><input data-k="add" placeholder="Ekle: AAPL, THYAO, SPY…" list="mpt-dl-${root.id}" style="flex:1;text-transform:uppercase"><select data-k="mk"><option value="auto">Otomatik</option><option value="us">ABD hisse</option><option value="bist">BIST</option><option value="etf">ETF (ABD)</option></select></div><datalist id="mpt-dl-${root.id}"></datalist>
       <div class="seg" style="margin-top:5px" data-k="pre"></div><p class="note" style="margin:4px 0 0">Ekleme: kod yaz + Enter. Equities › HMAP › US all tablosundaki “+” ve hisse kartları da buraya ekler. Sepet iki sekmede ortaktır.</p></div>
       <div class="bx"><h4>Risk tercihi</h4><div class="seg" data-k="risk"></div><div style="margin-top:6px"><span class="mu">Hedef risk (yıllık oynaklık):</span> <b data-k="tv">—</b><input type="range" data-k="tgt" min="0" max="100" value="50" style="width:100%"></div></div>
       <div class="bx"><h4>Ayarlar</h4><div class="seg" data-k="cur"></div><div class="seg" style="margin-top:4px" data-k="yrs"></div><div class="seg" style="margin-top:4px" data-k="cap"></div>
@@ -109,17 +112,17 @@
       <p class="note">Markowitz (1952) ortalama-varyans: her risk seviyesinde en yüksek beklenen getiriyi veren ağırlıklar (etkin sınır). Girdi: haftalık düzeltilmiş kapanışlar (Yahoo Finance; ABD tüm borsalar dahil küçük şirketler, BIST), seçilen döneme göre; TL ve USD hisseler USD/TRY ile tek para birimine çevrilir. Yalnız alım (açığa satış yok), ağırlıklar toplamı %100, hisse başına üst sınır seçilebilir. Beklenen getiri = ortalama haftalık getiri × 52; risk = yıllık standart sapma (korelasyonlar %10 sıfıra büzülür). Sharpe için risksiz faiz: USD’de SOFR, TL’de TLREF. Geçmiş getiriler geleceği garanti etmez; tahmin hatasına duyarlı olduğundan üst sınır ve daha uzun dönem önerilir. Fiyatlar her işlem günü 23:40’ta güncellenir. Yatırım tavsiyesi değildir.</p></div></div>`;
     const q = (k) => root.querySelector('[data-k="' + k + '"]');
     const seg = (el, items, cur, fn) => { el.innerHTML = items.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(v) === String(cur)}">${l}</button>`).join(''); el.onclick = (e) => { const b = e.target.closest('button'); if (b) fn(b.dataset.v); }; };
-    const chips = () => { const b = load(); q('chips').innerHTML = b.length ? b.map((x, i) => `<span class="chip"><b>${esc(x.s)}</b><i>${x.m === 'us' ? 'ABD' : 'BIST'}</i><button data-i="${i}" title="Çıkar">✕</button></span>`).join('') + ` <button class="chip" data-clear="1" style="cursor:pointer">Temizle</button>` : '<span class="mu">Sepet boş. Hisse ekleyin ya da hazır sepet seçin.</span>'; };
+    const chips = () => { const b = load(); q('chips').innerHTML = b.length ? b.map((x, i) => `<span class="chip"><b>${esc(x.s)}</b><i>${MKL(x.m)}</i><button data-i="${i}" title="Çıkar">✕</button></span>`).join('') + ` <button class="chip" data-clear="1" style="cursor:pointer">Temizle</button>` : '<span class="mu">Sepet boş. Hisse ekleyin ya da hazır sepet seçin.</span>'; };
     q('chips').onclick = (e) => { const x = e.target.closest('button'); if (!x) return; if (x.dataset.clear) save([]); else { const b = load(); b.splice(+x.dataset.i, 1); save(b); } };
     seg(q('pre'), PRESETS.map(([l], i) => [i, l]), -1, (i) => save(PRESETS[+i][1].map(([s, m]) => ({ s, m }))));
     const addSym = async (raw) => {
       const s = raw.trim().toUpperCase().replace(/^BIST:|\.IS$/, ''); if (!s) return; let m = q('mk').value;
-      if (m === 'auto') { const ix = await index(); m = ix.bist.includes(s) && !ix.us.includes(s) ? 'bist' : ix.us.includes(s) ? 'us' : ix.bist.includes(s) ? 'bist' : 'us'; }
+      if (m === 'auto') { const ix = await index(); m = ix.etf.includes(s) ? 'etf' : ix.bist.includes(s) && !ix.us.includes(s) ? 'bist' : ix.us.includes(s) ? 'us' : ix.bist.includes(s) ? 'bist' : 'us'; }
       const b = load(); if (!b.some((x) => x.s === s && x.m === m)) { b.push({ s, m }); save(b); } q('add').value = '';
     };
     q('add').addEventListener('keydown', (e) => { if (e.key === 'Enter') addSym(q('add').value); });
     q('add').addEventListener('change', () => { if (q('add').value.length >= 2 && /\s/.test(q('add').value) === false) { /* wait for Enter */ } });
-    q('add').addEventListener('focus', () => { const dl = root.querySelector('datalist'); if (dl.childElementCount) return; index().then((ix) => { const f = document.createDocumentFragment(); ix.us.concat(ix.bist).forEach((s) => { const o = document.createElement('option'); o.value = s; f.appendChild(o); }); dl.appendChild(f); }); });
+    q('add').addEventListener('focus', () => { const dl = root.querySelector('datalist'); if (dl.childElementCount) return; index().then((ix) => { const f = document.createDocumentFragment(); ix.us.concat(ix.bist, ix.etf).forEach((s) => { const o = document.createElement('option'); o.value = s; f.appendChild(o); }); dl.appendChild(f); }); });
     const ctl = () => {
       seg(q('risk'), RISK.map(([k, l]) => [k, l]), S.risk, (v) => { S.risk = v; S.tgt = null; show(); });
       seg(q('cur'), [['USD', 'USD bazında'], ['TRY', 'TL bazında']], S.cur, (v) => { S.cur = v; run(); });
@@ -146,7 +149,7 @@
       const bt = D.R[0].map((_, t) => D.R.reduce((a, r, i) => a + r[t] * p.w[i], 0)); let eq = 1, pk = 1, dd = 0; bt.forEach((x) => { eq *= 1 + x; pk = Math.max(pk, eq); dd = Math.min(dd, eq / pk - 1); });
       kp.innerHTML = [['Beklenen yıllık getiri', pc(p.r), p.r >= 0 ? 'up' : 'dn'], ['Risk (yıllık oynaklık)', pc(p.v)], ['Sharpe (rf ' + pc(rf) + ')', nf(p.sh, 2)], ['Geçmişte azami düşüş', pc(dd), 'dn']]
         .map(([l, v, c]) => `<div><span>${l}</span><b class="${c || ''}">${v}</b></div>`).join('') + (D.miss.length ? `<div style="grid-column:1/-1" class="mu">Fiyat geçmişi olmadığı için dışarıda: ${esc(D.miss.join(', '))}</div>` : '') +
-        `<div style="grid-column:1/-1" class="mu">${D.dates[0].split('-').reverse().join('.')} – ${D.dates[D.dates.length - 1].split('-').reverse().join('.')} · ${D.dates.length} hafta · ${D.syms.length} hisse · ${S.cur}</div>`;
+        `<div style="grid-column:1/-1" class="mu">${D.dates[0].split('-').reverse().join('.')} – ${D.dates[D.dates.length - 1].split('-').reverse().join('.')} · ${D.dates.length} hafta · ${D.syms.length} varlık · ${S.cur}</div>`;
       // chart: random portfolios, frontier, assets, chosen point
       const el = q('chart'); el.innerHTML = ''; const W = Math.max(420, el.clientWidth || 800), H = 330, m = { l: 52, r: 14, t: 10, b: 32 };
       const n = D.mu.length, cloud = d3.range(600).map(() => { let w = d3.range(n).map(() => -Math.log(Math.random())); const s = d3.sum(w); w = w.map((x) => x / s); return stats(D.mu, D.S, w, rf); });
@@ -171,7 +174,7 @@
       // weights
       const tot = S.amt || 0, rc = mv(D.S, p.w).map((x2, i) => p.w[i] * x2 / Math.max(1e-12, p.v * p.v));
       q('w').innerHTML = D.syms.map((b, i) => ({ b, w: p.w[i], i })).sort((a, b) => b.w - a.w).map(({ b, w, i }) =>
-        `<tr${w < 0.0005 ? ' class="mu"' : ''}><td class="hi">${esc(b.s)}</td><td class="mu">${b.m === 'us' ? 'ABD' : 'BIST'}</td><td class="r">${pc(w)}</td><td><span class="wb" style="width:${Math.round(w * 120)}px"></span></td><td class="r">${nf(tot * w, 0)}</td><td class="r">${w > 0.0005 && D.last[i] ? nf(tot * w / D.last[i], 0) : '—'}</td><td class="r ${D.mu[i] >= 0 ? 'up' : 'dn'}">${pc(D.mu[i])}</td><td class="r">${pc(Math.sqrt(D.S[i][i]))}</td><td class="r">${pc(rc[i])}</td></tr>`).join('');
+        `<tr${w < 0.0005 ? ' class="mu"' : ''}><td class="hi">${esc(b.s)}</td><td class="mu">${MKL(b.m)}</td><td class="r">${pc(w)}</td><td><span class="wb" style="width:${Math.round(w * 120)}px"></span></td><td class="r">${nf(tot * w, 0)}</td><td class="r">${w > 0.0005 && D.last[i] ? nf(tot * w / D.last[i], 0) : '—'}</td><td class="r ${D.mu[i] >= 0 ? 'up' : 'dn'}">${pc(D.mu[i])}</td><td class="r">${pc(Math.sqrt(D.S[i][i]))}</td><td class="r">${pc(rc[i])}</td></tr>`).join('');
       // profiles
       const prof = RISK.map(([k, l, r]) => { const o = S.risk; S.risk = k; const x2 = pick(); S.risk = o; return [l, x2]; });
       q('profh').innerHTML = '<tr><th>Profil</th><th class="r">Getiri</th><th class="r">Risk</th><th class="r">Sharpe</th>' + D.syms.map((b) => `<th class="r">${esc(b.s)}</th>`).join('') + '</tr>';
@@ -193,6 +196,11 @@
     document.addEventListener('mpt-basket', run);
     root.__run = run; run();
   }
+  // shared with Monte Carlo (mc.js) and Black-Litterman (bl.js)
+  window.MPTcore = { load, save, build, frontier, solve, stats, rfOf, series, index, mv, dot, projCap, nf, pc, esc, MKL, RISK, PRESETS,
+    css() { if (!document.getElementById('mpt-css')) { const st = document.createElement('style'); st.id = 'mpt-css'; st.textContent = CSS; document.head.appendChild(st); } },
+    pick(F, risk, tgt) { if (!F || !F.length) return null; if (risk === 'sharpe') return F.reduce((a, p) => (p.sh || -9) > (a.sh || -9) ? p : a, F[0]);
+      const r = risk === 'custom' ? tgt : (RISK.find((x) => x[0] === risk) || [0, 0, 0.5])[2]; const v = F[0].v + r * (F[F.length - 1].v - F[0].v); return F.reduce((a, p) => Math.abs(p.v - v) < Math.abs(a.v - v) ? p : a, F[0]); } };
   window.MPT = {
     mount,
     add(s, m) { const b = load(); if (!b.some((x) => x.s === s && x.m === m)) { b.push({ s, m }); save(b); } },

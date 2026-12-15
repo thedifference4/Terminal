@@ -66,6 +66,12 @@ def valid(market):
     return ok
 
 
+# TradingView gives the asset class as an id; ids learned from anchors (SPY, BND, GLD, IBIT, QAI, AOR). Focus is a bare
+# number and is dropped; unknown ids are labelled from an anchor ETF of the same id, else 'Diğer'.
+CLS = {'c05f85d35d1cd0be6ebb2af4be16e06a': 'Hisse', 'b6e443a6c4a8a2e7918c5dbf3d45c796': 'Sabit getiri', '8fe80395f389e29e3ea42210337f0350': 'Emtia',
+       '1af0389838508d7016a9841eb6273962': 'Kripto & döviz', '4071518f1736a5a43dae51b47590322f': 'Alternatif', 'b090e99b8d95f5837ec178c2d3d3fc50': 'Çok varlıklı'}
+
+
 def num(v):
     return round(v, 4) if isinstance(v, float) else v
 
@@ -87,6 +93,9 @@ def rows_of(keys, data, m):
         if not v.get('px'):
             continue
         v = {k: num(x) for k, x in v.items() if x is not None and x != ''}
+        v.pop('foc', None)
+        if 'cls' in v:
+            v['cls'] = CLS.get(v['cls'], v['cls'] if not re.fullmatch(r'[0-9a-f]{32}', str(v['cls'])) else 'Diğer')
         v['s'] = sym.replace('/', '.')
         v['m'] = m
         v.setdefault('x', ex)
