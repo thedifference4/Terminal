@@ -1,9 +1,13 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-15 18:50 Istanbul
+updated: 2026-12-15 19:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-15	SOKE	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712010
+2026-12-15	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1712009
+2026-12-15	ULUUN	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712008
+2026-12-15	CONSE	Sermaye	Bağlı Ortaklıklar Sermaye Artırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712006
 2026-12-15	BORSK	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712004
 2026-12-15	SMART	Yönetim	Bağımsız Denetim Kuruluşunun Tescili (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712003
 2026-12-15	AAGYO	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1712001
@@ -30,8 +34,6 @@ date	code	type	summary	source	url
 2026-12-15	GARAN	Finansman	Yurtdışı Piyasalara Tahvil İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1711961
 2026-12-15	A1CAP	Yönetim	Genel Müdür Yardımcısı İstifası Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711959
 2026-12-15	BNTAS	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1711958
-2026-12-15	ARSAN	Geri alım	15 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711956
-2026-12-15	OYLUM	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1711955
 2026-12-15	TABGD	Yönetim	Olağanüstü Genel Kurul Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1711949
 2026-12-15	TSPOR	Yönetim	Bağımsız Denetim Şirketi Tescili Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711943
 2026-12-15	HUZFA	Özel durum	Manisa Şube Kapanışı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711938
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-11	CEMAS	Sermaye	Sermaye Artışından Sağlanacak Fonun Kullanımına İlişkin Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1710448
 2026-12-11	GUNDG	Yatırım	Yatırımcı İlişkileri Bölümü Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710390
 2026-12-11	MIATK	Özel durum	Tripy ile Zelostech Arasında Tam Otonom Sürüş Teknolojileri ve Otonom Lojistik Araçlarına İlişkin Münhasır İş Birliği Anlaşması Hak.	KAP	https://www.kap.org.tr/tr/Bildirim/1710372
-2026-12-11	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1710355
-2026-12-11	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1710344
 ```
