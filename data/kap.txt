@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-15 10:05 Istanbul
+updated: 2026-12-15 11:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-15	TAMFA	Finansman	TRFTAMF32722 ISIN Kodlu Finansman Bonosunun 3. Kupon Ödemesinin Yapılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711501
+2026-12-15	OYA	Finansman	TRFOYMD32710 Finansman Bono İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1711498
+2026-12-15	MRBKF	Finansman	TRSMBKFA2727 ISIN Kodlu Tahvil İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1711497
+2026-12-15	NURVK	Finansman	Tertip İhraç Belgesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711496
+2026-12-15	QNBFF	Finansman	TRFQNBFA2634 ISIN nolu finansman bonosu kupon ödemesi ve itfası gerçekleşmiştir.	KAP	https://www.kap.org.tr/tr/Bildirim/1711486
+2026-12-15	PBT	Finansman	PASHA Yatırım Bankası A.Ş. VDMK İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1711484
 2026-12-15	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1711441
 2026-12-15	PCILT	Yatırım	Yatırımcı Webinarı	KAP	https://www.kap.org.tr/tr/Bildirim/1711439
 2026-12-15	AKFK	Finansman	TRFAKFK32717 ISIN Kodlu Finansman Bonosunun Kupon Faiz Oranının Belirlenmesi Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711437
@@ -64,21 +70,15 @@ date	code	type	summary	source	url
 2026-12-14	FONET	Yeni iş	İstanbul Kartal Koşuyolu Yüksek İhtisas Eğitim ve Araştırma Hastanesi tarafından yapılan ihalenin sonucu hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1711226
 2026-12-14	OTOSR	Finansman	TRFOTSRA2637 ISIN Kodlu Finansman Bonosunun 2. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711224
 2026-12-14	BULGS	Yatırım	Yatırımcı İlişkileri Bölümü Yöneticisi ve Bu Göreve Bağlı Olarak Kurumsal Yönetim Komite Üyesi Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1711220
-2026-12-14	AKM	Finansman	Tahvil/Bono İhraç Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711185
-2026-12-14	AKBNK	Finansman	XS3065229570 ISIN Kodlu İpotek Teminatlı Menkul Kıymet İhracının Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711182
 2026-12-14	MEDTR	Yeni iş	Gazi Üniversitesi İhalesinin Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711163
 2026-12-14	KPEKS	Yeni iş	Sözleşme İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1711161
 2026-12-14	OZYSR	Satış	Bağlı Ortaklığımız Çokyaşar Halat Tarafından Birleşik Krallık'ta Acentelik ve Konsinye Satış Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1711137
 2026-12-14	KPEKS	Özel durum	Entegre Yönetim Sistemi Sertifikalarımızın Yenilenmesi ve Belgelendirme Kapsamının Genişletilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711133
 2026-12-14	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1711116
 2026-12-14	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1711113
-2026-12-14	TRKFN	Finansman	TRFTRFNA2617 ISIN Kodlu Finansman Bonosu Kupon Ödemesi ve Anapara İtfası hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711112
 2026-12-14	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1711110
 2026-12-14	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1711107
-2026-12-14	AFB	Finansman	Satışın Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711092
-2026-12-14	QNBFF	Finansman	Onaylı ihraç belgesi ve eki	KAP	https://www.kap.org.tr/tr/Bildirim/1711088
 2026-12-14	GEDZA	Özel durum	Bağlı ortaklık Gediz Plastik Petrol Tur.Taş.San.Tic.A.Ş'nin Düz kesim şekillendirme makinesi Alımı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711086
-2026-12-14	EMIRV	Finansman	TRSEMIR32717 ISIN Kodlu Özel Sektör Tahvil İhracının 3. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711085
 2026-12-14	KPEKS	Yatırım	Çankırı Şok Tüp Üretim Hatlarına İlişkin Güncel Bilgi ve Kapasite Artışı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711083
 2026-12-14	GARAN	Halka arz	İzahname Özet (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711057
 2026-12-14	DOFER	Özel durum	Personelin İşten Ayrılması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710992
