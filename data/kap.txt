@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-15 20:05 Istanbul
+updated: 2026-12-15 20:41 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-15	AYES	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712028
+2026-12-15	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1712027
+2026-12-15	DOFRB	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712026
+2026-12-15	EKIM	Geri alım	15 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712025
+2026-12-15	HEKTS	Yönetim	Esas Sözleşme Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712024
+2026-12-15	HEKTS	Sermaye	Tahsisli Sermaye Artırımı Sonucunda Esas Sözleşme Değişikliğinin Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1712022
 2026-12-15	VESTL	Özel durum	Gruppo Industriale Vesit S.p.A.?nın gönüllü tasfiye sürecinin başlatılması hakkında alınan karar	KAP	https://www.kap.org.tr/tr/Bildirim/1712021
 2026-12-15	IZINV	Yatırım	Şirketimizin Yatırım Holding Faaliyetleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712020
 2026-12-15	BJKAS	Yönetim	Şirketimizin 01.06.2025 - 31.05.2026 Özel Hesap Dönemi Olağan Genel Kurul Bilgilendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1712016
@@ -30,12 +36,9 @@ date	code	type	summary	source	url
 2026-12-15	DAGI	Geri alım	15 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711988
 2026-12-15	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 15.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711987
 2026-12-15	GOODY	Finansman	Grup şirketinden kredi kullanılması	KAP	https://www.kap.org.tr/tr/Bildirim/1711975
-2026-12-15	AKFIS	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711974
-2026-12-15	RNPOL	Geri alım	Pay Geri Alım40	KAP	https://www.kap.org.tr/tr/Bildirim/1711971
 2026-12-15	TTKOM	Finansman	Eurobond İşlemleri Hakkında Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1711970
 2026-12-15	OYA	Finansman	TRFOYMDA2624 Finansman Bono İtfası (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711969
 2026-12-15	OYA	Sermaye	Kayıtlı Sermaye Tavan Süre Uzatımı için SPK Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711968
-2026-12-15	BASGZ	Geri alım	15.12.2026 Tarihinde Yapılan Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711965
 2026-12-15	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711964
 2026-12-15	GARAN	Finansman	Yurtdışı Piyasalara Tahvil İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1711961
 2026-12-15	A1CAP	Yönetim	Genel Müdür Yardımcısı İstifası Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711959
@@ -138,7 +141,6 @@ date	code	type	summary	source	url
 2026-12-13	ICUGS	Temettü	Kar payı Dağıtımı Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1710755
 2026-12-13	ICUGS	Yönetim	13.12.2026 tarihli 2025 Yılı Olağan Genel Kurul Toplantısı	KAP	https://www.kap.org.tr/tr/Bildirim/1710754
 2026-12-13	PASEU	Özel durum	Türkiye?den Ermenistan?a İlk Demiryolu İhracat Taşımacılığı	KAP	https://www.kap.org.tr/tr/Bildirim/1710750
-2026-12-11	KARTN	Yönetim	Yönetim Kurulu Üyelerinin Seçimi ve İstifası Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710727
 2026-12-11	ALTNY	Sermaye	Sermaye Artırımından Elde Edilen Fonun Tamamının Kullanımına İlişkin Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1710719
 2026-12-11	KCAER	Yatırım	Kocaer 1 Jeotermal Enerji Santrali Projesi Hakkında Basında Çıkan Haberlere İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710715
 2026-12-11	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 11.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710710
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-11	LILAK	Özel durum	Organizasyonel Değişiklik Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710493
 2026-12-11	CVKMD	Yatırım	Yenipazar Polimetalik Maden İşletmesi Projesi Cevher Hazırlama ve Zenginleştirme Tesisi İnşaat ve Montaj İşleri Sözleşmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710479
 2026-12-11	MOPAS	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisi Ataması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710476
-2026-12-11	REEDR	Özel durum	Reeder Dijital Uygulama Dağıtım Platformu ve Yeni Gelir Modeli Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710471
-2026-12-11	CEMAS	Sermaye	Sermaye Artışından Sağlanacak Fonun Kullanımına İlişkin Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1710448
 ```
