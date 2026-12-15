@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: LQD, BWX, BNDX, TIP, AGG, IGOV, JNK, VWOB, DX-Y.NYB, ^VIX
-timestamp: 2026-12-15T15:18:43.563218
+timestamp: 2026-12-15T15:34:27.526384
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-LQD	iShares iBoxx $ Investment Grad	us	USD	103.9301	3483869	31.43	0.77	4.85	111.93	101.2	31709306
-BWX	State Street SPDR Bloomberg Int	us	USD	20.97	117998			2.5	23.12	20.83	797834
-BNDX	Vanguard Total International Bo	us	USD	48.08	420731			4.63	49.31	46.63	5403996
-TIP	iShares TIPS Bond ETF	us	USD	105.055	259582	11.8	0.84	4.27	111.98	103.76	2212482
-AGG	iShares Core U.S. Aggregate Bon	us	USD	96.3902	1725751	122.95	0.84	4.14	101.46	93.84	12080271
-IGOV	iShares International Treasury 	us	USD	39.4	61894			1.48	43.12	39.23	259598
-JNK	State Street SPDR Bloomberg Hig	us	USD	91.0587	382776	19.08	0.84	6.9	98.03	90.92	4121107
-VWOB	Vanguard Emerging Markets Gover	us	USD	62.62	86458			6.16	68.41	62.34	667822
-DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	105.909					106.11	95.55	
-^VIX	CBOE Volatility Index	us	USD	24.41					40.03	13.38	
+LQD	iShares iBoxx $ Investment Grad	us	USD	103.885	4452758	31.41	0.77	4.85	111.93	101.2	31709306
+BWX	State Street SPDR Bloomberg Int	us	USD	20.975	141588			2.5	23.12	20.83	797834
+BNDX	Vanguard Total International Bo	us	USD	48.065	733858			4.63	49.31	46.63	5403996
+TIP	iShares TIPS Bond ETF	us	USD	105.035	374333	11.8	0.84	4.27	111.98	103.76	2212482
+AGG	iShares Core U.S. Aggregate Bon	us	USD	96.37	1993839	122.92	0.84	4.14	101.46	93.84	12080271
+IGOV	iShares International Treasury 	us	USD	39.435	77609			1.48	43.12	39.23	259598
+JNK	State Street SPDR Bloomberg Hig	us	USD	91.02	539491	19.07	0.84	6.9	98.03	90.92	4121107
+VWOB	Vanguard Emerging Markets Gover	us	USD	62.605	116037			6.16	68.41	62.34	667822
+DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	105.941					106.11	95.55	
+^VIX	CBOE Volatility Index	us	USD	25.12					40.03	13.38	
 ```
