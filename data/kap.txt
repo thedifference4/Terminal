@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-14 23:39 Istanbul
+updated: 2026-12-15 09:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-15	TBY	Halka arz	BNP Paribas Issuance B.V. 16/12/2026 tarihinde ihraç edilecek Yatırım Kuruluşu Varantları ile ilgili Özet	KAP	https://www.kap.org.tr/tr/Bildirim/1711393
+2026-12-15	MEYSU	Geri alım	14.12.2026 Tarihli Pay Alım İşlemleri hk	KAP	https://www.kap.org.tr/tr/Bildirim/1711388
+2026-12-15	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1711387
+2026-12-15	ENPRA	Yönetim	Genel Müdür Yardımcısı Atamaları	KAP	https://www.kap.org.tr/tr/Bildirim/1711386
+2026-12-15	TNZTP	Geri alım	14.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711385
 2026-12-14	AYES	Geri alım	14.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711383
 2026-12-14	EBEBK	Yönetim	Yönetim Kurulu Üyesi Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1711381
 2026-12-14	VESTL	Finansman	Eurobond sahiplerine yönelik takas teklifi ve muvafakat talebi kapsamında 2032 vadeli yeni Eurobond ihracının tamamlanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711378
@@ -33,9 +38,6 @@ date	code	type	summary	source	url
 2026-12-14	SOKE	Geri alım	14.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711337
 2026-12-14	EMVAR	Finansman	TRDEMVK62755 ISIN Kodlu Kira Sertifikası İhracının 2. Kupon Ödemesi Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711336
 2026-12-14	LYDHO	Sermaye	İştirak Sermaye Artırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711331
-2026-12-14	ENERY	Geri alım	14.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711330
-2026-12-14	AHGAZ	Geri alım	14.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711329
-2026-12-14	KZGYO	Geri alım	14.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711326
 2026-12-14	GZNMI	Yönetim	Genel Müdür Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711325
 2026-12-14	GLCVY	Özel durum	Tahsili Gecikmiş Alacak Portföy Alımı İhale İptali Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711324
 2026-12-14	YKB	Halka arz	Yurtiçi borçlanma aracı ihraç tavanına ilişkin SPK onayına sunulan taslak Özet (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711321
@@ -128,7 +130,6 @@ date	code	type	summary	source	url
 2026-12-11	MOPAS	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisi Ataması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710476
 2026-12-11	YIGIT	Yönetim	Bağımsız Yönetim Kurulu Üyesinin İstifası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710475
 2026-12-11	REEDR	Özel durum	Reeder Dijital Uygulama Dağıtım Platformu ve Yeni Gelir Modeli Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710471
-2026-12-11	DGNMO	Yönetim	Bağımsız Yönetim Kurulu Üyeliğine Atama	KAP	https://www.kap.org.tr/tr/Bildirim/1710464
 2026-12-11	CEMAS	Sermaye	Sermaye Artışından Sağlanacak Fonun Kullanımına İlişkin Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1710448
 2026-12-11	GUNDG	Yatırım	Yatırımcı İlişkileri Bölümü Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710390
 2026-12-11	MIATK	Özel durum	Tripy ile Zelostech Arasında Tam Otonom Sürüş Teknolojileri ve Otonom Lojistik Araçlarına İlişkin Münhasır İş Birliği Anlaşması Hak.	KAP	https://www.kap.org.tr/tr/Bildirim/1710372
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-10	GSDHO	Satış	GSD Varlık Yönetim A.Ş. tarafından Tahsili Gecikmiş Alacak Portföyü Alımı- İhale Sonrası Portföy Satış Onay ve İptal Durumu	KAP	https://www.kap.org.tr/tr/Bildirim/1710145
 2026-12-10	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1710144
 2026-12-10	BVSAN	Yatırım	Finansal Duran Varlık Edinimi	KAP	https://www.kap.org.tr/tr/Bildirim/1710137
-2026-12-10	VRGYO	Satış	İstanbul İli, Kartal İlçesi, Çavuşoğlu Mahallesi 2796 Ada 366 Parsel'de Yer Alan Taşınmaza İlişkin Satış Sözleşmesinin Feshi ve İade Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710136
 ```
