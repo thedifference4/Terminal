@@ -104,7 +104,7 @@
         ['GROWTH (REAL)', pc(lastV(c.g_r)), 'revenue, latest year'],
         ['REINVESTMENT', pc(lastV(c.rr), 0), 'required ' + pc(lastV(c.rr_req), 0)]].map(([l, v, cc, t]) => `<div><div class="l">${l}</div><div class="v ${t || ''}">${v}</div><div class="c">${cc}</div></div>`).join('')}</div>
       ${panels()}`;
-    readCo(); charts(); tables();
+    readCo(); charts(); tables(); etfHolders(sym);
     if (window.TTdcfCompute) window.TTdcfCompute(sym).then((e) => { if (!S.subj || S.subj.k !== sym) return; S.eng = e; tables(); }).catch((e) => { const x = $('#vc-apv'); if (x) x.innerHTML = `<p class="note">DCF engine: ${esc(e.message)}</p>`; });
   }
 
@@ -260,6 +260,14 @@
     el.querySelectorAll('tr[data-s]').forEach((r) => { r.onclick = () => openCo(r.dataset.s); });
   }
 
+  function etfHolders(sym) {
+    if (!window.ETFH) return;
+    window.ETFH.load().then(() => { if (!S.subj || S.subj.k !== sym) return; const H = window.ETFH.holders(sym); const m = $('#vc-main'); if (!m || !H.length) return;
+      const tot = d3.sum(H, (h) => h.usd || 0), BNx = (v) => !isN(v) ? '—' : v >= 1e9 ? '$' + nf(v / 1e9, 1) + ' mr' : '$' + nf(v / 1e6, 0) + ' mn';
+      const d = document.createElement('div'); d.className = 'pn'; d.style.marginTop = '4px';
+      d.innerHTML = `<h2><span class="n">VCR 8</span>Bu şirketi tutan ETF’ler<span class="s">${H.length} ETF’in en büyük 10 varlığı arasında · tahmini toplam ${BNx(tot)} · satıra tıklayınca ETF açılır</span></h2><div class="bd"><div class="tw" style="max-height:320px;overflow:auto"><table class="tb vc-tb"><thead><tr><th>ETF</th><th>Ad</th><th class="r">Ağırlık</th><th class="r">ETF büyüklüğü</th><th class="r">Bu şirkete tutar</th></tr></thead><tbody>${H.slice(0, 60).map((h) => `<tr data-e="${esc(h.e)}" style="cursor:pointer"><td class="hi">${esc(h.e)}</td><td class="mu">${esc(h.name || '')}</td><td class="r">${pc(h.w * 100, 2)}</td><td class="r">${BNx(h.aum)}</td><td class="r">${BNx(h.usd)}</td></tr>`).join('')}</tbody></table></div></div>`;
+      m.appendChild(d); d.querySelectorAll('tr[data-e]').forEach((r) => { r.onclick = () => openEtf(r.dataset.e); }); }).catch(() => {});
+  }
   // ---------------------------------------------------------------- ETFs (data/dcf/etfv.json, scripts/etfval.py)
   // Look-through value creation: the ETF's top holdings matched to the companies above (vc.json), weighted by holding:
   // ROIC (real, latest), WACC (real, today), spread, real growth; coverage = matched weight / weight of the listed holdings.

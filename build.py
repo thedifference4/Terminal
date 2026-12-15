@@ -97,6 +97,7 @@ def main():
 <script>{read('src/mc.js')}</script>
 <script>{read('src/bl.js')}</script>
 <script>{read('src/etfall.js')}</script>
+<script>{read('src/etfhold.js')}</script>
 <script>{read('src/viopidx.js')}</script>
 <script>{read('src/mm2.js')}</script>
 <script>{read('src/crnpl.js')}</script>

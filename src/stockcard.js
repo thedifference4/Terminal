@@ -121,6 +121,13 @@
       '<p class="note">Technical: daily closes, 14 indicators, TradingView Technical Ratings rules (−1…+1). Fundamental: 0–100 percentile within the pool; BIST financials from KAP reports. Combined score = ½ technical + ½ (fundamental − 50) / 50.</p></div>';
     box.innerHTML = h; box.hidden = false; box.scrollTop = 0;
     const ch = box.querySelector('.sc-chart'); if (ch && window.STchart) window.STchart(ch, sym);
+    if (window.ETFH && o.mkt === 'us') window.ETFH.load().then(() => { const H = window.ETFH.holders(sym); if (!H.length || box.hidden || box.__sym !== sym) return;
+      const tot = H.reduce((a, h) => a + (h.usd || 0), 0), d = document.createElement('div');
+      d.innerHTML = '<h3>HELD BY ETFs · TOP-10 POSITIONS</h3><div class="sc-top"><div class="sc-ch"><span>ETFs holding it</span><b>' + H.length + '</b></div><div class="sc-ch"><span>Held through ETFs (est.)</span><b>' + BN(tot) + '</b></div>' +
+        '<div class="sc-ch"><span>Largest</span><b>' + H.slice(0, 6).map((h) => esc(h.e) + ' ' + N(h.w * 100, 1) + '%').join(' · ') + '</b></div></div><p class="note"><a href="#" data-sc-etf="1">All ETFs holding it: Equities › HMAP › ETF holdings ↗</a></p>';
+      const anchor = box.querySelector('.fu-g'); if (anchor) anchor.after(d);
+      d.querySelector('[data-sc-etf]').onclick = (e) => { e.preventDefault(); box.hidden = true; if (window.TTshow) window.TTshow('equity', 'HMAP'); setTimeout(() => { const b = document.querySelector('[data-uni-btn="ETFH"]'); if (b) b.click(); }, 80); }; }).catch(() => {});
+    box.__sym = sym;
     return true;
   }
   window.STcard = open;
