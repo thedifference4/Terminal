@@ -52,6 +52,14 @@ def parse(j):
         'rat': {k: raw(v) for x in (th.get('bondRatings') or []) for k, v in x.items() if raw(v)},
         'top': [[h.get('symbol') or '', (h.get('holdingName') or '')[:60], raw(h.get('holdingPercent'))] for h in (th.get('holdings') or [])],
     }
+    # Yahoo's fund "priceToEarnings" etc. are reciprocals (earnings, book, sales, cash-flow yields): turn them into multiples
+    for k in ('pe', 'pb', 'ps', 'pcf'):
+        x = o['eq'].get(k)
+        if isinstance(x, (int, float)):
+            if x > 0:
+                o['eq'][k] = round(1 / x, 3)
+            else:
+                o['eq'].pop(k)
     return {k: v for k, v in o.items() if v not in (None, {}, [], '')}
 
 

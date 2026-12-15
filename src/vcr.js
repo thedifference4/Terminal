@@ -50,7 +50,7 @@
   // ---------------------------------------------------------------- shell
   let ROOT = null;
   dash.draw('vc-root', (el) => {
-    if (ROOT === el && el.firstChild) { if (S.subj) charts(); return; }
+    if (ROOT === el && el.firstChild) { if (S.subj && !/^etf/.test(S.subj.t)) charts(); return; }
     ROOT = el;
     if (!document.getElementById('vc-css')) { const st = document.createElement('style'); st.id = 'vc-css'; st.textContent = CSS; document.head.appendChild(st); }
     el.innerHTML = '<div class="vc-grid"><div class="pn vc-pick"><h2><span class="n">VCR</span>Company, sector or exchange</h2><div class="bd" id="vc-pick">loading…</div></div><div id="vc-main"></div></div>';
@@ -58,17 +58,18 @@
     fetch('data/dcf/vc.json?v=' + new Date().toISOString().slice(0, 13), { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('vc.json · HTTP ' + r.status); return r.json(); }).then((d) => {
       S.d = d; pick();
       if (!window.TTdcfList && !Object.values(d.co).some((c) => c.u)) fetch('data/dcf/list.json', { cache: 'no-cache' }).then((r) => r.json()).then((l) => { window.TTdcfList = window.TTdcfList || l.rows; pick(); }).catch(() => {});
-      const k = WANT; if (k && S.d.co[k]) openCo(k); else if (k && S.d.agg[k]) openGrp(...k.split('|')); else openGrp('BIST');
+      const k = WANT; if (k && /^ETF:/.test(k)) { S.m = 'ETF'; pick(); openEtf(k.slice(4)); } else if (k === 'ETF') { S.m = 'ETF'; pick(); openEtfAll(); } else if (k && S.d.co[k]) openCo(k); else if (k && S.d.agg[k]) openGrp(...k.split('|')); else openGrp('BIST');
     }).catch((e) => { $('#vc-pick').innerHTML = `<p class="note">No value-creation data yet (${esc(e.message)}). The DCF data workflow builds data/dcf/vc.json.</p>`; });
   });
 
   function pick() {
+    if (S.m === 'ETF') return pickEtf();
     const secs = [...new Set(members(S.m).map(([, c]) => c.sec).filter(Boolean))].sort();
     const fold = (s) => String(s || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
     const q = fold(S.q);
     const list = members(S.m, S.sec).filter(([s, c]) => (!S.u || uOf(s, c) === S.u) && (!q || fold(s).includes(q) || fold(c.n).includes(q))).sort((a, b) => (b[1].mc || 0) - (a[1].mc || 0));
     const on = S.subj && S.subj.t === 'co' ? S.subj.k : null;
-    $('#vc-pick').innerHTML = `<div class="vc-seg">${['BIST', 'US'].map((m) => `<button data-m="${m}" aria-pressed="${S.m === m}">${m === 'BIST' ? 'Borsa İstanbul' : 'ABD (tüm borsalar)'}</button>`).join('')}</div>
+    $('#vc-pick').innerHTML = `<div class="vc-seg">${MKTS()}</div>
       <div class="vc-seg" style="flex-wrap:wrap">${UNI[S.m].map(([u, l]) => `<button data-u="${u}" aria-pressed="${S.u === u}">${l}</button>`).join('')}</div>
       <select id="vc-sec"><option value="">All sectors</option>${secs.map((s) => `<option${s === S.sec ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select>
       <button class="vc-btn" data-g="${S.m}">▸ Analyse the whole exchange (${grp(S.m) ? grp(S.m).n : 0} companies)</button>
@@ -77,13 +78,14 @@
       <div class="vc-list">${list.slice(0, 400).map(([s, c]) => { const r = lastV(c.roic_r), w = c.w && c.w.wacc_r; return `<div data-s="${s}"${s === on ? ' class="on"' : ''} title="${esc(c.n)} · ${esc(c.sec)}"><b>${s}</b><span>${esc(c.n)}</span><i class="${tone(isN(r) && isN(w) ? r - w : null)}">${pc(r, 1)}</i></div>`; }).join('') || `<p class="note" style="padding:6px">${S.u === 'USALL' ? 'Diğer ABD hisselerinin (orta, küçük, mikro; ~3.300 şirket) mali tabloları DCF veri işiyle her çalışmada ~40 dakikalık dilimlerle ekleniyor; liste kademeli olarak dolacak.' : 'Eşleşen şirket yok.'}</p>`}</div>
       <p class="note" style="margin-top:4px">Right column: latest real ROIC, green above the company's real WACC. Banks, insurers and holdings are valued on book equity (DCF › residual income) and are left out here.</p>`;
     const P = $('#vc-pick');
-    P.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { S.m = b.dataset.m; S.sec = ''; S.u = ''; pick(); openGrp(S.m); }; });
+    P.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { S.m = b.dataset.m; S.sec = ''; S.u = ''; pick(); if (S.m === 'ETF') openEtfAll(); else openGrp(S.m); }; });
     P.querySelectorAll('[data-u]').forEach((b) => { b.onclick = () => { S.u = b.dataset.u; pick(); }; });
     $('#vc-sec').onchange = (e) => { S.sec = e.target.value; pick(); if (S.sec) openGrp(S.m, S.sec); else openGrp(S.m); };
     P.querySelectorAll('[data-g]').forEach((b) => { b.onclick = () => openGrp(...b.dataset.g.split('|')); });
     const qi = $('#vc-q'); qi.oninput = () => { S.q = qi.value; const pos = qi.selectionStart; pick(); const n = $('#vc-q'); n.focus(); n.setSelectionRange(pos, pos); };
     P.querySelectorAll('.vc-list [data-s]').forEach((r) => { r.onclick = () => openCo(r.dataset.s); });
   }
+  const MKTS = () => ['BIST', 'US', 'ETF'].map((m) => `<button data-m="${m}" aria-pressed="${S.m === m}">${m === 'BIST' ? 'Borsa İstanbul' : m === 'US' ? 'ABD (tüm borsalar)' : 'ETF'}</button>`).join('');
   const hash = (k) => { try { history.replaceState(null, '', '#analiz/VCR&vcr=' + encodeURIComponent(k)); } catch (e) { /* file:// */ } };
 
   // ---------------------------------------------------------------- company
@@ -256,6 +258,97 @@
     el.innerHTML = `<thead><tr>${cols.map(([c, l], i) => `<th data-k="${c}"${i ? ' class="r"' : ''}>${l}${S.sort[0] === c ? (S.sort[1] > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr data-s="${r.s}">${cols.map(([c], i) => i === 0 ? `<td><b class="yl">${r.s}</b> <span class="mu">${esc(String(r.n).slice(0, 34))}</span></td>` : c === 'sec' ? `<td class="r mu">${esc(r.sec)}</td>` : `<td class="r ${c === 'spr' ? tone(r.spr) : ''}">${c === 'mc' ? nf(r.mc, 1) : c === 'spr' ? sg(r.spr) : pc(r[c], c.startsWith('rr') ? 0 : 1)}</td>`).join('')}</tr>`).join('')}</tbody>`;
     el.querySelectorAll('th[data-k]').forEach((h) => { h.onclick = () => { S.sort = [h.dataset.k, S.sort[0] === h.dataset.k ? -S.sort[1] : -1]; memTable(); }; });
     el.querySelectorAll('tr[data-s]').forEach((r) => { r.onclick = () => openCo(r.dataset.s); });
+  }
+
+  // ---------------------------------------------------------------- ETFs (data/dcf/etfv.json, scripts/etfval.py)
+  // Look-through value creation: the ETF's top holdings matched to the companies above (vc.json), weighted by holding:
+  // ROIC (real, latest), WACC (real, today), spread, real growth; coverage = matched weight / weight of the listed holdings.
+  const ECLS = [['', 'Hepsi'], ['Hisse', 'Hisse'], ['Sabit getiri', 'Tahvil'], ['Emtia', 'Emtia'], ['Kripto & döviz', 'Kripto & döviz'], ['Alternatif', 'Alternatif'], ['Çok varlıklı', 'Çok varlıklı']];
+  const ES = { d: null, err: null, cls: '', mk: '', sort: ['aum', -1] };
+  const etfLoad = () => ES.p || (ES.p = fetch('data/dcf/etfv.json?v=' + new Date().toISOString().slice(0, 13), { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('etfv.json · HTTP ' + r.status); return r.json(); })
+    .then((j) => { ES.d = j.rows || {}; ES.asof = j.asof; Object.values(ES.d).forEach((e) => { e.lt = look(e); }); return ES.d; }).catch((e) => { ES.err = e.message; ES.p = null; throw e; }));
+  function look(e) {
+    const top = (e.top || []).filter((h) => isN(h[2]) && h[2] > 0); if (!top.length || !S.d) return null;
+    let W = 0, wr = 0, ww = 0, wg = 0, cw = 0, cg = 0; const tot = d3.sum(top, (h) => h[2]);
+    top.forEach(([sy, , w]) => { const k = String(sy).replace('-', '.').replace(/\.IS$/, ''); const c = S.d.co[k]; if (!c || c.fin) return; const r = lastV(c.roic_r), wa = c.w && c.w.wacc_r; if (!isN(r) || !isN(wa)) return;
+      W += w; wr += w * Math.max(-50, Math.min(100, r)); ww += w * wa; const g = lastV(c.g_r); if (isN(g)) { cg += w; wg += w * Math.max(-50, Math.min(100, g)); } cw += w; });
+    if (!W) return { cov: 0, topw: tot };
+    return { roic: wr / W, wacc: ww / W, spread: wr / W - ww / W, g: cg ? wg / cg : null, cov: cw / tot, topw: tot };
+  }
+  const BN = (v) => !isN(v) ? '—' : v >= 1e12 ? '$' + nf(v / 1e12, 2) + ' tr' : v >= 1e9 ? '$' + nf(v / 1e9, 1) + ' mr' : '$' + nf(v / 1e6, 0) + ' mn';
+  const aumOf = (e) => e.aum || e.aum_tv, erOf = (e) => isN(e.er) ? e.er * 100 : e.er_tv;
+  const fold2 = (x) => String(x || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+  function etfList() { const q = fold2(S.q); return Object.entries(ES.d || {}).filter(([s, e]) => (!ES.cls || e.cls === ES.cls) && (!ES.mk || e.m === ES.mk) && (!q || fold2(s).includes(q) || fold2(e.n).includes(q) || fold2(e.cat).includes(q) || fold2(e.fam || e.iss).includes(q))); }
+  function pickEtf() {
+    const P = $('#vc-pick');
+    if (!ES.d) { P.innerHTML = `<div class="vc-seg">${MKTS()}</div><p class="note">${ES.err ? 'ETF verisi yok (' + esc(ES.err) + ').' : 'ETF verisi yükleniyor…'}</p>`; P.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { S.m = b.dataset.m; pick(); if (S.m === 'ETF') openEtfAll(); else openGrp(S.m); }; }); etfLoad().then(() => { if (S.m === 'ETF') { pick(); if (!S.subj || !/^etf/.test(S.subj.t)) openEtfAll(); } }).catch(() => pick()); return; }
+    const list = etfList().sort((a, b) => (aumOf(b[1]) || 0) - (aumOf(a[1]) || 0)), on = S.subj && S.subj.t === 'etf' ? S.subj.k : null;
+    P.innerHTML = `<div class="vc-seg">${MKTS()}</div>
+      <div class="vc-seg" style="flex-wrap:wrap">${ECLS.map(([v, l]) => `<button data-c="${v}" aria-pressed="${ES.cls === v}">${l}</button>`).join('')}</div>
+      <div class="vc-seg">${[['', 'Hepsi'], ['etf', 'ABD'], ['bist', 'BIST']].map(([v, l]) => `<button data-k2="${v}" aria-pressed="${ES.mk === v}">${l}</button>`).join('')}</div>
+      <button class="vc-btn" data-all="1">▸ Karşılaştır: ${list.length} ETF${ES.cls ? ' · ' + esc(ES.cls) : ''}</button>
+      <input id="vc-q" placeholder="ETF ara: kod / ad / kategori / ihraççı" value="${esc(S.q)}">
+      <div class="vc-list">${list.slice(0, 500).map(([s, e]) => { const l = e.lt; return `<div data-e="${s}"${s === on ? ' class="on"' : ''} title="${esc(e.n)} · ${esc(e.cat || e.cls || '')}"><b>${s}</b><span>${esc(e.n)}</span><i class="${tone(l && l.cov > 0.3 ? l.spread : null)}">${l && l.cov > 0.3 ? sg(l.spread) : isN(e.eq && e.eq.pe) ? 'F/K ' + nf(e.eq.pe, 0) : ''}</i></div>`; }).join('') || '<p class="note" style="padding:6px">Eşleşen ETF yok.</p>'}</div>
+      <p class="note" style="margin-top:4px">Sağ sütun: içindeki şirketlerden hesaplanan ROIC − WACC farkı (puan; yeşil: değer yaratan şirketlere yatırım), kapsama yetersizse F/K. ${Object.keys(ES.d).length} ETF · ${esc(ES.asof || '')}</p>`;
+    P.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { S.m = b.dataset.m; S.sec = ''; S.u = ''; pick(); if (S.m === 'ETF') openEtfAll(); else openGrp(S.m); }; });
+    P.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => { ES.cls = b.dataset.c; pick(); openEtfAll(); }; });
+    P.querySelectorAll('[data-k2]').forEach((b) => { b.onclick = () => { ES.mk = b.dataset.k2; pick(); openEtfAll(); }; });
+    P.querySelector('[data-all]').onclick = () => openEtfAll();
+    const qi = $('#vc-q'); qi.oninput = () => { S.q = qi.value; const pos = qi.selectionStart; pick(); const n = $('#vc-q'); n.focus(); n.setSelectionRange(pos, pos); };
+    P.querySelectorAll('.vc-list [data-e]').forEach((r) => { r.onclick = () => openEtf(r.dataset.e); });
+  }
+  const kvs = (a) => `<div class="kv">${a.map(([l, v, cc, t]) => `<div><div class="l">${l}</div><div class="v ${t || ''}">${v}</div><div class="c">${cc || ''}</div></div>`).join('')}</div>`;
+  const hbar = (o, scale) => { const e = Object.entries(o || {}).filter(([, v]) => isN(v) && v > 0).sort((a, b) => b[1] - a[1]); if (!e.length) return '<p class="note">Veri yok.</p>'; const mx = scale || d3.max(e, (x) => x[1]);
+    return '<table class="tb vc-tb">' + e.map(([k, v]) => `<tr><td>${esc(SECN[k] || k)}</td><td style="width:55%"><span style="display:inline-block;height:9px;background:var(--am);width:${Math.round(v / mx * 100)}%"></span></td><td class="r">${pc(v * 100)}</td></tr>`).join('') + '</table>'; };
+  const SECN = { realestate: 'Gayrimenkul', consumer_cyclical: 'Döngüsel tüketim', basic_materials: 'Temel malzeme', consumer_defensive: 'Defansif tüketim', technology: 'Teknoloji', communication_services: 'İletişim', financial_services: 'Finans', utilities: 'Kamu hizmetleri', industrials: 'Sanayi', energy: 'Enerji', healthcare: 'Sağlık',
+    stock: 'Hisse', bond: 'Tahvil', cash: 'Nakit', other: 'Diğer', preferred: 'İmtiyazlı', convertible: 'Dönüştürülebilir', us_government: 'ABD devlet', bb: 'BB', aa: 'AA', aaa: 'AAA', a: 'A', bbb: 'BBB', below_b: 'B altı', b: 'B', other_rat: 'Diğer' };
+  async function openEtf(sym) {
+    S.m = 'ETF'; if (!ES.d) { try { await etfLoad(); } catch (e) { return pick(); } }
+    const e = ES.d[sym]; if (!e) return;
+    S.subj = { t: 'etf', k: sym }; hash('ETF:' + sym); pick();
+    const l = e.lt, eq = e.eq || {}, bd = e.bd || {}, bond = (e.pos && e.pos.bond > 0.5) || e.cls === 'Sabit getiri';
+    const k1 = bond
+      ? [['VADE (DURATION)', isN(bd.dur) ? nf(bd.dur, 1) + ' yıl' : '—', 'faiz duyarlılığı'], ['ORT. VADE', isN(bd.mat) ? nf(bd.mat, 1) + ' yıl' : '—', 'kalan vade'], ['KREDİ KALİTESİ', isN(bd.cq) ? nf(bd.cq, 0) : '—', 'Yahoo puanı (düşük: daha yüksek not)'], ['DAĞITIM VERİMİ', isN(e.yld) ? pc(e.yld * 100, 2) : '—', 'son 12 ay']]
+      : [['ROIC (İÇERİK, REEL)', l && l.cov ? pc(l.roic) : '—', l && l.cov ? 'ilk 10 varlığın ağırlıklı ortalaması' : 'şirketler VCR’da yok', tone(l && l.spread)], ['WACC (İÇERİK, REEL)', l && l.cov ? pc(l.wacc) : '—', 'aynı şirketler, bugün'],
+        ['EKONOMİK FARK', l && l.cov ? sg(l.spread) + ' puan' : '—', l && l.cov ? (l.spread > 0 ? 'değer yaratan şirketler' : 'değer yok eden şirketler') : '', tone(l && l.spread)], ['KAPSAMA', l ? pc(l.cov * 100, 0) : '—', l ? 'ilk 10 varlık portföyün ' + pc(l.topw * 100, 0) + '’i' : 'varlık listesi yok']];
+    const k2 = [['F/K', nf(eq.pe, 1), 'varlıkların ağırlıklı'], ['PD/DD', nf(eq.pb, 2), 'F/S ' + nf(eq.ps, 2) + ' · F/NA ' + nf(eq.pcf, 1)], ['DAĞITIM VERİMİ', isN(e.yld) ? pc(e.yld * 100, 2) : '—', 'son 12 ay'], ['GİDER ORANI', isN(erOf(e)) ? pc(erOf(e), 2) : '—', 'yıllık · devir ' + (isN(e.to) ? pc(e.to * 100, 0) : '—')],
+      ['YÖNETİLEN VARLIK', BN(aumOf(e)), (e.fam || e.iss || '') + (e.inc ? ' · kuruluş ' + e.inc.slice(0, 4) : '')], ['GETİRİ', isN(e.y1) ? sg(e.y1) + '%' : '—', '1 yıl · 3Y ort. ' + (isN(e.r3) ? pc(e.r3 * 100) : '—') + ' · β ' + nf(e.beta, 2)]];
+    const top = (e.top || []).map(([sy, nm, w]) => { const k = String(sy).replace('-', '.').replace(/\.IS$/, ''), c = S.d.co[k]; const r = c && !c.fin ? lastV(c.roic_r) : null, wa = c && c.w ? c.w.wacc_r : null;
+      return `<tr${c && !c.fin ? ` data-s="${k}"` : ''}><td class="hi">${esc(sy)}</td><td class="mu">${esc(nm)}</td><td class="r">${pc(w * 100, 2)}</td><td class="r">${pc(r)}</td><td class="r">${pc(wa)}</td><td class="r ${tone(isN(r) && isN(wa) ? r - wa : null)}">${isN(r) && isN(wa) ? sg(r - wa) : '—'}</td><td class="r">${c ? pc(lastV(c.g_r)) : '—'}</td><td class="mu">${c ? esc(c.sec || '') : c === undefined ? 'VCR’da yok' : ''}</td></tr>`; }).join('');
+    $('#vc-main').innerHTML = `<div class="vc-hd"><span class="t">${esc(sym)}</span><span>${esc(e.n || '')}</span><span class="s">${esc(e.cat || e.cls || '')} · ${e.m === 'bist' ? 'Borsa İstanbul' : 'ABD'}${e.fam || e.iss ? ' · ' + esc(e.fam || e.iss) : ''}</span>
+      <span class="s" style="margin-left:auto"><a href="#" data-addp="1">+ portföy sepeti</a> · <a href="#" data-addb="1">+ Black-Litterman</a></span></div>
+      ${kvs(k1)}${kvs(k2)}
+      <div class="pn" style="margin-top:4px"><h2><span class="n">ETF 1</span>En büyük 10 varlık · içerikten değer yaratımı<span class="s">şirket VCR’da varsa ROIC, WACC (reel) ve fark · satıra tıklayınca şirket açılır</span></h2><div class="bd"><div class="tw"><table class="tb vc-tb"><thead><tr><th>Kod</th><th>Ad</th><th class="r">Ağırlık</th><th class="r">ROIC</th><th class="r">WACC</th><th class="r">Fark</th><th class="r">Büyüme (reel)</th><th>Sektör</th></tr></thead><tbody>${top || '<tr><td colspan="8" class="mu">Yahoo bu ETF için varlık listesi vermiyor' + (e.m === 'bist' ? ' (BIST ETF’leri)' : '') + '.</td></tr>'}</tbody></table></div></div></div>
+      <div class="vc-g2" style="margin-top:4px"><div class="pn"><h2><span class="n">ETF 2</span>Sektör dağılımı</h2><div class="bd">${hbar(e.sec)}</div></div>
+      <div class="pn"><h2><span class="n">ETF 3</span>Varlık dağılımı${e.rat && Object.keys(e.rat).length ? ' · kredi notları' : ''}</h2><div class="bd">${hbar(e.pos, 1)}${e.rat && Object.keys(e.rat).length ? '<div style="margin-top:6px"></div>' + hbar(e.rat, 1) : ''}</div></div></div>
+      <p class="note">Kaynak: Yahoo Finance fon verileri (varlıklar, ağırlıklı değerleme, sektör ve varlık dağılımı, tahvil süresi), TradingView (AUM, sınıf, getiriler); şirket ROIC ve WACC değerleri bu sayfanın şirket verisinden (KAP / SEC / Yahoo mali tabloları). İçerikten değer yaratımı yalnız Yahoo’nun verdiği en büyük 10 varlıkla hesaplanır; finansal şirketler (banka, sigorta) ROIC ile ölçülmediği için dışarıda kalır. ETF verisi DCF veri işiyle (günde birkaç kez) güncellenir; her ETF haftada bir yenilenir.</p>`;
+    const m = $('#vc-main');
+    m.querySelectorAll('tr[data-s]').forEach((r) => { r.style.cursor = 'pointer'; r.onclick = () => { S.q = ''; openCo(r.dataset.s); }; });
+    m.querySelector('[data-addp]').onclick = (ev) => { ev.preventDefault(); if (window.MPT) window.MPT.add(sym, e.m === 'bist' ? 'bist' : 'etf'); ev.target.textContent = '✓ portföy sepetinde'; };
+    m.querySelector('[data-addb]').onclick = (ev) => { ev.preventDefault(); if (window.BL) window.BL.add(sym, e.m); ev.target.textContent = '✓ Black-Litterman sepetinde'; };
+  }
+  async function openEtfAll() {
+    S.m = 'ETF'; if (!ES.d) { try { await etfLoad(); } catch (e) { return pick(); } }
+    S.subj = { t: 'etfall', k: 'ETF' }; hash('ETF'); pick();
+    const L = etfList(), lt = L.map(([, e]) => e.lt).filter((x) => x && x.cov > 0.3);
+    const med = (f) => d3.median(L.map(([, e]) => f(e)).filter(isN));
+    $('#vc-main').innerHTML = `<div class="vc-hd"><span class="t">ETF</span><span class="s">${L.length} ETF${ES.cls ? ' · ' + esc(ES.cls) : ''}${ES.mk ? ' · ' + (ES.mk === 'bist' ? 'BIST' : 'ABD') : ''} · ${esc(ES.asof || '')}</span></div>
+      ${kvs([['ETF SAYISI', nf(L.length, 0), lt.length + ' tanesinde içerik ROIC kapsaması > %30'], ['MEDYAN F/K', nf(med((e) => e.eq && e.eq.pe), 1), 'PD/DD ' + nf(med((e) => e.eq && e.eq.pb), 2)], ['MEDYAN GİDER ORANI', pc(med(erOf), 2), 'yıllık'],
+        ['MEDYAN İÇERİK ROIC', pc(d3.median(lt, (x) => x.roic)), 'WACC ' + pc(d3.median(lt, (x) => x.wacc))], ['DEĞER YARATANLAR', lt.length ? pc(lt.filter((x) => x.spread > 0).length / lt.length * 100, 0) : '—', 'içerik ROIC > WACC'], ['TOPLAM AUM', BN(d3.sum(L, ([, e]) => aumOf(e) || 0)), 'listedeki ETF’ler']])}
+      <div class="pn" style="margin-top:4px"><h2><span class="n">ETF 4</span>Değerleme ve içerikten değer yaratımı<span class="s">en büyük 600 · başlığa tıklayınca sıralar · satıra tıklayınca ETF açılır</span></h2><div class="bd"><div class="tw" style="max-height:620px;overflow:auto"><table class="tb vc-tb sticky" id="vc-etf"></table></div></div></div>
+      <p class="note">İçerik ROIC/WACC: ETF’in en büyük 10 varlığının bu sayfadaki şirket verisiyle eşleşen kısmı (kapsama sütunu). F/K, PD/DD ve F/S Yahoo’nun varlık ağırlıklı değerleridir (getirilerden çarpana çevrildi).</p>`;
+    etfTable(L);
+  }
+  function etfTable(L) {
+    const el = $('#vc-etf'); if (!el) return;
+    const COLS = [['s', 'ETF'], ['n', 'Ad'], ['cls', 'Sınıf'], ['aum', 'AUM'], ['er', 'Gider %'], ['pe', 'F/K'], ['pb', 'PD/DD'], ['ps', 'F/S'], ['roic', 'İçerik ROIC'], ['wacc', 'WACC'], ['spread', 'Fark'], ['cov', 'Kapsama'], ['yld', 'Verim %'], ['y1', '1Y %']];
+    const val = (s, e, k) => ({ s, n: e.n, cls: e.cls, aum: aumOf(e), er: erOf(e), pe: e.eq && e.eq.pe, pb: e.eq && e.eq.pb, ps: e.eq && e.eq.ps, roic: e.lt && e.lt.cov ? e.lt.roic : null, wacc: e.lt && e.lt.cov ? e.lt.wacc : null, spread: e.lt && e.lt.cov ? e.lt.spread : null, cov: e.lt ? e.lt.cov * 100 : null, yld: isN(e.yld) ? e.yld * 100 : null, y1: e.y1 }[k]);
+    const [k, d] = ES.sort;
+    const R = L.map(([s, e]) => COLS.reduce((o, [c]) => (o[c] = val(s, e, c), o), {})).sort((a, b) => { const x = a[k], y = b[k]; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * d; }).slice(0, 600);
+    el.innerHTML = '<thead><tr>' + COLS.map(([c, t]) => `<th data-k="${c}" class="${['s', 'n', 'cls'].includes(c) ? '' : 'r'}">${t}${k === c ? (d < 0 ? ' ▼' : ' ▲') : ''}</th>`).join('') + '</tr></thead><tbody>' +
+      R.map((r) => `<tr data-e="${esc(r.s)}"><td class="hi">${esc(r.s)}</td><td class="mu" style="max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.n)}</td><td class="mu">${esc(r.cls || '')}</td><td class="r">${BN(r.aum)}</td><td class="r">${nf(r.er, 2)}</td><td class="r">${nf(r.pe, 1)}</td><td class="r">${nf(r.pb, 2)}</td><td class="r">${nf(r.ps, 2)}</td><td class="r">${nf(r.roic, 1)}</td><td class="r">${nf(r.wacc, 1)}</td><td class="r ${tone(r.spread)}">${sg(r.spread)}</td><td class="r mu">${nf(r.cov, 0)}</td><td class="r">${nf(r.yld, 2)}</td><td class="r ${tone(r.y1)}">${sg(r.y1)}</td></tr>`).join('') + '</tbody>';
+    el.querySelectorAll('th[data-k]').forEach((h) => { h.onclick = () => { ES.sort = [h.dataset.k, ES.sort[0] === h.dataset.k ? -ES.sort[1] : -1]; etfTable(L); }; });
+    el.querySelectorAll('tr[data-e]').forEach((r) => { r.onclick = () => openEtf(r.dataset.e); });
   }
   window.TTvcr = (k) => { if (window.TTshow) window.TTshow('analiz', 'VCR'); if (S.d) { if (S.d.co[k]) openCo(k); else if (S.d.agg[k]) openGrp(...k.split('|')); } };
 })();
