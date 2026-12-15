@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""ETF universe for the portfolio tools (Markowitz, Monte Carlo, Black-Litterman) and Funds & ETFs › ETFA.
+
+US-listed ETFs from TradingView's public scanner (america): every ETF with assets ≥ $300 mn (by AUM when the scanner
+gives it, else the ~1,200 most traded), plus every ETF the Funds & ETFs pages already follow (data/etq*.txt and the
+bond / credit / alternatives proxies), and Borsa İstanbul ETFs (scanner turkey). Fields are probed one by one; an
+unknown field is dropped instead of failing the request.
+
+Writes data/etfall.json (rows: s symbol, n name, x exchange, m 'etf' (US, USD) | 'bist' (BIST, TRY), aum, er expense
+ratio %, cls asset class, foc focus, px, d1, w1, m1, m3, ytd, y1, dy, vol) and data/uni_etf.txt (symbol, name, market,
+class). Weekly price history: scripts/pxweek.py (data/pxw/etf/, BIST ETFs in data/pxw/bist/).
+"""
+import datetime as dt
+import json
+import pathlib
+import re
+import sys
+import time
+
+import requests
+
+D = pathlib.Path(__file__).resolve().parent.parent / 'data'
+TZ = dt.timezone(dt.timedelta(hours=3))
+H = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'Content-Type': 'application/json'}
+MIN_AUM = 300e6
+COLS = {
+    'n': ['description'], 'x': ['exchange'], 'px': ['close'], 'd1': ['change'], 'w1': ['Perf.W'], 'm1': ['Perf.1M'], 'm3': ['Perf.3M'],
+    'ytd': ['Perf.YTD'], 'y1': ['Perf.Y'], 'vol': ['volume'], 'aum': ['aum', 'assets_under_management', 'fund_total_assets'],
+    'er': ['expense_ratio', 'nav_expense_ratio', 'fund_expense_ratio'], 'cls': ['asset_class', 'fund_asset_class'],
+    'foc': ['focus', 'fund_focus', 'category', 'fund_category'], 'dy': ['dividends_yield_current', 'dividend_yield_recent', 'dividends_yield'],
+    'iss': ['issuer', 'fund_issuer', 'brand'], 'ty': ['typespecs'],
+}
+# ETFs the Funds & ETFs pages (bond, credit, alternatives, shipping panels) use besides data/etq*.txt
+EXTRA = ['TLT', 'IEF', 'SHY', 'SHV', 'BIL', 'SGOV', 'GOVT', 'AGG', 'BND', 'LQD', 'HYG', 'JNK', 'EMB', 'EMLC', 'TIP', 'MBB', 'CMBS',
+         'JAAA', 'BKLN', 'SRLN', 'FLOT', 'VCIT', 'VCSH', 'IGSB', 'BNDX', 'BWX', 'MUB', 'VNQ', 'IFRA', 'IGF', 'IPO', 'BDRY', 'BWET',
+         'PFF', 'BIZD', 'PSP', 'GDX', 'GDXJ', 'IAU', 'DBC', 'PDBC', 'UNG', 'CPER', 'VIG', 'DGRO', 'QUAL', 'USMV', 'SPLV', 'RSP', 'VO',
+         'VB', 'IJH', 'IJR', 'IWD', 'IWF', 'IWB', 'IVV', 'VOO', 'DIA', 'MDY', 'EWH', 'EIS', 'ARGT', 'GREK', 'EIDO', 'EPHE', 'THD', 'EWS', 'EWM']
+
+
+def post(market, body):
+    for a in range(3):
+        try:
+            r = requests.post(f'https://scanner.tradingview.com/{market}/scan', headers=H, json=body, timeout=90)
+            if r.status_code == 200:
+                return r.json()
+            print(f'{market} HTTP {r.status_code}: {r.text[:160]}', file=sys.stderr)
+        except Exception as e:  # noqa: BLE001
+            print(f'{market}: {e}', file=sys.stderr)
+        time.sleep(3 * (a + 1))
+    return None
+
+
+def etf_filter():
+    return [{'left': 'type', 'operation': 'equal', 'right': 'fund'}, {'left': 'typespecs', 'operation': 'has', 'right': ['etf']}]
+
+
+def valid(market):
+    ok = {}
+    for k, cands in COLS.items():
+        for c in cands:
+            j = post(market, {'columns': [c], 'range': [0, 3], 'filter': etf_filter(), 'markets': [market]})
+            if j and j.get('data') is not None and 'error' not in j:
+                ok[k] = c
+                break
+            time.sleep(0.2)
+    return ok
+
+
+def num(v):
+    return round(v, 4) if isinstance(v, float) else v
+
+
+def scan(market, ok, rng, sort):
+    keys = list(ok)
+    body = {'columns': [ok[k] for k in keys], 'filter': etf_filter(), 'markets': [market], 'range': list(rng),
+            'sort': {'sortBy': sort, 'sortOrder': 'desc'}, 'options': {'lang': 'en'}}
+    j = post(market, body)
+    return keys, (j or {}).get('data') or []
+
+
+def rows_of(keys, data, m):
+    out = {}
+    for it in data:
+        ex, sym = (it.get('s') or ':').split(':', 1)
+        v = dict(zip(keys, it.get('d') or []))
+        v.pop('ty', None)
+        if not v.get('px'):
+            continue
+        v = {k: num(x) for k, x in v.items() if x is not None and x != ''}
+        v['s'] = sym.replace('/', '.')
+        v['m'] = m
+        v.setdefault('x', ex)
+        out.setdefault(v['s'], v)
+    return out
+
+
+def followed():
+    s = set(EXTRA)
+    for p in D.glob('etq*.txt'):
+        for line in p.read_text(encoding='utf-8').splitlines():
+            if line.startswith('symbols:'):
+                s |= {x.strip() for x in line[8:].split(',') if x.strip()}
+    return {x for x in s if re.fullmatch(r'[A-Z0-9.]{1,6}', x)}
+
+
+def main():
+    ok = valid('america')
+    if 'px' not in ok:
+        print('america: scanner fields unavailable', file=sys.stderr)
+        sys.exit(1)
+    print('america fields: ' + ', '.join(f'{k}={v}' for k, v in ok.items()))
+    keys, data = scan('america', ok, (0, 4000), ok.get('aum', 'volume'))
+    us = rows_of(keys, data, 'etf')
+    if 'aum' in ok:
+        keep = {s: r for s, r in us.items() if (r.get('aum') or 0) >= MIN_AUM}
+    else:  # no AUM field: the most traded (dollar volume)
+        keep = dict(sorted(us.items(), key=lambda kv: -(kv[1].get('vol') or 0) * (kv[1].get('px') or 0))[:1200])
+    miss = sorted(followed() - set(keep))
+    for s in miss:
+        if s in us:
+            keep[s] = us[s]
+    miss = sorted(followed() - set(keep))
+    if miss:  # followed ETFs outside the scan range: by ticker
+        tk = [f'{ex}:{m}' for m in miss for ex in ('AMEX', 'NASDAQ', 'NYSE', 'CBOE')]
+        j = post('america', {'columns': [ok[k] for k in keys], 'symbols': {'tickers': tk, 'query': {'types': []}}})
+        keep.update({s: r for s, r in rows_of(keys, (j or {}).get('data') or [], 'etf').items() if s not in keep})
+    okt = valid('turkey')
+    tr = {}
+    if 'px' in okt:
+        k2, d2 = scan('turkey', okt, (0, 300), 'volume')
+        tr = rows_of(k2, d2, 'bist')
+    rows = sorted(list(keep.values()) + list(tr.values()), key=lambda r: (r['m'] != 'etf', -(r.get('aum') or 0), -(r.get('vol') or 0)))
+    now = dt.datetime.now(TZ)
+    out = {'asof': now.strftime('%Y-%m-%d %H:%M'), 'source': 'TradingView scanner: US-listed ETFs (assets ≥ $300 mn + ETFs followed in Funds & ETFs), Borsa İstanbul ETFs',
+           'fields': {**ok}, 'rows': rows}
+    (D / 'etfall.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    lines = [f'updated: {now:%Y-%m-%d}', 'symbol\tname\tmarket\tclass']
+    for r in rows:
+        lines.append('\t'.join([r['s'], str(r.get('n', '')).replace('\t', ' '), r['m'], str(r.get('cls', ''))]))
+    (D / 'uni_etf.txt').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    print(f'etfall: {len(keep)} US ETFs, {len(tr)} BIST ETFs · followed but not found: {sorted(followed() - set(keep))[:20]}')
+
+
+if __name__ == '__main__':
+    main()
