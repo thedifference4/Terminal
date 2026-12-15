@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLRE, SMH, IBIT, GLD, SLV, USO, VUG, VTV, SCHD, MTUM
-timestamp: 2026-12-15T14:33:30.243135
+timestamp: 2026-12-15T14:48:55.597000
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLRE	State Street Real Estate Select	us	USD	43.92	460611	29.33		3.3	46.455	39.725	7532250
-SMH	VanEck Semiconductor ETF	us	USD	420.05	372861	22.68		0.25	671.83	338.06	10024971
-IBIT	iShares Bitcoin Trust ETF	us	USD	25.435	13675653			0	55.6	25.41	56448222
-GLD	SPDR Gold Shares	us	USD	337.47	692662		1.98	0	509.7	313.96	9418766
-SLV	iShares Silver Trust	us	USD	38.41	2766634			0	109.83	34.48	20125050
-USO	United States Oil Fund	us	USD	128.43	164973			0	171.82	65.99	4615257
-VUG	Vanguard Morningstar Growth ETF	us	USD	77.66	297661	26.15		0.42	93	69.6333	7578015
-VTV	Vanguard Morningstar Value ETF	us	USD	215.76	120685	18.4	2.85	1.87	231.99	190.47	3019226
-SCHD	Schwab US Dividend Equity ETF	us	USD	33.59	2022759	18.07		2.98	36.38	27.28	25277276
-MTUM	iShares MSCI USA Momentum Facto	us	USD	63.32	76267	23.47		0.71	86.3975	57.355	5066176
+XLRE	State Street Real Estate Select	us	USD	43.935	972519	29.34		3.3	46.455	39.725	7532250
+SMH	VanEck Semiconductor ETF	us	USD	418.3	807515	22.58		0.25	671.83	338.06	10024971
+IBIT	iShares Bitcoin Trust ETF	us	USD	25.475	16626698			0	55.6	25.365	56448222
+GLD	SPDR Gold Shares	us	USD	338.13	1103431		1.99	0	509.7	313.96	9418766
+SLV	iShares Silver Trust	us	USD	38.665	3867118			0	109.83	34.48	20125050
+USO	United States Oil Fund	us	USD	128.725	244246			0	171.82	65.99	4615257
+VUG	Vanguard Morningstar Growth ETF	us	USD	77.51	751590	26.1		0.42	93	69.6333	7578015
+VTV	Vanguard Morningstar Value ETF	us	USD	215.24	389311	18.36	2.84	1.87	231.99	190.47	3019226
+SCHD	Schwab US Dividend Equity ETF	us	USD	33.54	3464020	18.04		2.98	36.38	27.28	25277276
+MTUM	iShares MSCI USA Momentum Facto	us	USD	63.19	99045	23.43		0.71	86.3975	57.355	5066176
 ```
