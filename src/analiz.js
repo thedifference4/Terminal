@@ -33,6 +33,15 @@
   const BANK = { nii: '3C', fees: '3CA', totinc: '3CE', prov: '3CF', opex: '3CG', pbt: '3CL', tax: '3CM', net: '3Z', minp: '3ZB', div: '4CBB', assets: '1Z', loans: '1AF', deposits: '2A', eqP: '2O', cap: '2OA' };
   const BAL = new Set(['ca_c', 'ca_cl', 'ap_l', 'cl_c', 'cl_cl', 'dinc', 'dinc_l', 'cash', 'sti', 'ar', 'inv', 'ca', 'ppe', 'intang', 'fininv', 'eqinv', 'invprop', 'assets', 'cl', 'ap', 'std', 'ltd', 'eqT', 'eqP', 'mi', 'cap', 'fxpos', 'loans', 'deposits', 'equity', 'lease', 'shares']);
 
+  // long history: data/dcf/deep/SYM.json (scripts/mtdeep.py) holds year-ends older than the regular file's; prepend them
+  function mergeDeep(raw, deep) {
+    const old = (deep.periods || []).map((p, i) => [p, i]).filter(([p]) => p.endsWith('/12') && !raw.periods.includes(p) && p < raw.periods.filter((x) => x.endsWith('/12')).sort()[0]);
+    if (!old.length) return null;
+    const items = {}; const codes = new Set([...Object.keys(raw.items), ...Object.keys(deep.items || {})]);
+    codes.forEach((c) => { const d = (deep.items || {})[c] || [], r = raw.items[c] || raw.periods.map(() => null); items[c] = old.map(([, i]) => d[i] ?? null).concat(r); });
+    return Object.assign({}, raw, { periods: old.map(([p]) => p).concat(raw.periods), items });
+  }
+  const finSt = () => (S.finLong !== false && S.stL) || S.st;
   function stdTR(raw, m) {
     const finGrp = raw.grp !== 'XI_29';
     // holdings / shells without sales are valued like financials (residual income on book equity)
@@ -756,7 +765,8 @@
     $('#an-main').innerHTML = `<div class="pn"><div class="bd"><div class="an-empty">loading ${esc(sym)} statements…</div></div></div>`;
     getJ((row.m === 'BIST' ? 'bist/' : 'us/') + sym + '.json').then((raw) => {
       if (S.sym !== sym) return;
-      S.raw = raw; S.st = row.m === 'BIST' ? stdTR(raw, S.mkt) : stdUS(raw, S.mkt, row);
+      S.raw = raw; S.st = row.m === 'BIST' ? stdTR(raw, S.mkt) : stdUS(raw, S.mkt, row); S.stL = null;
+      if (row.m === 'BIST') getJ('deep/' + sym + '.json').then((d) => { if (S.sym !== sym) return; const mr = mergeDeep(raw, d); if (!mr) return; S.stL = stdTR(mr, S.mkt); if ($('#an-fint')) { renderFin(); if (vis('an-finc')) drawFinChart(); } }).catch(() => { /* no long history for this stock */ });
       const v = S.st.v, L = S.st.last;
       if (S.st.bank ? !(isN(v.net[L]) && isN(v.eqP[L])) : !isN(v.rev[L])) throw new Error(S.st.bank ? 'no net income or equity in the latest period' : 'no revenue in the latest period');
       S.sug = suggest(S.st, row, S.mkt);
@@ -941,7 +951,9 @@
 
   // ---------------- financial history
   function renderFin() {
-    const st = S.st, v = st.v, cols = st.cols;
+    const st = finSt(), v = st.v, cols = st.cols;
+    const fy = cols.filter((c) => !c.ltm);
+    const tog = S.stL ? `<div style="display:flex;gap:6px;align-items:center;margin:4px 0;font-size:10.5px"><span class="mu">History:</span><button class="an-btn${S.finLong !== false ? ' go' : ''}" data-finl="1">full (${fy.length ? fy[0].label + '–' : ''})</button><button class="an-btn${S.finLong === false ? ' go' : ''}" data-finl="0">last 7 years</button><span class="mu">older years: İş Yatırım / KAP, as filed${S.row && S.row.m === 'BIST' ? '; before FY2022 historical cost, not inflation-adjusted' : ''}</span></div>` : '';
     const R = (lbl, a, f, cls) => `<tr class="${cls || ''}"><td>${lbl}</td>${cols.map((c, i) => `<td class="${c.ltm ? 'ltm' : ''}">${a ? f(a[i]) : '—'}</td>`).join('')}</tr>`;
     const M = (a) => mn(a), Pc = (a) => pc(a), X = (a) => isN(a) ? nf(a, 1) + 'x' : '—';
     let h = `<table class="tb an-tb"><thead><tr><th></th>${cols.map((c) => `<th class="${c.ltm ? 'ltm' : ''}">${c.label}</th>`).join('')}</tr></thead><tbody>`;
@@ -956,7 +968,8 @@
         '<tr class="sep"><td colspan="99">Balance sheet</td></tr>' + R('Cash + ST investments', v.cash && v.cash.map((x, i) => isN(x) ? x + ((v.sti && v.sti[i]) || 0) : null), M) + R('Financial debt', v.debt, M) + R('Net debt', v.netdebt, M, 'tot') + R('net debt / EBITDA', v.nd_e, X, 'sub') +
         R('Trade working capital', v.nwc, M) + R('NWC / revenue', v.nwcp, Pc, 'sub') + R('Equity (parent)', v.eqP, M) + R('ROE', v.roe, Pc) + R('ROIC (EBIT × 75% / avg. invested capital)', v.roic, Pc) + (v.fxpos ? R('Net FX position', v.fxpos, M) : '') + (v.expsh && v.expsh.some(isN) ? R('Export share of sales', v.expsh, Pc) : '');
     }
-    $('#an-fint').innerHTML = h + '</tbody></table>';
+    $('#an-fint').innerHTML = tog + h + '</tbody></table>';
+    $('#an-fint').querySelectorAll('[data-finl]').forEach((b) => { b.onclick = () => { S.finLong = b.dataset.finl === '1'; renderFin(); drawFinChart(); }; });
   }
 
   // ---------------- assumptions
@@ -1183,7 +1196,7 @@
   function drawCharts() { try { if (vis('an-finc')) drawFinChart(); if (vis('an-bridge')) drawBridge(); if (vis('an-ffc')) drawFF(); } catch (e) { console.error(e); } }
   function drawFinChart() {
     const el = $('#an-finc'); if (!el || !S.st) return; el.innerHTML = '';
-    const st = S.st, v = st.v, r = S.res; const bank = st.bank;
+    const st = finSt(), v = st.v, r = S.res; const bank = st.bank;
     const hist = st.cols.map((c, i) => ({ l: c.label, rev: bank ? v.net[i] : v.rev[i], m: bank ? v.roe[i] : v.em[i], f: false }));
     const fc = r && !r.err ? r.rows.year.map((y, i) => ({ l: y + 'E', rev: bank ? r.rows.ni[i] : r.rows.rev[i], m: bank ? r.rows.roe[i] : r.rows.margin[i], f: true })) : [];
     const D = hist.concat(fc).filter((d) => isN(d.rev));
