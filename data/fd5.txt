@@ -1,7 +1,7 @@
 ## metadata
 market: fund
 symbols: IPV
-timestamp: 2026-12-14T18:04:56
+timestamp: 2026-12-15T12:17:01
 source: TEFAS (tefas.gov.tr)
 successful_count: 1
 failed_count: 0
@@ -10,18 +10,18 @@ code: IPV
 name: İŞ PORTFÖY EUROBOND BORÇLANMA ARAÇLARI (DÖVİZ) FONU
 category: Borçlanma Araçları Fonu
 company: 
-price: 82.462672
-total_assets: 2371807611.35
-investor_count: 11713
-daily_return: -0.0134
-weekly_return: 0.4403
-return_1m: 0.5806
-return_3m: 4.1294
-return_6m: 10.4609
-return_ytd: 20.0066
-return_1y: 21.5763
-return_3y: 111.3493
-return_5y: 387.6674
+price: 82.66665
+total_assets: 2377247331.53
+investor_count: 11709
+daily_return: 0.2474
+weekly_return: 0.4742
+return_1m: 0.8294
+return_3m: 4.3557
+return_6m: 10.7342
+return_ytd: 20.3034
+return_1y: 21.8771
+return_3y: 110.9231
+return_5y: 391.2567
 category_rank: 69
 category_fund_count: 87
 market_share: 1.14
@@ -32,25 +32,25 @@ order_open_time: 09:00
 buy_valor_days: 1
 sell_valor_days: 3
 ## portfolio
-date: 2026-12-14
+date: 2026-12-15
 ### allocation
 ```tsv
 code	label	weight
-osdb	Özel Sektör Dış Borçlanma Araçları	60.64
-kba	Kamu Dış Borçlanma Araçları	26.06
-vint	Vadeli İşlemler Nakit Teminatları	8.48
-gsykb	Girişim Sermayesi Yatırım Fonları Katılma Payları	3.75
-gykb	Gayrimenkul Yatırım Fonları Katılma Payları	0.85
-tr	Ters-Repo	0.22
+osdb	Özel Sektör Dış Borçlanma Araçları	60.94
+kba	Kamu Dış Borçlanma Araçları	25.9
+vint	Vadeli İşlemler Nakit Teminatları	8.44
+gsykb	Girişim Sermayesi Yatırım Fonları Katılma Payları	3.72
+gykb	Gayrimenkul Yatırım Fonları Katılma Payları	0.84
+tr	Ters-Repo	0.16
 ```
 ## recent_prices
 ```tsv
 date	price
+2026-12-15	82.66665
 2026-12-14	82.462672
 2026-12-11	82.473731
 2026-12-10	82.438357
 2026-12-09	82.358077
 2026-12-08	82.276515
 2026-12-07	82.101158
-2026-12-04	82.119153
 ```

@@ -1,7 +1,7 @@
 ## metadata
 market: fund
 symbols: TCD
-timestamp: 2026-12-14T18:04:56
+timestamp: 2026-12-15T12:17:01
 source: TEFAS (tefas.gov.tr)
 successful_count: 1
 failed_count: 0
@@ -10,19 +10,19 @@ code: TCD
 name: TACİRLER PORTFÖY DEĞIŞKEN FON
 category: Değişken Fon
 company: 
-price: 41.141022
-total_assets: 1061124904.81
-investor_count: 9778
-daily_return: -0.5238
-weekly_return: -1.3424
-return_1m: -8.4392
-return_3m: -16.5611
-return_6m: -13.6272
-return_ytd: 10.6785
-return_1y: 11.5536
-return_3y: 69.1508
-return_5y: 528.6736
-category_rank: 101
+price: 41.541896
+total_assets: 1071246658.51
+investor_count: 9769
+daily_return: 0.9744
+weekly_return: 1.6838
+return_1m: -7.547
+return_3m: -14.611
+return_6m: -12.7855
+return_ytd: 11.757
+return_1y: 12.6405
+return_3y: 67.6007
+return_5y: 528.7977
+category_rank: 1
 category_fund_count: 19
 market_share: 1.3
 isin: TRMTCDWWWWW8
@@ -32,30 +32,30 @@ order_open_time: 09:00
 buy_valor_days: 1
 sell_valor_days: 2
 ## portfolio
-date: 2026-12-14
+date: 2026-12-15
 ### allocation
 ```tsv
 code	label	weight
-hs	Hisse Senedi	69.4
-tr	Ters-Repo	16.54
-yyf	Yatırım Fonları Katılma Payları	5.54
-yhs	Yabancı Hisse Senedi	3.54
+hs	Hisse Senedi	69.58
+tr	Ters-Repo	16.27
+yyf	Yatırım Fonları Katılma Payları	5.51
+yhs	Yabancı Hisse Senedi	3.56
 byf	Borsa Yatırım Fonları Katılma Payları	1.66
-vint	Vadeli İşlemler Nakit Teminatları	1.37
+vint	Vadeli İşlemler Nakit Teminatları	1.44
 osdb	Özel Sektör Dış Borçlanma Araçları	0.99
 ybyf	Yabancı Borsa Yatırım Fonları	0.92
+tpp	Takasbank Para Piyasası	0.04
 vmtl	Mevduat (TL)	0.02
 dt	Devlet Tahvili	0.01
-tpp	Takasbank Para Piyasası	0.01
 ```
 ## recent_prices
 ```tsv
 date	price
+2026-12-15	41.541896
 2026-12-14	41.141022
 2026-12-11	41.357643
 2026-12-10	41.307914
 2026-12-09	40.774267
 2026-12-08	40.853987
 2026-12-07	41.700818
-2026-12-04	41.66709
 ```
