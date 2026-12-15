@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-15 22:05 Istanbul
+updated: 2026-12-15 23:36 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-15	GLYHO	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712038
+2026-12-15	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1712037
+2026-12-15	KRVGD	Yönetim	Bağımsız Yönetim Kurulu Üyesinin İstifası Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712035
 2026-12-15	SISE	Birleşme	Şirketimizin kolaylaştırılmış usulde iştirak modeliyle kısmi bölünme işlemi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712033
 2026-12-15	SISE	Yatırım	Diğer metal tuzları ve temel inorganik kimyasalların imalatı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712032
 2026-12-15	TNZTP	Geri alım	15.12.2026 tarihli pay geri alım işlemleri (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712030
@@ -32,8 +35,6 @@ date	code	type	summary	source	url
 2026-12-15	ENERY	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711996
 2026-12-15	AHGAZ	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711995
 2026-12-15	PCILT	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711994
-2026-12-15	OZGYO	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711993
-2026-12-15	KZGYO	Geri alım	15.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711992
 2026-12-15	KATVK	Finansman	TRDKTLMA2635 Yurtiçi Kira Sertifikası İhracının İtfa ve Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711991
 2026-12-15	ORGE	Özel durum	Bilişim Vadisi Şubesi kapanışı	KAP	https://www.kap.org.tr/tr/Bildirim/1711989
 2026-12-15	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 15.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711987
@@ -141,7 +142,6 @@ date	code	type	summary	source	url
 2026-12-13	ATSYH	Özel durum	Gönüllü Pay Alım Teklifi Süreci ve Yeniden Başvuru İradesi Hakkında Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710757
 2026-12-13	KAYSE	Özel durum	Baladna Grubu ile yürütülen iş birliği görüşmeleri hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710756
 2026-12-13	ICUGS	Temettü	Kar payı Dağıtımı Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1710755
-2026-12-13	ICUGS	Yönetim	13.12.2026 tarihli 2025 Yılı Olağan Genel Kurul Toplantısı	KAP	https://www.kap.org.tr/tr/Bildirim/1710754
 2026-12-13	PASEU	Özel durum	Türkiye?den Ermenistan?a İlk Demiryolu İhracat Taşımacılığı	KAP	https://www.kap.org.tr/tr/Bildirim/1710750
 2026-12-11	ALTNY	Sermaye	Sermaye Artırımından Elde Edilen Fonun Tamamının Kullanımına İlişkin Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1710719
 2026-12-11	KCAER	Yatırım	Kocaer 1 Jeotermal Enerji Santrali Projesi Hakkında Basında Çıkan Haberlere İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710715
