@@ -29,7 +29,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,6 +54,12 @@ jobs:
           if [ "$MODE" = "usnew" ]; then python3 scripts/usall.py --uni || echo "usall failed, previous list kept"; fi
           python3 scripts/dcfdata.py "$MODE" ${{ github.event.inputs.only }}
           python3 scripts/valcr.py
+      - name: ETF fundamentals (VCR › ETF)
+        continue-on-error: true
+        env:
+          PYTHONUNBUFFERED: '1'
+          ETFV_BUDGET_MIN: '30'
+        run: python3 scripts/etfval.py
       - name: Commit and push
         run: |
           git config user.name "dcf-bot"
