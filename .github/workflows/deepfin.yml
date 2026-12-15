@@ -1,0 +1,38 @@
+# A · ANALYSIS: long statement history (every year-end since 2005) for chosen BIST stocks → data/dcf/deep/SYM.json.
+# Manual only: Actions › Deep statements › Run workflow.
+name: Deep statements
+
+on:
+  workflow_dispatch:
+    inputs:
+      syms:
+        description: 'comma-separated BIST symbols'
+        default: 'ASELS'
+      from:
+        description: 'first year'
+        default: '2005'
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python3 scripts/mtdeep.py "${{ github.event.inputs.syms }}" "${{ github.event.inputs.from }}"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/dcf/deep
+          git diff --cached --quiet && exit 0
+          git commit -m "Deep statements: ${{ github.event.inputs.syms }}"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done
