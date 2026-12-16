@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-15 23:36 Istanbul
+updated: 2026-12-16 09:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-16	OPET	Finansman	2.000.000.000 TL Tahvil İhracı (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712051
+2026-12-16	GUBRF	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1712044
+2026-12-16	AKBNK	Finansman	Nitelikli Yatırımcılara Yapılan Tahvil İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1712043
+2026-12-16	KSFIN	Finansman	TRSKFTF42818 ISIN KODLU 900.000.000- TL NOMİNAL TUTARLI TAHVİL İHRACININ SATIŞI TAMAMLANMIŞTIR	KAP	https://www.kap.org.tr/tr/Bildirim/1712042
+2026-12-16	SARAE	Yeni iş	Kanada ve ABD?de Yerleşik Müşterilerden Yeni Siparişler Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1712041
+2026-12-16	ATATP	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712040
 2026-12-15	GLYHO	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712038
 2026-12-15	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1712037
 2026-12-15	KRVGD	Yönetim	Bağımsız Yönetim Kurulu Üyesinin İstifası Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712035
@@ -33,8 +39,6 @@ date	code	type	summary	source	url
 2026-12-15	HATSN	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711999
 2026-12-15	GOODY	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1711998
 2026-12-15	ENERY	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711996
-2026-12-15	AHGAZ	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711995
-2026-12-15	PCILT	Geri alım	15.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711994
 2026-12-15	KATVK	Finansman	TRDKTLMA2635 Yurtiçi Kira Sertifikası İhracının İtfa ve Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711991
 2026-12-15	ORGE	Özel durum	Bilişim Vadisi Şubesi kapanışı	KAP	https://www.kap.org.tr/tr/Bildirim/1711989
 2026-12-15	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 15.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711987
@@ -56,10 +60,7 @@ date	code	type	summary	source	url
 2026-12-15	DOHOL	Özel durum	Ayrılma Hakkı Kullanımı Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711845
 2026-12-15	ATLFA	Finansman	Kupon Oranı Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711830
 2026-12-15	EKGYO	Özel durum	Van Edremit Eminpaşa İhale İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1711827
-2026-12-15	EKTVK	Finansman	TRDEVKS92718 ISIN Kodlu Kira Sertifikası İhracının 5. Kupon Oranının Belirlenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711825
 2026-12-15	EUPWR	Yeni iş	İhale Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711824
-2026-12-15	CAGFA	Finansman	TRFCGDF32724 ISIN Kodlu İhracın 3.Kupon Faiz Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711823
-2026-12-15	PETUN	Finansman	TRFPTUNA2610 Finansman Bonosunun İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1711821
 2026-12-15	CANTE	Özel durum	Sürdürülebilirlik Güvence Denetimini Yapmak Üzere Bağımsız Denetim Kuruluşunun Genel Kurulda Onaylanması	KAP	https://www.kap.org.tr/tr/Bildirim/1711763
 2026-12-15	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1711762
 2026-12-15	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1711760
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-11	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1710517
 2026-12-11	TSPOR	Temettü	01.06.2025- 31.05.2026 Dönemi Kar Dağıtımı Yapılmaması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710516
 2026-12-11	BIGEN	Özel durum	Olağandışı Fiyat ve Miktar Hareketlerine İlişkin Açıklama Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710515
-2026-12-11	LILAK	Özel durum	Organizasyonel Değişiklik Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710493
 ```
