@@ -1,9 +1,0 @@
-name: probe
-on: workflow_dispatch
-jobs:
-  p:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          sleep 60
-          for u in app/ app/manifest.webmanifest app/sw.js app/icon-192.png data/watch.txt; do echo "$u $(curl -s -o /dev/null -w '%{http_code} %{size_download}' https://thedifference4.github.io/Terminal/$u)"; done
