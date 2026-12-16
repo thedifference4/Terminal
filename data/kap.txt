@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-16 12:09 Istanbul
+updated: 2026-12-16 13:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-16	ICUGS	Yönetim	Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1712262
+2026-12-16	KUVVA	Sermaye	Bedelsiz sermaya arttırmı ile ilgili SPK onayı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712258
+2026-12-16	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1712257
 2026-12-16	DYBNK	Finansman	TRFDBNK62711 ISIN Kodlu Değişken Faizli Borçlanma Aracımızın Kupon Ödemesine İlişkin Açıklama (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712240
 2026-12-16	TMKS	Finansman	TMKŞ Tarfin Birinci Varlık Finansmanı Fonu (TRPTMKTK2615) Kısmi Ödeme Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1712221
 2026-12-16	ISMEN	Finansman	16.12.2026 Vadeli Borçlanma Aracının İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1712216
@@ -131,7 +134,6 @@ date	code	type	summary	source	url
 2026-12-14	KPEKS	Yatırım	Çankırı Şok Tüp Üretim Hatlarına İlişkin Güncel Bilgi ve Kapasite Artışı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711083
 2026-12-14	GARAN	Halka arz	İzahname Özet (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711057
 2026-12-14	DOFER	Özel durum	Personelin İşten Ayrılması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710992
-2026-12-14	BESTE	Yönetim	Olağanüstü Genel Kurul Sürecinin Tamamlanması Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1710970
 2026-12-14	DCTTR	Özel durum	Pamuk Alım Anlaşması İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1710942
 2026-12-14	KARTN	Özel durum	Ticari Faaliyetler Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710929
 2026-12-14	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1710905
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-11	FZLGY	Özel durum	Olağan Dışı Fiyat ve Miktar Hareketi (ODFM)	KAP	https://www.kap.org.tr/tr/Bildirim/1710583
 2026-12-11	EKGYO	Özel durum	Muğla Bodrum Turgutreis İhale İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1710532
 2026-12-11	ZOREN	Birleşme	Birleşme İşlemi İçin SPK Başvurusu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1710530
-2026-12-11	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1710525
-2026-12-11	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1710520
 ```
