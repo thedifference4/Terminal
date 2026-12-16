@@ -1,0 +1,17 @@
+{
+  "name": "Ağababa Terminal",
+  "short_name": "Ağababa",
+  "description": "Piyasalar, BIST ve ABD hisseleri, fonlar, ETF'ler ve ekonomi verileri",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

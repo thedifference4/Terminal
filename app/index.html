@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ağababa">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>Ağababa Terminal</title>
+<style>
+:root{--bg:#000;--p:#0c0c0c;--ln:#1f1f1f;--tx:#e8e8e8;--mu:#8a8a8a;--am:#ffa028;--up:#2ee66b;--dn:#ff4d4d;--yl:#ffd36b;--cy:#3cc8f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overscroll-behavior-y:contain}
+header{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);padding:calc(env(safe-area-inset-top) + 8px) 14px 8px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:10px}
+header h1{margin:0;font-size:17px;color:var(--am);letter-spacing:.02em;flex:1}
+header .st{font-size:11px;color:var(--mu);text-align:right}
+header button{background:none;border:1px solid #333;color:var(--am);border-radius:8px;padding:5px 9px;font-size:13px}
+main{padding:8px 10px calc(76px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(10,10,10,.97);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;color:var(--mu);font-size:10.5px;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav button.on{color:var(--am)}
+h2{font-size:12px;color:var(--am);text-transform:uppercase;letter-spacing:.07em;margin:14px 4px 6px}
+.card{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:1fr auto 74px;gap:8px;align-items:center;padding:9px 4px;border-bottom:1px solid #141414}
+.row:last-child{border-bottom:0}
+.row .nm{min-width:0}.row .nm b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .nm span{display:block;font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .px{text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.row .px small{display:block;font-size:10.5px;color:var(--mu)}
+.chg{justify-self:end;min-width:68px;text-align:center;border-radius:7px;padding:5px 4px;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;background:#222}
+.chg.up{background:#0f5a2c;color:#d8ffe5}.chg.dn{background:#6d1d1d;color:#ffe0e0}
+.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu)}
+.seg{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}.seg::-webkit-scrollbar{display:none}
+.seg button{flex:none;background:#151515;border:1px solid #2a2a2a;color:var(--mu);border-radius:16px;padding:6px 12px;font-size:12.5px}
+.seg button.on{background:var(--am);color:#000;border-color:var(--am);font-weight:600}
+input.q{width:100%;background:#111;border:1px solid #2a2a2a;color:var(--tx);border-radius:10px;padding:10px 12px;font-size:15px;margin:2px 0 8px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kv div{background:#111;border-radius:9px;padding:8px 10px}.kv span{display:block;font-size:10.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.kv b{font-size:16px;font-variant-numeric:tabular-nums}
+.sheet{position:fixed;inset:0;z-index:20;background:#000;overflow-y:auto;padding:calc(env(safe-area-inset-top) + 6px) 10px calc(30px + env(safe-area-inset-bottom));transform:translateX(100%);transition:transform .22s ease}
+.sheet.open{transform:none}
+.sh-hd{display:flex;align-items:center;gap:10px;margin-bottom:6px}.sh-hd button{background:none;border:0;color:var(--am);font-size:24px;padding:4px 8px}
+.sh-hd .t{flex:1;min-width:0}.sh-hd .t b{font-size:20px;color:var(--am)}.sh-hd .t span{display:block;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.star{font-size:22px!important;color:#555!important}.star.on{color:var(--yl)!important}
+.big{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+.gauge{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+.gauge div{background:#111;border-radius:9px;padding:8px 4px}.gauge b{display:block;font-size:18px}.gauge span{font-size:10.5px;color:var(--mu)}
+.bar{height:6px;background:#222;border-radius:3px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--am)}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:6px 4px;border-bottom:1px solid #161616}td.r{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:11px;color:var(--mu);margin:6px 4px}
+.empty{color:var(--mu);text-align:center;padding:30px 10px}
+.chart svg{display:block;width:100%}
+.news a{display:block;color:var(--tx);text-decoration:none;padding:10px 4px;border-bottom:1px solid #161616}.news a span{display:block;font-size:11px;color:var(--mu);margin-top:3px}
+.more{display:block;width:100%;margin:8px 0;background:#151515;border:1px solid #2a2a2a;color:var(--am);border-radius:10px;padding:10px;font-size:14px}
+.ptr{text-align:center;color:var(--mu);font-size:12px;height:0;overflow:hidden;transition:height .15s}
+a.ext{color:var(--cy);text-decoration:none}
+</style>
+</head>
+<body>
+<header><h1>Ağababa</h1><div class="st" id="st"></div><button id="rf" aria-label="Yenile">⟳</button></header>
+<div class="ptr" id="ptr">Yenilemek için bırakın</div>
+<main id="main"></main>
+<nav id="nav">
+  <button data-t="mkt" class="on"><svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 4 8-9"/><path d="M14 6h6v6"/></svg>Piyasalar</button>
+  <button data-t="stk"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="4" height="9"/><rect x="10" y="6" width="4" height="14"/><rect x="17" y="3" width="4" height="17"/></svg>Hisseler</button>
+  <button data-t="fnd"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg>Fonlar</button>
+  <button data-t="eco"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Ekonomi</button>
+  <button data-t="nws"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>Haberler</button>
+</nav>
+<div class="sheet" id="sheet"></div>
+<script>
+'use strict';
+const BASE = '../data/', RAW = 'https://raw.githubusercontent.com/thedifference4/Terminal/';
+const DESK = '../';
+const $ = (s, r) => (r || document).querySelector(s);
+const isN = (v) => typeof v === 'number' && isFinite(v);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const nf = (v, d) => isN(v) ? v.toLocaleString('tr-TR', { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d }) : '—';
+const pc = (v, d) => isN(v) ? (v > 0 ? '+' : '') + nf(v, d == null ? 2 : d) + '%' : '—';
+const cls = (v) => isN(v) ? (v > 0 ? 'up' : v < 0 ? 'dn' : '') : '';
+const big = (v, cur) => !isN(v) ? '—' : (cur || '') + (v >= 1e12 ? nf(v / 1e12, 2) + ' tr' : v >= 1e9 ? nf(v / 1e9, 1) + ' mr' : v >= 1e6 ? nf(v / 1e6, 0) + ' mn' : nf(v, 0));
+const num = (x) => { if (x === '' || x == null) return null; const n = +x; return isFinite(n) ? n : x; };
+const fold = (x) => String(x || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ı/g, 'i');
+function tsv(t) { const L = String(t || '').split('\n'); let i = L.findIndex((l) => l.trim() === '```tsv'); if (i < 0) return [];
+  const h = L[i + 1].split('\t'), out = []; for (let k = i + 2; k < L.length; k++) { const l = L[k]; if (l.startsWith('```')) break; if (!l.trim()) continue; const c = l.split('\t'); const o = {}; h.forEach((x, j) => { o[x] = num(c[j]); }); out.push(o); } return out; }
+function md(t) { const L = String(t || '').split('\n').filter((l) => l.startsWith('|')); if (L.length < 3) return []; const h = L[0].split('|').slice(1, -1).map((x) => x.trim());
+  return L.slice(2).map((l) => { const c = l.split('|').slice(1, -1).map((x) => x.trim()); const o = {}; h.forEach((x, j) => { o[x] = num(c[j]); }); return o; }); }
+const meta = (t, k) => { const m = new RegExp('^' + k + ':\\s*(.+)$', 'm').exec(t || ''); return m ? m[1].trim() : ''; };
+const C = {};
+const get = (f, kind) => C[f] || (C[f] = fetch((f.startsWith('http') ? f : BASE + f) + (f.includes('?') ? '&' : '?') + 't=' + Math.floor(Date.now() / 120000), { cache: 'no-cache' })
+  .then((r) => { if (!r.ok) throw new Error(f + ' ' + r.status); return kind === 'json' ? r.json() : r.text(); }).catch((e) => { delete C[f]; throw e; }));
+const fresh = () => { Object.keys(C).forEach((k) => delete C[k]); };
+const LS = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('agb-' + k)) ?? d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem('agb-' + k, JSON.stringify(v)); } catch (e) { /* */ } } };
+const S = { tab: LS.get('tab', 'mkt'), mk: 'all', stm: 'bist', sq: '', ssort: 'mc', fk: 'YAT', fq: '', fsort: 'r1y', ek: 'fund', shown: 60 };
+
+function spark(d, w, h, col) { const v = (d || []).filter(isN); if (v.length < 2) return ''; const lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1;
+  const p = v.map((x, i) => (i / (v.length - 1) * w).toFixed(1) + ',' + (h - 2 - (x - lo) / r * (h - 4)).toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="none"><polyline points="${p}" fill="none" stroke="${col}" stroke-width="1.4"/></svg>`; }
+function lineChart(pts, opt) { // pts [[dateStr, value]]
+  const W = 360, H = opt && opt.h || 180, m = { l: 4, r: 44, t: 8, b: 18 }; if (pts.length < 2) return '<p class="note">Grafik verisi yok.</p>';
+  const v = pts.map((p) => p[1]), lo = Math.min(...v), hi = Math.max(...v), r = hi - lo || 1, up = v[v.length - 1] >= v[0], col = opt && opt.col || (up ? '#2ee66b' : '#ff4d4d');
+  const X = (i) => m.l + i / (pts.length - 1) * (W - m.l - m.r), Y = (x) => m.t + (1 - (x - lo) / r) * (H - m.t - m.b);
+  const path = pts.map((p, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('');
+  const ticks = [lo, lo + r / 2, hi].map((t) => `<text x="${W - m.r + 4}" y="${Y(t) + 4}" fill="#777" font-size="10">${nf(t, Math.abs(hi) >= 1000 ? 0 : 2)}</text><line x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}" stroke="#1c1c1c"/>`).join('');
+  const lab = [0, Math.floor(pts.length / 2), pts.length - 1].map((i) => `<text x="${X(i)}" y="${H - 4}" fill="#777" font-size="10" text-anchor="${i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}">${esc(String(pts[i][0]).slice(0, 7))}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}">${ticks}<path d="${path} L${X(pts.length - 1)} ${H - m.b} L${X(0)} ${H - m.b}Z" fill="${col}" opacity=".08"/><path d="${path}" fill="none" stroke="${col}" stroke-width="1.6"/>${lab}</svg>`; }
+
+// ------------------------------------------------------------------ markets
+const GRP = [['tr', 'Türkiye'], ['us', 'ABD'], ['eu', 'Avrupa'], ['as', 'Asya & GOP'], ['fx', 'Döviz'], ['cm', 'Emtia'], ['rt', 'ABD faizleri'], ['cr', 'Kripto'], ['vo', 'Oynaklık']];
+async function watch() { try { const j = await get(RAW + 'live/data/live.json', 'json'); if (j && j.files && j.files.watch) return { rows: tsv(j.files.watch), up: meta(j.files.watch, 'updated') }; } catch (e) { /* fall back */ }
+  const t = await get('watch.txt'); return { rows: tsv(t), up: meta(t, 'updated') }; }
+async function vMkt(M) {
+  const w = await watch(); $('#st').textContent = (w.up || '').replace(' Istanbul', '');
+  const fav = LS.get('fav', []);
+  let h = '';
+  if (fav.length) h += '<h2>Takip listem</h2><div class="card" id="favs"><p class="note">Yükleniyor…</p></div>';
+  h += `<div class="seg">${[['all', 'Hepsi']].concat(GRP).map(([k, l]) => `<button data-mk="${k}" class="${S.mk === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  GRP.filter(([k]) => S.mk === 'all' || S.mk === k).forEach(([k, l]) => { const R = w.rows.filter((r) => r.grp === k); if (!R.length) return;
+    h += `<h2>${l}</h2><div class="card">` + R.map((r) => { let sp = null; try { sp = JSON.parse(r.spark); } catch (e) { /* */ } const dec = isN(r.dec) ? r.dec : 2, isY = r.kind === 'y';
+      return `<div class="row"><div class="nm"><b>${esc(r.label)}</b><span>${sp ? spark(sp.c || sp.v || sp.close, 90, 18, isN(r.m1) && r.m1 < 0 ? '#ff4d4d' : '#2ee66b') : ''}</span></div><div class="px">${nf(r.last, dec)}${isY ? '%' : ''}<small>1A ${isY ? (isN(r.m1) ? nf(r.m1, 0) + ' bp' : '—') : pc(r.m1, 1)} · YB ${isY ? (isN(r.ytd) ? nf(r.ytd, 0) + ' bp' : '—') : pc(r.ytd, 1)}</small></div><div class="chg ${cls(r.d1)}">${isY ? (isN(r.d1) ? (r.d1 > 0 ? '+' : '') + nf(r.d1, 0) + ' bp' : '—') : pc(r.d1)}</div></div>`; }).join('') + '</div>'; });
+  try { const rr = tsv(await get('refrates.txt')); if (rr.length && (S.mk === 'all' || S.mk === 'rt')) h += '<h2>Referans faizler</h2><div class="card">' + rr.map((r) => `<div class="row"><div class="nm"><b>${esc(r.label)}</b><span>${esc(r.date || '')}</span></div><div class="px">${nf(r.last, 3)}%</div><div class="chg ${cls(-r.d1)}">${isN(r.d1) ? (r.d1 > 0 ? '+' : '') + nf(r.d1, 1) + ' bp' : '—'}</div></div>`).join('') + '</div>'; } catch (e) { /* */ }
+  h += '<p class="note">Yahoo Finance · BIST ve ABD hisseleri ~15 dk gecikmeli · döviz ve vadeliler anlık yakın.</p>';
+  M.innerHTML = h;
+  M.querySelectorAll('[data-mk]').forEach((b) => { b.onclick = () => { S.mk = b.dataset.mk; render(); }; });
+  if (fav.length) { const U = await universe(); const el = $('#favs'); if (el) { el.innerHTML = fav.map((k) => U.map.get(k)).filter(Boolean).map(stockRow).join('') || '<p class="note">—</p>'; bindRows(el); } }
+}
+
+// ------------------------------------------------------------------ stocks
+let UNI = null;
+async function universe() {
+  if (UNI) return UNI;
+  const [hb, hx, fb, hn, hu, fn] = await Promise.all(['heat_bist.txt', 'heat_bistx.txt', 'fa_bist.txt', 'heat_ndx.txt', 'heat_usx.txt', 'fa_ndx.txt'].map((f) => get(f).then(tsv).catch(() => [])));
+  let ua = []; try { ua = (await get(RAW + 'usall/data/usall.json', 'json')).rows || []; } catch (e) { /* */ }
+  const map = new Map(), fa = new Map(fb.map((r) => ['bist:' + r.symbol, r])), fau = new Map(fn.map((r) => ['us:' + r.symbol, r]));
+  const add = (k, o) => { map.set(k, Object.assign(map.get(k) || {}, o)); };
+  hb.concat(hx).forEach((r) => add('bist:' + r.symbol, { k: 'bist:' + r.symbol, s: String(r.symbol), m: 'bist', n: r.name, px: r.price, d1: r.chg1d, w1: r.chg1w, m1: r.chg1m, rsi: r.rsi, tr: r.rating, h: r, idx: hb.includes(r) ? 'BIST 100' : 'BIST Tüm' }));
+  fb.forEach((r) => { const k = 'bist:' + r.symbol; if (!map.has(k)) add(k, { k, s: String(r.symbol), m: 'bist', n: r.name }); Object.assign(map.get(k), { f: r, mc: r.mcap, sec: r.sector, fs: r.fscore }); });
+  ua.forEach((r) => add('us:' + r.s, { k: 'us:' + r.s, s: r.s, m: 'us', n: r.n, px: r.px, d1: r.d1, w1: r.w1, m1: r.m1, ytd: r.ytd, y1: r.y1, rsi: r.rsi, tr: r.tr, mc: r.mc, sec: r.sec, cap: r.cap, u: r }));
+  hn.concat(hu).forEach((r) => { const k = 'us:' + r.symbol; add(k, { k, s: String(r.symbol), m: 'us', h: r }); const o = map.get(k); if (!isN(o.px)) Object.assign(o, { n: r.name, px: r.price, d1: r.chg1d, w1: r.chg1w, m1: r.chg1m, rsi: r.rsi, tr: r.rating }); });
+  fn.forEach((r) => { const o = map.get('us:' + r.symbol); if (o) { o.f = r; o.fs = r.fscore; } });
+  UNI = { map, list: Array.from(map.values()).filter((x) => isN(x.px)), fau };
+  return UNI;
+}
+let FAUS = null; const faUs = () => FAUS || (FAUS = get('fa_us.txt').then((t) => new Map(tsv(t).map((r) => [String(r.symbol), r]))).catch(() => new Map()));
+const comb = (x) => { const t = isN(x.tr) ? x.tr : null, f = isN(x.fs) ? (x.fs - 50) / 50 : null; return t != null && f != null ? (t + f) / 2 : t != null ? t : f; };
+function stockRow(x) { const c = comb(x);
+  return `<div class="row" data-k="${esc(x.k)}"><div class="nm"><b>${esc(x.s)}</b><span>${esc(x.n || '')}</span></div><div class="px">${nf(x.px, x.px >= 1000 ? 0 : 2)}<small>${x.m === 'bist' ? '₺' : '$'} · ${big(x.mc, '')}${isN(c) ? ' · skor ' + (c > 0 ? '+' : '') + nf(c, 2) : ''}</small></div><div class="chg ${cls(x.d1)}">${pc(x.d1)}</div></div>`; }
+function bindRows(el) { el.querySelectorAll('[data-k]').forEach((r) => { r.onclick = () => openStock(r.dataset.k); }); }
+async function vStk(M) {
+  M.innerHTML = '<p class="empty">Hisseler yükleniyor…</p>';
+  const U = await universe(); const q = fold(S.sq);
+  const pool = U.list.filter((x) => x.m === (S.stm === 'bist' ? 'bist' : 'us') && (!q || fold(x.s).includes(q) || fold(x.n).includes(q)));
+  const key = { mc: (x) => x.mc || 0, d1: (x) => x.d1, dn: (x) => -x.d1, sc: (x) => comb(x), fs: (x) => x.fs }[S.ssort];
+  pool.sort((a, b) => { const x = key(a), y = key(b); if (!isN(x)) return 1; if (!isN(y)) return -1; return y - x; });
+  const up = pool.filter((x) => x.d1 > 0).length, dn = pool.filter((x) => x.d1 < 0).length;
+  M.innerHTML = `<div class="seg">${[['bist', 'Borsa İstanbul'], ['us', 'ABD · tümü']].map(([k, l]) => `<button data-m="${k}" class="${S.stm === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <input class="q" id="sq" placeholder="Hisse ara: THYAO, Apple…" value="${esc(S.sq)}" autocomplete="off" autocapitalize="characters">
+    <div class="seg">${[['mc', 'Büyüklük'], ['d1', 'Yükselenler'], ['dn', 'Düşenler'], ['sc', 'Birleşik skor'], ['fs', 'Temel skor']].map(([k, l]) => `<button data-s="${k}" class="${S.ssort === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <p class="note">${nf(pool.length, 0)} hisse · bugün <span class="up">${up} yükselen</span> · <span class="dn">${dn} düşen</span></p>
+    <div class="card" id="sl">${pool.slice(0, S.shown).map(stockRow).join('') || '<p class="empty">Eşleşen hisse yok.</p>'}</div>
+    ${pool.length > S.shown ? '<button class="more" id="more">Daha fazla göster</button>' : ''}`;
+  bindRows($('#sl'));
+  M.querySelectorAll('[data-m]').forEach((b) => { b.onclick = () => { S.stm = b.dataset.m; S.shown = 60; render(); }; });
+  M.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => { S.ssort = b.dataset.s; S.shown = 60; render(); }; });
+  const qi = $('#sq'); qi.oninput = () => { S.sq = qi.value; clearTimeout(qi.t); qi.t = setTimeout(async () => { S.shown = 60; await vStk(M); const n = $('#sq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
+  const mo = $('#more'); if (mo) mo.onclick = () => { S.shown += 100; vStk(M); };
+}
+async function priceSeries(x) {
+  try { const t = await get('px/' + x.s + '.tsv'); const L = t.trim().split('\n').slice(1).map((l) => l.split('\t')); return L.map((c) => [c[0], +c[4]]).filter((p) => isFinite(p[1])); } catch (e) { /* */ }
+  if (x.m === 'us') { try { const t = await get('pxw/us/' + x.s + '.tsv'); return t.trim().split('\n').slice(1).map((l) => l.split('\t')).map((c) => [c[0], +c[1]]).filter((p) => isFinite(p[1])); } catch (e) { /* */ } }
+  return [];
+}
+const RANGE = [['1A', 22], ['3A', 66], ['6A', 130], ['1Y', 260], ['2Y', 9999]];
+async function openStock(k) {
+  const U = await universe(); const x = U.map.get(k); if (!x) return;
+  let f = x.f; if (!f && x.m === 'us') f = (await faUs()).get(x.s);
+  const fav = LS.get('fav', []), on = fav.includes(k), cur = x.m === 'bist' ? '₺' : '$';
+  const t = x.tr, fs = isN(f && f.fscore) ? f.fscore : x.fs, c = comb({ tr: t, fs });
+  const g = (v, lbl) => `<div><b class="${cls(v)}">${isN(v) ? (v > 0 ? '+' : '') + nf(v, 2) : '—'}</b><span>${lbl}</span><div class="bar"><i style="width:${isN(v) ? Math.round((v + 1) / 2 * 100) : 0}%;background:${isN(v) ? (v > 0.1 ? 'var(--up)' : v < -0.1 ? 'var(--dn)' : 'var(--am)') : '#333'}"></i></div></div>`;
+  const kv = (a) => '<div class="kv">' + a.filter((z) => z[1] !== undefined).map(([l, v, cc]) => `<div><span>${l}</span><b class="${cc || ''}">${v}</b></div>`).join('') + '</div>';
+  const P = (v) => isN(v) ? nf(v, 1) + '%' : '—';
+  const h = x.h || {};
+  let hh = `<div class="sh-hd"><button id="bk" aria-label="Geri">‹</button><div class="t"><b>${esc(x.s)}</b><span>${esc(x.n || '')}</span></div><button class="star ${on ? 'on' : ''}" id="fv" aria-label="Takip">★</button></div>
+    <div class="card"><div class="big">${nf(x.px, x.px >= 1000 ? 0 : 2)} <span style="font-size:15px" class="mu">${cur}</span></div>
+    <div style="margin:2px 0 8px"><span class="${cls(x.d1)}">${pc(x.d1)} bugün</span> <span class="mu">· 1H ${pc(x.w1, 1)} · 1A ${pc(x.m1, 1)}${isN(x.ytd) ? ' · YB ' + pc(x.ytd, 1) : ''}</span></div>
+    <div class="seg" id="rg">${RANGE.map(([l], i) => `<button data-i="${i}" class="${i === 3 ? 'on' : ''}">${l}</button>`).join('')}</div><div class="chart" id="ch"><p class="note">Grafik yükleniyor…</p></div></div>
+    <h2>Skorlar</h2><div class="card"><div class="gauge">${g(c, 'Birleşik')}${g(t, 'Teknik')}${g(isN(fs) ? (fs - 50) / 50 : null, 'Temel ' + (isN(fs) ? nf(fs, 0) + '/100' : ''))}</div>
+    <p class="note">Teknik: TradingView teknik derece kuralları (−1…+1) · Temel: havuz içinde yüzdelik (0–100) · Birleşik: yarı yarıya.</p></div>`;
+  if (f) hh += `<h2>Değerleme</h2><div class="card">${kv([['Piyasa değeri', big(f.mcap || x.mc, cur)], ['F/K', nf(f.pe, 1)], ['PD/DD', nf(f.pb, 2)], ['FD/FAVÖK', nf(f.ev_ebitda, 1)], ['F/S', nf(f.ps, 2)], ['Temettü verimi', P(f.dy)]])}</div>
+    <h2>Kârlılık ve büyüme</h2><div class="card">${kv([['Özkaynak kârlılığı', P(f.roe)], ['ROIC', P(f.roic)], ['Net marj', P(f.net_margin)], ['Faaliyet marjı', P(f.op_margin)], ['Gelir büyümesi', pc(f.rev_g, 1), cls(f.rev_g)], ['HBK büyümesi', pc(f.eps_g, 1), cls(f.eps_g)]].concat(isN(f.q_net_yoy) ? [['Son çeyrek net kâr (yıllık)', pc(f.q_net_yoy, 1), cls(f.q_net_yoy)], ['Son çeyrek satış (yıllık)', pc(f.q_sales_yoy, 1), cls(f.q_sales_yoy)]] : []))}</div>
+    <h2>Finansal sağlık ve nakit</h2><div class="card">${kv([['Borç / özkaynak', nf(f.de, 2)], ['Cari oran', nf(f.cr, 2)], ['Piotroski F', isN(f.piotroski) ? nf(f.piotroski, 0) + '/9' : '—'], ['Altman Z', nf(f.altman, 2)], ['Serbest nakit verimi', P(f.fcf_yield)], ['Net borç / FAVÖK', nf(f.nd_ebitda, 1)]])}</div>`;
+  else hh += '<div class="card"><p class="note">Bu hisse için temel veri yok.</p></div>';
+  hh += `<h2>Teknik</h2><div class="card">${kv([['RSI (14)', nf(x.rsi ?? h.rsi, 1)], ['Teknik derece', isN(t) ? (t > 0.5 ? 'Güçlü al' : t > 0.1 ? 'Al' : t < -0.5 ? 'Güçlü sat' : t < -0.1 ? 'Sat' : 'Nötr') : '—', cls(t)], ['MA50’ye göre', isN(h.ma50) ? pc((x.px / h.ma50 - 1) * 100, 1) : '—', isN(h.ma50) ? cls(x.px - h.ma50) : ''], ['MA200’e göre', isN(h.ma200) ? pc((x.px / h.ma200 - 1) * 100, 1) : '—', isN(h.ma200) ? cls(x.px - h.ma200) : ''], ['52 hafta zirvesine', isN(h.hi52) ? pc((x.px / h.hi52 - 1) * 100, 1) : x.u && isN(x.u.hi) ? pc((x.px / x.u.hi - 1) * 100, 1) : '—'], ['Sektör', esc(x.sec || (f && f.sector) || '—')]])}</div>`;
+  hh += '<div id="own"></div>';
+  hh += `<p class="note"><a class="ext" href="${DESK}#analiz/VCR&vcr=${encodeURIComponent(x.s)}">Masaüstü terminalde değerleme (DCF / VCR) ↗</a> · <a class="ext" href="https://www.tradingview.com/symbols/${x.m === 'bist' ? 'BIST-' + x.s : x.s}/" target="_blank" rel="noopener">TradingView ↗</a></p>`;
+  const sh = $('#sheet'); sh.innerHTML = hh; sh.scrollTop = 0; sh.classList.add('open'); history.pushState({ sheet: 1 }, '');
+  $('#bk').onclick = () => history.back();
+  $('#fv').onclick = (e) => { const F = LS.get('fav', []); const i = F.indexOf(k); if (i >= 0) F.splice(i, 1); else F.unshift(k); LS.set('fav', F); e.target.classList.toggle('on', i < 0); };
+  const ser = await priceSeries(x); let ri = 3;
+  const draw = () => { const n = RANGE[ri][1]; let p = ser; if (ser.length > 200 || x.m === 'bist' || (x.h)) p = ser.slice(-n); else p = ser.slice(-Math.ceil(n / 5)); $('#ch').innerHTML = lineChart(p); };
+  if (ser.length) draw(); else $('#ch').innerHTML = '<p class="note">Fiyat geçmişi yok.</p>';
+  $('#rg').querySelectorAll('button').forEach((b) => { b.onclick = () => { ri = +b.dataset.i; $('#rg').querySelectorAll('button').forEach((z) => z.classList.toggle('on', z === b)); if (ser.length) draw(); }; });
+  // ownership: BIST funds (KAP portfolio reports) / US ETFs (top-10 holdings)
+  try {
+    if (x.m === 'bist') { const r = tsv(await get('fund_hold_top.txt')).find((z) => String(z.symbol) === x.s); if (r) $('#own').innerHTML = `<h2>Fon sahipliği</h2><div class="card">${kv([['Fonlardaki tutar', big(r.value, '₺')], ['Tutan fon sayısı', nf(r.funds, 0)]])}<table>${String(r.holders || '').split(',').filter(Boolean).map((z) => z.split(':')).map(([a, w]) => `<tr><td>${esc(a)}</td><td class="r">%${nf(+w, 1)}</td></tr>`).join('')}</table><p class="note">KAP portföy dağılım raporları · en yüksek ağırlıkla tutan fonlar</p></div>`; }
+    else { const E = await get('dcf/etfv.json', 'json'); const H = []; Object.entries(E.rows || {}).forEach(([e, r]) => (r.top || []).forEach(([s, n, w]) => { if (String(s).replace('-', '.') === x.s && isN(w)) H.push({ e, w, usd: (r.aum || r.aum_tv || 0) * w, n: r.n }); }));
+      H.sort((a, b) => b.usd - a.usd); if (H.length) $('#own').innerHTML = `<h2>Bu hisseyi tutan ETF’ler</h2><div class="card">${kv([['ETF sayısı', nf(H.length, 0)], ['ETF’lerdeki tutar (tahmini)', big(H.reduce((a, b) => a + b.usd, 0), '$')]])}<table>${H.slice(0, 12).map((h2) => `<tr><td><b>${esc(h2.e)}</b> <span class="mu">${esc((h2.n || '').slice(0, 30))}</span></td><td class="r">%${nf(h2.w * 100, 2)}</td><td class="r mu">${big(h2.usd, '$')}</td></tr>`).join('')}</table><p class="note">Yahoo Finance · ETF’lerin en büyük 10 varlığı</p></div>`; }
+  } catch (e) { /* */ }
+}
+
+// ------------------------------------------------------------------ funds & ETFs
+const FK = [['YAT', 'Yatırım fonları'], ['BYF', 'Borsa yatırım fonları'], ['EMK', 'Emeklilik'], ['ETF', 'ETF (ABD + BIST)']];
+const ALLOC = { hs: 'Hisse', yhs: 'Yabancı hisse', dt: 'Devlet tahvili', ost: 'Özel sektör tahvili', km: 'Kıymetli maden', kmkks: 'Kıymetli maden (KKS)', ters: 'Ters repo', r: 'Repo', vm: 'Mevduat', vdm: 'Vadeli mevduat', khtl: 'Kamu kira sertifikası TL', ybyf: 'Yabancı BYF', btas: 'BIST takas', fb: 'Finansman bonosu', ykb: 'Yabancı kamu borçlanma', yyf: 'Yatırım fonu', tpp: 'Takasbank para piyasası', d: 'Diğer' };
+async function vFnd(M) {
+  M.innerHTML = '<p class="empty">Fonlar yükleniyor…</p>';
+  const q = fold(S.fq);
+  let rows, isE = S.fk === 'ETF';
+  if (isE) { const j = await get('etfall.json', 'json'); rows = (j.rows || []).map((r) => ({ code: r.s, name: r.n, category: (r.m === 'bist' ? 'BIST · ' : '') + (r.cls || ''), r1m: r.m1, r3m: r.m3, ytd: r.ytd, r1y: r.y1, size: r.aum, price: r.px, d1: r.d1, cur: r.m === 'bist' ? '₺' : '$', e: r })); }
+  else { const t = await get('fund_all.txt'); rows = tsv(t).filter((r) => r.kind === S.fk).map((r) => Object.assign(r, { code: String(r.code), cur: '₺' })); }
+  const cats = Array.from(new Set(rows.map((r) => r.category).filter(Boolean))).sort();
+  const pool = rows.filter((r) => (!S.fc || r.category === S.fc) && (!q || fold(r.code).includes(q) || fold(r.name).includes(q)));
+  pool.sort((a, b) => { const x = S.fsort === 'size' ? a.size : a[S.fsort], y = S.fsort === 'size' ? b.size : b[S.fsort]; if (!isN(x)) return 1; if (!isN(y)) return -1; return y - x; });
+  M.innerHTML = `<div class="seg">${FK.map(([k, l]) => `<button data-k="${k}" class="${S.fk === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <input class="q" id="fq" placeholder="${isE ? 'ETF ara: SPY, altın…' : 'Fon ara: kod veya ad'}" value="${esc(S.fq)}" autocomplete="off">
+    <div class="seg"><button data-c="" class="${!S.fc ? 'on' : ''}">Tüm kategoriler</button>${cats.map((c) => `<button data-c="${esc(c)}" class="${S.fc === c ? 'on' : ''}">${esc(c)}</button>`).join('')}</div>
+    <div class="seg">${[['r1y', '1 yıl'], ['ytd', 'Yılbaşı'], ['r3m', '3 ay'], ['r1m', '1 ay'], ['size', 'Büyüklük']].map(([k, l]) => `<button data-s="${k}" class="${S.fsort === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <p class="note">${nf(pool.length, 0)} ${isE ? 'ETF' : 'fon'} · ${isE ? 'TradingView' : 'TEFAS'} · getiriye göre sıralı</p>
+    <div class="card" id="fl">${pool.slice(0, S.shown).map((r) => { const v = S.fsort === 'size' ? r.r1y : r[S.fsort]; return `<div class="row" data-c="${esc(r.code)}"><div class="nm"><b>${esc(r.code)}</b><span>${esc(r.name)}</span></div><div class="px">${big(r.size, r.cur)}<small>${esc(r.category || '')}</small></div><div class="chg ${cls(v)}">${pc(v, 1)}</div></div>`; }).join('') || '<p class="empty">Eşleşen yok.</p>'}</div>
+    ${pool.length > S.shown ? '<button class="more" id="more">Daha fazla göster</button>' : ''}`;
+  M.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { S.fk = b.dataset.k; S.fc = ''; S.shown = 60; render(); }; });
+  M.querySelectorAll('.seg [data-c]').forEach((b) => { b.onclick = () => { S.fc = b.dataset.c; S.shown = 60; render(); }; });
+  M.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => { S.fsort = b.dataset.s; render(); }; });
+  const qi = $('#fq'); qi.oninput = () => { S.fq = qi.value; clearTimeout(qi.t); qi.t = setTimeout(async () => { S.shown = 60; await vFnd(M); const n = $('#fq'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
+  const mo = $('#more'); if (mo) mo.onclick = () => { S.shown += 100; vFnd(M); };
+  $('#fl').querySelectorAll('[data-c]').forEach((r) => { r.onclick = () => openFund(pool.find((z) => z.code === r.dataset.c), isE); });
+}
+async function openFund(r, isE) {
+  if (!r) return; const kv = (a) => '<div class="kv">' + a.map(([l, v, cc]) => `<div><span>${l}</span><b class="${cc || ''}">${v}</b></div>`).join('') + '</div>';
+  let h = `<div class="sh-hd"><button id="bk">‹</button><div class="t"><b>${esc(r.code)}</b><span>${esc(r.name)}</span></div></div>
+    <div class="card"><div class="big">${nf(r.price, isN(r.price) && r.price < 10 ? 4 : 2)} <span class="mu" style="font-size:15px">${r.cur}</span></div><div class="${cls(r.d1)}">${pc(r.d1)} son gün</div></div>
+    <h2>Getiriler</h2><div class="card">${kv([['1 ay', pc(r.r1m, 1), cls(r.r1m)], ['3 ay', pc(r.r3m, 1), cls(r.r3m)], ['Yılbaşından', pc(r.ytd, 1), cls(r.ytd)], ['1 yıl', pc(r.r1y, 1), cls(r.r1y)]].concat(isE ? [] : [['3 yıl', pc(r.r3y, 0), cls(r.r3y)], ['5 yıl', pc(r.r5y, 0), cls(r.r5y)]]))}</div>
+    <h2>Bilgi</h2><div class="card">${kv([[isE ? 'Yönetilen varlık' : 'Fon büyüklüğü', big(r.size, r.cur)], ['Kategori', esc(r.category || '—')]].concat(isE ? [['Gider oranı', isN(r.e.er) ? nf(r.e.er, 2) + '%' : '—'], ['İhraççı', esc(r.e.iss || '—')]] : [['Yatırımcı', nf(r.investors, 0)], ['Risk', isN(r.risk) ? r.risk + '/7' : '—']]))}</div>`;
+  if (!isE && r.alloc) h += '<h2>Varlık dağılımı</h2><div class="card"><table>' + String(r.alloc).split(';').map((z) => z.split(':')).sort((a, b) => b[1] - a[1]).map(([a, w]) => `<tr><td>${esc(ALLOC[a] || a)}</td><td style="width:45%"><div class="bar"><i style="width:${Math.min(100, +w)}%"></i></div></td><td class="r">%${nf(+w, 1)}</td></tr>`).join('') + `</table><p class="note">TEFAS · ${esc(r.alloc_date || '')}</p></div>`;
+  if (isE && r.e.m === 'etf') { try { const E = await get('dcf/etfv.json', 'json'); const v = (E.rows || {})[r.code]; if (v && v.top) h += '<h2>En büyük 10 varlık</h2><div class="card"><table>' + v.top.map(([s, n, w]) => `<tr><td><b>${esc(s)}</b> <span class="mu">${esc(n)}</span></td><td class="r">%${nf(w * 100, 2)}</td></tr>`).join('') + '</table><p class="note">Yahoo Finance</p></div>'; } catch (e) { /* */ } }
+  const sh = $('#sheet'); sh.innerHTML = h; sh.scrollTop = 0; sh.classList.add('open'); history.pushState({ sheet: 1 }, ''); $('#bk').onclick = () => history.back();
+}
+
+// ------------------------------------------------------------------ economy
+async function vEco(M) {
+  M.innerHTML = '<p class="empty">Ekonomi verileri yükleniyor…</p>';
+  const [cpi, rt, cds, cal1, cal2] = await Promise.all(['eco_cpi.txt', 'rates.txt', 'cds.txt', 'cal_this.txt', 'cal_next.txt'].map((f) => get(f).catch(() => '')));
+  let h = '';
+  const ci = md(cpi).filter((r) => isN(r.TP_TUKFIY2025_GENEL)), yoy = ci.map((r, i) => i >= 12 ? [r.Tarih, (r.TP_TUKFIY2025_GENEL / ci[i - 12].TP_TUKFIY2025_GENEL - 1) * 100] : null).filter(Boolean);
+  const mom = ci.length > 1 ? (ci[ci.length - 1].TP_TUKFIY2025_GENEL / ci[ci.length - 2].TP_TUKFIY2025_GENEL - 1) * 100 : null;
+  const R = md(rt).filter((r) => isN(r.TP_BISTTLREF_ORAN)), tl = R.length ? R[R.length - 1] : null;
+  const tr = tsv(cds).find((r) => r.country === 'Turkey');
+  const w = await watch().catch(() => ({ rows: [] })); const usd = w.rows.find((r) => r.sym === 'USDTRY=X'), xu = w.rows.find((r) => r.sym === 'XU100.IS');
+  h += `<h2>Türkiye özet</h2><div class="card"><div class="kv">
+    <div><span>Yıllık enflasyon</span><b>${yoy.length ? nf(yoy[yoy.length - 1][1], 1) + '%' : '—'}</b></div><div><span>Aylık enflasyon</span><b>${isN(mom) ? nf(mom, 2) + '%' : '—'}</b></div>
+    <div><span>TLREF</span><b>${tl ? nf(tl.TP_BISTTLREF_ORAN, 2) + '%' : '—'}</b></div><div><span>5 yıl CDS</span><b>${tr ? nf(tr.cds5y, 0) + ' bp' : '—'}</b></div>
+    <div><span>USD/TRY</span><b>${usd ? nf(usd.last, 4) : '—'}</b></div><div><span>BIST 100</span><b>${xu ? nf(xu.last, 0) : '—'}</b></div></div>
+    <p class="note">TÜFE: TÜİK/TCMB EVDS (son veri ${yoy.length ? esc(yoy[yoy.length - 1][0]) : '—'}) · TLREF: Borsa İstanbul · CDS: Investing.com ${tr ? '(' + esc(tr.date) + ')' : ''}</p></div>`;
+  if (yoy.length) h += `<h2>Yıllık TÜFE</h2><div class="card chart">${lineChart(yoy.slice(-36), { col: '#ffa028', h: 160 })}</div>`;
+  if (R.length) h += `<h2>TLREF (gecelik)</h2><div class="card chart">${lineChart(R.slice(-250).map((r) => [String(r.Tarih).split('-').reverse().join('-'), r.TP_BISTTLREF_ORAN]), { col: '#3cc8f0', h: 150 })}</div>`;
+  const cal = tsv(cal1).concat(tsv(cal2));
+  if (cal.length) h += '<h2>Ekonomik takvim (Türkiye)</h2><div class="card"><table>' + cal.map((e) => `<tr><td class="mu" style="white-space:nowrap">${esc(String(e.time || e.date).slice(5, 16))}</td><td>${esc(e.event)}</td><td class="r">${esc(e.actual ?? '')}${e.forecast !== null && e.forecast !== undefined && e.forecast !== '' ? '<br><span class="mu">bkl. ' + esc(e.forecast) + '</span>' : ''}</td></tr>`).join('') + '</table></div>';
+  const C2 = tsv(cds).filter((r) => isN(r.cds5y)).sort((a, b) => b.cds5y - a.cds5y);
+  if (C2.length) h += '<h2>Ülke CDS (5 yıl)</h2><div class="card"><table>' + C2.map((r) => `<tr${r.country === 'Turkey' ? ' style="color:var(--am)"' : ''}><td>${esc(r.country)}</td><td class="mu">${esc(r.sp || '')}</td><td class="r">${nf(r.cds5y, 0)} bp</td><td class="r mu">${esc(r.date || '')}</td></tr>`).join('') + '</table></div>';
+  M.innerHTML = h;
+}
+// ------------------------------------------------------------------ news
+async function vNws(M) {
+  const N = tsv(await get('news.txt')).slice(0, 120);
+  M.innerHTML = '<h2>Haberler</h2><div class="card news">' + N.map((n) => `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}<span>${esc(n.source)} · ${esc(n.date)}${n.tag ? ' · ' + esc(n.tag) : ''}</span></a>`).join('') + '</div><p class="note">Google News · başlıklar ve bağlantılar</p>';
+}
+
+// ------------------------------------------------------------------ shell
+const VIEWS = { mkt: vMkt, stk: vStk, fnd: vFnd, eco: vEco, nws: vNws };
+let busy = 0;
+async function render() {
+  const M = $('#main'), my = ++busy; $('#nav').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.t === S.tab));
+  try { await VIEWS[S.tab](M); } catch (e) { if (my === busy) M.innerHTML = '<p class="empty">Veri alınamadı. İnternet bağlantısını kontrol edip yenileyin.<br><span class="note">' + esc(e.message) + '</span></p>'; }
+}
+$('#nav').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; S.tab = b.dataset.t; S.shown = 60; LS.set('tab', S.tab); window.scrollTo(0, 0); render(); };
+const refresh = () => { fresh(); UNI = null; FAUS = null; render(); };
+$('#rf').onclick = refresh;
+window.addEventListener('popstate', () => { $('#sheet').classList.remove('open'); });
+// pull to refresh
+let y0 = null; const ptr = $('#ptr');
+window.addEventListener('touchstart', (e) => { y0 = window.scrollY <= 0 && !$('#sheet').classList.contains('open') ? e.touches[0].clientY : null; }, { passive: true });
+window.addEventListener('touchmove', (e) => { if (y0 == null) return; const d = e.touches[0].clientY - y0; ptr.style.height = Math.min(40, Math.max(0, d / 3)) + 'px'; }, { passive: true });
+window.addEventListener('touchend', () => { if (y0 != null && parseFloat(ptr.style.height) >= 38) refresh(); ptr.style.height = '0'; y0 = null; });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.tab === 'mkt') refresh(); });
+setInterval(() => { if (document.visibilityState === 'visible' && S.tab === 'mkt' && !$('#sheet').classList.contains('open')) { delete C[RAW + 'live/data/live.json']; render(); } }, 120e3);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+render();
+</script>
+</body>
+</html>
