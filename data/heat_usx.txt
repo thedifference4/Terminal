@@ -1,12 +1,11 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: Nasdaq-100 dışı ABD · hacimle öne çıkanlar
-updated: 2026-12-16 14:16 Istanbul
+updated: 2026-12-16 14:24 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
 PRM	Perimeter Group Inc.	31.5	11.5044	10.1784	6.3112	58.0744	0.1284	0.1742	-0.0458	29.405	28.73	29.9962	32.9947	30.1558	163.9895	15.8462	34.1424	20.629	1.44	-1	0.9282	-29.8003	9.4077	-17.4745	5.5598	1	26.93	80.351		1	1	1	-1	0	0	1	0	0	0	-1	1	0	1	0.4286	0.1429	0.2857	yatay	334791450	9.4077
-PFG	Principal Financial Group, Inc.	94.12	4.9978	-12.1933	-16.0364	31.3399	-3.3369	-1.5818	-1.7551	106.2857	108.5442	104.3875	8.8608	21.9014	-242.3188	26.0227	11.1816	41.8256	-15.0193	-1	-0.0442	-77.166	4.0566	-21.725	4.2246	-1	110.079	37.1532		-1	-1	-1	-1	0	-1	-1	0	0	1	-1	1	0	-1	-0.8571	0	-0.4286	yatay	535608700	4.0566
 BMY	Bristol-Myers Squibb Co.	54.87	-8.3973	-15.1801	-11.9544	30.761	-0.5085	0.0757	-0.5842	61.266	61.1494	59.682	22.2959	36.4936	-278.5611	15.0839	17.953	44.232	-7.28	-1	-0.2143	-87.8913	3.9622	-19.2333	3.7748	-1	65.423	43.9375		-1	-1	-1	-1	0	0	-1	0	0	0	-1	-1	0	-1	-0.7143	-0.4286	-0.5714	yatay	2604728232	3.9622
 RYTM	Rhythm Pharmaceuticals, Inc.	127.75	1.6551	7.2268	16.2844	68.9259	5.2394	5.1598	0.0796	119.0855	105.007	99.0197	96.0747	94.6468	203.7879	29.2531	29.9167	13.0494	9.95	1	0.9797	-8.1539	3.2172	-0.969	3.6748	1	117.2913	79.6657		1	1	1	1	1	1	1	0	0	0	1	1	0	1	1	0.4286	0.7143	yükseliş	465061100	3.2172
 CMG	Chipotle Mexican Grill, Inc.	37.69	-5.7985	-2.0021	7.1652	53.1487	1.3534	1.426	-0.0726	37.696	34.0794	33.782	62.3289	75.9529	11.9866	37.837	31.7574	25.6306	0.47	1	0.4989	-69.1512	2.8141	-9.0053	3.7374	1	41.03	49.9405	golden	-1	1	1	1	0	1	-1	0	0	0	-1	-1	0	-1	0.2857	-0.4286	-0.0714	yükseliş	1483048680	2.8141
