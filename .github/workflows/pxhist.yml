@@ -28,9 +28,12 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 scripts/usall.py --uni
-          rm -rf /tmp/ua && mkdir -p /tmp/ua/data && cp data/usall.json /tmp/ua/data/ && cd /tmp/ua
+          python3 scripts/bistall.py || echo "bistall failed"
+          rm -rf /tmp/ua && mkdir -p /tmp/ua/data && cp data/usall.json /tmp/ua/data/
+          if [ -s data/bistall.json ]; then cp data/bistall.json /tmp/ua/data/; elif git fetch -q --depth 1 origin usall; then git show FETCH_HEAD:data/bistall.json > /tmp/ua/data/bistall.json 2>/dev/null || rm -f /tmp/ua/data/bistall.json; fi
+          cd /tmp/ua
           git init -q && git config user.name "usall-bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/usall.json && git commit -q -m "US all $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          git add data && git commit -q -m "US all $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
           git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:usall && echo "usall branch updated"
       - name: ETF universe (US-listed + BIST)
         continue-on-error: true

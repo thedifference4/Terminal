@@ -136,10 +136,15 @@ let UNI = null;
 async function universe() {
   if (UNI) return UNI;
   const [hb, hx, fb, hn, hu, fn] = await Promise.all(['heat_bist.txt', 'heat_bistx.txt', 'fa_bist.txt', 'heat_ndx.txt', 'heat_usx.txt', 'fa_ndx.txt'].map((f) => get(f).then(tsv).catch(() => [])));
-  let ua = []; try { ua = (await get(RAW + 'usall/data/usall.json', 'json')).rows || []; } catch (e) { /* */ }
+  let ua = [], ba = []; try { ua = (await get(RAW + 'usall/data/usall.json', 'json')).rows || []; } catch (e) { /* */ }
+  try { ba = (await get(RAW + 'usall/data/bistall.json', 'json')).rows || []; } catch (e) { /* */ }
   const map = new Map(), fa = new Map(fb.map((r) => ['bist:' + r.symbol, r])), fau = new Map(fn.map((r) => ['us:' + r.symbol, r]));
   const add = (k, o) => { map.set(k, Object.assign(map.get(k) || {}, o)); };
   hb.concat(hx).forEach((r) => add('bist:' + r.symbol, { k: 'bist:' + r.symbol, s: String(r.symbol), m: 'bist', n: r.name, px: r.price, d1: r.chg1d, w1: r.chg1w, m1: r.chg1m, rsi: r.rsi, tr: r.rating, h: r, idx: hb.includes(r) ? 'BIST 100' : 'BIST Tüm' }));
+  // every BIST stock (TradingView, all markets): price and returns where the heat files have none
+  ba.forEach((r) => { const k = 'bist:' + r.s, o = map.get(k);
+    if (o && isN(o.px)) Object.assign(o, { ytd: r.ytd, y1: r.y1, mc: o.mc || r.mc, b: r });
+    else add(k, { k, s: r.s, m: 'bist', n: (o && o.n) || r.n, px: r.px, d1: r.d1, w1: r.w1, m1: r.m1, ytd: r.ytd, y1: r.y1, rsi: r.rsi, tr: r.tr, mc: r.mc, sec: r.sec, b: r, idx: 'BIST' }); });
   fb.forEach((r) => { const k = 'bist:' + r.symbol; if (!map.has(k)) add(k, { k, s: String(r.symbol), m: 'bist', n: r.name }); Object.assign(map.get(k), { f: r, mc: r.mcap, sec: r.sector, fs: r.fscore }); });
   ua.forEach((r) => add('us:' + r.s, { k: 'us:' + r.s, s: r.s, m: 'us', n: r.n, px: r.px, d1: r.d1, w1: r.w1, m1: r.m1, ytd: r.ytd, y1: r.y1, rsi: r.rsi, tr: r.tr, mc: r.mc, sec: r.sec, cap: r.cap, u: r }));
   hn.concat(hu).forEach((r) => { const k = 'us:' + r.symbol; add(k, { k, s: String(r.symbol), m: 'us', h: r }); const o = map.get(k); if (!isN(o.px)) Object.assign(o, { n: r.name, px: r.price, d1: r.chg1d, w1: r.chg1w, m1: r.chg1m, rsi: r.rsi, tr: r.rating }); });
@@ -159,7 +164,7 @@ async function vStk(M) {
   const key = { mc: (x) => x.mc || 0, d1: (x) => x.d1, dn: (x) => -x.d1, sc: (x) => comb(x), fs: (x) => x.fs }[S.ssort];
   pool.sort((a, b) => { const x = key(a), y = key(b); if (!isN(x)) return 1; if (!isN(y)) return -1; return y - x; });
   const up = pool.filter((x) => x.d1 > 0).length, dn = pool.filter((x) => x.d1 < 0).length;
-  M.innerHTML = `<div class="seg">${[['bist', 'Borsa İstanbul'], ['us', 'ABD · tümü']].map(([k, l]) => `<button data-m="${k}" class="${S.stm === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+  M.innerHTML = `<div class="seg">${[['bist', 'Borsa İstanbul · tümü'], ['us', 'ABD · tümü']].map(([k, l]) => `<button data-m="${k}" class="${S.stm === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <input class="q" id="sq" placeholder="Hisse ara: THYAO, Apple…" value="${esc(S.sq)}" autocomplete="off" autocapitalize="characters">
     <div class="seg">${[['mc', 'Büyüklük'], ['d1', 'Yükselenler'], ['dn', 'Düşenler'], ['sc', 'Birleşik skor'], ['fs', 'Temel skor']].map(([k, l]) => `<button data-s="${k}" class="${S.ssort === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     <p class="note">${nf(pool.length, 0)} hisse · bugün <span class="up">${up} yükselen</span> · <span class="dn">${dn} düşen</span></p>
@@ -196,7 +201,7 @@ async function openStock(k) {
     <h2>Kârlılık ve büyüme</h2><div class="card">${kv([['Özkaynak kârlılığı', P(f.roe)], ['ROIC', P(f.roic)], ['Net marj', P(f.net_margin)], ['Faaliyet marjı', P(f.op_margin)], ['Gelir büyümesi', pc(f.rev_g, 1), cls(f.rev_g)], ['HBK büyümesi', pc(f.eps_g, 1), cls(f.eps_g)]].concat(isN(f.q_net_yoy) ? [['Son çeyrek net kâr (yıllık)', pc(f.q_net_yoy, 1), cls(f.q_net_yoy)], ['Son çeyrek satış (yıllık)', pc(f.q_sales_yoy, 1), cls(f.q_sales_yoy)]] : []))}</div>
     <h2>Finansal sağlık ve nakit</h2><div class="card">${kv([['Borç / özkaynak', nf(f.de, 2)], ['Cari oran', nf(f.cr, 2)], ['Piotroski F', isN(f.piotroski) ? nf(f.piotroski, 0) + '/9' : '—'], ['Altman Z', nf(f.altman, 2)], ['Serbest nakit verimi', P(f.fcf_yield)], ['Net borç / FAVÖK', nf(f.nd_ebitda, 1)]])}</div>`;
   else hh += '<div class="card"><p class="note">Bu hisse için temel veri yok.</p></div>';
-  hh += `<h2>Teknik</h2><div class="card">${kv([['RSI (14)', nf(x.rsi ?? h.rsi, 1)], ['Teknik derece', isN(t) ? (t > 0.5 ? 'Güçlü al' : t > 0.1 ? 'Al' : t < -0.5 ? 'Güçlü sat' : t < -0.1 ? 'Sat' : 'Nötr') : '—', cls(t)], ['MA50’ye göre', isN(h.ma50) ? pc((x.px / h.ma50 - 1) * 100, 1) : '—', isN(h.ma50) ? cls(x.px - h.ma50) : ''], ['MA200’e göre', isN(h.ma200) ? pc((x.px / h.ma200 - 1) * 100, 1) : '—', isN(h.ma200) ? cls(x.px - h.ma200) : ''], ['52 hafta zirvesine', isN(h.hi52) ? pc((x.px / h.hi52 - 1) * 100, 1) : x.u && isN(x.u.hi) ? pc((x.px / x.u.hi - 1) * 100, 1) : '—'], ['Sektör', esc(x.sec || (f && f.sector) || '—')]])}</div>`;
+  hh += `<h2>Teknik</h2><div class="card">${kv([['RSI (14)', nf(x.rsi ?? h.rsi, 1)], ['Teknik derece', isN(t) ? (t > 0.5 ? 'Güçlü al' : t > 0.1 ? 'Al' : t < -0.5 ? 'Güçlü sat' : t < -0.1 ? 'Sat' : 'Nötr') : '—', cls(t)], ['MA50’ye göre', isN(h.ma50) ? pc((x.px / h.ma50 - 1) * 100, 1) : '—', isN(h.ma50) ? cls(x.px - h.ma50) : ''], ['MA200’e göre', isN(h.ma200) ? pc((x.px / h.ma200 - 1) * 100, 1) : '—', isN(h.ma200) ? cls(x.px - h.ma200) : ''], ['52 hafta zirvesine', isN(h.hi52) ? pc((x.px / h.hi52 - 1) * 100, 1) : (x.u || x.b) && isN((x.u || x.b).hi) ? pc((x.px / (x.u || x.b).hi - 1) * 100, 1) : '—'], ['Sektör', esc(x.sec || (f && f.sector) || '—')]])}</div>`;
   hh += '<div id="own"></div>';
   hh += `<p class="note"><a class="ext" href="${DESK}#analiz/VCR&vcr=${encodeURIComponent(x.s)}">Masaüstü terminalde değerleme (DCF / VCR) ↗</a> · <a class="ext" href="https://www.tradingview.com/symbols/${x.m === 'bist' ? 'BIST-' + x.s : x.s}/" target="_blank" rel="noopener">TradingView ↗</a></p>`;
   const sh = $('#sheet'); sh.innerHTML = hh; sh.scrollTop = 0; sh.classList.add('open'); history.pushState({ sheet: 1 }, '');

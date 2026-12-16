@@ -85,11 +85,19 @@ jobs:
           python3 scripts/livequotes.py && push_live || echo "live prices failed"
           # all US stocks: every run during the US session (16:25-23:35 Istanbul, weekdays), to the `usall` branch
           ut=$(TZ=Europe/Istanbul date +%H%M | sed 's/^0*//'); ud=$(TZ=Europe/Istanbul date +%u)
-          if [ "$ud" -le 5 ] && [ "${ut:-0}" -ge 1625 ] && [ "${ut:-0}" -le 2335 ]; then
-            ( python3 scripts/usall.py && rm -rf /tmp/ua && mkdir -p /tmp/ua/data && cp data/usall.json /tmp/ua/data/ && cd /tmp/ua \
+          # all BIST stocks (mobile app): during the BIST session (09:55-18:35), same branch
+          us=0; bs=0
+          if [ "$ud" -le 5 ] && [ "${ut:-0}" -ge 1625 ] && [ "${ut:-0}" -le 2335 ]; then us=1; fi
+          if [ "$ud" -le 5 ] && [ "${ut:-0}" -ge 955 ] && [ "${ut:-0}" -le 1835 ]; then bs=1; fi
+          if [ "$us" = 1 ] || [ "$bs" = 1 ]; then
+            ( rm -rf /tmp/ua && mkdir -p /tmp/ua/data \
+              && { git fetch -q --depth 1 origin usall 2>/dev/null && { git show FETCH_HEAD:data/usall.json > /tmp/ua/data/usall.json 2>/dev/null; git show FETCH_HEAD:data/bistall.json > /tmp/ua/data/bistall.json 2>/dev/null; }; true; } \
+              && if [ "$us" = 1 ]; then python3 scripts/usall.py && cp data/usall.json /tmp/ua/data/; fi \
+              && if [ "$bs" = 1 ]; then python3 scripts/bistall.py && cp data/bistall.json /tmp/ua/data/; fi \
+              && cd /tmp/ua && find data -size 0 -delete \
               && git init -q && git config user.name "usall-bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" \
-              && git add data/usall.json && git commit -q -m "US all $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')" \
-              && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:usall && echo "usall branch updated" ) || echo "usall failed"
+              && git add data && git commit -q -m "US/BIST all $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')" \
+              && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:usall && echo "usall branch updated" ) || echo "usall/bistall failed"
           fi
       - name: Compute heatmap
         if: steps.pick.outputs.m != '' && steps.pick.outputs.m != ' '
@@ -143,10 +151,18 @@ jobs:
             python3 scripts/livequotes.py && push_live || echo "live prices failed"
           # all US stocks: every run during the US session (16:25-23:35 Istanbul, weekdays), to the `usall` branch
           ut=$(TZ=Europe/Istanbul date +%H%M | sed 's/^0*//'); ud=$(TZ=Europe/Istanbul date +%u)
-          if [ "$ud" -le 5 ] && [ "${ut:-0}" -ge 1625 ] && [ "${ut:-0}" -le 2335 ]; then
-            ( python3 scripts/usall.py && rm -rf /tmp/ua && mkdir -p /tmp/ua/data && cp data/usall.json /tmp/ua/data/ && cd /tmp/ua \
+          # all BIST stocks (mobile app): during the BIST session (09:55-18:35), same branch
+          us=0; bs=0
+          if [ "$ud" -le 5 ] && [ "${ut:-0}" -ge 1625 ] && [ "${ut:-0}" -le 2335 ]; then us=1; fi
+          if [ "$ud" -le 5 ] && [ "${ut:-0}" -ge 955 ] && [ "${ut:-0}" -le 1835 ]; then bs=1; fi
+          if [ "$us" = 1 ] || [ "$bs" = 1 ]; then
+            ( rm -rf /tmp/ua && mkdir -p /tmp/ua/data \
+              && { git fetch -q --depth 1 origin usall 2>/dev/null && { git show FETCH_HEAD:data/usall.json > /tmp/ua/data/usall.json 2>/dev/null; git show FETCH_HEAD:data/bistall.json > /tmp/ua/data/bistall.json 2>/dev/null; }; true; } \
+              && if [ "$us" = 1 ]; then python3 scripts/usall.py && cp data/usall.json /tmp/ua/data/; fi \
+              && if [ "$bs" = 1 ]; then python3 scripts/bistall.py && cp data/bistall.json /tmp/ua/data/; fi \
+              && cd /tmp/ua && find data -size 0 -delete \
               && git init -q && git config user.name "usall-bot" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" \
-              && git add data/usall.json && git commit -q -m "US all $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')" \
-              && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:usall && echo "usall branch updated" ) || echo "usall failed"
+              && git add data && git commit -q -m "US/BIST all $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')" \
+              && git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:usall && echo "usall branch updated" ) || echo "usall/bistall failed"
           fi
           done

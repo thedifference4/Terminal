@@ -1,5 +1,5 @@
 // Ağababa mobile: the app shell is cached (works offline with the last data); data is network-first, cache as fallback.
-const SHELL = 'agb-shell-v1', DATA = 'agb-data-v1';
+const SHELL = 'agb-shell-v2', DATA = 'agb-data-v1';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(SHELL).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== SHELL && k !== DATA).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
