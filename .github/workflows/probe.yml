@@ -1,9 +1,0 @@
-name: probe
-on: workflow_dispatch
-jobs:
-  p:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          echo "app bistall refs: $(curl -s https://thedifference4.github.io/Terminal/app/ | grep -c bistall)"
-          echo "raw rows: $(curl -s https://raw.githubusercontent.com/thedifference4/Terminal/usall/data/bistall.json | grep -o '"s":"SEGYO"' | head -1)"
