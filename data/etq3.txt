@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLRE, SMH, IBIT, GLD, SLV, USO, VUG, VTV, SCHD, MTUM
-timestamp: 2026-12-16T17:03:15.093952
+timestamp: 2026-12-16T17:15:32.645460
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLRE	State Street Real Estate Select	us	USD	43.5406	3854107	29.07		3.3	46.455	39.725	7568077
-SMH	VanEck Semiconductor ETF	us	USD	424.055	4694852	22.9		0.25	671.83	338.06	10091129
-IBIT	iShares Bitcoin Trust ETF	us	USD	24.3099	36769036			0	55.6	24.03	56573266
-GLD	SPDR Gold Shares	us	USD	331.99	3608178		1.95	0	509.7	313.96	9318009
-SLV	iShares Silver Trust	us	USD	37.6386	8187184			0	109.83	34.48	20115930
-USO	United States Oil Fund	us	USD	131.125	641272			0	171.82	66.83	4596864
-VUG	Vanguard Morningstar Growth ETF	us	USD	76.8499	4376380	25.88		0.42	93	69.6333	7595722
-VTV	Vanguard Morningstar Value ETF	us	USD	213.3493	1728386	18.19	2.82	1.87	231.99	190.47	3022201
-SCHD	Schwab US Dividend Equity ETF	us	USD	33.1074	17814357	17.81		2.98	36.38	27.28	25299988
-MTUM	iShares MSCI USA Momentum Facto	us	USD	63.725	996382	23.62		0.71	86.3975	57.355	5107837
+XLRE	State Street Real Estate Select	us	USD	43.625	3959165	30.47		3.3	46.455	39.725	7568077
+SMH	VanEck Semiconductor ETF	us	USD	424.31	4809118	27.59		0.25	671.83	338.06	10091129
+IBIT	iShares Bitcoin Trust ETF	us	USD	24.2401	37949849			0	55.6	24.03	56573266
+GLD	SPDR Gold Shares	us	USD	332.065	3701895		1.95	0	509.7	313.96	9318009
+SLV	iShares Silver Trust	us	USD	37.635	8524054		1.76	0	109.83	34.48	20115930
+USO	United States Oil Fund	us	USD	131.1372	692528	39.68	1.9	0	171.82	66.83	4596864
+VUG	Vanguard Morningstar Growth ETF	us	USD	76.86	4590100	25.88	0.36	0.42	93	69.6333	7595722
+VTV	Vanguard Morningstar Value ETF	us	USD	213.585	1810572	18.21	2.82	1.87	231.99	190.47	3022201
+SCHD	Schwab US Dividend Equity ETF	us	USD	33.1574	18266498	17.88		2.98	36.38	27.28	25299988
+MTUM	iShares MSCI USA Momentum Facto	us	USD	63.75	1081110	23.56		0.71	86.3975	57.355	5107837
 ```
