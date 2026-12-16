@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-16 22:05 Istanbul
+updated: 2026-12-16 22:51 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-16	TAE	Finansal	Finansal Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1712832
+2026-12-16	GUBRF	Geri alım	Payların Geri Alınmasına İlişkin Bildirim (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712831
+2026-12-16	OZGYO	Geri alım	16.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712830
 2026-12-16	EGPRO	Geri alım	16.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712829
 2026-12-16	EKIM	Geri alım	16 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712828
 2026-12-16	AAGYO	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1712827
@@ -25,8 +28,6 @@ date	code	type	summary	source	url
 2026-12-16	CELHA	Yönetim	Yönetim Kurulu Başkan Vekili Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712789
 2026-12-16	SANKO	Geri alım	16.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712787
 2026-12-16	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712776
-2026-12-16	TURSG	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712774
-2026-12-16	ULUFA	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712773
 2026-12-16	PGSUS	Finansal	Kredi Derecelendirmesi Gözden Geçirme - JCR	KAP	https://www.kap.org.tr/tr/Bildirim/1712772
 2026-12-16	VKGYO	Satış	Cubes Ankara Projesi Otel Nitelikli Bağımsız Bölümün Satış Sözleşmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1712735
 2026-12-16	KLRHO	Finansal	Kredi Derecelendirme Notu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1712688
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-14	OZYSR	Satış	Bağlı Ortaklığımız Çokyaşar Halat Tarafından Birleşik Krallık'ta Acentelik ve Konsinye Satış Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1711137
 2026-12-14	KPEKS	Özel durum	Entegre Yönetim Sistemi Sertifikalarımızın Yenilenmesi ve Belgelendirme Kapsamının Genişletilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711133
 2026-12-14	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1711116
-2026-12-14	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1711113
 ```

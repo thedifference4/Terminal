@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLRE, SMH, IBIT, GLD, SLV, USO, VUG, VTV, SCHD, MTUM
-timestamp: 2026-12-16T19:25:57.982865
+timestamp: 2026-12-16T19:52:47.560041
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLRE	State Street Real Estate Select	us	USD	43.7751	4787425	29.23		3.3	46.455	39.725	7568077
-SMH	VanEck Semiconductor ETF	us	USD	431.38	6869626	23.29		0.25	671.83	338.06	10091129
-IBIT	iShares Bitcoin Trust ETF	us	USD	24.645	53762744			0	55.6	24.02	56573266
-GLD	SPDR Gold Shares	us	USD	333.45	5889860		1.96	0	509.7	313.96	9318009
-SLV	iShares Silver Trust	us	USD	38.0605	12567302			0	109.83	34.48	20115930
-USO	United States Oil Fund	us	USD	131.8001	1192523			0	171.82	66.83	4596864
-VUG	Vanguard Morningstar Growth ETF	us	USD	77.6	8141752	25.2		0.42	93	69.6333	7595722
-VTV	Vanguard Morningstar Value ETF	us	USD	214.38	2724772	18.03	2.83	1.87	231.99	190.47	3022201
-SCHD	Schwab US Dividend Equity ETF	us	USD	33.2003	26356823	17.86		2.98	36.38	27.28	25299988
-MTUM	iShares MSCI USA Momentum Facto	us	USD	64.355	2488042	23.86		0.71	86.3975	57.355	5107837
+symbol	name	market	currency	current_price	volume	week_52_high	week_52_low
+XLRE	XLRE	us	USD	43.725	5054553	46.455	39.725
+SMH	SMH	us	USD	431.14	7315491	671.83	338.06
+IBIT	IBIT	us	USD	24.755	57340044	55.6	25.224
+GLD	GLD	us	USD	333.51	6103186	509.7	313.96
+SLV	SLV	us	USD	38.015	12984505	109.83	34.48
+USO	USO	us	USD	132.065	1452405	171.82	66.83
+VUG	VUG	us	USD	77.555	8762124	93	69.6333
+VTV	VTV	us	USD	213.92	2959900	231.99	190.47
+SCHD	SCHD	us	USD	33.145	28181878	36.38	27.28
+MTUM	MTUM	us	USD	64.25	2661844	86.3975	57.355
 ```
