@@ -1,0 +1,41 @@
+# EVDS tables on request: refresh (or fill, if new and empty) the named data/*.txt tables only, rebuild, commit.
+# Manual: Actions › EVDS tables › Run workflow (files: names without .txt, space-separated).
+name: EVDS tables
+
+on:
+  workflow_dispatch:
+    inputs:
+      files:
+        description: 'data tables, e.g. cpi_oktg'
+        default: 'cpi_oktg'
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - name: EVDS
+        env:
+          EVDS_API_KEY: ${{ secrets.EVDS_API_KEY }}
+        run: python3 scripts/evds.py ${{ github.event.inputs.files }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            python3 build.py >/dev/null
+            git add data index.html
+            git diff --cached --quiet && exit 0
+            git commit -m "EVDS tables: ${{ github.event.inputs.files }}" && git pull --rebase -X theirs origin main && python3 build.py >/dev/null && git add index.html && (git diff --cached --quiet || git commit -m "Rebuild index.html") && git push && break
+            sleep 5
+          done
