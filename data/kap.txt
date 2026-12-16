@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-16 17:56 Istanbul
+updated: 2026-12-16 18:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-16	YYAPI	Yatırım	Finansal Duran Varlık Edinimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712645
+2026-12-16	NURVK	Finansman	Gerçekleşmeyen İtfa/Getiri Ödemesi (HST Tarım A.Ş.)	KAP	https://www.kap.org.tr/tr/Bildirim/1712643
+2026-12-16	TEZOL	Yatırım	Güneş Enerjisi Santrali (GES) Yatırımı	KAP	https://www.kap.org.tr/tr/Bildirim/1712642
+2026-12-16	ALBTN	Geri alım	16.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712641
+2026-12-16	OYLUM	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1712640
 2026-12-16	ISATR	Finansman	TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Finansman Bonosu kupon oranı açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1712603
 2026-12-16	BJKAS	Temettü	01.06.2025 - 31.05.2026 Dönemi Kar Dağıtımı Yapılmaması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712602
 2026-12-16	KATVK	Finansman	TRDKTLMA2627 Yurtiçi Kira Sertifikası İhracının 4. Kupon Oranının Belirlenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712590
@@ -33,7 +38,6 @@ date	code	type	summary	source	url
 2026-12-16	ENERY	Özel durum	Bağlı Ortaklık Lisans Genişlemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712436
 2026-12-16	KARTN	Finansman	TRSKRTNA3019 Isın Kodlu Tahvilin Kupon Faiz Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1712431
 2026-12-16	EKOFA	Finansman	TRFEKOF32711 ISIN KODLU BONO 1.KUPON FAİZ ÖDEMESİ	KAP	https://www.kap.org.tr/tr/Bildirim/1712424
-2026-12-16	ZKBVR	Finansman	TRDZKBVA2661 ISIN kodlu Yurtiçi Kira Sertifikalarının İtfa ve Getiri Ödeme İşlemlerinin Tamamlanması Hk (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712346
 2026-12-16	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1712344
 2026-12-16	EUPWR	Yeni iş	İhale Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712333
 2026-12-16	MOGAN	Özel durum	GÜRİŞ İnşaat ve Mühendislik A.Ş. Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1712322
@@ -68,8 +72,6 @@ date	code	type	summary	source	url
 2026-12-15	VESTL	Özel durum	Gruppo Industriale Vesit S.p.A.?nın gönüllü tasfiye sürecinin başlatılması hakkında alınan karar	KAP	https://www.kap.org.tr/tr/Bildirim/1712021
 2026-12-15	IZINV	Yatırım	Şirketimizin Yatırım Holding Faaliyetleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712020
 2026-12-15	BJKAS	Yönetim	Şirketimizin 01.06.2025 - 31.05.2026 Özel Hesap Dönemi Olağan Genel Kurul Bilgilendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1712016
-2026-12-15	MERKO	Geri alım	Pay Geri Alım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712014
-2026-12-15	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712011
 2026-12-15	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1712009
 2026-12-15	CONSE	Sermaye	Bağlı Ortaklıklar Sermaye Artırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712006
 2026-12-15	SMART	Yönetim	Bağımsız Denetim Kuruluşunun Tescili (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712003
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-14	ARDYZ	Yeni iş	Güvenlik Bilişim Malzemelerinin Tedarikine ilişkin Sipariş alınması hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710780
 2026-12-14	ENDAE	Satış	Urla RES?te T6 ve T7 Türbinlerinin Devreye Alınmaları ve Kurulu Gücün 21,4 MWe / 23,4 MWm?ye Yükselmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1710759
 2026-12-13	ATSYH	Özel durum	Gönüllü Pay Alım Teklifi Süreci ve Yeniden Başvuru İradesi Hakkında Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710757
-2026-12-13	KAYSE	Özel durum	Baladna Grubu ile yürütülen iş birliği görüşmeleri hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1710756
-2026-12-13	ICUGS	Temettü	Kar payı Dağıtımı Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1710755
 ```
