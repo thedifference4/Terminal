@@ -55,10 +55,10 @@
   }
 
   const CSS = `.cp-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:6px}
-.cp-top select{font:inherit;font-size:12px;background:#000;color:var(--yl);border:1px solid var(--am);padding:4px 6px;max-width:520px}
+.cp-top>span{flex:1 1 320px}.cp-top label{margin-left:auto}.cp-top select{font:inherit;font-size:12px;background:#000;color:var(--yl);border:1px solid var(--am);padding:4px 6px;max-width:520px}
 .cp-g{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:6px;margin-bottom:6px}@media(max-width:1000px){.cp-g{grid-template-columns:1fr}}
 .cp-card{border:1px solid var(--ln);background:#0b0b0b;padding:8px 10px;font-size:11.5px;line-height:1.5}.cp-card h3{margin:0 0 4px;color:var(--am);font-size:13px}
-.cp-card .path{color:var(--mu);font-size:10.5px;margin-bottom:4px}.cp-k{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:6px}.cp-k div{border:1px solid #222;padding:4px 6px}
+.cp-card .path{color:var(--mu);font-size:10.5px;margin-bottom:4px}.cp-k{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin-top:6px}.cp-k>div{border:1px solid #222;padding:4px 6px}
 .cp-k .l{color:var(--mu);font-size:9.5px;letter-spacing:.04em}.cp-k .v{font-size:15px;color:var(--yl);font-weight:700}.cp-k .c{font-size:10px;color:var(--mu)}
 .cp-tb{border-collapse:collapse;width:100%;font-size:11.5px}.cp-tb th{color:var(--am);font-weight:600;padding:3px 5px;text-align:right;border-bottom:1px solid #444;position:sticky;top:0;background:#000}
 .cp-tb th:first-child,.cp-tb td:first-child{text-align:left}.cp-tb td{padding:3px 5px;text-align:right;border-bottom:1px solid #161616;font-variant-numeric:tabular-nums}
@@ -135,7 +135,7 @@
       <div class="cp-k">
         <div><div class="l">AYLIK · ${per}</div><div class="v">%${nf(L.mom)}</div><div class="c">genel TÜFE ${HL && S.k !== 'TUKFIY2025_GENEL' ? '%' + nf(HL.mom) + ' · fark ' + dl(L.mom, HL.mom) : ''}</div></div>
         <div><div class="l">YILLIK</div><div class="v">%${nf(L.yoy, 1)}</div><div class="c">${HL && S.k !== 'TUKFIY2025_GENEL' ? 'genel %' + nf(HL.yoy, 1) + ' · ' + dl(L.yoy, HL.yoy) : '12 aylık'}</div></div>
-        <div><div class="l">YILBAŞINDAN</div><div class="v">%${nf(L.m === 12 ? (a.find((x) => x.y === L.y && x.m === 12) || {}).yoy : L.ytd, 1)}</div><div class="c">Aralık ${L.y - 1}'den bu yana</div></div>
+        <div><div class="l">YILBAŞINDAN</div><div class="v">%${nf(L.m === 12 ? (a.find((x) => x.y === L.y && x.m === 12) || {}).yoy : L.ytd, 1)}</div><div class="c">${L.y - 1} sonundan bu yana</div></div>
         <div><div class="l">SON 3 AY, YILLIKLANDIRILMIŞ</div><div class="v">%${nf(ann3, 1)}</div><div class="c">mevsimsellikten arındırılmamış</div></div>
         <div><div class="l">${MON[L.m - 1].toUpperCase()} ORTALAMASI</div><div class="v">%${nf(avgM)}</div><div class="c">${sameM.length} yılın aynı ayı · bu yıl ${dl(L.mom, avgM)}</div></div>
         <div><div class="l">ENDEKS (2025=100)</div><div class="v">${nf(L.v)}</div><div class="c">en yüksek aylık %${nf(mx && mx.mom)} (${mx ? MON[mx.m - 1] + ' ' + mx.y : ''}) · en düşük %${nf(mn && mn.mom)} (${mn ? MON[mn.m - 1] + ' ' + mn.y : ''})</div></div>
