@@ -59,6 +59,7 @@ def update(p):
         need, deep = DEEP[os.path.basename(p)]
         ds = [dt.datetime.strptime(x, '%d-%m-%Y').date() for x in order if re.fullmatch(r'\d\d-\d\d-\d{4}', x)]
         if ds and min(ds) > today - dt.timedelta(days=need): lb = deep
+    if not order: lb = 8200  # a new, empty table: fill its whole history (monthly CPI tables go back to 2004)
     start = (today - dt.timedelta(days=lb)).strftime('%d-%m-%Y')
     items = fetch(codes, start, today.strftime('%d-%m-%Y'))
     changed = 0
