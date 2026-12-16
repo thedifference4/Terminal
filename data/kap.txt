@@ -1,10 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-16 15:51 Istanbul
+updated: 2026-12-16 16:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
-2026-12-16	ODAS	Yönetim	2025 Olağan Genel Kurul Toplantısı Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1712449
+2026-12-16	JANTS	Yatırım	Yatırımcı İlişkileri Bölüm Yöneticisi Atamasına İlişkin Güncelleme	KAP	https://www.kap.org.tr/tr/Bildirim/1712460
+2026-12-16	ODAS	Özel durum	Sürdürülebilirlik Güvence Denetimini Yapmak Üzere Bağımsız Denetim Kuruluşunun Genel Kurulda Onaylanması	KAP	https://www.kap.org.tr/tr/Bildirim/1712458
+2026-12-16	ODAS	Yönetim	Bağımsız Denetim Kuruluşu Seçiminin Genel Kurulda Onaylanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712457
+2026-12-16	EKTVK	Finansman	TRDEVKS92718 ISIN Kodlu Kira Sertifikasının 5. Dönemsel Getiri Ödemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712456
+2026-12-16	TMKS	Finansman	TMKŞ Tarfin Birinci Varlık Finansmanı Fonu (TRPTMKTK2615) Kısmi Ödeme Bildirimi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712455
+2026-12-16	ODAS	Temettü	Kar Payı Dağıtım İşlemlerine İlişkin Genel Kurul Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1712453
 2026-12-16	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1712447
 2026-12-16	MEDTR	Birleşme	Şirketimizin %100 bağlı ortaklığı olan Altera Medikal Sanayi ve Ticaret A.Ş. ile devralma suretiyle kolaylaştırılmış usulde birleşmesine ilişkin Yönetim Kurulu Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1712446
 2026-12-16	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1712445
@@ -25,7 +30,6 @@ date	code	type	summary	source	url
 2026-12-16	KUVVA	Sermaye	Bedelsiz sermaya arttırmı ile ilgili SPK onayı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712258
 2026-12-16	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1712257
 2026-12-16	DYBNK	Finansman	TRFDBNK62711 ISIN Kodlu Değişken Faizli Borçlanma Aracımızın Kupon Ödemesine İlişkin Açıklama (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712240
-2026-12-16	TMKS	Finansman	TMKŞ Tarfin Birinci Varlık Finansmanı Fonu (TRPTMKTK2615) Kısmi Ödeme Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1712221
 2026-12-16	ISMEN	Finansman	16.12.2026 Vadeli Borçlanma Aracının İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1712216
 2026-12-16	REEDR	Yönetim	Esas Sözleşme Tadil Maddesi SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1712208
 2026-12-16	AKM	Halka arz	İzahname Özet (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712202
@@ -38,7 +42,6 @@ date	code	type	summary	source	url
 2026-12-16	AKHAN	Geri alım	15.12.2026 Tarihinde Gerçekleştirilen Pay Geri Alım İşlemleri Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1712081
 2026-12-16	MNDRS	Geri alım	15 Aralık 2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712079
 2026-12-16	ARDYZ	Yeni iş	Veri merkezi yapay zekâ yazılım altyapısı bilişim ürünlerinin tedarik siparişi hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712075
-2026-12-16	QNBVK	Finansman	Yurtiçi Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1712073
 2026-12-16	ARDYZ	Geri alım	15.12.2026 Tarihli Hisse Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712068
 2026-12-16	MAGEN	Geri alım	Geri Alınan Payların Elden Çıkarılması	KAP	https://www.kap.org.tr/tr/Bildirim/1712067
 2026-12-16	BLUME	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1712066
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-13	PASEU	Özel durum	Türkiye?den Ermenistan?a İlk Demiryolu İhracat Taşımacılığı	KAP	https://www.kap.org.tr/tr/Bildirim/1710750
 2026-12-11	ALTNY	Sermaye	Sermaye Artırımından Elde Edilen Fonun Tamamının Kullanımına İlişkin Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1710719
 2026-12-11	KCAER	Yatırım	Kocaer 1 Jeotermal Enerji Santrali Projesi Hakkında Basında Çıkan Haberlere İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1710715
-2026-12-11	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 11.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1710710
-2026-12-11	TKNSA	Sermaye	Tahsisli Sermaye Artırımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1710701
-2026-12-11	INVEO	Sermaye	Bağlı Ortaklığımız Inveo Portföy Yönetimi AŞ Sermaye Artırımı Tescili Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1710696
 ```
