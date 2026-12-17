@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLRE, SMH, IBIT, GLD, SLV, USO, VUG, VTV, SCHD, MTUM
-timestamp: 2026-12-17T14:34:35.763183
+timestamp: 2026-12-17T14:48:13.015252
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLRE	State Street Real Estate Select	us	USD	43.82	846841	29.26		3.3	46.455	39.725	7586084
-SMH	VanEck Semiconductor ETF	us	USD	452.04	774372	24.41		0.25	671.83	345.83	10130538
-IBIT	iShares Bitcoin Trust ETF	us	USD	25.5202	10298703			0	55.6	24.02	57271761
-GLD	SPDR Gold Shares	us	USD	335.78	716744		1.97	0	509.7	313.96	9283084
-SLV	iShares Silver Trust	us	USD	38.9705	2411700			0	109.83	34.48	20099590
-USO	United States Oil Fund	us	USD	135.84	272439			0	171.82	67.1	4521782
-VUG	Vanguard Morningstar Growth ETF	us	USD	79.195	446649	25.72		0.42	93	69.6333	7775828
-VTV	Vanguard Morningstar Value ETF	us	USD	214.9062	119265	18.07	2.84	1.87	231.99	190.47	3088188
-SCHD	Schwab US Dividend Equity ETF	us	USD	33.38	1873135	17.95		2.98	36.38	27.28	25712812
-MTUM	iShares MSCI USA Momentum Facto	us	USD	65.48	75995	24.27		0.71	86.3975	57.355	5121331
+XLRE	State Street Real Estate Select	us	USD	43.8451	1266726	29.28		3.3	46.455	39.725	7586084
+SMH	VanEck Semiconductor ETF	us	USD	455.515	1365800	24.59		0.25	671.83	345.83	10130538
+IBIT	iShares Bitcoin Trust ETF	us	USD	25.6	13990412			0	55.6	24.02	57271761
+GLD	SPDR Gold Shares	us	USD	336.21	898374		1.98	0	509.7	313.96	9283084
+SLV	iShares Silver Trust	us	USD	39.13	3035704			0	109.83	34.48	20099590
+USO	United States Oil Fund	us	USD	136.05	436398			0	171.82	67.1	4521782
+VUG	Vanguard Morningstar Growth ETF	us	USD	79.75	685680	25.9		0.42	93	69.6333	7775828
+VTV	Vanguard Morningstar Value ETF	us	USD	215.42	193406	18.12	2.84	1.87	231.99	190.47	3088188
+SCHD	Schwab US Dividend Equity ETF	us	USD	33.405	3086603	17.97		2.98	36.38	27.28	25712812
+MTUM	iShares MSCI USA Momentum Facto	us	USD	65.8	120192	24.39		0.71	86.3975	57.355	5121331
 ```
