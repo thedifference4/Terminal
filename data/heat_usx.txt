@@ -1,7 +1,7 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: Nasdaq-100 dışı ABD · hacimle öne çıkanlar
-updated: 2026-12-17 12:32 Istanbul
+updated: 2026-12-17 12:46 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
@@ -34,5 +34,5 @@ HAL	Halliburton Company	27.68	2.6326	-12.0432	-14.3892	31.5993	-1.2512	-0.7977	-
 FDS	Factset Research Systems	302.51	3.8411	-8.4579	-8.601	42.3468	-3.5047	0.363	-3.8677	317.644	316.4496	263.1839	13.1137	8.2829	-153.7271	20.2138	17.2738	33.9057	-26.97	-1	0.1742	-67.9779	2.1765	-12.7586	3.8219	0	336.506	40.9257		-1	-1	1	-1	0	0	-1	0	1	1	-1	1	0	-1	-0.4286	0.1429	-0.1429	yatay	288836557	2.1765
 PEB	Pebblebrook Hotel Trust	19.75	-3.7993	-9.8174	-9.611	33.4584	-0.0984	0.1525	-0.2509	21.4625	21.077	17.5675	7.2332	23.9679	-231.0392	14.5739	15.4019	33.7813	-2.5	-1	-0.1855	-94.3709	2.1464	-12.6106	3.2963	0	22.4755	42.2571		-1	-1	1	-1	0	0	-1	0	0	0	-1	-1	0	-1	-0.4286	-0.4286	-0.4286	yatay	80578025	2.1464
 WTW	Willis Towers Watson Public Limited Company Ordinary Shares	342	1.8403	-3.8218	1.1445	49.6527	3.4684	6.1932	-2.7248	347.2275	331.001	300.5577	21.1858	31.5187	-76.7699	21.2263	16.3547	31.8941	-11.96	1	0.3637	-53.8399	2.1322	-5.4831	2.7196	1	358.7006	57.1923		-1	1	1	1	0	0	-1	0	0	0	-1	1	0	1	0.1429	0.1429	0.1429	yükseliş	427739400	2.1322
-ELV	Elevance Health, Inc.	357.59	0.3621	-7.7735	-19.5159	32.175	-12.5923	-10.2442	-2.3481	381.4461	407.1533	378.4766	9.5364	6.0215	-219.3087	36.9309	9.3957	37.7839	-24.8249	-1	-0.028	-75.1315	2.1057	-20.3034	3.6563	-1	381.4788	19.8923		-1	-1	-1	-1	0	-1	-1	0	1	0	-1	-1	0	-1	-0.8571	-0.2857	-0.5714	yatay	1245164126	2.1057
+ELV	Elevance Health, Inc.	357.59	0.3621	-7.7735	-19.5159	32.175	-12.5923	-10.2442	-2.3481	381.4461	407.1533	378.4767	9.5364	6.0215	-219.3087	36.9309	9.3957	37.7839	-24.8249	-1	-0.028	-75.1315	2.1057	-20.3034	3.6563	-1	381.4788	19.8923		-1	-1	-1	-1	0	-1	-1	0	1	0	-1	-1	0	-1	-0.8571	-0.2857	-0.5714	yatay	1245164126	2.1057
 ```
