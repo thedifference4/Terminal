@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-17 18:52 Istanbul
+updated: 2026-12-17 19:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-17	FLAP	Yönetim	A GRUBU İMTİYAZLI PAYLAR OLAĞANÜSTÜ ÖZEL KURUL SONUÇLARI (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713396
+2026-12-17	GENTS	Geri alım	17.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713395
+2026-12-17	PCILT	Geri alım	17.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713393
+2026-12-17	DOFER	Geri alım	Payların Geri Alınması İşlemi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713392
+2026-12-17	JANTS	Geri alım	17.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713390
 2026-12-17	BEYAZ	Yönetim	A GRUBU İMTİYAZLI PAYLAR OLAĞANÜSTÜ ÖZEL KURUL SONUÇLARI (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713389
 2026-12-17	IMASM	Sermaye	Sermaye Artırımından Elde Edilecek Fonun Kullanım Yerlerine İlişkin Güncelleme Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713387
 2026-12-17	ATATP	Geri alım	Pay Geri Alım İşlemleri (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713386
@@ -29,13 +34,9 @@ date	code	type	summary	source	url
 2026-12-17	GEREL	Özel durum	Sponsorlu ADR Programı ve SEC Form F-6 Başvurusu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713355
 2026-12-17	UMPAS	Finansal	Faaliyet Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713354
 2026-12-17	GLYHO	Özel durum	Yolcu İstatistikleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713351
-2026-12-17	AKFIS	Geri alım	Pay Geri Alım Programının Sonlandırılması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713350
-2026-12-17	BAHKM	Geri alım	17 Aralık 2026 Tarihinde Geri Alınan Paylar Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713349
 2026-12-17	HALKB	Yatırım	Yatırımcı İlişkileri Bölümü Yöneticisi	KAP	https://www.kap.org.tr/tr/Bildirim/1713345
 2026-12-17	OBASE	Sermaye	Kayıtlı Sermaye Tavan Süre Uzatımı için SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713344
 2026-12-17	TRALT	Yatırım	Öz Tüketime Yönelik Güneş Enerjisi Santrallerinin Devir ve Bağlantı Anlaşmaları Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713343
-2026-12-17	BNTAS	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1713339
-2026-12-17	OYLUM	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1713337
 2026-12-17	OPET	Özel durum	Şirketimize yönelik Avrupa Birliği nezdindeki gelişmeler hakkında açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1713316
 2026-12-17	AKTVK	Finansman	Tertip İhraç Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713308
 2026-12-17	TGSAS	Özel durum	Bölge Müdürlükleri Görevlendirilmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713305
@@ -153,7 +154,6 @@ date	code	type	summary	source	url
 2026-12-15	OYA	Sermaye	Kayıtlı Sermaye Tavan Süre Uzatımı için SPK Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711968
 2026-12-15	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711964
 2026-12-15	A1CAP	Yönetim	Genel Müdür Yardımcısı İstifası Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711959
-2026-12-15	TABGD	Yönetim	Olağanüstü Genel Kurul Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1711949
 2026-12-15	HUZFA	Özel durum	Manisa Şube Kapanışı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711938
 2026-12-15	SELEC	Sermaye	Kayıtlı Sermaye Tavanı Süre Uzatımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1711871
 2026-12-15	DOHOL	Özel durum	Ayrılma Hakkı Kullanımı Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711845
