@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: EWT, EWA, EWC, EWL, EWP, EWI, KSA, EZA, EPOL, VNM
-timestamp: 2026-12-17T16:09:06.336188
+timestamp: 2026-12-17T16:18:13.521434
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	week_52_high	week_52_low
-EWT	EWT	us	USD	79.405	4180496	118.47	60.75
-EWA	EWA	us	USD	25.875	634632	30.48	25.35
-EWC	EWC	us	USD	55.96	382592	62.71	52.97
-EWL	EWL	us	USD	60.47	193796	66.56	55.97
-EWP	EWP	us	USD	53.8	48115	63.44	51.43
-EWI	EWI	us	USD	53.18	88062	63.76	50.48
-KSA	KSA	us	USD	33.925	222597	40.83	33.29
-EZA	EZA	us	USD	58.68	44400	81.76	56.08
-EPOL	EPOL	us	USD	38.81	80028	46.03	34.26
-VNM	VNM	us	USD	16.04	160587	19.85	15.72
+symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
+EWT	iShares MSCI Taiwan ETF	us	USD	79.555	4353539	18.72	1.37	1.08	118.47	60.75	8187126
+EWA	iShares MSCI Australia Index Fu	us	USD	25.9	700200	18.66	0.4	3.04	30.48	25.35	2765090
+EWC	iShares MSCI Canada Index Fund	us	USD	56.03	413778	18.05	1.73	1.3	62.71	52.97	2304742
+EWL	iShares MSCI Switzerland ETF	us	USD	60.49	213456	25.61	1.4	1.72	66.56	55.97	647411
+EWP	iShares MSCI Spain ETF	us	USD	53.83	52466	13.35	1.97	2.92	63.44	51.43	593874
+EWI	iShares MSCI Italy ETF	us	USD	53.26	89892	12.84	1.62	3.38	63.76	50.48	608057
+KSA	iShares MSCI Saudi Arabia ETF	us	USD	33.935	259084	13.17		2.91	40.83	33.29	720141
+EZA	iShares MSCI South Africa Index	us	USD	58.71	46722	9.9	1.28	8.31	81.76	56.08	180807
+EPOL	iShares MSCI Poland ETF	us	USD	38.82	80708	10.68		3.59	46.03	34.26	631288
+VNM	VanEck Vietnam ETF	us	USD	16.045	174950	11.44		0.23	19.85	15.72	482555
 ```

@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB, XLC
-timestamp: 2026-12-17T16:08:41.832453
+timestamp: 2026-12-17T16:17:54.324649
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	week_52_high	week_52_low
-XLK	XLK	us	USD	162.97	3830212	203.25	126.68
-XLF	XLF	us	USD	53.9016	13531216	60.04	47.67
-XLE	XLE	us	USD	58.5	10527126	70.15	43.98
-XLV	XLV	us	USD	176.739	3255984	192.32	141.97
-XLI	XLI	us	USD	162.795	2879956	188.19	154.06
-XLY	XLY	us	USD	114.82	2173940	125.01	105.19
-XLP	XLP	us	USD	87.665	4958782	93.75	76.51
-XLU	XLU	us	USD	42.51	6802640	47.8	39.03
-XLB	XLB	us	USD	48.16	4305452	54.63	45.09
-XLC	XLC	us	USD	110.665	1890814	120.405	99.325
+symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
+XLK	State Street Technology Select 	us	USD	163.41	4048686	25.14	1.09	0.52	203.25	126.68	12062050
+XLF	State Street Financial Select S	us	USD	53.905	13964082	15.31	1.58	1.45	60.04	47.67	39093496
+XLE	State Street Energy Select Sect	us	USD	58.485	11008998	12.89	1.12	2.45	70.15	43.98	33458852
+XLV	State Street Health Care Select	us	USD	176.945	3434039	30.26	1.39	1.39	192.32	141.97	10811677
+XLI	State Street Industrial Select 	us	USD	162.96	3045914	25.71	1.66	1.13	188.19	154.06	8525982
+XLY	State Street Consumer Discretio	us	USD	114.94	2309584	24.03	0.68	0.78	125.01	105.19	8026333
+XLP	State Street Consumer Staples S	us	USD	87.74	5234183	25.18	1.29	2.41	93.75	76.51	16791147
+XLU	State Street Utilities Select S	us	USD	42.505	7448135	17.68	0.66	2.78	47.8	39.03	27839676
+XLB	State Street Materials Select S	us	USD	48.2014	4458491	21.84	0.61	1.66	54.63	45.09	12100366
+XLC	State Street Communication Serv	us	USD	110.73	1963109	16		1.26	120.405	99.325	7065965
 ```
