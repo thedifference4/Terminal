@@ -1,4 +1,4 @@
-// D · DATA › CPIM: monthly price changes of TÜİK's special-aggregate CPI indicators (özel kapsamlı TÜFE göstergeleri,
+// 7 · ECONOMICS › INFL › Monthly changes table (CPIM): monthly price changes of TÜİK's special-aggregate CPI indicators (özel kapsamlı TÜFE göstergeleri,
 // 2025=100) and the headline index, as a years × months table, with an item picker and an item card.
 // Data: data/cpi_oktg.txt (EVDS bie_oktug2025 + TP.TUKFIY2025.GENEL, scripts/evds.py, daily workflow).
 (function () {
@@ -45,6 +45,19 @@
   try { const h = (location.hash.match(/[#&]cpim=([A-Z0-9_]+)/) || [])[1]; if (h && BY[h]) S.k = h; } catch (e) { /* ignore */ }
 
   dash.loader('cpi_oktg', { description: '', fn: P.md() });
+  // INFL sub-tabs: summary charts | monthly table. Opening a pane redraws what it holds (hidden panels are not drawn).
+  function isub(k) {
+    const f = document.querySelector('#eco .fsub[data-fn="INFL"]'); if (!f) return;
+    f.querySelectorAll('[data-isub]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.isub === k)));
+    f.querySelectorAll('[data-isubp]').forEach((d) => { d.hidden = d.dataset.isubp !== k; });
+    if (window.TTrun) window.TTrun();
+    try { sessionStorage.setItem('infl-sub', k); } catch (e) { /* ignore */ }
+  }
+  window.TTinflSub = isub;
+  const st0 = document.createElement('style'); st0.textContent = '.isub-bar{display:flex;gap:3px;margin:4px 0}.isub-bar button{font:inherit;font-size:11px;background:#111;color:var(--mu);border:1px solid #2a2a2a;padding:4px 10px;cursor:pointer}.isub-bar button[aria-selected=true]{background:var(--am);color:#000;border-color:var(--am);font-weight:700}';
+  document.head.appendChild(st0);
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.isub-bar [data-isub]'); if (b) isub(b.dataset.isub); });
+  document.addEventListener('DOMContentLoaded', () => { let k = null; try { k = /[#&]cpim=/.test(location.hash) ? 'tab' : sessionStorage.getItem('infl-sub'); } catch (e) { /* ignore */ } if (k === 'tab') isub('tab'); });
   const qd = (t) => { const m = String(t || '').match(/^(\d{4})-(\d{1,2})/); return m ? [+m[1], +m[2]] : null; };
   // series of one item: [{y, m, v}] sorted, plus month-on-month and year-on-year changes
   function series(k) {
@@ -85,7 +98,7 @@
       <div class="tw" style="max-height:640px;overflow:auto"><table class="cp-tb" id="cp-tb"></table></div>
       <details class="nt"><summary>Yöntem &amp; kaynak</summary><p class="note">Kaynak: TÜİK Tüketici Fiyat Endeksi, özel kapsamlı TÜFE göstergeleri (2025=100), TCMB EVDS veri grubu bie_oktug2025 ve genel endeks TP.TUKFIY2025.GENEL; seriler 2005'ten başlar, bu yüzden ilk aylık değişim Şubat 2005'tir. Aylık değişim = endeksin bir önceki aya oranı − 1. Renk: tablodaki tüm hücrelerin dağılımına göre, düşükten (yeşil) yükseğe (kırmızı). Alttaki satırlar her ayın yıllar boyunca ortalaması ve medyanı (mevsimsellik), son beş yıl ortalaması da ayrıca. Veri her iş günü EVDS'den yenilenir.</p></details>
       </div></div>`;
-    $('#cp-sel').onchange = (e) => { S.k = e.target.value; try { history.replaceState(null, '', '#data/CPIM&cpim=' + S.k); } catch (x) { /* file:// */ } card(); table(); chart(); };
+    $('#cp-sel').onchange = (e) => { S.k = e.target.value; try { history.replaceState(null, '', '#eco/INFL&cpim=' + S.k); } catch (x) { /* file:// */ } card(); table(); chart(); };
     card(); table(); chart();
   }
 

@@ -857,6 +857,8 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 16-12-2026\n\n| Tarih | TP_BISTTLRE
         <p class="note">Sources: BIS policy rates, IMF CPI, current account (last 4 quarters) and nominal GDP, all via CBRT EVDS; monthly/quarterly. *Euro area uses German CPI. Click a header to sort. Sovereign yields and CDS: see WB and CRPR.</p></div></div>
 </div>
 <div class="fsub" data-fn="INFL" hidden>
+<div class="isub-bar" role="tablist"><button data-isub="sum" aria-selected="true">Summary charts</button><button data-isub="tab" aria-selected="false">Monthly changes table · special CPI aggregates</button></div>
+<div data-isubp="sum">
 <p class="note dd" style="margin:4px 0 0">Deep dive in DATA: <a href="#" data-dd="TUIK/ue/CPI">TÜİK › CPI</a> · <a href="#" data-dd="TUIK/ue/PPI">TÜİK › PPI</a> · <a href="#" data-dd="TCMB/svy/PKA">EVDS › survey of market participants</a></p>
 <div class="g w2" style="margin-top:4px"><div class="pn"><h2><span class="n">INFL 1</span>Headline, core and producer prices<span class="s">y/y %</span></h2><div class="bd"><div class="tt-chart" data-draw="in-main" aria-label="CPI and core"></div></div></div><div class="pn"><h2><span class="n">INFL 2</span>By component<span class="s">y/y % · services, rent, goods, food, energy</span></h2><div class="bd"><div class="tt-chart" data-draw="in-groups" aria-label="CPI components"></div></div></div></div>
 <div class="g w2" style="margin-top:4px"><div class="pn"><h2><span class="n">INFL 3</span>Monthly inflation<span class="s">headline CPI, m/m % (not seasonally adjusted)</span></h2><div class="bd"><div class="tt-chart" data-draw="in-mom" aria-label="CPI monthly"></div><p class="note" data-draw="in-asof">—</p></div></div><div class="pn"><h2><span class="n">INFL 4</span>Inflation expectations<span class="s">survey vs actual</span></h2><div class="bd"><div class="tt-chart" data-draw="ch-bek" aria-label="Inflation expectations"></div></div></div></div>
@@ -866,6 +868,8 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 16-12-2026\n\n| Tarih | TP_BISTTLRE
 <div class="pn" style="margin-top:4px"><h2><span class="n">INFL 9</span>Monthly inflation, seasonally adjusted<span class="s">TÜİK s.a. series and distribution-based core measures</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th></th></tr></thead><tbody data-draw="ic-sa"></tbody></table></div><p class="note">TÜİK publishes the s.a. headline, B, C, services and core goods. Median, trimmed mean (15% cut from each tail) and diffusion are computed here from the 174 COICOP 2018 subclasses with chain-linked (price-updated) weights: each subclass is seasonally adjusted with robust rolling medians, then calibrated so that each of TÜİK’s 14 special-aggregate groups matches TÜİK’s own s.a. figure. Bank estimates built on the ~400 item level can differ by about 0.2 pp, most for the median (rent alone is 7% of the basket).</p></div></div>
 <div class="pn" style="margin-top:4px"><h2><span class="n">INFL 10</span>Special CPI aggregates<span class="s">unadjusted m/m and y/y, TÜİK seasonally adjusted m/m</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th></th></tr></thead><tbody data-draw="ic-groups"></tbody></table></div><p class="note">TÜİK special aggregates (Özel Kapsamlı TÜFE Göstergeleri) and s.a. indicators, tables TT05, TT06, TT10.</p></div></div>
 <div class="pn" style="margin-top:4px"><h2><span class="n">INFL 11</span>Producer prices by main industrial group<span class="s">domestic PPI, %</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th></th></tr></thead><tbody data-draw="ic-ppi"></tbody></table></div></div></div>
+</div>
+<div data-isubp="tab" hidden><div data-draw="cpim-root"></div></div>
 </div>
 <div class="fsub" data-fn="GDP" hidden>
 <p class="note dd" style="margin:4px 0 0">Deep dive in DATA: <a href="#" data-dd="TCMB/macro/GDP">EVDS › quarterly GDP</a> · <a href="#" data-dd="TCMB/macro/GDPA">EVDS › annual GDP</a> · <a href="#" data-dd="TUIK/ua/IPI">TÜİK › industrial production</a> · <a href="#" data-dd="TCMB/real/KKO">EVDS › capacity utilisation</a> · <a href="#" data-dd="TUIK/ul/LFS">TÜİK › labour force</a></p>
@@ -892,7 +896,7 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 16-12-2026\n\n| Tarih | TP_BISTTLRE
 </section>
   <!-- D DATA -->
   <section class="page" id="data" hidden>
-<div class="fnbar" role="tablist"><button data-fn="TCMB" aria-selected="true" class="mk-fn"><b>TCMB</b>CBRT · EVDS</button><button data-fn="BDDK" aria-selected="false" class="mk-fn"><b>BDDK</b>BDDK</button><button data-fn="TBB" aria-selected="false" class="mk-fn"><b>TBB</b>Banks</button><button data-fn="TUIK" aria-selected="false" class="mk-fn"><b>TUIK</b>TÜİK · HMB</button><button data-fn="UDAT" aria-selected="false" class="mk-fn"><b>XPLR</b>Data explorer</button><button data-fn="CPIM" aria-selected="false"><b>CPIM</b>CPI · monthly changes</button></div>
+<div class="fnbar" role="tablist"><button data-fn="TCMB" aria-selected="true" class="mk-fn"><b>TCMB</b>CBRT · EVDS</button><button data-fn="BDDK" aria-selected="false" class="mk-fn"><b>BDDK</b>BDDK</button><button data-fn="TBB" aria-selected="false" class="mk-fn"><b>TBB</b>Banks</button><button data-fn="TUIK" aria-selected="false" class="mk-fn"><b>TUIK</b>TÜİK · HMB</button><button data-fn="UDAT" aria-selected="false" class="mk-fn"><b>XPLR</b>Data explorer</button></div>
 <div class="fsub" data-fn="TCMB" hidden>
 <iframe class="mk-frame" data-src="makro/index.html?v=72853a8544#tcmb" title="TCMB·EVDS" loading="lazy"></iframe>
 <details class="nt"><summary>Method &amp; sources</summary><p class="note">TCMB · EVDS: likidite ve rezerv, büyüme · istihdam · maliye, ödemeler dengesi, parasal ve finansal, reel sektör (5 sayfa). EVDS verisi GitHub Actions ile her iş günü sabah (08:15'te başlar, 09:00'a kadar biter) yenilenir. Bölüm efeust96-star/tl-terminal çalışmasından aktarıldı ve bu repoda <code>makro/</code> klasöründe kendi başına çalışır; çerçevenin içindeki düğmeler ve tuşlar yalnız çerçeve içinde geçerlidir. <a class="hi" href="makro/index.html#tcmb" target="_blank" rel="noopener">Tam ekran aç →</a></p></details>
@@ -909,7 +913,6 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 16-12-2026\n\n| Tarih | TP_BISTTLRE
 <iframe class="mk-frame" data-src="makro/index.html?v=72853a8544#ue" title="TÜİK · HMB" loading="lazy"></iframe>
 <details class="nt"><summary>Method &amp; sources</summary><p class="note">TÜİK · HMB: enflasyon, üretim · ciro · inşaat, işgücü, dış ticaret · güven, iller · bölgeler, HMB bütçe · vergi · borç ve tüm TÜİK tabloları için SDMX veri tarayıcısı (7 sayfa). TÜİK verisi GitHub Actions ile her gün 10:30'da (TÜİK 10:00'da yayımlar) çekilir; sayfa veriyi açılışta okur. Bölüm efeust96-star/tl-terminal çalışmasından aktarıldı ve bu repoda <code>makro/</code> klasöründe kendi başına çalışır; çerçevenin içindeki düğmeler ve tuşlar yalnız çerçeve içinde geçerlidir. <a class="hi" href="makro/index.html#ue" target="_blank" rel="noopener">Tam ekran aç →</a></p></details>
 </div>
-<div class="fsub" data-fn="CPIM" hidden><div data-draw="cpim-root"></div></div>
 <div class="fsub" data-fn="UDAT" hidden>
 <iframe class="mk-frame" data-src="makro/explorer.html" title="Data explorer" loading="lazy"></iframe>
 <p class="note">Data explorer: every economic table the terminal stores — TCMB · EVDS (400+ data groups), BDDK bulletins, TBB bank statements, TÜİK (565 tables) — in one place. Pick source › section › subsection › table › series; compare any number of series across sources and frequencies, switch each between line, bars, area and dots, take changes on the previous observation, day, month, quarter or year, moving averages, and write formulas (A/B*100, yoy(A)-yoy(B), ma(pct(A),3) …). Views can be linked or saved. The catalogue is rebuilt by GitHub Actions after every data refresh. <a class="hi" href="makro/explorer.html" target="_blank" rel="noopener">Open full screen →</a></p>
@@ -11589,7 +11592,7 @@ window.FI = (function () {
   window.TTvcr = (k) => { if (window.TTshow) window.TTshow('analiz', 'VCR'); if (S.d) { if (S.d.co[k]) openCo(k); else if (S.d.agg[k]) openGrp(...k.split('|')); } };
 })();
 </script>
-<script>// D · DATA › CPIM: monthly price changes of TÜİK's special-aggregate CPI indicators (özel kapsamlı TÜFE göstergeleri,
+<script>// 7 · ECONOMICS › INFL › Monthly changes table (CPIM): monthly price changes of TÜİK's special-aggregate CPI indicators (özel kapsamlı TÜFE göstergeleri,
 // 2025=100) and the headline index, as a years × months table, with an item picker and an item card.
 // Data: data/cpi_oktg.txt (EVDS bie_oktug2025 + TP.TUKFIY2025.GENEL, scripts/evds.py, daily workflow).
 (function () {
@@ -11636,6 +11639,19 @@ window.FI = (function () {
   try { const h = (location.hash.match(/[#&]cpim=([A-Z0-9_]+)/) || [])[1]; if (h && BY[h]) S.k = h; } catch (e) { /* ignore */ }
 
   dash.loader('cpi_oktg', { description: '', fn: P.md() });
+  // INFL sub-tabs: summary charts | monthly table. Opening a pane redraws what it holds (hidden panels are not drawn).
+  function isub(k) {
+    const f = document.querySelector('#eco .fsub[data-fn="INFL"]'); if (!f) return;
+    f.querySelectorAll('[data-isub]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.isub === k)));
+    f.querySelectorAll('[data-isubp]').forEach((d) => { d.hidden = d.dataset.isubp !== k; });
+    if (window.TTrun) window.TTrun();
+    try { sessionStorage.setItem('infl-sub', k); } catch (e) { /* ignore */ }
+  }
+  window.TTinflSub = isub;
+  const st0 = document.createElement('style'); st0.textContent = '.isub-bar{display:flex;gap:3px;margin:4px 0}.isub-bar button{font:inherit;font-size:11px;background:#111;color:var(--mu);border:1px solid #2a2a2a;padding:4px 10px;cursor:pointer}.isub-bar button[aria-selected=true]{background:var(--am);color:#000;border-color:var(--am);font-weight:700}';
+  document.head.appendChild(st0);
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.isub-bar [data-isub]'); if (b) isub(b.dataset.isub); });
+  document.addEventListener('DOMContentLoaded', () => { let k = null; try { k = /[#&]cpim=/.test(location.hash) ? 'tab' : sessionStorage.getItem('infl-sub'); } catch (e) { /* ignore */ } if (k === 'tab') isub('tab'); });
   const qd = (t) => { const m = String(t || '').match(/^(\d{4})-(\d{1,2})/); return m ? [+m[1], +m[2]] : null; };
   // series of one item: [{y, m, v}] sorted, plus month-on-month and year-on-year changes
   function series(k) {
@@ -11676,7 +11692,7 @@ window.FI = (function () {
       <div class="tw" style="max-height:640px;overflow:auto"><table class="cp-tb" id="cp-tb"></table></div>
       <details class="nt"><summary>Yöntem &amp; kaynak</summary><p class="note">Kaynak: TÜİK Tüketici Fiyat Endeksi, özel kapsamlı TÜFE göstergeleri (2025=100), TCMB EVDS veri grubu bie_oktug2025 ve genel endeks TP.TUKFIY2025.GENEL; seriler 2005'ten başlar, bu yüzden ilk aylık değişim Şubat 2005'tir. Aylık değişim = endeksin bir önceki aya oranı − 1. Renk: tablodaki tüm hücrelerin dağılımına göre, düşükten (yeşil) yükseğe (kırmızı). Alttaki satırlar her ayın yıllar boyunca ortalaması ve medyanı (mevsimsellik), son beş yıl ortalaması da ayrıca. Veri her iş günü EVDS'den yenilenir.</p></details>
       </div></div>`;
-    $('#cp-sel').onchange = (e) => { S.k = e.target.value; try { history.replaceState(null, '', '#data/CPIM&cpim=' + S.k); } catch (x) { /* file:// */ } card(); table(); chart(); };
+    $('#cp-sel').onchange = (e) => { S.k = e.target.value; try { history.replaceState(null, '', '#eco/INFL&cpim=' + S.k); } catch (x) { /* file:// */ } card(); table(); chart(); };
     card(); table(); chart();
   }
 
@@ -13527,6 +13543,7 @@ window.Q = (function () {
     TT.anim = true; if (window.TTrun) window.TTrun(); TT.anim = false;
   }
   function show(page, fn) {
+    const want = String(fn || '').toUpperCase();
     const OLD = { evds: 'TCMB', bddk: 'BDDK', tbb: 'TBB', tuik: 'TUIK' }; if (OLD[page]) { fn = OLD[page]; page = 'data'; } if (page === 'heat') { const m = MOVED['heat/' + fn]; if (m) { page = m[0]; fn = m[1]; if (m[2]) setUni(m[2]); } else { page = 'equity'; fn = 'HMAP'; } }
     if (page === 'private') { const m = MOVED['private/' + fn] || ['funds', 'ETF']; page = m[0]; fn = m[1]; }
     if (page === 'news') { const m = MOVED['news/' + fn]; page = m ? m[0] : 'piyasa'; fn = m ? m[1] : 'NEWS'; }
@@ -13542,6 +13559,7 @@ window.Q = (function () {
     applyFn(page); save();
     try { history.replaceState(null, '', hashFor(page)); } catch (e) { /* file:// */ }
     render(document.getElementById(page));
+    if (['CPIM', 'TUFE', 'CORECPI', 'OKTG'].includes(want) && window.TTinflSub) window.TTinflSub('tab');
   }
   window.TTshow = (p, f) => show(p, f);
   function setFn(fn) {
@@ -13568,7 +13586,7 @@ window.Q = (function () {
   Object.keys(ALIAS).forEach((k) => { const t = ALIAS[k]; const mv = t[1] && MOVED[t[0] + '/' + t[1]]; if (mv) ALIAS[k] = mv; });
   Object.keys(MOVED).forEach((k) => { const c = k.split('/')[1]; if (!ALIAS[c] || MOVED[ALIAS[c][0] + '/' + ALIAS[c][1]]) ALIAS[c] = MOVED[k]; });
   ['DCF', 'ANALIZ', 'ANALYSIS', 'VALUATION', 'DEGERLEME', 'DEĞERLEME', 'EQRV', 'WACC'].forEach((k) => { ALIAS[k] = ['analiz', 'DCF']; });
-  ['CPIM', 'TUFE', 'CORECPI', 'OKTG'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['data', 'CPIM']; });
+  ['CPIM', 'TUFE', 'CORECPI', 'OKTG'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['eco', 'INFL']; });
   ['VCR', 'ROIC', 'RONIC', 'EVA', 'VALUE'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'VCR']; });
   ['REF', 'DAMODARAN', 'DAMO', 'FRENCH', 'FAMA', 'FF', 'ERP', 'CRP', 'BETAS', 'RESEARCH'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'REF']; });
   ALIAS.BETF = MOVED['funds/BETF']; ALIAS.CARRY = ['fx', 'FRD']; ALIAS.HMAP = ['equity', 'HMAP']; ALIAS.TOP = ['piyasa', 'NEWS'];

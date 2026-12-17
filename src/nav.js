@@ -53,6 +53,7 @@
     TT.anim = true; if (window.TTrun) window.TTrun(); TT.anim = false;
   }
   function show(page, fn) {
+    const want = String(fn || '').toUpperCase();
     const OLD = { evds: 'TCMB', bddk: 'BDDK', tbb: 'TBB', tuik: 'TUIK' }; if (OLD[page]) { fn = OLD[page]; page = 'data'; } if (page === 'heat') { const m = MOVED['heat/' + fn]; if (m) { page = m[0]; fn = m[1]; if (m[2]) setUni(m[2]); } else { page = 'equity'; fn = 'HMAP'; } }
     if (page === 'private') { const m = MOVED['private/' + fn] || ['funds', 'ETF']; page = m[0]; fn = m[1]; }
     if (page === 'news') { const m = MOVED['news/' + fn]; page = m ? m[0] : 'piyasa'; fn = m ? m[1] : 'NEWS'; }
@@ -68,6 +69,7 @@
     applyFn(page); save();
     try { history.replaceState(null, '', hashFor(page)); } catch (e) { /* file:// */ }
     render(document.getElementById(page));
+    if (['CPIM', 'TUFE', 'CORECPI', 'OKTG'].includes(want) && window.TTinflSub) window.TTinflSub('tab');
   }
   window.TTshow = (p, f) => show(p, f);
   function setFn(fn) {
@@ -94,7 +96,7 @@
   Object.keys(ALIAS).forEach((k) => { const t = ALIAS[k]; const mv = t[1] && MOVED[t[0] + '/' + t[1]]; if (mv) ALIAS[k] = mv; });
   Object.keys(MOVED).forEach((k) => { const c = k.split('/')[1]; if (!ALIAS[c] || MOVED[ALIAS[c][0] + '/' + ALIAS[c][1]]) ALIAS[c] = MOVED[k]; });
   ['DCF', 'ANALIZ', 'ANALYSIS', 'VALUATION', 'DEGERLEME', 'DEĞERLEME', 'EQRV', 'WACC'].forEach((k) => { ALIAS[k] = ['analiz', 'DCF']; });
-  ['CPIM', 'TUFE', 'CORECPI', 'OKTG'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['data', 'CPIM']; });
+  ['CPIM', 'TUFE', 'CORECPI', 'OKTG'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['eco', 'INFL']; });
   ['VCR', 'ROIC', 'RONIC', 'EVA', 'VALUE'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'VCR']; });
   ['REF', 'DAMODARAN', 'DAMO', 'FRENCH', 'FAMA', 'FF', 'ERP', 'CRP', 'BETAS', 'RESEARCH'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'REF']; });
   ALIAS.BETF = MOVED['funds/BETF']; ALIAS.CARRY = ['fx', 'FRD']; ALIAS.HMAP = ['equity', 'HMAP']; ALIAS.TOP = ['piyasa', 'NEWS'];
