@@ -33,6 +33,7 @@ def main():
     tick = {s.replace('.', '-'): ('us', s) for s in us}
     tick.update({s + '.IS': ('bist', s) for s in bist})
     tick['USDTRY=X'] = ('fx', 'USDTRY')
+    tick['XU100.IS'] = ('bist', 'XU100')  # BIST 100 index: benchmark for P · PORTFOLIO
     # ETFs (scripts/etfall.py → uni_etf.txt): US-listed in data/pxw/etf/ (USD), BIST ETFs with the BIST stocks (TRY)
     ue = D / 'uni_etf.txt'
     if ue.exists():
