@@ -6,8 +6,8 @@ resolved: ^GSPC=us, ^IXIC=us, ^DJI=us, ^RUT=us, ^GSPTSE=us, ^BVSP=us, ^MXX=us, X
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
+XU100.IS	us	USD	last	2026-12-10	2026-12-17	10839.5	10898.29	0.0113	0.0054
 ^IXIC	us	USD	last	2026-12-10	2026-12-16	23334.3398	23448.5	0.0095	0.0049
-XU100.IS	us	USD	last	2026-12-10	2026-12-17	10839.5	10840.5303	0.006	0.0001
 ^GSPC	us	USD	last	2026-12-10	2026-12-16	7046.5698	6974.0801	-0.0058	-0.0103
 ^BVSP	us	USD	last	2026-12-10	2026-12-16	165566	163610	-0.0073	-0.0118
 ^GSPTSE	us	USD	last	2026-12-10	2026-12-16	34845.6992	34241.1016	-0.0129	-0.0174

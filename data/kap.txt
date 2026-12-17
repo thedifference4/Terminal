@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-17 12:05 Istanbul
+updated: 2026-12-17 12:59 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-17	PASEU	Özel durum	Çin Merkezli SPSI Cloud Port Development Group ile Stratejik İş Birliği Mutabakat Zaptı İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713051
+2026-12-17	ZEDUR	Yönetim	Zedur Enerji A.Ş. 15.12.2026 Tarihli 2025 Yılı Hesap Dönemi Olağan Genel Kurul Toplantısı Tescili Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713046
+2026-12-17	ISATR	Finansman	Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı faiz bilgisi düzeltme (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713044
+2026-12-17	DYBNK	Finansman	TRFDBNKA2616 ISIN Kodlu Değişken Faizli Borçlanma Aracının Kupon ve Anapara Ödemesi Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713043
+2026-12-17	AKM	Finansman	17.12.2026 Vadeli Borçlanma Aracının İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1713038
 2026-12-17	VAKVK	Finansman	TRDVVRK32744 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713032
 2026-12-17	KLVKS	Finansman	TRDKLVK92710 ISIN Kodlu Yurtiçi Kira Sertifikalarının Kupon Ödemesinin Gerçekleştirilmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713021
 2026-12-17	TEBFA	Finansman	Nitelikli Yatırımcıya Borçlanma Aracı İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1713016
@@ -11,8 +16,6 @@ date	code	type	summary	source	url
 2026-12-17	FIN	Finansman	MTN programı kapsamında yurtdışında ihraç edilen borçlanma aracının ihracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713013
 2026-12-17	MIATK	Özel durum	Tripy Mobility - Araç Üzeri Otonom Sürüş Donanımı ve Yazılım Entegrasyonu Ar- Ge Projesi Hak. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713002
 2026-12-17	NURVK	Finansman	TRDNVKA62744 ISIN Kodlu Kira Sertifikasının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1712983
-2026-12-17	DYBNK	Finansman	Nitelikli Yatırımcılara Yapılan Borçlanma Aracı İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1712982
-2026-12-17	ISATR	Finansman	TLREF Türk Lirası Gecelik Referans Faiz Oranına Endeksli Bono Kupon ve İtfa Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712979
 2026-12-17	NRBNK	Finansman	TRFNURL62727 ISIN Kodlu Finansman Bonosunun Satışının Tamamlanması (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712976
 2026-12-17	CEMAS	Sermaye	Bedelli Sermaye Artırımına İlişkin SPK Başvurusu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712963
 2026-12-17	GARFL	Finansman	TRSGFYHA2616 ISIN Kodlu İhraç İtfa	KAP	https://www.kap.org.tr/tr/Bildirim/1712960
@@ -30,7 +33,6 @@ date	code	type	summary	source	url
 2026-12-17	ONCSM	Sermaye	Bedelsiz Sermaye Artırımı Tescili Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712868
 2026-12-17	ZKBVR	Finansman	TRDZKBV42714 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1712867
 2026-12-17	ORFIN	Finansman	TRSORFN12811 ÖZEL SEKTÖR TAHVİL İHRACI	KAP	https://www.kap.org.tr/tr/Bildirim/1712864
-2026-12-17	DKVRL	Finansman	TRDDKVR32726 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712863
 2026-12-17	SMRTG	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1712844
 2026-12-17	YEOTK	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1712843
 2026-12-17	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1712841
@@ -138,7 +140,6 @@ date	code	type	summary	source	url
 2026-12-15	KVY	Yönetim	Kira Sertifikası İhracına İlişkin Alınan Yönetim Kurulu Kararı Hk.- Düzeltme	KAP	https://www.kap.org.tr/tr/Bildirim/1711685
 2026-12-15	KENT	Özel durum	Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711679
 2026-12-15	ZEDUR	Temettü	Zedur A.Ş. 2025 Yılı Hesap Dönemi Yönetim Kurulu Kar Payı Dağıtım Teklifi Genel Kurul Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1711647
-2026-12-15	ZEDUR	Yönetim	Zedur Enerji A.Ş. 2025 Yılı Hesap Dönemi Olağan Genel Kurul Toplantısı Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711646
 2026-12-15	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1711624
 2026-12-15	REEDR	Özel durum	Esas Sözleşme Tadil Maddesi SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1711617
 2026-12-15	GENIL	Özel durum	Devlet Malzeme Ofisi İhale Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1711548
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-14	YKB	Halka arz	Yurtiçi borçlanma aracı ihraç tavanına ilişkin SPK onayına sunulan taslak Özet (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711321
 2026-12-14	GZNMI	Özel durum	Bağlı Ortaklığın Tasfiyesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711313
 2026-12-14	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ	KAP	https://www.kap.org.tr/tr/Bildirim/1711309
-2026-12-14	INFO	Halka arz	Platform Turizm Taşımacılık Gıda İnşaat Temizlik Hizmetleri Sanayi Ve Ticaret A.Ş. Fiyat Tespit Raporuna İlişkin Analist Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711295
 ```
