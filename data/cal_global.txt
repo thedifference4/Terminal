@@ -2,7 +2,7 @@
 market: fx
 symbols: calendar
 source: doviz.com ekonomik takvim (borsapy)
-timestamp: 2026-12-17T16:12:43
+timestamp: 2026-12-17T17:13:59
 period: this_week
 country_filter: US, EU, DE, GB, JP, CN
 importance: high ve üstü
@@ -29,10 +29,10 @@ date	time	country	event	importance	actual	forecast	previous
 2026-12-17	2026-12-17 15:00:00	GB	BoE Faizin Artırılması Yönünde Oy Kullanan (Aralık)	high			
 2026-12-17	2026-12-17 16:15:00	EU	ECB Refinansman Operasyon Gösterge Faiz Oranı (Aralık)	high			
 2026-12-17	2026-12-17 16:15:00	EU	ECB Mevduat Faiz Oranı (Aralık)	high			
-2026-12-17	2026-12-17 16:15:00	EU	Mevduat Faiz Oranı	high			
-2026-12-17	2026-12-17 16:15:00	EU	ECB Faiz Kararı	high			
-2026-12-17	2026-12-17 16:30:00	US	Yapı Ruhsatları (Öncü)	high			1,295
-2026-12-17	2026-12-17 16:30:00	US	Konut Başlangıçları	high			1,309
+2026-12-17	2026-12-17 16:15:00	EU	Mevduat Faiz Oranı	high	%2,75		%2,5
+2026-12-17	2026-12-17 16:15:00	EU	ECB Faiz Kararı	high	%2,9		%2,65
+2026-12-17	2026-12-17 16:30:00	US	Yapı Ruhsatları (Öncü)	high	1,191		1,295
+2026-12-17	2026-12-17 16:30:00	US	Konut Başlangıçları	high	1,191		1,282
 2026-12-18	2026-12-18 02:30:00	JP	Enflasyon Oranı (Yıllık)	high			%2,3
 2026-12-18	2026-12-18 06:00:00	JP	BoJ Gösterge Faiz Oranı (Aralık)	high			
 2026-12-18	2026-12-18 10:00:00	GB	Perakende Satışlar (Aylık)	high			%0,7

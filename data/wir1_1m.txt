@@ -6,13 +6,13 @@ resolved: ^GSPC=us, ^IXIC=us, ^DJI=us, ^RUT=us, ^GSPTSE=us, ^BVSP=us, ^MXX=us, X
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
+^BVSP	us	USD	last	2026-11-17	2026-12-17	169817	165331.0469	-0.0099	-0.0264
 ^GSPTSE	us	USD	last	2026-11-17	2026-12-16	35315.3008	34241.1016	-0.0147	-0.0304
 ^RUT	us	USD	last	2026-11-17	2026-12-16	2701.8701	2606.77	-0.0196	-0.0352
 ^IXIC	us	USD	last	2026-11-17	2026-12-16	24328.3809	23448.5	-0.0206	-0.0362
-^BVSP	us	USD	last	2026-11-17	2026-12-16	169817	163610	-0.021	-0.0366
 ^MXX	us	USD	last	2026-11-17	2026-12-16	70388.9609	67429	-0.0265	-0.0421
 ^GSPC	us	USD	last	2026-11-17	2026-12-16	7340.5298	6974.0801	-0.0345	-0.0499
 ^DJI	us	USD	last	2026-11-17	2026-12-16	50759.4219	47916.4219	-0.0407	-0.056
-XU100.IS	us	USD	last	2026-11-17	2026-12-17	11661	10953.3398	-0.0442	-0.0607
+XU100.IS	us	USD	last	2026-11-17	2026-12-17	11661	10923.5898	-0.0474	-0.0632
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.
