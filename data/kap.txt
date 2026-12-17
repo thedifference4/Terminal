@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-17 11:06 Istanbul
+updated: 2026-12-17 11:58 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-17	VAKVK	Finansman	TRDVVRK32744 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713032
+2026-12-17	KLVKS	Finansman	TRDKLVK92710 ISIN Kodlu Yurtiçi Kira Sertifikalarının Kupon Ödemesinin Gerçekleştirilmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713021
+2026-12-17	TEBFA	Finansman	Nitelikli Yatırımcıya Borçlanma Aracı İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1713016
+2026-12-17	ICUGS	Yönetim	Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1713014
+2026-12-17	FIN	Finansman	MTN programı kapsamında yurtdışında ihraç edilen borçlanma aracının ihracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713013
 2026-12-17	MIATK	Özel durum	Tripy Mobility - Araç Üzeri Otonom Sürüş Donanımı ve Yazılım Entegrasyonu Ar- Ge Projesi Hak. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713002
 2026-12-17	NURVK	Finansman	TRDNVKA62744 ISIN Kodlu Kira Sertifikasının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1712983
 2026-12-17	DYBNK	Finansman	Nitelikli Yatırımcılara Yapılan Borçlanma Aracı İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1712982
@@ -12,7 +17,6 @@ date	code	type	summary	source	url
 2026-12-17	CEMAS	Sermaye	Bedelli Sermaye Artırımına İlişkin SPK Başvurusu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712963
 2026-12-17	GARFL	Finansman	TRSGFYHA2616 ISIN Kodlu İhraç İtfa	KAP	https://www.kap.org.tr/tr/Bildirim/1712960
 2026-12-17	GARAN	Finansman	Nitelikli Yatırımcı Tahvili Dağıtım Sonucu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712944
-2026-12-17	KLVKS	Finansman	TRDKLVK92710 ISIN Kodlu Kira Sertifikasının 1. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1712913
 2026-12-17	IEYHO	Özel durum	Sahte İnternet Sitesi Hk.da	KAP	https://www.kap.org.tr/tr/Bildirim/1712886
 2026-12-17	ISSEN	Özel durum	Kepsut GES Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1712884
 2026-12-17	KBORU	Özel durum	Kahire'de Stok ve Dağıtım Noktası Oluşturulması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712883
@@ -58,7 +62,6 @@ date	code	type	summary	source	url
 2026-12-16	KLRHO	Finansal	Kredi Derecelendirme Notu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1712688
 2026-12-16	MEYSU	Birleşme	Kebir Gayrimenkul A.Ş.'ye ait Kayseri Melikgazi'deki 133 ada 5 parsel taşınmazın 90.000/117.932,53 payının, değerleme raporuna uygun olarak 38.700.000 TL bedelle satın alınmasına karar verilmiştir.	KAP	https://www.kap.org.tr/tr/Bildirim/1712687
 2026-12-16	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 16.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1712686
-2026-12-16	YKB	Finansman	Nitelikli yatırımcılara borçlanma aracı ihracı	KAP	https://www.kap.org.tr/tr/Bildirim/1712683
 2026-12-16	GWIND	Temettü	Nakit Kar Payı Ödeme Tarihi	KAP	https://www.kap.org.tr/tr/Bildirim/1712682
 2026-12-16	SEGYO	Sermaye	Revize Fon Kullanım Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1712680
 2026-12-16	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712676
@@ -67,8 +70,6 @@ date	code	type	summary	source	url
 2026-12-16	GUNDG	Yatırım	Yatırımcı İlişkileri Yöneticisi Görevlendirilmesi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712666
 2026-12-16	GESAN	Özel durum	Sermaye Piyasası Kurulu Tarafından Verilen İdari Para Cezası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712662
 2026-12-16	TGSAS	Ortak işlemi	Yönetim Kurulu Başkanımız Ve Şirket Ortağımız Sayın Serkan LEKE - Pay Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1712658
-2026-12-16	GARAN	Finansman	Yurtdışı Piyasalara Tahvil İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1712655
-2026-12-16	OTKAR	Finansman	TRSOTKR62722 ISIN Kodlu 3.500.000.000 TL tutarındaki tahvilin 2.kupon ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712654
 2026-12-16	A1CAP	Yönetim	Yönetim Kurulu Bağımsız Üye Adayına İlişkin SPK Başvuru Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1712652
 2026-12-16	YYAPI	Yatırım	Finansal Duran Varlık Edinimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712645
 2026-12-16	TEZOL	Yatırım	Güneş Enerjisi Santrali (GES) Yatırımı	KAP	https://www.kap.org.tr/tr/Bildirim/1712642
@@ -138,7 +139,6 @@ date	code	type	summary	source	url
 2026-12-15	KENT	Özel durum	Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711679
 2026-12-15	ZEDUR	Temettü	Zedur A.Ş. 2025 Yılı Hesap Dönemi Yönetim Kurulu Kar Payı Dağıtım Teklifi Genel Kurul Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1711647
 2026-12-15	ZEDUR	Yönetim	Zedur Enerji A.Ş. 2025 Yılı Hesap Dönemi Olağan Genel Kurul Toplantısı Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711646
-2026-12-15	ICUGS	Yönetim	Esas Sözleşme Tadili	KAP	https://www.kap.org.tr/tr/Bildirim/1711639
 2026-12-15	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1711624
 2026-12-15	REEDR	Özel durum	Esas Sözleşme Tadil Maddesi SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1711617
 2026-12-15	GENIL	Özel durum	Devlet Malzeme Ofisi İhale Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1711548
