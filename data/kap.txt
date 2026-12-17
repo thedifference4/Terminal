@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-17 14:13 Istanbul
+updated: 2026-12-17 14:51 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-17	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1713120
+2026-12-17	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713112
+2026-12-17	BIENY	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1713111
+2026-12-17	VESTL	Finansman	TRSVSTLA2613 ISIN Kodlu Tahvilin Kupon ve Anapara Ödemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713110
+2026-12-17	ERCB	Finansman	TRFERCYA2614 ISIN Kodlu Finansman Bonosu İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1713104
 2026-12-17	KAYSE	Özel durum	Herhangi Bir Otoriteye Mali Tablo Verilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713097
 2026-12-17	DVRLK	Finansman	TRDDVRLA2619 ISIN Kodlu Kira Sertifikası İhracının Kupon ve Anapara Ödemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713096
 2026-12-17	OTOSR	Finansman	TRFOTSR62714 ISIN Kodlu Finansman Bonosu 2. Kupon Ödemesinin Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713095
@@ -23,9 +28,7 @@ date	code	type	summary	source	url
 2026-12-17	FIN	Finansman	MTN programı kapsamında yurtdışında ihraç edilen borçlanma aracının ihracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713013
 2026-12-17	MIATK	Özel durum	Tripy Mobility - Araç Üzeri Otonom Sürüş Donanımı ve Yazılım Entegrasyonu Ar- Ge Projesi Hak. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713002
 2026-12-17	NURVK	Finansman	TRDNVKA62744 ISIN Kodlu Kira Sertifikasının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1712983
-2026-12-17	NRBNK	Finansman	TRFNURL62727 ISIN Kodlu Finansman Bonosunun Satışının Tamamlanması (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712976
 2026-12-17	CEMAS	Sermaye	Bedelli Sermaye Artırımına İlişkin SPK Başvurusu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712963
-2026-12-17	GARFL	Finansman	TRSGFYHA2616 ISIN Kodlu İhraç İtfa	KAP	https://www.kap.org.tr/tr/Bildirim/1712960
 2026-12-17	IEYHO	Özel durum	Sahte İnternet Sitesi Hk.da	KAP	https://www.kap.org.tr/tr/Bildirim/1712886
 2026-12-17	ISSEN	Özel durum	Kepsut GES Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1712884
 2026-12-17	ISMEN	Birleşme	Futurance Kripto Varlık Alım Satım Platformu Anonim Şirketi Paylarının Satın Alınmasına İlişkin SPK Onayı.	KAP	https://www.kap.org.tr/tr/Bildirim/1712882
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-14	OYA	Özel durum	Likidite Sağlayıcılığı Aracılık Sözleşmesi Feshi	KAP	https://www.kap.org.tr/tr/Bildirim/1711341
 2026-12-14	FORTE	Temettü	Kar Payı Dağıtım Tarihinin Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1711338
 2026-12-14	LYDHO	Sermaye	İştirak Sermaye Artırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711331
-2026-12-14	GLCVY	Özel durum	Tahsili Gecikmiş Alacak Portföy Alımı İhale İptali Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711324
-2026-12-14	YKB	Halka arz	Yurtiçi borçlanma aracı ihraç tavanına ilişkin SPK onayına sunulan taslak Özet (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711321
-2026-12-14	GZNMI	Özel durum	Bağlı Ortaklığın Tasfiyesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711313
 ```
