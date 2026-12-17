@@ -16,7 +16,7 @@
     P.tab('pf-macro', async (root) => {
       const { nf, esc, kp } = P;
       if (!FD) { root.innerHTML = '<div class="pf"><p class="note">FRED verisi yükleniyor…</p></div>'; FD = await fetch('data/fred.json?v=' + new Date().toISOString().slice(0, 13)).then((r) => (r.ok ? r.json() : null)).catch(() => null); }
-      if (!FD) { root.innerHTML = '<div class="pf"><p class="note">data/fred.json henüz yok: "FRED macro" iş akışı ilk kez çalıştığında burada görünür.</p></div>'; return; }
+      if (!FD) { root.innerHTML = '<div class="pf"><p class="note">FRED verisi henüz yok. FRED, GitHub sunucularından anahtarsız indirmeyi engelliyor: repo ayarlarına ücretsiz bir FRED_API_KEY eklendiğinde "FRED macro" iş akışı veriyi çeker ve bu ekran dolar.</p></div>'; return; }
       const ref = await fetch('data/acad/ref.json').then((r) => r.json()).catch(() => ({}));
       const s = FD.s, D = (k) => (s[k] ? s[k].d.map((d, i) => ({ x: new Date(d + 'T00:00:00Z'), y: s[k].v[i] })) : []);
       const last = (k) => { const a = s[k]; return a && a.v.length ? { v: a.v[a.v.length - 1], d: a.d[a.d.length - 1] } : { v: null, d: '' }; };
