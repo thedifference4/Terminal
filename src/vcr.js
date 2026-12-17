@@ -16,7 +16,8 @@
   const tone = (v, lo, hi) => !isN(v) ? '' : v > (hi || 0) ? 'up' : v < (lo || 0) ? 'dn' : '';
   const C = { co: '#ffa028', ro: '#3cc8f0', med: '#e8e8e8', q: '#444', ex: '#8a8a8a', w: '#ff6b9a', req: '#c86bff' };
   let WANT = null; try { const h = (location.hash.match(/[#&]vcr=([^&]+)/) || [])[1]; if (h) WANT = decodeURIComponent(h); } catch (e) { /* ignore */ }
-  const S = { d: null, err: null, m: 'BIST', sec: '', u: '', q: '', subj: null, eng: null, sort: ['roic_r', -1] };
+  const S = { d: null, err: null, m: 'BIST', sec: '', u: '', q: '', subj: null, eng: null, sort: ['roic_r', -1], from: 0 };
+  try { S.from = +sessionStorage.getItem('vc-from') || 0; } catch (e) { /* ignore */ }
   const CSS = `.vc-grid{display:grid;grid-template-columns:300px 1fr;gap:4px;align-items:start}@media(max-width:900px){.vc-grid{grid-template-columns:1fr}}
 .vc-pick .bd{padding:6px}.vc-pick select,.vc-pick input{font:inherit;font-size:11px;background:#000;color:var(--yl);border:1px solid #3a3a3a;padding:3px 5px;width:100%;margin-bottom:4px}
 .vc-seg{display:flex;gap:2px;margin-bottom:4px}.vc-seg button,.vc-btn{font:inherit;font-size:10px;background:#141414;color:var(--mu);border:1px solid #2a2a2a;padding:3px 7px;cursor:pointer}
@@ -33,7 +34,9 @@
   const NS = () => S.d.years.length + 1;                 // year slots + LTM
   const LT = () => S.d.years.length;                     // index of the LTM slot
   const xOf = (i, ltm) => i < LT() ? new Date(Date.UTC(Y()[i], 11, 31)) : ltm ? new Date(Date.UTC(Math.floor(ltm), Math.round((ltm % 1) * 12) - 1, 28)) : null;
-  const pts = (a, ltm, clip) => (a || []).map((y, i) => ({ x: xOf(i, ltm), y: isN(y) ? (clip ? Math.max(clip[0], Math.min(clip[1], y)) : y) : null })).filter((p) => p.x && p.y != null);
+  const pts = (a, ltm, clip) => (a || []).map((y, i) => ({ x: xOf(i, ltm), y: isN(y) ? (clip ? Math.max(clip[0], Math.min(clip[1], y)) : y) : null })).filter((p) => p.x && p.y != null && p.x.getUTCFullYear() >= S.from);
+  const sub = (a, b) => (a || []).map((x, i) => isN(x) && b && isN(b[i]) ? x - b[i] : null);
+  const medOf = (xs) => { const v = xs.filter(isN).sort((p, q) => p - q); return v.length ? v[v.length >> 1] : null; };
   const lastI = (a) => { for (let i = (a || []).length - 1; i >= 0; i--) if (isN(a[i])) return i; return -1; };
   const lastV = (a) => { const i = lastI(a); return i >= 0 ? a[i] : null; };
   const grp = (m, sec) => S.d.agg[sec ? m + '|' + sec : m];
@@ -54,8 +57,9 @@
     ROOT = el;
     if (!document.getElementById('vc-css')) { const st = document.createElement('style'); st.id = 'vc-css'; st.textContent = CSS; document.head.appendChild(st); }
     el.innerHTML = '<div class="vc-grid"><div class="pn vc-pick"><h2><span class="n">VCR</span>Company, sector or exchange</h2><div class="bd" id="vc-pick">loading…</div></div><div id="vc-main"></div></div>';
-    $('#vc-main').innerHTML = '<div class="pn"><div class="bd"><p class="note">Value creation: does the company earn more on its capital (ROIC) than that capital costs (WACC), does new capital earn enough (RONIC), and is it reinvesting what its growth requires? Pick a company, a sector or a whole exchange on the left.</p></div></div>';
+    $('#vc-main').innerHTML = '<div class="pn"><div class="bd"><p class="note">Value creation: does the company earn more on its capital (ROIC) than that capital costs (WACC), does new capital earn enough (RONIC), is it reinvesting what its growth requires, and what growth does the price today (P/E, EV/NOPAT) already assume? BIST history from FY2009. Pick a company, a sector or a whole exchange on the left.</p></div></div>';
     fetch('data/dcf/vc.json?v=' + new Date().toISOString().slice(0, 13), { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('vc.json · HTTP ' + r.status); return r.json(); }).then((d) => {
+      Object.values(d.co).forEach((c) => { if (c.o) { [...d.keys, ...d.amt].forEach((k) => { if (c[k]) c[k] = Array(c.o).fill(null).concat(c[k]); }); delete c.o; } });
       S.d = d; pick();
       if (!window.TTdcfList && !Object.values(d.co).some((c) => c.u)) fetch('data/dcf/list.json', { cache: 'no-cache' }).then((r) => r.json()).then((l) => { window.TTdcfList = window.TTdcfList || l.rows; pick(); }).catch(() => {});
       const k = WANT; if (k && /^ETF:/.test(k)) { S.m = 'ETF'; pick(); openEtf(k.slice(4)); } else if (k === 'ETF') { S.m = 'ETF'; pick(); openEtfAll(); } else if (k && S.d.co[k]) openCo(k); else if (k && S.d.agg[k]) openGrp(...k.split('|')); else openGrp('BIST');
@@ -125,18 +129,25 @@
 
   function panels() {
     const co = S.subj.t === 'co';
-    return `<div class="vc-g2" style="margin-top:4px">
+    const per = [[0, 'All years'], [new Date().getUTCFullYear() - 10, 'Last 10y'], [new Date().getUTCFullYear() - 5, 'Last 5y']];
+    return `<div class="vc-seg" id="vc-per" style="margin-top:4px">${per.map(([v, l]) => `<button data-f="${v}" aria-pressed="${S.from === v}">${l}</button>`).join('')}<span class="mu" style="font-size:10px;align-self:center;margin-left:6px">${S.subj.c && S.subj.c.m === 'US' || S.subj.m === 'US' ? 'US statements cover the last 4–5 fiscal years' : 'BIST: FY2009 → LTM · shaded: historical-cost years with 20%+ inflation (ROIC reads high) and the FY2022–23 switch to IAS 29'}</span></div>
+    <div class="vc-g2" style="margin-top:4px">
       <div class="pn"><h2><span class="n">VCR 1</span>Returns vs cost of capital<span class="s">real, % · ${co ? 'company vs sector median and quartiles, exchange median' : 'aggregate, median and quartiles'}</span></h2><div class="bd"><div class="tt-chart" id="vc-c1" style="min-height:260px"></div><ul class="vc-read" id="vc-read"></ul></div></div>
-      <div class="pn"><h2><span class="n">VCR 2</span>Realised growth<span class="s">real revenue growth, %</span></h2><div class="bd"><div class="tt-chart" id="vc-c2" style="min-height:260px"></div><p class="note">TRY: growth deflated by December CPI; IAS 29 years only (from FY2024, so both years are inflation-adjusted). US: nominal less 2.3% long-run inflation.</p></div></div>
+      <div class="pn"><h2><span class="n">VCR 2</span>Realised growth<span class="s">real revenue growth, %</span></h2><div class="bd"><div class="tt-chart" id="vc-c2" style="min-height:260px"></div><p class="note">TRY: to FY2021 nominal growth deflated by average CPI; from FY2024 IAS 29 growth deflated by December CPI; FY2022–23 left out (basis switch). US: nominal less 2.3% long-run inflation.</p></div></div>
       <div class="pn"><h2><span class="n">VCR 3</span>Reinvestment: actual vs required<span class="s">% of NOPAT</span></h2><div class="bd"><div class="tt-chart" id="vc-c3" style="min-height:260px"></div><p class="note">Actual = change in invested capital / NOPAT (in this year's prices for TRY), so leased and acquired assets count, not only capex. Required = growth / ROIC (3-year averages): what the growth achieved would have needed at the return the business earns. Actual well above required: capital is going in faster than returns come out (or new capital earns less); below: growth from better returns or pricing. Clipped at −150% / +400%.</p></div></div>
       <div class="pn"><h2><span class="n">VCR 4</span>Debt tax shield (APV component)<span class="s">interest × tax rate, % of NOPAT</span></h2><div class="bd"><div class="tt-chart" id="vc-c4" style="min-height:260px"></div></div></div>
     </div>
+    <div class="vc-g2" style="margin-top:4px">
+      <div class="pn"><h2><span class="n">VCR 9</span>Economic spread &amp; economic profit<span class="s">ROIC − WACC (real, pp) · profit above the cost of capital</span></h2><div class="bd"><div class="tt-chart" id="vc-c5" style="min-height:240px"></div><div class="tw" id="vc-ep"></div></div></div>
+      <div class="pn"><h2><span class="n">VCR 10</span>P/E and EV/NOPAT over time<span class="s">year-end price × today's share count ÷ earnings</span></h2><div class="bd"><div class="tt-chart" id="vc-c6" style="min-height:240px"></div><p class="note">P/E = market cap ÷ net income to parent (loss years and P/E above 200 left out). EV/NOPAT = (market cap + debt − cash − investments + minorities) ÷ NOPAT: the multiple the value-driver formula explains (VCR 11). BIST prices from 2007 (split-adjusted, so rights issues can distort older years); US from the weekly price file.</p></div></div>
+    </div>
+    <div class="pn" style="margin-top:4px"><h2><span class="n">VCR 11</span>What the price implies<span class="s">value driver: EV/NOPAT = (1 − g / RONIC) / (WACC − g), real</span></h2><div class="bd"><div class="tw" id="vc-imp"></div></div></div>
     <div class="vc-g2" style="margin-top:4px">
       <div class="pn"><h2><span class="n">VCR 5</span>Enterprise value → equity value<span class="s">bridge, ${co ? S.subj.c.cur : S.subj.m === 'BIST' ? 'TRY' : 'USD'} mn</span></h2><div class="bd"><div class="tw" id="vc-br"></div></div></div>
       <div class="pn"><h2><span class="n">VCR 6</span>${co ? 'APV over time' : 'Position'}<span class="s">${co ? 'unlevered value + tax shields, forecast years (DCF assumptions)' : 'latest values vs the exchange'}</span></h2><div class="bd"><div class="tw" id="vc-apv">${co ? '<p class="note">running the DCF engine…</p>' : ''}</div></div></div>
     </div>
     ${co ? '<div class="pn" style="margin-top:4px"><h2><span class="n">VCR 7</span>Where the company stands<span class="s">latest value vs its sector and exchange</span></h2><div class="bd"><div class="tw" id="vc-pos"></div></div></div>' : ''}
-    <details class="nt"><summary>Definitions &amp; method</summary><p class="note">NOPAT = EBIT × (1 − 25%). Invested capital = total equity + financial debt (incl. leases where reported) − cash − short-term investments, averaged over the year. ROIC = NOPAT / invested capital; for TRY reports from FY2023 (IAS 29, inflation-adjusted) the ratio is already real and last year's capital is restated by the year's CPI first; earlier historical-cost TRY years are left out because 60%+ inflation makes them incomparable. RONIC = change in NOPAT / change in invested capital over 3 years (2 if history is short), in this year's prices; skipped when capital moved less than 3%. WACC today = rf (US 10y) + β (Blume-adjusted regression) × (mature ERP + country risk premium = CDS × Damodaran equity/bond volatility ratio); Kd = rf + CDS + synthetic-rating spread from interest cover; weights at market value; converted to real with 2.3% US inflation, so it compares with real ROIC in both TRY and USD. It is a single, current figure (no history). Medians and quartiles are across the companies with a value that year; aggregates are sums of the same companies in both years. Companies reporting in USD (e.g. THY, Pegasus) are deflated like TRY reporters, which overstates their real growth. Source: KAP statements (İş Yatırım), SEC XBRL; market inputs as on the DCF page.</p></details>`;
+    <details class="nt"><summary>Definitions &amp; method</summary><p class="note">NOPAT = EBIT × (1 − 25%). Invested capital = total equity + financial debt (incl. leases where reported) − cash − short-term investments, averaged over the year. ROIC = NOPAT / invested capital; for TRY reports from FY2023 (IAS 29, inflation-adjusted) the ratio is already real and last year's capital is restated by the year's CPI first; historical-cost years to FY2021 (statements back to 2008) get the same restatement as an approximation, but fixed assets stay at old cost, so ROIC reads high when inflation is high (shaded years); FY2022 is stored as the restated IAS 29 comparative and is compared with neither neighbour. RONIC = change in NOPAT / change in invested capital over 3 years (2 if history is short), in this year's prices; skipped when capital moved less than 3%. WACC today = rf (US 10y) + β (Blume-adjusted regression) × (mature ERP + country risk premium = CDS × Damodaran equity/bond volatility ratio); Kd = rf + CDS + synthetic-rating spread from interest cover; weights at market value; converted to real with 2.3% US inflation, so it compares with real ROIC in both TRY and USD. WACC history (VCR 1, 9): each year-end's US 10y yield and Damodaran implied ERP, Turkey's country premium from its Moody's rating then (today's default spread for that rating × the volatility ratio), the company's current beta and rating spread, and debt weights at that year-end's market value; an approximation for comparing with ROIC through time. Economic profit = (ROIC − WACC) × average invested capital. P/E and EV/NOPAT use year-end prices × today's share count. Medians and quartiles are across the companies with a value that year; aggregates are sums of the same companies in both years. Companies reporting in USD (e.g. THY, Pegasus) are deflated like TRY reporters, which overstates their real growth. Source: KAP statements (İş Yatırım), SEC XBRL; market inputs as on the DCF page.</p></details>`;
   }
 
   // ---------------------------------------------------------------- charts
@@ -147,23 +158,71 @@
     const band = (g, k, pre) => g ? [ln(pre + ' median', C.med, pts(g.med[k]), { dash: true, width: 1.4 }), ln(pre + ' Q1', C.q, pts(g.q1[k]), { dash: true, width: 1 }), ln(pre + ' Q3', C.q, pts(g.q3[k]), { dash: true, width: 1 })] : [];
     const exMed = (k) => s.ex && (co || s.t === 'sec') ? [ln('Exchange median', C.ex, pts(s.ex.med[k]), { dash: true, width: 1 })] : [];
     const fmt = { yFmt: (v) => nf(v, 0) + '%', tipFmt: (v) => nf(v, 1) + '%', height: 260, xTickFmt: (x) => (x.getUTCMonth() === 11 ? 'FY' : 'LTM ') + String(x.getUTCFullYear()).slice(2) };
+    document.querySelectorAll('#vc-per button').forEach((b) => { b.onclick = () => { S.from = +b.dataset.f; try { sessionStorage.setItem('vc-from', S.from); } catch (e) { /* ignore */ } document.querySelectorAll('#vc-per button').forEach((x) => x.setAttribute('aria-pressed', x === b)); charts(); }; });
+    const bist = (co ? c.m : s.m) === 'BIST';
+    const bands = bist ? [...(S.d.hc || []).filter((y) => y <= 2021 && (S.d.cpi || {})[y] >= 20).map((y) => ({ y, color: 'rgba(255,160,40,0.10)' })), { y: 2022, color: 'rgba(255,255,255,0.07)' }, { y: 2023, color: 'rgba(255,255,255,0.07)' }]
+      .filter((b) => b.y >= S.from).map((b) => ({ x0: new Date(Date.UTC(b.y, 6, 1)), x1: new Date(Date.UTC(b.y + 1, 5, 30)), color: b.color })) : [];
     const draw = (id, ser, o) => { const el = $(id); if (!el) return; const ss = ser.filter((x) => x.values.length); if (!ss.length) { el.innerHTML = '<p class="note">Not enough history.</p>'; return; }
       const xs = [...new Set(ss.flatMap((x) => x.values.map((p) => +p.x)))].sort((a, b) => a - b).map((t) => new Date(t));
-      TT.chart(el, ss, Object.assign({ xTicks: xs }, fmt, o || {})); };
+      TT.chart(el, ss, Object.assign({ xTicks: xs, bands }, fmt, o || {})); };
     const W = co ? c.w.wacc_r : a.med.wacc_r[LT()];
-    const wref = isN(W) ? [{ y: W, label: 'WACC real ' + nf(W, 1) + '%', color: C.w }] : [];
+    const wref = [];
+    const mult = { yFmt: (v) => nf(v, 0) + 'x', tipFmt: (v) => nf(v, 1) + 'x', height: 240 };
     if (co) {
-      draw('#vc-c1', [ln('ROIC ' + s.k, C.co, pts(c.roic_r, ltm), { width: 2.6, dots: true }), ln('RONIC ' + s.k, C.ro, pts(c.ronic_r, ltm, [-100, 150]), { dots: true, width: 1.4 }), ...band(s.sec, 'roic_r', 'Sector ROIC'), ...exMed('roic_r')], { refs: wref });
+      draw('#vc-c1', [ln('ROIC ' + s.k, C.co, pts(c.roic_r, ltm), { width: 2.6, dots: true }), ln('WACC ' + s.k, C.w, pts(c.wh, ltm), { width: 2, dots: true }), ln('RONIC ' + s.k, C.ro, pts(c.ronic_r, ltm, [-100, 150]), { dots: true, width: 1.4 }), ...band(s.sec, 'roic_r', 'Sector ROIC'), ...exMed('roic_r')], { refs: wref });
+      draw('#vc-c5', [ln('Spread ' + s.k, C.co, pts(sub(c.roic_r, c.wh), ltm, [-40, 60]), { width: 2.6, dots: true }), ln('Sector median spread', C.med, pts(s.sec && sub(s.sec.med.roic_r, s.sec.med.wh), null, [-40, 60]), { dash: true, width: 1.4 }), ln('Exchange median spread', C.ex, pts(s.ex && sub(s.ex.med.roic_r, s.ex.med.wh), null, [-40, 60]), { dash: true, width: 1 })], { refs: [{ y: 0, label: 'value line', color: '#666' }], yFmt: (v) => sg(v, 0), tipFmt: (v) => sg(v, 1) + ' pp', height: 240 });
+      draw('#vc-c6', [ln('P/E ' + s.k, C.co, pts(c.pe, ltm, [0, 120]), { width: 2.6, dots: true }), ln('EV/NOPAT ' + s.k, C.ro, pts(c.evn, ltm, [0, 120]), { width: 1.6, dots: true }), ln('Sector median P/E', C.med, pts(s.sec && s.sec.med.pe), { dash: true, width: 1.4 }), ln('Exchange median P/E', C.ex, pts(s.ex && s.ex.med.pe), { dash: true, width: 1 })], mult);
       draw('#vc-c2', [ln('Growth ' + s.k, C.co, pts(c.g_r, ltm), { width: 2.6, dots: true }), ...band(s.sec, 'g_r', 'Sector'), ...exMed('g_r')], { refs: [{ y: 0, label: '', color: '#444' }] });
       draw('#vc-c3', [ln('Actual ' + s.k, C.co, pts(c.rr, ltm, [-150, 400]), { width: 2.6, dots: true }), ln('Required ' + s.k, C.req, pts(c.rr_req, ltm, [-150, 400]), { width: 1.8, dots: true }), ln('Sector median, actual', C.med, pts(s.sec && s.sec.med.rr, null, [-150, 400]), { dash: true, width: 1.2 }), ln('Sector median, required', C.ex, pts(s.sec && s.sec.med.rr_req, null, [-150, 400]), { dash: true, width: 1 })], { refs: [{ y: 0, label: '', color: '#444' }] });
       draw('#vc-c4', [ln('Tax shield / NOPAT ' + s.k, C.co, pts(c.ts_n, ltm), { width: 2.6, dots: true }), ...band(s.sec, 'ts_n', 'Sector'), ...exMed('ts_n')]);
     } else {
       const P = s.t === 'sec' ? 'Sector' : 'Exchange';
-      draw('#vc-c1', [ln('ROIC aggregate', C.co, pts(a.sum.roic), { width: 2.6, dots: true }), ln('RONIC median', C.ro, pts(a.med.ronic_r, null, [-100, 150]), { dots: true, width: 1.4 }), ...band(a, 'roic_r', P + ' ROIC'), ...exMed('roic_r')], { refs: wref });
+      draw('#vc-c1', [ln('ROIC aggregate', C.co, pts(a.sum.roic), { width: 2.6, dots: true }), ln('WACC median', C.w, pts(a.med.wh), { width: 2, dots: true }), ln('RONIC median', C.ro, pts(a.med.ronic_r, null, [-100, 150]), { dots: true, width: 1.4 }), ...band(a, 'roic_r', P + ' ROIC'), ...exMed('roic_r')], { refs: wref });
+      draw('#vc-c5', [ln('Aggregate ROIC − median WACC', C.co, pts(sub(a.sum.roic, a.med.wh), null, [-40, 60]), { width: 2.6, dots: true }), ln('Median ROIC − median WACC', C.med, pts(sub(a.med.roic_r, a.med.wh), null, [-40, 60]), { dash: true, width: 1.4 }), ...(s.t === 'sec' ? [ln('Exchange (median)', C.ex, pts(sub(s.ex.med.roic_r, s.ex.med.wh), null, [-40, 60]), { dash: true, width: 1 })] : [])], { refs: [{ y: 0, label: 'value line', color: '#666' }], yFmt: (v) => sg(v, 0), tipFmt: (v) => sg(v, 1) + ' pp', height: 240 });
+      draw('#vc-c6', [ln('P/E aggregate', C.co, pts(a.sum.pe, null, [0, 120]), { width: 2.6, dots: true }), ...band(a, 'pe', P + ' P/E'), ln('EV/NOPAT median', C.ro, pts(a.med.evn, null, [0, 120]), { width: 1.4, dots: true }), ...exMed('pe')], mult);
       draw('#vc-c2', [ln('Growth aggregate', C.co, pts(a.sum.g), { width: 2.6, dots: true }), ...band(a, 'g_r', P), ...exMed('g_r')], { refs: [{ y: 0, label: '', color: '#444' }] });
       draw('#vc-c3', [ln('Actual, aggregate', C.co, pts(a.sum.rr, null, [-150, 400]), { width: 2.6, dots: true }), ln('Actual, median', C.med, pts(a.med.rr, null, [-150, 400]), { dash: true, width: 1.4 }), ln('Required, median', C.req, pts(a.med.rr_req, null, [-150, 400]), { width: 1.8, dots: true })], { refs: [{ y: 0, label: '', color: '#444' }] });
       draw('#vc-c4', [ln('Tax shield / NOPAT, aggregate', C.co, pts(a.sum.ts_n), { width: 2.6, dots: true }), ...band(a, 'ts_n', P), ...exMed('ts_n')]);
     }
+    epTable(); implied();
+  }
+
+  // ---------------------------------------------------------------- economic profit and the price's implied growth
+  function epTable() {
+    const s = S.subj, el = $('#vc-ep'); if (!s || !el) return;
+    const co = s.t === 'co', src = co ? s.c : s.a.sum, cur = co ? s.c.cur : s.m === 'BIST' ? 'TRY' : 'USD';
+    const idx = Y().map((y, i) => i).filter((i) => isN(src.ep[i]) && src.ep[i] !== 0 && Y()[i] >= S.from).slice(-7);
+    if (co && isN(src.ep[LT()])) idx.push(LT());
+    if (!idx.length) { el.innerHTML = ''; return; }
+    const lab = (i) => i === LT() ? 'LTM' : 'FY' + String(Y()[i]).slice(2);
+    const fy = idx.filter((i) => i !== LT()), cum = d3.sum(fy, (i) => src.ep[i]);
+    const share = isN(src.nopat[idx[idx.length - 1]]) && src.nopat[idx[idx.length - 1]] > 0 ? src.ep[idx[idx.length - 1]] / src.nopat[idx[idx.length - 1]] * 100 : null;
+    el.innerHTML = `<table class="tb vc-tb">${th(['', ...idx.map(lab), 'Σ FY'])}${tr(['Economic profit, ' + cur + ' mn', ...idx.map((i) => `<span class="${tone(src.ep[i])}">${mn(src.ep[i])}</span>`), `<b class="${tone(cum)}">${mn(cum)}</b>`])}${tr(['NOPAT', ...idx.map((i) => mn(src.nopat[i])), ''], 'sub')}</table>
+      <p class="note">Economic profit = (ROIC − WACC) × invested capital: the profit left after paying for all the capital. Latest: ${pc(share, 0)} of NOPAT. ${co ? '' : 'Group: sum of the companies\' own economic profits. '}TRY amounts in each year's prices.</p>`;
+  }
+  function implied() {
+    const s = S.subj, el = $('#vc-imp'); if (!s || !el) return;
+    const co = s.t === 'co', c = s.c, a = s.a;
+    const W = co ? c.w.wacc_r : a.med.wh[LT()], src = co ? c : a.sum;
+    const rr = co ? c.roic_r : a.sum.roic, rs = rr.slice(0, LT() + 1).filter(isN).slice(-3), R = rs.length ? d3.mean(rs) : null;
+    const nopat = isN(src.nopat[LT()]) ? src.nopat[LT()] : src.nopat[lastI(src.nopat.slice(0, LT()))];
+    const ev = co ? c.w.ev : a.ev, M = isN(ev) && isN(nopat) && nopat > 0 ? ev / nopat : null;
+    const pe = co ? c.pe[LT()] : a.sum.pe[LT()];
+    const peH = medOf((co ? c.pe : a.sum.pe).slice(0, LT()).filter((x, i) => Y()[i] >= new Date().getUTCFullYear() - 6));
+    const peS = co && s.sec ? s.sec.med.pe[LT()] : s.t === 'sec' && s.ex ? s.ex.med.pe[LT()] : null;
+    if (!isN(W) || !isN(M)) { el.innerHTML = '<p class="note">Needs positive NOPAT, an enterprise value and a WACC.</p>'; return; }
+    const w = W / 100, Rr = isN(R) ? R / 100 : null;
+    const just = (g, ron) => g < w - 0.0025 && ron > 0 ? (1 - g / ron) / (w - g) : null;
+    const gImp = (ron) => { const den = M - 1 / ron; return ron > 0 && den > 0 ? (M * w - 1) / den : null; };
+    const ss = 1 / w, gv = 1 - ss / M;
+    const gs = [0, 0.01, 0.02, 0.03, 0.04, 0.05].filter((g) => g < w - 0.0025);
+    const rons = [['RONIC = WACC (no value created)', w], ...(isN(Rr) && Rr > 0 ? [['RONIC = ROIC, 3y avg (' + pc(R) + ')', Rr]] : []), ['RONIC = 2 × WACC', 2 * w]];
+    let h = `<div class="kv">${[['EV / NOPAT', nf(M, 1) + 'x', (co ? 'today\'s EV ÷ ' : 'Σ EV ÷ Σ ') + 'LTM NOPAT'], ['P/E', isN(pe) ? nf(pe, 1) + 'x' : '—', (isN(peH) ? 'own 6y median ' + nf(peH, 1) + 'x' : '') + (isN(peS) ? (isN(peH) ? ' · ' : '') + (co ? 'sector' : 'exchange') + ' median ' + nf(peS, 1) + 'x' : '')],
+      ['NO-GROWTH VALUE', nf(ss, 1) + 'x', '1 ÷ WACC (' + pc(W) + ')'], ['VALUE FROM GROWTH', pc(gv * 100, 0), 'share of EV above no-growth value', tone(gv * 100)],
+      ['IMPLIED REAL GROWTH', isN(Rr) && isN(gImp(Rr)) ? pc(gImp(Rr) * 100) : '—', isN(Rr) && Rr <= w ? 'ROIC ' + pc(R) + ' ≤ WACC: growth at these returns lowers value, so it cannot explain a price above ' + nf(ss, 1) + 'x' : 'perpetual, if new capital earns ROIC ' + pc(R)], ['… IF RONIC = 2×WACC', isN(gImp(2 * w)) ? pc(gImp(2 * w) * 100) : '—', 'more growth needed when returns are lower']].map(([l, v, cc, t]) => `<div><div class="l">${l}</div><div class="v ${t || ''}">${v}</div><div class="c">${cc}</div></div>`).join('')}</div>`;
+    h += `<table class="tb vc-tb" style="margin-top:6px">${th(['Justified EV/NOPAT', ...gs.map((g) => 'g ' + pc(g * 100, 0))])}${rons.map(([l, r]) => tr([l, ...gs.map((g) => { const v = just(g, r); return isN(v) ? `<span class="${v < M ? 'dn' : 'up'}">${nf(v, 1)}x</span>` : '—'; })])).join('')}</table>
+      <p class="note">Green: the formula gives more than the market pays (${nf(M, 1)}x), red: less. With RONIC = WACC growth adds nothing and every cell equals 1 ÷ WACC; only returns above WACC turn growth into value. "Implied real growth" solves the formula for g at today's multiple. All real; uses trailing NOPAT, so a fast grower's multiple looks richer than on next year's NOPAT. ${co ? 'P/E is on net income, so leverage and non-operating items move it away from EV/NOPAT.' : ''}</p>`;
+    el.innerHTML = h;
   }
 
   // ---------------------------------------------------------------- reading
@@ -175,8 +234,16 @@
     if (isN(pR)) b.push(`ROIC is at the ${pR}th percentile of its sector.`);
     return b.map((x) => `<li>${x}</li>`).join('');
   }
-  function readCo() { const c = S.subj.c, iR = lastI(c.roic_r); $('#vc-read').innerHTML = bullets(c.roic_r[iR], c.w.wacc_r, lastV(c.ronic_r), lastV(c.g_r), lastV(c.rr), lastV(c.rr_req), pctile('roic_r', iR, c.m, c.sec, c.roic_r[iR]), 'the company'); }
-  function readGrp() { const a = S.subj.a; $('#vc-read').innerHTML = bullets(lastV(a.med.roic_r), a.med.wacc_r[LT()], lastV(a.med.ronic_r), lastV(a.sum.g), lastV(a.sum.rr), lastV(a.med.rr_req), null, 'the median company'); }
+  function history(r, w, pe, who) {
+    const yrs = Y().map((y, i) => i).filter((i) => isN(r[i]) && isN(w[i]));
+    const b = [];
+    if (yrs.length >= 4) { const up = yrs.filter((i) => r[i] > w[i]).length; b.push(`Since FY${Y()[yrs[0]]} ${who} earned above its cost of capital in <b>${up} of ${yrs.length}</b> years (average spread ${sg(d3.mean(yrs, (i) => r[i] - w[i]))} pp).`); }
+    const pv = pe.slice(0, LT()).map((x, i) => ({ x, y: Y()[i] })).filter((o) => isN(o.x)), now = pe[LT()];
+    if (isN(now) && pv.length >= 3) { const m = medOf(pv.map((o) => o.x)); b.push(`P/E ${nf(now, 1)}x vs a median of ${nf(m, 1)}x over FY${pv[0].y}–${String(pv[pv.length - 1].y).slice(2)}: ${now > m * 1.25 ? '<span class="dn">priced above its own history</span>' : now < m * 0.8 ? '<span class="up">priced below its own history</span>' : 'in line with its own history'} (VCR 10–11).`); }
+    return b.map((x) => `<li>${x}</li>`).join('');
+  }
+  function readCo() { const c = S.subj.c, iR = lastI(c.roic_r); $('#vc-read').innerHTML = bullets(c.roic_r[iR], c.w.wacc_r, lastV(c.ronic_r), lastV(c.g_r), lastV(c.rr), lastV(c.rr_req), pctile('roic_r', iR, c.m, c.sec, c.roic_r[iR]), 'the company') + history(c.roic_r, c.wh, c.pe, 'the company'); }
+  function readGrp() { const a = S.subj.a; $('#vc-read').innerHTML = bullets(lastV(a.med.roic_r), a.med.wacc_r[LT()], lastV(a.med.ronic_r), lastV(a.sum.g), lastV(a.sum.rr), lastV(a.med.rr_req), null, 'the median company') + history(a.sum.roic, a.med.wh, a.sum.pe, 'the group (aggregate)'); }
 
   // ---------------------------------------------------------------- tables
   const th = (h) => `<tr>${h.map((x, i) => `<th${i ? ' class="r"' : ''}>${x}</th>`).join('')}</tr>`;
@@ -195,13 +262,14 @@
     const mk = (k, sign) => L == null ? '—' : mn(isN(src[k][L]) ? sign * src[k][L] : null);
     const head = ['', ...idx.map(lab), 'Market today', ...(co ? ['DCF model'] : [])];
     const rows = [
-      ['<b>Enterprise value</b>', ...idx.map(() => '—'), mn(evM), ...(co ? [F ? mn(F.ev / u) : '…'] : [])],
+      ['<b>Enterprise value</b>', ...idx.map((i) => isN(src.mcy && src.mcy[i]) && i !== LT() ? mn(src.mcy[i] + (src.debt[i] || 0) - (src.cash[i] || 0) - (src.nonop[i] || 0) + (src.mi[i] || 0)) : '—'), mn(evM), ...(co ? [F ? mn(F.ev / u) : '…'] : [])],
       ['+ Cash &amp; short-term investments', ...col('cash', 1), mk('cash', 1), ...(co ? [F ? mn((E.E.fcfe.cash0 || 0) / u) : '…'] : [])],
       ['+ Non-operating investments', ...col('nonop', 1), mk('nonop', 1), ...(co ? [F ? mn(F.nonop / u) : '…'] : [])],
       ['− Financial debt (incl. leases)', ...col('debt', -1), mk('debt', -1), ...(co ? [F ? mn(-(F.nd + (E.E.fcfe.cash0 || 0)) / u) : '…'] : [])],
       ['− Minority interests', ...col('mi', -1), mk('mi', -1), ...(co ? [F ? mn(-F.mi / u) : '…'] : [])]];
-    const eqRow = ['<b>= Equity value</b>', ...idx.map((i) => mn(src.eqP[i]) + ' <span class="mu">book</span>'), mn(mc), ...(co ? [F ? mn(F.eq / u) : '…'] : [])];
-    let h = `<table class="tb vc-tb">${th(head)}${rows.map((r, k) => tr(r, k ? '' : 'tot')).join('')}${tr(eqRow, 'tot')}`;
+    const eqRow = ['<b>= Equity value</b>', ...idx.map((i) => isN(src.mcy && src.mcy[i]) && i !== LT() ? mn(src.mcy[i]) : '—'), mn(mc), ...(co ? [F ? mn(F.eq / u) : '…'] : [])];
+    const bookRow = ['Book equity (parent)', ...idx.map((i) => mn(src.eqP[i])), mk('eqP', 1), ...(co ? [''] : [])];
+    let h = `<table class="tb vc-tb">${th(head)}${rows.map((r, k) => tr(r, k ? '' : 'tot')).join('')}${tr(eqRow, 'tot')}${tr(bookRow, 'sub')}`;
     if (co) {
       const sh = s.c.sh;
       h += tr(['÷ Shares (mn)', ...idx.map(() => ''), mn(sh / u), F ? mn(F.sh / u) : '…'], 'sub') + tr(['<b>= Value per share</b>', ...idx.map(() => ''), nf(s.c.px, 2), F ? nf(F.ps, 2) : '…'], 'tot');
@@ -210,7 +278,7 @@
     h += '</table>';
     const ndev = isN(nd) && isN(evM) && evM ? nd / evM * 100 : null;
     const secND = (() => { const g = co ? s.sec : null; if (!g) return null; const xs = members(s.c.m, s.c.sec).map(([, c]) => { const n = (c.debt[L] || 0) - (c.cash[L] || 0) - (c.nonop[L] || 0) + (c.mi[L] || 0); return c.w && c.w.ev ? n / c.w.ev * 100 : null; }).filter(isN).sort((x, y) => x - y); return xs.length ? xs[xs.length >> 1] : null; })();
-    h += `<p class="note">Net claims ahead of shareholders (debt − cash − investments + minorities) = <b>${pc(ndev)}</b> of today's enterprise value${isN(secND) ? `; sector median ${pc(secND)}` : ''}. Historical columns are balance-sheet items (book equity), the market column prices the equity at today's market cap${co ? ', the model column is the FCFF valuation with the DCF page\'s assumptions' + (E && E.edited ? ' (your edited ones)' : '') : ''}. TRY figures before FY2023 are historical cost.</p>`;
+    h += `<p class="note">Net claims ahead of shareholders (debt − cash − investments + minorities) = <b>${pc(ndev)}</b> of today's enterprise value${isN(secND) ? `; sector median ${pc(secND)}` : ''}. Historical columns value the equity at that year-end's market cap (EV = market cap + debt − cash − investments + minorities; — where no price is stored), with book equity below; the market column prices the equity at today's market cap${co ? ', the model column is the FCFF valuation with the DCF page\'s assumptions' + (E && E.edited ? ' (your edited ones)' : '') : ''}. TRY figures before FY2022 are historical cost.</p>`;
     $('#vc-br').innerHTML = h;
     if (co) { apvTable(); posTable(); } else posGrp();
   }
@@ -233,6 +301,8 @@
     Object.keys(KEYL).forEach((k) => { const i = lastI(c[k]); if (i < 0) return h += tr([KEYL[k], '—', '', '', '', '', '', '']);
       const g = s.sec, p = pctile(k, i, c.m, c.sec, c[k][i]);
       h += tr([KEYL[k], `<b>${pc(c[k][i])}</b>`, pc(g && g.q1[k][i]), pc(g && g.med[k][i]), pc(g && g.q3[k][i]), isN(p) ? p : '—', pc(s.ex.med[k][i]), i === LT() ? 'LTM' : 'FY' + Y()[i]]); });
+    [['pe', 'P/E'], ['evn', 'EV/NOPAT']].forEach(([k, l]) => { const i = lastI(c[k]); if (i < 0) return; const g = s.sec, p = pctile(k, i, c.m, c.sec, c[k][i]), x = (v) => isN(v) ? nf(v, 1) + 'x' : '—';
+      h += tr([l, `<b>${x(c[k][i])}</b>`, x(g && g.q1[k][i]), x(g && g.med[k][i]), x(g && g.q3[k][i]), isN(p) ? p : '—', x(s.ex.med[k][i]), i === LT() ? 'LTM' : 'FY' + Y()[i]]); });
     h += tr(['WACC (real, today)', `<b>${pc(c.w.wacc_r)}</b>`, pc(s.sec && s.sec.q1.wacc_r[LT()]), pc(s.sec && s.sec.med.wacc_r[LT()]), pc(s.sec && s.sec.q3.wacc_r[LT()]), '', pc(s.ex.med.wacc_r[LT()]), 'today']);
     el.innerHTML = h + `</table><p class="note">Sector = ${esc(c.sec)} on ${c.m === 'BIST' ? 'Borsa İstanbul' : 'the US list'} (${s.sec ? s.sec.n : 0} companies). Percentile: share of sector companies below this value in the same year.</p>`;
   }
@@ -242,6 +312,8 @@
     const AG = { roic_r: 'roic', g_r: 'g', rr: 'rr', ts_n: 'ts_n' };
     Object.keys(KEYL).forEach((k) => { const i = lastI(a.med[k]); if (i < 0) return;
       h += tr([KEYL[k], AG[k] ? pc(a.sum[AG[k]][lastI(a.sum[AG[k]])]) : '', pc(a.q1[k][i]), `<b>${pc(a.med[k][i])}</b>`, pc(a.q3[k][i]), ...(s.t === 'sec' ? [pc(s.ex.med[k][i])] : []), a.cnt[k][i]]); });
+    [['pe', 'P/E', 'pe'], ['evn', 'EV/NOPAT']].forEach(([k, l, ag]) => { const i = lastI(a.med[k]); if (i < 0) return; const x = (v) => isN(v) ? nf(v, 1) + 'x' : '—';
+      h += tr([l, ag ? x(a.sum[ag][lastI(a.sum[ag])]) : '', x(a.q1[k][i]), `<b>${x(a.med[k][i])}</b>`, x(a.q3[k][i]), ...(s.t === 'sec' ? [x(s.ex.med[k][i])] : []), a.cnt[k][i]]); });
     h += tr(['WACC (real, today)', '', pc(a.q1.wacc_r[LT()]), `<b>${pc(a.med.wacc_r[LT()])}</b>`, pc(a.q3.wacc_r[LT()]), ...(s.t === 'sec' ? [pc(s.ex.med.wacc_r[LT()])] : []), a.cnt.wacc_r[LT()]]);
     h += '</table>';
     // APV view of the group over time: debt, interest tax shield, t × debt (PV of a permanent shield)
@@ -252,10 +324,10 @@
   }
   function memTable() {
     const s = S.subj, el = $('#vc-mem'); if (!el) return;
-    const cols = [['s', 'Company'], ...(s.t === 'ex' ? [['sec', 'Sector']] : []), ['roic_r', 'ROIC'], ['ronic_r', 'RONIC'], ['wacc_r', 'WACC'], ['spr', 'Spread'], ['g_r', 'Growth'], ['rr', 'Reinv.'], ['rr_req', 'Req. reinv.'], ['ts_n', 'Shield/NOPAT'], ['mc', 'Mkt cap, bn']];
-    const rows = members(s.m, s.secN).map(([k, c]) => { const r = lastV(c.roic_r); return { s: k, n: c.n, sec: c.sec, roic_r: r, ronic_r: lastV(c.ronic_r), wacc_r: c.w.wacc_r, spr: isN(r) && isN(c.w.wacc_r) ? r - c.w.wacc_r : null, g_r: lastV(c.g_r), rr: lastV(c.rr), rr_req: lastV(c.rr_req), ts_n: lastV(c.ts_n), mc: c.mc ? c.mc / 1e3 : null }; });
+    const cols = [['s', 'Company'], ...(s.t === 'ex' ? [['sec', 'Sector']] : []), ['roic_r', 'ROIC'], ['ronic_r', 'RONIC'], ['wacc_r', 'WACC'], ['spr', 'Spread'], ['g_r', 'Growth'], ['rr', 'Reinv.'], ['rr_req', 'Req. reinv.'], ['ts_n', 'Shield/NOPAT'], ['pe', 'P/E'], ['evn', 'EV/NOPAT'], ['mc', 'Mkt cap, bn']];
+    const rows = members(s.m, s.secN).map(([k, c]) => { const r = lastV(c.roic_r); return { s: k, n: c.n, sec: c.sec, roic_r: r, ronic_r: lastV(c.ronic_r), wacc_r: c.w.wacc_r, spr: isN(r) && isN(c.w.wacc_r) ? r - c.w.wacc_r : null, g_r: lastV(c.g_r), rr: lastV(c.rr), rr_req: lastV(c.rr_req), ts_n: lastV(c.ts_n), pe: c.pe ? c.pe[LT()] : null, evn: c.evn ? c.evn[LT()] : null, mc: c.mc ? c.mc / 1e3 : null }; });
     const [k, d] = S.sort; rows.sort((x, y) => { const a = x[k], b = y[k]; if (typeof a === 'string' || typeof b === 'string') return d * String(a || '').localeCompare(String(b || '')); return (isN(a) ? (isN(b) ? d * (a - b) : -1) : 1); });
-    el.innerHTML = `<thead><tr>${cols.map(([c, l], i) => `<th data-k="${c}"${i ? ' class="r"' : ''}>${l}${S.sort[0] === c ? (S.sort[1] > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr data-s="${r.s}">${cols.map(([c], i) => i === 0 ? `<td><b class="yl">${r.s}</b> <span class="mu">${esc(String(r.n).slice(0, 34))}</span></td>` : c === 'sec' ? `<td class="r mu">${esc(r.sec)}</td>` : `<td class="r ${c === 'spr' ? tone(r.spr) : ''}">${c === 'mc' ? nf(r.mc, 1) : c === 'spr' ? sg(r.spr) : pc(r[c], c.startsWith('rr') ? 0 : 1)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    el.innerHTML = `<thead><tr>${cols.map(([c, l], i) => `<th data-k="${c}"${i ? ' class="r"' : ''}>${l}${S.sort[0] === c ? (S.sort[1] > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr data-s="${r.s}">${cols.map(([c], i) => i === 0 ? `<td><b class="yl">${r.s}</b> <span class="mu">${esc(String(r.n).slice(0, 34))}</span></td>` : c === 'sec' ? `<td class="r mu">${esc(r.sec)}</td>` : `<td class="r ${c === 'spr' ? tone(r.spr) : ''}">${c === 'mc' ? nf(r.mc, 1) : c === 'pe' || c === 'evn' ? (isN(r[c]) ? nf(r[c], 1) + 'x' : '—') : c === 'spr' ? sg(r.spr) : pc(r[c], c.startsWith('rr') ? 0 : 1)}</td>`).join('')}</tr>`).join('')}</tbody>`;
     el.querySelectorAll('th[data-k]').forEach((h) => { h.onclick = () => { S.sort = [h.dataset.k, S.sort[0] === h.dataset.k ? -S.sort[1] : -1]; memTable(); }; });
     el.querySelectorAll('tr[data-s]').forEach((r) => { r.onclick = () => openCo(r.dataset.s); });
   }
