@@ -1,19 +1,19 @@
 ## metadata
 market: us
 symbols: VNQ, REET, IGF, IPO, ARKK, PAVE, VNQI, SRVR
-timestamp: 2026-12-17T15:01:14.567050
+timestamp: 2026-12-17T15:19:54.394109
 source: yfinance
 successful_count: 8
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-VNQ	Vanguard Real Estate ETF	us	USD	95.53	385256	29.05	3.58	101.8	86.84	4162636
-REET	iShares Global REIT ETF	us	USD	26.31	143517	21.93	3.49	29.06	24.645	3053680
-IGF	iShares Global Infrastructure E	us	USD	63.06	90298	18.76	2.93	69.6	60.69	940460
-IPO	Renaissance IPO ETF	us	USD	46.72	1101	25.15	0.13	60.33	39.31	23457
-ARKK	ARK Innovation ETF	us	USD	73.97	1014982	47.74	0	94.82	62.685	5174996
-PAVE	Global X U.S. Infrastructure De	us	USD	51.2394	202480	25.34	0.82	60.43	47.77	1750571
-VNQI	Vanguard Global ex-U.S. Real Es	us	USD	42.42	18121	10.09	5.02	50.88	41.53	326368
-SRVR	Pacer Data & Infrastructure Rea	us	USD	27.7242	4844	27.01	5.19	35.81	25.532	125200
+VNQ	Vanguard Real Estate ETF	us	USD	95.565	558414	29.06	3.58	101.8	86.84	4162636
+REET	iShares Global REIT ETF	us	USD	26.3057	196595	21.93	3.49	29.06	24.645	3053680
+IGF	iShares Global Infrastructure E	us	USD	63.1801	108668	18.79	2.93	69.6	60.69	940460
+IPO	Renaissance IPO ETF	us	USD	46.72	2197	25.15	0.13	60.33	39.31	23457
+ARKK	ARK Innovation ETF	us	USD	74.225	1280341	47.91	0	94.82	62.685	5174996
+PAVE	Global X U.S. Infrastructure De	us	USD	51.43	302717	25.43	0.82	60.43	47.77	1750571
+VNQI	Vanguard Global ex-U.S. Real Es	us	USD	42.47	21515	10.1	5.02	50.88	41.53	326368
+SRVR	Pacer Data & Infrastructure Rea	us	USD	27.85	6676	27.14	5.19	35.81	25.532	125200
 ```
