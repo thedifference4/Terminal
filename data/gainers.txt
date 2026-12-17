@@ -1,7 +1,7 @@
 ## metadata
 market: bist
 symbols: XU100
-timestamp: 2026-12-17T09:03:18.333457
+timestamp: 2026-12-17T09:09:36.589061
 source: yfinance
 successful_count: 1
 failed_count: 0
@@ -11,6 +11,8 @@ timeframe: 1d
 ## stocks
 ```tsv
 symbol	name	close	change	volume	additional_indicators
-BRYAT	BRYAT	1240	6.07	49062	{}
+BRYAT	BRYAT	1233	5.47	50187	{}
+KORDS	KORDS	2.25	4.65	7612857	{}
+SASA	SASA	1.26	3.28	216756124	{}
 ```
-total_count: 1
+total_count: 3
