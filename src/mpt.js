@@ -1,4 +1,5 @@
-// Markowitz portfolio builder (modern portfolio theory): mounted in A · ANALYSIS › PORT and Equities › HMAP › Portfolio.
+// Markowitz portfolio builder (modern portfolio theory): mounted in O · PORTFOLIO › PORT and Equities › HMAP › Portfolio.
+// Expected returns: sample means, or shrunk halfway to their cross-sectional average (default), or equal (risk only).
 // The basket (US stocks of every size, BIST stocks and ETFs: US-listed and BIST) is shared by both tabs and kept in the browser (localStorage).
 // Inputs: weekly adjusted closes, up to 3 years (data/pxw/us|bist/<SYM>.tsv, scripts/pxweek.py, refreshed every trading day),
 // USD/TRY to put both markets in one currency. Long-only, weights summing to 100%, optional cap per stock.
@@ -98,18 +99,18 @@
 .mpt .wb{height:8px;background:var(--am);display:inline-block;vertical-align:middle}`;
   function mount(root) {
     if (!document.getElementById('mpt-css')) { const st = document.createElement('style'); st.id = 'mpt-css'; st.textContent = CSS; document.head.appendChild(st); }
-    const S = { cur: 'USD', years: 3, cap: 0.4, risk: 'sharpe', tgt: null, data: null, front: null, busy: false, err: '', amt: 100000 };
+    const S = { cur: 'USD', years: 3, cap: 0.4, est: 'js', risk: 'sharpe', tgt: null, data: null, front: null, busy: false, err: '', amt: 100000 };
     root.innerHTML = `<div class="mpt"><div><div class="bx"><h4>Sepet</h4><div class="chips" data-k="chips"></div>
       <div style="display:flex;gap:3px;margin-top:5px"><input data-k="add" placeholder="Ekle: AAPL, THYAO, SPY…" list="mpt-dl-${root.id}" style="flex:1;text-transform:uppercase"><select data-k="mk"><option value="auto">Otomatik</option><option value="us">ABD hisse</option><option value="bist">BIST</option><option value="etf">ETF (ABD)</option></select></div><datalist id="mpt-dl-${root.id}"></datalist>
       <div class="seg" style="margin-top:5px" data-k="pre"></div><p class="note" style="margin:4px 0 0">Ekleme: kod yaz + Enter. Equities › HMAP › US all tablosundaki “+” ve hisse kartları da buraya ekler. Sepet iki sekmede ortaktır.</p></div>
       <div class="bx"><h4>Risk tercihi</h4><div class="seg" data-k="risk"></div><div style="margin-top:6px"><span class="mu">Hedef risk (yıllık oynaklık):</span> <b data-k="tv">—</b><input type="range" data-k="tgt" min="0" max="100" value="50" style="width:100%"></div></div>
-      <div class="bx"><h4>Ayarlar</h4><div class="seg" data-k="cur"></div><div class="seg" style="margin-top:4px" data-k="yrs"></div><div class="seg" style="margin-top:4px" data-k="cap"></div>
+      <div class="bx"><h4>Ayarlar</h4><div class="seg" data-k="cur"></div><div class="seg" style="margin-top:4px" data-k="yrs"></div><div class="seg" style="margin-top:4px" data-k="cap"></div><div class="seg" style="margin-top:4px" data-k="est" title="Beklenen getiri tahmini: geçmiş ortalamalar çok gürültülüdür; daraltma uç ağırlıkları azaltır"></div>
       <div style="margin-top:5px"><span class="mu">Yatırım tutarı:</span> <input type="number" data-k="amt" value="${S.amt}" style="width:110px"> <span data-k="curl" class="mu"></span></div></div></div>
       <div><div class="kp" data-k="kp"></div><div class="bx"><h4>Etkin sınır · risk / getiri</h4><div data-k="chart"></div></div>
       <div class="bx"><h4>Önerilen portföy</h4><div class="tw"><table class="tb"><thead><tr><th>Hisse</th><th>Piyasa</th><th class="r">Ağırlık</th><th></th><th class="r">Tutar</th><th class="r">Adet (yaklaşık)</th><th class="r">Beklenen getiri</th><th class="r">Risk</th><th class="r">Risk katkısı</th></tr></thead><tbody data-k="w"></tbody></table></div></div>
       <div class="bx"><h4>Risk profillerine göre portföyler</h4><div class="tw"><table class="tb"><thead data-k="profh"></thead><tbody data-k="prof"></tbody></table></div></div>
       <div class="bx"><h4>Korelasyon (haftalık getiriler)</h4><div class="tw" data-k="corr"></div></div>
-      <p class="note">Markowitz (1952) ortalama-varyans: her risk seviyesinde en yüksek beklenen getiriyi veren ağırlıklar (etkin sınır). Girdi: haftalık düzeltilmiş kapanışlar (Yahoo Finance; ABD tüm borsalar dahil küçük şirketler, BIST), seçilen döneme göre; TL ve USD hisseler USD/TRY ile tek para birimine çevrilir. Yalnız alım (açığa satış yok), ağırlıklar toplamı %100, hisse başına üst sınır seçilebilir. Beklenen getiri = ortalama haftalık getiri × 52; risk = yıllık standart sapma (korelasyonlar %10 sıfıra büzülür). Sharpe için risksiz faiz: USD’de SOFR, TL’de TLREF. Geçmiş getiriler geleceği garanti etmez; tahmin hatasına duyarlı olduğundan üst sınır ve daha uzun dönem önerilir. Fiyatlar her işlem günü 23:40’ta güncellenir. Yatırım tavsiyesi değildir.</p></div></div>`;
+      <p class="note">Getiri tahmini: geçmiş ortalamalar en hatalı girdidir ve optimizasyon bu hatayı büyütür (tahmini getirisi en yüksek varlığa yığılır). Varsayılan, her varlığın ortalamasını sepet ortalamasına yarı yarıya daraltmaktır; “eşit” seçeneği yalnız riske bakar ve en düşük varyanslı portföyü verir. Markowitz (1952) ortalama-varyans: her risk seviyesinde en yüksek beklenen getiriyi veren ağırlıklar (etkin sınır). Girdi: haftalık düzeltilmiş kapanışlar (Yahoo Finance; ABD tüm borsalar dahil küçük şirketler, BIST), seçilen döneme göre; TL ve USD hisseler USD/TRY ile tek para birimine çevrilir. Yalnız alım (açığa satış yok), ağırlıklar toplamı %100, hisse başına üst sınır seçilebilir. Beklenen getiri = ortalama haftalık getiri × 52; risk = yıllık standart sapma (korelasyonlar %10 sıfıra büzülür). Sharpe için risksiz faiz: USD’de SOFR, TL’de TLREF. Geçmiş getiriler geleceği garanti etmez; tahmin hatasına duyarlı olduğundan üst sınır ve daha uzun dönem önerilir. Fiyatlar her işlem günü 23:40’ta güncellenir. Yatırım tavsiyesi değildir.</p></div></div>`;
     const q = (k) => root.querySelector('[data-k="' + k + '"]');
     const seg = (el, items, cur, fn) => { el.innerHTML = items.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(v) === String(cur)}">${l}</button>`).join(''); el.onclick = (e) => { const b = e.target.closest('button'); if (b) fn(b.dataset.v); }; };
     const chips = () => { const b = load(); q('chips').innerHTML = b.length ? b.map((x, i) => `<span class="chip"><b>${esc(x.s)}</b><i>${MKL(x.m)}</i><button data-i="${i}" title="Çıkar">✕</button></span>`).join('') + ` <button class="chip" data-clear="1" style="cursor:pointer">Temizle</button>` : '<span class="mu">Sepet boş. Hisse ekleyin ya da hazır sepet seçin.</span>'; };
@@ -128,6 +129,7 @@
       seg(q('cur'), [['USD', 'USD bazında'], ['TRY', 'TL bazında']], S.cur, (v) => { S.cur = v; run(); });
       seg(q('yrs'), [[1, '1 yıl'], [2, '2 yıl'], [3, '3 yıl']], S.years, (v) => { S.years = +v; run(); });
       seg(q('cap'), [[1, 'Sınırsız'], [0.5, 'Hisse başı ≤ %50'], [0.4, '≤ %40'], [0.25, '≤ %25'], [0.15, '≤ %15']], S.cap, (v) => { S.cap = +v; run(); });
+      seg(q('est'), [['hist', 'Getiri: geçmiş ortalama'], ['js', 'Getiri: ortalamaya daraltılmış (½)'], ['eq', 'Getiri: eşit (yalnız risk)']], S.est, (v) => { S.est = v; run(); });
       q('curl').textContent = S.cur;
     };
     q('tgt').addEventListener('input', () => { S.risk = 'custom'; S.tgt = +q('tgt').value / 100; show(); });
@@ -191,6 +193,9 @@
       const D = await build(b, S.cur, S.years); if (my !== tok) return;
       S.busy = false;
       if (D.err) { S.err = D.err; S.data = null; show(); return; }
+      // expected returns: sample means are noisy, so they may be shrunk halfway to the cross-sectional mean (James-Stein style)
+      // or set equal (then only risk matters: the frontier collapses to minimum variance)
+      const g = d3.mean(D.mu); D.muRaw = D.muRaw || D.mu.slice(); D.mu = D.muRaw.map((m) => (S.est === 'hist' ? m : S.est === 'js' ? 0.5 * m + 0.5 * g : g));
       const cap = Math.max(S.cap, 1 / D.mu.length + 1e-6); S.err = ''; S.data = D; S.front = frontier(D.mu, D.S, cap, rfOf(S.cur)); show();
     }
     document.addEventListener('mpt-basket', run);

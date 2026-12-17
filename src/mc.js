@@ -1,8 +1,9 @@
 // Monte Carlo simulation of a portfolio built from the shared basket (stocks: US of every size and BIST; ETFs: US-listed
-// and BIST). Mounted in A · ANALYSIS › MC and Equities › HMAP › Monte Carlo ([data-mc] hosts).
+// and BIST). Mounted in O · PORTFOLIO › MC and Equities › HMAP › Monte Carlo ([data-mc] hosts).
 // Weights: equal, or a Markowitz portfolio (min risk / medium / Sharpe), or the stocks' own current market mix.
-// Paths: weekly steps of the portfolio return, either parametric (normal with the portfolio's mean and volatility
-// from the covariance matrix) or bootstrap (resampling past weeks of the portfolio, so fat tails and skew are kept).
+// Paths: weekly steps of the portfolio return: parametric normal (portfolio mean and volatility), Student t with 5 degrees
+// of freedom (fat tails, same volatility), bootstrap (resampling past weeks, so fat tails and skew are kept) or block
+// bootstrap (4-week blocks, which also keeps volatility clustering and short-term momentum / reversal).
 // Rebalanced weekly to the target weights; optional monthly contribution. Outputs: fan chart (5/25/50/75/95th percentile),
 // terminal distribution, probability of loss / of reaching a target, 1-year VaR and CVaR, median maximum drawdown.
 (function () {
@@ -36,7 +37,7 @@
     seg(q('pre'), M.PRESETS.map(([l], i) => [i, l]), -1, (i) => M.save(M.PRESETS[+i][1].map(([s, m]) => ({ s, m }))));
     const ctl = () => {
       seg(q('wm'), [['eq', 'Eşit ağırlık'], ['min', 'Markowitz · en düşük risk'], ['mid', 'Markowitz · orta risk'], ['sharpe', 'Markowitz · en iyi Sharpe'], ['max', 'Markowitz · en yüksek getiri']], S.wm, (v) => { S.wm = v; sim(); });
-      seg(q('meth'), [['boot', 'Bootstrap (geçmiş haftalar)'], ['norm', 'Parametrik (normal)']], S.meth, (v) => { S.meth = v; sim(); });
+      seg(q('meth'), [['boot', 'Bootstrap (geçmiş haftalar)'], ['block', 'Blok bootstrap (4 hafta)'], ['t', 'Kalın kuyruk (Student t)'], ['norm', 'Parametrik (normal)']], S.meth, (v) => { S.meth = v; sim(); });
       seg(q('hor'), [[1, '1 yıl'], [3, '3 yıl'], [5, '5 yıl'], [10, '10 yıl'], [20, '20 yıl']], S.hor, (v) => { S.hor = +v; sim(); });
       seg(q('nsim'), [[1000, '1.000 senaryo'], [5000, '5.000'], [10000, '10.000']], S.n, (v) => { S.n = +v; sim(); });
       seg(q('cur'), [['USD', 'USD bazında'], ['TRY', 'TL bazında']], S.cur, (v) => { S.cur = v; run(); });
@@ -60,10 +61,14 @@
       const y1 = new Float64Array(N);
       const perMonth = 52 / 12;
       for (let k = 0; k < N; k++) {
-        let v = S.amt, pk = v, dd = 0, si = 0, yi = 0, inv = S.amt; const keep = k < 30; const path = keep ? [v] : null;
+        let v = S.amt, pk = v, dd = 0, si = 0, yi = 0, inv = S.amt, bp = 0, bi = 0; const keep = k < 30; const path = keep ? [v] : null;
         if (snap[0] === 0) { atSnap[0][k] = v; si = 1; }
         for (let t = 1; t <= T; t++) {
-          const r = S.meth === 'boot' ? port[(Math.random() * port.length) | 0] : mu + sd * randn();
+          let r;
+          if (S.meth === 'boot') r = port[(Math.random() * port.length) | 0];
+          else if (S.meth === 'block') { if (bi <= 0 || bp >= port.length) { bp = (Math.random() * (port.length - 4)) | 0; bi = 4; } r = port[bp++]; bi--; } // 4-week blocks keep volatility clustering
+          else if (S.meth === 't') { let c = 0; for (let j = 0; j < 5; j++) { const z = randn(); c += z * z; } r = mu + sd * Math.sqrt(3 / 5) * randn() / Math.sqrt(c / 5); } // Student t(5), scaled to the sample sd
+          else r = mu + sd * randn();
           v *= 1 + r; if (S.add && Math.floor(t / perMonth) !== Math.floor((t - 1) / perMonth)) { v += S.add; inv += S.add; }
           if (v > pk) pk = v; const d = v / pk - 1; if (d < dd) dd = d;
           if (t === 52) y1[k] = v;
@@ -96,7 +101,7 @@
       kp.innerHTML = [['Medyan vade sonu değeri', cs + nf(med, 0)], [S.add ? 'Yatırılan toplam' : 'Medyan yıllık bileşik getiri', S.add ? cs + nf(inv, 0) : pc(cagr), cagr != null ? (cagr >= 0 ? 'up' : 'dn') : ''], ['Zarar olasılığı (vade sonu)', pc(pLoss, 0), pLoss > 0.3 ? 'dn' : ''], [S.tgt ? 'Hedefe ulaşma olasılığı (' + cs + nf(S.tgt, 0) + ')' : 'Hedef yok', pT == null ? '—' : pc(pT, 0), pT >= 0.5 ? 'up' : 'dn'],
         ['%5 kötü senaryo', cs + nf(d3.quantileSorted(end, 0.05), 0), 'dn'], ['%95 iyi senaryo', cs + nf(d3.quantileSorted(end, 0.95), 0), 'up'], ['1 yıllık VaR %95 / CVaR', var95 == null ? '—' : pc(var95) + ' / ' + pc(cvar), 'dn'], ['Medyan azami düşüş', pc(R.mdd), 'dn']]
         .map(([l, v, c]) => `<div><span>${l}</span><b class="${c || ''}">${v}</b></div>`).join('') +
-        `<div style="grid-column:1/-1" class="mu">${N.toLocaleString('tr-TR')} senaryo · ${S.hor} yıl · ${S.meth === 'boot' ? 'bootstrap' : 'parametrik'} · haftalık beklenen getiri ${pc(R.mu, 2)}, oynaklık ${pc(R.sd, 2)} (yıllık ≈ ${pc(R.mu * 52)} / ${pc(R.sd * Math.sqrt(52))}) · geçmiş: ${D.dates.length} hafta, ${S.cur}${D.miss.length ? ' · fiyat geçmişi olmadığı için dışarıda: ' + esc(D.miss.join(', ')) : ''}</div>`;
+        `<div style="grid-column:1/-1" class="mu">${N.toLocaleString('tr-TR')} senaryo · ${S.hor} yıl · ${({ boot: 'bootstrap', block: 'blok bootstrap', t: 'Student t(5)', norm: 'parametrik normal' })[S.meth]} · haftalık beklenen getiri ${pc(R.mu, 2)}, oynaklık ${pc(R.sd, 2)} (yıllık ≈ ${pc(R.mu * 52)} / ${pc(R.sd * Math.sqrt(52))}) · geçmiş: ${D.dates.length} hafta, ${S.cur}${D.miss.length ? ' · fiyat geçmişi olmadığı için dışarıda: ' + esc(D.miss.join(', ')) : ''}</div>`;
       // fan chart
       const el = q('fan'); el.innerHTML = ''; const W = Math.max(420, el.clientWidth || 800), H = 320, m = { l: 64, r: 14, t: 10, b: 30 };
       const x = d3.scaleLinear().domain([0, R.T / 52]).range([m.l, W - m.r]);

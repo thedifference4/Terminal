@@ -43,6 +43,7 @@
     y.range([m.t + ih, m.t]); x.range([m.l, m.l + iw]);
     gy.attr('transform', `translate(${m.l},0)`).call(yAx().tickFormat(yFmt).tickSizeOuter(0));
     svg.insert('g', ':first-child').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(yAx().tickSize(-iw).tickFormat(''));
+    (o.bands || []).forEach((b) => { const a = Math.max(m.l, x(b.x0)), z = Math.min(m.l + iw, x(b.x1)); if (z > a) svg.insert('rect', ':first-child').attr('x', a).attr('width', z - a).attr('y', m.t).attr('height', ih).attr('fill', b.color || 'rgba(255,255,255,0.08)'); });
     const nx = Math.max(2, Math.min(7, Math.floor(iw / 80)));
     const span = x.domain()[1] - x.domain()[0];
     const xFmt = span > 100 * 864e5 ? TT.mShort : TT.dShort;

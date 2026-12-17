@@ -117,6 +117,14 @@ def main():
 <script>{read('src/acad.js')}</script>
 <script>{read('src/vcr.js')}</script>
 <script>{read('src/cpim.js')}</script>
+<script>{read('src/pfcore.js')}</script>
+<script>{read('src/pfrisk.js')}</script>
+<script>{read('src/pffact.js')}</script>
+<script>{read('src/pfactv.js')}</script>
+<script>{read('src/pfbt.js')}</script>
+<script>{read('src/pfmacro.js')}</script>
+<script>{read('src/pfalt.js')}</script>
+<script>{read('src/pfetf.js')}</script>
 <script>{read('src/qlib.js')}</script>
 <script>{read('src/pricing.js')}</script>
 <script>{read('src/pricing2.js')}</script>

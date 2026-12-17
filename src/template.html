@@ -323,9 +323,10 @@ p.dd a { color: var(--am); text-decoration: none; } p.dd a:hover { text-decorati
     <button role="tab" data-tab="credit"><span class="k">9</span>CREDIT</button>
     <button role="tab" data-tab="ship" class="sh-tab"><span class="k">T</span>LOGISTICS</button>
     <button role="tab" data-tab="analiz"><span class="k">A</span>ANALYSIS</button>
+    <button role="tab" data-tab="port"><span class="k">O</span>PORTFOLIO</button>
     <a href="app/" title="Telefon uygulaması (ana ekrana ekleyin)" style="color:var(--am);text-decoration:none;font-size:11px;margin-right:10px">📱 Mobil</a><span class="upd"><span class="blink">●</span> <span class="ud">UPDATED: __ASOFD__ </span>__ASOFT__ <span id="ar-stat" class="mu" title="Sayfa sunucudaki yeni veriyi 2 dakikada bir kontrol eder ve kendini yeniler; açık sekme ve fonksiyon korunur.">⟳<span class="ud"> otomatik</span></span></span>
   </nav>
-  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, H, N, A tabs · E, B, K, U, V Data › TCMB/BDDK/TBB/TÜİK/XPLR · [ ] functions )" aria-label="Command line"></div>
+  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, H, N, A, O tabs · E, B, K, U, V Data › TCMB/BDDK/TBB/TÜİK/XPLR · [ ] functions )" aria-label="Command line"></div>
   <div class="al-strip" data-draw="al-strip" aria-live="polite"></div>
 
   <!-- 0 MARKETS -->
@@ -426,10 +427,10 @@ p.dd a { color: var(--am); text-decoration: none; } p.dd a:hover { text-decorati
 <div class="pn" style="margin-top:4px"><h2><span class="n">USA 3</span>Sectors<span class="s">piyasa değeriyle ağırlıklı getiriler · medyan · yükselen payı</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Sektör</th><th class="r">Hisse</th><th class="r">Piyasa değeri</th><th class="r">1G</th><th class="r">1A</th><th class="r">YB</th><th class="r">Medyan 1G</th><th class="r">Yükselen</th></tr></thead><tbody data-draw="ua-sec"></tbody></table></div></div></div>
 </div>
 <div data-uni="MPT" hidden>
-<div class="pn" style="margin-top:4px"><h2><span class="n">MPT 1</span>Portfolio builder · Markowitz mean-variance<span class="s">sepet A · ANALYSIS › PORT ile ortak</span></h2><div class="bd"><div id="mpt-hm" data-mpt></div></div></div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">MPT 1</span>Portfolio builder · Markowitz mean-variance<span class="s">sepet O · PORTFOLIO › PORT ile ortak</span></h2><div class="bd"><div id="mpt-hm" data-mpt></div></div></div>
 </div>
-<div data-uni="MC" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">MC 1</span>Monte Carlo simulation · portfolio paths<span class="s">hisse + ETF · sepet Markowitz ile ortak · A · ANALYSIS › MC ile aynı</span></h2><div class="bd"><div id="mc-hm" data-mc></div></div></div></div>
-<div data-uni="BL" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">BL 1</span>Black-Litterman · ETF allocation with views<span class="s">yalnız ETF · piyasa (AUM) ağırlıklarından görüşlerle değişim · A · ANALYSIS › BL ile ortak</span></h2><div class="bd"><div id="bl-hm" data-bl></div></div></div></div>
+<div data-uni="MC" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">MC 1</span>Monte Carlo simulation · portfolio paths<span class="s">hisse + ETF · sepet Markowitz ile ortak · O · PORTFOLIO › MC ile aynı</span></h2><div class="bd"><div id="mc-hm" data-mc></div></div></div></div>
+<div data-uni="BL" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">BL 1</span>Black-Litterman · ETF allocation with views<span class="s">yalnız ETF · piyasa (AUM) ağırlıklarından görüşlerle değişim · O · PORTFOLIO › BL ile ortak</span></h2><div class="bd"><div id="bl-hm" data-bl></div></div></div></div>
 <div data-uni="ETFH" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">ETFH 1</span>ETF holdings · what each ETF holds, which ETFs hold a stock<span class="s">2.000+ ABD ETF’i · en büyük 10 varlık ve ağırlıkları · renk: bugünkü hareket · A · ANALYSIS › VCR › ETF ile aynı veri</span></h2><div class="bd"><div id="etfh-hm" data-etfh></div></div></div></div>
 <div data-uni="ERN" hidden>
 <div class="kv" style="margin:4px 0" data-draw="ern-k"></div>
@@ -1011,13 +1012,23 @@ p.dd a { color: var(--am); text-decoration: none; } p.dd a:hover { text-decorati
 
   <!-- A ANALYSIS -->
   <section class="page" id="analiz" hidden>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="DCF" aria-selected="true"><b>DCF</b>Equity · analysis &amp; valuation</button><button data-fn="REF"><b>REF</b>Damodaran &amp; Fama-French · research data</button><button data-fn="VCR"><b>VCR</b>Value creation · ROIC, RONIC, WACC, reinvestment</button><button data-fn="PORT"><b>PORT</b>Portfolio · Markowitz</button><button data-fn="MC"><b>MC</b>Monte Carlo · stocks &amp; ETFs</button><button data-fn="BL"><b>BL</b>Black-Litterman · ETFs</button></div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="DCF" aria-selected="true"><b>DCF</b>Equity · analysis &amp; valuation</button><button data-fn="REF"><b>REF</b>Damodaran &amp; Fama-French · research data</button><button data-fn="VCR"><b>VCR</b>Value creation · ROIC, RONIC, WACC, reinvestment</button></div>
 <div class="fsub" data-fn="DCF"><div data-draw="an-root"></div></div>
 <div class="fsub" data-fn="REF" hidden><div data-draw="rf-root"></div></div>
 <div class="fsub" data-fn="VCR" hidden><div data-draw="vc-root"></div></div>
-<div class="fsub" data-fn="PORT" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">PORT 1</span>Portfolio builder · Markowitz mean-variance<span class="s">sepet: ABD (tüm borsalar, küçük şirketler dahil) + BIST + ETF · istenen riske göre ağırlıklar · sepet Equities › HMAP › Portfolio ile ortak</span></h2><div class="bd"><div id="mpt-an" data-mpt></div></div></div></div>
+  </section>
+  <section class="page" id="port" hidden>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="PORT" aria-selected="true"><b>PORT</b>Markowitz · portfolio builder</button><button data-fn="MC"><b>MC</b>Monte Carlo · paths</button><button data-fn="BL"><b>BL</b>Black-Litterman · views</button><button data-fn="RISK"><b>RISK</b>Market risk · VaR, CVaR, stress</button><button data-fn="FACT"><b>FACT</b>Multifactor · exposures, attribution</button><button data-fn="ACTV"><b>ACTV</b>Active management · IR, fundamental law</button><button data-fn="BTST"><b>BTST</b>Backtest &amp; simulation · allocation rules</button><button data-fn="MACRO"><b>MACRO</b>Economy &amp; markets · rates, spreads, cycle</button><button data-fn="ALT"><b>ALT</b>Alternatives · asset allocation, liquidity</button><button data-fn="ETF"><b>ETF</b>ETF · tracking, costs</button></div>
+<div class="fsub" data-fn="PORT"><div class="pn" style="margin-top:4px"><h2><span class="n">PORT 1</span>Portfolio builder · Markowitz mean-variance<span class="s">sepet: ABD (tüm borsalar, küçük şirketler dahil) + BIST + ETF · istenen riske göre ağırlıklar · sepet Equities › HMAP › Portfolio ile ortak</span></h2><div class="bd"><div id="mpt-an" data-mpt></div></div></div></div>
 <div class="fsub" data-fn="MC" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">MC 1</span>Monte Carlo simulation · portfolio paths<span class="s">hisse (ABD, BIST) + ETF · sepet PORT ile ortak · bootstrap veya parametrik</span></h2><div class="bd"><div id="mc-an" data-mc></div></div></div></div>
 <div class="fsub" data-fn="BL" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">BL 1</span>Black-Litterman · ETF allocation with views<span class="s">yalnız ETF · denge getirileri (AUM) + görüşler → yeni ağırlıklar · Equities › HMAP ile ortak</span></h2><div class="bd"><div id="bl-an" data-bl></div></div></div></div>
+<div class="fsub" data-fn="RISK" hidden><div data-draw="pf-risk"></div></div>
+<div class="fsub" data-fn="FACT" hidden><div data-draw="pf-fact"></div></div>
+<div class="fsub" data-fn="ACTV" hidden><div data-draw="pf-actv"></div></div>
+<div class="fsub" data-fn="BTST" hidden><div data-draw="pf-btst"></div></div>
+<div class="fsub" data-fn="MACRO" hidden><div data-draw="pf-macro"></div></div>
+<div class="fsub" data-fn="ALT" hidden><div data-draw="pf-alt"></div></div>
+<div class="fsub" data-fn="ETF" hidden><div data-draw="pf-etf"></div></div>
   </section>
 
   

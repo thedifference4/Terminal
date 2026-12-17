@@ -405,9 +405,10 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 16-12-2026\n\n| Tarih | TP_BISTTLRE
     <button role="tab" data-tab="credit"><span class="k">9</span>CREDIT</button>
     <button role="tab" data-tab="ship" class="sh-tab"><span class="k">T</span>LOGISTICS</button>
     <button role="tab" data-tab="analiz"><span class="k">A</span>ANALYSIS</button>
-    <a href="app/" title="Telefon uygulaması (ana ekrana ekleyin)" style="color:var(--am);text-decoration:none;font-size:11px;margin-right:10px">📱 Mobil</a><span class="upd"><span class="blink">●</span> <span class="ud">UPDATED: 17.12.2026 </span>14:13 <span id="ar-stat" class="mu" title="Sayfa sunucudaki yeni veriyi 2 dakikada bir kontrol eder ve kendini yeniler; açık sekme ve fonksiyon korunur.">⟳<span class="ud"> otomatik</span></span></span>
+    <button role="tab" data-tab="port"><span class="k">O</span>PORTFOLIO</button>
+    <a href="app/" title="Telefon uygulaması (ana ekrana ekleyin)" style="color:var(--am);text-decoration:none;font-size:11px;margin-right:10px">📱 Mobil</a><span class="upd"><span class="blink">●</span> <span class="ud">UPDATED: 17.12.2026 </span>13:58 <span id="ar-stat" class="mu" title="Sayfa sunucudaki yeni veriyi 2 dakikada bir kontrol eder ve kendini yeniler; açık sekme ve fonksiyon korunur.">⟳<span class="ud"> otomatik</span></span></span>
   </nav>
-  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, H, N, A tabs · E, B, K, U, V Data › TCMB/BDDK/TBB/TÜİK/XPLR · [ ] functions )" aria-label="Command line"></div>
+  <div class="cmdline"><label for="cmd">&lt;GO&gt;</label><input id="cmd" type="text" autocomplete="off" spellcheck="false" placeholder="Type a function and press Enter: BTMM, WB, OIS, WCDS, YAS, ECO …   ( / to focus · 0–9, P, T, H, N, A, O tabs · E, B, K, U, V Data › TCMB/BDDK/TBB/TÜİK/XPLR · [ ] functions )" aria-label="Command line"></div>
   <div class="al-strip" data-draw="al-strip" aria-live="polite"></div>
 
   <!-- 0 MARKETS -->
@@ -508,10 +509,10 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 16-12-2026\n\n| Tarih | TP_BISTTLRE
 <div class="pn" style="margin-top:4px"><h2><span class="n">USA 3</span>Sectors<span class="s">piyasa değeriyle ağırlıklı getiriler · medyan · yükselen payı</span></h2><div class="bd"><div class="tw"><table class="tb"><thead><tr><th>Sektör</th><th class="r">Hisse</th><th class="r">Piyasa değeri</th><th class="r">1G</th><th class="r">1A</th><th class="r">YB</th><th class="r">Medyan 1G</th><th class="r">Yükselen</th></tr></thead><tbody data-draw="ua-sec"></tbody></table></div></div></div>
 </div>
 <div data-uni="MPT" hidden>
-<div class="pn" style="margin-top:4px"><h2><span class="n">MPT 1</span>Portfolio builder · Markowitz mean-variance<span class="s">sepet A · ANALYSIS › PORT ile ortak</span></h2><div class="bd"><div id="mpt-hm" data-mpt></div></div></div>
+<div class="pn" style="margin-top:4px"><h2><span class="n">MPT 1</span>Portfolio builder · Markowitz mean-variance<span class="s">sepet O · PORTFOLIO › PORT ile ortak</span></h2><div class="bd"><div id="mpt-hm" data-mpt></div></div></div>
 </div>
-<div data-uni="MC" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">MC 1</span>Monte Carlo simulation · portfolio paths<span class="s">hisse + ETF · sepet Markowitz ile ortak · A · ANALYSIS › MC ile aynı</span></h2><div class="bd"><div id="mc-hm" data-mc></div></div></div></div>
-<div data-uni="BL" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">BL 1</span>Black-Litterman · ETF allocation with views<span class="s">yalnız ETF · piyasa (AUM) ağırlıklarından görüşlerle değişim · A · ANALYSIS › BL ile ortak</span></h2><div class="bd"><div id="bl-hm" data-bl></div></div></div></div>
+<div data-uni="MC" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">MC 1</span>Monte Carlo simulation · portfolio paths<span class="s">hisse + ETF · sepet Markowitz ile ortak · O · PORTFOLIO › MC ile aynı</span></h2><div class="bd"><div id="mc-hm" data-mc></div></div></div></div>
+<div data-uni="BL" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">BL 1</span>Black-Litterman · ETF allocation with views<span class="s">yalnız ETF · piyasa (AUM) ağırlıklarından görüşlerle değişim · O · PORTFOLIO › BL ile ortak</span></h2><div class="bd"><div id="bl-hm" data-bl></div></div></div></div>
 <div data-uni="ETFH" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">ETFH 1</span>ETF holdings · what each ETF holds, which ETFs hold a stock<span class="s">2.000+ ABD ETF’i · en büyük 10 varlık ve ağırlıkları · renk: bugünkü hareket · A · ANALYSIS › VCR › ETF ile aynı veri</span></h2><div class="bd"><div id="etfh-hm" data-etfh></div></div></div></div>
 <div data-uni="ERN" hidden>
 <div class="kv" style="margin:4px 0" data-draw="ern-k"></div>
@@ -1093,13 +1094,23 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 16-12-2026\n\n| Tarih | TP_BISTTLRE
 
   <!-- A ANALYSIS -->
   <section class="page" id="analiz" hidden>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="DCF" aria-selected="true"><b>DCF</b>Equity · analysis &amp; valuation</button><button data-fn="REF"><b>REF</b>Damodaran &amp; Fama-French · research data</button><button data-fn="VCR"><b>VCR</b>Value creation · ROIC, RONIC, WACC, reinvestment</button><button data-fn="PORT"><b>PORT</b>Portfolio · Markowitz</button><button data-fn="MC"><b>MC</b>Monte Carlo · stocks &amp; ETFs</button><button data-fn="BL"><b>BL</b>Black-Litterman · ETFs</button></div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="DCF" aria-selected="true"><b>DCF</b>Equity · analysis &amp; valuation</button><button data-fn="REF"><b>REF</b>Damodaran &amp; Fama-French · research data</button><button data-fn="VCR"><b>VCR</b>Value creation · ROIC, RONIC, WACC, reinvestment</button></div>
 <div class="fsub" data-fn="DCF"><div data-draw="an-root"></div></div>
 <div class="fsub" data-fn="REF" hidden><div data-draw="rf-root"></div></div>
 <div class="fsub" data-fn="VCR" hidden><div data-draw="vc-root"></div></div>
-<div class="fsub" data-fn="PORT" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">PORT 1</span>Portfolio builder · Markowitz mean-variance<span class="s">sepet: ABD (tüm borsalar, küçük şirketler dahil) + BIST + ETF · istenen riske göre ağırlıklar · sepet Equities › HMAP › Portfolio ile ortak</span></h2><div class="bd"><div id="mpt-an" data-mpt></div></div></div></div>
+  </section>
+  <section class="page" id="port" hidden>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="PORT" aria-selected="true"><b>PORT</b>Markowitz · portfolio builder</button><button data-fn="MC"><b>MC</b>Monte Carlo · paths</button><button data-fn="BL"><b>BL</b>Black-Litterman · views</button><button data-fn="RISK"><b>RISK</b>Market risk · VaR, CVaR, stress</button><button data-fn="FACT"><b>FACT</b>Multifactor · exposures, attribution</button><button data-fn="ACTV"><b>ACTV</b>Active management · IR, fundamental law</button><button data-fn="BTST"><b>BTST</b>Backtest &amp; simulation · allocation rules</button><button data-fn="MACRO"><b>MACRO</b>Economy &amp; markets · rates, spreads, cycle</button><button data-fn="ALT"><b>ALT</b>Alternatives · asset allocation, liquidity</button><button data-fn="ETF"><b>ETF</b>ETF · tracking, costs</button></div>
+<div class="fsub" data-fn="PORT"><div class="pn" style="margin-top:4px"><h2><span class="n">PORT 1</span>Portfolio builder · Markowitz mean-variance<span class="s">sepet: ABD (tüm borsalar, küçük şirketler dahil) + BIST + ETF · istenen riske göre ağırlıklar · sepet Equities › HMAP › Portfolio ile ortak</span></h2><div class="bd"><div id="mpt-an" data-mpt></div></div></div></div>
 <div class="fsub" data-fn="MC" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">MC 1</span>Monte Carlo simulation · portfolio paths<span class="s">hisse (ABD, BIST) + ETF · sepet PORT ile ortak · bootstrap veya parametrik</span></h2><div class="bd"><div id="mc-an" data-mc></div></div></div></div>
 <div class="fsub" data-fn="BL" hidden><div class="pn" style="margin-top:4px"><h2><span class="n">BL 1</span>Black-Litterman · ETF allocation with views<span class="s">yalnız ETF · denge getirileri (AUM) + görüşler → yeni ağırlıklar · Equities › HMAP ile ortak</span></h2><div class="bd"><div id="bl-an" data-bl></div></div></div></div>
+<div class="fsub" data-fn="RISK" hidden><div data-draw="pf-risk"></div></div>
+<div class="fsub" data-fn="FACT" hidden><div data-draw="pf-fact"></div></div>
+<div class="fsub" data-fn="ACTV" hidden><div data-draw="pf-actv"></div></div>
+<div class="fsub" data-fn="BTST" hidden><div data-draw="pf-btst"></div></div>
+<div class="fsub" data-fn="MACRO" hidden><div data-draw="pf-macro"></div></div>
+<div class="fsub" data-fn="ALT" hidden><div data-draw="pf-alt"></div></div>
+<div class="fsub" data-fn="ETF" hidden><div data-draw="pf-etf"></div></div>
   </section>
 
   
@@ -1160,6 +1171,7 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 16-12-2026\n\n| Tarih | TP_BISTTLRE
     y.range([m.t + ih, m.t]); x.range([m.l, m.l + iw]);
     gy.attr('transform', `translate(${m.l},0)`).call(yAx().tickFormat(yFmt).tickSizeOuter(0));
     svg.insert('g', ':first-child').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(yAx().tickSize(-iw).tickFormat(''));
+    (o.bands || []).forEach((b) => { const a = Math.max(m.l, x(b.x0)), z = Math.min(m.l + iw, x(b.x1)); if (z > a) svg.insert('rect', ':first-child').attr('x', a).attr('width', z - a).attr('y', m.t).attr('height', ih).attr('fill', b.color || 'rgba(255,255,255,0.08)'); });
     const nx = Math.max(2, Math.min(7, Math.floor(iw / 80)));
     const span = x.domain()[1] - x.domain()[0];
     const xFmt = span > 100 * 864e5 ? TT.mShort : TT.dShort;
@@ -7725,7 +7737,8 @@ window.FI = (function () {
   });
 })();
 </script>
-<script>// Markowitz portfolio builder (modern portfolio theory): mounted in A · ANALYSIS › PORT and Equities › HMAP › Portfolio.
+<script>// Markowitz portfolio builder (modern portfolio theory): mounted in O · PORTFOLIO › PORT and Equities › HMAP › Portfolio.
+// Expected returns: sample means, or shrunk halfway to their cross-sectional average (default), or equal (risk only).
 // The basket (US stocks of every size, BIST stocks and ETFs: US-listed and BIST) is shared by both tabs and kept in the browser (localStorage).
 // Inputs: weekly adjusted closes, up to 3 years (data/pxw/us|bist/<SYM>.tsv, scripts/pxweek.py, refreshed every trading day),
 // USD/TRY to put both markets in one currency. Long-only, weights summing to 100%, optional cap per stock.
@@ -7825,18 +7838,18 @@ window.FI = (function () {
 .mpt .wb{height:8px;background:var(--am);display:inline-block;vertical-align:middle}`;
   function mount(root) {
     if (!document.getElementById('mpt-css')) { const st = document.createElement('style'); st.id = 'mpt-css'; st.textContent = CSS; document.head.appendChild(st); }
-    const S = { cur: 'USD', years: 3, cap: 0.4, risk: 'sharpe', tgt: null, data: null, front: null, busy: false, err: '', amt: 100000 };
+    const S = { cur: 'USD', years: 3, cap: 0.4, est: 'js', risk: 'sharpe', tgt: null, data: null, front: null, busy: false, err: '', amt: 100000 };
     root.innerHTML = `<div class="mpt"><div><div class="bx"><h4>Sepet</h4><div class="chips" data-k="chips"></div>
       <div style="display:flex;gap:3px;margin-top:5px"><input data-k="add" placeholder="Ekle: AAPL, THYAO, SPY…" list="mpt-dl-${root.id}" style="flex:1;text-transform:uppercase"><select data-k="mk"><option value="auto">Otomatik</option><option value="us">ABD hisse</option><option value="bist">BIST</option><option value="etf">ETF (ABD)</option></select></div><datalist id="mpt-dl-${root.id}"></datalist>
       <div class="seg" style="margin-top:5px" data-k="pre"></div><p class="note" style="margin:4px 0 0">Ekleme: kod yaz + Enter. Equities › HMAP › US all tablosundaki “+” ve hisse kartları da buraya ekler. Sepet iki sekmede ortaktır.</p></div>
       <div class="bx"><h4>Risk tercihi</h4><div class="seg" data-k="risk"></div><div style="margin-top:6px"><span class="mu">Hedef risk (yıllık oynaklık):</span> <b data-k="tv">—</b><input type="range" data-k="tgt" min="0" max="100" value="50" style="width:100%"></div></div>
-      <div class="bx"><h4>Ayarlar</h4><div class="seg" data-k="cur"></div><div class="seg" style="margin-top:4px" data-k="yrs"></div><div class="seg" style="margin-top:4px" data-k="cap"></div>
+      <div class="bx"><h4>Ayarlar</h4><div class="seg" data-k="cur"></div><div class="seg" style="margin-top:4px" data-k="yrs"></div><div class="seg" style="margin-top:4px" data-k="cap"></div><div class="seg" style="margin-top:4px" data-k="est" title="Beklenen getiri tahmini: geçmiş ortalamalar çok gürültülüdür; daraltma uç ağırlıkları azaltır"></div>
       <div style="margin-top:5px"><span class="mu">Yatırım tutarı:</span> <input type="number" data-k="amt" value="${S.amt}" style="width:110px"> <span data-k="curl" class="mu"></span></div></div></div>
       <div><div class="kp" data-k="kp"></div><div class="bx"><h4>Etkin sınır · risk / getiri</h4><div data-k="chart"></div></div>
       <div class="bx"><h4>Önerilen portföy</h4><div class="tw"><table class="tb"><thead><tr><th>Hisse</th><th>Piyasa</th><th class="r">Ağırlık</th><th></th><th class="r">Tutar</th><th class="r">Adet (yaklaşık)</th><th class="r">Beklenen getiri</th><th class="r">Risk</th><th class="r">Risk katkısı</th></tr></thead><tbody data-k="w"></tbody></table></div></div>
       <div class="bx"><h4>Risk profillerine göre portföyler</h4><div class="tw"><table class="tb"><thead data-k="profh"></thead><tbody data-k="prof"></tbody></table></div></div>
       <div class="bx"><h4>Korelasyon (haftalık getiriler)</h4><div class="tw" data-k="corr"></div></div>
-      <p class="note">Markowitz (1952) ortalama-varyans: her risk seviyesinde en yüksek beklenen getiriyi veren ağırlıklar (etkin sınır). Girdi: haftalık düzeltilmiş kapanışlar (Yahoo Finance; ABD tüm borsalar dahil küçük şirketler, BIST), seçilen döneme göre; TL ve USD hisseler USD/TRY ile tek para birimine çevrilir. Yalnız alım (açığa satış yok), ağırlıklar toplamı %100, hisse başına üst sınır seçilebilir. Beklenen getiri = ortalama haftalık getiri × 52; risk = yıllık standart sapma (korelasyonlar %10 sıfıra büzülür). Sharpe için risksiz faiz: USD’de SOFR, TL’de TLREF. Geçmiş getiriler geleceği garanti etmez; tahmin hatasına duyarlı olduğundan üst sınır ve daha uzun dönem önerilir. Fiyatlar her işlem günü 23:40’ta güncellenir. Yatırım tavsiyesi değildir.</p></div></div>`;
+      <p class="note">Getiri tahmini: geçmiş ortalamalar en hatalı girdidir ve optimizasyon bu hatayı büyütür (tahmini getirisi en yüksek varlığa yığılır). Varsayılan, her varlığın ortalamasını sepet ortalamasına yarı yarıya daraltmaktır; “eşit” seçeneği yalnız riske bakar ve en düşük varyanslı portföyü verir. Markowitz (1952) ortalama-varyans: her risk seviyesinde en yüksek beklenen getiriyi veren ağırlıklar (etkin sınır). Girdi: haftalık düzeltilmiş kapanışlar (Yahoo Finance; ABD tüm borsalar dahil küçük şirketler, BIST), seçilen döneme göre; TL ve USD hisseler USD/TRY ile tek para birimine çevrilir. Yalnız alım (açığa satış yok), ağırlıklar toplamı %100, hisse başına üst sınır seçilebilir. Beklenen getiri = ortalama haftalık getiri × 52; risk = yıllık standart sapma (korelasyonlar %10 sıfıra büzülür). Sharpe için risksiz faiz: USD’de SOFR, TL’de TLREF. Geçmiş getiriler geleceği garanti etmez; tahmin hatasına duyarlı olduğundan üst sınır ve daha uzun dönem önerilir. Fiyatlar her işlem günü 23:40’ta güncellenir. Yatırım tavsiyesi değildir.</p></div></div>`;
     const q = (k) => root.querySelector('[data-k="' + k + '"]');
     const seg = (el, items, cur, fn) => { el.innerHTML = items.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(v) === String(cur)}">${l}</button>`).join(''); el.onclick = (e) => { const b = e.target.closest('button'); if (b) fn(b.dataset.v); }; };
     const chips = () => { const b = load(); q('chips').innerHTML = b.length ? b.map((x, i) => `<span class="chip"><b>${esc(x.s)}</b><i>${MKL(x.m)}</i><button data-i="${i}" title="Çıkar">✕</button></span>`).join('') + ` <button class="chip" data-clear="1" style="cursor:pointer">Temizle</button>` : '<span class="mu">Sepet boş. Hisse ekleyin ya da hazır sepet seçin.</span>'; };
@@ -7855,6 +7868,7 @@ window.FI = (function () {
       seg(q('cur'), [['USD', 'USD bazında'], ['TRY', 'TL bazında']], S.cur, (v) => { S.cur = v; run(); });
       seg(q('yrs'), [[1, '1 yıl'], [2, '2 yıl'], [3, '3 yıl']], S.years, (v) => { S.years = +v; run(); });
       seg(q('cap'), [[1, 'Sınırsız'], [0.5, 'Hisse başı ≤ %50'], [0.4, '≤ %40'], [0.25, '≤ %25'], [0.15, '≤ %15']], S.cap, (v) => { S.cap = +v; run(); });
+      seg(q('est'), [['hist', 'Getiri: geçmiş ortalama'], ['js', 'Getiri: ortalamaya daraltılmış (½)'], ['eq', 'Getiri: eşit (yalnız risk)']], S.est, (v) => { S.est = v; run(); });
       q('curl').textContent = S.cur;
     };
     q('tgt').addEventListener('input', () => { S.risk = 'custom'; S.tgt = +q('tgt').value / 100; show(); });
@@ -7918,6 +7932,9 @@ window.FI = (function () {
       const D = await build(b, S.cur, S.years); if (my !== tok) return;
       S.busy = false;
       if (D.err) { S.err = D.err; S.data = null; show(); return; }
+      // expected returns: sample means are noisy, so they may be shrunk halfway to the cross-sectional mean (James-Stein style)
+      // or set equal (then only risk matters: the frontier collapses to minimum variance)
+      const g = d3.mean(D.mu); D.muRaw = D.muRaw || D.mu.slice(); D.mu = D.muRaw.map((m) => (S.est === 'hist' ? m : S.est === 'js' ? 0.5 * m + 0.5 * g : g));
       const cap = Math.max(S.cap, 1 / D.mu.length + 1e-6); S.err = ''; S.data = D; S.front = frontier(D.mu, D.S, cap, rfOf(S.cur)); show();
     }
     document.addEventListener('mpt-basket', run);
@@ -7940,10 +7957,11 @@ window.FI = (function () {
 })();
 </script>
 <script>// Monte Carlo simulation of a portfolio built from the shared basket (stocks: US of every size and BIST; ETFs: US-listed
-// and BIST). Mounted in A · ANALYSIS › MC and Equities › HMAP › Monte Carlo ([data-mc] hosts).
+// and BIST). Mounted in O · PORTFOLIO › MC and Equities › HMAP › Monte Carlo ([data-mc] hosts).
 // Weights: equal, or a Markowitz portfolio (min risk / medium / Sharpe), or the stocks' own current market mix.
-// Paths: weekly steps of the portfolio return, either parametric (normal with the portfolio's mean and volatility
-// from the covariance matrix) or bootstrap (resampling past weeks of the portfolio, so fat tails and skew are kept).
+// Paths: weekly steps of the portfolio return: parametric normal (portfolio mean and volatility), Student t with 5 degrees
+// of freedom (fat tails, same volatility), bootstrap (resampling past weeks, so fat tails and skew are kept) or block
+// bootstrap (4-week blocks, which also keeps volatility clustering and short-term momentum / reversal).
 // Rebalanced weekly to the target weights; optional monthly contribution. Outputs: fan chart (5/25/50/75/95th percentile),
 // terminal distribution, probability of loss / of reaching a target, 1-year VaR and CVaR, median maximum drawdown.
 (function () {
@@ -7977,7 +7995,7 @@ window.FI = (function () {
     seg(q('pre'), M.PRESETS.map(([l], i) => [i, l]), -1, (i) => M.save(M.PRESETS[+i][1].map(([s, m]) => ({ s, m }))));
     const ctl = () => {
       seg(q('wm'), [['eq', 'Eşit ağırlık'], ['min', 'Markowitz · en düşük risk'], ['mid', 'Markowitz · orta risk'], ['sharpe', 'Markowitz · en iyi Sharpe'], ['max', 'Markowitz · en yüksek getiri']], S.wm, (v) => { S.wm = v; sim(); });
-      seg(q('meth'), [['boot', 'Bootstrap (geçmiş haftalar)'], ['norm', 'Parametrik (normal)']], S.meth, (v) => { S.meth = v; sim(); });
+      seg(q('meth'), [['boot', 'Bootstrap (geçmiş haftalar)'], ['block', 'Blok bootstrap (4 hafta)'], ['t', 'Kalın kuyruk (Student t)'], ['norm', 'Parametrik (normal)']], S.meth, (v) => { S.meth = v; sim(); });
       seg(q('hor'), [[1, '1 yıl'], [3, '3 yıl'], [5, '5 yıl'], [10, '10 yıl'], [20, '20 yıl']], S.hor, (v) => { S.hor = +v; sim(); });
       seg(q('nsim'), [[1000, '1.000 senaryo'], [5000, '5.000'], [10000, '10.000']], S.n, (v) => { S.n = +v; sim(); });
       seg(q('cur'), [['USD', 'USD bazında'], ['TRY', 'TL bazında']], S.cur, (v) => { S.cur = v; run(); });
@@ -8001,10 +8019,14 @@ window.FI = (function () {
       const y1 = new Float64Array(N);
       const perMonth = 52 / 12;
       for (let k = 0; k < N; k++) {
-        let v = S.amt, pk = v, dd = 0, si = 0, yi = 0, inv = S.amt; const keep = k < 30; const path = keep ? [v] : null;
+        let v = S.amt, pk = v, dd = 0, si = 0, yi = 0, inv = S.amt, bp = 0, bi = 0; const keep = k < 30; const path = keep ? [v] : null;
         if (snap[0] === 0) { atSnap[0][k] = v; si = 1; }
         for (let t = 1; t <= T; t++) {
-          const r = S.meth === 'boot' ? port[(Math.random() * port.length) | 0] : mu + sd * randn();
+          let r;
+          if (S.meth === 'boot') r = port[(Math.random() * port.length) | 0];
+          else if (S.meth === 'block') { if (bi <= 0 || bp >= port.length) { bp = (Math.random() * (port.length - 4)) | 0; bi = 4; } r = port[bp++]; bi--; } // 4-week blocks keep volatility clustering
+          else if (S.meth === 't') { let c = 0; for (let j = 0; j < 5; j++) { const z = randn(); c += z * z; } r = mu + sd * Math.sqrt(3 / 5) * randn() / Math.sqrt(c / 5); } // Student t(5), scaled to the sample sd
+          else r = mu + sd * randn();
           v *= 1 + r; if (S.add && Math.floor(t / perMonth) !== Math.floor((t - 1) / perMonth)) { v += S.add; inv += S.add; }
           if (v > pk) pk = v; const d = v / pk - 1; if (d < dd) dd = d;
           if (t === 52) y1[k] = v;
@@ -8037,7 +8059,7 @@ window.FI = (function () {
       kp.innerHTML = [['Medyan vade sonu değeri', cs + nf(med, 0)], [S.add ? 'Yatırılan toplam' : 'Medyan yıllık bileşik getiri', S.add ? cs + nf(inv, 0) : pc(cagr), cagr != null ? (cagr >= 0 ? 'up' : 'dn') : ''], ['Zarar olasılığı (vade sonu)', pc(pLoss, 0), pLoss > 0.3 ? 'dn' : ''], [S.tgt ? 'Hedefe ulaşma olasılığı (' + cs + nf(S.tgt, 0) + ')' : 'Hedef yok', pT == null ? '—' : pc(pT, 0), pT >= 0.5 ? 'up' : 'dn'],
         ['%5 kötü senaryo', cs + nf(d3.quantileSorted(end, 0.05), 0), 'dn'], ['%95 iyi senaryo', cs + nf(d3.quantileSorted(end, 0.95), 0), 'up'], ['1 yıllık VaR %95 / CVaR', var95 == null ? '—' : pc(var95) + ' / ' + pc(cvar), 'dn'], ['Medyan azami düşüş', pc(R.mdd), 'dn']]
         .map(([l, v, c]) => `<div><span>${l}</span><b class="${c || ''}">${v}</b></div>`).join('') +
-        `<div style="grid-column:1/-1" class="mu">${N.toLocaleString('tr-TR')} senaryo · ${S.hor} yıl · ${S.meth === 'boot' ? 'bootstrap' : 'parametrik'} · haftalık beklenen getiri ${pc(R.mu, 2)}, oynaklık ${pc(R.sd, 2)} (yıllık ≈ ${pc(R.mu * 52)} / ${pc(R.sd * Math.sqrt(52))}) · geçmiş: ${D.dates.length} hafta, ${S.cur}${D.miss.length ? ' · fiyat geçmişi olmadığı için dışarıda: ' + esc(D.miss.join(', ')) : ''}</div>`;
+        `<div style="grid-column:1/-1" class="mu">${N.toLocaleString('tr-TR')} senaryo · ${S.hor} yıl · ${({ boot: 'bootstrap', block: 'blok bootstrap', t: 'Student t(5)', norm: 'parametrik normal' })[S.meth]} · haftalık beklenen getiri ${pc(R.mu, 2)}, oynaklık ${pc(R.sd, 2)} (yıllık ≈ ${pc(R.mu * 52)} / ${pc(R.sd * Math.sqrt(52))}) · geçmiş: ${D.dates.length} hafta, ${S.cur}${D.miss.length ? ' · fiyat geçmişi olmadığı için dışarıda: ' + esc(D.miss.join(', ')) : ''}</div>`;
       // fan chart
       const el = q('fan'); el.innerHTML = ''; const W = Math.max(420, el.clientWidth || 800), H = 320, m = { l: 64, r: 14, t: 10, b: 30 };
       const x = d3.scaleLinear().domain([0, R.T / 52]).range([m.l, W - m.r]);
@@ -8086,7 +8108,7 @@ window.FI = (function () {
   document.addEventListener('click', () => setTimeout(tick, 60)); document.addEventListener('tt-run', tick); document.addEventListener('DOMContentLoaded', () => setTimeout(tick, 900));
 })();
 </script>
-<script>// Black-Litterman (1992) for ETFs: mounted in A · ANALYSIS › BL and Equities › HMAP › Black-Litterman ([data-bl] hosts).
+<script>// Black-Litterman (1992) for ETFs: mounted in O · PORTFOLIO › BL and Equities › HMAP › Black-Litterman ([data-bl] hosts).
 // Universe: ETFs only (US-listed and BIST, data/etfall.json from scripts/etfall.py); own basket and views, kept in the browser.
 // Prior: market-implied equilibrium excess returns π = δ·Σ·w_mkt (shown plus the risk-free rate), with w_mkt the ETFs' assets under management (AUM) and δ the
 // risk-aversion coefficient. Views: absolute ("X returns q% a year") or relative ("A beats B by q% a year"), each with a
@@ -8109,7 +8131,8 @@ window.FI = (function () {
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } document.dispatchEvent(new Event('bl-basket')); };
   const basket = () => ld(KEY, DEF.map(([s, m]) => ({ s, m }))).filter((x) => x && x.s);
   const views = () => ld(VKEY, [{ t: 'rel', a: 'QQQ', b: 'SPY', q: 2, c: 50 }, { t: 'abs', a: 'GLD', q: 8, c: 40 }]);
-  let ETF = null;
+  let ETF = null, ERP = 0.045;
+  fetch('data/acad/ref.json').then((r) => r.json()).then((j) => { if (j && j.mature_erp) ERP = j.mature_erp; }).catch(() => {});
   const etfs = () => ETF || (ETF = fetch('data/etfall.json?v=' + new Date().toISOString().slice(0, 10), { cache: 'no-cache' }).then((r) => r.ok ? r.json() : { rows: [] }).catch(() => ({ rows: [] })));
 
   // ---- small linear algebra ----
@@ -8184,7 +8207,7 @@ window.FI = (function () {
     q('vabs').onclick = () => addView('abs'); q('vrel').onclick = () => addView('rel');
     const ctl = () => {
       seg(q('tau'), [[0.025, 'τ 0,025'], [0.05, 'τ 0,05'], [0.1, 'τ 0,10'], [0.25, 'τ 0,25']], S.tau, (v) => { S.tau = +v; show(); });
-      seg(q('del'), [[1.5, 'δ 1,5 (cesur)'], [2.5, 'δ 2,5'], [3.5, 'δ 3,5'], [5, 'δ 5 (temkinli)']], S.delta, (v) => { S.delta = +v; show(); });
+      seg(q('del'), [['imp', 'δ piyasadan (ERP / σ²)'], [1.5, 'δ 1,5 (cesur)'], [2.5, 'δ 2,5'], [3.5, 'δ 3,5'], [5, 'δ 5 (temkinli)']], S.delta, (v) => { S.delta = v === 'imp' ? v : +v; show(); });
       seg(q('cap'), [[1, 'Sınırsız'], [0.5, 'ETF başı ≤ %50'], [0.4, '≤ %40'], [0.25, '≤ %25']], S.cap, (v) => { S.cap = +v; show(); });
       seg(q('cur'), [['USD', 'USD bazında'], ['TRY', 'TL bazında']], S.cur, (v) => { S.cur = v; run(); });
       seg(q('yrs'), [[1, 'Geçmiş 1 yıl'], [2, '2 yıl'], [3, '3 yıl']], S.years, (v) => { S.years = +v; run(); });
@@ -8207,14 +8230,16 @@ window.FI = (function () {
       if (S.busy) { kp.innerHTML = '<div style="grid-column:1/-1">Hesaplanıyor…</div>'; return; }
       if (S.err || !D) { kp.innerHTML = '<div style="grid-column:1/-1">' + esc(S.err || 'En az 2 ETF ekleyin.') + '</div>'; ['wch', 'rch', 'tbl'].forEach((k) => { q(k).innerHTML = ''; }); return; }
       const n = D.mu.length, rf = M.rfOf(S.cur), wm = S.wm, V = views();
-      const R0 = bl(D, wm, V, S.tau, S.delta, rf), R = Object.assign({}, R0, { pi: R0.pi.map((x) => x + rf), mu: R0.mu.map((x) => x + rf) });
-      const cap = Math.max(S.cap, 1 / n + 1e-6), wl = M.solve(R0.mu, R.Sb, 2 / S.delta, cap, wm.map((x) => Math.min(cap, x)));
-      let wu = mvec(inv(R.Sb.map((r) => r.map((x) => x * S.delta))), R0.mu); const su = d3.sum(wu); wu = Math.abs(su) > 1e-9 ? wu.map((x) => x / su) : wu;
+      // δ implied by the market: δ = (E[R_m] − r_f) / σ_m², with the mature-market equity risk premium (Damodaran) and the AUM portfolio's variance
+      const vm = wm.reduce((a, x, i) => a + x * mvec(D.S, wm)[i], 0), dl = S.delta === 'imp' ? Math.max(0.5, Math.min(10, ERP / Math.max(1e-6, vm))) : S.delta;
+      const R0 = bl(D, wm, V, S.tau, dl, rf), R = Object.assign({}, R0, { pi: R0.pi.map((x) => x + rf), mu: R0.mu.map((x) => x + rf) });
+      const cap = Math.max(S.cap, 1 / n + 1e-6), wl = M.solve(R0.mu, R.Sb, 2 / dl, cap, wm.map((x) => Math.min(cap, x)));
+      let wu = mvec(inv(R.Sb.map((r) => r.map((x) => x * dl))), R0.mu); const su = d3.sum(wu); wu = Math.abs(su) > 1e-9 ? wu.map((x) => x / su) : wu;
       const st = (mu, Sg, w) => { const r = M.dot(mu, w), v = Math.sqrt(Math.max(0, M.dot(w, M.mv(Sg, w)))); return { r, v, sh: v ? (r - rf) / v : null }; }; // mu: total returns
       const a = st(R.mu, R.Sb, wm), b = st(R.mu, R.Sb, wl), turn = d3.sum(wl.map((x, i) => Math.abs(x - wm[i]))) / 2;
       kp.innerHTML = [['Piyasa portföyü · beklenen getiri / risk', pc(a.r) + ' / ' + pc(a.v)], ['BL portföyü · beklenen getiri / risk', pc(b.r) + ' / ' + pc(b.v), b.r >= a.r ? 'up' : 'dn'], ['Sharpe · piyasa → BL', nf(a.sh, 2) + ' → ' + nf(b.sh, 2)], ['Ağırlık değişimi (devir)', pc(turn, 0)]]
         .map(([l, v, c]) => `<div><span>${l}</span><b class="${c || ''}">${v}</b></div>`).join('') +
-        `<div style="grid-column:1/-1" class="mu">${R.used.length} görüş uygulandı${V.length > R.used.length ? ' (' + (V.length - R.used.length) + ' görüş sepette olmayan ETF içerdiği için atlandı)' : ''} · τ ${nf(S.tau, 3)} · δ ${nf(S.delta, 1)} · rf ${pc(rf)} · ${D.dates.length} hafta · ${S.cur}${D.miss.length ? ' · fiyat geçmişi olmayan: ' + esc(D.miss.join(', ')) : ''}${S.aum ? '' : ' · AUM bulunamadı, piyasa ağırlıkları eşit alındı'}</div>`;
+        `<div style="grid-column:1/-1" class="mu">${R.used.length} görüş uygulandı${V.length > R.used.length ? ' (' + (V.length - R.used.length) + ' görüş sepette olmayan ETF içerdiği için atlandı)' : ''} · τ ${nf(S.tau, 3)} · δ ${nf(dl, 2)}${S.delta === "imp" ? " (piyasadan: ERP " + pc(ERP) + ")" : ""} · rf ${pc(rf)} · ${D.dates.length} hafta · ${S.cur}${D.miss.length ? ' · fiyat geçmişi olmayan: ' + esc(D.miss.join(', ')) : ''}${S.aum ? '' : ' · AUM bulunamadı, piyasa ağırlıkları eşit alındı'}</div>`;
       const rows = D.syms.map((x, i) => ({ s: x.s, wm: wm[i], wl: wl[i], pi: R.pi[i], mu: R.mu[i] }));
       bars(q('wch'), rows, ['wm', 'wl'], ['#5f6b7a', '#ffa028'], ['Piyasa (AUM) ağırlığı', 'Black-Litterman ağırlığı'], (v) => nf(v * 100, 0) + '%');
       bars(q('rch'), rows, ['pi', 'mu'], ['#5f6b7a', '#3cc8f0'], ['Denge getirisi π', 'Görüşlerle BL getirisi'], (v) => nf(v * 100, 1) + '%');
@@ -11758,6 +11783,704 @@ window.FI = (function () {
   }
 })();
 </script>
+<script>// O · PORTFOLIO: shared core for RISK, FACT, ACTV, BTST, ETF (src/pf*.js). The holdings are the basket of PORT / MC
+// (MPTcore, kept in the browser); this file adds the portfolio's weights (equal, inverse volatility, risk parity,
+// minimum variance, maximum Sharpe or the user's own), a benchmark, the Fama-French factors as weekly returns, and the
+// statistics, regressions and small charts the tabs share. Data: weekly prices data/pxw/*, factors data/acad/ff/*.
+(function () {
+  'use strict';
+  const isN = (v) => typeof v === 'number' && isFinite(v);
+  const M = () => window.MPTcore;
+  const LOC = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''], minus: '−' });
+  const nf = (v, d) => isN(v) ? LOC.format(',.' + (d == null ? 1 : d) + 'f')(v) : '—';
+  const pc = (v, d) => isN(v) ? nf(v * 100, d == null ? 1 : d) + '%' : '—';
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const KEY = 'tt-pf-v1';
+  const st = () => { try { return Object.assign({ cur: 'USD', years: 3, wm: 'ms', cap: 0.4, bench: 'SPY', cust: {} }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return { cur: 'USD', years: 3, wm: 'ms', cap: 0.4, bench: 'SPY', cust: {} }; } };
+  const put = (o) => { try { localStorage.setItem(KEY, JSON.stringify(Object.assign(st(), o))); } catch (e) { /* private mode */ } document.dispatchEvent(new Event('pf-state')); };
+  const WM = [['ew', 'Eşit'], ['iv', 'Ters oynaklık'], ['rp', 'Risk paritesi'], ['mv', 'En düşük varyans'], ['ms', 'En yüksek Sharpe'], ['cust', 'Kendi ağırlıklarım']];
+
+  // ---------- math ----------
+  const mean = (a) => a.reduce((s, x) => s + x, 0) / (a.length || 1);
+  const sd = (a) => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) * (x - m), 0) / Math.max(1, a.length - 1)); };
+  const q = (a, p) => { const s = [...a].sort((x, y) => x - y); if (!s.length) return null; const i = (s.length - 1) * p, lo = Math.floor(i); return s[lo] + (s[Math.min(s.length - 1, lo + 1)] - s[lo]) * (i - lo); };
+  const mv = (S, w) => S.map((r) => r.reduce((a, x, j) => a + x * w[j], 0));
+  const dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+  function randn() { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  function chol(A) { const n = A.length, L = A.map(() => new Array(n).fill(0)); for (let i = 0; i < n; i++) for (let j = 0; j <= i; j++) { let s = A[i][j]; for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k]; L[i][j] = i === j ? Math.sqrt(Math.max(s, 1e-12)) : s / L[j][j]; } return L; }
+  function inv(A) { // Gauss-Jordan
+    const n = A.length, M2 = A.map((r, i) => r.concat(Array.from({ length: n }, (_, j) => (i === j ? 1 : 0))));
+    for (let c = 0; c < n; c++) { let p = c; for (let r = c + 1; r < n; r++) if (Math.abs(M2[r][c]) > Math.abs(M2[p][c])) p = r; [M2[c], M2[p]] = [M2[p], M2[c]];
+      const d = M2[c][c] || 1e-12; for (let j = 0; j < 2 * n; j++) M2[c][j] /= d;
+      for (let r = 0; r < n; r++) if (r !== c) { const f = M2[r][c]; for (let j = 0; j < 2 * n; j++) M2[r][j] -= f * M2[c][j]; } }
+    return M2.map((r) => r.slice(n));
+  }
+  // OLS with intercept: y ~ a + X b. Returns coefficients (a first), standard errors, t, R², residuals.
+  function ols(y, X) {
+    const T = y.length, k = X[0].length + 1, Z = X.map((r) => [1].concat(r));
+    const ZtZ = Array.from({ length: k }, (_, i) => Array.from({ length: k }, (_, j) => Z.reduce((s, r) => s + r[i] * r[j], 0)));
+    const Zty = Array.from({ length: k }, (_, i) => Z.reduce((s, r, t) => s + r[i] * y[t], 0));
+    const Iv = inv(ZtZ), b = Iv.map((r) => dot(r, Zty));
+    const fit = Z.map((r) => dot(r, b)), e = y.map((v, t) => v - fit[t]), my = mean(y);
+    const sse = e.reduce((s, x) => s + x * x, 0), sst = y.reduce((s, v) => s + (v - my) * (v - my), 0), s2 = sse / Math.max(1, T - k);
+    const se = Iv.map((r, i) => Math.sqrt(Math.max(0, r[i] * s2)));
+    return { b, se, t: b.map((x, i) => (se[i] ? x / se[i] : null)), r2: sst ? 1 - sse / sst : null, e, s2 };
+  }
+  // annualised statistics of a weekly return series
+  function stats(r, rf) {
+    rf = rf || 0; if (!r || r.length < 4) return null;
+    let eq = 1, pk = 1, dd = 0, ddStart = 0, ddEnd = 0, pkI = 0; const path = [];
+    r.forEach((x, i) => { eq *= 1 + x; path.push(eq); if (eq > pk) { pk = eq; pkI = i; } const d = eq / pk - 1; if (d < dd) { dd = d; ddStart = pkI; ddEnd = i; } });
+    const yrs = r.length / 52, cagr = Math.pow(eq, 1 / yrs) - 1, vol = sd(r) * Math.sqrt(52), m = mean(r);
+    const dn = Math.sqrt(r.reduce((s, x) => s + Math.min(0, x - rf / 52) ** 2, 0) / r.length) * Math.sqrt(52);
+    const s3 = sd(r) || 1, skew = mean(r.map((x) => ((x - m) / s3) ** 3)), kurt = mean(r.map((x) => ((x - m) / s3) ** 4)) - 3;
+    return { cagr, vol, sh: vol ? (m * 52 - rf) / vol : null, so: dn ? (m * 52 - rf) / dn : null, dd, calmar: dd ? cagr / -dd : null, skew, kurt, hit: r.filter((x) => x > 0).length / r.length, total: eq - 1, path, ddStart, ddEnd, mAnn: m * 52 };
+  }
+  const ddSeries = (r) => { let eq = 1, pk = 1; return r.map((x) => { eq *= 1 + x; pk = Math.max(pk, eq); return eq / pk - 1; }); };
+
+  // ---------- weights ----------
+  function riskParity(S) {
+    const n = S.length; let w = S.map((r, i) => 1 / Math.sqrt(r[i])); let s = w.reduce((a, x) => a + x, 0); w = w.map((x) => x / s);
+    for (let it = 0; it < 500; it++) { const m = mv(S, w), v = dot(w, m); const t = w.map((x, i) => x * m[i] / v); let d = 0;
+      w = w.map((x, i) => { const nx = x * Math.pow(1 / n / Math.max(1e-12, t[i]), 0.5); d = Math.max(d, Math.abs(nx - x)); return nx; }); s = w.reduce((a, x) => a + x, 0); w = w.map((x) => x / s); if (d < 1e-9) break; }
+    return w;
+  }
+  function weights(D, mode, cap, rf, cust) {
+    const n = D.mu.length, m = M();
+    if (mode === 'ew') return new Array(n).fill(1 / n);
+    if (mode === 'iv') { const w = D.S.map((r, i) => 1 / Math.sqrt(r[i])); const s = w.reduce((a, x) => a + x, 0); return w.map((x) => x / s); }
+    if (mode === 'rp') return riskParity(D.S);
+    if (mode === 'mv') return m.solve(D.mu, D.S, 0, Math.max(cap, 1 / n + 1e-9));
+    if (mode === 'ms') { const F = m.frontier(D.mu, D.S, Math.max(cap, 1 / n + 1e-9), rf); return m.pick(F, 'sharpe').w; }
+    if (mode === 'cust') { const w = D.syms.map((b) => Math.max(0, +((cust || {})[b.m + ':' + b.s]) || 0)); const s = w.reduce((a, x) => a + x, 0); return s ? w.map((x) => x / s) : new Array(n).fill(1 / n); }
+    return new Array(n).fill(1 / n);
+  }
+
+  // ---------- data ----------
+  // the basket (with the benchmark appended), weights and the weekly portfolio / benchmark returns
+  async function portfolio(o) {
+    const m = M(); const s = Object.assign(st(), o || {}); const basket = m.load();
+    if (basket.length < 2) return { err: 'Sepette en az 2 varlık olmalı: O · PORTFOLIO › PORT sekmesinden hisse veya ETF ekleyin.' };
+    const bm = benchOf(s.bench), withB = basket.concat(basket.some((b) => b.s === bm.s && b.m === bm.m) ? [] : [bm]);
+    const D = await m.build(withB, s.cur, s.years); if (D.err) return { err: D.err };
+    const bi = D.syms.findIndex((b) => b.s === bm.s && b.m === bm.m), inB = basket.some((b) => b.s === bm.s && b.m === bm.m);
+    const keep = D.syms.map((_, i) => i).filter((i) => i !== bi || inB);
+    const P = { syms: keep.map((i) => D.syms[i]), mu: keep.map((i) => D.mu[i]), S: keep.map((i) => keep.map((j) => D.S[i][j])), R: keep.map((i) => D.R[i]), dates: D.dates, miss: D.miss, last: keep.map((i) => D.last[i]) };
+    const rf = m.rfOf(s.cur);
+    const w = weights(P, s.wm, s.cap, rf, s.cust);
+    const rp = P.R[0].map((_, t) => P.R.reduce((a, r, i) => a + r[t] * w[i], 0));
+    return { ...P, w, rp, rb: bi >= 0 ? D.R[bi] : null, bench: bm, rf, st: s, Sfull: D };
+  }
+  const benchOf = (b) => { const s = String(b || 'SPY').toUpperCase(); return s === 'XU100' ? { s, m: 'bist' } : { s, m: 'etf' }; };
+  const xOf = (D, t) => new Date(D.dates[t + 1] + 'T00:00:00Z'); // return t covers the week dated dates[t+1]
+
+  // Fama-French factors as weekly returns (compounded daily, keyed by the Monday that starts the week)
+  const FFSETS = { us5m: ['F-F_Research_Data_5_Factors_2x3_daily', 'F-F_Momentum_Factor_daily', 'ABD · FF5 + momentum'], us3: ['F-F_Research_Data_Factors_daily', null, 'ABD · FF3'],
+    dev5m: ['Developed_5_Factors_Daily', 'Developed_Mom_Factor_Daily', 'Gelişmiş piyasalar · FF5 + momentum'], eu5m: ['Europe_5_Factors_Daily', 'Europe_Mom_Factor_Daily', 'Avrupa · FF5 + momentum'] };
+  const ffc = new Map();
+  function gunzip(buf) { return new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).text().then((t) => JSON.parse(t)); }
+  const getFF = (f) => ffc.get(f) || ffc.set(f, fetch('data/acad/ff/' + f + '__0.json.gz?v=' + new Date().toISOString().slice(0, 10)).then((r) => { if (!r.ok) throw new Error(f + ' yok'); return r.arrayBuffer(); }).then(gunzip)).get(f);
+  async function factors(set) {
+    const [a, b, label] = FFSETS[set] || FFSETS.us5m;
+    const [A, B] = await Promise.all([getFF(a), b ? getFF(b) : null]);
+    const cols = A.c.filter((c) => c !== 'RF').concat(B ? [B.c[0]] : []), wk = new Map();
+    const mon = (d) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
+    const bmap = B ? new Map(B.d.map((d, i) => [d, B.v[0][i]])) : null; const ri = A.c.indexOf('RF');
+    A.d.forEach((d, i) => { if (d < '2015-01-01') return; const k = mon(d); const o = wk.get(k) || { f: cols.map(() => 1), rf: 1 };
+      A.c.forEach((c, j) => { if (c === 'RF') return; const jj = cols.indexOf(c); o.f[jj] *= 1 + A.v[j][i] / 100; });
+      if (B) { const v = bmap.get(d); if (isN(v)) o.f[cols.length - 1] *= 1 + v / 100; }
+      o.rf *= 1 + (ri >= 0 ? A.v[ri][i] : 0) / 100; wk.set(k, o); });
+    const out = new Map(); wk.forEach((o, k) => out.set(k, { f: o.f.map((x) => x - 1), rf: o.rf - 1 }));
+    return { cols, label, map: out, last: A.d[A.d.length - 1] };
+  }
+  // long-run factor premiums (annual %, arithmetic mean since 1963) for APT defaults
+  async function premiums(set) {
+    const [a, b] = FFSETS[set] || FFSETS.us5m; const [A, B] = await Promise.all([getFF(a), b ? getFF(b) : null]);
+    const out = {}; A.c.forEach((c, j) => { if (c !== 'RF') out[c] = mean(A.v[j]) * 252 / 100; }); if (B) out[B.c[0]] = mean(B.v[0]) * 252 / 100; return out;
+  }
+
+  // ---------- UI ----------
+  const CSS = `.pf{font-size:11.5px}.pf .bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;border:1px solid var(--ln);background:#0b0b0b;padding:6px 8px;margin:4px 0}
+.pf .bar .lb{color:var(--am);font-size:10px;letter-spacing:.05em;text-transform:uppercase;margin-right:4px}.pf .seg{display:inline-flex;flex-wrap:wrap;gap:2px}
+.pf .seg button{font:inherit;font-size:10.5px;background:#141414;color:var(--mu);border:1px solid #2a2a2a;padding:3px 7px;cursor:pointer}.pf .seg button[aria-pressed=true]{background:var(--am);color:#000;border-color:var(--am)}
+.pf input,.pf select{font:inherit;font-size:11px;background:#000;color:#fff;border:1px solid #3a3a3a;padding:3px 5px}.pf input[type=number]{width:74px}
+.pf .chips b{color:var(--am)}.pf .g2{display:grid;grid-template-columns:1fr 1fr;gap:4px}.pf .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}@media(max-width:1100px){.pf .g2,.pf .g3{grid-template-columns:1fr}}
+.pf .bx{border:1px solid var(--ln);background:#0b0b0b;padding:6px 8px;margin-bottom:4px}.pf h4{margin:0 0 5px;font-size:10px;color:var(--am);letter-spacing:.06em;text-transform:uppercase}
+.pf .kp{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px;margin-bottom:4px}.pf .kp>div{border:1px solid var(--ln);padding:5px 8px;background:#0b0b0b}.pf .kp span{display:block;color:var(--mu);font-size:10px}.pf .kp b{font-size:16px;color:var(--yl)}.pf .kp i{display:block;font-style:normal;color:var(--mu);font-size:10px}
+.pf table.tb td.r,.pf table.tb th.r{text-align:right}.pf .fm{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center}.pf .fm label{color:var(--am);font-size:11px}
+.pf .cw{display:flex;flex-wrap:wrap;gap:4px}.pf .cw span{border:1px solid #333;padding:1px 4px;background:#111}.pf .cw input{width:52px}`;
+  const css = () => { if (!document.getElementById('pf-css')) { const s = document.createElement('style'); s.id = 'pf-css'; s.textContent = CSS; document.head.appendChild(s); } };
+  const seg = (items, cur, attr) => `<span class="seg">${items.map(([v, l]) => `<button data-${attr}="${v}" aria-pressed="${String(v) === String(cur)}">${l}</button>`).join('')}</span>`;
+  // the shared settings bar: basket (read-only), currency, history, weights, cap, benchmark
+  function bar(el, opt) {
+    opt = opt || {}; const s = st(), b = M().load();
+    el.innerHTML = `<div class="bar"><span><span class="lb">Sepet</span><span class="chips">${b.map((x) => `<b>${esc(x.s)}</b>`).join(' · ') || '<span class="mu">boş</span>'}</span> <a href="#" data-pfgo="PORT" class="mu">düzenle (PORT) →</a></span>
+      <span><span class="lb">Para birimi</span>${seg([['USD', 'USD'], ['TRY', 'TL']], s.cur, 'pfcur')}</span><span><span class="lb">Geçmiş</span>${seg([[1, '1y'], [2, '2y'], [3, '3y']], s.years, 'pfyrs')}</span>
+      ${opt.noW ? '' : `<span><span class="lb">Ağırlık</span>${seg(WM, s.wm, 'pfwm')}</span><span><span class="lb">Üst sınır</span>${seg([[1, 'yok'], [0.4, '%40'], [0.25, '%25']], s.cap, 'pfcap')}</span>`}
+      ${opt.noB ? '' : `<span><span class="lb">Gösterge</span><input data-pfb list="pf-bl" value="${esc(s.bench)}" style="width:80px;text-transform:uppercase"><datalist id="pf-bl"><option>SPY</option><option>ACWI</option><option>QQQ</option><option>XU100</option><option>TUR</option><option>AGG</option></datalist></span>`}
+      ${s.wm === 'cust' && !opt.noW ? `<div class="cw" style="flex-basis:100%"><span class="lb">Ağırlıklar (göreli)</span>${b.map((x) => `<span>${esc(x.s)} <input type="number" step="1" min="0" data-pfcw="${x.m}:${esc(x.s)}" value="${(s.cust || {})[x.m + ':' + x.s] ?? 10}"></span>`).join('')}</div>` : ''}</div>`;
+    el.onclick = (e) => { const t = e.target.closest('button,a'); if (!t) return; const d = t.dataset;
+      if (d.pfgo) { e.preventDefault(); window.TTshow && window.TTshow('port', d.pfgo); return; }
+      if (d.pfcur) put({ cur: d.pfcur }); else if (d.pfyrs) put({ years: +d.pfyrs }); else if (d.pfwm) put({ wm: d.pfwm }); else if (d.pfcap) put({ cap: +d.pfcap }); };
+    el.onchange = (e) => { const t = e.target; if (t.dataset.pfb != null) put({ bench: t.value.trim().toUpperCase() || 'SPY' }); else if (t.dataset.pfcw) { const c = Object.assign({}, st().cust); c[t.dataset.pfcw] = +t.value || 0; put({ cust: c }); } };
+  }
+  // horizontal bars: rows [{l, v, c?}]
+  function hbars(el, rows, fmt, o) {
+    o = o || {}; el.innerHTML = ''; if (!rows.length) return; const W = Math.max(280, el.clientWidth || 420), lh = o.lh || 18, H = rows.length * lh + 22, ml = o.ml || 120;
+    const ext = d3.extent(rows.map((r) => r.v).concat([0])); const x = d3.scaleLinear().domain(ext[0] === ext[1] ? [0, 1] : ext).nice().range([ml, W - 60]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H);
+    rows.forEach((r, i) => { const y = 4 + i * lh; svg.append('text').attr('x', ml - 6).attr('y', y + lh / 2 + 3).attr('text-anchor', 'end').attr('fill', '#bbb').attr('font-size', 10.5).text(r.l);
+      svg.append('rect').attr('x', Math.min(x(0), x(r.v))).attr('y', y + 2).attr('width', Math.abs(x(r.v) - x(0))).attr('height', lh - 5).attr('fill', r.c || (r.v >= 0 ? '#ffa028' : '#ff5a5a'));
+      svg.append('text').attr('x', Math.max(x(0), x(r.v)) + 4).attr('y', y + lh / 2 + 3).attr('fill', '#ddd').attr('font-size', 10).text(fmt(r.v)); });
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', H - 18).attr('stroke', '#555');
+  }
+  // x-y line chart with numeric x: series [{name, color, pts:[[x,y]], dash}]
+  function xy(el, series, o) {
+    o = o || {}; el.innerHTML = ''; const W = Math.max(280, el.clientWidth || 420), H = o.height || 240, m = { l: 48, r: 14, t: 18, b: 30 };
+    const all = series.flatMap((s) => s.pts); if (!all.length) return;
+    const x = d3.scaleLinear().domain(o.xd || d3.extent(all, (p) => p[0])).range([m.l, W - m.r]), y = d3.scaleLinear().domain(o.yd || d3.extent(all, (p) => p[1])).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H);
+    const ax = (g) => g.call((s) => s.selectAll('text').attr('fill', '#888')).call((s) => s.selectAll('line,path').attr('stroke', '#333'));
+    ax(svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat(o.xf || ((v) => v))));
+    ax(svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(o.yf || ((v) => v))));
+    if (o.xl) svg.append('text').attr('x', W - m.r).attr('y', H - 3).attr('text-anchor', 'end').attr('fill', '#888').attr('font-size', 10).text(o.xl);
+    if (o.yl) svg.append('text').attr('x', m.l + 4).attr('y', 11).attr('fill', '#888').attr('font-size', 10).text(o.yl);
+    series.forEach((s, k) => { svg.append('path').attr('d', d3.line().x((p) => x(p[0])).y((p) => y(p[1]))(s.pts)).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.w || 1.8).attr('stroke-dasharray', s.dash ? '4 3' : null);
+      const lp = s.pts[s.pts.length - 1]; if (s.name) svg.append('text').attr('x', Math.min(W - m.r - 4, x(lp[0]))).attr('y', y(lp[1]) - 4 - (k % 2) * 9).attr('text-anchor', 'end').attr('fill', s.color).attr('font-size', 10).text(s.name); });
+    (o.dots || []).forEach((d) => { svg.append('circle').attr('cx', x(d[0])).attr('cy', y(d[1])).attr('r', 4).attr('fill', d[3] || '#fff'); if (d[2]) svg.append('text').attr('x', x(d[0]) + 6).attr('y', y(d[1]) - 6).attr('fill', '#fff').attr('font-size', 10.5).text(d[2]); });
+  }
+  const kp = (items) => `<div class="kp">${items.map(([l, v, c, t]) => `<div><span>${l}</span><b class="${t || ''}">${v}</b>${c ? `<i>${c}</i>` : ''}</div>`).join('')}</div>`;
+  const dstr = (d) => d.split('-').reverse().join('.');
+  // mount a tab: draws when visible, redraws on state / basket changes
+  function tab(name, render) {
+    let root = null, busy = false, again = false;
+    const go = async () => { if (!root || root.closest('[hidden]')) return; if (busy) { again = true; return; } busy = true; css();
+      try { await render(root); } catch (e) { console.error(e); root.innerHTML = `<p class="note">Hata: ${esc(e.message)}</p>`; }
+      busy = false; if (again) { again = false; go(); } };
+    dash.draw(name, (el) => { const first = root !== el; root = el; if (first || !el.firstChild) go(); });
+    ['pf-state', 'mpt-basket'].forEach((ev) => document.addEventListener(ev, () => { if (root && !root.closest('[hidden]')) go(); }));
+    return { redo: go };
+  }
+  window.PFcore = { getFF, st, put, WM, mean, sd, q, mv, dot, randn, chol, inv, ols, stats, ddSeries, riskParity, weights, portfolio, benchOf, xOf, factors, premiums, FFSETS, css, seg, bar, hbars, xy, kp, tab, nf, pc, esc, isN, dstr };
+})();
+</script>
+<script>// O · PORTFOLIO › RISK: market risk of the basket portfolio. VaR and CVaR (expected shortfall) by the parametric
+// (variance–covariance), historical-simulation and Monte Carlo methods; component / marginal VaR; a rolling VaR
+// backtest (exceptions, Kupiec test); sensitivity to the benchmark (beta); historical stress scenarios priced through the
+// portfolio's Fama-French factor exposures (daily factors since 1963), and a custom shock.
+(function () {
+  'use strict';
+  const C = () => window.PFcore;
+  const Z = { 0.95: 1.6449, 0.99: 2.3263, 0.975: 1.96 };
+  const EPIS = [['Ekim 1987 çöküşü', '1987-10-05', '1987-10-19'], ['Dot-com çöküşü', '2000-03-24', '2002-10-09'], ['11 Eylül', '2001-09-10', '2001-09-21'],
+    ['Küresel finans krizi', '2007-10-09', '2009-03-09'], ['Lehman haftaları', '2008-09-12', '2008-11-20'], ['ABD not indirimi 2011', '2011-07-22', '2011-10-03'],
+    ['Çin / petrol 2015-16', '2015-08-17', '2016-02-11'], ['2018 4. çeyrek', '2018-09-20', '2018-12-24'], ['COVID çöküşü', '2020-02-19', '2020-03-23'],
+    ['COVID toparlanması', '2020-03-23', '2020-06-08'], ['2022 faiz şoku', '2022-01-03', '2022-10-12'], ['2023-24 rallisi', '2023-10-27', '2024-07-16']];
+  const S = { amt: 100000, cl: 0.95, h: 1, n: 10000, shock: -20 };
+  (() => {
+    const P = C(); if (!P) return;
+    P.tab('pf-risk', async (root) => {
+      const { nf, pc, esc, kp, mean, sd, q, mv, dot, chol, randn, ols } = P;
+      root.innerHTML = '<div class="pf"><div data-k="bar"></div><p class="note">hesaplanıyor…</p></div>';
+      P.bar(root.querySelector('[data-k="bar"]'));
+      const D = await P.portfolio(); if (D.err) { root.querySelector('.note').textContent = D.err; return; }
+      const z = Z[S.cl], h = S.h, A = S.amt, w = D.w, n = w.length;
+      const Sw = D.S.map((r) => r.map((x) => x / 52)), sigW = Math.sqrt(dot(w, mv(Sw, w))), muW = D.rp.reduce((a, x) => a + x, 0) / D.rp.length;
+      // parametric (zero mean: standard practice for short horizons; the mean-adjusted figure is shown in the table)
+      const pVaR = z * sigW * Math.sqrt(h), pVaRm = pVaR - muW * h, pES = sigW * Math.sqrt(h) * Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI) / (1 - S.cl);
+      // historical: overlapping h-week returns of today's weights over the sample
+      const hr = []; for (let t = 0; t + h <= D.rp.length; t++) { let g = 1; for (let k = 0; k < h; k++) g *= 1 + D.rp[t + k]; hr.push(g - 1); }
+      const hq = q(hr, 1 - S.cl), hVaR = -hq, hES = -mean(hr.filter((x) => x <= hq));
+      // Monte Carlo: multivariate normal weekly returns (sample means, covariance), compounded over h weeks
+      const L = chol(Sw), mus = D.R.map((r) => mean(r)), sims = [];
+      for (let s = 0; s < S.n; s++) { let g = 1; for (let k = 0; k < h; k++) { const e = Array.from({ length: n }, randn); let r = 0; for (let i = 0; i < n; i++) { let x = mus[i]; for (let j = 0; j <= i; j++) x += L[i][j] * e[j]; r += w[i] * x; } g *= 1 + r; } sims.push(g - 1); }
+      const mq = q(sims, 1 - S.cl), mVaR = -mq, mES = -mean(sims.filter((x) => x <= mq));
+      // component VaR (parametric): CVaR_i = w_i · (Σw)_i / σ_p · z · √h
+      const m = mv(Sw, w), comp = w.map((x, i) => x * m[i] / sigW * z * Math.sqrt(h)), marg = m.map((x) => x / sigW * z * Math.sqrt(h));
+      // beta to the benchmark
+      const rb = D.rb, beta = rb ? (() => { const mb = mean(rb), mp = mean(D.rp); let c = 0, v = 0; rb.forEach((x, t) => { c += (x - mb) * (D.rp[t] - mp); v += (x - mb) ** 2; }); return c / v; })() : null;
+      const st = P.stats(D.rp, D.rf);
+      // rolling VaR backtest: 52-week historical VaR (1 week, chosen level) vs the next week's return
+      const win = 52, bt = []; for (let t = win; t < D.rp.length; t++) { const v = -q(D.rp.slice(t - win, t), 1 - S.cl); bt.push({ t, v, r: D.rp[t], x: D.rp[t] < -v }); }
+      const ex = bt.filter((b) => b.x).length, N = bt.length, p0 = 1 - S.cl, ph = ex / Math.max(1, N);
+      const ll = (p, x, n2) => (n2 - x) * Math.log(1 - p) + (x ? x * Math.log(p) : 0);
+      const LR = N && ex < N ? -2 * (ll(p0, ex, N) - (ex ? ll(ph, ex, N) : N * Math.log(1))) : null;
+      const erfc = (u) => { const k = 1 / (1 + 0.5 * u); return k * Math.exp(-u * u - 1.26551223 + k * (1.00002368 + k * (0.37409196 + k * (0.09678418 + k * (-0.18628806 + k * (0.27886807 + k * (-1.13520398 + k * (1.48851587 + k * (-0.82215223 + k * 0.17087277))))))))); };
+      const pv = LR == null ? null : erfc(Math.sqrt(Math.max(0, LR) / 2)); // χ²(1) survival
+      const H = h === 1 ? '1 hafta' : h === 4 ? '1 ay' : h === 13 ? '3 ay' : h + ' hafta';
+      const cur = D.st.cur, money = (x) => nf(x * A, 0) + ' ' + cur;
+      root.innerHTML = `<div class="pf"><div data-k="bar"></div>
+        <div class="bar"><span><span class="lb">Tutar</span><input type="number" data-k="amt" value="${A}" style="width:110px"> ${cur}</span><span><span class="lb">Güven</span>${P.seg([[0.95, '%95'], [0.99, '%99']], S.cl, 'cl')}</span>
+        <span><span class="lb">Ufuk</span>${P.seg([[1, '1 hafta'], [4, '1 ay'], [13, '3 ay']], S.h, 'h')}</span><span class="mu">${P.dstr(D.dates[0])} – ${P.dstr(D.dates[D.dates.length - 1])} · ${D.rp.length} haftalık getiri · ${D.syms.length} varlık</span></div>
+        ${kp([['VaR · parametrik', pc(pVaR), money(pVaR) + ' · ' + H], ['VaR · tarihsel', pc(hVaR), money(hVaR)], ['VaR · Monte Carlo', pc(mVaR), money(mVaR) + ' · ' + nf(S.n, 0) + ' senaryo'],
+          ['CVaR (beklenen kayıp) · tarihsel', pc(hES), money(hES)], ['Yıllık oynaklık', pc(st.vol), 'Sharpe ' + nf(st.sh, 2)], ['Azami düşüş', pc(st.dd), P.dstr(D.dates[st.ddStart + 1]) + ' → ' + P.dstr(D.dates[st.ddEnd + 1]), 'dn'],
+          ['Beta · ' + esc(D.bench.s), nf(beta, 2), rb ? 'gösterge −10% → portföy ' + pc(beta * -0.1) : 'gösterge verisi yok'], ['Çarpıklık / basıklık', nf(st.skew, 2) + ' / ' + nf(st.kurt, 1), 'normalde 0 / 0; basıklık > 0 kalın kuyruk']])}
+        <div class="g2"><div class="bx"><h4>VaR ve CVaR · üç yöntem</h4><table class="tb"><thead><tr><th>Yöntem</th><th class="r">VaR</th><th class="r">Tutar</th><th class="r">CVaR</th><th class="r">Tutar</th></tr></thead><tbody>
+          <tr><td>Parametrik (varyans-kovaryans, ortalama 0)</td><td class="r">${pc(pVaR, 2)}</td><td class="r">${money(pVaR)}</td><td class="r">${pc(pES, 2)}</td><td class="r">${money(pES)}</td></tr>
+          <tr><td class="mu">Parametrik, ortalama dahil</td><td class="r mu">${pc(pVaRm, 2)}</td><td class="r mu">${money(pVaRm)}</td><td></td><td></td></tr>
+          <tr><td>Tarihsel simülasyon</td><td class="r">${pc(hVaR, 2)}</td><td class="r">${money(hVaR)}</td><td class="r">${pc(hES, 2)}</td><td class="r">${money(hES)}</td></tr>
+          <tr><td>Monte Carlo (çok değişkenli normal)</td><td class="r">${pc(mVaR, 2)}</td><td class="r">${money(mVaR)}</td><td class="r">${pc(mES, 2)}</td><td class="r">${money(mES)}</td></tr></tbody></table>
+          <p class="note">VaR: ${H} içinde %${nf(S.cl * 100, 0)} olasılıkla aşılmayacak kayıp. CVaR: VaR aşıldığında ortalama kayıp. Tarihsel yöntem bugünkü ağırlıkları geçmiş haftalara uygular (kalın kuyrukları korur, ama yalnız örneklemdeki olayları bilir); parametrik ve Monte Carlo normal dağılım varsayar, kuyruğu hafife alabilir.</p>
+          <div data-k="hist"></div></div>
+        <div class="bx"><h4>Bileşen VaR · riske katkı</h4><table class="tb"><thead><tr><th>Varlık</th><th class="r">Ağırlık</th><th class="r">Marjinal VaR</th><th class="r">Bileşen VaR</th><th class="r">Katkı</th></tr></thead><tbody>
+          ${D.syms.map((b, i) => ({ b, i })).sort((a, b2) => comp[b2.i] - comp[a.i]).map(({ b, i }) => `<tr><td class="hi">${esc(b.s)}</td><td class="r">${pc(w[i])}</td><td class="r">${pc(marg[i], 2)}</td><td class="r">${pc(comp[i], 2)}</td><td class="r">${pc(comp[i] / pVaR)}</td></tr>`).join('')}
+          <tr class="tot"><td><b>Toplam</b></td><td class="r">100%</td><td></td><td class="r"><b>${pc(pVaR, 2)}</b></td><td class="r">100%</td></tr></tbody></table>
+          <div data-k="cb"></div><p class="note">Bileşen VaR'ların toplamı portföy VaR'ına eşittir. Ağırlığından büyük katkı yapan varlık riski yoğunlaştırır; marjinal VaR, o varlığa 1 birim daha yatırınca VaR'ın ne kadar arttığını gösterir.</p></div></div>
+        <div class="g2"><div class="bx"><h4>VaR geriye dönük testi · ${win} haftalık tarihsel VaR, 1 hafta</h4><div class="tt-chart" data-k="vbt" style="min-height:230px"></div>
+          <p class="note">${N} haftada ${ex} aşım; beklenen ${nf(N * p0, 1)} (%${nf(p0 * 100, 0)}). Kupiec testi: LR ${nf(LR, 2)}, p ${nf(pv, 3)} → ${pv == null ? '—' : pv < 0.05 ? '<span class="dn">model reddedilir (aşım sayısı beklenenden anlamlı farklı)</span>' : '<span class="up">model reddedilmez</span>'}.</p></div>
+        <div class="bx"><h4>Stres senaryoları · Fama-French faktör duyarlılıkları üzerinden</h4><div data-k="sc"><p class="note">faktör verisi yükleniyor…</p></div></div></div>
+      </div>`;
+      P.bar(root.querySelector('[data-k="bar"]'));
+      const qq = (k) => root.querySelector('[data-k="' + k + '"]');
+      qq('amt').onchange = (e) => { S.amt = +e.target.value || 100000; P.put({}); };
+      root.querySelectorAll('[data-cl]').forEach((b) => { b.onclick = () => { S.cl = +b.dataset.cl; P.put({}); }; });
+      root.querySelectorAll('[data-h]').forEach((b) => { b.onclick = () => { S.h = +b.dataset.h; P.put({}); }; });
+      P.hbars(qq('cb'), D.syms.map((b, i) => ({ l: b.s, v: comp[i] / pVaR })).sort((a, b) => b.v - a.v), (v) => pc(v), { ml: 70 });
+      // histogram of weekly returns with VaR lines
+      (() => { const el = qq('hist'), W = Math.max(300, el.clientWidth || 420), Hh = 150, mg = { l: 30, r: 10, t: 6, b: 22 }; const r = D.rp;
+        const x = d3.scaleLinear().domain(d3.extent(r)).nice().range([mg.l, W - mg.r]); const bins = d3.bin().domain(x.domain()).thresholds(30)(r);
+        const y = d3.scaleLinear().domain([0, d3.max(bins, (b) => b.length)]).range([Hh - mg.b, mg.t]); const svg = d3.select(el).append('svg').attr('width', W).attr('height', Hh);
+        svg.selectAll('rect').data(bins).join('rect').attr('x', (b) => x(b.x0) + 0.5).attr('width', (b) => Math.max(0, x(b.x1) - x(b.x0) - 1)).attr('y', (b) => y(b.length)).attr('height', (b) => Hh - mg.b - y(b.length)).attr('fill', (b) => (b.x1 <= q(r, 1 - S.cl) ? '#ff5a5a' : '#3a6f8f'));
+        svg.append('g').attr('transform', `translate(0,${Hh - mg.b})`).call(d3.axisBottom(x).ticks(6).tickFormat((v) => nf(v * 100, 0) + '%')).call((s) => s.selectAll('text').attr('fill', '#888')).call((s) => s.selectAll('line,path').attr('stroke', '#333'));
+        const v1 = q(r, 1 - S.cl); svg.append('line').attr('x1', x(v1)).attr('x2', x(v1)).attr('y1', mg.t).attr('y2', Hh - mg.b).attr('stroke', '#ffa028').attr('stroke-dasharray', '3 2');
+        svg.append('text').attr('x', x(v1) + 3).attr('y', mg.t + 9).attr('fill', '#ffa028').attr('font-size', 10).text('haftalık VaR %' + nf(S.cl * 100, 0)); })();
+      TT.chart(qq('vbt'), [{ name: 'Haftalık getiri', color: '#3cc8f0', width: 1, values: bt.map((b) => ({ x: P.xOf(D, b.t), y: b.r * 100 })) },
+        { name: '−VaR (önceki 52 hafta)', color: '#ffa028', width: 1.8, values: bt.map((b) => ({ x: P.xOf(D, b.t), y: -b.v * 100 })) }], { height: 230, yFmt: (v) => nf(v, 0) + '%', tipFmt: (v) => nf(v, 2) + '%' });
+      // stress scenarios
+      try {
+        const F = await P.factors('us5m'); const Y = [], X = [];
+        D.rp.forEach((r, t) => { const f = F.map.get(D.dates[t + 1]); if (f) { Y.push(r - f.rf); X.push(f.f); } });
+        if (Y.length < 30) throw new Error('faktör verisiyle ortak hafta sayısı yetersiz');
+        const o = ols(Y, X), betas = o.b.slice(1);
+        const yb = [], xb = []; if (rb) rb.forEach((r, t) => { const f = F.map.get(D.dates[t + 1]); if (f) { yb.push(r - f.rf); xb.push(f.f); } });
+        const ob = yb.length > 30 ? ols(yb, xb) : null;
+        const [FA, FB] = await Promise.all([P.getFF(P.FFSETS.us5m[0]), P.getFF(P.FFSETS.us5m[1])]);
+        const mom = new Map(FB.d.map((d, i) => [d, FB.v[0][i]]));
+        const cum = (d0, d1) => { const g = F.cols.map(() => 1); FA.d.forEach((d, i) => { if (d <= d0 || d > d1) return; FA.c.forEach((c, j) => { const k = F.cols.indexOf(c); if (k >= 0) g[k] *= 1 + FA.v[j][i] / 100; }); const mv2 = mom.get(d); if (mv2 != null) g[F.cols.length - 1] *= 1 + mv2 / 100; }); return g.map((x) => x - 1); };
+        const rows = EPIS.map(([l, a, b]) => { const f = cum(a, b); return { l, a, b, mk: f[0], p: dot(betas, f), bb: ob ? dot(ob.b.slice(1), f) : null }; });
+        const el = qq('sc');
+        el.innerHTML = `<table class="tb"><thead><tr><th>Senaryo</th><th>Dönem</th><th class="r">Piyasa (Mkt−RF)</th><th class="r">Portföy (tahmini)</th><th class="r">${esc(D.bench.s)} (tahmini)</th><th class="r">Tutar</th></tr></thead><tbody>
+          ${rows.map((r) => `<tr><td>${r.l}</td><td class="mu">${P.dstr(r.a)} – ${P.dstr(r.b)}</td><td class="r ${r.mk < 0 ? 'dn' : 'up'}">${pc(r.mk)}</td><td class="r ${r.p < 0 ? 'dn' : 'up'}"><b>${pc(r.p)}</b></td><td class="r">${pc(r.bb)}</td><td class="r">${nf(r.p * A, 0)}</td></tr>`).join('')}
+          <tr><td>Özel şok: piyasa <input type="number" data-k="shk" value="${S.shock}" style="width:56px">%</td><td class="mu">diğer faktörler 0</td><td class="r">${pc(S.shock / 100)}</td><td class="r"><b>${pc(betas[0] * S.shock / 100)}</b></td><td class="r">${ob ? pc(ob.b[1] * S.shock / 100) : '—'}</td><td class="r">${nf(betas[0] * S.shock / 100 * A, 0)}</td></tr></tbody></table>
+          <p class="note">Portföyün haftalık fazla getirisi ${F.label} faktörlerine regresyonla açıklandı (R² ${nf(o.r2, 2)}; betalar: ${F.cols.map((c, i) => c + ' ' + nf(betas[i], 2)).join(', ')}). Her senaryoda faktörlerin o dönemdeki birikimli getirisi betalarla çarpılır: doğrusal yaklaşım; korelasyonların krizde değişmesini, opsiyon benzeri getirileri ve özgül riski içermez. Faktörler ABD piyasasına aittir; BIST ve TL bazında sonuç kaba bir göstergedir.</p>`;
+        el.querySelector('[data-k="shk"]').onchange = (e) => { S.shock = +e.target.value || -20; P.put({}); };
+      } catch (e) { qq('sc').innerHTML = `<p class="note">Senaryolar hesaplanamadı: ${esc(e.message)}</p>`; }
+    });
+  })();
+})();
+</script>
+<script>// O · PORTFOLIO › FACT: multifactor models. Time-series regressions of each holding, the portfolio and the benchmark on
+// Fama-French factors (market, size, value, profitability, investment, momentum; weekly, compounded from daily data),
+// return attribution (alpha + factor contributions), risk decomposition (factor vs specific), active exposures and active
+// risk vs the benchmark, rolling exposures, and an APT-style expected return from factor premiums the user can edit.
+(function () {
+  'use strict';
+  const S = { set: 'us5m', prem: null, roll: 'Mkt-RF' };
+  (() => {
+    const P = window.PFcore; if (!P) return;
+    P.tab('pf-fact', async (root) => {
+      const { nf, pc, esc, kp, mean, sd, ols, dot } = P;
+      root.innerHTML = '<div class="pf"><div data-k="bar"></div><p class="note">hesaplanıyor…</p></div>'; P.bar(root.querySelector('[data-k="bar"]'));
+      const [D, F] = await Promise.all([P.portfolio(), P.factors(S.set)]); if (D.err) { root.querySelector('.note').textContent = D.err; return; }
+      const idx = [], X = [], RF = []; D.rp.forEach((_, t) => { const f = F.map.get(D.dates[t + 1]); if (f) { idx.push(t); X.push(f.f); RF.push(f.rf); } });
+      if (idx.length < 30) { root.querySelector('.note').textContent = 'Faktör verisiyle ortak hafta sayısı yetersiz (' + idx.length + '). Faktörler ' + F.last + ' tarihine kadar.'; return; }
+      const K = F.cols.length, ex = (r) => idx.map((t, k) => r[t] - RF[k]);
+      const reg = (r) => { const o = ols(ex(r), X); return { a: o.b[0] * 52, b: o.b.slice(1), t: o.t, r2: o.r2, e: o.e, ta: o.t[0] }; };
+      const rows = D.syms.map((b, i) => ({ l: b.s, ...reg(D.R[i]) })); const pr = { l: 'PORTFÖY', ...reg(D.rp) }; const br = D.rb ? { l: D.bench.s, ...reg(D.rb) } : null;
+      // factor covariance (weekly) and means
+      const fm = F.cols.map((_, k) => mean(X.map((x) => x[k]))), SF = F.cols.map((_, i) => F.cols.map((_, j) => { let s = 0; X.forEach((x) => { s += (x[i] - fm[i]) * (x[j] - fm[j]); }); return s / (X.length - 1); }));
+      const SFb = (b) => SF.map((r) => dot(r, b));
+      const vp = sd(ex(D.rp)) ** 2, fvar = dot(pr.b, SFb(pr.b)), spec = Math.max(0, vp - fvar), contrib = pr.b.map((b, k) => b * SFb(pr.b)[k] / vp);
+      const attr = pr.b.map((b, k) => b * fm[k] * 52), tot = mean(ex(D.rp)) * 52;
+      // active
+      let act = null; if (D.rb) { const ar = idx.map((t) => D.rp[t] - D.rb[t]); const o = ols(ar, X); const ab = o.b.slice(1); const te2 = sd(ar) ** 2; const fte = dot(ab, SFb(ab));
+        act = { ab, a: o.b[0] * 52, te: Math.sqrt(te2 * 52), ftShare: Math.min(1, fte / te2), ir: mean(ar) * 52 / (Math.sqrt(te2 * 52) || 1), ar: mean(ar) * 52, attr: ab.map((b, k) => b * fm[k] * 52) }; }
+      if (!S.prem) S.prem = await P.premiums(S.set);
+      const prem = F.cols.map((c) => (S.prem[c] != null ? S.prem[c] : 0));
+      const rfA = D.rf, apt = (b) => rfA + dot(b, prem);
+      const star = (t) => (Math.abs(t) > 2 ? '' : ' class="mu"');
+      root.innerHTML = `<div class="pf"><div data-k="bar"></div>
+        <div class="bar"><span><span class="lb">Faktör modeli</span>${P.seg(Object.entries(P.FFSETS).map(([k, v]) => [k, v[2]]), S.set, 'fs')}</span><span class="mu">${P.dstr(D.dates[idx[0] + 1])} – ${P.dstr(D.dates[idx[idx.length - 1] + 1])} · ${idx.length} hafta (faktörler ${P.dstr(F.last)} tarihine kadar)</span></div>
+        ${kp([['Piyasa betası', nf(pr.b[0], 2), 't ' + nf(pr.t[1], 1)], ['Alfa (yıllık)', pc(pr.a), 't ' + nf(pr.ta, 1) + (Math.abs(pr.ta) < 2 ? ' · anlamlı değil' : ''), pr.a >= 0 ? 'up' : 'dn'], ['R²', nf(pr.r2, 2), 'faktörlerin açıkladığı varyans'],
+          ['Faktör riski payı', pc(fvar / vp), 'özgül ' + pc(spec / vp)], ...(act ? [['Aktif getiri (yıllık)', pc(act.ar), 'vs ' + esc(D.bench.s), act.ar >= 0 ? 'up' : 'dn'], ['İzleme hatası', pc(act.te), 'faktör kaynaklı ' + pc(act.ftShare)], ['Bilgi oranı', nf(act.ir, 2), 'aktif getiri / izleme hatası']] : [])])}
+        <div class="bx"><h4>Faktör duyarlılıkları (beta) · haftalık fazla getiri regresyonu</h4><div class="tw"><table class="tb"><thead><tr><th>Varlık</th><th class="r">Alfa (yıllık)</th>${F.cols.map((c) => `<th class="r">${esc(c)}</th>`).join('')}<th class="r">R²</th><th class="r">APT beklenen getiri</th><th class="r">Gerçekleşen (yıllık ort.)</th></tr></thead><tbody>
+          ${[pr].concat(br ? [br] : [], rows).map((r, i) => `<tr${i < (br ? 2 : 1) ? ' style="background:#1d1505"' : ''}><td class="hi">${esc(r.l)}</td><td class="r"${star(r.ta)}>${pc(r.a)}</td>${r.b.map((b, k) => `<td class="r"${star(r.t[k + 1])}>${nf(b, 2)}</td>`).join('')}<td class="r">${nf(r.r2, 2)}</td><td class="r">${pc(apt(r.b))}</td><td class="r">${pc(mean(ex(i === 0 ? D.rp : i === 1 && br ? D.rb : D.R[i - (br ? 2 : 1)])) * 52 + rfA)}</td></tr>`).join('')}</tbody></table></div>
+          <p class="note">Mkt−RF piyasa, SMB küçük − büyük, HML değer − büyüme, RMW güçlü − zayıf kârlılık, CMA tutucu − agresif yatırım, Mom kazananlar − kaybedenler. Soluk değerler istatistiksel olarak anlamlı değil (|t| &lt; 2). APT beklenen getiri = risksiz faiz (${pc(rfA)}) + Σ beta × faktör primi.</p></div>
+        <div class="g3"><div class="bx"><h4>Getiri ayrıştırması · portföy (yıllık)</h4><div data-k="attr"></div><p class="note">Fazla getiri ${pc(tot)} = alfa ${pc(pr.a)} + faktör katkıları (beta × faktörün dönem ortalaması). </p></div>
+          <div class="bx"><h4>Risk ayrıştırması · varyansa katkı</h4><div data-k="risk"></div><p class="note">Toplam varyans = faktör varyansı (βᵀΣβ) + özgül varyans. Katkılar toplamı faktör payını verir.</p></div>
+          <div class="bx"><h4>Aktif faktör maruziyeti · portföy − ${esc(D.bench.s)}</h4><div data-k="act"></div><p class="note">${act ? `Aktif risk² = aktif faktör riski² + aktif özgül risk². İzleme hatasının ${pc(act.ftShare)}'i faktör bahislerinden, kalanı varlık seçiminden geliyor.` : 'Gösterge verisi yok.'}</p></div></div>
+        <div class="g2"><div class="bx"><h4>Kayan 52 haftalık maruziyet · ${P.seg(F.cols.map((c) => [c, c]), S.roll, 'rl')}</h4><div class="tt-chart" data-k="roll" style="min-height:220px"></div></div>
+          <div class="bx"><h4>APT · faktör primleri (yıllık, düzenlenebilir)</h4><div class="fm">${F.cols.map((c, k) => `<label>${esc(c)}</label><span><input type="number" step="0.1" data-pr="${esc(c)}" value="${(prem[k] * 100).toFixed(2)}"> %</span>`).join('')}</div>
+          <p class="note">Varsayılanlar: 1963'ten bu yana günlük faktör getirilerinin yıllık aritmetik ortalaması (Kenneth French veri kütüphanesi). Kendi beklentinizi girince tablodaki "APT beklenen getiri" sütunu yeniden hesaplanır. Çok faktörlü modelde beklenen getiri yalnız sistematik risklere (betalara) bağlıdır; özgül risk çeşitlendirmeyle yok olduğu için primi yoktur.</p>
+          <button class="seg" data-k="rp" style="margin-top:4px;background:#141414;color:var(--am);border:1px solid #333;padding:3px 8px;cursor:pointer">uzun dönem ortalamalarına dön</button></div></div>
+      </div>`;
+      P.bar(root.querySelector('[data-k="bar"]'));
+      const qq = (k) => root.querySelector('[data-k="' + k + '"]');
+      root.querySelectorAll('[data-fs]').forEach((b) => { b.onclick = () => { S.set = b.dataset.fs; S.prem = null; S.roll = 'Mkt-RF'; P.put({}); }; });
+      root.querySelectorAll('[data-rl]').forEach((b) => { b.onclick = () => { S.roll = b.dataset.rl; P.put({}); }; });
+      root.querySelectorAll('[data-pr]').forEach((i) => { i.onchange = () => { S.prem[i.dataset.pr] = (+i.value || 0) / 100; P.put({}); }; });
+      qq('rp').onclick = () => { S.prem = null; P.put({}); };
+      P.hbars(qq('attr'), [{ l: 'Alfa', v: pr.a, c: '#3cc8f0' }].concat(F.cols.map((c, k) => ({ l: c, v: attr[k] }))).concat([{ l: 'Toplam fazla getiri', v: tot, c: '#fff' }]), (v) => pc(v), { ml: 120 });
+      P.hbars(qq('risk'), F.cols.map((c, k) => ({ l: c, v: contrib[k] })).concat([{ l: 'Özgül', v: spec / vp, c: '#3cc8f0' }]), (v) => pc(v), { ml: 80 });
+      if (act) P.hbars(qq('act'), F.cols.map((c, k) => ({ l: c, v: act.ab[k] })), (v) => nf(v, 2), { ml: 80 });
+      const k = Math.max(0, F.cols.indexOf(S.roll)), pts = [], bpts = [];
+      for (let e = 52; e <= idx.length; e += 1) { const y = ex(D.rp).slice(e - 52, e), x = X.slice(e - 52, e); pts.push({ x: P.xOf(D, idx[e - 1]), y: ols(y, x).b[k + 1] });
+        if (D.rb) bpts.push({ x: P.xOf(D, idx[e - 1]), y: ols(idx.slice(e - 52, e).map((t, j) => D.rb[t] - RF[e - 52 + j]), x).b[k + 1] }); }
+      TT.chart(qq('roll'), [{ name: 'Portföy · ' + S.roll, color: '#ffa028', width: 2, values: pts }].concat(bpts.length ? [{ name: D.bench.s, color: '#8a8a8a', width: 1.2, dash: true, values: bpts }] : []), { height: 220, yFmt: (v) => nf(v, 1), tipFmt: (v) => nf(v, 2), refs: [{ y: 0, label: '', color: '#444' }] });
+    });
+  })();
+})();
+</script>
+<script>// O · PORTFOLIO › ACTV: analysis of active portfolio management. The fundamental law (IR = TC · IC · √BR), the optimal
+// amount of active risk (σ_A* = IR / SR_B · σ_B) and the Sharpe ratio of benchmark + active (√(SR_B² + IR²)), strategies
+// compared through IC and breadth, and an ex-post evaluation of the basket portfolio against its benchmark
+// (active return, tracking error, information ratio, Sharpe, Treynor, Jensen's alpha, M², capture ratios).
+(function () {
+  'use strict';
+  const S = { ic: 0.05, br: 100, tc: 0.6, sa: 0.04, srb: 0.4, sb: 0.16, strat: [['Piyasa zamanlaması (çeyreklik)', 0.10, 4, 1], ['Sektör rotasyonu (aylık, 10 sektör)', 0.05, 120, 0.8], ['Hisse seçimi (300 hisse, yılda 1)', 0.03, 300, 0.5], ['Kantitatif çok faktör (1000 hisse, aylık)', 0.02, 12000, 0.4]] };
+  (() => {
+    const P = window.PFcore; if (!P) return;
+    P.tab('pf-actv', async (root) => {
+      const { nf, pc, esc, kp, mean, sd } = P;
+      const IR = S.tc * S.ic * Math.sqrt(S.br), ER = IR * S.sa, saOpt = IR / S.srb * S.sb, srP = Math.sqrt(S.srb ** 2 + IR ** 2);
+      const inp = (k, v, st, lab, unit) => `<label>${lab}</label><span><input type="number" step="${st}" data-a="${k}" value="${v}"> ${unit || ''}</span>`;
+      root.innerHTML = `<div class="pf"><div data-k="bar"></div>
+        <div class="g2"><div class="bx"><h4>Aktif yönetimin temel yasası · hesaplayıcı</h4><div class="g2"><div class="fm">
+          ${inp('ic', S.ic, 0.01, 'Bilgi katsayısı (IC)', '')}${inp('br', S.br, 1, 'Genişlik (BR, yılda bağımsız karar)', '')}${inp('tc', S.tc, 0.05, 'Aktarım katsayısı (TC)', '')}
+          ${inp('sa', +(S.sa * 100).toFixed(2), 0.5, 'Aktif risk (izleme hatası)', '%')}${inp('srb', S.srb, 0.05, 'Gösterge Sharpe oranı', '')}${inp('sb', +(S.sb * 100).toFixed(2), 1, 'Gösterge oynaklığı', '%')}</div>
+          <div>${kp([['Bilgi oranı IR = TC·IC·√BR', nf(IR, 2)], ['Beklenen aktif getiri', pc(ER, 2), 'IR × aktif risk'], ['En iyi aktif risk σ_A*', pc(saOpt), 'IR / SR_B × σ_B'], ['Portföy Sharpe (en iyide)', nf(srP, 2), '√(SR_B² + IR²) · gösterge ' + nf(S.srb, 2)]])}</div></div>
+          <p class="note">IC: tahminlerin gerçekleşen aktif getirilerle korelasyonu (beceri). BR: yılda verilen bağımsız aktif karar sayısı. TC: kısıtların (açığa satış yasağı, ağırlık sınırları) tahminleri pozisyona aktarma oranı; kısıtsız 1, tipik uzun-yalnız portföyde 0,3–0,6. Yasa, IR'ın beceri ile kararların sayısının karekökünün çarpımı olduğunu söyler: aynı IR'a ya az ama isabetli kararla ya da çok sayıda zayıf sinyalle ulaşılır. Kararların gerçekten bağımsız olmaması BR'ı, dolayısıyla beklenen IR'ı abartır.</p></div>
+        <div class="bx"><h4>IR ve genişlik · farklı beceri düzeyleri (TC ${nf(S.tc, 2)})</h4><div data-k="c1"></div>
+          <h4 style="margin-top:6px">Portföy Sharpe'ı ve aktif risk · en iyisi σ_A*</h4><div data-k="c2"></div></div></div>
+        <div class="bx"><h4>Stratejileri karşılaştır · aynı yasa ile (satırlar düzenlenebilir)</h4><table class="tb"><thead><tr><th>Strateji</th><th class="r">IC</th><th class="r">BR</th><th class="r">TC</th><th class="r">IR</th><th class="r">σ_A* (SR_B ${nf(S.srb, 2)}, σ_B ${pc(S.sb, 0)})</th><th class="r">Beklenen aktif getiri (σ_A*)</th></tr></thead><tbody>
+          ${S.strat.map(([l, ic, br, tc], i) => { const ir = tc * ic * Math.sqrt(br), so = ir / S.srb * S.sb; return `<tr><td>${esc(l)}</td><td class="r"><input type="number" step="0.01" data-s="${i}:1" value="${ic}"></td><td class="r"><input type="number" step="1" data-s="${i}:2" value="${br}"></td><td class="r"><input type="number" step="0.05" data-s="${i}:3" value="${tc}"></td><td class="r"><b>${nf(ir, 2)}</b></td><td class="r">${pc(so)}</td><td class="r">${pc(ir * so)}</td></tr>`; }).join('')}</tbody></table>
+          <p class="note">Piyasa zamanlaması yüksek IC ister, çünkü yılda az karar verilir; hisse seçimi düşük IC ile de iyi bir IR'a ulaşabilir. σ_A* çok yüksekse pratikte izleme hatası limitleri ve kaldıraç kısıtları devreye girer.</p></div>
+        <div class="bx"><h4>Gerçekleşen performans · sepet portföyü vs gösterge</h4><div data-k="ep"><p class="note">hesaplanıyor…</p></div></div>
+      </div>`;
+      P.bar(root.querySelector('[data-k="bar"]'));
+      const qq = (k) => root.querySelector('[data-k="' + k + '"]');
+      root.querySelectorAll('[data-a]').forEach((i) => { i.onchange = () => { const k = i.dataset.a; S[k] = (+i.value || 0) / (k === 'sa' || k === 'sb' ? 100 : 1); P.put({}); }; });
+      root.querySelectorAll('[data-s]').forEach((i) => { i.onchange = () => { const [r, c] = i.dataset.s.split(':').map(Number); S.strat[r][c] = +i.value || 0; P.put({}); }; });
+      const brs = d3.range(1, 101).map((x) => Math.round(Math.pow(10, x / 25))).filter((v, i, a) => a.indexOf(v) === i);
+      P.xy(qq('c1'), [[0.02, '#3cc8f0'], [0.05, '#ffa028'], [0.10, '#c86bff']].map(([ic, c]) => ({ name: 'IC ' + nf(ic, 2), color: c, pts: brs.map((b) => [Math.log10(b), S.tc * ic * Math.sqrt(b)]) })),
+        { height: 200, xf: (v) => nf(Math.pow(10, v), 0), yf: (v) => nf(v, 1), xl: 'genişlik (log ölçek)', yl: 'IR', dots: [[Math.log10(Math.max(1, S.br)), IR, 'siz', '#fff']] });
+      const mB = S.srb * S.sb, sas = d3.range(0, 0.2501, 0.0025);
+      P.xy(qq('c2'), [{ name: 'Sharpe (gösterge + aktif)', color: '#ffa028', pts: sas.map((s) => [s * 100, (mB + IR * s) / Math.sqrt(S.sb ** 2 + s * s)]) }],
+        { height: 180, xf: (v) => nf(v, 0) + '%', yf: (v) => nf(v, 2), xl: 'aktif risk σ_A', yl: 'Sharpe', dots: [[saOpt * 100, srP, 'σ_A* ' + pc(saOpt), '#fff'], [S.sa * 100, (mB + IR * S.sa) / Math.sqrt(S.sb ** 2 + S.sa ** 2), 'seçilen', '#3cc8f0']] });
+      // ex post
+      const D = await P.portfolio(); const el = qq('ep');
+      if (D.err) { el.innerHTML = `<p class="note">${esc(D.err)}</p>`; return; }
+      if (!D.rb) { el.innerHTML = '<p class="note">Gösterge fiyat geçmişi bulunamadı (' + esc(D.bench.s) + ').</p>'; return; }
+      const rp = D.rp, rb = D.rb, ar = rp.map((x, t) => x - rb[t]), sp = P.stats(rp, D.rf), sb = P.stats(rb, D.rf);
+      const mb = mean(rb), mp = mean(rp); let c = 0, v = 0; rb.forEach((x, t) => { c += (x - mb) * (rp[t] - mp); v += (x - mb) ** 2; }); const beta = c / v;
+      const te = sd(ar) * Math.sqrt(52), aAnn = mean(ar) * 52, ir = aAnn / te, jensen = mp * 52 - (D.rf + beta * (mb * 52 - D.rf)), treyP = (mp * 52 - D.rf) / beta, treyB = mb * 52 - D.rf;
+      const m2 = D.rf + sp.sh * sb.vol, up = rb.map((x, t) => [x, rp[t]]).filter(([x]) => x > 0), dn = rb.map((x, t) => [x, rp[t]]).filter(([x]) => x < 0);
+      const cap = (a) => mean(a.map((p) => p[1])) / mean(a.map((p) => p[0]));
+      el.innerHTML = `${kp([['Aktif getiri (yıllık)', pc(aAnn), 'portföy ' + pc(sp.mAnn) + ' · gösterge ' + pc(sb.mAnn), aAnn >= 0 ? 'up' : 'dn'], ['İzleme hatası (aktif risk)', pc(te)], ['Bilgi oranı (ex post)', nf(ir, 2), 'aktif getiri / izleme hatası'],
+          ['Sharpe · portföy / gösterge', nf(sp.sh, 2) + ' / ' + nf(sb.sh, 2)], ['Beta', nf(beta, 2)], ['Jensen alfası', pc(jensen), 'CAPM\'e göre fazla getiri', jensen >= 0 ? 'up' : 'dn'],
+          ['Treynor · portföy / gösterge', pc(treyP) + ' / ' + pc(treyB)], ['M² (gösterge riskinde getiri)', pc(m2), 'gösterge ' + pc(sb.mAnn)], ['Yükseliş / düşüş yakalama', nf(cap(up) * 100, 0) + '% / ' + nf(cap(dn) * 100, 0) + '%', '100\'ün altı düşüşte koruma'],
+          ['Aktif isabet oranı', pc(ar.filter((x) => x > 0).length / ar.length, 0), 'göstergeyi geçen haftalar'], ['Bu IR ile σ_A*', pc(ir / Math.max(0.01, sb.sh) * sb.vol), 'gösterge Sharpe\'ı gerçekleşen']])}
+        <div class="tt-chart" data-k="cum" style="min-height:220px"></div>
+        <p class="note">Sepet ağırlıkları (${esc(P.WM.find((x) => x[0] === D.st.wm)[1])}) bugünkü ağırlıklardır ve geçmişe uygulanmıştır: bu bir geriye dönük kontrol, gerçek bir yönetici sicili değildir (ileriye bakma yanlılığı içerebilir). IR, Sharpe'tan farklı olarak göstergeye göre fazla getiriyi aktif riske böler: Sharpe toplam riski, IR yalnız göstergeden sapmanın riskini ölçer.</p>`;
+      let ca = 1; TT.chart(el.querySelector('[data-k="cum"]'), [{ name: 'Birikimli aktif getiri (portföy / gösterge − 1)', color: '#ffa028', width: 2, values: ar.map((x, t) => { ca *= (1 + rp[t]) / (1 + rb[t]); return { x: P.xOf(D, t), y: (ca - 1) * 100 }; }) }], { height: 220, yFmt: (v) => nf(v, 0) + '%', tipFmt: (v) => nf(v, 1) + '%', refs: [{ y: 0, label: '', color: '#444' }] });
+    });
+  })();
+})();
+</script>
+<script>// O · PORTFOLIO › BTST: backtesting and simulation of allocation rules on the basket. Walk-forward (rolling window):
+// at each rebalance the weights use only the past L weeks (no look-ahead), drift between rebalances, and pay a cost
+// on turnover. Rules: equal weight (rebalanced / buy and hold), inverse volatility, risk parity, minimum variance,
+// maximum Sharpe (tangency, long-only, means shrunk to the cross-sectional average), momentum (top half by trailing
+// return) and the benchmark. Outputs: metrics, equity and drawdown curves, turnover, the worst benchmark episodes in the
+// sample (historical scenario analysis) and a lookback × rebalance sensitivity grid (data-snooping check).
+(function () {
+  'use strict';
+  const S = { L: 52, reb: 4, bps: 10, sel: 'rp', show: ['ew', 'iv', 'rp', 'mv', 'ms', 'mom', 'bench'] };
+  const RULES = [['ew', 'Eşit ağırlık (dengelenen)', '#e8e8e8'], ['bh', 'Eşit ağırlık · al ve tut', '#9a9a9a'], ['iv', 'Ters oynaklık', '#3cc8f0'], ['rp', 'Risk paritesi', '#2ee66b'],
+    ['mv', 'En düşük varyans', '#c86bff'], ['ms', 'En yüksek Sharpe (teğet)', '#ff6b9a'], ['mom', 'Momentum (ilk yarı)', '#ffd400'], ['bench', 'Gösterge', '#ffa028']];
+  (() => {
+    const P = window.PFcore; if (!P) return;
+    const covw = (R, a, b) => { const n = R.length, T = b - a, m = R.map((r) => { let s = 0; for (let t = a; t < b; t++) s += r[t]; return s / T; });
+      const C = R.map((ri, i) => R.map((rj, j) => { let s = 0; for (let t = a; t < b; t++) s += (ri[t] - m[i]) * (rj[t] - m[j]); return s / (T - 1); }));
+      for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j) C[i][j] *= 0.9; return { m, C }; };
+    function tangency(m, C, cap) { const g = P.mean(m), mu = m.map((x) => 0.5 * x + 0.5 * g); let w = P.inv(C).map((r) => P.dot(r, mu)).map((x) => Math.max(0, x));
+      let s = w.reduce((a, x) => a + x, 0); if (!s) return m.map(() => 1 / m.length); w = w.map((x) => x / s); return window.MPTcore.projCap(w, Math.max(cap, 1 / m.length + 1e-9)); }
+    function rule(k, R, t, L, cap) { const n = R.length, a = Math.max(0, t - L);
+      if (k === 'ew' || k === 'bh') return new Array(n).fill(1 / n);
+      const { m, C } = covw(R, a, t);
+      if (k === 'iv') { const w = C.map((r, i) => 1 / Math.sqrt(r[i])); const s = w.reduce((x, y) => x + y, 0); return w.map((x) => x / s); }
+      if (k === 'rp') return P.riskParity(C);
+      if (k === 'mv') return window.MPTcore.solve(m, C, 0, Math.max(cap, 1 / n + 1e-9));
+      if (k === 'ms') return tangency(m, C, cap);
+      if (k === 'mom') { const tr = R.map((r) => { let g = 1; for (let u = a; u < t; u++) g *= 1 + r[u]; return g; }); const cut = [...tr].sort((x, y) => y - x)[Math.max(0, Math.ceil(n / 2) - 1)]; const w = tr.map((x) => (x >= cut ? 1 : 0)); const s = w.reduce((x, y) => x + y, 0); return w.map((x) => x / s); }
+      return new Array(n).fill(1 / n); }
+    function run(k, D, L, reb, bps, cap) {
+      const R = D.R, n = R.length, T = R[0].length; if (T <= L + 4) return null;
+      if (k === 'bench') return D.rb ? { r: D.rb.slice(L), to: 0 } : null;
+      let w = null, out = [], to = 0, nreb = 0;
+      for (let t = L; t < T; t++) {
+        if (w === null || (k !== 'bh' && (t - L) % reb === 0)) { const nw = rule(k, R, t, L, cap); const d = w ? nw.reduce((s, x, i) => s + Math.abs(x - w[i]), 0) : 1; to += w ? d / 2 : 0; nreb++; out.push(-(w ? d : 1) * bps / 1e4); w = nw; } else out.push(0);
+        const r = w.reduce((s, x, i) => s + x * R[i][t], 0); out[out.length - 1] = (1 + out[out.length - 1]) * (1 + r) - 1;
+        const g = w.map((x, i) => x * (1 + R[i][t])), s = g.reduce((a, x) => a + x, 0); w = g.map((x) => x / s);
+      }
+      return { r: out, to: to / ((T - L) / 52), nreb };
+    }
+    P.tab('pf-btst', async (root) => {
+      const { nf, pc, esc, kp, q, mean } = P;
+      root.innerHTML = '<div class="pf"><div data-k="bar"></div><p class="note">hesaplanıyor…</p></div>'; P.bar(root.querySelector('[data-k="bar"]'), { noW: true });
+      const D = await P.portfolio(); if (D.err) { root.querySelector('.note').textContent = D.err; return; }
+      const cap = D.st.cap, res = {}; RULES.forEach(([k]) => { res[k] = run(k, D, S.L, S.reb, S.bps, cap); });
+      const t0 = S.L, met = RULES.filter(([k]) => res[k]).map(([k, l, c]) => { const r = res[k].r, s = P.stats(r, D.rf); return { k, l, c, s, to: res[k].to, worst: Math.min(...r), cvar: -mean(r.filter((x) => x <= q(r, 0.05))) }; });
+      const best = met.filter((m) => m.k !== 'bench').reduce((a, m) => ((m.s.sh || -9) > (a.s.sh || -9) ? m : a), met[0]);
+      root.innerHTML = `<div class="pf"><div data-k="bar"></div>
+        <div class="bar"><span><span class="lb">Geriye bakış</span>${P.seg([[13, '13h'], [26, '26h'], [52, '52h'], [104, '104h']], S.L, 'L')}</span><span><span class="lb">Dengeleme</span>${P.seg([[1, 'haftalık'], [4, 'aylık'], [13, 'çeyreklik'], [26, '6 ayda bir']], S.reb, 'rb')}</span>
+          <span><span class="lb">İşlem maliyeti</span>${P.seg([[0, '0'], [10, '10 bp'], [25, '25 bp'], [50, '50 bp']], S.bps, 'bp')}</span><span class="mu">test ${P.dstr(D.dates[t0 + 1])} – ${P.dstr(D.dates[D.dates.length - 1])} · ${D.R[0].length - t0} hafta · ${D.syms.length} varlık</span></div>
+        ${kp([['En iyi Sharpe', esc(best.l), 'Sharpe ' + nf(best.s.sh, 2) + ' · CAGR ' + pc(best.s.cagr)], ['Gösterge', esc(D.bench.s), res.bench ? 'Sharpe ' + nf(P.stats(res.bench.r, D.rf).sh, 2) : 'veri yok'], ['Risksiz faiz', pc(D.rf), D.st.cur]])}
+        <div class="bx"><h4>Sonuçlar · yıllıklandırılmış</h4><div class="tw"><table class="tb"><thead><tr><th>Kural</th><th class="r">Yıllık getiri (CAGR)</th><th class="r">Oynaklık</th><th class="r">Sharpe</th><th class="r">Sortino</th><th class="r">Azami düşüş</th><th class="r">Calmar</th><th class="r">En kötü hafta</th><th class="r">CVaR %95 (haftalık)</th><th class="r">Çarpıklık</th><th class="r">Yıllık devir</th></tr></thead><tbody>
+          ${met.map((m) => `<tr${m.k === best.k ? ' style="background:#1d1505"' : ''}><td><span style="color:${m.c}">■</span> ${esc(m.l)}</td><td class="r">${pc(m.s.cagr)}</td><td class="r">${pc(m.s.vol)}</td><td class="r"><b>${nf(m.s.sh, 2)}</b></td><td class="r">${nf(m.s.so, 2)}</td><td class="r dn">${pc(m.s.dd)}</td><td class="r">${nf(m.s.calmar, 2)}</td><td class="r">${pc(m.worst)}</td><td class="r">${pc(m.cvar)}</td><td class="r">${nf(m.s.skew, 2)}</td><td class="r">${m.k === 'bench' ? '—' : pc(m.to, 0)}</td></tr>`).join('')}</tbody></table></div></div>
+        <div class="g2"><div class="bx"><h4>Değer (başlangıç = 100)</h4><div class="tt-chart" data-k="eq" style="min-height:260px"></div></div><div class="bx"><h4>Düşüş (drawdown)</h4><div class="tt-chart" data-k="dd" style="min-height:260px"></div></div></div>
+        <div class="g2"><div class="bx"><h4>Tarihsel senaryolar · göstergenin en kötü 4 haftalık dönemleri</h4><div data-k="sc"></div></div>
+          <div class="bx"><h4>Duyarlılık · Sharpe, geriye bakış × dengeleme · ${P.seg(RULES.filter(([k]) => !['bench', 'bh', 'ew'].includes(k)).map(([k, l]) => [k, l.split(' (')[0]]), S.sel, 'sel')}</h4><div data-k="grid"><p class="note">hesaplanıyor…</p></div></div></div>
+        <p class="note">Yürüyen pencere (walk-forward): her dengelemede yalnız o tarihe kadarki ${S.L} haftalık veri kullanılır, sonraki hafta uygulanır; ağırlıklar dengelemeler arasında fiyatla kayar; maliyet devir × ${S.bps} bp. Dikkat: (1) <b>hayatta kalma yanlılığı</b> — sepet bugün seçildi, geçmişte batanlar yok; (2) <b>veri madenciliği</b> — çok sayıda kural ve parametre denendiğinde en iyisi şans eseri iyi görünür, duyarlılık tablosunda sonuç parametreyle çok değişiyorsa güvenmeyin; (3) kısa örneklem (en fazla 3 yıl haftalık) tek bir piyasa rejimini temsil eder; (4) vergi, kayma ve likidite dahil değil. Monte Carlo simülasyonu için MC sekmesine bakın.</p>
+      </div>`;
+      P.bar(root.querySelector('[data-k="bar"]'), { noW: true });
+      const qq = (k) => root.querySelector('[data-k="' + k + '"]');
+      root.querySelectorAll('[data-L]').forEach((b) => { b.onclick = () => { S.L = +b.dataset.L; P.put({}); }; });
+      root.querySelectorAll('[data-rb]').forEach((b) => { b.onclick = () => { S.reb = +b.dataset.rb; P.put({}); }; });
+      root.querySelectorAll('[data-bp]').forEach((b) => { b.onclick = () => { S.bps = +b.dataset.bp; P.put({}); }; });
+      root.querySelectorAll('[data-sel]').forEach((b) => { b.onclick = () => { S.sel = b.dataset.sel; P.put({}); }; });
+      const X = (i) => P.xOf(D, t0 + i);
+      TT.chart(qq('eq'), met.map((m) => { let e = 100; return { name: m.l, color: m.c, width: m.k === 'bench' ? 2.4 : 1.5, dash: m.k === 'bh', values: [{ x: P.xOf(D, t0 - 1), y: 100 }].concat(res[m.k].r.map((r, i) => ({ x: X(i), y: (e *= 1 + r) }))) }; }), { height: 260, yFmt: (v) => nf(v, 0), tipFmt: (v) => nf(v, 1) });
+      TT.chart(qq('dd'), met.map((m) => ({ name: m.l, color: m.c, width: m.k === 'bench' ? 2 : 1.2, values: P.ddSeries(res[m.k].r).map((d, i) => ({ x: X(i), y: d * 100 })) })), { height: 260, yFmt: (v) => nf(v, 0) + '%', tipFmt: (v) => nf(v, 1) + '%' });
+      // worst non-overlapping 4-week windows of the benchmark (or equal weight if no benchmark)
+      const ref = res.bench || res.ew, win = 4, sc = [];
+      const w4 = ref.r.map((_, i) => (i + win <= ref.r.length ? ref.r.slice(i, i + win).reduce((g, x) => g * (1 + x), 1) - 1 : Infinity));
+      const used = new Set(); [...w4.keys()].sort((a, b) => w4[a] - w4[b]).forEach((i) => { if (sc.length >= 4 || !isFinite(w4[i])) return; for (let k = i - win + 1; k < i + win; k++) if (used.has(k)) return; used.add(i); sc.push(i); });
+      qq('sc').innerHTML = `<table class="tb"><thead><tr><th>Dönem</th>${met.map((m) => `<th class="r" style="color:${m.c}">${esc(m.l.split(' (')[0])}</th>`).join('')}</tr></thead><tbody>
+        ${sc.map((i) => `<tr><td class="mu">${P.dstr(D.dates[t0 + i + 1])} – ${P.dstr(D.dates[t0 + i + win])}</td>${met.map((m) => { const g = res[m.k].r.slice(i, i + win).reduce((a, x) => a * (1 + x), 1) - 1; return `<td class="r ${g < 0 ? 'dn' : 'up'}">${pc(g)}</td>`; }).join('')}</tr>`).join('')}</tbody></table>
+        <p class="note">Tarihsel senaryo analizi: kuralların göstergenin en sert düştüğü 4 haftalık dönemlerde nasıl davrandığı. Daha uzun geçmişli krizler için RISK sekmesindeki faktör tabanlı senaryolara bakın.</p>`;
+      // sensitivity grid
+      await new Promise((r) => setTimeout(r, 20));
+      const Ls = [13, 26, 39, 52, 78, 104].filter((l) => l < D.R[0].length - 20), Rs = [1, 4, 13, 26], grid = Ls.map((l) => Rs.map((rb) => { const o = run(S.sel, D, l, rb, S.bps, cap); return o ? P.stats(o.r, D.rf).sh : null; }));
+      const vals = grid.flat().filter(P.isN), lo = Math.min(...vals), hi = Math.max(...vals);
+      const col = (v) => { if (!P.isN(v)) return ''; const t = (v - lo) / ((hi - lo) || 1); return `background:rgba(${Math.round(230 - 180 * t)},${Math.round(80 + 140 * t)},70,.35)`; };
+      qq('grid').innerHTML = `<table class="tb"><thead><tr><th>Geriye bakış \\ dengeleme</th>${Rs.map((r) => `<th class="r">${r === 1 ? 'haftalık' : r + ' hafta'}</th>`).join('')}</tr></thead><tbody>
+        ${Ls.map((l, i) => `<tr><td>${l} hafta</td>${grid[i].map((v) => `<td class="r" style="${col(v)}">${nf(v, 2)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+        <p class="note">Farklı başlangıç tarihleri nedeniyle hücreler tam karşılaştırılabilir değildir (uzun geriye bakış daha geç başlar). Sharpe'ın parametrelerle ${nf(hi - lo, 2)} aralığında oynaması, tek bir "en iyi" ayara güvenmenin riskini gösterir.</p>`;
+    });
+  })();
+})();
+</script>
+<script>// O · PORTFOLIO › MACRO: economics and investment markets (US, FRED). How the economy reaches asset prices: default-free
+// rates (yield curve, real yields, breakeven inflation, term premium), expected cash flows (growth, output gap) and
+// risk premiums (credit spreads, VIX, implied equity risk premium); the business-cycle phase and what each phase has
+// typically meant for policy rates, the curve, credit and equities. Data: data/fred.json (scripts/fred.py), Damodaran ERP.
+(function () {
+  'use strict';
+  let FD = null; const S = { yr: 20 };
+  const PH = {
+    rec: ['Toparlanma (erken genişleme)', 'Çıktı açığı negatif ama kapanıyor', 'Politika faizi düşük, sonra yükselmeye başlar', 'Eğri dik (kısa faiz düşük)', 'Spreadler daralır, yüksek getirili tahvil iyi', 'Hisseler, döngüsel ve küçük şirketler güçlü'],
+    exp: ['Geç genişleme', 'Çıktı açığı pozitif ve büyüyor', 'Merkez bankası faiz artırır', 'Eğri yassılaşır', 'Spreadler dar, risk iştahı yüksek', 'Hisse getirileri yavaşlar, emtia ve enflasyon korumalı varlıklar öne çıkar'],
+    slw: ['Yavaşlama', 'Çıktı açığı pozitif ama daralıyor', 'Faiz zirvede; indirime hazırlık', 'Eğri düz ya da ters', 'Spreadler açılmaya başlar', 'Defansif hisseler ve uzun vadeli devlet tahvili göreli iyi'],
+    con: ['Daralma', 'Çıktı açığı negatif ve büyüyor', 'Faiz hızla indirilir', 'Eğri yeniden dikleşir (kısa faiz düşer)', 'Spreadler geniş, temerrüt artar', 'Hisseler dipte; uzun vadeli devlet tahvili en iyi varlık'],
+  };
+  (() => {
+    const P = window.PFcore; if (!P) return;
+    P.tab('pf-macro', async (root) => {
+      const { nf, esc, kp } = P;
+      if (!FD) { root.innerHTML = '<div class="pf"><p class="note">FRED verisi yükleniyor…</p></div>'; FD = await fetch('data/fred.json?v=' + new Date().toISOString().slice(0, 13)).then((r) => (r.ok ? r.json() : null)).catch(() => null); }
+      if (!FD) { root.innerHTML = '<div class="pf"><p class="note">data/fred.json henüz yok: "FRED macro" iş akışı ilk kez çalıştığında burada görünür.</p></div>'; return; }
+      const ref = await fetch('data/acad/ref.json').then((r) => r.json()).catch(() => ({}));
+      const s = FD.s, D = (k) => (s[k] ? s[k].d.map((d, i) => ({ x: new Date(d + 'T00:00:00Z'), y: s[k].v[i] })) : []);
+      const last = (k) => { const a = s[k]; return a && a.v.length ? { v: a.v[a.v.length - 1], d: a.d[a.d.length - 1] } : { v: null, d: '' }; };
+      const at = (k, back) => { const a = s[k]; if (!a) return null; const t = new Date(a.d[a.d.length - 1]); t.setUTCDate(t.getUTCDate() - back); const iso = t.toISOString().slice(0, 10); let r = null; a.d.forEach((d, i) => { if (d <= iso) r = a.v[i]; }); return r; };
+      const yoy = (k) => { const a = s[k]; if (!a) return []; const m = new Map(a.d.map((d, i) => [d, a.v[i]])); return a.d.map((d, i) => { const p = m.get((+d.slice(0, 4) - 1) + d.slice(4)); return p ? { x: new Date(d + 'T00:00:00Z'), y: (a.v[i] / p - 1) * 100 } : null; }).filter(Boolean); };
+      const sub = (A, B) => { const m = new Map(B.map((p) => [+p.x, p.y])); return A.filter((p) => m.has(+p.x)).map((p) => ({ x: p.x, y: p.y - m.get(+p.x) })); };
+      const from = new Date(); from.setUTCFullYear(from.getUTCFullYear() - S.yr); const cut = (a) => a.filter((p) => p.x >= from);
+      // recessions (NBER) as shaded bands
+      const bands = []; (() => { const a = s.USREC; if (!a) return; let st = null; a.d.forEach((d, i) => { if (a.v[i] === 1 && !st) st = d; if (a.v[i] !== 1 && st) { bands.push({ x0: new Date(st + 'T00:00:00Z'), x1: new Date(d + 'T00:00:00Z'), color: 'rgba(255,255,255,0.07)' }); st = null; } }); if (st) bands.push({ x0: new Date(st + 'T00:00:00Z'), x1: new Date(), color: 'rgba(255,255,255,0.07)' }); })();
+      // output gap and cycle phase
+      const gap = (() => { const a = s.GDPC1, b = s.GDPPOT; if (!a || !b) return []; const m = new Map(b.d.map((d, i) => [d, b.v[i]])); return a.d.map((d, i) => (m.get(d) ? { x: new Date(d + 'T00:00:00Z'), y: (a.v[i] / m.get(d) - 1) * 100 } : null)).filter(Boolean); })();
+      const g1 = gap[gap.length - 1], g0 = gap[gap.length - 3];
+      const ph = !g1 ? null : g1.y < 0 ? (g1.y > (g0 ? g0.y : g1.y) ? 'rec' : 'con') : (g1.y > (g0 ? g0.y : g1.y) ? 'exp' : 'slw');
+      const L = (k) => last(k).v, sl = L('DGS10') - L('DGS2'), sl3 = L('DGS10') - L('DGS3MO');
+      const mon = (k) => { const m = new Map(); D(k).forEach((p) => m.set(p.x.toISOString().slice(0, 7), p.y)); return [...m].map(([k2, v]) => ({ x: new Date(k2 + '-01T00:00:00Z'), y: v })); };
+      const rr = sub(mon('DFF'), yoy('PCEPILFE')); // monthly: Fed funds (last week of the month) − core PCE y/y
+      const potg = yoy('GDPPOT');
+      const erp = ref.mature_erp; const ey = P.isN(erp) && P.isN(L('DGS10')) ? L('DGS10') + erp * 100 : null;
+      const curve = (back) => [[0.25, 'DGS3MO'], [2, 'DGS2'], [5, 'DGS5'], [10, 'DGS10'], [30, 'DGS30']].map(([m, k]) => [m, back ? at(k, back) : L(k)]).filter((p) => P.isN(p[1]));
+      root.innerHTML = `<div class="pf">
+        <div class="bar"><span><span class="lb">Dönem</span>${P.seg([[5, '5y'], [10, '10y'], [20, '20y'], [40, '40y']], S.yr, 'yr')}</span><span class="mu">FRED · son güncelleme ${esc(FD.asof)} UTC · gölgeli alanlar NBER resesyonları</span></div>
+        ${kp([['Politika faizi (Fed funds)', nf(L('DFF'), 2) + '%'], ['10y Hazine', nf(L('DGS10'), 2) + '%', '2y ' + nf(L('DGS2'), 2) + '%'], ['Eğim 10y−2y', nf(sl * 100, 0) + ' bp', '10y−3a ' + nf(sl3 * 100, 0) + ' bp', sl < 0 ? 'dn' : 'up'],
+          ['10y reel faiz (TIPS)', nf(L('DFII10'), 2) + '%'], ['10y başabaş enflasyon', nf(L('T10YIE'), 2) + '%', '5y5y ' + nf(L('T5YIFR'), 2) + '%'], ['Vade primi 10y', nf(L('THREEFYTP10'), 2) + '%', 'Kim-Wright'],
+          ['Yatırım yapılabilir spread', nf(L('BAMLC0A0CM') * 100, 0) + ' bp'], ['Yüksek getiri spread', nf(L('BAMLH0A0HYM2') * 100, 0) + ' bp'], ['VIX', nf(L('VIXCLS'), 1)],
+          ['Resesyon olasılığı', nf(L('RECPROUSM156N'), 1) + '%', 'yumuşatılmış, ' + esc(last('RECPROUSM156N').d)], ['Çıktı açığı', g1 ? nf(g1.y, 1) + '%' : '—', g1 ? g1.x.toISOString().slice(0, 7) : ''], ['Döngü evresi', ph ? PH[ph][0] : '—', ph ? PH[ph][1] : '']])}
+        <div class="g2"><div class="bx"><h4>Getiri eğrisi · bugün, 3 ay ve 1 yıl önce</h4><div data-k="yc"></div><p class="note">Eğrinin eğimi döngünün evresini yansıtır: genişlemenin başında dik, merkez bankası sıkılaştırdıkça yassı, resesyon öncesinde çoğu zaman ters.</p></div>
+          <div class="bx"><h4>Eğim · 10y−2y ve 10y−3 ay</h4><div class="tt-chart" data-k="sl" style="min-height:220px"></div></div></div>
+        <div class="g2"><div class="bx"><h4>10 yıllık nominal faiz = reel faiz + başabaş enflasyon · vade primi</h4><div class="tt-chart" data-k="nr" style="min-height:220px"></div><p class="note">Başabaş (nominal − TIPS) beklenen enflasyon + enflasyon risk primi − TIPS likidite primidir. Vade primi, uzun tahvil tutmanın kısa faizi yenilemeye göre ek getirisidir; resesyon korkusunda tahviller hedge işlevi gördüğünde negatife iner.</p></div>
+          <div class="bx"><h4>Reel kısa faiz ve trend büyüme</h4><div class="tt-chart" data-k="rr" style="min-height:220px"></div><p class="note">Uzun dönemde reel kısa faiz ekonominin trend (potansiyel) büyümesiyle ilişkilidir: büyüme yüksek ve istikrarsızsa yatırımcılar daha yüksek reel faiz ister. Reel faiz = Fed funds − çekirdek PCE enflasyonu (yıllık).</p></div></div>
+        <div class="g2"><div class="bx"><h4>Kredi spreadleri ve volatilite</h4><div class="tt-chart" data-k="cs" style="min-height:220px"></div><p class="note">Spreadler beklenen temerrüt kaybı + risk primidir; resesyonlarda açılır, toparlanmada daralır. Kredi duyarlı tahviller en iyi getiriyi döngünün başında verir.</p></div>
+          <div class="bx"><h4>Enflasyon · TÜFE, çekirdek, başabaş</h4><div class="tt-chart" data-k="in" style="min-height:220px"></div></div></div>
+        <div class="g2"><div class="bx"><h4>Çıktı açığı ve işsizlik açığı</h4><div class="tt-chart" data-k="gp" style="min-height:220px"></div></div>
+          <div class="bx"><h4>Döngü evreleri ve varlık davranışı · tipik örüntü</h4><table class="tb"><thead><tr><th>Evre</th><th>Ekonomi</th><th>Politika faizi</th><th>Eğri</th><th>Kredi</th><th>Hisseler / diğer</th></tr></thead><tbody>
+            ${Object.entries(PH).map(([k, r]) => `<tr${k === ph ? ' style="background:#1d1505"' : ''}><td class="hi">${r[0]}</td>${r.slice(1).map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
+            <p class="note">Evre, çıktı açığının işaretine ve son iki çeyrekteki yönüne göre belirlenir (basit kural). Hisse değerlemesi: beklenen getiri ≈ 10y faiz + hisse risk primi. Damodaran'ın ima edilen ERP'si ${P.isN(erp) ? nf(erp * 100, 2) + '%' : '—'} → ABD hisseleri için ima edilen beklenen getiri ${P.isN(ey) ? nf(ey, 2) + '%' : '—'}. Ekonomik veriler fiyatları ancak üç kanaldan etkiler: risksiz faizler, beklenen nakit akışları (büyüklük ve zamanlama) ve risk primleri; fiyatı hareket ettiren veri değil, beklentiden sapmasıdır.</p></div></div>
+      </div>`;
+      const qq = (k) => root.querySelector('[data-k="' + k + '"]');
+      root.querySelectorAll('[data-yr]').forEach((b) => { b.onclick = () => { S.yr = +b.dataset.yr; P.put({}); }; });
+      const o = (yf) => ({ height: 220, bands: bands.filter((b) => b.x1 >= from), yFmt: yf || ((v) => nf(v, 1) + '%'), tipFmt: (v) => nf(v, 2) });
+      P.xy(qq('yc'), [{ name: '1 yıl önce', color: '#666', dash: true, pts: curve(365) }, { name: '3 ay önce', color: '#3cc8f0', pts: curve(91) }, { name: 'bugün', color: '#ffa028', w: 2.4, pts: curve(0) }], { height: 220, xf: (v) => nf(v, 0) + 'y', yf: (v) => nf(v, 1) + '%', xl: 'vade (yıl)', yl: 'getiri' });
+      TT.chart(qq('sl'), [{ name: '10y−2y', color: '#ffa028', width: 1.6, values: cut(sub(D('DGS10'), D('DGS2'))) }, { name: '10y−3 ay', color: '#3cc8f0', width: 1.2, values: cut(sub(D('DGS10'), D('DGS3MO'))) }], Object.assign(o(), { refs: [{ y: 0, label: '', color: '#666' }] }));
+      TT.chart(qq('nr'), [{ name: '10y nominal', color: '#ffa028', width: 2, values: cut(D('DGS10')) }, { name: '10y reel (TIPS)', color: '#3cc8f0', width: 1.4, values: cut(D('DFII10')) }, { name: '10y başabaş', color: '#2ee66b', width: 1.4, values: cut(D('T10YIE')) }, { name: 'vade primi', color: '#c86bff', width: 1.2, dash: true, values: cut(D('THREEFYTP10')) }], o());
+      TT.chart(qq('rr'), [{ name: 'Reel Fed funds', color: '#ffa028', width: 1.8, values: cut(rr) }, { name: 'Potansiyel büyüme (yıllık)', color: '#3cc8f0', width: 1.4, values: cut(potg) }], Object.assign(o(), { refs: [{ y: 0, label: '', color: '#666' }] }));
+      TT.chart(qq('cs'), [{ name: 'Yüksek getiri OAS', color: '#ff6b9a', width: 1.6, values: cut(D('BAMLH0A0HYM2')) }, { name: 'Yatırım yapılabilir OAS', color: '#3cc8f0', width: 1.4, values: cut(D('BAMLC0A0CM')) }, { name: 'Baa − 10y', color: '#e8e8e8', width: 1, dash: true, values: cut(D('BAA10Y')) }, { name: 'VIX / 10', color: '#ffa028', width: 1, values: cut(D('VIXCLS').map((p) => ({ x: p.x, y: p.y / 10 }))) }], o());
+      TT.chart(qq('in'), [{ name: 'TÜFE (yıllık)', color: '#ffa028', width: 1.8, values: cut(yoy('CPIAUCSL')) }, { name: 'Çekirdek TÜFE', color: '#3cc8f0', width: 1.4, values: cut(yoy('CPILFESL')) }, { name: '10y başabaş', color: '#2ee66b', width: 1.2, dash: true, values: cut(D('T10YIE')) }], o());
+      const ug = (() => { const a = s.UNRATE, b = s.NROU; if (!a || !b) return []; return a.d.map((d, i) => { let n = null; b.d.forEach((e, j) => { if (e <= d) n = b.v[j]; }); return n == null ? null : { x: new Date(d + 'T00:00:00Z'), y: a.v[i] - n }; }).filter(Boolean); })();
+      TT.chart(qq('gp'), [{ name: 'Çıktı açığı (GSYH / potansiyel − 1)', color: '#ffa028', width: 2, values: cut(gap) }, { name: 'İşsizlik − doğal oran', color: '#3cc8f0', width: 1.4, values: cut(ug) }], Object.assign(o(), { refs: [{ y: 0, label: '', color: '#666' }] }));
+    });
+  })();
+})();
+</script>
+<script>// O · PORTFOLIO › ALT: asset allocation with alternative investments. Capital market assumptions (editable, illustrative)
+// with each asset class's exposure to five risk factors (equity, rates, credit, inflation, illiquidity); covariance from
+// the factor model (BΣ_FBᵀ + specific); mean-variance optimisation at a target volatility with per-asset limits and a cap
+// on illiquid assets, traditional vs with alternatives, factor risk decomposition, return desmoothing, and liquidity
+// planning for private-equity commitments (Takahashi-Alexander model: capital calls, distributions, NAV, unfunded).
+(function () {
+  'use strict';
+  const FAC = ['Hisse', 'Faiz', 'Kredi', 'Enflasyon', 'Likiditesizlik'];
+  const FV = [0.16, 0.065, 0.04, 0.035, 0.06];
+  const FC = [[1, -0.2, 0.5, 0.1, 0.4], [-0.2, 1, -0.1, -0.4, 0], [0.5, -0.1, 1, 0, 0.4], [0.1, -0.4, 0, 1, 0], [0.4, 0, 0.4, 0, 1]];
+  // name, exp. return, vol, max weight, illiquid, alt, betas [eq, rates, credit, infl, illiq]
+  const A0 = [['Küresel hisse', 7.0, 16, 100, 0, 0, [1, 0, 0, 0, 0]], ['Devlet tahvili (orta vade)', 4.3, 6, 100, 0, 0, [0, 1, 0, 0, 0]], ['Yatırım yapılabilir kredi', 5.0, 6.5, 50, 0, 0, [0.1, 0.8, 0.6, 0, 0]],
+    ['Yüksek getirili kredi', 6.5, 9, 20, 0, 0, [0.35, 0.3, 1.2, 0, 0]], ['Enflasyona endeksli tahvil', 4.2, 5.5, 30, 0, 0, [0, 0.8, 0, 0.6, 0]],
+    ['Gayrimenkul (özel, çekirdek)', 6.5, 12, 20, 1, 1, [0.45, 0.3, 0, 0.4, 0.5]], ['Özel sermaye (PE)', 9.0, 22, 20, 1, 1, [1.2, 0, 0, 0, 1]], ['Özel kredi', 8.0, 10, 15, 1, 1, [0.4, 0, 1, 0, 0.6]],
+    ['Hedge fon (çeşitlendirilmiş)', 5.5, 7, 20, 0, 1, [0.3, 0, 0.2, 0, 0]], ['Altyapı', 7.0, 12, 15, 1, 1, [0.5, 0.2, 0, 0.5, 0.5]], ['Emtia', 4.5, 17, 10, 0, 1, [0.2, 0, 0, 1, 0]], ['Altın', 4.0, 15, 10, 0, 1, [0, 0, 0, 0.6, 0]]];
+  const KEY = 'tt-pf-alt-v1';
+  const S = (() => { try { return Object.assign({ A: A0.map((a) => a.slice()), tv: 10, ill: 30, rf: 3.5, ta: { c: 5, L: 12, G: 12, B: 2.5, rc1: 25, rc2: 33, rc: 50, gp: 6, yrs: 20, tgt: 15 }, ds: { v: 6, r: 0.6 } }, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) { return { A: A0.map((a) => a.slice()), tv: 10, ill: 30, rf: 3.5 }; } })();
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } };
+  (() => {
+    const P = window.PFcore; if (!P) return;
+    const SF = FC.map((r, i) => r.map((c, j) => c * FV[i] * FV[j]));
+    function cov(A) { const B = A.map((a) => a[6]); const sys = B.map((bi) => B.map((bj) => P.dot(bi, P.mv(SF, bj))));
+      return A.map((a, i) => A.map((_, j) => (i === j ? Math.max(sys[i][i], (a[2] / 100) ** 2) : sys[i][j]))); }
+    function opt(A, ix, tv, ill) { // max μw − λ/2 wΣw on {0 ≤ w ≤ max, Σw = 1, Σ illiquid ≤ ill}; λ searched so that σ ≈ target
+      const mu = ix.map((i) => A[i][1] / 100), Sg = cov(ix.map((i) => A[i])), cap = ix.map((i) => A[i][3] / 100), il = ix.map((i) => A[i][4]);
+      const proj = (v) => { let lo = Math.min(...v) - 1, hi = Math.max(...v) + 1; for (let k = 0; k < 60; k++) { const t = (lo + hi) / 2, s = v.reduce((a, x, i) => a + Math.max(0, Math.min(cap[i], x - t)), 0); if (s > 1) lo = t; else hi = t; }
+        let w = v.map((x, i) => Math.max(0, Math.min(cap[i], x - (lo + hi) / 2))); const si = w.reduce((a, x, i) => a + (il[i] ? x : 0), 0);
+        if (si > ill + 1e-9) { const f = ill / si, ex = si - ill, room = w.map((x, i) => (il[i] ? 0 : cap[i] - x)), rs = room.reduce((a, x) => a + x, 0); w = w.map((x, i) => (il[i] ? x * f : x + (rs ? room[i] / rs * ex : 0))); } return w; };
+      const solve = (lam) => { let w = proj(mu.map(() => 1 / mu.length)); const Lp = lam * Math.max(...Sg.map((r) => r.reduce((a, x) => a + Math.abs(x), 0))) + 1e-6;
+        for (let it = 0; it < 2000; it++) { const g = P.mv(Sg, w).map((x, i) => mu[i] - lam * x); w = proj(w.map((x, i) => x + g[i] / Lp)); } return w; };
+      const vol = (w) => Math.sqrt(P.dot(w, P.mv(Sg, w)));
+      let lo = Math.log(0.3), hi = Math.log(300), w = null; for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; w = solve(Math.exp(m)); if (vol(w) > tv) lo = m; else hi = m; }
+      const r = P.dot(mu, w), v = vol(w), B = ix.map((i) => A[i][6]), bp = FAC.map((_, k) => P.dot(w, B.map((b) => b[k]))), fv = P.dot(bp, P.mv(SF, bp));
+      const fc = bp.map((b, k) => b * P.mv(SF, bp)[k] / (v * v));
+      return { w, r, v, ill: P.dot(w, il), fc, spec: 1 - fv / (v * v), ix };
+    }
+    P.tab('pf-alt', async (root) => {
+      const { nf, pc, esc, kp } = P; const A = S.A, rf = S.rf / 100;
+      const trad = A.map((a, i) => i).filter((i) => !A[i][5]), all = A.map((_, i) => i);
+      const O1 = opt(A, trad, S.tv / 100, 0), O2 = opt(A, all, S.tv / 100, S.ill / 100);
+      const Sg = cov(A), eqv = Sg[0][0];
+      // Takahashi-Alexander
+      const T = S.ta, yrs = T.yrs, vint = [], tot = []; let port = 100;
+      for (let y = 0; y < yrs; y++) { vint.push({ c: T.c / 100 * port, paid: 0, nav: 0, age: 0 }); let calls = 0, dist = 0, nav = 0, unf = 0;
+        vint.forEach((v) => { v.age++; const rc = v.age === 1 ? T.rc1 / 100 : v.age === 2 ? T.rc2 / 100 : T.rc / 100; const cc = v.age <= T.L ? rc * (v.c - v.paid) : 0; v.paid += cc;
+          const rd = Math.min(1, Math.pow(Math.min(v.age, T.L) / T.L, T.B)); const grown = v.nav * (1 + T.G / 100); const dd = v.age >= T.L ? grown : rd * grown; v.nav = grown + cc - dd; calls += cc; dist += dd; nav += v.nav; unf += Math.max(0, v.c - v.paid); });
+        port = port * (1 + T.gp / 100); tot.push({ y: y + 1, nav: nav / port * 100, unf: unf / port * 100, net: (calls - dist) / port * 100, calls: calls / port * 100, dist: dist / port * 100 }); }
+      const dsv = S.ds.v * Math.sqrt((1 + S.ds.r) / (1 - S.ds.r));
+      const cell = (i, k, st) => `<input type="number" step="${st}" data-c="${i}:${k}" value="${A[i][k]}" style="width:56px">`;
+      root.innerHTML = `<div class="pf">
+        <div class="bar"><span><span class="lb">Hedef oynaklık</span><input type="number" step="0.5" data-g="tv" value="${S.tv}"> %</span><span><span class="lb">Likit olmayan üst sınır</span><input type="number" step="1" data-g="ill" value="${S.ill}"> %</span>
+          <span><span class="lb">Risksiz faiz</span><input type="number" step="0.1" data-g="rf" value="${S.rf}"> %</span><button data-k="reset" style="font:inherit;font-size:10.5px;background:#141414;color:var(--am);border:1px solid #333;padding:3px 8px;cursor:pointer">varsayımları sıfırla</button></div>
+        ${kp([['Geleneksel · beklenen getiri', pc(O1.r), 'oynaklık ' + pc(O1.v) + ' · Sharpe ' + nf((O1.r - rf) / O1.v, 2)], ['Alternatiflerle · beklenen getiri', pc(O2.r), 'oynaklık ' + pc(O2.v) + ' · Sharpe ' + nf((O2.r - rf) / O2.v, 2), O2.r > O1.r ? 'up' : ''],
+          ['Fark (aynı risk)', nf((O2.r - O1.r) * 1e4, 0) + ' bp', 'çeşitlendirme ve likiditesizlik primi'], ['Likit olmayan pay', pc(O2.ill), 'üst sınır ' + nf(S.ill, 0) + '%'], ['Hisse faktörü riski · alternatiflerle', pc(O2.fc[0]), 'geleneksel ' + pc(O1.fc[0])]])}
+        <div class="bx"><h4>Sermaye piyasası varsayımları · düzenlenebilir (örnek değerler, uzun vade, USD)</h4><div class="tw"><table class="tb"><thead><tr><th>Varlık sınıfı</th><th class="r">Beklenen getiri %</th><th class="r">Oynaklık %</th><th class="r">Azami ağırlık %</th><th class="r">Likit değil</th>${FAC.map((f) => `<th class="r">β ${f}</th>`).join('')}<th class="r">Hisse ile korelasyon</th><th class="r">Geleneksel</th><th class="r">Alternatiflerle</th></tr></thead><tbody>
+          ${A.map((a, i) => `<tr${a[5] ? ' style="background:#0f1a14"' : ''}><td class="hi">${esc(a[0])}${a[5] ? ' <span class="mu">(alternatif)</span>' : ''}</td><td class="r">${cell(i, 1, 0.1)}</td><td class="r">${cell(i, 2, 0.5)}</td><td class="r">${cell(i, 3, 5)}</td><td class="r"><input type="checkbox" data-c="${i}:4" ${a[4] ? 'checked' : ''}></td>
+            ${a[6].map((b, k) => `<td class="r"><input type="number" step="0.1" data-b="${i}:${k}" value="${b}" style="width:46px"></td>`).join('')}<td class="r">${nf(Sg[0][i] / Math.sqrt(eqv * Sg[i][i]), 2)}</td><td class="r">${pc(O1.ix.includes(i) ? O1.w[O1.ix.indexOf(i)] : 0)}</td><td class="r"><b>${pc(O2.w[i])}</b></td></tr>`).join('')}</tbody></table></div>
+          <p class="note">Bu değerler gösterim amaçlı uzun dönem varsayımlardır; kendi kurumunuzun sermaye piyasası varsayımlarını (CMA) girin. Özel piyasa oynaklıkları "düzeltilmiş" (desmoothed) olmalıdır. Kovaryans beş risk faktöründen kurulur (faktör oynaklıkları ${FV.map((v, k) => FAC[k] + ' ' + pc(v, 1)).join(', ')}): korelasyonu aynı faktörü taşıyan varlıklar birbirine benzer; özel sermaye, hisse faktörüyle kaldıraçlı bir hisse gibi davranır.</p></div>
+        <div class="g2"><div class="bx"><h4>Faktör risk ayrıştırması · varyansa katkı</h4><div class="g2"><div><div class="mu">Geleneksel</div><div data-k="f1"></div></div><div><div class="mu">Alternatiflerle</div><div data-k="f2"></div></div></div>
+          <p class="note">Geleneksel sınıflandırma (hisse / tahvil / alternatif) farklı görünen varlıkların aynı riski taşıdığını gizler. Risk tabanlı yaklaşım fırsat kümesini faktörlerle tanımlar: alternatiflerin çoğu hisse ve likiditesizlik faktörü ekler; gerçek çeşitlendirme faiz ve enflasyon faktörlerinden gelir.</p></div>
+          <div class="bx"><h4>Getiri düzleştirmesinin giderilmesi (desmoothing)</h4><div class="fm"><label>Gözlenen oynaklık %</label><span><input type="number" step="0.5" data-d="v" value="${S.ds.v}"></span><label>Birinci derece otokorelasyon ρ</label><span><input type="number" step="0.05" data-d="r" value="${S.ds.r}"></span></div>
+            ${kp([['Gerçek (düzeltilmiş) oynaklık', nf(dsv, 1) + '%', '× ' + nf(dsv / S.ds.v, 2)]])}
+            <p class="note">Ekspertiz değerlemeli varlıklarda (özel gayrimenkul, PE, altyapı) raporlanan getiriler geçmiş değerlere yaslandığı için düzleşir: oynaklık ve hisseyle korelasyon olduğundan düşük görünür. Geltner düzeltmesi: r_gerçek = (r_t − ρ·r_t−1)/(1 − ρ); AR(1) süreçte σ_gerçek = σ_gözlenen·√((1+ρ)/(1−ρ)).</p></div></div>
+        <div class="bx"><h4>Likidite planlaması · özel sermaye taahhütleri (Takahashi-Alexander)</h4>
+          <div class="bar" style="margin:0 0 4px">${[['c', 'Yıllık taahhüt (% portföy)', 0.5], ['L', 'Fon ömrü (yıl)', 1], ['G', 'Fon büyümesi %', 0.5], ['B', 'Dağıtım eğrisi (bow)', 0.1], ['rc1', '1. yıl çağrı %', 1], ['rc2', '2. yıl çağrı %', 1], ['rc', 'Sonraki yıllar çağrı %', 1], ['gp', 'Toplam portföy büyümesi %', 0.5], ['tgt', 'Hedef PE payı %', 0.5]].map(([k, l, st]) => `<span><span class="lb">${l}</span><input type="number" step="${st}" data-t="${k}" value="${T[k]}" style="width:60px"></span>`).join('')}</div>
+          <div class="g2"><div data-k="ta1"></div><div data-k="ta2"></div></div>
+          <p class="note">Her yıl portföyün %${nf(T.c, 1)}'i kadar yeni fona taahhüt verilir. Çağrılar ödenmemiş taahhüdün bir oranıdır; dağıtımlar NAV × (yaş / ömür)^bow. NAV hedef paya ancak yıllar içinde ulaşır ("J-eğrisi"), ödenmemiş taahhütler likit varlıklardan karşılanmalıdır: ilk yıllarda net nakit çıkışı, sonra net giriş. Hedefi tutturmak için taahhütler NAV'ın üzerinde verilmelidir (overcommitment); bu da kriz döneminde çağrılar artıp dağıtımlar durduğunda likidite riski yaratır.</p></div>
+      </div>`;
+      const qq = (k) => root.querySelector('[data-k="' + k + '"]'), redo = () => { save(); P.put({}); };
+      root.querySelectorAll('[data-g]').forEach((i) => { i.onchange = () => { S[i.dataset.g] = +i.value || 0; redo(); }; });
+      root.querySelectorAll('[data-c]').forEach((i) => { i.onchange = () => { const [r, k] = i.dataset.c.split(':').map(Number); A[r][k] = i.type === 'checkbox' ? (i.checked ? 1 : 0) : +i.value || 0; redo(); }; });
+      root.querySelectorAll('[data-b]').forEach((i) => { i.onchange = () => { const [r, k] = i.dataset.b.split(':').map(Number); A[r][6][k] = +i.value || 0; redo(); }; });
+      root.querySelectorAll('[data-d]').forEach((i) => { i.onchange = () => { const k = i.dataset.d; S.ds[k] = +i.value || 0; if (k === 'r') S.ds.r = Math.max(-0.95, Math.min(0.95, S.ds.r)); redo(); }; });
+      root.querySelectorAll('[data-t]').forEach((i) => { i.onchange = () => { T[i.dataset.t] = +i.value || 0; redo(); }; });
+      qq('reset').onclick = () => { S.A = A0.map((a) => a.slice().map((x) => (Array.isArray(x) ? x.slice() : x))); redo(); };
+      const fr = (O) => FAC.map((f, k) => ({ l: f, v: O.fc[k] })).concat([{ l: 'Özgül', v: O.spec, c: '#3cc8f0' }]);
+      P.hbars(qq('f1'), fr(O1), (v) => pc(v), { ml: 90 }); P.hbars(qq('f2'), fr(O2), (v) => pc(v), { ml: 90 });
+      P.xy(qq('ta1'), [{ name: 'PE NAV', color: '#ffa028', w: 2.2, pts: tot.map((t) => [t.y, t.nav]) }, { name: 'Ödenmemiş taahhüt', color: '#3cc8f0', pts: tot.map((t) => [t.y, t.unf]) }, { name: 'hedef', color: '#666', dash: true, pts: [[1, T.tgt], [yrs, T.tgt]] }], { height: 220, xf: (v) => nf(v, 0), yf: (v) => nf(v, 0) + '%', xl: 'yıl', yl: '% portföy' });
+      P.xy(qq('ta2'), [{ name: 'Çağrılar', color: '#ff6b9a', pts: tot.map((t) => [t.y, -t.calls]) }, { name: 'Dağıtımlar', color: '#2ee66b', pts: tot.map((t) => [t.y, t.dist]) }, { name: 'Net nakit akışı', color: '#fff', w: 2.2, pts: tot.map((t) => [t.y, -t.net]) }], { height: 220, xf: (v) => nf(v, 0), yf: (v) => nf(v, 1) + '%', xl: 'yıl', yl: '% portföy (+ giriş)' });
+    });
+  })();
+})();
+</script>
+<script>// O · PORTFOLIO › ETF: exchange-traded funds. Compares ETFs that give the same exposure: expense ratio, size, liquidity
+// (data/etfall.json), tracking difference and tracking error against a reference (weekly, up to 3 years), and the total
+// cost of holding over a chosen period (expense ratio, commissions, bid-ask spread, premium/discount to NAV).
+(function () {
+  'use strict';
+  const S = { list: 'SPY,VOO,IVV,QQQ', ref: 'SPY', yrs: 3, hold: 3, com: 0.05, spr: { }, pd: 0 };
+  let ETF = null;
+  (() => {
+    const P = window.PFcore; if (!P) return;
+    P.tab('pf-etf', async (root) => {
+      const { nf, pc, esc, kp, mean, sd } = P;
+      if (!ETF) ETF = await fetch('data/etfall.json?v=' + new Date().toISOString().slice(0, 10)).then((r) => (r.ok ? r.json() : { rows: [] })).catch(() => ({ rows: [] }));
+      const by = new Map((ETF.rows || []).map((r) => [r.s, r]));
+      const syms = [...new Set(S.list.split(/[,\s]+/).map((x) => x.trim().toUpperCase()).filter(Boolean))].slice(0, 10), ref = S.ref.toUpperCase();
+      root.innerHTML = '<div class="pf"><p class="note">hesaplanıyor…</p></div>';
+      const D = await window.MPTcore.build([...new Set([ref, ...syms])].map((s) => ({ s, m: 'etf' })), 'USD', S.yrs);
+      const has = !D.err, ri = has ? D.syms.findIndex((b) => b.s === ref) : -1;
+      const row = (s) => { const e = by.get(s) || {}, i = has ? D.syms.findIndex((b) => b.s === s) : -1; let td = null, te = null, beta = null, corr = null, ann = null;
+        if (i >= 0) { const r = D.R[i]; ann = Math.pow(r.reduce((g, x) => g * (1 + x), 1), 52 / r.length) - 1;
+          if (ri >= 0 && i !== ri) { const b = D.R[ri], d = r.map((x, t) => x - b[t]); const annB = Math.pow(b.reduce((g, x) => g * (1 + x), 1), 52 / b.length) - 1; td = ann - annB; te = sd(d) * Math.sqrt(52);
+            const mb = mean(b), mr = mean(r); let c = 0, vb = 0, vr = 0; b.forEach((x, t) => { c += (x - mb) * (r[t] - mr); vb += (x - mb) ** 2; vr += (r[t] - mr) ** 2; }); beta = c / vb; corr = c / Math.sqrt(vb * vr); } }
+        const spr = S.spr[s] != null ? S.spr[s] : (e.aum > 1e10 ? 0.01 : e.aum > 1e9 ? 0.03 : e.aum > 1e8 ? 0.1 : 0.3);
+        const er = (e.er || 0) / 100, cost = er * S.hold + 2 * S.com / 100 + spr / 100 + S.pd / 100;
+        return { s, e, i, ann, td, te, beta, corr, spr, er, cost, ac: cost / S.hold }; };
+      const rows = [ref, ...syms.filter((s) => s !== ref)].map(row);
+      const cheap = rows.reduce((a, r) => (r.cost < a.cost ? r : a), rows[0]);
+      root.innerHTML = `<div class="pf">
+        <div class="bar"><span><span class="lb">ETF'ler</span><input data-k="list" value="${esc(S.list)}" style="width:260px;text-transform:uppercase"></span><span><span class="lb">Referans</span><input data-k="ref" value="${esc(ref)}" style="width:70px;text-transform:uppercase"></span>
+          <span><span class="lb">Geçmiş</span>${P.seg([[1, '1y'], [2, '2y'], [3, '3y']], S.yrs, 'y')}</span><span><span class="lb">Elde tutma</span><input type="number" step="0.5" data-k="hold" value="${S.hold}"> yıl</span>
+          <span><span class="lb">Komisyon (tek yön)</span><input type="number" step="0.01" data-k="com" value="${S.com}"> %</span><span><span class="lb">Prim/iskonto etkisi</span><input type="number" step="0.01" data-k="pd" value="${S.pd}"> %</span></div>
+        ${kp([['En düşük toplam maliyet', esc(cheap.s), pc(cheap.cost, 2) + ' · ' + nf(S.hold, 1) + ' yıl'], ['Referans', esc(ref), has ? P.dstr(D.dates[0]) + ' – ' + P.dstr(D.dates[D.dates.length - 1]) : esc(D.err || '')]])}
+        <div class="bx"><h4>Karşılaştırma</h4><div class="tw"><table class="tb"><thead><tr><th>ETF</th><th>Ad · ihraççı</th><th class="r">Gider oranı</th><th class="r">Varlık (AUM)</th><th class="r">Günlük hacim</th><th class="r">Yıllık getiri</th><th class="r">İzleme farkı</th><th class="r">İzleme hatası</th><th class="r">Beta / korelasyon</th><th class="r">Alış-satış farkı % (düzenle)</th><th class="r">Toplam maliyet</th><th class="r">Yıllık maliyet</th></tr></thead><tbody>
+          ${rows.map((r) => `<tr${r.s === cheap.s ? ' style="background:#1d1505"' : ''}><td class="hi">${esc(r.s)}${r.s === ref ? ' <span class="mu">ref</span>' : ''}</td><td class="mu">${esc((r.e.n || '—').slice(0, 40))}${r.e.iss ? ' · ' + esc(String(r.e.iss).split(',')[0]) : ''}</td><td class="r">${r.e.er != null ? nf(r.e.er, 2) + '%' : '—'}</td>
+            <td class="r">${r.e.aum ? nf(r.e.aum / 1e9, 1) + ' mlr $' : '—'}</td><td class="r">${r.e.vol ? nf(r.e.vol / 1e6, 1) + ' mn' : '—'}</td><td class="r">${pc(r.ann)}</td><td class="r ${r.td < 0 ? 'dn' : ''}">${r.td == null ? '—' : nf(r.td * 1e4, 0) + ' bp'}</td><td class="r">${r.te == null ? '—' : nf(r.te * 1e4, 0) + ' bp'}</td>
+            <td class="r">${r.beta == null ? '—' : nf(r.beta, 3) + ' / ' + nf(r.corr, 4)}</td><td class="r"><input type="number" step="0.01" data-spr="${esc(r.s)}" value="${r.spr}" style="width:56px"></td><td class="r"><b>${pc(r.cost, 2)}</b></td><td class="r">${pc(r.ac, 3)}</td></tr>`).join('')}</tbody></table></div>
+          <p class="note">İzleme farkı: ETF'nin yıllık getirisi − referansın (aynı endeksi izleyen ETF'ler için ağırlıklı olarak gider oranı farkı). İzleme hatası: haftalık getiri farklarının yıllık standart sapması. Referans bir ETF olduğundan bu, endekse göre değil referansa göre sapmadır. Toplam maliyet = gider oranı × süre + 2 × komisyon + alış-satış farkı + prim/iskonto etkisi; varsayılan spreadler AUM'a göre kaba tahmindir, kendi gözleminizi girin.</p></div>
+        <div class="g2"><div class="bx"><h4>Toplam maliyet ve elde tutma süresi</h4><div data-k="hc"></div><p class="note">Kısa sürede işlem maliyetleri (spread, komisyon) baskındır; uzun sürede gider oranı. Bu yüzden kısa vadeli taktik kullanımda en likit ETF, uzun vadeli çekirdek yatırımda en ucuz gider oranlı ETF öne çıkar.</p></div>
+          <div class="bx"><h4>ETF mekaniği · özet</h4><ul style="margin:0;padding-left:16px;line-height:1.55">
+            <li><b>Yaratma / itfa:</b> yetkili katılımcılar (AP) dayanak sepeti fona verip ETF payı alır (ya da tersi). Ayni işlem, fiyatı NAV'a yakın tutar ve ABD'de vergi verimliliği sağlar.</li>
+            <li><b>Prim / iskonto:</b> ETF fiyatı ile NAV arasındaki fark; dayanak piyasa kapalıyken (yabancı hisse, tahvil), stres dönemlerinde ve AP'lerin çekildiği anlarda açılır.</li>
+            <li><b>İzleme hatası kaynakları:</b> gider oranı, örnekleme (endeksin tamamını tutmama), nakit bekletme, endeks değişiklikleri, temettü zamanlaması, menkul kıymet ödünç geliri (farkı azaltabilir), vergi.</li>
+            <li><b>Alış-satış farkı:</b> dayanak varlıkların likiditesi, ETF'nin işlem hacmi, piyasa yapıcı rekabeti, oynaklık ve dayanak piyasanın açık olup olmaması belirler.</li>
+            <li><b>Riskler:</b> karşı taraf (sentetik ETF, ödünç), likidite uyumsuzluğu, kaldıraçlı / ters ETF'lerde günlük yeniden dengeleme kaybı, fonun kapanması.</li>
+            <li><b>Portföy kullanımları:</b> nakdi hızla piyasaya sokma (equitization), taktik varlık dağılımı, faktör / tema maruziyeti, riskten korunma, yönetici geçişlerinde geçici maruziyet (transition), dinamik dağılım.</li></ul></div></div>
+      </div>`;
+      const qq = (k) => root.querySelector('[data-k="' + k + '"]');
+      qq('list').onchange = (e) => { S.list = e.target.value; P.put({}); }; qq('ref').onchange = (e) => { S.ref = e.target.value.trim().toUpperCase() || 'SPY'; P.put({}); };
+      ['hold', 'com', 'pd'].forEach((k) => { qq(k).onchange = (e) => { S[k] = +e.target.value || 0; P.put({}); }; });
+      root.querySelectorAll('[data-y]').forEach((b) => { b.onclick = () => { S.yrs = +b.dataset.y; P.put({}); }; });
+      root.querySelectorAll('[data-spr]').forEach((i) => { i.onchange = () => { S.spr[i.dataset.spr] = +i.value || 0; P.put({}); }; });
+      const cols = ['#ffa028', '#3cc8f0', '#2ee66b', '#c86bff', '#ff6b9a', '#e8e8e8', '#ffd400'];
+      P.xy(qq('hc'), rows.map((r, k) => ({ name: r.s, color: cols[k % cols.length], pts: d3.range(0.25, 10.01, 0.25).map((h) => [h, (r.er * h + 2 * S.com / 100 + r.spr / 100 + S.pd / 100) / h * 100]) })),
+        { height: 220, xf: (v) => nf(v, 0) + 'y', yf: (v) => nf(v, 2) + '%', xl: 'elde tutma (yıl)', yl: 'yıllık toplam maliyet' });
+    });
+  })();
+})();
+</script>
 <script>// Quant library shared by the pricing functions (FIXED INCOME › YAS/OAS1/BVAL/YT, DERIVATIVES › ICVS/SWPM/OVME/OVDV/OMON/
 // CDSW/OVCV/MARS). Pure functions only: no DOM, no data loading. Everything is in decimals (0.05 = 5%) and years (ACT/365).
 window.Q = (function () {
@@ -13491,11 +14214,12 @@ window.Q = (function () {
 <script>// Navigation: 13 top-level tabs, Bloomberg-style function bars inside each tab, a global command line,
 // deep links (#page/FUNCTION), keyboard shortcuts .
 (function () {
-  const PAGES = ['piyasa', 'equity', 'fixed', 'fx', 'cmdty', 'deriv', 'mm', 'eco', 'data', 'funds', 'credit', 'ship', 'analiz'];
-  const KEYS = { '0': 'piyasa', '1': 'equity', '2': 'fixed', '3': 'fx', '4': 'cmdty', '5': 'deriv', '6': 'mm', '7': 'eco', '8': 'funds', '9': 'credit', 'p': ['funds', 'ETF'], 'P': ['funds', 'ETF'], 't': 'ship', 'T': 'ship', 'a': 'analiz', 'A': 'analiz', 'n': ['piyasa', 'NEWS'], 'N': ['piyasa', 'NEWS'], 'h': ['equity', 'HMAP'], 'H': ['equity', 'HMAP'], 'd': 'data', 'D': 'data', 'e': ['data', 'TCMB'], 'E': ['data', 'TCMB'], 'b': ['data', 'BDDK'], 'B': ['data', 'BDDK'], 'k': ['data', 'TBB'], 'K': ['data', 'TBB'], 'u': ['data', 'TUIK'], 'U': ['data', 'TUIK'], 'v': ['data', 'UDAT'], 'V': ['data', 'UDAT'] };
+  const PAGES = ['piyasa', 'equity', 'fixed', 'fx', 'cmdty', 'deriv', 'mm', 'eco', 'data', 'funds', 'credit', 'ship', 'analiz', 'port'];
+  const KEYS = { '0': 'piyasa', '1': 'equity', '2': 'fixed', '3': 'fx', '4': 'cmdty', '5': 'deriv', '6': 'mm', '7': 'eco', '8': 'funds', '9': 'credit', 'p': ['funds', 'ETF'], 'P': ['funds', 'ETF'], 't': 'ship', 'T': 'ship', 'a': 'analiz', 'A': 'analiz', 'o': 'port', 'O': 'port', 'n': ['piyasa', 'NEWS'], 'N': ['piyasa', 'NEWS'], 'h': ['equity', 'HMAP'], 'H': ['equity', 'HMAP'], 'd': 'data', 'D': 'data', 'e': ['data', 'TCMB'], 'E': ['data', 'TCMB'], 'b': ['data', 'BDDK'], 'B': ['data', 'BDDK'], 'k': ['data', 'TBB'], 'K': ['data', 'TBB'], 'u': ['data', 'TUIK'], 'U': ['data', 'TUIK'], 'v': ['data', 'UDAT'], 'V': ['data', 'UDAT'] };
   let cur = 'piyasa';
   // functions that were merged into others: old links, saved state and alerts follow them to their new home
   const MOVED = {
+    'analiz/PORT': ['port', 'PORT'], 'analiz/MC': ['port', 'MC'], 'analiz/BL': ['port', 'BL'],
     'equity/EQS': ['equity', 'BIST'], 'equity/IMAP': ['equity', 'BIST'], 'equity/BSEC': ['equity', 'BIST'], 'equity/TECH': ['equity', 'BIST'], 'equity/KAPS': ['equity', 'KAP'], 'fixed/UST': ['fixed', 'WB'], 'credit/LOAN': ['credit', 'TRCR'], 'credit/CORP': ['credit', 'CRPR'], 'funds/FSCR': ['funds', 'FUND'], 'funds/ETFR': ['funds', 'ETF'], 'equity/SCRN': ['equity', 'HMAP'], 'equity/BT': ['equity', 'HMAP'], 'equity/TMAP': ['equity', 'BIST'], 'eco/HOUS': ['eco', 'BOP'], 'eco/ACT': ['eco', 'GDP'], 'eco/CAL': ['eco', 'ECST'], 'eco/CB': ['eco', 'ECST'], 'cmdty/AGRI': ['cmdty', 'ENGY'], 'cmdty/KMCV': ['cmdty', 'METL'], 'deriv/FMON': ['deriv', 'VOL'], 'deriv/OMON': ['deriv', 'VOL'], 'deriv/CDSW': ['deriv', 'OVME'], 'deriv/MARS': ['deriv', 'OVME'], 'fx/WCRS': ['fx', 'FXC'], 'fx/FXV': ['fx', 'FXC'], 'fx/FLOW': ['fx', 'RES'], 'fixed/EURO': ['fixed', 'AUCR'], 'fixed/BVAL': ['fixed', 'YAS'], 'fixed/OAS1': ['fixed', 'YAS'], 'fixed/YT': ['fixed', 'YAS'], 'fixed/SWAP': ['fixed', 'GOVT'], 'fixed/NEWS': ['piyasa', 'NEWS'], 'news/KAP': ['equity', 'KAP'], 'news/KAPS': ['equity', 'KAP'], 'news/TOP': ['piyasa', 'NEWS'], 'news/GNDM': ['piyasa', 'NEWS'],
     'fx/REZV': ['fx', 'RES'], 'fx/CBFX': ['fx', 'RES'], 'fx/FWDP': ['fx', 'FRD'], 'deriv/OIS': ['mm', 'OIS'], 'deriv/VPPK': ['mm', 'OIS'], 'deriv/VIDX': ['deriv', 'VOL'],
     'deriv/STRC': ['credit', 'CRPR'], 'deriv/FUT': ['mm', 'OIS'], 'deriv/LIKT': ['mm', 'LIQ'], 'eco/ECO': ['eco', 'INFL'], 'eco/TCMB': ['data', 'TCMB'], 'eco/BDDK': ['data', 'BDDK'], 'eco/TBB': ['data', 'TBB'], 'eco/TUIK': ['data', 'TUIK'], 'eco/UDAT': ['data', 'UDAT'],
@@ -13586,6 +14310,7 @@ window.Q = (function () {
   Object.keys(ALIAS).forEach((k) => { const t = ALIAS[k]; const mv = t[1] && MOVED[t[0] + '/' + t[1]]; if (mv) ALIAS[k] = mv; });
   Object.keys(MOVED).forEach((k) => { const c = k.split('/')[1]; if (!ALIAS[c] || MOVED[ALIAS[c][0] + '/' + ALIAS[c][1]]) ALIAS[c] = MOVED[k]; });
   ['DCF', 'ANALIZ', 'ANALYSIS', 'VALUATION', 'DEGERLEME', 'DEĞERLEME', 'EQRV', 'WACC'].forEach((k) => { ALIAS[k] = ['analiz', 'DCF']; });
+  [['PORT', 'PORT'], ['MARKOWITZ', 'PORT'], ['MPT', 'PORT'], ['MC', 'MC'], ['MONTECARLO', 'MC'], ['BL', 'BL'], ['BLACKLITTERMAN', 'BL'], ['RISK', 'RISK'], ['VAR', 'RISK'], ['CVAR', 'RISK'], ['STRESS', 'RISK'], ['FACT', 'FACT'], ['FACTOR', 'FACT'], ['APT', 'FACT'], ['ACTV', 'ACTV'], ['IR', 'ACTV'], ['ACTIVE', 'ACTV'], ['BTST', 'BTST'], ['PBT', 'BTST'], ['MACRO', 'MACRO'], ['FRED', 'MACRO'], ['CYCLE', 'MACRO'], ['ALT', 'ALT'], ['SAA', 'ALT'], ['ETFX', 'ETF'], ['PORTFOLIO', 'PORT']].forEach(([k, f]) => { ALIAS[k] = ['port', f]; });
   ['CPIM', 'TUFE', 'CORECPI', 'OKTG'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['eco', 'INFL']; });
   ['VCR', 'ROIC', 'RONIC', 'EVA', 'VALUE'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'VCR']; });
   ['REF', 'DAMODARAN', 'DAMO', 'FRENCH', 'FAMA', 'FF', 'ERP', 'CRP', 'BETAS', 'RESEARCH'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'REF']; });

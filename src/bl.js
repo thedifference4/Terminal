@@ -1,4 +1,4 @@
-// Black-Litterman (1992) for ETFs: mounted in A · ANALYSIS › BL and Equities › HMAP › Black-Litterman ([data-bl] hosts).
+// Black-Litterman (1992) for ETFs: mounted in O · PORTFOLIO › BL and Equities › HMAP › Black-Litterman ([data-bl] hosts).
 // Universe: ETFs only (US-listed and BIST, data/etfall.json from scripts/etfall.py); own basket and views, kept in the browser.
 // Prior: market-implied equilibrium excess returns π = δ·Σ·w_mkt (shown plus the risk-free rate), with w_mkt the ETFs' assets under management (AUM) and δ the
 // risk-aversion coefficient. Views: absolute ("X returns q% a year") or relative ("A beats B by q% a year"), each with a
@@ -21,7 +21,8 @@
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } document.dispatchEvent(new Event('bl-basket')); };
   const basket = () => ld(KEY, DEF.map(([s, m]) => ({ s, m }))).filter((x) => x && x.s);
   const views = () => ld(VKEY, [{ t: 'rel', a: 'QQQ', b: 'SPY', q: 2, c: 50 }, { t: 'abs', a: 'GLD', q: 8, c: 40 }]);
-  let ETF = null;
+  let ETF = null, ERP = 0.045;
+  fetch('data/acad/ref.json').then((r) => r.json()).then((j) => { if (j && j.mature_erp) ERP = j.mature_erp; }).catch(() => {});
   const etfs = () => ETF || (ETF = fetch('data/etfall.json?v=' + new Date().toISOString().slice(0, 10), { cache: 'no-cache' }).then((r) => r.ok ? r.json() : { rows: [] }).catch(() => ({ rows: [] })));
 
   // ---- small linear algebra ----
@@ -96,7 +97,7 @@
     q('vabs').onclick = () => addView('abs'); q('vrel').onclick = () => addView('rel');
     const ctl = () => {
       seg(q('tau'), [[0.025, 'τ 0,025'], [0.05, 'τ 0,05'], [0.1, 'τ 0,10'], [0.25, 'τ 0,25']], S.tau, (v) => { S.tau = +v; show(); });
-      seg(q('del'), [[1.5, 'δ 1,5 (cesur)'], [2.5, 'δ 2,5'], [3.5, 'δ 3,5'], [5, 'δ 5 (temkinli)']], S.delta, (v) => { S.delta = +v; show(); });
+      seg(q('del'), [['imp', 'δ piyasadan (ERP / σ²)'], [1.5, 'δ 1,5 (cesur)'], [2.5, 'δ 2,5'], [3.5, 'δ 3,5'], [5, 'δ 5 (temkinli)']], S.delta, (v) => { S.delta = v === 'imp' ? v : +v; show(); });
       seg(q('cap'), [[1, 'Sınırsız'], [0.5, 'ETF başı ≤ %50'], [0.4, '≤ %40'], [0.25, '≤ %25']], S.cap, (v) => { S.cap = +v; show(); });
       seg(q('cur'), [['USD', 'USD bazında'], ['TRY', 'TL bazında']], S.cur, (v) => { S.cur = v; run(); });
       seg(q('yrs'), [[1, 'Geçmiş 1 yıl'], [2, '2 yıl'], [3, '3 yıl']], S.years, (v) => { S.years = +v; run(); });
@@ -119,14 +120,16 @@
       if (S.busy) { kp.innerHTML = '<div style="grid-column:1/-1">Hesaplanıyor…</div>'; return; }
       if (S.err || !D) { kp.innerHTML = '<div style="grid-column:1/-1">' + esc(S.err || 'En az 2 ETF ekleyin.') + '</div>'; ['wch', 'rch', 'tbl'].forEach((k) => { q(k).innerHTML = ''; }); return; }
       const n = D.mu.length, rf = M.rfOf(S.cur), wm = S.wm, V = views();
-      const R0 = bl(D, wm, V, S.tau, S.delta, rf), R = Object.assign({}, R0, { pi: R0.pi.map((x) => x + rf), mu: R0.mu.map((x) => x + rf) });
-      const cap = Math.max(S.cap, 1 / n + 1e-6), wl = M.solve(R0.mu, R.Sb, 2 / S.delta, cap, wm.map((x) => Math.min(cap, x)));
-      let wu = mvec(inv(R.Sb.map((r) => r.map((x) => x * S.delta))), R0.mu); const su = d3.sum(wu); wu = Math.abs(su) > 1e-9 ? wu.map((x) => x / su) : wu;
+      // δ implied by the market: δ = (E[R_m] − r_f) / σ_m², with the mature-market equity risk premium (Damodaran) and the AUM portfolio's variance
+      const vm = wm.reduce((a, x, i) => a + x * mvec(D.S, wm)[i], 0), dl = S.delta === 'imp' ? Math.max(0.5, Math.min(10, ERP / Math.max(1e-6, vm))) : S.delta;
+      const R0 = bl(D, wm, V, S.tau, dl, rf), R = Object.assign({}, R0, { pi: R0.pi.map((x) => x + rf), mu: R0.mu.map((x) => x + rf) });
+      const cap = Math.max(S.cap, 1 / n + 1e-6), wl = M.solve(R0.mu, R.Sb, 2 / dl, cap, wm.map((x) => Math.min(cap, x)));
+      let wu = mvec(inv(R.Sb.map((r) => r.map((x) => x * dl))), R0.mu); const su = d3.sum(wu); wu = Math.abs(su) > 1e-9 ? wu.map((x) => x / su) : wu;
       const st = (mu, Sg, w) => { const r = M.dot(mu, w), v = Math.sqrt(Math.max(0, M.dot(w, M.mv(Sg, w)))); return { r, v, sh: v ? (r - rf) / v : null }; }; // mu: total returns
       const a = st(R.mu, R.Sb, wm), b = st(R.mu, R.Sb, wl), turn = d3.sum(wl.map((x, i) => Math.abs(x - wm[i]))) / 2;
       kp.innerHTML = [['Piyasa portföyü · beklenen getiri / risk', pc(a.r) + ' / ' + pc(a.v)], ['BL portföyü · beklenen getiri / risk', pc(b.r) + ' / ' + pc(b.v), b.r >= a.r ? 'up' : 'dn'], ['Sharpe · piyasa → BL', nf(a.sh, 2) + ' → ' + nf(b.sh, 2)], ['Ağırlık değişimi (devir)', pc(turn, 0)]]
         .map(([l, v, c]) => `<div><span>${l}</span><b class="${c || ''}">${v}</b></div>`).join('') +
-        `<div style="grid-column:1/-1" class="mu">${R.used.length} görüş uygulandı${V.length > R.used.length ? ' (' + (V.length - R.used.length) + ' görüş sepette olmayan ETF içerdiği için atlandı)' : ''} · τ ${nf(S.tau, 3)} · δ ${nf(S.delta, 1)} · rf ${pc(rf)} · ${D.dates.length} hafta · ${S.cur}${D.miss.length ? ' · fiyat geçmişi olmayan: ' + esc(D.miss.join(', ')) : ''}${S.aum ? '' : ' · AUM bulunamadı, piyasa ağırlıkları eşit alındı'}</div>`;
+        `<div style="grid-column:1/-1" class="mu">${R.used.length} görüş uygulandı${V.length > R.used.length ? ' (' + (V.length - R.used.length) + ' görüş sepette olmayan ETF içerdiği için atlandı)' : ''} · τ ${nf(S.tau, 3)} · δ ${nf(dl, 2)}${S.delta === "imp" ? " (piyasadan: ERP " + pc(ERP) + ")" : ""} · rf ${pc(rf)} · ${D.dates.length} hafta · ${S.cur}${D.miss.length ? ' · fiyat geçmişi olmayan: ' + esc(D.miss.join(', ')) : ''}${S.aum ? '' : ' · AUM bulunamadı, piyasa ağırlıkları eşit alındı'}</div>`;
       const rows = D.syms.map((x, i) => ({ s: x.s, wm: wm[i], wl: wl[i], pi: R.pi[i], mu: R.mu[i] }));
       bars(q('wch'), rows, ['wm', 'wl'], ['#5f6b7a', '#ffa028'], ['Piyasa (AUM) ağırlığı', 'Black-Litterman ağırlığı'], (v) => nf(v * 100, 0) + '%');
       bars(q('rch'), rows, ['pi', 'mu'], ['#5f6b7a', '#3cc8f0'], ['Denge getirisi π', 'Görüşlerle BL getirisi'], (v) => nf(v * 100, 1) + '%');
