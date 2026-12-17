@@ -1,18 +1,18 @@
 ## metadata
 market: us
 symbols: LQD, BWX, BNDX, TIP, AGG, IGOV, JNK, VWOB, DX-Y.NYB, ^VIX
-timestamp: 2026-12-17T18:04:20.346820
+timestamp: 2026-12-17T18:04:26.263654
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	dividend_yield	week_52_high	week_52_low	avg_volume
-LQD	iShares iBoxx $ Investment Grad	us	USD	103.445	25895005	4.85	111.93	101.2	31460155
+LQD	iShares iBoxx $ Investment Grad	us	USD	103.445	25895231	4.85	111.93	101.2	31460155
 BWX	State Street SPDR Bloomberg Int	us	USD	20.855	519710	2.5	23.12	20.8089	814095
 BNDX	Vanguard Total International Bo	us	USD	47.025	3195392	4.63	49.23	46.63	5447469
 TIP	iShares TIPS Bond ETF	us	USD	104.655	1928173	4.27	111.98	103.76	2192515
-AGG	iShares Core U.S. Aggregate Bon	us	USD	95.8151	5033503	4.14	101.46	93.84	12204331
+AGG	iShares Core U.S. Aggregate Bon	us	USD	95.8151	5033528	4.14	101.46	93.84	12204331
 IGOV	iShares International Treasury 	us	USD	39.215	47579	1.48	43.12	38.94	187253
 JNK	State Street SPDR Bloomberg Hig	us	USD	91.285	5306846	6.9	98.03	90.84	4490039
 VWOB	Vanguard Emerging Markets Gover	us	USD	62.2401	766107	6.16	68.41	62.205	671247
