@@ -7,6 +7,7 @@ import datetime as dt
 import io
 import json
 import pathlib
+import os
 import time
 
 import requests
@@ -26,15 +27,37 @@ SER = {  # id: (title, kind)  kind d = daily → weekly, m monthly, q quarterly
 }
 
 
+KEY = os.environ.get('FRED_API_KEY', '').strip()
+T0 = time.time()
+BUDGET = 14 * 60  # stay well inside the job timeout
+
+
+def api(i):
+    r = requests.get('https://api.stlouisfed.org/fred/series/observations', timeout=(10, 40),
+                     params={'series_id': i, 'observation_start': START, 'api_key': KEY, 'file_type': 'json'})
+    r.raise_for_status()
+    return [(o['date'], float(o['value'])) for o in r.json()['observations'] if o['value'] not in ('.', '')]
+
+
+def graph(i):
+    r = requests.get('https://fred.stlouisfed.org/graph/fredgraph.csv', params={'id': i, 'cosd': START}, timeout=(10, 40),
+                     headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36', 'Accept': 'text/csv,*/*'})
+    r.raise_for_status()
+    if not r.text.startswith(('observation_date', 'DATE')):
+        raise ValueError('not csv: ' + r.text[:60])
+    return [(a, float(b)) for a, b in list(csv.reader(io.StringIO(r.text)))[1:] if b not in ('.', '')]
+
+
 def get(i):
-    for k in range(3):
-        try:
-            r = requests.get('https://fred.stlouisfed.org/graph/fredgraph.csv', params={'id': i, 'cosd': START}, timeout=60, headers={'User-Agent': 'Mozilla/5.0 terminal'})
-            if r.ok and r.text.startswith(('observation_date', 'DATE')):
-                return [(a, float(b)) for a, b in list(csv.reader(io.StringIO(r.text)))[1:] if b not in ('.', '')]
-        except Exception as e:  # noqa: BLE001
-            print(i, 'try', k, e)
-        time.sleep(3)
+    for k in range(2):
+        for f in ((api, graph) if KEY else (graph,)):
+            if time.time() - T0 > BUDGET:
+                return None
+            try:
+                return f(i)
+            except Exception as e:  # noqa: BLE001
+                print(i, f.__name__, 'try', k, type(e).__name__, str(e)[:120], flush=True)
+        time.sleep(2)
     return None
 
 
@@ -50,8 +73,10 @@ def weekly(rows):
 def main():
     old = json.loads(OUT.read_text()) if OUT.exists() else {'s': {}}
     s = {}
-    for i, (t, k) in SER.items():
-        rows = get(i)
+    fails = 0
+    for n, (i, (t, k)) in enumerate(SER.items()):
+        rows = get(i) if not (n >= 3 and fails == n) else None  # first three all failed: source unreachable, keep old data
+        fails += 0 if rows else 1
         if not rows:
             print(i, 'failed; kept previous') if i in old['s'] else print(i, 'failed')
             if i in old['s']:
@@ -60,8 +85,11 @@ def main():
         if k == 'd':
             rows = weekly(rows)
         s[i] = {'t': t, 'f': 'w' if k == 'd' else k, 'd': [a for a, _ in rows], 'v': [round(b, 4) for _, b in rows]}
-        print(i, len(rows), rows[-1])
+        print(i, len(rows), rows[-1], flush=True)
         time.sleep(0.6)
+    if not s:
+        print('no FRED data fetched', flush=True)
+        return
     OUT.write_text(json.dumps({'asof': dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M'), 's': s}, separators=(',', ':')))
 
 
