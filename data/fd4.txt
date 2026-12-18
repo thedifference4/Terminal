@@ -1,7 +1,7 @@
 ## metadata
 market: fund
 symbols: TCD
-timestamp: 2026-12-17T17:07:00
+timestamp: 2026-12-18T10:25:29
 source: TEFAS (tefas.gov.tr)
 successful_count: 1
 failed_count: 0
@@ -10,21 +10,21 @@ code: TCD
 name: TACİRLER PORTFÖY DEĞIŞKEN FON
 category: Değişken Fon
 company: 
-price: 40.86706
-total_assets: 1053371640.06
-investor_count: 9756
-daily_return: -1.5376
-weekly_return: -1.0672
-return_1m: -8.6945
-return_3m: -11.4301
-return_6m: -16.7111
-return_ytd: 9.9415
-return_1y: 9.2992
-return_3y: 61.2457
-return_5y: 496.979
-category_rank: 11
+price: 41.456007
+total_assets: 1065200250.59
+investor_count: 9748
+daily_return: 1.4411
+weekly_return: 0.2378
+return_1m: -6.0966
+return_3m: -13.234
+return_6m: -15.2934
+return_ytd: 11.5259
+return_1y: 11.2394
+return_3y: 63.5695
+return_5y: 549.3012
+category_rank: 109
 category_fund_count: 19
-market_share: 1.29
+market_share: 1.3
 isin: TRMTCDWWWWW8
 kap_link: https://www.kap.org.tr/tr/fon-bilgileri/genel/tcd-tacirler-portfoy-degisken-fon
 order_cutoff_time: 17:30
@@ -32,29 +32,29 @@ order_open_time: 09:00
 buy_valor_days: 1
 sell_valor_days: 2
 ## portfolio
-date: 2026-12-17
+date: 2026-12-18
 ### allocation
 ```tsv
 code	label	weight
-hs	Hisse Senedi	68.62
-tr	Ters-Repo	17.17
-yyf	Yatırım Fonları Katılma Payları	5.69
-yhs	Yabancı Hisse Senedi	3.51
-byf	Borsa Yatırım Fonları Katılma Payları	1.68
-vint	Vadeli İşlemler Nakit Teminatları	1.35
-osdb	Özel Sektör Dış Borçlanma Araçları	1.01
-ybyf	Yabancı Borsa Yatırım Fonları	0.93
+hs	Hisse Senedi	68.5
+tr	Ters-Repo	17.3
+yyf	Yatırım Fonları Katılma Payları	5.57
+yhs	Yabancı Hisse Senedi	3.55
+byf	Borsa Yatırım Fonları Katılma Payları	1.66
+vint	Vadeli İşlemler Nakit Teminatları	1.48
+osdb	Özel Sektör Dış Borçlanma Araçları	1
+ybyf	Yabancı Borsa Yatırım Fonları	0.91
 dt	Devlet Tahvili	0.02
-vmtl	Mevduat (TL)	0.02
+vmtl	Mevduat (TL)	0.01
 ```
 ## recent_prices
 ```tsv
 date	price
+2026-12-18	41.456007
 2026-12-17	40.86706
 2026-12-16	41.505238
 2026-12-15	41.541896
 2026-12-14	41.141022
 2026-12-11	41.357643
 2026-12-10	41.307914
-2026-12-09	40.774267
 ```
