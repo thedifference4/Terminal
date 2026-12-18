@@ -1,7 +1,7 @@
 ## metadata
 market: bist
 symbols: XU100
-timestamp: 2026-12-18T15:02:51.579853
+timestamp: 2026-12-18T15:54:19.988485
 source: yfinance
 successful_count: 1
 failed_count: 0
@@ -11,8 +11,12 @@ timeframe: 1d
 ## stocks
 ```tsv
 symbol	name	close	change	volume	additional_indicators
-ENERY	ENERY	14.94	-8.12	85998572	{}
-AHGAZ	AHGAZ	44.96	-7.6	9231020	{}
-CVKMD	CVKMD	9.86	-5.83	26511877	{}
+AHGAZ	AHGAZ	43.96	-9.66	18547822	{}
+ENERY	ENERY	15	-7.75	105194809	{}
+CVKMD	CVKMD	9.88	-5.64	28987962	{}
+TRENJ	TRENJ	67.35	-4.74	763613	{}
+SNGYO	SNGYO	2.04	-3.32	31097967	{}
+CWENE	CWENE	14.37	-3.23	31667040	{}
+BRYAT	BRYAT	1184	-3.11	124645	{}
 ```
-total_count: 3
+total_count: 7
