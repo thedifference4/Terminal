@@ -1,9 +1,13 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-18 09:06 Istanbul
+updated: 2026-12-18 10:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-18	ULUFA	Finansman	Şirketimiz TRSULFK92728 ISIN Kodlu Değişken Faizli Borçlanma Aracımızın Kupon Ödemesine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1713489
+2026-12-18	AKTVK	Finansman	TRDABVK62715 KİRA SERTİFİKASI İHRACI	KAP	https://www.kap.org.tr/tr/Bildirim/1713482
+2026-12-18	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713468
+2026-12-18	EKTVK	Finansman	TRDEVKS32730 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713462
 2026-12-18	DKVRL	Finansman	TRDDKVR32734 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713455
 2026-12-18	DGRVK	Finansman	TRDDGER52710 Kodlu EBEBEK Mağazacılık Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713454
 2026-12-18	YEOTK	Özel durum	Hisse Devir Sözleşmesi İmzalanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713452
@@ -61,15 +65,12 @@ date	code	type	summary	source	url
 2026-12-17	DNYVA	Finansman	TRFDVYS32720 ISIN kodlu finansman bonosunun 1.kupon oranına ilişkin açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1713198
 2026-12-17	ZOREN	Özel durum	Yönetici Sorumluluk Sigortası Yenilemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713197
 2026-12-17	ONCSM	Yönetim	Güncel Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1713196
-2026-12-17	ISMEN	Finansman	Borçlanma Aracı İhracı-Satışın Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713182
 2026-12-17	FBB	Özel durum	Yurt Dışı İhraç BDDK onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1713180
 2026-12-17	GESAN	Yatırım	Yatırımcı İlişkileri Uzmanı ve Kurumsal Yönetim Komitesi Üyesi Atanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713179
-2026-12-17	DKVRL	Finansman	Şirketimiz Tarafından İhraç Edilmiş Olan TRDDKVRA2636 ISIN Kodlu Kira Sertifikasının İtfası Hk. (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713177
 2026-12-17	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1713171
 2026-12-17	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1713169
 2026-12-17	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1713166
 2026-12-17	DCTTR	Satış	Pamuk Satış Sözleşmesi İmzalanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713154
-2026-12-17	AKBNK	Finansman	XS3096175339 ISIN Kodlu Tahvilin İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1713151
 2026-12-17	MEDTR	Özel durum	Yönetici Sorumluluk Sigortası	KAP	https://www.kap.org.tr/tr/Bildirim/1713143
 2026-12-17	EKOS	Yatırım	Aralık 2026 Yatırımcı Sunumu	KAP	https://www.kap.org.tr/tr/Bildirim/1713134
 2026-12-17	OFSYM	Satış	Çorum GES Projesinin Devreye Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1713124
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-15	OYA	Sermaye	Kayıtlı Sermaye Tavan Süre Uzatımı için SPK Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711968
 2026-12-15	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711964
 2026-12-15	HUZFA	Özel durum	Manisa Şube Kapanışı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711938
-2026-12-15	SELEC	Sermaye	Kayıtlı Sermaye Tavanı Süre Uzatımına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1711871
 ```
