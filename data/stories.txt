@@ -1,6 +1,6 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-18 10:22 Istanbul
+updated: 2026-12-18 11:46 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
@@ -14,12 +14,12 @@ gdp	BÜYÜME	Türkiye ekonomisi 2026 yılının 3. çeyreğinde yıllık %2,2 b�
 ca	CARİ DENGE	Cari işlemler hesabı Ekim'de 1,04 milyar dolar fazla verdi. Yıllıklandırılmış cari açık 38,6 milyar dolar oldu.	evds	eco	BOP	2	2026-10
 res	TCMB REZERV	TCMB brüt rezervleri 11 Aralık ile biten haftada 4,1 milyar dolar artarak 144,3 milyar dolara çıktı. Son dört haftadaki değişim −14,6 milyar dolar.	evds	fx	REZV	2	2026-12-11
 nonres	YABANCI	Yurt dışı yerleşikler 11 Aralık ile biten haftada devlet tahvillerinde 235 milyon dolarlık net satış yaptı. Son dört haftada net çıkış 2.518 milyon dolar.	evds	fx	FLOW	2	2026-12-11
-tlref	PARA PİYASASI	Gecelik referans faiz TLREF bir haftada 0 baz puan düşerek %38,99'a geriledi. Piyasa faizi %36,00 olan politika faizinin 299 baz puan üzerinde oluşuyor.	evds	mm		2	2026-12-16
+tlref	PARA PİYASASI	Gecelik referans faiz TLREF bir haftada 3 baz puan düşerek %38,96'ya geriledi. Piyasa faizi %36,00 olan politika faizinin 296 baz puan üzerinde oluşuyor.	evds	mm		2	2026-12-17
 real	REEL FAİZ	Politika faizi %36,00, yıllık enflasyon %30,08 ile reel faiz %4,5 seviyesinde pozitif bölgede.	evds	fixed		2	2026-11
 cb	MERKEZ BANKALARI	Küresel politika faizlerinde son tablo: Fed %3,88, ECB %2,50, İngiltere Merkez Bankası %4,00, Brezilya %13,75, Meksika %6,25.	evds	eco	CB	1	2026-11
-lrates	KREDİ FAİZİ	Bankaların ihtiyaç kredisi faizi son dört haftada 1,87 puan düşerek %60,42'ye geriledi. Ticari kredide faiz %52,89, TL mevduatta %43,31.	evds	credit		2	2026-12-04
+lrates	KREDİ FAİZİ	Bankaların ihtiyaç kredisi faizi son dört haftada 1,23 puan düşerek %60,84'e geriledi. Ticari kredide faiz %51,38, TL mevduatta %43,61.	evds	credit		2	2026-12-11
 lgrow	KREDİ HACMİ	Toplam kredi hacmi bir yılda %33,4 büyüdü. Bireysel kredi kartı borçlarındaki artış %47,5'e ulaştı.	evds	credit		2	2026-12-11
-house	KONUT	Konut satışları Ekim'de geçen yılın aynı ayına göre %23,3 azalarak 131.072 adet oldu. İpotekli satışların payı %17,8.	evds	eco	HOUS	1	2026-10
+house	KONUT	Konut satışları Kasım'da geçen yılın aynı ayına göre %11,4 azalarak 130.167 adet oldu. İpotekli satışların payı %18,0.	evds	eco	HOUS	1	2026-11
 kfe	KONUT FİYATI	Konut fiyatları Kasım'da yıllık %19,5 arttı.	evds	eco	INFL	1	2026-11
 reer	REEL KUR	TÜFE bazlı reel efektif döviz kuru Kasım'da 107,3'e yükseldi; TL bir yılda reel olarak 7,5 puan değer kazandı.	evds	fx		1	2026-11
 bddk_loans	BDDK	BDDK haftalık bültenine göre bankacılık sektörünün kredi hacmi 27 Kasım haftasında %1,06 artarak 29,60 trilyon liraya yükseldi. Yıllık büyüme %34,0.	bddk	data	BDDK	2	2026-11-27
@@ -32,11 +32,11 @@ metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli
 metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %1,56 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
 vix	OYNAKLIK	Wall Street'in korku endeksi VIX 20,4'te bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
 cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 291 baz puan seviyesinde; son bir aydaki değişim %—.	piyasa	credit		2	
-breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %13 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 40, teknik görünümü olumlu hisse sayısı 14.	ısı	heat	BIST	2	
+breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %16 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 43, teknik görünümü olumlu hisse sayısı 19.	ısı	heat	BIST	2	
 breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %45 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
-fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde AHGAZ, BRSAN ve TOASO yer alıyor.	skor	heat	TEMEL	2	
-fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: TUPRS, GUBRF, ALBRK, GRSEL. Bu hisselerde temel skor 100 üzerinden 78 puana kadar çıkıyor.	skor	heat	TEMEL	1	
+fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde ENERY, AHGAZ ve ISDMR yer alıyor.	skor	heat	TEMEL	2	
+fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: ALBRK, GRSEL, LMKDC, TCKRC. Bu hisselerde temel skor 100 üzerinden 71 puana kadar çıkıyor.	skor	heat	TEMEL	1	
 fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,6 medyan F/K ile Finans, en pahalısı 21,6 F/K ile Metal ve madencilik oldu.	skor	heat	TEMEL	1	
-funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%62), değişken fonlarında SGT (%61), katılım fonlarında ZA2 (%57), serbest fonlarında ZCA (%158).	tefas	funds		1	
-fmm	PARA PİYASASI FONU	Para piyasası fonlarında son bir ayın lideri %4,48 getiriyle KIE oldu; bu tempo yıllık yaklaşık %69'a denk geliyor.	tefas	funds		1	
+funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%64), değişken fonlarında SGT (%64), katılım fonlarında ZA2 (%57), serbest fonlarında ZCA (%158).	tefas	funds		1	
+fmm	PARA PİYASASI FONU	Para piyasası fonlarında son bir ayın lideri %4,49 getiriyle KIE oldu; bu tempo yıllık yaklaşık %69'a denk geliyor.	tefas	funds		1	
 ```
