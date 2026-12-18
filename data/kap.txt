@@ -1,9 +1,17 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-18 15:06 Istanbul
+updated: 2026-12-18 16:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-18	FONET	Yeni iş	Denizli İl Sağlık Müdürlüğü ile imzalanan sözleşme hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713707
+2026-12-18	TUCLK	Yönetim	Güncel Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1713705
+2026-12-18	DAPGM	Özel durum	Yeni Levent Yapı Kullanma İzin Belgesi (İskan) Alımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713695
+2026-12-18	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1713680
+2026-12-18	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1713679
+2026-12-18	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1713677
+2026-12-18	CASA	Yönetim	18.12.2026 TARİHLİ OLAĞAN GENEL KURUL HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1713676
+2026-12-18	TVB	Finansman	Yurt İçinde Nitelikli Yatırımcılara İhraç Edilen Sermaye Benzeri Tahvilin 29. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713675
 2026-12-18	EMVAR	Finansman	Şirketimiz Tarafından İhraç Edilmiş Olan TRDEMVKA2614 ISIN Kodlu Kira Sertifikasının İtfası Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713665
 2026-12-18	EKTVK	Finansman	Şirketimiz Tarafından İhraç Edilmiş Olan TRDEVKSA2659 ISIN Kodlu Kira Sertifikasının İtfası Hk. (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713662
 2026-12-18	ERGLI	Finansman	Finansman Bonosu İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1713656
@@ -25,7 +33,6 @@ date	code	type	summary	source	url
 2026-12-18	HLVKS	Finansman	Emlak Konut GYO 17.Tertip İhraç Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713540
 2026-12-18	SMRFA	Finansman	Şirketimizin TRSSUMFA2817 ISIN kodlu, 50.000.000-TL nominal tutarlı ve 728 gün vadeli, değişken getirili, üç ayda bir kupon ödemeli Özel Sektör Tahvil İhracının gerçekleşmesi hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713532
 2026-12-18	NRBNK	Finansman	XS3249724710 ISIN Kodlu Tahvilin İtfasının Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713495
-2026-12-18	ULUFA	Finansman	Şirketimiz TRSULFK92728 ISIN Kodlu Değişken Faizli Borçlanma Aracımızın Kupon Ödemesine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1713489
 2026-12-18	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713468
 2026-12-18	YEOTK	Özel durum	Hisse Devir Sözleşmesi İmzalanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713452
 2026-12-18	ENDAE	Yatırım	Hisse Satın Alma Sözleşmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713450
@@ -152,16 +159,9 @@ date	code	type	summary	source	url
 2026-12-16	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1712108
 2026-12-16	ARDYZ	Yeni iş	Veri merkezi yapay zekâ yazılım altyapısı bilişim ürünlerinin tedarik siparişi hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712075
 2026-12-16	SARAE	Yeni iş	Kanada ve ABD?de Yerleşik Müşterilerden Yeni Siparişler Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1712041
-2026-12-15	KRVGD	Yönetim	Bağımsız Yönetim Kurulu Üyesinin İstifası Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712035
 2026-12-15	SISE	Birleşme	Şirketimizin kolaylaştırılmış usulde iştirak modeliyle kısmi bölünme işlemi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712033
 2026-12-15	SISE	Yatırım	Diğer metal tuzları ve temel inorganik kimyasalların imalatı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712032
 2026-12-15	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1712027
-2026-12-15	HEKTS	Yönetim	Esas Sözleşme Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712024
 2026-12-15	HEKTS	Sermaye	Tahsisli Sermaye Artırımı Sonucunda Esas Sözleşme Değişikliğinin Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1712022
 2026-12-15	VESTL	Özel durum	Gruppo Industriale Vesit S.p.A.?nın gönüllü tasfiye sürecinin başlatılması hakkında alınan karar	KAP	https://www.kap.org.tr/tr/Bildirim/1712021
-2026-12-15	IZINV	Yatırım	Şirketimizin Yatırım Holding Faaliyetleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712020
-2026-12-15	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1712009
-2026-12-15	CONSE	Sermaye	Bağlı Ortaklıklar Sermaye Artırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712006
-2026-12-15	HATSN	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711999
-2026-12-15	GOODY	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1711998
 ```
