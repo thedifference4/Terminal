@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB, XLC
-timestamp: 2026-12-18T09:47:59.783453
+timestamp: 2026-12-18T09:59:08.829048
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLK	State Street Technology Select 	us	USD	165.48	15193726	25.46		0.52	203.25	126.68	12062333
+XLK	State Street Technology Select 	us	USD	165.48	15193726	25.46	1.11	0.52	203.25	126.68	12062333
 XLF	State Street Financial Select S	us	USD	54.25	44672477	15.41	1.59	1.45	60.04	47.67	39093738
 XLE	State Street Energy Select Sect	us	USD	58.69	29498375	12.94	1.13	2.45	70.15	43.98	33458852
-XLV	State Street Health Care Select	us	USD	177.8	11348853	30.41		1.39	192.32	141.97	10811677
+XLV	State Street Health Care Select	us	USD	177.8	11348853	30.41	1.4	1.39	192.32	141.97	10811677
 XLI	State Street Industrial Select 	us	USD	163.64	9041675	25.81	1.66	1.13	188.19	154.06	8525982
-XLY	State Street Consumer Discretio	us	USD	115.36	7245781	24.12		0.78	125.01	105.19	8026333
+XLY	State Street Consumer Discretio	us	USD	115.36	7245781	24.12	0.69	0.78	125.01	105.19	8026333
 XLP	State Street Consumer Staples S	us	USD	88.02	13403087	25.26	1.29	2.41	93.75	76.51	16791147
 XLU	State Street Utilities Select S	us	USD	42.72	24711486	17.77	0.67	2.78	47.8	39.03	27839676
 XLB	State Street Materials Select S	us	USD	48.47	10879455	21.96	0.61	1.66	54.63	45.09	12100366
-XLC	State Street Communication Serv	us	USD	111.12	7597716	17.65		1.26	120.405	99.325	7065965
+XLC	State Street Communication Serv	us	USD	111.12	7597716	16.06		1.26	120.405	99.325	7065965
 ```

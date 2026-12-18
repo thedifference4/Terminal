@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-18 12:02 Istanbul
+updated: 2026-12-18 12:58 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-18	BLS	Finansman	TRFBLLYA2620 ISIN Kodlu Finansman Bonosu Anapara ve Kupon Ödemesi/İtfası Gerçekleştirilememesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713608
+2026-12-18	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1713605
+2026-12-18	PASEU	Özel durum	Middle Corridor Multimodal (MCM) ile Uzun Vadeli ve Münhasır Stratejik İş Birliği Anlaşması İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713603
+2026-12-18	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713601
+2026-12-18	DGRVK	Finansman	TRDDGERA2625 ISIN Kodlu Kira Sertifikası İhracının İtfa Ödemesi Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713600
+2026-12-18	BRKT	Finansman	TRDBRKTA2616 ISIN Kodlu Kira Sertifikasının İtfası Hk. (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713597
 2026-12-18	AKTVK	Finansman	İtfa (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713588
 2026-12-18	ALNUS	Yönetim	Şirketimize Kayyım Görevlendirilmesi ve Genel Müdür Ataması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713583
 2026-12-18	MEKMD	Finansal	Kredi Derecelendirme Notu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1713581
@@ -14,12 +20,10 @@ date	code	type	summary	source	url
 2026-12-18	DFKTR	Finansman	Finansman Bonosu İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1713543
 2026-12-18	HLVKS	Finansman	Emlak Konut GYO 17.Tertip İhraç Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713540
 2026-12-18	SMRFA	Finansman	Şirketimizin TRSSUMFA2817 ISIN kodlu, 50.000.000-TL nominal tutarlı ve 728 gün vadeli, değişken getirili, üç ayda bir kupon ödemeli Özel Sektör Tahvil İhracının gerçekleşmesi hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713532
-2026-12-18	BRKT	Finansman	TRDBRKT32724 ISIN Kodlu Yurt İçi Kira Sertifikası Satışının Tamamlanması Hk. (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713524
 2026-12-18	NRBNK	Finansman	XS3249724710 ISIN Kodlu Tahvilin İtfasının Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713495
 2026-12-18	ULUFA	Finansman	Şirketimiz TRSULFK92728 ISIN Kodlu Değişken Faizli Borçlanma Aracımızın Kupon Ödemesine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1713489
 2026-12-18	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713468
 2026-12-18	DKVRL	Finansman	TRDDKVR32734 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713455
-2026-12-18	DGRVK	Finansman	TRDDGER52710 Kodlu EBEBEK Mağazacılık Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713454
 2026-12-18	YEOTK	Özel durum	Hisse Devir Sözleşmesi İmzalanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713452
 2026-12-18	ENDAE	Yatırım	Hisse Satın Alma Sözleşmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713450
 2026-12-18	BIOEN	Birleşme	Kantur ? Akdaş İnşaat Gıda Pazarlama Sanayi ve Ticaret A.Ş.'nin ("ITC") Şirketimiz Tarafından Devralınması Suretiyle Birleşme İşlemleri Rekabet Kurulu Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713423
@@ -55,7 +59,6 @@ date	code	type	summary	source	url
 2026-12-17	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1713366
 2026-12-17	ULUFA	Finansman	Şirketimiz TRSULFK92728 ISIN Kodlu Değişken Faizli Borçlanma Aracımızın Kupon Oranına İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1713364
 2026-12-17	ADGYO	Yönetim	Bağımsız Yönetim Kurulu Üyesinin Tescil ve İlanı ile Komite Görevlendirmeleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713361
-2026-12-17	BULGS	Finansman	Şirketimiz Portföyünde Bulunan Finansman Bonosunun Tahsilinin Gerçekleştirilememesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713358
 2026-12-17	GEREL	Özel durum	Sponsorlu ADR Programı ve SEC Form F-6 Başvurusu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713355
 2026-12-17	UMPAS	Finansal	Faaliyet Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713354
 2026-12-17	GLYHO	Özel durum	Yolcu İstatistikleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713351
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-15	HATSN	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711999
 2026-12-15	GOODY	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1711998
 2026-12-15	ORGE	Özel durum	Bilişim Vadisi Şubesi kapanışı	KAP	https://www.kap.org.tr/tr/Bildirim/1711989
-2026-12-15	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 15.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1711987
-2026-12-15	OYA	Sermaye	Kayıtlı Sermaye Tavan Süre Uzatımı için SPK Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1711968
-2026-12-15	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1711964
 ```
