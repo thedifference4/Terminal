@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-18 10:17 Istanbul
+updated: 2026-12-18 11:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-18	FIN	Finansman	QNB Bank A.Ş Bono İtfasına İlişkin Kamuoyuna Duyuru (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713546
+2026-12-18	AKM	Finansman	TRFAKYM32722 Isın Kodlu Bono İhracı Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713545
+2026-12-18	DFKTR	Finansman	Finansman Bonosu İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1713543
+2026-12-18	HLVKS	Finansman	Emlak Konut GYO 17.Tertip İhraç Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713540
+2026-12-18	SMRFA	Finansman	Şirketimizin TRSSUMFA2817 ISIN kodlu, 50.000.000-TL nominal tutarlı ve 728 gün vadeli, değişken getirili, üç ayda bir kupon ödemeli Özel Sektör Tahvil İhracının gerçekleşmesi hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713532
+2026-12-18	BRKT	Finansman	TRDBRKT32724 ISIN Kodlu Yurt İçi Kira Sertifikası Satışının Tamamlanması Hk. (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713524
 2026-12-18	NRBNK	Finansman	XS3249724710 ISIN Kodlu Tahvilin İtfasının Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713495
 2026-12-18	ULUFA	Finansman	Şirketimiz TRSULFK92728 ISIN Kodlu Değişken Faizli Borçlanma Aracımızın Kupon Ödemesine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1713489
 2026-12-18	AKTVK	Finansman	TRDABVK62715 KİRA SERTİFİKASI İHRACI	KAP	https://www.kap.org.tr/tr/Bildirim/1713482
@@ -13,7 +19,6 @@ date	code	type	summary	source	url
 2026-12-18	DGRVK	Finansman	TRDDGER52710 Kodlu EBEBEK Mağazacılık Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713454
 2026-12-18	YEOTK	Özel durum	Hisse Devir Sözleşmesi İmzalanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713452
 2026-12-18	ENDAE	Yatırım	Hisse Satın Alma Sözleşmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713450
-2026-12-18	BRKT	Finansman	TRDBRKT32716 ISIN Kodlu Yurt İçi Kira Sertifikası Satışının Tamamlanması Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713429
 2026-12-18	BIOEN	Birleşme	Kantur ? Akdaş İnşaat Gıda Pazarlama Sanayi ve Ticaret A.Ş.'nin ("ITC") Şirketimiz Tarafından Devralınması Suretiyle Birleşme İşlemleri Rekabet Kurulu Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713423
 2026-12-18	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1713422
 2026-12-18	MNDRS	Geri alım	17 Aralık 2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713421
@@ -55,14 +60,9 @@ date	code	type	summary	source	url
 2026-12-17	OBASE	Sermaye	Kayıtlı Sermaye Tavan Süre Uzatımı için SPK Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713344
 2026-12-17	TRALT	Yatırım	Öz Tüketime Yönelik Güneş Enerjisi Santrallerinin Devir ve Bağlantı Anlaşmaları Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713343
 2026-12-17	OPET	Özel durum	Şirketimize yönelik Avrupa Birliği nezdindeki gelişmeler hakkında açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1713316
-2026-12-17	AKTVK	Finansman	Tertip İhraç Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713308
 2026-12-17	TGSAS	Özel durum	Bölge Müdürlükleri Görevlendirilmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713305
-2026-12-17	VAKVK	Finansman	TRDVVRKA2659 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının İtfa ve Kupon Ödemesi (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713298
 2026-12-17	ASGYO	Yatırım	Yatırımcı ilişkileri Yönetici Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713270
-2026-12-17	MILKS	Finansman	Finansman Bonosu İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1713260
 2026-12-17	LINK	Yönetim	Bağımsız Denetim Kuruluşu Seçiminin Tescili ve TTSG'de ilanı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713250
-2026-12-17	TVB	Finansman	Yurt İçinde Nitelikli Yatırımcılara İhraç Edilen Sermaye Benzeri Tahvilin 30. Kuponunun Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713243
-2026-12-17	SMRFA	Finansman	TRFSUMFA2622 ISIN Kodlu Finansman Bonosunun 2.Kuponuna İlişkin Faiz Oranlarının Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1713199
 2026-12-17	ZOREN	Özel durum	Yönetici Sorumluluk Sigortası Yenilemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713197
 2026-12-17	ONCSM	Yönetim	Güncel Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1713196
 2026-12-17	FBB	Özel durum	Yurt Dışı İhraç BDDK onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1713180
