@@ -1,0 +1,49 @@
+# A · ANALYSIS: long US statement history from SEC EDGAR 10-K XBRL (scripts/secdeep.py → data/dcf/deepus/SYM.json), then
+# rebuild VCR (data/dcf/vc.json). Sunday: companies without a file (the first runs fill all, ~100 min each, largest first).
+# Manual: Actions › Deep statements US (symbols or ALL; force=yes refetches existing files).
+name: Deep statements US
+
+on:
+  schedule:
+    - cron: '7 4 * * 0'
+  workflow_dispatch:
+    inputs:
+      syms:
+        description: 'comma-separated US symbols, or ALL'
+        default: 'ALL'
+      force:
+        description: 'refetch existing files (yes/no)'
+        default: 'no'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deepus
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet requests
+      - run: python3 scripts/secdeep.py "${{ github.event.inputs.syms || 'ALL' }}" ${{ github.event.inputs.force == 'yes' && '--force' || '' }}
+        env:
+          PYTHONUNBUFFERED: '1'
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      - run: python3 scripts/valcr.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/dcf/deepus data/dcf/vc.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Deep statements US: ${{ github.event.inputs.syms || 'ALL' }}"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done

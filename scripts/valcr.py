@@ -91,6 +91,22 @@ def merge_deep(raw, deep):
     return {**raw, 'periods': P0 + add, 'items': items}
 
 
+def merge_deep_us(raw, deep):
+    """Prepend the SEC 10-K years (data/dcf/deepus) older than the first fiscal year in the Yahoo file."""
+    fy = [p for p in raw['periods'] if not p.startswith('LTM')]
+    if not deep or not deep.get('periods') or not fy:
+        return raw
+    old = [(p, i) for i, p in enumerate(deep['periods']) if p < min(fy)]
+    if not old:
+        return raw
+    items = {}
+    for k in set(raw['items']) | set(deep['items']):
+        a = raw['items'].get(k) or [None] * len(raw['periods'])
+        b = deep['items'].get(k) or [None] * len(deep['periods'])
+        items[k] = [b[i] for _, i in old] + list(a)
+    return {**raw, 'periods': [p for p, _ in old] + raw['periods'], 'items': items}
+
+
 def std_us(raw, row):
     if any(s in (row.get('sec') or '').lower() for s in FIN_SEC) and any(s in (row.get('ind') or '').lower() for s in FIN_IND):
         return None
@@ -294,13 +310,13 @@ def main():
     pxy = json.loads((D / 'pxy.json').read_text()).get('p', {}) if (D / 'pxy.json').exists() else {}
 
     def prices(s, m):
-        out = {int(y): v for y, v in (pxy.get(s) or {}).items()} if m == 'BIST' else {}
+        out = {int(y): v for y, v in (pxy.get(s) or {}).items()}
         f = ROOT / 'data' / 'pxw' / ('bist' if m == 'BIST' else 'us') / f'{s}.tsv'
         if f.exists():
             for line in f.read_text().splitlines()[1:]:
                 d0, _, v = line.partition('\t')
                 if d0[5:7] == '12' and v:
-                    out.setdefault(int(d0[:4]), float(v)) if m == 'BIST' else out.__setitem__(int(d0[:4]), float(v))
+                    out.setdefault(int(d0[:4]), float(v))
         return out
     co, years = {}, set()
     for r in rows:
@@ -312,6 +328,9 @@ def main():
             dp = D / 'deep' / f"{r['s']}.json"
             if r['m'] == 'BIST' and dp.exists():
                 raw = merge_deep(raw, json.loads(dp.read_text()))
+            du = D / 'deepus' / f"{r['s']}.json"
+            if r['m'] == 'US' and du.exists():
+                raw = merge_deep_us(raw, json.loads(du.read_text()))
             cols = std_tr(raw) if r['m'] == 'BIST' else std_us(raw, r)
             if not cols:
                 co[r['s']] = {'n': r['n'], 'm': r['m'], 'u': r.get('u'), 'sec': r.get('sec'), 'ind': r.get('ind'), 'fin': 1}

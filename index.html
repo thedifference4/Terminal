@@ -9580,6 +9580,14 @@ window.FI = (function () {
     codes.forEach((c) => { const d = (deep.items || {})[c] || [], r = raw.items[c] || raw.periods.map(() => null); items[c] = old.map(([, i]) => d[i] ?? null).concat(r); });
     return Object.assign({}, raw, { periods: old.map(([p]) => p).concat(raw.periods), items });
   }
+  // US: data/dcf/deepus/SYM.json (scripts/secdeep.py, SEC 10-K XBRL) holds fiscal years older than Yahoo's four or five
+  function mergeDeepUS(raw, deep) {
+    const fy = raw.periods.filter((p) => !/^LTM/.test(p)).sort()[0];
+    const old = (deep.periods || []).map((p, i) => [p, i]).filter(([p]) => fy && p < fy);
+    if (!old.length) return null;
+    const items = {}; new Set([...Object.keys(raw.items), ...Object.keys(deep.items || {})]).forEach((k) => { const d = (deep.items || {})[k] || [], r = raw.items[k] || raw.periods.map(() => null); items[k] = old.map(([, i]) => d[i] ?? null).concat(r); });
+    return Object.assign({}, raw, { periods: old.map(([p]) => p).concat(raw.periods), items });
+  }
   const finSt = () => (S.finLong !== false && S.stL) || S.st;
   function stdTR(raw, m) {
     const finGrp = raw.grp !== 'XI_29';
@@ -10305,6 +10313,7 @@ window.FI = (function () {
     getJ((row.m === 'BIST' ? 'bist/' : 'us/') + sym + '.json').then((raw) => {
       if (S.sym !== sym) return;
       S.raw = raw; S.st = row.m === 'BIST' ? stdTR(raw, S.mkt) : stdUS(raw, S.mkt, row); S.stL = null;
+      if (row.m === 'US') getJ('deepus/' + sym + '.json').then((d) => { if (S.sym !== sym) return; const mr = mergeDeepUS(raw, d); if (!mr) return; S.stL = stdUS(mr, S.mkt, row); if ($('#an-fint')) { renderFin(); if (vis('an-finc')) drawFinChart(); } }).catch(() => { /* no SEC history for this stock */ });
       if (row.m === 'BIST') getJ('deep/' + sym + '.json').then((d) => { if (S.sym !== sym) return; const mr = mergeDeep(raw, d); if (!mr) return; S.stL = stdTR(mr, S.mkt); if ($('#an-fint')) { renderFin(); if (vis('an-finc')) drawFinChart(); } }).catch(() => { /* no long history for this stock */ });
       const v = S.st.v, L = S.st.last;
       if (S.st.bank ? !(isN(v.net[L]) && isN(v.eqP[L])) : !isN(v.rev[L])) throw new Error(S.st.bank ? 'no net income or equity in the latest period' : 'no revenue in the latest period');
@@ -10492,7 +10501,7 @@ window.FI = (function () {
   function renderFin() {
     const st = finSt(), v = st.v, cols = st.cols;
     const fy = cols.filter((c) => !c.ltm);
-    const tog = S.stL ? `<div style="display:flex;gap:6px;align-items:center;margin:4px 0;font-size:10.5px"><span class="mu">History:</span><button class="an-btn${S.finLong !== false ? ' go' : ''}" data-finl="1">full (${fy.length ? fy[0].label + '–' : ''})</button><button class="an-btn${S.finLong === false ? ' go' : ''}" data-finl="0">last 7 years</button><span class="mu">older years: İş Yatırım / KAP, as filed${S.row && S.row.m === 'BIST' ? '; before FY2022 historical cost, not inflation-adjusted' : ''}</span></div>` : '';
+    const tog = S.stL ? `<div style="display:flex;gap:6px;align-items:center;margin:4px 0;font-size:10.5px"><span class="mu">History:</span><button class="an-btn${S.finLong !== false ? ' go' : ''}" data-finl="1">full (${fy.length ? fy[0].label + '–' : ''})</button><button class="an-btn${S.finLong === false ? ' go' : ''}" data-finl="0">last 7 years</button><span class="mu">older years: ${S.row && S.row.m === 'US' ? 'SEC EDGAR 10-K filings (XBRL), as filed' : 'İş Yatırım / KAP, as filed; before FY2022 historical cost, not inflation-adjusted'}</span></div>` : '';
     const R = (lbl, a, f, cls) => `<tr class="${cls || ''}"><td>${lbl}</td>${cols.map((c, i) => `<td class="${c.ltm ? 'ltm' : ''}">${a ? f(a[i]) : '—'}</td>`).join('')}</tr>`;
     const M = (a) => mn(a), Pc = (a) => pc(a), X = (a) => isN(a) ? nf(a, 1) + 'x' : '—';
     let h = `<table class="tb an-tb"><thead><tr><th></th>${cols.map((c) => `<th class="${c.ltm ? 'ltm' : ''}">${c.label}</th>`).join('')}</tr></thead><tbody>`;

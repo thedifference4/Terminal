@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Year-end share prices for ANALYSIS › VCR (historical P/E, EV/NOPAT, market-value leverage): data/dcf/pxy.json
-{asof, p: {SYM: {YYYY: close}}}. BIST stocks (uni_bist + uni_bistx) from Yahoo Finance, monthly bars back to 2007,
+{asof, p: {SYM: {YYYY: close}}}. BIST stocks (uni_bist + uni_bistx) and the US companies on the DCF list, from Yahoo Finance, monthly bars back to 2007,
 closing price of the last December bar. Prices are split-adjusted (bonus issues count as splits) but not
 dividend-adjusted, so price x today's share count = market value at the time, except around rights issues."""
 import datetime as dt
@@ -33,7 +33,11 @@ def main():
         bist = sorted(p.stem for p in (D / 'dcf' / 'bist').glob('*.json'))
     old = json.loads(OUT.read_text()) if OUT.exists() else {'p': {}}
     res = dict(old.get('p', {}))
-    keys = [s + '.IS' for s in bist]
+    lst = json.loads((D / 'dcf' / 'list.json').read_text())['rows'] if (D / 'dcf' / 'list.json').exists() else []
+    us = sorted({r['s'] for r in lst if r.get('m') == 'US'})
+    ymap = {s + '.IS': s for s in bist}
+    ymap.update({s.replace('.', '-'): s for s in us})
+    keys = list(ymap)
     ok = 0
     for i in range(0, len(keys), 150):
         part = keys[i:i + 150]
@@ -52,7 +56,7 @@ def main():
                 if d.month == 12 and v > 0:
                     ye[str(d.year)] = round(float(v), 4)
             if ye:
-                res[t[:-3]] = ye
+                res[ymap[t]] = ye
                 ok += 1
     OUT.write_text(json.dumps({'asof': dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M'), 'p': res}, separators=(',', ':')))
     print(f'pxyear: {len(keys)} tickers, {ok} with year-end prices')
