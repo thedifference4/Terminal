@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-18 11:47 Istanbul
+updated: 2026-12-18 12:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-18	AKTVK	Finansman	İtfa (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713588
+2026-12-18	ALNUS	Yönetim	Şirketimize Kayyım Görevlendirilmesi ve Genel Müdür Ataması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713583
 2026-12-18	MEKMD	Finansal	Kredi Derecelendirme Notu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1713581
 2026-12-18	EKTVK	Finansman	TRDEVKS32755 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713572
 2026-12-18	LINK	Yönetim	Olağan Genel Kurul Kararlarının Tescili ve İlanı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713558
@@ -15,7 +17,6 @@ date	code	type	summary	source	url
 2026-12-18	BRKT	Finansman	TRDBRKT32724 ISIN Kodlu Yurt İçi Kira Sertifikası Satışının Tamamlanması Hk. (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713524
 2026-12-18	NRBNK	Finansman	XS3249724710 ISIN Kodlu Tahvilin İtfasının Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713495
 2026-12-18	ULUFA	Finansman	Şirketimiz TRSULFK92728 ISIN Kodlu Değişken Faizli Borçlanma Aracımızın Kupon Ödemesine İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1713489
-2026-12-18	AKTVK	Finansman	TRDABVK62715 KİRA SERTİFİKASI İHRACI	KAP	https://www.kap.org.tr/tr/Bildirim/1713482
 2026-12-18	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713468
 2026-12-18	DKVRL	Finansman	TRDDKVR32734 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713455
 2026-12-18	DGRVK	Finansman	TRDDGER52710 Kodlu EBEBEK Mağazacılık Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713454
@@ -155,7 +156,6 @@ date	code	type	summary	source	url
 2026-12-15	HEKTS	Sermaye	Tahsisli Sermaye Artırımı Sonucunda Esas Sözleşme Değişikliğinin Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1712022
 2026-12-15	VESTL	Özel durum	Gruppo Industriale Vesit S.p.A.?nın gönüllü tasfiye sürecinin başlatılması hakkında alınan karar	KAP	https://www.kap.org.tr/tr/Bildirim/1712021
 2026-12-15	IZINV	Yatırım	Şirketimizin Yatırım Holding Faaliyetleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712020
-2026-12-15	BJKAS	Yönetim	Şirketimizin 01.06.2025 - 31.05.2026 Özel Hesap Dönemi Olağan Genel Kurul Bilgilendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1712016
 2026-12-15	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1712009
 2026-12-15	CONSE	Sermaye	Bağlı Ortaklıklar Sermaye Artırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712006
 2026-12-15	HATSN	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1711999
