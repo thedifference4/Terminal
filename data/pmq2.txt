@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ARCC, OBDC, BXSL, FSK, MAIN, HTGC, GBDC, PSEC, BIZD, PSP
-timestamp: 2026-12-18T06:18:27.346049
+timestamp: 2026-12-18T06:34:00.745431
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	market_cap	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume	roe	beta	forward_pe
-ARCC	Ares Capital Corporation	us	USD	17.68	8032301	12768406528	14.49	0.92	10.86	21.14	17.4	4698796	0.0619	0.64	9.09
+ARCC	Ares Capital Corporation	us	USD	17.68	8032301	12768406528	14.73	0.92	10.86	21.14	17.4	4698796	0.0619	0.64	9.1
 OBDC	Blue Owl Capital Corporation	us	USD	10.37	6637920	5081607168	15.25	0.72	12.83	13.03	9.813	4346965	0.0466	0.67	7.61
-BXSL	Blackstone Secured Lending Fund	us	USD	21.91	3522658	5111265280	18.73	0.87	14.06	27.93	21.5	1690093	0.0457	0.45	8.65
+BXSL	Blackstone Secured Lending Fund	us	USD	21.91	3522658	5111265280	18.26	0.87	14.06	27.93	21.5	1690093	0.0457	0.45	8.65
 FSK	FS KKR Capital Corp.	us	USD	10.13	3600367	2770886912		0.55	17.37	15.1	9.72	2238250	-0.0913	0.91	6.84
 MAIN	Main Street Capital Corporation	us	USD	56.8	583862	5330486784	11.71	1.66	7.82	65.23	48.95	472947	0.1448	0.72	14.87
 HTGC	Hercules Capital, Inc.	us	USD	15.23	1180171	2886828032	8.14	1.23	12.34	19.03	13.7	1328047	0.1582	0.75	7.82
-GBDC	Golub Capital BDC, Inc.	us	USD	11.34	2150911	2926994432	30.65	0.81	11.64	13.99	11.19	1409695	0.0251	0.44	8.81
+GBDC	Golub Capital BDC, Inc.	us	USD	11.34	2150911	2926994432	30.65	0.81	11.64	13.99	11.19	1409695	0.0251	0.44	8.93
 PSEC	Prospect Capital Corporation	us	USD	1.2	17039762	682636928		0.22	35	3.13	1.025	7628203	0.012	0.88	3.87
-BIZD	VanEck BDC Income ETF	us	USD	11.75	3144903		12.69		12.65	14.71	11.54	2685314			
+BIZD	VanEck BDC Income ETF	us	USD	11.75	3144903		12.73		12.65	14.71	11.54	2685314			
 PSP	Invesco Global Listed Private E	us	USD	56.82	25562		13.73		5.25	70.49	54.12	38569			
 ```
