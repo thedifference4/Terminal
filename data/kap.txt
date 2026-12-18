@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-18 18:49 Istanbul
+updated: 2026-12-18 19:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-18	DOFER	Geri alım	Payların Geri Alınması İşlemi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713895
+2026-12-18	ADEL	Finansman	Borçlanma Aracına İlişkin SPK onayı ve İhraç Belgesi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713893
+2026-12-18	EGPRO	Geri alım	18.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713892
+2026-12-18	GARAN	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713891
+2026-12-18	ACSEL	Yönetim	Şirketimiz Yönetim Kurulu Üyeleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713889
+2026-12-18	GLYHO	Geri alım	18.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713888
 2026-12-18	KRVGD	Geri alım	18.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713887
 2026-12-18	PCILT	Geri alım	18.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713886
 2026-12-18	TCELL	Finansman	Uzun vadeli kredi sözleşmesinin imzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713885
@@ -26,13 +32,9 @@ date	code	type	summary	source	url
 2026-12-18	TKNSA	Yönetim	Yönetim Kurulu Üyesi Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1713861
 2026-12-18	ZERGY	Geri alım	Pay Geri Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1713860
 2026-12-18	TUKAS	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1713859
-2026-12-18	MAVI	Geri alım	18.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713858
-2026-12-18	ARMGD	Geri alım	18.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713857
-2026-12-18	ALBTN	Geri alım	18.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713856
 2026-12-18	EKGYO	Özel durum	İstanbul Esenler Atışalanı Kuzey 1. Etap 1. Oturum Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1713855
 2026-12-18	BVSAN	Yatırım	Finansal Duran Varlık Edinimi	KAP	https://www.kap.org.tr/tr/Bildirim/1713854
 2026-12-18	SISE	Yatırım	Hindistan Kaplamalı Cam Hattı Yatırımının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713853
-2026-12-18	BAHKM	Geri alım	18 Aralık 2026 Tarihinde Geri Alınan Paylar Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713852
 2026-12-18	BORLS	Özel durum	Bağlı Ortaklığımız Artı Seyahat'in Franchise Sözleşmesinin Sona Ermesi ve Geçici İşletme Sözleşmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713849
 2026-12-18	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ	KAP	https://www.kap.org.tr/tr/Bildirim/1713848
 2026-12-18	KRTEK	Yönetim	Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemlerine İlişkin Yönetim Kurulu Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1713847
@@ -71,7 +73,6 @@ date	code	type	summary	source	url
 2026-12-18	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1713605
 2026-12-18	PASEU	Özel durum	Middle Corridor Multimodal (MCM) ile Uzun Vadeli ve Münhasır Stratejik İş Birliği Anlaşması İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713603
 2026-12-18	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713601
-2026-12-18	DGRVK	Finansman	TRDDGERA2625 ISIN Kodlu Kira Sertifikası İhracının İtfa Ödemesi Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713600
 2026-12-18	ALNUS	Yönetim	Şirketimize Kayyım Görevlendirilmesi ve Genel Müdür Ataması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713583
 2026-12-18	MEKMD	Finansal	Kredi Derecelendirme Notu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1713581
 2026-12-18	LINK	Yönetim	Olağan Genel Kurul Kararlarının Tescili ve İlanı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713558
@@ -157,7 +158,6 @@ date	code	type	summary	source	url
 2026-12-16	GUNDG	Yatırım	Yatırımcı İlişkileri Yöneticisi Görevlendirilmesi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712666
 2026-12-16	GESAN	Özel durum	Sermaye Piyasası Kurulu Tarafından Verilen İdari Para Cezası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712662
 2026-12-16	TGSAS	Ortak işlemi	Yönetim Kurulu Başkanımız Ve Şirket Ortağımız Sayın Serkan LEKE - Pay Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1712658
-2026-12-16	A1CAP	Yönetim	Yönetim Kurulu Bağımsız Üye Adayına İlişkin SPK Başvuru Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1712652
 2026-12-16	YYAPI	Yatırım	Finansal Duran Varlık Edinimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712645
 2026-12-16	TEZOL	Yatırım	Güneş Enerjisi Santrali (GES) Yatırımı	KAP	https://www.kap.org.tr/tr/Bildirim/1712642
 2026-12-16	BJKAS	Temettü	01.06.2025 - 31.05.2026 Dönemi Kar Dağıtımı Yapılmaması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1712602
