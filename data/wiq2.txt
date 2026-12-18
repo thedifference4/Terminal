@@ -1,14 +1,14 @@
 ## metadata
 market: us
 symbols: ^STOXX50E, ^GDAXI, ^FTSE, ^FCHI, ^IBEX, FTSEMIB.MI, ^AEX, ^SSMI
-timestamp: 2026-12-18T10:20:35.445779
+timestamp: 2026-12-18T10:20:35.320005
 source: yfinance
 successful_count: 8
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	week_52_high	week_52_low	avg_volume
-^STOXX50E	EURO STOXX 50                 I	us		6079.32		6577.2	5376.81	21629596
+^STOXX50E	EURO STOXX 50                 I	us	EUR	6080.82		6577.2	5376.81	21629596
 ^GDAXI	DAX                           P	us	EUR	25303.8		27001.67	21863.81	58753406
 ^FTSE	FTSE 100	us	GBP	10636.8		11025.6	9670.5	779202215
 ^FCHI	CAC 40	us	EUR	8109.71		8755.03	7505.27	66601065
