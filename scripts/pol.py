@@ -428,7 +428,7 @@ def polls():
             best = t
             break
     if best is None:
-        log('polls: no table with AKP and CHP columns')
+        log(f'polls: {title}: {len(tabs)} tables, no AKP+CHP columns; first headers: ' + ' || '.join(str([" ".join(map(str, c)) if isinstance(c, tuple) else str(c) for c in t.columns][:12]) for t in tabs[:3]))
         return None
     pc = {}
     for c in best.columns:   # party columns: short header, mostly percentages
