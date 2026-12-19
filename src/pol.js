@@ -58,7 +58,7 @@
       <div class="g2"><div class="bx"><h4>Küresel jeopolitik risk · günlük <span>GPR (Caldara &amp; Iacoviello), 7 günlük ort.</span></h4><div data-c="gprd"></div></div>
       <div class="bx"><h4>Türkiye jeopolitik riski · aylık <span>GPR ülke endeksi</span></h4><div data-c="gprt"></div></div></div>
       <div class="g2"><div class="bx"><h4>Küresel GPR · tehdit ve eylem <span>aylık, 1985–2019 = 100</span></h4><div data-c="gprm"></div></div>
-      <div class="bx"><h4>Ekonomi politikası belirsizliği <span>küresel aylık · ABD günlük (7g ort.)</span></h4><div data-c="epu"></div></div></div>`;
+      <div class="bx"><h4>Ekonomi politikası belirsizliği <span>küresel, aylık (Baker, Bloom &amp; Davis)</span></h4><div data-c="epu"></div></div></div>`;
     const q = (k) => el.querySelector('[data-c="' + k + '"]'), G = P.gpr || {};
     if (G.d) lines(q('gprd'), [{ n: 'GPR', d: G.d.d, v: G.d.ma7 || G.d.v, c: '#ffa028' }], { h: 200 });
     if (G.c && G.c.TUR) lines(q('gprt'), [{ n: 'Türkiye', d: G.c.TUR.d, v: G.c.TUR.v, c: '#e3342f' }], { h: 200 });
