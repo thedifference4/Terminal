@@ -4,21 +4,20 @@ jobs:
   p:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: pip install --quiet requests pandas lxml
       - run: |
-          echo "== wb1"; curl -s -m 60 "https://api.worldbank.org/v2/country/TUR;GRC/indicator/MS.MIL.XPND.GD.ZS?format=json&date=2018:2026&per_page=200" | head -c 300; echo
-          echo "== wb2"; curl -s -m 60 "https://api.worldbank.org/v2/country/TUR/indicator/PV.EST?format=json&date=2018:2026" | head -c 300; echo
-          echo "== wb3"; curl -s -m 60 "https://api.worldbank.org/v2/country/TUR/indicator/GOV_WGI_PV.EST?format=json&date=2018:2026&source=3" | head -c 300; echo
-          echo "== wb4"; curl -s -m 60 -A "Mozilla/5.0" "https://api.worldbank.org/v2/country/TUR;GRC;CYP;BGR;GEO;ARM;AZE;IRN;IRQ;SYR;ISR;EGY;SAU;ARE;QAT;RUS;UKR;POL;HUN;ROU;DEU;FRA;GBR;ITA;ESP;USA;CHN;IND;BRA;MEX;ZAF;IDN;PAK;KAZ;JPN;KOR/indicator/MS.MIL.XPND.GD.ZS?format=json&per_page=20000&date=2000:2026" | head -c 300; echo
+          for s in military-expenditure-share-gdp military-spending-sipri military-expenditure-total arms-exports arms-imports armed-forces-personnel rule-of-law-index electoral-democracy-index political-corruption-index freedom-of-expression-index civil-liberties-score-fh political-stability-and-absence-of-violence-index ti-corruption-perception-index government-effectiveness-index; do
+            echo "== $s $(curl -s -m 60 -A 'Mozilla/5.0 AgababaTerminal' -o /tmp/x.csv -w '%{http_code}' "https://ourworldindata.org/grapher/$s.csv?v=1&csvType=full&useColumnShortNames=true") $(head -1 /tmp/x.csv | cut -c1-200) | rows $(wc -l < /tmp/x.csv) | TUR $(grep -m1 -c ',TUR,' /tmp/x.csv) last $(grep ',TUR,' /tmp/x.csv | tail -1 | cut -c1-80)"
+          done
           python3 - <<'PY'
-          import requests, re, io, pandas as pd
-          r = requests.get('https://en.wikipedia.org/w/api.php', params={'action':'parse','page':'Opinion polling for the next Turkish general election','prop':'text','format':'json','formatversion':2}, headers={'User-Agent':'AgababaTerminal/1.0 (github.com/thedifference4/Terminal)'}, timeout=40)
-          print('== wiki', r.status_code, r.text[:200])
-          if r.ok:
-              h = r.json().get('parse',{}).get('text','')
-              ts = pd.read_html(io.StringIO(h))
-              for i,t in enumerate(ts[:6]):
-                  print('TABLE', i, t.shape, [' | '.join(map(str,c)) if isinstance(c,tuple) else str(c) for c in t.columns][:14])
-                  print(t.head(3).to_string()[:600])
+          import requests, io, pandas as pd
+          r = requests.get('https://en.wikipedia.org/w/api.php', params={'action':'parse','page':'Opinion polling for the next Turkish general election','prop':'text','format':'json','formatversion':2,'redirects':1}, headers={'User-Agent':'AgababaTerminal/1.0'}, timeout=40)
+          j = r.json(); print('== wiki title', j.get('parse',{}).get('title'))
+          ts = pd.read_html(io.StringIO(j['parse']['text']))
+          for i,t in enumerate(ts[:5]):
+              print('TABLE', i, t.shape, [' | '.join(map(str,c)) if isinstance(c,tuple) else str(c) for c in t.columns][:16])
+              print(t.head(4).to_string()[:900])
           PY
