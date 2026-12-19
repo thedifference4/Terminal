@@ -12,9 +12,9 @@ Every source is free and keyless; each block is fetched on its own and a failing
   trnews   Turkish-language headlines on foreign policy, defence and security: Google News RSS (tr) and GDELT (Turkish sources).
   tanks    Analysis: latest pieces from think tanks and policy outlets (RSS): Crisis Group, Carnegie, CFR, Atlantic Council,
            ECFR, War on the Rocks, Foreign Policy, SETA, EDAM, Al-Monitor and others that answer.
-  wgi      World Bank Worldwide Governance Indicators (political stability, rule of law, control of corruption, government
-           effectiveness, regulatory quality, voice & accountability) for Türkiye, neighbours and peers.  api.worldbank.org
-  mil      Military expenditure (% of GDP and USD, SIPRI via World Bank), arms exports and imports (SIPRI TIV).
+  wgi      Governance: V-Dem rule of law, electoral democracy, freedom of expression, political corruption; Freedom House
+           civil liberties, for Türkiye, neighbours and peers (Our World in Data grapher CSVs).
+  mil      Military expenditure (% of GDP, constant USD; SIPRI), armed forces personnel, arms trade when available (OWID).
   polls    Türkiye general-election opinion polls (Wikipedia table "Opinion polling for the next Turkish general election").
   mkt      Market gauges of geopolitical stress: defence stocks (BIST, US, Europe), defence ETFs, oil, gas, gold, VIX,
            USD/TRY: 1D/1W/1M/YTD/1Y and a 1-year weekly line (Yahoo Finance).
@@ -346,52 +346,66 @@ PEERS = {'TUR': 'Türkiye', 'GRC': 'Yunanistan', 'CYP': 'Kıbrıs', 'BGR': 'Bulg
          'IDN': 'Endonezya', 'PAK': 'Pakistan', 'KAZ': 'Kazakistan', 'JPN': 'Japonya', 'KOR': 'Güney Kore'}
 NATO = ['USA', 'GBR', 'FRA', 'DEU', 'ITA', 'ESP', 'TUR', 'GRC', 'POL', 'HUN', 'ROU', 'BGR', 'NLD', 'BEL', 'NOR', 'DNK', 'PRT', 'CAN', 'CZE', 'SVK',
         'EST', 'LVA', 'LTU', 'FIN', 'SWE', 'HRV', 'SVN', 'ALB', 'MNE', 'MKD', 'LUX', 'ISL']
-WGI = {'PV.EST': 'Siyasi istikrar ve şiddet yokluğu', 'RL.EST': 'Hukukun üstünlüğü', 'CC.EST': 'Yolsuzluğun kontrolü', 'GE.EST': 'Hükümet etkinliği',
-       'RQ.EST': 'Düzenleyici kalite', 'VA.EST': 'İfade özgürlüğü ve hesap verebilirlik'}
-MIL = {'MS.MIL.XPND.GD.ZS': 'Askeri harcama (% GSYH)', 'MS.MIL.XPND.CD': 'Askeri harcama (USD)', 'MS.MIL.XPRT.KD': 'Silah ihracatı (SIPRI TIV)',
-       'MS.MIL.MPRT.KD': 'Silah ithalatı (SIPRI TIV)', 'MS.MIL.TOTL.P1': 'Silahlı kuvvetler personeli'}
+# The World Bank API answers GitHub's runners with an HTML page, so governance and military series come from Our World
+# in Data's grapher CSVs (V-Dem, Freedom House, SIPRI, World Bank), same codes kept for the page.
+GOV = {'rule-of-law-index': 'Hukukun üstünlüğü (V-Dem, 0-1)', 'electoral-democracy-index': 'Seçimsel demokrasi (V-Dem, 0-1)',
+       'freedom-of-expression-index': 'İfade özgürlüğü (V-Dem, 0-1)', 'political-corruption-index': 'Siyasi yolsuzluk (V-Dem, 0-1; yüksek = kötü)',
+       'civil-liberties-score-fh': 'Sivil özgürlükler (Freedom House, 0-60)'}
+MILS = {'MS.MIL.XPND.GD.ZS': ('Askeri harcama (% GSYH)', ['military-expenditure-share-gdp', 'military-spending-as-a-share-of-gdp-sipri']),
+        'MS.MIL.XPND.CD': ('Askeri harcama (sabit USD)', ['military-spending-sipri']),
+        'MS.MIL.TOTL.P1': ('Silahlı kuvvetler personeli', ['armed-forces-personnel']),
+        'MS.MIL.XPRT.KD': ('Silah ihracatı (SIPRI TIV)', ['arms-exports-sipri', 'arms-exports-tiv', 'arms-exports']),
+        'MS.MIL.MPRT.KD': ('Silah ithalatı (SIPRI TIV)', ['arms-imports-sipri', 'arms-imports-tiv', 'arms-imports'])}
 
 
-def wb(ind, isos, since=2000):
-    r = get(f'https://api.worldbank.org/v2/country/{";".join(isos)}/indicator/{ind}', params={'format': 'json', 'per_page': 20000, 'date': f'{since}:{NOW.year}'}, timeout=60)
-    if not r:
+def owid(slug, isos, since=1990):
+    import pandas as pd
+    r = get(f'https://ourworldindata.org/grapher/{slug}.csv', params={'v': 1, 'csvType': 'full', 'useColumnShortNames': 'true'}, timeout=60)
+    if not r or not r.text.startswith('entity'):
         return {}
-    try:
-        rows = r.json()[1] or []
-    except Exception:  # noqa: BLE001
-        return {}
+    df = pd.read_csv(io.StringIO(r.text))
+    val = [c for c in df.columns if c not in ('entity', 'code', 'year', 'owid_region')][0]
+    df = df[df['code'].isin(isos) & (df['year'] >= since)]
     out = {}
-    for x in rows:
-        if x.get('value') is None:
-            continue
-        out.setdefault(x['countryiso3code'], {})[x['date']] = rnd(x['value'], 3)
-    return {k: dict(sorted(v.items())) for k, v in out.items()}
+    for _, x in df.iterrows():
+        if pd.notna(x[val]):
+            out.setdefault(x['code'], {})[str(int(x['year']))] = rnd(x[val], 4)
+    return out
 
 
 def worldbank():
     w = {}
-    for ind, nm in WGI.items():
-        d = wb(ind, list(PEERS), 2000)
+    for slug, nm in GOV.items():
+        d = owid(slug, set(PEERS), 2000)
         if d:
-            w[ind] = {'n': nm, 'v': d}
-        time.sleep(0.5)
+            w[slug] = {'n': nm, 'v': d}
     m = {}
-    for ind, nm in MIL.items():
-        d = wb(ind, sorted(set(list(PEERS) + NATO)), 1990)
-        if d:
-            m[ind] = {'n': nm, 'v': d}
-        time.sleep(0.5)
-    log(f'worldbank: governance {len(w)}/6 indicators, military {len(m)}/5')
-    return ({'names': PEERS, 'ind': w} if w else None), ({'names': PEERS, 'nato': NATO, 'ind': m} if m else None)
+    for code, (nm, slugs) in MILS.items():
+        for sl in slugs:
+            d = owid(sl, set(PEERS) | set(NATO), 1990)
+            if d:
+                m[code] = {'n': nm, 'v': d, 'slug': sl}
+                break
+    log(f'governance & military (OWID): governance {len(w)}/{len(GOV)}, military {list(m)}')
+    return ({'names': PEERS, 'ind': w, 'src': 'V-Dem ve Freedom House, Our World in Data üzerinden'} if w else None), ({'names': PEERS, 'nato': NATO, 'ind': m} if m else None)
 
 
 # ------------------------------------------------------------------ Türkiye polls (Wikipedia)
 def polls():
     import pandas as pd
-    r = get('https://en.wikipedia.org/w/api.php', params={'action': 'parse', 'page': 'Opinion polling for the next Turkish general election', 'prop': 'text', 'format': 'json', 'formatversion': 2})
-    if not r:
+    html, title = '', ''
+    for pg in ('Opinion polling for the 2028 Turkish general election', 'Opinion polling for the next Turkish general election', 'Opinion polling for the 2027 Turkish general election'):
+        r = get('https://en.wikipedia.org/w/api.php', params={'action': 'parse', 'page': pg, 'prop': 'text', 'format': 'json', 'formatversion': 2, 'redirects': 1},
+                headers={'User-Agent': 'AgababaTerminal/1.0 (github.com/thedifference4/Terminal)'})
+        if not r:
+            continue
+        j = r.json().get('parse') or {}
+        if j.get('text') and '2023' not in (j.get('title') or ''):
+            html, title = j['text'], j['title']
+            break
+    if not html:
+        log('polls: no page for the next election')
         return None
-    html = r.json().get('parse', {}).get('text', '')
     tabs = pd.read_html(io.StringIO(html))
     best = None
     for t in tabs:
@@ -440,7 +454,7 @@ def polls():
             rows.append(o)
     rows.sort(key=lambda o: o['d'])
     log(f'polls: {len(rows)} polls, parties {list(pc)}; last {rows[-1]["d"] if rows else "-"}')
-    return {'parties': list(pc), 'rows': rows[-400:], 'src': 'Wikipedia · Opinion polling for the next Turkish general election'} if rows else None
+    return {'parties': list(pc), 'rows': rows[-400:], 'src': 'Wikipedia · ' + title} if rows else None
 
 
 # ------------------------------------------------------------------ market gauges

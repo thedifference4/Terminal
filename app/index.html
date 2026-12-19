@@ -21,8 +21,8 @@ header h1{margin:0;font-size:17px;color:var(--am);letter-spacing:.02em;flex:1}
 header .st{font-size:11px;color:var(--mu);text-align:right}
 header button{background:none;border:1px solid #333;color:var(--am);border-radius:8px;padding:5px 9px;font-size:13px}
 main{padding:8px 10px calc(76px + env(safe-area-inset-bottom))}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(10,10,10,.97);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
-nav button{background:none;border:0;color:var(--mu);font-size:10.5px;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(10,10,10,.97);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;border:0;color:var(--mu);font-size:10px;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
 nav button.on{color:var(--am)}
 h2{font-size:12px;color:var(--am);text-transform:uppercase;letter-spacing:.07em;margin:14px 4px 6px}
@@ -71,6 +71,7 @@ a.ext{color:var(--cy);text-decoration:none}
   <button data-t="stk"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="4" height="9"/><rect x="10" y="6" width="4" height="14"/><rect x="17" y="3" width="4" height="17"/></svg>Hisseler</button>
   <button data-t="fnd"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l6 4"/></svg>Fonlar</button>
   <button data-t="eco"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Ekonomi</button>
+  <button data-t="pol"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Politika</button>
   <button data-t="nws"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>Haberler</button>
 </nav>
 <div class="sheet" id="sheet"></div>
@@ -279,6 +280,59 @@ async function vEco(M) {
   if (C2.length) h += '<h2>Ülke CDS (5 yıl)</h2><div class="card"><table>' + C2.map((r) => `<tr${r.country === 'Turkey' ? ' style="color:var(--am)"' : ''}><td>${esc(r.country)}</td><td class="mu">${esc(r.sp || '')}</td><td class="r">${nf(r.cds5y, 0)} bp</td><td class="r mu">${esc(r.date || '')}</td></tr>`).join('') + '</table></div>';
   M.innerHTML = h;
 }
+
+// ------------------------------------------------------------------ geopolitics & policy (data/pol.json)
+const PS = { sec: 'ozet', tag: '' };
+const mean = (a) => { const v = (a || []).filter(isN); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
+const chg7 = (v) => { const a = (v || []).filter(isN); if (a.length < 14) return null; const x = mean(a.slice(-7)), y = mean(a.slice(-14, -7)); return y ? (x / y - 1) * 100 : null; };
+async function vPol(M) {
+  M.innerHTML = '<p class="empty">Yükleniyor…</p>';
+  const P = await get('pol.json', 'json');
+  const secs = [['ozet', 'Özet'], ['gnd', 'Gündem'], ['tr', 'Türkiye'], ['sav', 'Savunma & enerji'], ['hbr', 'Haberler'], ['anl', 'Analizler']];
+  let h = `<div class="seg">${secs.map(([k, l]) => `<button data-p="${k}" class="${PS.sec === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const news = (A, tg) => '<div class="card news">' + (A || []).map((a) => `<a href="${esc(a.u)}" target="_blank" rel="noopener">${esc(a.t)}<span>${esc(a.s || '')} · ${esc(a.d || '')}${tg && a[tg] ? ' · ' + esc([].concat(a[tg]).join(', ')) : ''}</span></a>`).join('') + '</div>';
+  if (PS.sec === 'ozet') {
+    const R = P.risk || {}, g = R.gauge;
+    h += `<div class="card"><div style="display:flex;align-items:center;gap:14px"><div class="big" style="color:${!isN(g) ? '#888' : g >= 70 ? 'var(--dn)' : g >= 45 ? 'var(--am)' : 'var(--up)'}">${isN(g) ? nf(g, 0) : '—'}</div><div><b>Türkiye jeopolitik risk göstergesi</b><div class="mu" style="font-size:12px">0 sakin · 100 gergin · ${esc(P.asof)}</div></div></div>
+      <table style="margin-top:6px">${(R.comp || []).map((c) => `<tr><td>${esc(c.n)}</td><td class="r">${nf(c.v, c.u === 'bp' ? 0 : 2)}${c.u === 'bp' ? ' bp' : c.u || ''}</td><td class="r mu">${nf(c.p, 0)}/100</td></tr>`).join('')}</table></div>
+      <h2>Günün özeti</h2><div class="card">${(P.brief || []).map((b) => `<p style="margin:6px 0">${esc(b)}</p>`).join('')}</div>`;
+    const G = P.gpr || {};
+    if (G.c && G.c.TUR) h += `<h2>Türkiye jeopolitik riski (GPR, aylık)</h2><div class="card chart">${lineChart(G.c.TUR.d.slice(-60).map((d, i) => [d, G.c.TUR.v.slice(-60)[i]]).filter((p) => isN(p[1])), { col: '#ffa028', h: 150 })}</div>`;
+    if (G.d) { const v = G.d.ma7 || G.d.v; h += `<h2>Küresel jeopolitik risk (günlük, 7g ort.)</h2><div class="card chart">${lineChart(G.d.d.slice(-365).map((d, i) => [d, v.slice(-365)[i]]).filter((p) => isN(p[1])), { col: '#3cc8f0', h: 150 })}</div>`; }
+  } else if (PS.sec === 'gnd') {
+    const T = P.themes || {};
+    h += '<p class="note">GDELT olay verisi: ülke çiftleri arasındaki olayların haber payı (son 7 gün, önceki 7 güne göre) ve Goldstein ölçeği (−10 çatışma … +10 işbirliği).</p><div class="card">' + Object.entries(T).map(([k, e]) => { const c = chg7(e.v), g7 = mean((e.gs || []).slice(-7));
+      return `<div class="row" data-th="${k}"><div class="nm"><b>${e.g === 'tr' ? '🇹🇷 ' : ''}${esc(e.n)}</b><span>Goldstein ${nf(g7, 1)} · ton ${nf(mean((e.t || []).slice(-7)), 1)} · çatışma %${nf(mean((e.cf || []).slice(-7)), 0)}</span></div><div class="px">${spark((e.v || []).slice(-60), '#ffa028').replace('width="90"', 'width="70"')}</div><div class="chg ${cls(c)}">${pc(c, 0)}</div></div>`; }).join('') + '</div>';
+  } else if (PS.sec === 'tr') {
+    const pl = P.polls;
+    if (pl && pl.rows.length) { const last = pl.rows.slice(-10), ps = pl.parties.slice(0, 7);
+      h += `<h2>Seçim anketleri · son 10 anket ortalaması</h2><div class="card"><table>${ps.map((p) => ({ p, v: mean(last.map((r) => r[p])) })).filter((x) => isN(x.v)).sort((a, b) => b.v - a.v).map((x) => `<tr><td><b>${esc(x.p)}</b></td><td style="width:55%"><div class="bar"><i style="width:${x.v * 2}%"></i></div></td><td class="r">%${nf(x.v, 1)}</td></tr>`).join('')}</table>
+        <p class="note">${esc(pl.src)} · son anket ${esc(last[last.length - 1].d)} (${esc(last[last.length - 1].f)})</p></div>
+        <h2>Son anketler</h2><div class="card"><table>${pl.rows.slice(-15).reverse().map((r) => `<tr><td class="mu" style="white-space:nowrap">${esc(r.d.slice(5))}</td><td>${esc(r.f)}</td><td class="r">${ps.slice(0, 3).map((p) => p + ' ' + nf(r[p], 1)).join(' · ')}</td></tr>`).join('')}</table></div>`; }
+    const W = P.wgi; if (W && W.ind) { h += '<h2>Yönetişim ve demokrasi (Türkiye)</h2><div class="card"><table>' + Object.values(W.ind).map((o) => { const s = o.v.TUR || {}, ys = Object.keys(s).sort(), v = s[ys[ys.length - 1]], v0 = s[ys[ys.length - 11]]; return `<tr><td>${esc(o.n)}</td><td class="r ${cls(v)}">${nf(v, 2)}</td><td class="r mu">${isN(v0) ? '10 yıl önce ' + nf(v0, 2) : ''}</td></tr>`; }).join('') + '</table><p class="note">V-Dem (0–1) ve Freedom House (0–60) · Our World in Data</p></div>'; }
+    const C = (P.gpr || {}).c || {}; const rows = Object.values(C).map((c) => ({ n: c.n, v: c.v[c.v.length - 1] })).filter((x) => isN(x.v)).sort((a, b) => b.v - a.v).slice(0, 15);
+    if (rows.length) h += '<h2>Ülke jeopolitik riskleri (GPR, son ay)</h2><div class="card"><table>' + rows.map((x) => `<tr${x.n === 'Türkiye' ? ' style="color:var(--am)"' : ''}><td>${esc(x.n)}</td><td class="r">${nf(x.v, 2)}</td></tr>`).join('') + '</table></div>';
+  } else if (PS.sec === 'sav') {
+    const G = [['bist', 'BIST savunma'], ['us', 'ABD savunma'], ['eu', 'Avrupa savunma'], ['etf', 'Savunma ETF’leri'], ['hedge', 'Enerji, altın, oynaklık, kur']];
+    G.forEach(([g, n]) => { const R = (P.mkt || []).filter((m) => m.g === g); if (!R.length) return;
+      h += `<h2>${n}</h2><div class="card">` + R.map((m) => `<div class="row"><div class="nm"><b>${esc(m.n)}</b><span>${esc(m.s)} · 1A ${pc(m.m1, 1)} · YB ${pc(m.ytd, 1)}</span></div><div class="px">${nf(m.px, m.px > 100 ? 1 : 2)}<small>1Y ${pc(m.y1, 0)}</small></div><div class="chg ${cls(m.d1)}">${pc(m.d1)}</div></div>`).join('') + '</div>'; });
+    const gdp = ((P.mil || {}).ind || {})['MS.MIL.XPND.GD.ZS']; if (gdp && gdp.v.TUR) { const s = gdp.v.TUR; h += `<h2>Türkiye askeri harcama (% GSYH)</h2><div class="card chart">${lineChart(Object.entries(s).map(([y, v]) => [y, v]), { col: '#ffa028', h: 140 })}</div>`; }
+  } else if (PS.sec === 'hbr') {
+    const A = P.trnews || [], tags = Array.from(new Set(A.map((a) => a.g))).filter(Boolean);
+    h += `<div class="seg"><button data-tg="" class="${!PS.tag ? 'on' : ''}">Hepsi</button>${tags.map((t) => `<button data-tg="${esc(t)}" class="${PS.tag === t ? 'on' : ''}">${esc(t)}</button>`).join('')}</div>` + news(A.filter((a) => !PS.tag || a.g === PS.tag).slice(0, 120), 'g');
+  } else {
+    h += '<p class="note">Düşünce kuruluşları ve politika yayınları</p>' + news((P.tanks || []).slice(0, 120), 'g');
+  }
+  h += '<p class="note">GPR (Caldara &amp; Iacoviello) · GDELT · Dünya Bankası/SIPRI · Wikipedia anketleri · Google News · Yahoo Finance · günde 3 kez güncellenir</p>';
+  M.innerHTML = h;
+  M.querySelectorAll('[data-p]').forEach((b) => { b.onclick = () => { PS.sec = b.dataset.p; render(); }; });
+  M.querySelectorAll('[data-tg]').forEach((b) => { b.onclick = () => { PS.tag = b.dataset.tg; render(); }; });
+  M.querySelectorAll('[data-th]').forEach((r) => { r.onclick = () => { const e = P.themes[r.dataset.th]; const ma = (a) => (a || []).map((_, i) => mean(a.slice(Math.max(0, i - 6), i + 1)));
+    const sh = $('#sheet'); sh.innerHTML = `<div class="sh-hd"><button id="bk">‹</button><div class="t"><b style="font-size:16px">${esc(e.n)}</b><span>GDELT · 7 günlük ortalamalar</span></div></div>
+      <h2>Haber payı (‰)</h2><div class="card chart">${lineChart(e.d.map((d, i) => [d, ma(e.v)[i]]).filter((p) => isN(p[1])), { col: '#ffa028', h: 130 })}</div>
+      <h2>Goldstein (çatışma ↔ işbirliği)</h2><div class="card chart">${lineChart(e.d.map((d, i) => [d, ma(e.gs)[i]]).filter((p) => isN(p[1])), { col: '#3cc8f0', h: 130 })}</div>
+      <h2>Son haberler</h2>${news(e.a)}`; sh.scrollTop = 0; sh.classList.add('open'); history.pushState({ sheet: 1 }, ''); $('#bk').onclick = () => history.back(); }; });
+}
 // ------------------------------------------------------------------ news
 async function vNws(M) {
   const N = tsv(await get('news.txt')).slice(0, 120);
@@ -286,7 +340,7 @@ async function vNws(M) {
 }
 
 // ------------------------------------------------------------------ shell
-const VIEWS = { mkt: vMkt, stk: vStk, fnd: vFnd, eco: vEco, nws: vNws };
+const VIEWS = { mkt: vMkt, stk: vStk, fnd: vFnd, eco: vEco, pol: vPol, nws: vNws };
 let busy = 0;
 async function render() {
   const M = $('#main'), my = ++busy; $('#nav').querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.t === S.tab));

@@ -1101,7 +1101,7 @@ window.TT_RAW = {"rates": "Bugünün tarihi: 18-12-2026\n\n| Tarih | TP_BISTTLRE
 <div class="fsub" data-fn="VCR" hidden><div data-draw="vc-root"></div></div>
   </section>
   <section class="page" id="pol" hidden>
-<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="OZET" aria-selected="true"><b>OZET</b>Özet · Türkiye risk göstergesi · GPR · EPU</button><button data-fn="GND"><b>GND</b>Gündem temaları · haber hacmi &amp; ton</button><button data-fn="TRP"><b>TRP</b>Türkiye politika · anketler · yönetişim</button><button data-fn="GPRC"><b>GPRC</b>Ülke jeopolitik riskleri</button><button data-fn="SAV"><b>SAV</b>Savunma · enerji · korunma · askeri harcama</button><button data-fn="HBR"><b>HBR</b>Haber &amp; analiz</button></div>
+<div class="fnbar" role="tablist" style="margin-top:4px"><button data-fn="OZET" aria-selected="true"><b>OZET</b>Özet · Türkiye risk göstergesi · GPR · EPU</button><button data-fn="GND"><b>GND</b>Gündem · ülke ilişkileri, ton, çatışma–işbirliği</button><button data-fn="TRP"><b>TRP</b>Türkiye politika · anketler · yönetişim</button><button data-fn="GPRC"><b>GPRC</b>Ülke jeopolitik riskleri</button><button data-fn="SAV"><b>SAV</b>Savunma · enerji · korunma · askeri harcama</button><button data-fn="HBR"><b>HBR</b>Haber &amp; analiz</button></div>
 <div class="fsub" data-fn="OZET"><div data-pol="OZET"></div></div>
 <div class="fsub" data-fn="GND" hidden><div data-pol="GND"></div></div>
 <div class="fsub" data-fn="TRP" hidden><div data-pol="TRP"></div></div>
@@ -8543,23 +8543,27 @@ window.FI = (function () {
   };
   const TS = { k: 'trgr' };
   V.GND = (el) => {
-    const T = P.themes || {}, rows = Object.entries(T).map(([k, e]) => ({ k, e, c7: chg(e.v, 7), c30: chg(e.v, 30), t7: mean((e.t || []).slice(-7)), t30: mean((e.t || []).slice(-30)) }));
+    const T = P.themes || {}, rows = Object.entries(T).map(([k, e]) => ({ k, e, c7: chg(e.v, 7), c30: chg(e.v, 30), t7: mean((e.t || []).slice(-7)), g7: mean((e.gs || []).slice(-7)), g90: mean((e.gs || []).slice(-90)), f7: mean((e.cf || []).slice(-7)) }));
     if (!T[TS.k] && rows[0]) TS.k = rows[0].k;
-    const e = T[TS.k] || {};
-    el.innerHTML = `<div class="g2"><div class="bx"><h4>Gündem temaları <span>GDELT: dünya basınında haber payı ve ton · 3 ay · satıra tıklayın</span></h4><div class="tw"><table class="tb"><thead><tr><th>Tema</th><th class="r">Hacim 7g</th><th class="r">Hacim 30g</th><th>Hacim (3 ay)</th><th class="r">Ton 7g</th><th>Ton (3 ay)</th></tr></thead><tbody>
-      ${rows.map((r) => `<tr data-k="${r.k}" class="${r.k === TS.k ? 'on' : ''}"><td>${r.e.g === 'tr' ? '<b class="tag" style="color:var(--am);border-color:var(--am);margin:0 4px 0 0">TR</b>' : ''}${esc(r.e.n)}</td><td class="r ${cl(r.c7)}">${pc(r.c7, 0)}</td><td class="r ${cl(r.c30)}">${pc(r.c30, 0)}</td><td>${spark(r.e.v, '#ffa028')}</td><td class="r ${cl(r.t7)}">${nf(r.t7, 2)}</td><td>${spark(r.e.t, '#3cc8f0')}</td></tr>`).join('')}</tbody></table></div>
-      <p class="note">Hacim: GDELT’in izlediği tüm haberler içinde temaya ait payın son 7 (30) günü, önceki 7 (30) güne göre. Ton: −10 çok olumsuz … +10 çok olumlu; çatışma haberleri doğal olarak negatiftir, değişim önemlidir.</p></div>
-      <div class="bx"><h4>${esc(e.n || '')} <span>${esc(e.q || '')}</span></h4><div data-c="v"></div><div data-c="t"></div><h4 style="margin-top:6px">Son haberler <span>İngilizce, son 3 gün</span></h4><div class="nl">${news(e.a)}</div></div></div>`;
-    lines(el.querySelector('[data-c=v]'), [{ n: 'Haber payı %', d: e.d || [], v: e.v || [], c: '#ffa028' }], { h: 150 });
-    lines(el.querySelector('[data-c=t]'), [{ n: 'Ton', d: e.td || [], v: e.t || [], c: '#3cc8f0' }], { h: 130, ref: 0 });
+    const e = T[TS.k] || {}, ld = (e.d || [])[(e.d || []).length - 1];
+    el.innerHTML = `<div class="g2"><div class="bx"><h4>Gündem temaları <span>GDELT olay verisi: dünya basınında ülke çiftleri arasındaki olaylar · günlük · satıra tıklayın · son gün ${esc(ld || '—')}</span></h4><div class="tw"><table class="tb"><thead><tr><th>Tema</th><th class="r">Haber payı 7g</th><th class="r">30g</th><th>Pay (son 90 gün)</th><th class="r">Ton 7g</th><th class="r">Goldstein 7g</th><th class="r">90g</th><th class="r">Çatışma payı 7g</th><th>Goldstein</th></tr></thead><tbody>
+      ${rows.map((r) => `<tr data-k="${r.k}" class="${r.k === TS.k ? 'on' : ''}"><td>${r.e.g === 'tr' ? '<b class="tag" style="color:var(--am);border-color:var(--am);margin:0 4px 0 0">TR</b>' : ''}${esc(r.e.n)}</td><td class="r ${cl(r.c7)}">${pc(r.c7, 0)}</td><td class="r ${cl(r.c30)}">${pc(r.c30, 0)}</td><td>${spark((r.e.v || []).slice(-90), '#ffa028')}</td><td class="r ${cl(r.t7)}">${nf(r.t7, 2)}</td><td class="r ${cl(r.g7)}">${nf(r.g7, 2)}</td><td class="r mu">${nf(r.g90, 2)}</td><td class="r">${isN(r.f7) ? nf(r.f7, 0) + '%' : '—'}</td><td>${spark((r.e.gs || []).slice(-90), '#3cc8f0')}</td></tr>`).join('')}</tbody></table></div>
+      <p class="note">Haber payı: temanın olaylarını aktaran haberlerin, o gün kodlanan tüm olay haberleri içindeki payı (binde); sütunlar son 7 (30) günün önceki 7 (30) güne göre değişimi. Ton: −10 çok olumsuz … +10 çok olumlu. Goldstein: olayların çatışma–işbirliği ölçeği (−10 savaş … +10 ittifak). Çatışma payı: sözlü ve fiili çatışma olaylarının (CAMEO dörtlü sınıf 3–4) payı. Kaynak: GDELT Project günlük olay dosyaları.</p></div>
+      <div class="bx"><h4>${esc(e.n || '')}</h4><div class="g2"><div><h4>Haber payı (‰) · 7g ort.</h4><div data-c="v"></div></div><div><h4>Goldstein · 7g ort.</h4><div data-c="g"></div></div><div><h4>Ton · 7g ort.</h4><div data-c="t"></div></div><div><h4>Çatışma payı (%) · 7g ort.</h4><div data-c="f"></div></div></div>
+      <h4 style="margin-top:6px">Son haberler <span>Google News, son 3 gün</span></h4><div class="nl">${news(e.a)}</div></div></div>`;
+    const ma = (a) => (a || []).map((_, i) => mean(a.slice(Math.max(0, i - 6), i + 1)));
+    lines(el.querySelector('[data-c=v]'), [{ d: e.d || [], v: ma(e.v), c: '#ffa028' }], { h: 140 });
+    lines(el.querySelector('[data-c=g]'), [{ d: e.d || [], v: ma(e.gs), c: '#3cc8f0' }], { h: 140, ref: 0 });
+    lines(el.querySelector('[data-c=t]'), [{ d: e.d || [], v: ma(e.t), c: '#c77dff' }], { h: 140, ref: 0 });
+    lines(el.querySelector('[data-c=f]'), [{ d: e.d || [], v: ma(e.cf), c: '#ff4d4d' }], { h: 140 });
     el.querySelectorAll('tr[data-k]').forEach((r) => { r.onclick = () => { TS.k = r.dataset.k; V.GND(el); }; });
   };
-  const TP = { ind: 'PV.EST' };
+  const TP = { ind: 'rule-of-law-index' };
   V.TRP = (el) => {
     const pl = P.polls, W = P.wgi;
     el.innerHTML = `<div class="bx"><h4>Seçim anketleri <span>${pl ? esc(pl.src) + ' · son ' + pl.rows.length + ' anket · 10 anketlik hareketli ortalama' : 'veri yok'}</span></h4><div data-c="pl"></div></div>
       <div class="g2"><div class="bx"><h4>Son anketler</h4><div class="tw" style="max-height:340px;overflow:auto"><table class="tb"><thead><tr><th>Tarih</th><th>Firma</th>${pl ? pl.parties.slice(0, 7).map((p) => `<th class="r">${esc(p)}</th>`).join('') : ''}</tr></thead><tbody>${pl ? pl.rows.slice(-40).reverse().map((r) => `<tr><td class="mu">${esc(r.d)}</td><td>${esc(r.f)}</td>${pl.parties.slice(0, 7).map((p) => `<td class="r">${nf(r[p], 1)}</td>`).join('')}</tr>`).join('') : ''}</tbody></table></div></div>
-      <div class="bx"><h4>Yönetişim göstergeleri <span>Dünya Bankası WGI · −2,5 zayıf … +2,5 güçlü</span></h4><div class="seg" data-c="ind"></div><div data-c="wr"></div><div data-c="wt"></div></div></div>`;
+      <div class="bx"><h4>Yönetişim ve demokrasi göstergeleri <span>${W ? esc(W.src || '') : ''} · son yıl</span></h4><div class="seg" data-c="ind"></div><div data-c="wr"></div><div data-c="wt"></div></div></div>`;
     if (pl && pl.rows.length) {
       const ps = pl.parties.slice(0, 6), roll = (p) => { const r = pl.rows.filter((x) => isN(x[p])); return { d: r.map((x) => x.d), v: r.map((x, i) => mean(r.slice(Math.max(0, i - 9), i + 1).map((z) => z[p]))) }; };
       lines(el.querySelector('[data-c=pl]'), ps.map((p, i) => Object.assign({ n: p, c: PCOL[p] || COL[i] }, roll(p))), { h: 260 });
@@ -8568,9 +8572,10 @@ window.FI = (function () {
       const seg = el.querySelector('[data-c=ind]'); seg.innerHTML = Object.entries(W.ind).map(([k, o]) => `<button data-i="${k}" aria-pressed="${k === TP.ind}">${esc(o.n)}</button>`).join('');
       seg.onclick = (e) => { const b = e.target.closest('button'); if (b) { TP.ind = b.dataset.i; V.TRP(el); } };
       const I = W.ind[TP.ind] || Object.values(W.ind)[0], last = Object.entries(I.v).map(([c, s]) => { const ys = Object.keys(s).sort(); return { c, n: W.names[c] || c, y: ys[ys.length - 1], v: s[ys[ys.length - 1]] }; }).filter((x) => isN(x.v)).sort((a, b) => b.v - a.v);
-      const wr = el.querySelector('[data-c=wr]'); wr.innerHTML = '<table class="tb">' + last.map((x) => `<tr${x.c === 'TUR' ? ' style="color:var(--am)"' : ''}><td>${esc(x.n)}</td><td style="width:50%"><span style="display:inline-block;height:7px;margin-left:${x.v < 0 ? 50 + x.v * 20 : 50}%;width:${Math.abs(x.v) * 20}%;background:${x.v < 0 ? '#ff4d4d' : '#2ee66b'}"></span></td><td class="r">${nf(x.v, 2)}</td><td class="mu">${x.y}</td></tr>`).join('') + '</table>';
+      const mx = d3.max(last, (x) => Math.abs(x.v)) || 1, bad = /corruption/.test(TP.ind);
+      const wr = el.querySelector('[data-c=wr]'); wr.innerHTML = '<div style="max-height:300px;overflow:auto"><table class="tb">' + last.map((x) => `<tr${x.c === 'TUR' ? ' style="color:var(--am)"' : ''}><td>${esc(x.n)}</td><td style="width:50%"><span style="display:inline-block;height:7px;width:${Math.abs(x.v) / mx * 100}%;background:${x.c === 'TUR' ? '#ffa028' : bad ? '#8a2626' : '#2e6b45'}"></span></td><td class="r">${nf(x.v, mx > 5 ? 0 : 2)}</td><td class="mu">${x.y}</td></tr>`).join('') + '</table></div>';
       const tr = I.v.TUR || {}, gr = I.v.GRC || {}, pl2 = I.v.POL || {};
-      lines(el.querySelector('[data-c=wt]'), [{ n: 'Türkiye', d: Object.keys(tr).map((y) => y + '-06-30'), v: Object.values(tr), c: '#e3342f' }, { n: 'Yunanistan', d: Object.keys(gr).map((y) => y + '-06-30'), v: Object.values(gr), c: '#3cc8f0' }, { n: 'Polonya', d: Object.keys(pl2).map((y) => y + '-06-30'), v: Object.values(pl2), c: '#aaa', w: 1 }], { h: 170, ref: 0 });
+      lines(el.querySelector('[data-c=wt]'), [{ n: 'Türkiye', d: Object.keys(tr).map((y) => y + '-06-30'), v: Object.values(tr), c: '#e3342f' }, { n: 'Yunanistan', d: Object.keys(gr).map((y) => y + '-06-30'), v: Object.values(gr), c: '#3cc8f0' }, { n: 'Polonya', d: Object.keys(pl2).map((y) => y + '-06-30'), v: Object.values(pl2), c: '#aaa', w: 1 }], { h: 170 });
     }
   };
   V.GPRC = (el) => {
@@ -8589,8 +8594,8 @@ window.FI = (function () {
     el.innerHTML = `<div class="g2">${G.slice(0, 4).map(([g, n]) => `<div class="bx"><h4>${n}</h4>${tb(g)}</div>`).join('')}</div><div class="bx"><h4>${G[4][1]}</h4>${tb('hedge')}</div>
       <div class="bx"><h4>Savunma hisseleri ve petrol · 1 yıl, başlangıç = 100</h4><div data-c="rel"></div></div>
       <div class="g2"><div class="bx"><h4>NATO ülkeleri askeri harcama <span>% GSYH · son yıl · %2 hedefi kesikli çizgi</span></h4><div data-c="nato"></div></div>
-      <div class="bx"><h4>Türkiye: askeri harcama ve silah ihracatı <span>SIPRI (Dünya Bankası)</span></h4><div data-c="trm"></div><div data-c="tre"></div></div></div>
-      <p class="note">Piyasa: Yahoo Finance (günlük kapanış). Askeri harcama ve silah ticareti: SIPRI, Dünya Bankası üzerinden; silah ticareti SIPRI eğilim göstergesi değeri (TIV), fiyat değil hacim ölçüsüdür.</p>`;
+      <div class="bx"><h4>Türkiye: askeri harcama <span>SIPRI · % GSYH ve sabit fiyatlarla USD</span></h4><div data-c="trm"></div><div data-c="tre"></div></div></div>
+      <p class="note">Piyasa: Yahoo Finance (günlük kapanış). Askeri harcama: SIPRI (Our World in Data üzerinden).</p>`;
     const rb = (s) => { const m = M.find((x) => x.s === s); if (!m || !m.wk) return null; const b = m.wk.v.find(isN); return { n: m.n, d: m.wk.d, v: m.wk.v.map((x) => isN(x) ? x / b * 100 : null) }; };
     lines(el.querySelector('[data-c=rel]'), [['ASELS.IS', '#e3342f'], ['ITA', '#3cc8f0'], ['EUAD', '#2ee66b'], ['RHM.DE', '#c77dff'], ['BZ=F', '#ffa028']].map(([s, c]) => Object.assign({ c }, rb(s) || { n: s, d: [], v: [] })), { h: 240, ref: 100 });
     if (gdp) {
@@ -8603,7 +8608,7 @@ window.FI = (function () {
       svg.append('line').attr('x1', x(2)).attr('x2', x(2)).attr('y1', 0).attr('y2', H - 10).attr('stroke', '#fff').attr('stroke-dasharray', '3 3');
       const tr = gdp.v.TUR || {}; lines(el.querySelector('[data-c=trm]'), [{ n: 'Türkiye % GSYH', d: Object.keys(tr).map((y) => y + '-06-30'), v: Object.values(tr), c: '#ffa028' }, { n: 'Yunanistan', d: Object.keys(gdp.v.GRC || {}).map((y) => y + '-06-30'), v: Object.values(gdp.v.GRC || {}), c: '#3cc8f0', w: 1 }], { h: 170, ref: 2 });
     }
-    if (ex && ex.v.TUR) { const s = ex.v.TUR; lines(el.querySelector('[data-c=tre]'), [{ n: 'Türkiye silah ihracatı (TIV, mn)', d: Object.keys(s).map((y) => y + '-06-30'), v: Object.values(s).map((v) => v / 1e6), c: '#2ee66b' }], { h: 150 }); }
+    const usd = I['MS.MIL.XPND.CD']; if (ex && ex.v.TUR) { const s = ex.v.TUR; lines(el.querySelector('[data-c=tre]'), [{ n: 'Türkiye silah ihracatı (TIV, mn)', d: Object.keys(s).map((y) => y + '-06-30'), v: Object.values(s).map((v) => v / 1e6), c: '#2ee66b' }], { h: 150 }); } else if (usd && usd.v.TUR) { const s = usd.v.TUR; lines(el.querySelector('[data-c=tre]'), [{ n: 'Türkiye askeri harcama (mr USD, sabit)', d: Object.keys(s).map((y) => y + '-06-30'), v: Object.values(s).map((v) => v / 1e9), c: '#2ee66b' }, { n: 'Yunanistan', d: Object.keys(usd.v.GRC || {}).map((y) => y + '-06-30'), v: Object.values(usd.v.GRC || {}).map((v) => v / 1e9), c: '#3cc8f0', w: 1 }], { h: 150 }); }
   };
   const HS = { tag: '', src: '', tt: '' };
   V.HBR = (el) => {
