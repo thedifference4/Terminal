@@ -85,7 +85,7 @@
   const TP = { ind: 'rule-of-law-index' };
   V.TRP = (el) => {
     const pl = P.polls, W = P.wgi;
-    el.innerHTML = `<div class="bx"><h4>Seçim anketleri <span>${pl ? esc(pl.src) + ' · son ' + pl.rows.length + ' anket · 10 anketlik hareketli ortalama' : 'veri yok'}</span></h4><div data-c="pl"></div></div>
+    el.innerHTML = `<div class="bx"><h4>Seçim anketleri <span>${pl ? esc(pl.src) + ' · son ' + pl.rows.length + ' anket · 10 anketlik hareketli ortalama' : ''}</span></h4><div data-c="pl">${pl ? '' : '<p class="note">Şu an otomatik okunabilen güncel bir anket tablosu yok (Wikipedia’da bir sonraki seçim için anket derlemesi henüz bulunmuyor). Tablo açıldığında burada kendiliğinden görünür.</p>'}</div></div>
       <div class="g2"><div class="bx"><h4>Son anketler</h4><div class="tw" style="max-height:340px;overflow:auto"><table class="tb"><thead><tr><th>Tarih</th><th>Firma</th>${pl ? pl.parties.slice(0, 7).map((p) => `<th class="r">${esc(p)}</th>`).join('') : ''}</tr></thead><tbody>${pl ? pl.rows.slice(-40).reverse().map((r) => `<tr><td class="mu">${esc(r.d)}</td><td>${esc(r.f)}</td>${pl.parties.slice(0, 7).map((p) => `<td class="r">${nf(r[p], 1)}</td>`).join('')}</tr>`).join('') : ''}</tbody></table></div></div>
       <div class="bx"><h4>Yönetişim ve demokrasi göstergeleri <span>${W ? esc(W.src || '') : ''} · son yıl</span></h4><div class="seg" data-c="ind"></div><div data-c="wr"></div><div data-c="wt"></div></div></div>`;
     if (pl && pl.rows.length) {
