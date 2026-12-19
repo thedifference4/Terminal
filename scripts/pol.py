@@ -185,7 +185,8 @@ def gdelt_day(day):
     df.columns = ['a1', 'a2', 'q', 'g', 'na', 'tone']
     df['a1'] = df['a1'].fillna('')
     df['a2'] = df['a2'].fillna('')
-    df['na'] = pd.to_numeric(df['na'], errors='coerce').fillna(1)
+    df['na'] = pd.to_numeric(df['na'], errors='coerce').fillna(1).clip(lower=1)
+    df['na'] = df['na'].clip(upper=max(5.0, float(df['na'].quantile(0.995))))   # one heavily syndicated story must not swamp a day
     tot = float(df['na'].sum())
     out = {}
     for key, _, _, (A, B), _ in THEMES:
@@ -207,8 +208,13 @@ def gnews(q, n=10, lang='en'):
     return rss('https://news.google.com/rss/search?' + requests.compat.urlencode(p), n=n)
 
 
+TVER = 2   # bump to rebuild the theme history from scratch
+
+
 def themes(old):
     old = old or {}
+    if any((e or {}).get('ver') != TVER for e in old.values()):
+        old = {}
     have = sorted(set(d for e in old.values() for d in (e.get('d') or [])))
     last = dt.date.fromisoformat(have[-1]) if have else (NOW.date() - dt.timedelta(days=121))
     days = []
@@ -236,7 +242,7 @@ def themes(old):
         for dd, v in new.items():
             ser[dd] = v[key]
         ds = sorted(ser)[-400:]
-        res[key] = {'n': name, 'g': grp, 'q': q, 'd': ds, 'v': [ser[x][0] for x in ds], 't': [ser[x][1] for x in ds], 'gs': [ser[x][2] for x in ds], 'cf': [ser[x][3] for x in ds],
+        res[key] = {'ver': TVER, 'n': name, 'g': grp, 'q': q, 'd': ds, 'v': [ser[x][0] for x in ds], 't': [ser[x][1] for x in ds], 'gs': [ser[x][2] for x in ds], 'cf': [ser[x][3] for x in ds],
                     'a': gnews(q) or o.get('a') or []}
         time.sleep(0.8)
     log(f'themes: {len(new)} new days read ({min(new) if new else "-"} … {max(new) if new else "-"}), {len(res)} themes, {len(res[THEMES[0][0]]["d"])} days kept')
