@@ -423,7 +423,15 @@ def polls():
     best = None
     for t in tabs:
         cols = [' '.join(map(str, c)) if isinstance(c, tuple) else str(c) for c in t.columns]
-        if any('AKP' in c for c in cols) and any('CHP' in c for c in cols) and len(t) > 10:
+        if not (any('AKP' in c for c in cols) and any('CHP' in c for c in cols)):   # header row parsed as data (logo headers)
+            for i in range(min(4, len(t))):
+                row = [str(x) for x in t.iloc[i].tolist()]
+                if any('AKP' in x for x in row) and any('CHP' in x for x in row):
+                    t = t.iloc[i + 1:].copy()
+                    t.columns = [r if r != 'nan' else f'c{j}' for j, r in enumerate(row)]
+                    cols = list(t.columns)
+                    break
+        if any('AKP' in c for c in cols) and any('CHP' in c for c in cols) and len(t) > 5:
             t.columns = cols
             best = t
             break
