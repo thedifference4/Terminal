@@ -7,8 +7,8 @@ Every source is free and keyless; each block is fetched on its own and a failing
   gpr      Geopolitical Risk Index (Caldara & Iacoviello, Federal Reserve): monthly global GPR, threats / acts, and the
            country indices for Türkiye and 43 other countries; daily global GPR (recent).  matteoiacoviello.com
   epu      Economic Policy Uncertainty (Baker, Bloom & Davis): global monthly EPU, US daily news-based EPU.  policyuncertainty.com
-  themes   GDELT 2.0 DOC API: news volume (share of all monitored coverage) and average tone, 3 months, daily, for 16
-           geopolitical themes, Türkiye-centred ones included; the latest headlines per theme.  api.gdeltproject.org
+  themes   GDELT daily event files: article share, tone, Goldstein conflict-cooperation and conflict share per day for 16
+           country-pair themes (7 Türkiye-centred); latest headlines per theme from Google News.  data.gdeltproject.org
   trnews   Turkish-language headlines on foreign policy, defence and security: Google News RSS (tr) and GDELT (Turkish sources).
   tanks    Analysis: latest pieces from think tanks and policy outlets (RSS): Crisis Group, Carnegie, CFR, Atlantic Council,
            ECFR, War on the Rocks, Foreign Policy, SETA, EDAM, Al-Monitor and others that answer.
@@ -146,87 +146,100 @@ def epu():
     return out or None
 
 
-# ------------------------------------------------------------------ GDELT themes
+# ------------------------------------------------------------------ GDELT themes (daily event files)
+# The GDELT DOC API refuses GitHub's shared runners ("limit requests"), so the themes are built from GDELT's daily event
+# files (data.gdeltproject.org/events/YYYYMMDD.export.CSV.zip, CAMEO-coded events from world news): for each theme the
+# events whose two actors match the theme's country pairs; per day: article share of all coded events (‰), average
+# tone, Goldstein scale (−10 conflict … +10 cooperation) and the share of conflict events (CAMEO quad classes 3-4).
+# Incremental: only the days missing from the previous pol.json are read (first run: 120 days back).
+EU = {'AUT', 'BEL', 'BGR', 'HRV', 'CYP', 'CZE', 'DNK', 'EST', 'FIN', 'FRA', 'DEU', 'GRC', 'HUN', 'IRL', 'ITA', 'LVA', 'LTU', 'LUX', 'MLT', 'NLD',
+      'POL', 'PRT', 'ROU', 'SVK', 'SVN', 'ESP', 'SWE', 'EUR'}
 THEMES = [
-    ('trgr', 'Türkiye · Yunanistan, Kıbrıs, Ege', '(Turkey OR Türkiye OR Turkish) (Greece OR Greek OR Cyprus OR Aegean)', 'tr'),
-    ('trus', 'Türkiye · ABD ilişkileri', '(Turkey OR Türkiye OR Erdogan) ("United States" OR Washington OR Trump)', 'tr'),
-    ('treu', 'Türkiye · AB ilişkileri', '(Turkey OR Türkiye OR Erdogan) ("European Union" OR Brussels)', 'tr'),
-    ('trru', 'Türkiye · Rusya ilişkileri', '(Turkey OR Türkiye OR Erdogan) (Russia OR Putin OR Kremlin)', 'tr'),
-    ('trsy', 'Türkiye · Suriye, Irak, PKK/YPG', '(Turkey OR Türkiye OR Turkish) (Syria OR Iraq OR PKK OR YPG OR SDF)', 'tr'),
-    ('trdom', 'Türkiye iç siyaset', '(Erdogan OR Erdoğan OR "Turkish opposition" OR Imamoglu OR "Turkish parliament")', 'tr'),
-    ('trdef', 'Türk savunma sanayii', '(Turkey OR Türkiye OR Turkish) (Baykar OR Aselsan OR drone OR "defense industry" OR "defence industry")', 'tr'),
-    ('ukr', 'Rusya · Ukrayna savaşı', '(Ukraine OR Ukrainian) (Russia OR Russian) (war OR ceasefire OR offensive OR peace)', 'w'),
-    ('me', 'İsrail · Gazze, Lübnan', 'Israel (Gaza OR Hamas OR Hezbollah OR Lebanon)', 'w'),
-    ('iran', 'İran · nükleer, yaptırımlar', 'Iran (nuclear OR sanctions OR IRGC OR strike)', 'w'),
-    ('tw', 'Çin · Tayvan, Güney Çin Denizi', '(Taiwan OR "South China Sea") (China OR PLA OR Beijing)', 'w'),
-    ('trade', 'Ticaret savaşları · gümrük vergileri', '(tariff OR tariffs OR "trade war" OR "export controls")', 'w'),
-    ('nato', 'NATO · Avrupa güvenliği', '(NATO OR "European defence" OR "European defense" OR rearmament)', 'w'),
-    ('energy', 'Enerji güvenliği · petrol, gaz', '("energy security" OR OPEC OR LNG OR pipeline OR "Strait of Hormuz")', 'w'),
-    ('bsea', 'Karadeniz · Boğazlar', '("Black Sea" OR Bosphorus OR Dardanelles OR Montreux)', 'w'),
-    ('cauc', 'Kafkasya · Azerbaycan, Ermenistan', '(Azerbaijan OR Armenia OR Karabakh OR "Zangezur" OR Georgia Tbilisi)', 'w'),
+    ('trgr', 'Türkiye · Yunanistan, Kıbrıs', 'tr', ({'TUR'}, {'GRC', 'CYP'}), 'Turkey Greece Cyprus'),
+    ('trus', 'Türkiye · ABD', 'tr', ({'TUR'}, {'USA'}), 'Turkey United States'),
+    ('treu', 'Türkiye · AB ülkeleri', 'tr', ({'TUR'}, EU - {'GRC', 'CYP'}), 'Turkey European Union'),
+    ('trru', 'Türkiye · Rusya, Ukrayna', 'tr', ({'TUR'}, {'RUS', 'UKR'}), 'Turkey Russia Ukraine'),
+    ('trme', 'Türkiye · Orta Doğu (Suriye, Irak, İsrail, İran, Körfez)', 'tr', ({'TUR'}, {'SYR', 'IRQ', 'ISR', 'PSE', 'IRN', 'SAU', 'ARE', 'QAT', 'EGY', 'LBN'}), 'Turkey Syria Iraq Israel Iran'),
+    ('trcau', 'Türkiye · Kafkasya, Orta Asya', 'tr', ({'TUR'}, {'AZE', 'ARM', 'GEO', 'KAZ', 'UZB', 'TKM', 'KGZ'}), 'Turkey Azerbaijan Armenia Caucasus'),
+    ('trdom', 'Türkiye iç siyaset', 'tr', ({'TUR'}, {'TUR', ''}), 'Turkey Erdogan opposition'),
+    ('ukr', 'Rusya · Ukrayna', 'w', ({'RUS'}, {'UKR'}), 'Russia Ukraine war'),
+    ('me', 'İsrail · Filistin, Lübnan', 'w', ({'ISR'}, {'PSE', 'LBN'}), 'Israel Gaza Lebanon'),
+    ('iran', 'İran · ABD, İsrail', 'w', ({'IRN'}, {'USA', 'ISR'}), 'Iran United States Israel'),
+    ('tw', 'Çin · Tayvan, ABD', 'w', ({'CHN'}, {'TWN', 'USA'}), 'China Taiwan United States'),
+    ('usru', 'ABD · Rusya', 'w', ({'USA'}, {'RUS'}), 'United States Russia'),
+    ('eu', 'Avrupa · Rusya', 'w', (EU, {'RUS'}), 'Europe Russia sanctions'),
+    ('ind', 'Hindistan · Pakistan, Çin', 'w', ({'IND'}, {'PAK', 'CHN'}), 'India Pakistan China'),
+    ('kor', 'Kore yarımadası', 'w', ({'PRK'}, {'KOR', 'USA', 'JPN'}), 'North Korea'),
+    ('cauc', 'Azerbaycan · Ermenistan', 'w', ({'AZE'}, {'ARM'}), 'Azerbaijan Armenia'),
 ]
-GD = 'https://api.gdeltproject.org/api/v2/doc/doc'
-_last = [0.0]
 
 
-def gdelt(params):
-    for a in range(3):
-        wait = 5.5 - (time.time() - _last[0])
-        if wait > 0:
-            time.sleep(wait)
-        _last[0] = time.time()
-        try:
-            r = requests.get(GD, params=dict(params, format='json'), headers=UA, timeout=60)
-            if r.status_code == 200 and r.text.strip().startswith('{'):
-                return r.json()
-            if r.status_code == 429 or 'limit' in r.text[:200].lower():
-                time.sleep(15)
-                continue
-            if a == 2:
-                log(f'  gdelt {params.get("mode")}: HTTP {r.status_code} {r.text[:120]!r}')
-        except Exception as e:  # noqa: BLE001
-            if a == 2:
-                log(f'  gdelt {params.get("mode")}: {e}')
-        time.sleep(6)
-    return None
-
-
-def tl(j):
-    try:
-        s = j['timeline'][0]['data']
-        return [x['date'][:4] + '-' + x['date'][4:6] + '-' + x['date'][6:8] for x in s], [rnd(x['value'], 4) for x in s]
-    except Exception:  # noqa: BLE001
-        return [], []
-
-
-def arts(j, n=12):
-    out = []
-    for a in (j or {}).get('articles', [])[:n * 2]:
-        t = (a.get('title') or '').strip()
-        if not t or any(t == x['t'] for x in out):
+def gdelt_day(day):
+    import pandas as pd
+    url = f'http://data.gdeltproject.org/events/{day:%Y%m%d}.export.CSV.zip'
+    r = get(url, timeout=120)
+    if not r:
+        return None
+    df = pd.read_csv(io.BytesIO(r.content), sep='\t', header=None, compression='zip', usecols=[7, 17, 29, 30, 33, 34],
+                     names=None, dtype={7: str, 17: str}, on_bad_lines='skip', low_memory=False)
+    df.columns = ['a1', 'a2', 'q', 'g', 'na', 'tone']
+    df['a1'] = df['a1'].fillna('')
+    df['a2'] = df['a2'].fillna('')
+    df['na'] = pd.to_numeric(df['na'], errors='coerce').fillna(1)
+    tot = float(df['na'].sum())
+    out = {}
+    for key, _, _, (A, B), _ in THEMES:
+        m = (df['a1'].isin(A) & df['a2'].isin(B)) | (df['a2'].isin(A) & df['a1'].isin(B))
+        if key == 'trdom':
+            m = (df['a1'] == 'TUR') & (df['a2'].isin(['TUR', '']))
+        x = df[m]
+        w = float(x['na'].sum())
+        if w <= 0:
+            out[key] = [0, None, None, None]
             continue
-        sd = a.get('seendate') or ''
-        out.append({'t': t[:220], 'u': a.get('url'), 's': a.get('domain'), 'd': f'{sd[:4]}-{sd[4:6]}-{sd[6:8]} {sd[9:11]}:{sd[11:13]}' if len(sd) >= 13 else '', 'l': a.get('language')})
-        if len(out) >= n:
-            break
+        out[key] = [round(w / tot * 1000, 3), round(float((x['tone'] * x['na']).sum() / w), 3), round(float((x['g'] * x['na']).sum() / w), 3),
+                    round(float(x.loc[x['q'].isin([3, 4]), 'na'].sum() / w * 100), 2)]
     return out
 
 
+def gnews(q, n=10, lang='en'):
+    p = {'q': q + ' when:3d', 'hl': 'en-US', 'gl': 'US', 'ceid': 'US:en'} if lang == 'en' else {'q': q + ' when:3d', 'hl': 'tr', 'gl': 'TR', 'ceid': 'TR:tr'}
+    return rss('https://news.google.com/rss/search?' + requests.compat.urlencode(p), n=n)
+
+
 def themes(old):
+    old = old or {}
+    have = sorted(set(d for e in old.values() for d in (e.get('d') or [])))
+    last = dt.date.fromisoformat(have[-1]) if have else (NOW.date() - dt.timedelta(days=121))
+    days = []
+    d = last + dt.timedelta(days=1)
+    while d <= NOW.date() - dt.timedelta(days=1):
+        days.append(d)
+        d += dt.timedelta(days=1)
+    new = {}
+    t0 = time.time()
+    for d in days:
+        if time.time() - t0 > 14 * 60:
+            log('themes: time budget reached, rest next run')
+            break
+        try:
+            v = gdelt_day(d)
+        except Exception as e:  # noqa: BLE001
+            log(f'  gdelt {d}: {e}')
+            v = None
+        if v:
+            new[d.isoformat()] = v
     res = {}
-    for key, name, q, grp in THEMES:
-        o = (old or {}).get(key, {}) if old else {}
-        jv = gdelt({'query': q, 'mode': 'timelinevol', 'timespan': '3months'})
-        jt = gdelt({'query': q, 'mode': 'timelinetone', 'timespan': '3months'})
-        ja = gdelt({'query': q + ' sourcelang:english', 'mode': 'artlist', 'maxrecords': '40', 'sort': 'datedesc', 'timespan': '3d'})
-        d, v = tl(jv)
-        d2, t = tl(jt)
-        e = {'n': name, 'g': grp, 'q': q}
-        e.update({'d': d, 'v': v} if d else {k: o.get(k) for k in ('d', 'v')})
-        e.update({'td': d2, 't': t} if d2 else {k: o.get(k) for k in ('td', 't')})
-        e['a'] = arts(ja) or o.get('a') or []
-        res[key] = e
-        log(f'theme {key}: vol {len(d)} tone {len(d2)} articles {len(e["a"])}')
+    for key, name, grp, _, q in THEMES:
+        o = old.get(key, {})
+        ser = {dd: [o.get('v', [None])[i], o.get('t', [None])[i], o.get('gs', [None])[i], o.get('cf', [None])[i]] for i, dd in enumerate(o.get('d') or []) if i < len(o.get('v') or [])}
+        for dd, v in new.items():
+            ser[dd] = v[key]
+        ds = sorted(ser)[-400:]
+        res[key] = {'n': name, 'g': grp, 'q': q, 'd': ds, 'v': [ser[x][0] for x in ds], 't': [ser[x][1] for x in ds], 'gs': [ser[x][2] for x in ds], 'cf': [ser[x][3] for x in ds],
+                    'a': gnews(q) or o.get('a') or []}
+        time.sleep(0.8)
+    log(f'themes: {len(new)} new days read ({min(new) if new else "-"} … {max(new) if new else "-"}), {len(res)} themes, {len(res[THEMES[0][0]]["d"])} days kept')
     return res
 
 
@@ -503,12 +516,12 @@ def risk(G, T, usd):
         c = G['c']['TUR']
         v = c['v'][-36:]
         comp.append({'k': 'gpr', 'n': 'Türkiye jeopolitik risk (GPR)', 'v': v[-1], 'u': '', 'p': pct_rank(v, v[-1]), 'd': c['d'][-1]})
-    trk = [T[k] for k in ('trgr', 'trus', 'treu', 'trru', 'trsy', 'trdom') if T and T.get(k) and T[k].get('t')]
+    trk = [T[k] for k in ('trgr', 'trus', 'treu', 'trru', 'trme', 'trcau', 'trdom') if T and T.get(k) and T[k].get('t')]
     if trk:
         n = min(len(x['t']) for x in trk)
-        avg = [sum(x['t'][-n + i] or 0 for x in trk) / len(trk) for i in range(n)]
+        avg = [sum((x['t'][-n + i] or 0) * (x['v'][-n + i] or 0) for x in trk) / max(1e-9, sum((x['v'][-n + i] or 0) for x in trk)) for i in range(n)]
         last = sum(avg[-7:]) / max(1, len(avg[-7:]))
-        comp.append({'k': 'tone', 'n': 'Türkiye haber tonu (GDELT, ters)', 'v': round(last, 2), 'u': '', 'p': round(100 - (pct_rank(avg, last) or 50), 1), 'd': trk[0]['td'][-1]})
+        comp.append({'k': 'tone', 'n': 'Türkiye dış ilişkiler haber tonu (GDELT, ters)', 'v': round(last, 2), 'u': '', 'p': round(100 - (pct_rank(avg, last) or 50), 1), 'd': trk[0]['d'][-1]})
     if usd is not None and len(usd) > 300:
         rv = usd.pct_change().rolling(21).std().dropna() * math.sqrt(252) * 100
         rv = rv.iloc[-756:]
@@ -539,7 +552,8 @@ def brief(P):
     rows = []
     for k, e in T.items():
         c = chg(e.get('v'), 7)
-        tone = sum([x for x in (e.get('t') or [])[-7:] if x is not None]) / 7 if e.get('t') else None
+        tt = [x for x in (e.get('t') or [])[-7:] if x is not None]
+        tone = sum(tt) / len(tt) if tt else None
         if c is not None:
             rows.append((k, e['n'], c, tone))
     if rows:
@@ -547,7 +561,7 @@ def brief(P):
         L.append('Haber hacminde son 7 günün önceki 7 güne göre en çok yükselen gündemleri: ' + '; '.join(f'{r[1]} (%{r[2]:+.0f})' for r in up) + '.')
         neg = sorted([r for r in rows if r[3] is not None], key=lambda r: r[3])[:2]
         if neg:
-            L.append('En olumsuz haber tonu: ' + '; '.join(f'{r[1]} ({r[3]:.1f})' for r in neg) + ' (GDELT ton ölçeği; 0 altı olumsuz).')
+            L.append('Son 7 günde en olumsuz haber tonu: ' + '; '.join(f'{r[1]} ({r[3]:.1f})' for r in neg) + ' (GDELT ton ölçeği; 0 altı olumsuz).')
     G = P.get('gpr') or {}
     if G.get('d', {}).get('v'):
         v = [x for x in G['d']['v'] if x is not None]
