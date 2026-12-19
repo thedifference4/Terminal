@@ -1,0 +1,40 @@
+# POL · geopolitics & policy (scripts/pol.py → data/pol.json): GPR, EPU, GDELT themes, Turkish news, think tanks,
+# World Bank governance & military, Türkiye polls, defence / hedge markets. Three times a day.
+name: POL geopolitics
+on:
+  schedule:
+    - cron: '47 3 * * *'    # 06:47 Istanbul
+    - cron: '17 10 * * *'   # 13:17
+    - cron: '37 16 * * *'   # 19:37
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'blocks to refresh (empty = all): gpr epu themes trnews tanks wb polls mkt'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: pol
+  cancel-in-progress: false
+jobs:
+  pol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet requests pandas xlrd openpyxl lxml yfinance
+      - env:
+          PYTHONUNBUFFERED: '1'
+        run: python3 scripts/pol.py ${{ github.event.inputs.only }}
+      - run: |
+          git config user.name "pol-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/pol.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "POL $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && exit 0; sleep $((i*7)); done
+          exit 1
