@@ -400,7 +400,14 @@ def worldbank():
 def polls():
     import pandas as pd
     html, title = '', ''
-    for pg in ('Opinion polling for the 2028 Turkish general election', 'Opinion polling for the next Turkish general election', 'Opinion polling for the 2027 Turkish general election'):
+    cands = ['Opinion polling for the 2028 Turkish general election', 'Opinion polling for the next Turkish parliamentary election']
+    sr = get('https://en.wikipedia.org/w/api.php', params={'action': 'query', 'list': 'search', 'srsearch': 'Opinion polling Turkish general election', 'format': 'json', 'srlimit': 20},
+             headers={'User-Agent': 'AgababaTerminal/1.0 (github.com/thedifference4/Terminal)'})
+    if sr:
+        ts = [x['title'] for x in sr.json().get('query', {}).get('search', [])]
+        log(f'polls: wikipedia search → {ts[:8]}')
+        cands = [t for t in ts if 'opinion polling' in t.lower() and 'turkish' in t.lower() and not re.search(r'20(0|1|2[0-3])\d', t)] + cands
+    for pg in cands:
         r = get('https://en.wikipedia.org/w/api.php', params={'action': 'parse', 'page': pg, 'prop': 'text', 'format': 'json', 'formatversion': 2, 'redirects': 1},
                 headers={'User-Agent': 'AgababaTerminal/1.0 (github.com/thedifference4/Terminal)'})
         if not r:
@@ -423,12 +430,15 @@ def polls():
     if best is None:
         log('polls: no table with AKP and CHP columns')
         return None
-    PARTIES = ['AKP', 'CHP', 'MHP', 'DEM', 'İYİ', 'YRP', 'ZP', 'TİP', 'BBP', 'DEVA', 'GP', 'SP', 'MP', 'AP', 'ZAFER', 'HÜDA PAR']
     pc = {}
-    for p in PARTIES:
-        c = [c for c in best.columns if re.search(r'(^|\s)' + re.escape(p) + r'(\s|$)', c)]
-        if c:
-            pc[p] = c[0]
+    for c in best.columns:   # party columns: short header, mostly percentages
+        lab = re.sub(r'\[.*?\]|Unnamed.*', '', c.split(' ')[-1] if c.count(' ') and c.split(' ')[0] == c.split(' ')[-1] else c).strip()
+        lab = lab.split(' ')[0] if len(lab) > 14 else lab
+        if not lab or re.search(r'date|poll|firm|sample|lead|other|undecided|fieldwork|size|ref', c, re.I):
+            continue
+        v = pd.to_numeric(best[c].astype(str).str.replace(',', '.').str.extract(r'([\d.]+)')[0], errors='coerce')
+        if v.notna().mean() > 0.4 and v.dropna().between(0, 70).mean() > 0.95 and lab not in pc:
+            pc[lab] = c
     dcol = [c for c in best.columns if re.search('date|fieldwork', c, re.I)]
     fcol = [c for c in best.columns if re.search('poll|firm|pollster', c, re.I)]
     scol = [c for c in best.columns if re.search('sample', c, re.I)]
