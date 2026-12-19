@@ -1,0 +1,24 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet requests pandas lxml
+      - run: |
+          echo "== wb1"; curl -s -m 60 "https://api.worldbank.org/v2/country/TUR;GRC/indicator/MS.MIL.XPND.GD.ZS?format=json&date=2018:2026&per_page=200" | head -c 300; echo
+          echo "== wb2"; curl -s -m 60 "https://api.worldbank.org/v2/country/TUR/indicator/PV.EST?format=json&date=2018:2026" | head -c 300; echo
+          echo "== wb3"; curl -s -m 60 "https://api.worldbank.org/v2/country/TUR/indicator/GOV_WGI_PV.EST?format=json&date=2018:2026&source=3" | head -c 300; echo
+          echo "== wb4"; curl -s -m 60 -A "Mozilla/5.0" "https://api.worldbank.org/v2/country/TUR;GRC;CYP;BGR;GEO;ARM;AZE;IRN;IRQ;SYR;ISR;EGY;SAU;ARE;QAT;RUS;UKR;POL;HUN;ROU;DEU;FRA;GBR;ITA;ESP;USA;CHN;IND;BRA;MEX;ZAF;IDN;PAK;KAZ;JPN;KOR/indicator/MS.MIL.XPND.GD.ZS?format=json&per_page=20000&date=2000:2026" | head -c 300; echo
+          python3 - <<'PY'
+          import requests, re, io, pandas as pd
+          r = requests.get('https://en.wikipedia.org/w/api.php', params={'action':'parse','page':'Opinion polling for the next Turkish general election','prop':'text','format':'json','formatversion':2}, headers={'User-Agent':'AgababaTerminal/1.0 (github.com/thedifference4/Terminal)'}, timeout=40)
+          print('== wiki', r.status_code, r.text[:200])
+          if r.ok:
+              h = r.json().get('parse',{}).get('text','')
+              ts = pd.read_html(io.StringIO(h))
+              for i,t in enumerate(ts[:6]):
+                  print('TABLE', i, t.shape, [' | '.join(map(str,c)) if isinstance(c,tuple) else str(c) for c in t.columns][:14])
+                  print(t.head(3).to_string()[:600])
+          PY
