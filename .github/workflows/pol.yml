@@ -15,7 +15,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: pol
+  group: pol-data
   cancel-in-progress: false
 jobs:
   pol:
