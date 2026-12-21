@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-21 13:12 Istanbul
+updated: 2026-12-21 14:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-21	ISFAK	Finansman	TRFISFAA2622 ISIN Kodlu Finansman Bonosu Kupon Ödemesi ve İtfası (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714212
+2026-12-21	ALKA	Yatırım	İkinci Kağıt Üretim Tesisinde Üretime Başlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714201
 2026-12-21	BALSU	Yeni iş	Satış Sözleşmeleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1714185
 2026-12-21	SMRVA	Finansman	TRSSUVYA2821 ISIN Nolu Borçlanma Aracı İhracının Gerçekleşmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1714177
 2026-12-21	OZGYO	Sermaye	İngiltere - REIT Property Limited şirketinin sermaye artırımı hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714174
@@ -104,7 +106,6 @@ date	code	type	summary	source	url
 2026-12-18	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1713677
 2026-12-18	CASA	Yönetim	18.12.2026 TARİHLİ OLAĞAN GENEL KURUL HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1713676
 2026-12-18	TVB	Finansman	Yurt İçinde Nitelikli Yatırımcılara İhraç Edilen Sermaye Benzeri Tahvilin 29. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713675
-2026-12-18	EKTVK	Finansman	Şirketimiz Tarafından İhraç Edilmiş Olan TRDEVKSA2659 ISIN Kodlu Kira Sertifikasının İtfası Hk. (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713662
 2026-12-18	DUNYH	Özel durum	Komite Üyelerinde Değişiklik Yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1713633
 2026-12-18	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1713605
 2026-12-18	PASEU	Özel durum	Middle Corridor Multimodal (MCM) ile Uzun Vadeli ve Münhasır Stratejik İş Birliği Anlaşması İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713603
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-17	ONCSM	Sermaye	Bedelsiz Sermaye Artırımı Tescili Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712868
 2026-12-17	SMRTG	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1712844
 2026-12-17	YEOTK	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1712843
-2026-12-17	DURKN	Finansal	Kredi Derecelendirme Notu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712839
 ```
