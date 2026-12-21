@@ -132,7 +132,8 @@ def series(rows, f, flow=False):
     for d, v in rows:
         by.setdefault(d.year, []).append(v)
     # a monthly year with one month missing still counts (US data for October 2025 were never published)
-    full = {y: vs for y, vs in by.items() if len(vs) >= (50 if f == 'w' else per - 1 if f == 'm' else per)}
+    cy = dt.date.today().year
+    full = {y: vs for y, vs in by.items() if len(vs) >= (50 if f == 'w' else per - 1 if f == 'm' and y < cy else per)}
     lv = {y: (sum(vs) if flow else sum(vs) / len(vs)) for y, vs in full.items()}
     g = {y: round((lv[y] / lv[y - 1] - 1) * 100, 2) for y in lv if y - 1 in lv and lv[y - 1] > 0}
     vals = [v for _, v in rows]

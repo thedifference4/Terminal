@@ -69,3 +69,8 @@ Aswath Damodaran (NYU Stern) ve Kenneth French (Dartmouth) veri kütüphaneleri:
 - Tarihsel WACC (yıl sonu ABD 10y, Damodaran implied ERP, Moody's notundan ülke primi, piyasa değeri ağırlıkları), ekonomik spread ve ekonomik kâr (VCR 9).
 - F/K ve FD/NOPAT geçmişi (VCR 10), fiyatın ima ettiği büyüme ve value-driver tablosu (VCR 11). Yıl sonu fiyatları: scripts/pxyear.py → data/dcf/pxy.json ("VCR year-end prices" iş akışı, cumartesi).
 - Dönem seçici: tüm yıllar / son 10 / son 5.
+
+### A · ANALYSIS › FCST — tahminin yapı taşları (Aralık 2026)
+- Şirket ya da sektör için: hasılatı neyin sürüklediği (reel büyüme vs sektör sürücüleri, korelasyon / β / R², gecikme seçimi), fiyat–hacim ayrımı, sektör payı, FAVÖK/FVÖK marjı geçmişi ve sektör çeyrekleri, rakip tablosu, 5 yıllık hasılat ve FAVÖK kurgusu (reel büyüme = α + β × sürücü, enflasyon TCMB anketi).
+- Sürücüler `data/dcf/drv.json` (scripts/drivers.py): Türkiye EVDS tabloları `data/drv_cpi|ipi|ppi|card|km|fx.txt` (TÜFE ana grupları, NACE sanayi üretimi ve ÜFE, BKM sektörel kartlı harcama, Kartmetre, USD/EUR aylık ortalama; günlük EVDS işiyle güncellenir), ABD `data/fred_drv.json` (fred.py, FRED_API_KEY gerekir). Sektör/endüstri → sürücü eşlemesi drivers.py içinde (MAP, SECTOR).
+- Marjlar `vc.json` içinde (om, em). evds.py: tablo dosyasında `Frekans: 5` satırı varsa seriler aylık ortalama çekilir.
