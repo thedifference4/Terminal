@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLRE, SMH, IBIT, GLD, SLV, USO, VUG, VTV, SCHD, MTUM
-timestamp: 2026-12-21T15:33:02.209327
+timestamp: 2026-12-21T15:47:49.822448
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLRE	State Street Real Estate Select	us	USD	43.8001	2174503	30.59		3.3	46.455	39.725	7700966
-SMH	VanEck Semiconductor ETF	us	USD	462.265	2178315	30.06		0.25	671.83	357.77	10263852
-IBIT	iShares Bitcoin Trust ETF	us	USD	25.44	26545216			0	55.6	24.02	56629115
-GLD	SPDR Gold Shares	us	USD	331.445	1844069		1.95	0	509.7	313.96	9305957
-SLV	iShares Silver Trust	us	USD	37.885	4578361		1.77	0	109.83	34.48	20285804
-USO	United States Oil Fund	us	USD	138.29	444412	41.84	2	0	171.82	67.35	4418657
-VUG	Vanguard Morningstar Growth ETF	us	USD	83.155	1844019	27	0.39	0.42	93	69.6333	7912373
-VTV	Vanguard Morningstar Value ETF	us	USD	219.8201	708909	18.49	2.9	1.87	231.99	190.47	3107398
-SCHD	Schwab US Dividend Equity ETF	us	USD	34.0494	7022041	18.36		2.98	36.38	27.28	25879033
-MTUM	iShares MSCI USA Momentum Facto	us	USD	66.815	294081	24.7		0.71	86.3975	57.355	5162200
+XLRE	State Street Real Estate Select	us	USD	43.885	2425604	30.65		3.3	46.455	39.725	7700966
+SMH	VanEck Semiconductor ETF	us	USD	462.08	2489379	30.04		0.25	671.83	357.77	10263852
+IBIT	iShares Bitcoin Trust ETF	us	USD	25.53	28189594			0	55.6	24.02	56629115
+GLD	SPDR Gold Shares	us	USD	331.81	2069202		1.95	0	509.7	313.96	9305957
+SLV	iShares Silver Trust	us	USD	37.965	4949606		1.78	0	109.83	34.48	20285804
+USO	United States Oil Fund	us	USD	137.33	520364	41.55	1.99	0	171.82	67.35	4418657
+VUG	Vanguard Morningstar Growth ETF	us	USD	83.165	2059914	27.01	0.39	0.42	93	69.6333	7912373
+VTV	Vanguard Morningstar Value ETF	us	USD	220.3299	797160	18.53	2.91	1.87	231.99	190.47	3107398
+SCHD	Schwab US Dividend Equity ETF	us	USD	34.1199	7842749	18.4		2.98	36.38	27.28	25879033
+MTUM	iShares MSCI USA Momentum Facto	us	USD	66.92	401186	24.74		0.71	86.3975	57.355	5162200
 ```
