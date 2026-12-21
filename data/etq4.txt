@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: EWJ, EWG, EWU, FXI, INDA, EWZ, EWW, TUR, EWY, EZU
-timestamp: 2026-12-21T14:34:13.747827
+timestamp: 2026-12-21T14:49:19.428544
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	week_52_high	week_52_low
-EWJ	EWJ	us	USD	89.24	102090	99.98	80.16
-EWG	EWG	us	USD	39.36		44.85	37.98
-EWU	EWU	us	USD	45	9090	49.39	43.57
-FXI	FXI	us	USD	30.93	683130	41.17	30.17
-INDA	INDA	us	USD	52.44	122127	54.58	45.21
-EWZ	EWZ	us	USD	29.76	566572	43.9	28.46
-EWW	EWW	us	USD	69.465	13545	81.65	66.92
-TUR	TUR	us	USD	27.91	21147	43.98	26.94
-EWY	EWY	us	USD	126.8	1318725	220.89	91.46
-EZU	EZU	us	USD	63.23	27054	72.2	59.92
+symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
+EWJ	iShares MSCI Japan Index Fund	us	USD	89.14	207745	16.71		3.95	99.98	80.16	4552634
+EWG	iShares MSCI Germany Index Fund	us	USD	39.83	54982	17.82	1.24	2.07	44.85	37.98	1186347
+EWU	iShares MSCI	us	USD	45.055	48080	12.57		3.22	49.39	43.57	1237009
+FXI	iShares China Large-Cap ETF	us	USD	30.8905	2097661	9.18		2.13	41.17	30.17	21039787
+INDA	Ishares MSCI India ETF	us	USD	52.46	678964	23.5		0	54.58	45.21	6589161
+EWZ	iShares MSCI Brazil ETF	us	USD	29.885	1274818	0.23	0.82	4.39	43.9	28.46	47481120
+EWW	iShares MSCI Mexico ETF	us	USD	69.3	58382	12.03	1.35	3.35	81.65	66.92	1237747
+TUR	iShares MSCI Turkey ETF	us	USD	27.9037	24300	9.02		2.85	43.98	26.94	174100
+EWY	iShares MSCI South Korea ETF	us	USD	126.79	1786286	5.91		1.4	220.89	91.46	16188958
+EZU	iShares MSCI Eurozone ETF	us	USD	63.17	49489	16.73		2.89	72.2	59.92	1105936
 ```
