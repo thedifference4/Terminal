@@ -12554,7 +12554,7 @@ window.FI = (function () {
       const L = (k) => last(k).v, sl = L('DGS10') - L('DGS2'), sl3 = L('DGS10') - L('DGS3MO');
       const mon = (k) => { const m = new Map(); D(k).forEach((p) => m.set(p.x.toISOString().slice(0, 7), p.y)); return [...m].map(([k2, v]) => ({ x: new Date(k2 + '-01T00:00:00Z'), y: v })); };
       const rr = sub(mon('DFF'), yoy('PCEPILFE')); // monthly: Fed funds (last week of the month) − core PCE y/y
-      const potg = yoy('GDPPOT');
+      const potg = yoy('GDPPOT').filter((p) => p.x <= new Date());  // CBO's projection runs ten years ahead
       const erp = ref.mature_erp; const ey = P.isN(erp) && P.isN(L('DGS10')) ? L('DGS10') + erp * 100 : null;
       const curve = (back) => [[0.25, 'DGS3MO'], [2, 'DGS2'], [5, 'DGS5'], [10, 'DGS10'], [30, 'DGS30']].map(([m, k]) => [m, back ? at(k, back) : L(k)]).filter((p) => P.isN(p[1]));
       root.innerHTML = `<div class="pf">
