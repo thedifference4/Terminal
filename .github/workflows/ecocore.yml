@@ -46,7 +46,7 @@ jobs:
             git pull -q --rebase -X theirs origin main || { git rebase --abort; exit 1; }
             python3 scripts/catalog.py && git add makro/explorer/catalog.json
             python3 build.py
-            git add index.html makro/explorer/catalog.json
+            git add index.html data/manifest.txt makro/explorer/catalog.json
             git diff --cached --quiet || git commit -q -m "Rebuild index.html after economics core update"
             git push -q origin HEAD:main && exit 0
             sleep $((i * 7))
