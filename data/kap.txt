@@ -1,10 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-21 16:06 Istanbul
+updated: 2026-12-21 16:17 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
-2026-12-21	PBT	Finansman	Yurtdışı borçlanma aracı ihraç belgesi onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1714342
+2026-12-21	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1714362
+2026-12-21	PBT	Finansman	Bono Satışının Tamamlanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714360
 2026-12-21	BAGFS	Yönetim	56. Olağan Genel Kurul Toplantı İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1714331
 2026-12-21	FIN	Finansman	MTN programı kapsamında yurtdışında ihraç edilen borçlanma aracının ihracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714308
 2026-12-21	OMD	Özel durum	Çalışanlara Hisse Edindirme Programı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1714303
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-17	ISMEN	Birleşme	Futurance Kripto Varlık Alım Satım Platformu Anonim Şirketi Paylarının Satın Alınmasına İlişkin SPK Onayı.	KAP	https://www.kap.org.tr/tr/Bildirim/1712882
 2026-12-17	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1712881
 2026-12-17	EFOR	Özel durum	Kira sertifikası (sukuk) ihraç ve itfalarına ilişkin bilgilendirme hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712879
-2026-12-17	NETAS	Yeni iş	Alınan STB ve FWA Siparişi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712871
 ```
