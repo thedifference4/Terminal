@@ -1,19 +1,19 @@
 ## metadata
 market: us
 symbols: ZL=F, ZM=F, KE=F, ZO=F, ZR=F, OJ=F, HE=F, GF=F
-timestamp: 2026-12-21T08:48:26.109745
+timestamp: 2026-12-21T09:03:25.833360
 source: yfinance
 successful_count: 8
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	week_52_high	week_52_low	avg_volume
-ZL=F	Soybean Oil Futures,Mar-2027	us	USX	59.76	9598	79.69	47.87	47092
-ZM=F	Soybean Meal Futures,Mar-2027	us	USD	348.2	8472	377.6	286.4	50227
-KE=F	KC HRW Wheat Futures,Mar-2027	us	USX	606	2755	836.75	508.25	27851
+ZL=F	Soybean Oil Futures,Mar-2027	us	USX	59.7	9792	79.69	47.87	47092
+ZM=F	Soybean Meal Futures,Mar-2027	us	USD	348.7	8738	377.6	286.4	50227
+KE=F	KC HRW Wheat Futures,Mar-2027	us	USX	606	2790	836.75	508.25	27851
 ZO=F	Oat Futures,Mar-2027	us	USX	360	67	446.5	257	357
 ZR=F	Rough Rice Futures,Mar-2027	us	USD	19.88	131	19.885	9.33	862
 OJ=F	Orange Juice Mar 27	us	USX	128.95	1739	240	112.15	984
-HE=F	Lean Hog Futures,Feb-2027	us	USX	58.375	19937	103.35	49.825	
-GF=F	Feeder Cattle Futures,Mar-2027	us	USX	312.825	9698	378.5	312.075	
+HE=F	Lean Hog Futures,Feb-2027	us	USX	58.375	19937	103.35	49.825	21765
+GF=F	Feeder Cattle Futures,Mar-2027	us	USX	312.825	9698	378.5	312.075	4802
 ```
