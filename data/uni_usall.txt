@@ -1,4 +1,4 @@
-updated: 2026-12-20
+updated: 2026-12-21
 symbol	name	exchange	sector	cap
 AAPL	Apple Inc.	NASDAQ	Electronic Technology	mega
 GOOGL	Alphabet Inc.	NASDAQ	Technology Services	mega
@@ -1377,11 +1377,11 @@ ASH	Ashland Inc.	NYSE	Consumer Non-Durables	mid
 AMC	AMC Entertainment Holdings, Inc.	NYSE	Consumer Services	mid
 ACLS	Axcelis Technologies, Inc.	NASDAQ	Producer Manufacturing	mid
 AGLT	Agility Robotics, Inc.	NASDAQ	Producer Manufacturing	mid
-KLIC	Kulicke and Soffa Industries, Inc.	NASDAQ	Producer Manufacturing	mid
 GRND	Grindr Inc.	NYSE	Technology Services	mid
 PJT	PJT Partners Inc.	NYSE	Finance	mid
 PK	Park Hotels & Resorts Inc.	NYSE	Finance	mid
 PII	Polaris Inc.	NYSE	Consumer Durables	mid
+KLIC	Kulicke and Soffa Industries, Inc.	NASDAQ	Producer Manufacturing	mid
 THO	Thor Industries, Inc.	NYSE	Consumer Durables	mid
 POST	Post Holdings, Inc.	NYSE	Consumer Non-Durables	mid
 OII	Oceaneering International, Inc.	NYSE	Producer Manufacturing	mid
@@ -2529,9 +2529,9 @@ AQST	Aquestive Therapeutics, Inc.	NASDAQ	Health Technology	small
 UNTY	Unity Bancorp, Inc.	NASDAQ	Finance	small
 MNPR	Monopar Therapeutics Inc.	NASDAQ	Health Technology	small
 PZZA	Papa John's International, Inc.	NASDAQ	Consumer Services	small
-GAIN	Gladstone Investment Corporation - Business Development Company	NASDAQ	Miscellaneous	small
 LYTS	LSI Industries Inc.	NASDAQ	Producer Manufacturing	small
 OCS	Oculis Holding AG	NASDAQ	Commercial Services	small
+GAIN	Gladstone Investment Corporation - Business Development Company	NASDAQ	Miscellaneous	small
 AEXA	American Exceptionalism Acquisition Corp. A	NYSE	Finance	small
 GRPN	Groupon, Inc.	NASDAQ	Retail Trade	small
 NCDL	Nuveen Churchill Direct Lending Corp.	NYSE	Miscellaneous	small
@@ -2643,7 +2643,6 @@ ARVN	Arvinas, Inc.	NASDAQ	Health Technology	small
 ZOAR	Zoar Limited	AMEX	Electronic Technology	small
 MBVI	M3-Brigade Acquisition VI Corp.	NASDAQ	Finance	small
 PBAM	Private Bancorp of America, Inc.	NASDAQ	Finance	small
-ADAM	Adamas Trust, Inc.	NASDAQ	Finance	small
 CHCT	Community Healthcare Trust Incorporated	NYSE	Finance	small
 PHOE	Phoenix Asia Holdings Limited	NASDAQ	Industrial Services	small
 FPH	Five Point Holdings, LLC	NYSE	Finance	small
@@ -2672,7 +2671,6 @@ TRC	Tejon Ranch Co	NYSE	Finance	small
 XIII	Churchill Capital Corp XIII	NASDAQ	Finance	small
 BTGO	BitGo Holdings, Inc.	NYSE	Technology Services	small
 IPI	Intrepid Potash, Inc	NYSE	Non-Energy Minerals	small
-GOOD	Gladstone Commercial Corporation - Real Estate Investment Trust	NASDAQ	Finance	small
 ESEA	Euroseas Ltd.	NASDAQ	Transportation	small
 PTLO	Portillo's Inc.	NASDAQ	Consumer Services	small
 MDXG	MiMedx Group, Inc	NASDAQ	Health Technology	small
@@ -2681,6 +2679,7 @@ SGML	Sigma Lithium Corporation	NASDAQ	Non-Energy Minerals	small
 WTBA	West Bancorporation	NASDAQ	Finance	small
 PBFS	Pioneer Bancorp, Inc.	NASDAQ	Finance	small
 HPP	Hudson Pacific Properties, Inc.	NYSE	Finance	small
+GOOD	Gladstone Commercial Corporation - Real Estate Investment Trust	NASDAQ	Finance	small
 XMAX	XMAX, Inc.	NASDAQ	Technology Services	small
 WTI	W&T Offshore, Inc.	NYSE	Energy Minerals	small
 GEVO	Gevo, Inc.	NASDAQ	Process Industries	small
@@ -2689,6 +2688,7 @@ VRXA	Veraxa Biotech AG	NASDAQ	Health Technology	small
 PRAA	PRA Group, Inc.	NASDAQ	Commercial Services	small
 ILPT	Industrial Logistics Properties Trust	NASDAQ	Finance	small
 SGU	Star Group L.P.	NYSE	Energy Minerals	small
+ADAM	Adamas Trust, Inc.	NASDAQ	Finance	small
 EMBC	Embecta Corp.	NASDAQ	Health Technology	small
 NGNE	Neurogene Inc.	NASDAQ	Health Technology	small
 ITIC	Investors Title Company	NASDAQ	Finance	small
@@ -2853,7 +2853,6 @@ SPIR	Spire Global, Inc.	NYSE	Technology Services	small
 BLUW	Blue Water Acquisition Corp. III	NASDAQ	Finance	small
 FDBC	Fidelity D & D Bancorp, Inc.	NASDAQ	Finance	small
 DRDB	Roman DBDR Acquisition Corp. II	NASDAQ	Finance	small
-CHMG	Chemung Financial Corp	NASDAQ	Finance	small
 GFUZ	General Fusion Group Ltd.	NASDAQ	Producer Manufacturing	small
 ARL	American Realty Investors, Inc.	NYSE	Finance	small
 LSAK	Lesaka Technologies, Inc.	NASDAQ	Technology Services	small
@@ -2861,6 +2860,7 @@ CBNA	Chain Bridge Bancorp, Inc.	NYSE	Finance	small
 NWFL	Norwood Financial Corp.	NASDAQ	Finance	small
 EGG	Enigmatig Limited	AMEX	Commercial Services	small
 USNA	USANA Health Sciences, Inc.	NYSE	Health Technology	small
+CHMG	Chemung Financial Corp	NASDAQ	Finance	small
 FERA	Fifth Era Acquisition Corp I	NASDAQ	Finance	small
 ISTR	Investar Holding Corporation	NASDAQ	Finance	small
 TWIN	Twin Disc, Incorporated	NASDAQ	Producer Manufacturing	small
@@ -3090,8 +3090,8 @@ CION	CION Investment Corporation	NYSE	Miscellaneous	micro
 MVBF	MVB Financial Corp.	NASDAQ	Finance	micro
 PESI	Perma-Fix Environmental Services, Inc.	NASDAQ	Industrial Services	micro
 MKLY	McKinley Acquisition Corporation	NASDAQ	Finance	micro
-QADR	QDRO Acquisition Corp.	NASDAQ	Finance	micro
 IVAI	Ives Ultra AI Opportunities Inc.	NYSE	Miscellaneous	micro
+QADR	QDRO Acquisition Corp.	NASDAQ	Finance	micro
 RCKT	Rocket Pharmaceuticals, Inc.	NASDAQ	Health Technology	micro
 NUS	Nu Skin Enterprises, Inc.	NYSE	Consumer Non-Durables	micro
 RAC	Rithm Acquisition Corp.	NYSE	Finance	micro
