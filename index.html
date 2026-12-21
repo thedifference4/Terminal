@@ -11965,7 +11965,7 @@ window.FI = (function () {
     });
     s.sug = suggested(s.m, s.ind, s.sec);
     s.stats = Object.keys(D).map((id) => stat(id)).filter((o) => o.n >= 5);
-    const strong = s.stats.filter((o) => !s.sug.includes(o.id) && o.r2 >= 0.25).sort((a, b) => b.r2 - a.r2).slice(0, 5).map((o) => o.id);
+    const strong = s.stats.filter((o) => !s.sug.includes(o.id) && o.r > 0.5 && o.n >= 7).sort((a, b) => b.r2 - a.r2).slice(0, 4).map((o) => o.id);  // positive links only: with so few years a negative fit is mostly chance
     s.strong = strong;
     S.sel = (s.sug.length ? s.sug : strong).slice(0, 2);
     S.proj = null; save(); pick(); layout(); draw();
@@ -11997,7 +11997,7 @@ window.FI = (function () {
     const s = S.subj, D = dset();
     const iR = lastI(s.real), r3 = mean(s.real.slice(Math.max(0, iR - 2), iR + 1)), r10 = mean(s.real.slice(Math.max(0, iR - 9), iR + 1));
     const em = lastV(s.em), em5 = mean((s.em || []).slice(Math.max(0, lastI(s.em) - 4), lastI(s.em) + 1)), emS = s.grp ? lastV(s.grp.med.em) : null;
-    const best = s.stats.slice().sort((a, b) => b.r2 - a.r2)[0];
+    const best = s.stats.filter((o) => o.r > 0 && o.n >= 7).sort((a, b) => b.r2 - a.r2)[0];
     $('#fc-main').innerHTML = `<div class="vc-hd"><span class="t">${esc(s.t === 'co' ? s.k : s.n)}</span><span>${esc(s.t === 'co' ? s.n : '')}</span><span class="s">${esc(s.sec)}${s.ind ? ' · ' + esc(s.ind) : ''} · ${s.m === 'BIST' ? 'Borsa İstanbul' : 'US'}</span>${s.t === 'co' ? `<span class="s" style="margin-left:auto"><a href="#analiz/VCR&vcr=${esc(s.k)}">VCR →</a> · <a href="#analiz/DCF&dcf=${esc(s.k)}">DCF →</a></span>` : ''}</div>
       <div class="kv">${[['REVENUE ' + (lastI(s.rev) === LT() ? 'LTM' : 'FY'), mn(lastV(s.rev)), s.cur + ' mn' + (s.t === 'grp' ? ', sum' : '')],
         ['REAL GROWTH, LAST', pc(s.real[iR]), iR >= 0 ? yr(iR) : '', tone(s.real[iR])], ['REAL GROWTH, 3Y AVG', pc(r3), '10y avg ' + pc(r10), tone(r3)],
@@ -12027,7 +12027,7 @@ window.FI = (function () {
   const serY = (obj) => Object.entries(obj || {}).map(([y, v]) => ({ x: xOf(+y), y: v })).filter((p) => isN(p.y) && +p.x >= +xOf(Y()[0]));
   const chart = (id, ss, o) => { const el = $(id); if (!el) return; const s2 = ss.filter((x) => x.values.length); if (!s2.length) { el.innerHTML = '<p class="note">Not enough history.</p>'; return; }
     const xs = [...new Set(s2.flatMap((x) => x.values.map((p) => +p.x)))].sort((a, b) => a - b).map((t) => new Date(t));
-    TT.chart(el, s2, Object.assign({ xTicks: xs, yFmt: (v) => nf(v, 0) + '%', tipFmt: (v) => pc(v), height: 250 }, o || {})); };
+    TT.chart(el, s2, Object.assign({ xTicks: xs.length > 14 ? xs.filter((x, i) => (xs.length - 1 - i) % 2 === 0) : xs, xTickFmt: (x) => String(x.getUTCFullYear()), yFmt: (v) => nf(v, 0) + '%', tipFmt: (v) => pc(v), height: 250 }, o || {})); };
 
   function draw() {
     const s = S.subj, D = dset();
@@ -12087,7 +12087,7 @@ window.FI = (function () {
     const rows = ps.map(([k, c]) => ({ k, n: c.n, rev: lastV(c.rev), g3: avg(c.g_r, 3), em: lastV(c.em), em5: avg(c.em || [], 5), om: lastV(c.om), roic: lastV(c.roic_r) }));
     const md = (f) => med(rows.map((r) => r[f]));
     el.innerHTML = rows.length ? `<table class="tb vc-tb fc-tb"><tr><th>Company</th><th class="r">Revenue, mn</th><th class="r">Real growth 3y</th><th class="r">EBITDA m.</th><th class="r">EBITDA 5y</th><th class="r">EBIT m.</th><th class="r">ROIC real</th></tr>
-      ${rows.map((r) => `<tr data-s="${r.k}"${s.k === r.k ? ' class="sel"' : ''}><td><b>${r.k}</b> <span class="mu">${esc((r.n || '').slice(0, 26))}</span></td><td class="r">${mn(r.rev)}</td><td class="r ${tone(r.g3)}">${pc(r.g3)}</td><td class="r">${pc(r.em)}</td><td class="r">${pc(r.em5)}</td><td class="r">${pc(r.om)}</td><td class="r">${pc(r.roic)}</td></tr>`).join('')}
+      ${rows.map((r) => `<tr data-s="${r.k}"${s.k === r.k ? ' class="sel"' : ''}><td><b>${r.k}</b> <span class="mu">${esc((r.n || '').slice(0, 14))}</span></td><td class="r">${mn(r.rev)}</td><td class="r ${tone(r.g3)}">${pc(r.g3)}</td><td class="r">${pc(r.em)}</td><td class="r">${pc(r.em5)}</td><td class="r">${pc(r.om)}</td><td class="r">${pc(r.roic)}</td></tr>`).join('')}
       <tr class="tot"><td>Median</td><td></td><td class="r">${pc(md('g3'))}</td><td class="r">${pc(md('em'))}</td><td class="r">${pc(md('em5'))}</td><td class="r">${pc(md('om'))}</td><td class="r">${pc(md('roic'))}</td></tr></table>
       <p class="note">${s.ind ? 'Industry: ' + esc(s.ind) + '. ' : ''}Click a row to open it. Revenue in each company's reporting currency, latest year or LTM.</p>` : '<p class="note">No peers in this terminal.</p>';
     el.querySelectorAll('tr[data-s]').forEach((r) => { r.onclick = () => openCo(r.dataset.s); });
@@ -12103,16 +12103,19 @@ window.FI = (function () {
       // defaults: driver path = last 12 months, then its 5-year average; β, α from the fit only when it is meaningful
       const x = id ? dReal(id) : {}, xs = Object.entries(x).filter(([, v]) => isN(v)).sort((a, b) => a[0] - b[0]).slice(-5).map(([, v]) => v);
       const d5 = isN(mean(xs)) ? mean(xs) : 0, tt = id ? dTTM(id) : null;
+      // long run: a driver cannot outgrow the economy for ever — fade from its latest reading to trend GDP growth by year 5
+      const gL = s.m === 'BIST' ? (isN((S.d.exp.tr || {}).gdp_ny) ? Math.min(4, S.d.exp.tr.gdp_ny) : 3.5) : 2, x0 = isN(tt) ? tt : d5;
+      const xpath = [0, 1, 2, 3, 4].map((k) => x0 + (gL - x0) * k / 4);
       const ok = st && st.n >= 5 && st.r2 >= 0.2 && isN(st.beta);
       const b = ok ? Math.max(0, Math.min(3, st.beta)) : 1;
       const own = mean(s.real.slice(Math.max(0, lastI(s.real) - 4), lastI(s.real) + 1));
-      const a = ok ? st.alpha * 0.5 : isN(own) ? (own - b * d5) * 0.5 : 0;  // half of the historical excess growth persists
+      const a = Math.max(-5, Math.min(5, ok ? st.alpha * 0.5 : isN(own) ? (own - b * d5) * 0.5 : 0));  // half of the historical excess growth persists, at most ±5 pp
       const ex = S.d.exp || {}, tr = s.m === 'BIST', e = tr ? ex.tr || {} : ex.us || {};
       const inf = tr ? [e.cpi_12m, e.cpi_24m, null, null, e.cpi_5y] : [2.5, 2.4, 2.3, 2.3, 2.3];
       if (tr) { const a0 = isN(e.cpi_24m) ? e.cpi_24m : 20, a4 = isN(e.cpi_5y) ? e.cpi_5y : 10; inf[0] = isN(inf[0]) ? inf[0] : a0; inf[1] = a0; inf[2] = a0 + (a4 - a0) / 3; inf[3] = a0 + 2 * (a4 - a0) / 3; inf[4] = a4; }
       const avg5 = (arr) => { const i = lastI(arr || []); return i < 0 ? null : mean(arr.slice(Math.max(0, i - 4), i + 1)); };
       const emL = lastV(s.em || []), tgt = S.mt === 'sec' && s.grp ? lastV(s.grp.med.em) : S.mt === 'last' ? emL : avg5(s.em);
-      S.proj = { id, b, a, x: [isN(tt) ? tt : d5, d5, d5, d5, d5], inf, emL, tgt: isN(tgt) ? tgt : emL, ok };
+      S.proj = { id, b, a, x: xpath, inf, emL, tgt: isN(tgt) ? tgt : emL, ok };
     }
     const P = S.proj, y0 = iB === LT() ? new Date().getUTCFullYear() : Y()[iB];
     const yrs = [1, 2, 3, 4, 5].map((k) => y0 + k);
@@ -12134,7 +12137,7 @@ window.FI = (function () {
         <tr class="tot"><td>Revenue, ${s.cur} mn</td><td class="r">${mn(base)}</td>${out.map((o) => `<td class="r">${mn(o.rev)}</td>`).join('')}</tr>
         <tr><td>EBITDA margin</td><td class="r">${pc(P.emL)}</td>${out.map((o) => `<td class="r">${pc(o.m)}</td>`).join('')}</tr>
         <tr class="tot"><td>EBITDA, ${s.cur} mn</td><td class="r">${isN(P.emL) ? mn(base * P.emL / 100) : '—'}</td>${out.map((o) => `<td class="r">${mn(o.ebitda)}</td>`).join('')}</tr></table>
-      <p class="note">Five-year real growth ${pc(cagrR)} a year against ${pc(mean(s.real.slice(Math.max(0, lastI(s.real) - 9), lastI(s.real) + 1)))} over the last ten years. Defaults: driver = its last 12 months, then its 5-year average; α = half the company's past growth beyond what the driver explains (excess growth fades); inflation ${s.m === 'BIST' ? 'from the TCMB market participants survey (12 and 24 months ahead, then towards the 5-year expectation)' : 'near the Fed target'}. Every cell is editable. Use the result as the revenue line in DCF › Assumptions.</p>`;
+      <p class="note">Five-year real growth ${pc(cagrR)} a year against ${pc(mean(s.real.slice(Math.max(0, lastI(s.real) - 9), lastI(s.real) + 1)))} over the last ten years. Defaults: driver = its last 12 months, fading to trend GDP growth by year five (no market outgrows the economy for ever); α = half the company's past growth beyond what the driver explains (excess growth fades); inflation ${s.m === 'BIST' ? 'from the TCMB market participants survey (12 and 24 months ahead, then towards the 5-year expectation)' : 'near the Fed target'}. Every cell is editable. Use the result as the revenue line in DCF › Assumptions.</p>`;
     el.querySelectorAll('input[data-k]').forEach((b) => { b.onchange = () => { const v = parseFloat(b.value.replace(/\./g, '').replace(',', '.')); if (!isN(v)) return; const k = b.dataset.k;
       if (k === 'x' || k === 'inf') P[k][+b.dataset.i] = v; else P[k] = v; proj(); }; });
     $('#fc-mt2').onchange = (e) => { S.mt = e.target.value; save(); const keep = { x: P.x, inf: P.inf, b: P.b, a: P.a }; S.proj = null; proj(); Object.assign(S.proj, keep); proj(); };
