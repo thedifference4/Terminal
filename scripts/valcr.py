@@ -217,7 +217,9 @@ def company(row, cols, mk, ref, px=None, hist=None):
                     'rr': reinv / nopat * 100 if isn(reinv) and isn(nopat) and nopat > 0 else None,
                     'ts': ts, 'ts_n': ts / nopat * 100 if isn(ts) and isn(nopat) and nopat > 0 else None,
                     'cash': z(v.get('cash')) + z(v.get('sti')), 'nonop': z(v.get('fininv')) + z(v.get('eqinv')),
-                    'debt': debt(v), 'lease': v.get('lease'), 'mi': z(v.get('mi')), 'eqP': v.get('eqP'), 'ebit': v.get('ebit'), 'fe': fe})
+                    'debt': debt(v), 'lease': v.get('lease'), 'mi': z(v.get('mi')), 'eqP': v.get('eqP'), 'ebit': v.get('ebit'), 'fe': fe,
+                    'om': v['ebit'] / v['rev'] * 100 if isn(v.get('ebit')) and isn(v.get('rev')) and v['rev'] > 0 else None,
+                    'em': (v['ebit'] + z(v.get('da'))) / v['rev'] * 100 if isn(v.get('ebit')) and isn(v.get('rev')) and v['rev'] > 0 and isn(v.get('da')) else None})
     # RONIC (incremental return): change in NOPAT / change in invested capital over n = 3 years (2 if history is short),
     # in year-t prices for TRY; skipped when capital barely moved (the ratio is noise then)
     yr = [o for o in out if not o['ltm']]
@@ -343,7 +345,7 @@ def main():
         co[r['s']] = {'n': r['n'], 'm': r['m'], 'u': r.get('u'), 'sec': r.get('sec'), 'ind': r.get('ind'), 'cur': r.get('cur'), 'px': r.get('px'), 'sh': r.get('sh'), 'mc': r.get('mc'), 'w': w, 'rows': out}
         years.update(int(o['y']) for o in out if not o['ltm'])
     Y = sorted(y for y in years if y >= Y0)
-    KEYS = ['roic_r', 'ronic_r', 'g_r', 'rr', 'rr_req', 'ts_n', 'roic', 'g', 'wh', 'pe', 'evn']
+    KEYS = ['roic_r', 'ronic_r', 'g_r', 'rr', 'rr_req', 'ts_n', 'roic', 'g', 'wh', 'pe', 'evn', 'om', 'em']
     AMT = ['rev', 'nopat', 'ic', 'netinv', 'ts', 'cash', 'nonop', 'debt', 'lease', 'mi', 'eqP', 'ni', 'mcy', 'ep']
     slot = lambda o: 'LTM' if o['ltm'] else int(o['y'])
     cols = Y + ['LTM']

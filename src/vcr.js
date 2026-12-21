@@ -48,6 +48,7 @@
     const xs = members(m, sec).map(([, c]) => c[k] && c[k][i]).filter(isN); if (!isN(v) || xs.length < 3) return null;
     return Math.round(xs.filter((x) => x < v).length / xs.length * 100);
   }
+  window.TTvcCSS = CSS;  // shared with FCST (fcst.js)
   const KEYL = { roic_r: 'ROIC (real)', ronic_r: 'RONIC (real, incremental)', g_r: 'Revenue growth (real)', rr: 'Reinvestment rate, actual', rr_req: 'Reinvestment rate, required (g / ROIC)', ts_n: 'Interest tax shield / NOPAT' };
 
   // ---------------------------------------------------------------- shell

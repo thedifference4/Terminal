@@ -27,9 +27,35 @@ SER = {  # id: (title, kind)  kind d = daily → weekly, m monthly, q quarterly
 }
 
 
+# A · ANALYSIS › FCST revenue drivers (monthly / quarterly, from 2000) → data/fred_drv.json, same shape. Kind v volume
+# (real), n nominal value, p price. A series FRED does not have is skipped.
+DRV = {
+    'PCE': ('Personal consumption expenditures', 'm', 'n'), 'PCEC96': ('Real personal consumption', 'm', 'v'),
+    'RSAFS': ('Retail & food services sales', 'm', 'n'), 'RSXFS': ('Retail sales ex food services', 'm', 'n'), 'RSNSR': ('Nonstore (online) retail sales', 'm', 'n'),
+    'RSFSDP': ('Restaurant & bar sales', 'm', 'n'), 'RSGASS': ('Gasoline station sales', 'm', 'n'), 'RSHPCS': ('Health & personal care store sales', 'm', 'n'),
+    'RSCCAS': ('Clothing store sales', 'm', 'n'), 'RSFHFS': ('Furniture store sales', 'm', 'n'), 'RSBMGESD': ('Building materials & garden sales', 'm', 'n'),
+    'RSDBS': ('Food & beverage store sales', 'm', 'n'), 'RSEAS': ('Electronics & appliance store sales', 'm', 'n'), 'RSMVPD': ('Motor vehicle & parts dealer sales', 'm', 'n'),
+    'TOTALSA': ('Light vehicle sales (units)', 'm', 'v'), 'HOUST': ('Housing starts', 'm', 'v'), 'TTLCONS': ('Construction spending', 'm', 'n'),
+    'IPMAN': ('Industrial production: manufacturing', 'm', 'v'), 'IPG3344S': ('Industrial production: semiconductors', 'm', 'v'),
+    'IPG325S': ('Industrial production: chemicals', 'm', 'v'), 'IPG211S': ('Industrial production: oil & gas extraction', 'm', 'v'), 'IPUTIL': ('Industrial production: utilities', 'm', 'v'),
+    'IPG331S': ('Industrial production: primary metals', 'm', 'v'), 'IPG3361T3S': ('Industrial production: motor vehicles & parts', 'm', 'v'),
+    'IPG311A2S': ('Industrial production: food, beverage & tobacco', 'm', 'v'), 'IPG322S': ('Industrial production: paper', 'm', 'v'),
+    'IPG3364S': ('Industrial production: aerospace', 'm', 'v'), 'IPG333S': ('Industrial production: machinery', 'm', 'v'),
+    'GDP': ('Nominal GDP', 'q', 'n'), 'PNFI': ('Business fixed investment', 'q', 'n'), 'Y033RC1Q027SBEA': ('Equipment investment', 'q', 'n'),
+    'Y001RC1Q027SBEA': ('Intellectual property investment (software, R&D)', 'q', 'n'), 'DHLCRC1Q027SBEA': ('Health care spending (PCE)', 'q', 'n'),
+    'REVOLSL': ('Revolving consumer credit (cards)', 'm', 'n'), 'TOTALSL': ('Consumer credit', 'm', 'n'), 'BUSLOANS': ('Business loans (C&I)', 'm', 'n'),
+    'DGORDER': ('Durable goods orders', 'm', 'n'), 'NEWORDER': ('Core capital goods orders', 'm', 'n'), 'TSIFRGHT': ('Freight transportation index', 'm', 'v'),
+    'AIRRPMTSI': ('Airline revenue passenger miles', 'm', 'v'),
+    'CPIAUCSL': ('CPI, all items', 'm', 'p'), 'CUSR0000SAF11': ('CPI: food at home', 'm', 'p'), 'CUSR0000SEFV': ('CPI: food away from home', 'm', 'p'),
+    'CUSR0000SETB01': ('CPI: gasoline', 'm', 'p'), 'CUSR0000SEHF01': ('CPI: electricity', 'm', 'p'), 'CUSR0000SAM': ('CPI: medical care', 'm', 'p'),
+    'CUSR0000SAA': ('CPI: apparel', 'm', 'p'), 'CUSR0000SETA01': ('CPI: new vehicles', 'm', 'p'), 'CUSR0000SAH1': ('CPI: shelter', 'm', 'p'),
+    'CUSR0000SETG01': ('CPI: airline fares', 'm', 'p'), 'CUSR0000SAS': ('CPI: services', 'm', 'p'), 'PPIACO': ('PPI: all commodities', 'm', 'p'),
+    'WPU101': ('PPI: iron & steel', 'm', 'p'), 'PCU325325': ('PPI: chemicals', 'm', 'p'), 'PCOPPUSDM': ('Copper price', 'm', 'p'),
+    'MCOILWTICO': ('WTI crude oil (monthly)', 'm', 'p'), 'MHHNGSP': ('Henry Hub natural gas (monthly)', 'm', 'p'),
+}
 KEY = os.environ.get('FRED_API_KEY', '').strip()
 T0 = time.time()
-BUDGET = 14 * 60  # stay well inside the job timeout
+BUDGET = 17 * 60  # stay well inside the job timeout
 
 
 def api(i):
@@ -91,6 +117,26 @@ def main():
         print('no FRED data fetched', flush=True)
         return
     OUT.write_text(json.dumps({'asof': dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M'), 's': s}, separators=(',', ':')))
+    drivers()
+
+
+def drivers():
+    out = OUT.parent / 'fred_drv.json'
+    old = json.loads(out.read_text()) if out.exists() else {'s': {}}
+    s = {}
+    for i, (t, f, k) in DRV.items():
+        rows = get(i)
+        if not rows:
+            if i in old['s']:
+                s[i] = old['s'][i]
+            print(i, 'failed', flush=True)
+            continue
+        rows = [r for r in rows if r[0] >= '2000-01-01']
+        s[i] = {'t': t, 'f': f, 'k': k, 'd': [a for a, _ in rows], 'v': [round(b, 4) for _, b in rows]}
+        time.sleep(0.4)
+    print('drivers', len(s), 'of', len(DRV), flush=True)
+    if s:
+        out.write_text(json.dumps({'asof': dt.datetime.utcnow().strftime('%Y-%m-%d %H:%M'), 's': s}, separators=(',', ':')))
 
 
 if __name__ == '__main__':

@@ -100,6 +100,7 @@
   [['PORT', 'PORT'], ['MARKOWITZ', 'PORT'], ['MPT', 'PORT'], ['MC', 'MC'], ['MONTECARLO', 'MC'], ['BL', 'BL'], ['BLACKLITTERMAN', 'BL'], ['RISK', 'RISK'], ['VAR', 'RISK'], ['CVAR', 'RISK'], ['STRESS', 'RISK'], ['FACT', 'FACT'], ['FACTOR', 'FACT'], ['APT', 'FACT'], ['ACTV', 'ACTV'], ['IR', 'ACTV'], ['ACTIVE', 'ACTV'], ['BTST', 'BTST'], ['PBT', 'BTST'], ['MACRO', 'MACRO'], ['FRED', 'MACRO'], ['CYCLE', 'MACRO'], ['ALT', 'ALT'], ['SAA', 'ALT'], ['ETFX', 'ETF'], ['PORTFOLIO', 'PORT']].forEach(([k, f]) => { ALIAS[k] = ['port', f]; });
   ['CPIM', 'TUFE', 'CORECPI', 'OKTG'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['eco', 'INFL']; });
   ['VCR', 'ROIC', 'RONIC', 'EVA', 'VALUE'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'VCR']; });
+  ['FCST', 'FORECAST', 'DRIVERS', 'TAHMIN', 'MARGIN'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'FCST']; });
   ['REF', 'DAMODARAN', 'DAMO', 'FRENCH', 'FAMA', 'FF', 'ERP', 'CRP', 'BETAS', 'RESEARCH'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'REF']; });
   ALIAS.BETF = MOVED['funds/BETF']; ALIAS.CARRY = ['fx', 'FRD']; ALIAS.HMAP = ['equity', 'HMAP']; ALIAS.TOP = ['piyasa', 'NEWS'];
   function go(text) {

@@ -12,7 +12,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,7 +29,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/fred.json
+          python3 scripts/drivers.py || true
+          for f in data/fred.json data/fred_drv.json data/dcf/drv.json; do [ -f $f ] && git add $f; done
           git diff --cached --quiet && exit 0
           git commit -m "FRED macro"
           for i in 1 2 3 4 5; do git pull --rebase -X theirs origin main && git push && break; sleep 5; done

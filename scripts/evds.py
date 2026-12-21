@@ -29,8 +29,10 @@ def lookback(dates):
     return 1100
 
 
-def fetch(codes, start, end):
+def fetch(codes, start, end, freq=None):
     q = f"series={'-'.join(codes)}&startDate={start}&endDate={end}&type=json"
+    if freq:  # e.g. daily FX as monthly averages: a 'Frekans: 5' line in the table file
+        q += f"&frequency={freq}&aggregationTypes={'-'.join(['avg'] * len(codes))}"
     err = None
     for b in BASES:
         try:
@@ -61,7 +63,8 @@ def update(p):
         if ds and min(ds) > today - dt.timedelta(days=need): lb = deep
     if not order: lb = 8200  # a new, empty table: fill its whole history (monthly CPI tables go back to 2004)
     start = (today - dt.timedelta(days=lb)).strftime('%d-%m-%Y')
-    items = fetch(codes, start, today.strftime('%d-%m-%Y'))
+    fq = next((l.split(':', 1)[1].strip() for l in lines[:hi] if l.startswith('Frekans:')), None)
+    items = fetch(codes, start, today.strftime('%d-%m-%Y'), fq)
     changed = 0
     for it in items:
         t = it.get('Tarih')

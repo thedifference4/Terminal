@@ -54,6 +54,7 @@ jobs:
           if [ "$MODE" = "usnew" ]; then python3 scripts/usall.py --uni || echo "usall failed, previous list kept"; fi
           python3 scripts/dcfdata.py "$MODE" ${{ github.event.inputs.only }}
           python3 scripts/valcr.py
+          python3 scripts/drivers.py || true
       - name: ETF fundamentals (VCR › ETF)
         continue-on-error: true
         env:

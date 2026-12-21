@@ -117,6 +117,7 @@ def main():
 <script>{read('src/analiz.js')}</script>
 <script>{read('src/acad.js')}</script>
 <script>{read('src/vcr.js')}</script>
+<script>{read('src/fcst.js')}</script>
 <script>{read('src/cpim.js')}</script>
 <script>{read('src/pfcore.js')}</script>
 <script>{read('src/pfrisk.js')}</script>
