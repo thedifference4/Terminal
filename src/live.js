@@ -4,7 +4,7 @@
 (function () {
   if (location.protocol === 'file:') return;
   const URL = 'https://api.github.com/repos/thedifference4/Terminal/contents/data/live.json?ref=live';
-  let etag = '', seen = '';
+  let etag = '', seen = ''; const sent = {};
   const stat = () => document.getElementById('ar-stat');
   async function poll() {
     if (document.visibilityState !== 'visible') return;
@@ -16,8 +16,10 @@
       const j = await r.json();
       if (!j || !j.files || j.updated_iso === seen) return;
       seen = j.updated_iso;
-      window.TTupdate(j.files);
-      const s = stat(); if (s) s.textContent = '⚡ fiyatlar ' + j.updated.slice(-5);
+      window.TT_LIVE = { at: Date.parse(j.updated_iso) || 0, keys: Object.keys(j.files) }; // autorefresh.js: which quote files are live
+      const ch = {}; Object.keys(j.files).forEach((k) => { if (j.files[k] !== sent[k]) ch[k] = sent[k] = j.files[k]; });
+      if (Object.keys(ch).length) (window.TTswap || window.TTupdate)(ch);
+      const s = stat(); if (s && !/sürüm/.test(s.textContent)) s.textContent = '⚡ fiyatlar ' + j.updated.slice(-5);
     } catch (e) { /* offline or rate-limited: try again next minute */ }
   }
   setInterval(poll, 60e3); document.addEventListener('visibilitychange', poll); setTimeout(poll, 2000);

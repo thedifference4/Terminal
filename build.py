@@ -52,7 +52,6 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="refresh" content="1800">
 <title>Ağababa Terminal</title>
 {style}
 <script>{read('vendor/d3.min.js')}</script>
@@ -146,6 +145,13 @@ def main():
         html = html.replace('data-src="makro/index.html#', f'data-src="makro/index.html?v={mv}#')
     except OSError:
         pass
+    # data/manifest.txt: content hash of every embedded data file + one hash of everything else (code, styles, markup).
+    # Open pages poll it (src/autorefresh.js), download only the files whose hash changed and swap them in without a reload.
+    sha = lambda s: hashlib.sha1(s.encode('utf-8')).hexdigest()[:12]
+    shell = html.replace(safe(data_js), '').replace(asof, '').replace(asof.split(' ')[0], '').replace('>' + asof.split(' ')[-1] + '<', '><')
+    man = json.dumps({'asof': asof, 'code': sha(shell), 'files': {k: sha(v) for k, v in raw.items() if v}}, separators=(',', ':'))
+    html = html.replace("window.TT_ASOF = ", 'window.TT_MAN = ' + man + ';\nwindow.TT_ASOF = ', 1)
+    (ROOT / 'data' / 'manifest.txt').write_text(man, encoding='utf-8')
     (ROOT / 'index.html').write_text(html, encoding='utf-8')
     print('index.html built,', len(html), 'bytes, as of', asof)
 

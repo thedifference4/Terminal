@@ -34,8 +34,8 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4 5; do
             python3 build.py >/dev/null
-            git add data index.html
+            git add data index.html data/manifest.txt
             git diff --cached --quiet && exit 0
-            git commit -m "EVDS tables: ${{ github.event.inputs.files }}" && git pull --rebase -X theirs origin main && python3 build.py >/dev/null && git add index.html && (git diff --cached --quiet || git commit -m "Rebuild index.html") && git push && break
+            git commit -m "EVDS tables: ${{ github.event.inputs.files }}" && git pull --rebase -X theirs origin main && python3 build.py >/dev/null && git add index.html data/manifest.txt && (git diff --cached --quiet || git commit -m "Rebuild index.html") && git push && break
             sleep 5
           done
