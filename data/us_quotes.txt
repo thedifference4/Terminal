@@ -1,7 +1,7 @@
 ## metadata
 market: us
 symbols: SPY, QQQ, DIA, AAPL, NVDA, MSFT, TSLA
-timestamp: 2026-12-21T12:05:17.030587
+timestamp: 2026-12-21T12:18:56.365821
 source: yfinance
 successful_count: 7
 failed_count: 0
@@ -10,9 +10,9 @@ failed_count: 0
 symbol	name	market	currency	current_price	volume	market_cap	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
 SPY	State Street SPDR S&P 500 ETF T	us	USD	727.39	99914002		22.07	1.69	1.03	781.62	629.28	51808358
 QQQ	Invesco QQQ Trust, Series 1	us	USD	677.9	64389045		25.46	1.89	0.47	762.86	555.6	47445134
-DIA	State Street SPDR Dow Jones Ind	us	USD	495.34	4381412		19.2		1.41	546.75	450.44	3479382
+DIA	State Street SPDR Dow Jones Ind	us	USD	495.34	4381412		19.2	1.38	1.41	546.75	450.44	3479382
 AAPL	Apple Inc.	us	USD	337.76	146212118	4908390023168	36.59	43.79	0.33	360.83	243.42	44458995
 NVDA	NVIDIA Corporation	us	USD	141.22	380979974	3389279961088	14.8	12.74	0.73	243.37	118.25	226095474
 MSFT	Microsoft Corporation	us	USD	452.15	62871073	3357753737216	23.6	7.14	0.89	559.15	349.2	26279895
-TSLA	Tesla, Inc.	us	USD	393.33	57381647	1554738315264	414.03	17.41	0	498.83	297.38	36499411
+TSLA	Tesla, Inc.	us	USD	393.33	57381647	1554738315264	437.03	17.41	0	498.83	297.38	36499411
 ```
