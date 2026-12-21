@@ -53,7 +53,7 @@
   };
 
   // ---- ticker tape ----
-  dash.draw('tape', (el) => {
+  const tapeItems = () => {
     const items = [];
     const o = first('ozet'); if (o) { items.push(['TLREF', TT.pct(o.tlref), o.tlref_degisim_bp, TT.bp(o.tlref_degisim_bp) + 'bp']); items.push(['AWFC', TT.pct(o.aofm)]); }
     const f = first('fiyatlama'); if (f) items.push(['BILL O/N', TT.pct(f.ima_ortalama_on), f.aofm_farki_bp, TT.bp(f.aofm_farki_bp) + 'bp vs AWFC']);
@@ -64,6 +64,13 @@
     rows('us_quotes').forEach((r) => items.push([r.symbol, N(r.current_price, 2)]));
     rows('bist_tablo').forEach((r) => items.push([r.symbol, N(r.son, 2), r.gun, P(r.gun)]));
     const m = first('makro_ozet'); if (m) { items.push(['CPI Y/Y', TT.pct(m.tufe)]); items.push(['MPC EXP.', TT.pct(m.ppk_ilk)]); }
+    return items;
+  };
+  // second-by-second prices (src/fxstream.js): change the texts of the running tape without restarting it
+  window.TTtape = () => { const it = tapeItems(); document.querySelectorAll('[data-draw="tape"]').forEach((el) => { if (el.children.length !== 2 * it.length) return;
+    Array.from(el.children).forEach((s, i) => { const v = it[i % it.length][1], t = s.childNodes[1]; if (s.firstChild.textContent === it[i % it.length][0] && t && t.nodeType === 3 && t.data !== v) t.data = v; }); }); };
+  dash.draw('tape', (el) => {
+    const items = tapeItems();
     el.replaceChildren();
     const build = () => items.forEach(([k, v, c, ct]) => {
       const s = document.createElement('span'); s.className = 'it';

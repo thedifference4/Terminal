@@ -48,7 +48,7 @@
       const d0 = iso(Date.now() - 800 * DAY), c0 = iso(Date.now() - 440 * DAY); // ~25 months for monthly y/y; 14 months for chokepoints
       const PF = ['portcalls', 'portcalls_tanker', 'portcalls_container', 'portcalls_dry_bulk', 'portcalls_general_cargo', 'portcalls_roro', 'import', 'export', 'import_tanker', 'export_tanker', 'export_container', 'import_container'];
       // Prefer the daily snapshot written by GitHub Actions (data/portwatch.txt, scripts/portwatch.py); live queries only without it.
-      let snap = null; try { const t = (window.TT_RAW || {}).portwatch; if (t && t.trim()) snap = JSON.parse(t); } catch (e) { console.warn('ship snapshot', e); }
+      let snap = null; try { const t = window.TTneed ? await window.TTneed('portwatch') : (window.TT_RAW || {}).portwatch; S.raw = t; if (t && t.trim()) snap = JSON.parse(t); } catch (e) { console.warn('ship snapshot', e); }
       S.src = snap ? 'snapshot ' + snap.updated : 'live';
       let tr, chkP, allPort = [];
       if (snap) { tr = snap.tr || []; chkP = Promise.resolve([{ rows: snap.chk || [] }]); S.portsMissing = (snap.missing || []).length; } else {
@@ -117,6 +117,7 @@
     redraw();
   }
   document.addEventListener('DOMContentLoaded', () => setTimeout(() => { if (S.st === 'idle') load(); }, 1500));
+  document.addEventListener('tt-data', (e) => { if (S.st === 'ok' && e.detail.includes('portwatch') && S.raw !== (window.TT_RAW || {}).portwatch) load(); });
   const ensure = () => { if (S.st === 'idle') load(); return S.st === 'ok'; };
   const NAMES = [];
   const draw = (name, fn) => { NAMES.push(name); dash.draw(name, (el) => { if (!ensure()) { if (!el.closest('.kv')) { el.replaceChildren(); const p = document.createElement('div'); p.className = 'tt-empty'; p.textContent = S.st === 'err' ? 'PortWatch data unavailable: ' + S.err : 'Loading PortWatch data…'; el.appendChild(p); } else el.textContent = S.st === 'err' ? '—' : '…'; return; } fn(el); }); };

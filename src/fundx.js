@@ -43,6 +43,7 @@
     return DB;
   };
   window.FUdb = db;
+  document.addEventListener('tt-data', () => { DB = null; EXTRA = null; });
 
   // ---------------------------------------------------------------- fund card (modal)
   let box = null;
