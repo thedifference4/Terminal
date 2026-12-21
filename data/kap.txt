@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-21 14:02 Istanbul
+updated: 2026-12-21 14:56 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-21	FIN	Finansman	MTN programı kapsamında yurtdışında ihraç edilen borçlanma aracının ihracı	KAP	https://www.kap.org.tr/tr/Bildirim/1714250
+2026-12-21	RYGYO	Özel durum	Kocaeli Gebze 2 Depo İskan Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1714237
 2026-12-21	ISFAK	Finansman	TRFISFAA2622 ISIN Kodlu Finansman Bonosu Kupon Ödemesi ve İtfası (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714212
 2026-12-21	ALKA	Yatırım	İkinci Kağıt Üretim Tesisinde Üretime Başlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714201
 2026-12-21	BALSU	Yeni iş	Satış Sözleşmeleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1714185
@@ -105,7 +107,6 @@ date	code	type	summary	source	url
 2026-12-18	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1713679
 2026-12-18	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1713677
 2026-12-18	CASA	Yönetim	18.12.2026 TARİHLİ OLAĞAN GENEL KURUL HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1713676
-2026-12-18	TVB	Finansman	Yurt İçinde Nitelikli Yatırımcılara İhraç Edilen Sermaye Benzeri Tahvilin 29. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713675
 2026-12-18	DUNYH	Özel durum	Komite Üyelerinde Değişiklik Yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1713633
 2026-12-18	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1713605
 2026-12-18	PASEU	Özel durum	Middle Corridor Multimodal (MCM) ile Uzun Vadeli ve Münhasır Stratejik İş Birliği Anlaşması İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713603
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-17	NETAS	Yeni iş	Alınan STB ve FWA Siparişi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712871
 2026-12-17	ONCSM	Sermaye	Bedelsiz Sermaye Artırımı Tescili Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712868
 2026-12-17	SMRTG	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1712844
-2026-12-17	YEOTK	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1712843
 ```
