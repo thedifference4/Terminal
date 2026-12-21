@@ -2,17 +2,13 @@
 market: fx
 symbols: calendar
 source: doviz.com ekonomik takvim (borsapy)
-timestamp: 2026-12-18T22:59:57
+timestamp: 2026-12-21T10:43:31
 period: next_week
 country_filter: US, EU, DE, GB, JP, CN
 importance: high ve üstü
 ## events
 ```tsv
 date	time	country	event	importance	actual	forecast	previous
-2026-12-23	2026-12-23 16:30:00	US	Çekirdek PCE Deflatör (Aylık)	high			%0,3
-2026-12-23	2026-12-23 16:30:00	US	Dayanıklı Mal Siparişleri (Aylık)	high			%0,2
-2026-12-23	2026-12-23 16:30:00	US	GSYH Büyüme Oranı (Çeyreklik) (Final)	high			%2,2
-2026-12-23	2026-12-23 16:30:00	US	Kişisel Gelir (Aylık)	high			%0,7
-2026-12-23	2026-12-23 16:30:00	US	Kişisel Harcamalar (Aylık)	high			%0,3
+2026-12-31	2026-12-31 04:30:00	CN	NBS İmalat PMI	high			49,4
 ```
 period: next_week
