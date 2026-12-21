@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ZQ=F, SR3=F, ZF=F, UB=F, MBB, VMBS, JAAA, CMBS, BKLN, FLOT
-timestamp: 2026-12-21T15:19:48.606713
+timestamp: 2026-12-21T15:24:06.448450
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	dividend_yield	week_52_high	week_52_low	avg_volume
-ZQ=F	30 Day Federal Funds Futures,Fe	us	USD	95.65	43927		96.3825	95.645	65585
-SR3=F	Three-Month SOFR Futures,Mar-20	us	USD	95.38	123146		99.98	95.375	37
-ZF=F	5-Year T-Note Futures,Mar-2027	us	USD	104.2734	371639		110.2188	103.0312	1354962
-UB=F	Ultra U.S. Treasury Bond Future	us	USD	107.3438	115645		122.9062	102.0312	433780
-MBB	iShares MBS ETF	us	USD	90.7127	280618	4.44	96.97	88.58	6045923
-VMBS	Vanguard Mortgage-Backed Securi	us	USD	44.9547	557440	4.33	47.9	43.95	2420966
-JAAA	Janus Henderson AAA CLO ETF	us	USD	50.61	1732252	5.23	50.82	50.32	8217200
-CMBS	iShares CMBS Bond ETF	us	USD	47.49	3391	3.71	49.89	47.09	63111
-BKLN	Invesco Senior Loan ETF	us	USD	20.445	1219701	6.39	21.07	20.11	12926284
-FLOT	iShares Floating Rate Bond ETF	us	USD	50.715	534968	4.24	51.08	50.67	2242650
+ZQ=F	30 Day Federal Funds Futures,Fe	us	USD	95.65	44017		96.3825	95.645	65585
+SR3=F	Three-Month SOFR Futures,Mar-20	us	USD	95.375	123691		99.98	95.375	37
+ZF=F	5-Year T-Note Futures,Mar-2027	us	USD	104.25	382654		110.2188	103.0312	1354962
+UB=F	Ultra U.S. Treasury Bond Future	us	USD	107.25	117310		122.9062	102.0312	433780
+MBB	iShares MBS ETF	us	USD	90.719	294118	4.44	96.97	88.58	6045923
+VMBS	Vanguard Mortgage-Backed Securi	us	USD	44.954	567767	4.33	47.9	43.95	2420966
+JAAA	Janus Henderson AAA CLO ETF	us	USD	50.61	1770966	5.23	50.82	50.32	8217200
+CMBS	iShares CMBS Bond ETF	us	USD	47.49	3392	3.71	49.89	47.09	63111
+BKLN	Invesco Senior Loan ETF	us	USD	20.44	1256980	6.39	21.07	20.11	12926284
+FLOT	iShares Floating Rate Bond ETF	us	USD	50.715	545207	4.24	51.08	50.67	2242650
 ```
