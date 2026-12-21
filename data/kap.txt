@@ -1,9 +1,10 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-21 12:14 Istanbul
+updated: 2026-12-21 13:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-21	BALSU	Yeni iş	Satış Sözleşmeleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1714185
 2026-12-21	SMRVA	Finansman	TRSSUVYA2821 ISIN Nolu Borçlanma Aracı İhracının Gerçekleşmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1714177
 2026-12-21	OZGYO	Sermaye	İngiltere - REIT Property Limited şirketinin sermaye artırımı hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714174
 2026-12-21	ULUSE	Yönetim	Yönetim Kurulu Üye Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1714169
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-17	SMRTG	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1712844
 2026-12-17	YEOTK	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1712843
 2026-12-17	DURKN	Finansal	Kredi Derecelendirme Notu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712839
-2026-12-16	TAE	Finansal	Finansal Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1712832
 ```
