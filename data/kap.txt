@@ -1,10 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-21 15:06 Istanbul
+updated: 2026-12-21 16:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
-2026-12-21	FIN	Finansman	MTN programı kapsamında yurtdışında ihraç edilen borçlanma aracının ihracı	KAP	https://www.kap.org.tr/tr/Bildirim/1714250
+2026-12-21	PBT	Finansman	Yurtdışı borçlanma aracı ihraç belgesi onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1714342
+2026-12-21	BAGFS	Yönetim	56. Olağan Genel Kurul Toplantı İlanı	KAP	https://www.kap.org.tr/tr/Bildirim/1714331
+2026-12-21	FIN	Finansman	MTN programı kapsamında yurtdışında ihraç edilen borçlanma aracının ihracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714308
+2026-12-21	OMD	Özel durum	Çalışanlara Hisse Edindirme Programı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1714303
+2026-12-21	MIATK	Özel durum	Tripy ile DynaLion Arasında Genişletilmiş Münhasırlık Sözleşmesi Hak.	KAP	https://www.kap.org.tr/tr/Bildirim/1714302
 2026-12-21	RYGYO	Özel durum	Kocaeli Gebze 2 Depo İskan Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1714237
 2026-12-21	ISFAK	Finansman	TRFISFAA2622 ISIN Kodlu Finansman Bonosu Kupon Ödemesi ve İtfası (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714212
 2026-12-21	ALKA	Yatırım	İkinci Kağıt Üretim Tesisinde Üretime Başlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714201
@@ -99,7 +103,6 @@ date	code	type	summary	source	url
 2026-12-18	AKBNK	Finansman	XS3250518761 ISIN Kodlu Tahvilin Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713745
 2026-12-18	ISFAK	Finansman	TRFISFAA2622 ISIN Kodlu Finansman Bonosu Kupon Oranı Açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1713742
 2026-12-18	DNYVA	Finansman	TRFDVYS32720 ISIN Kodlu finansman bonosunun 1.kupon ödemesinin gerçekleştirilememesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713727
-2026-12-18	SMRFA	Finansman	TRFSUMFA2622 ISIN Kodlu Finansman Bonosunun 2. Kuponu ve Ana Parasının Ödenmesi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713717
 2026-12-18	FONET	Yeni iş	Denizli İl Sağlık Müdürlüğü ile imzalanan sözleşme hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713707
 2026-12-18	TUCLK	Yönetim	Güncel Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1713705
 2026-12-18	DAPGM	Özel durum	Yeni Levent Yapı Kullanma İzin Belgesi (İskan) Alımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713695
@@ -113,7 +116,6 @@ date	code	type	summary	source	url
 2026-12-18	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713601
 2026-12-18	ALNUS	Yönetim	Şirketimize Kayyım Görevlendirilmesi ve Genel Müdür Ataması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713583
 2026-12-18	MEKMD	Finansal	Kredi Derecelendirme Notu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1713581
-2026-12-18	LINK	Yönetim	Olağan Genel Kurul Kararlarının Tescili ve İlanı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713558
 2026-12-18	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713468
 2026-12-18	YEOTK	Özel durum	Hisse Devir Sözleşmesi İmzalanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713452
 2026-12-18	ENDAE	Yatırım	Hisse Satın Alma Sözleşmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713450
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-17	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1712881
 2026-12-17	EFOR	Özel durum	Kira sertifikası (sukuk) ihraç ve itfalarına ilişkin bilgilendirme hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712879
 2026-12-17	NETAS	Yeni iş	Alınan STB ve FWA Siparişi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712871
-2026-12-17	ONCSM	Sermaye	Bedelsiz Sermaye Artırımı Tescili Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712868
-2026-12-17	SMRTG	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1712844
 ```

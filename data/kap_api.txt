@@ -1,10 +1,17 @@
 ## metadata
 source: KAP www.kap.org.tr (disclosure/members/byCriteria, BIST şirketleri)
 window: son 7 gün
-updated: 2026-12-21 15:05 Istanbul
+updated: 2026-12-21 16:05 Istanbul
 ## data
 ```tsv
 time	code	company	subject	summary	class	category	period	late	corrective	attach	index
+2026-12-21 16:03	PBT,PBTR	PASHA YATIRIM BANKASI A.Ş.	İhraç Belgesi	Yurtdışı borçlanma aracı ihraç belgesi onayı	Diğer	ODA	-			1	1714342
+2026-12-21 16:00	PBT,PBTR	PASHA YATIRIM BANKASI A.Ş.	İhraç Tavanına İlişkin Bildirim	Yurtdışı borçlanma aracı ihraç belgesi onayı	Özel durum	STT	-			1	1714336
+2026-12-21 15:59	BAGFS	BAGFAŞ BANDIRMA GÜBRE FABRİKALARI A.Ş.	Genel Kurul İşlemlerine İlişkin Bildirim	56. Olağan Genel Kurul Toplantı İlanı	Özel durum	STT	-			2	1714331
+2026-12-21 15:40	FIN,QNBTR	QNB BANK A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	MTN programı kapsamında yurtdışında ihraç edilen borçlanma aracının ihracı	Özel durum	STT	-				1714308
+2026-12-21 15:26	OMD,OSMEN	OSMANLI YATIRIM MENKUL DEĞERLER A.Ş.	Özel Durum Açıklaması (Genel)	Çalışanlara Hisse Edindirme Programı Hk.	Özel durum	ODA	-			1	1714303
+2026-12-21 15:24	MIATK	MİA TEKNOLOJİ A.Ş.	Özel Durum Açıklaması (Genel)	Tripy ile DynaLion Arasında Genişletilmiş Münhasırlık Sözleşmesi Hak.	Özel durum	ODA	-				1714302
+2026-12-21 15:20	ISYAT	İŞ YATIRIM ORTAKLIĞI A.Ş.	Haftalık Rapor	18.12.2026 Tarihli Haftalık Rapor	Diğer	ODA	2026 50. Hafta				1714299
 2026-12-21 14:59	ASGYO	ASCE GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.	Şirket Genel Bilgi Formu		Diğer	STT	-				1714256
 2026-12-21 14:41	FIN,QNBTR	QNB BANK A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)	MTN programı kapsamında yurtdışında ihraç edilen borçlanma aracının ihracı	Özel durum	STT	-				1714250
 2026-12-21 14:24	KZGYO	KUZUGRUP GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.	Şirket Genel Bilgi Formu		Diğer	STT	-				1714243
@@ -954,26 +961,4 @@ time	code	company	subject	summary	class	category	period	late	corrective	attach	i
 2026-12-14 18:27	KZGYO	KUZUGRUP GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.	Payların Geri Alınmasına İlişkin Bildirim	14.12.2026 tarihli pay geri alım işlemleri	Özel durum	STT	-				1711326
 2026-12-14 18:25	GZNMI	GEZİNOMİ SEYAHAT TURİZM TİCARET A.Ş.	Özel Durum Açıklaması (Genel)	Genel Müdür Değişikliği Hakkında	Özel durum	ODA	-				1711325
 2026-12-14 18:24	GLCVY	GELECEK VARLIK YÖNETİMİ A.Ş.	Özel Durum Açıklaması (Genel)	Tahsili Gecikmiş Alacak Portföy Alımı İhale İptali Hk.	Özel durum	ODA	-				1711324
-2026-12-14 18:23	YKB,YKBNK	YAPI VE KREDİ BANKASI A.Ş.	İhraç Tavanına İlişkin Bildirim	Yurtiçinde yapılandırılmış borçlanma aracı ihraç tavanına ilişkin SPK başvurusu	Özel durum	STT	-				1711323
-2026-12-14 18:23	YKB,YKBNK	YAPI VE KREDİ BANKASI A.Ş.	İhraç Tavanına İlişkin Bildirim	Yurtiçinde özkaynak hesaplamasına dahil edilecek nitelikte borçlanma aracı ihraç tavanına ilişkin SPK başvurusu	Özel durum	STT	-				1711322
-2026-12-14 18:23	YKB,YKBNK	YAPI VE KREDİ BANKASI A.Ş.	İzahname (Özet-SPK Onayına Sunulan)	Yurtiçi borçlanma aracı ihraç tavanına ilişkin SPK onayına sunulan taslak Özet	Diğer	ODA	-			1	1711321
-2026-12-14 18:22	YKB,YKBNK	YAPI VE KREDİ BANKASI A.Ş.	İzahname (Sermaye Piyasası Aracı Notu-SPK Onayına Sunulan)	Yurtiçi borçlanma aracı ihraç tavanına ilişkin SPK onayına sunulan taslak Sermaye Piyasası Aracı Notu	Diğer	ODA	-			1	1711320
-2026-12-14 18:22	YKB,YKBNK	YAPI VE KREDİ BANKASI A.Ş.	İzahname (İhraççı Bilgi Dokümanı-SPK Onayına Sunulan)	Yurtiçi borçlanma aracı ihraç tavanına ilişkin SPK onayına sunulan taslak İhraççı Bilgi Dokümanı	Diğer	ODA	-			1	1711319
-2026-12-14 18:22	YKB,YKBNK	YAPI VE KREDİ BANKASI A.Ş.	İhraç Tavanına İlişkin Bildirim	Yurtiçi borçlanma aracı ihraç tavanına ilişkin SPK başvurusu	Özel durum	STT	-				1711318
-2026-12-14 18:21	BAHKM	BAHADIR KİMYA SANAYİ VE TİCARET A.Ş.	Payların Geri Alınmasına İlişkin Bildirim	14 Aralık 2026 Tarihinde Geri Alınan Paylar Hk.	Özel durum	STT	-				1711317
-2026-12-14 18:20	ETILR	ETİLER GIDA VE TİCARİ YATIRIMLAR SANAYİ VE TİCARET A.Ş.	Payların Geri Alınmasına İlişkin Bildirim	Geri alım programının sona ermesi	Özel durum	STT	-				1711316
-2026-12-14 18:19	HLVKS	HALK VARLIK KİRALAMA A.Ş.	Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faizsiz)	Yurtiçi Kira Sertifikası İhracı Nitelikli Yatırımcıya Satışın Tamamlanması Hk.	Özel durum	STT	-				1711315
-2026-12-14 18:19	RNPOL	RAİNBOW POLİKARBONAT SANAYİ TİCARET A.Ş.	Payların Geri Alınmasına İlişkin Bildirim	Pay Geri Alım39	Özel durum	STT	-				1711314
-2026-12-14 18:18	GZNMI	GEZİNOMİ SEYAHAT TURİZM TİCARET A.Ş.	Özel Durum Açıklaması (Genel)	Bağlı Ortaklığın Tasfiyesi Hakkında	Özel durum	ODA	-				1711313
-2026-12-14 18:15	JCRAV	JCR AVRASYA DERECELENDİRME A.Ş.	Kredi Derecelendirmesi	KREDİ DERECELENDİRME BİLDİRİMİ	Özel durum	ODA	-			1	1711309
-2026-12-14 18:14	METRO	METRO TİCARİ VE MALİ YATIRIMLAR HOLDİNG A.Ş.	Şirket Genel Bilgi Formu		Diğer	STT	-				1711308
-2026-12-14 18:13	TUKAS	TUKAŞ GIDA SANAYİ VE TİCARET A.Ş.	Payların Geri Alınmasına İlişkin Bildirim	Payların Geri Alınmasına İlişkin Bildirim	Özel durum	STT	-			1	1711307
-2026-12-14 18:13		KAMUYU AYDINLATMA PLATFORMU	Pay Alım Satım Bildirimi	Pay Alım Satım Bildirimi	Borsa/kurum	ODA	-			1	1711306
-2026-12-14 18:11	INFO,IYF	İNFO YATIRIM MENKUL DEĞERLER A.Ş.	Fiyat Tespit Raporuna İlişkin Analist Raporu (Halka Arza Aracılık Eden Kuruluş Tarafından Hazırlanan)	Platform Turizm Taşımacılık Gıda İnşaat Temizlik Hizmetleri Sanayi Ve Ticaret A.Ş. Fiyat Tespit Raporuna İlişkin Analist Raporu	Diğer	ODA	-			1	1711295
-2026-12-14 18:11	INFO,IYF	İNFO YATIRIM MENKUL DEĞERLER A.Ş.	Fiyat Tespit Raporuna İlişkin Analist Raporu (Halka Arza Aracılık Eden Kuruluş Tarafından Hazırlanan)	Platform Turizm Taşımacılık Gıda İnşaat Temizlik Hizmetleri Sanayi Ve Ticaret A.Ş. Fiyat Tespit Raporuna İlişkin 2. Analist Raporu	Diğer	ODA	-			1	1711294
-2026-12-14 18:11	GEDIK	GEDİK YATIRIM MENKUL DEĞERLER A.Ş.	Şirket Genel Bilgi Formu		Diğer	STT	-				1711293
-2026-12-14 18:11	OYLUM	OYLUM SINAİ YATIRIMLAR A.Ş.	Payların Geri Alınmasına İlişkin Bildirim	Payların Geri Alınmasına İlişkin Bildirim	Özel durum	STT	-				1711292
-2026-12-14 18:10	BNTAS	BANTAŞ BANDIRMA AMBALAJ SANAYİ VE TİCARET A.Ş.	Payların Geri Alınmasına İlişkin Bildirim	Payların Geri Alınmasına İlişkin Bildirim	Özel durum	STT	-				1711291
-2026-12-14 18:10	OZKGY	ÖZAK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.	Finansal Duran Varlık Edinimi	İngiltere'de Bağlı Ortaklık Kurulması Hk.	Özel durum	ODA	-				1711290
-2026-12-14 18:10	OZKGY	ÖZAK GAYRİMENKUL YATIRIM ORTAKLIĞI A.Ş.	Özel Durum Açıklaması (Genel)	Bağlı Ortaklık Sermaye Artırımına İştirak Edilmesi Hak.	Özel durum	ODA	-				1711289
 ```
