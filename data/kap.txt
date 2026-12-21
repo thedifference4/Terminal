@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-21 12:06 Istanbul
+updated: 2026-12-21 12:14 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-21	SMRVA	Finansman	TRSSUVYA2821 ISIN Nolu Borçlanma Aracı İhracının Gerçekleşmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1714177
+2026-12-21	OZGYO	Sermaye	İngiltere - REIT Property Limited şirketinin sermaye artırımı hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714174
+2026-12-21	ULUSE	Yönetim	Yönetim Kurulu Üye Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1714169
 2026-12-21	AKSEN	Yatırım	Afyon Karahisar Depolamalı Rüzgar Enerjisi Santrali?ne İlişkin Tedarik Sözleşmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714162
 2026-12-21	KLVKS	Finansman	TRDKLVK32716 ISIN Kodlu Yurtiçi Kira Sertifikalarının Kupon Ödemesinin Gerçekleştirilmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714148
 2026-12-21	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1714128
@@ -101,7 +104,6 @@ date	code	type	summary	source	url
 2026-12-18	CASA	Yönetim	18.12.2026 TARİHLİ OLAĞAN GENEL KURUL HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1713676
 2026-12-18	TVB	Finansman	Yurt İçinde Nitelikli Yatırımcılara İhraç Edilen Sermaye Benzeri Tahvilin 29. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713675
 2026-12-18	EKTVK	Finansman	Şirketimiz Tarafından İhraç Edilmiş Olan TRDEVKSA2659 ISIN Kodlu Kira Sertifikasının İtfası Hk. (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713662
-2026-12-18	ERGLI	Finansman	Finansman Bonosu İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1713656
 2026-12-18	DUNYH	Özel durum	Komite Üyelerinde Değişiklik Yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1713633
 2026-12-18	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1713605
 2026-12-18	PASEU	Özel durum	Middle Corridor Multimodal (MCM) ile Uzun Vadeli ve Münhasır Stratejik İş Birliği Anlaşması İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713603
@@ -118,7 +120,6 @@ date	code	type	summary	source	url
 2026-12-17	KARTN	Özel durum	Yetkili İşçi Sendikası İle Yürütülen Toplu İş Sözleşmesi Görüşmeleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713411
 2026-12-17	CWENE	Özel durum	CW Solar Cell Enerji A.Ş. Kayıtlı Sermaye Sistemine Geçiş Başvurusu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713410
 2026-12-17	MARTI	Yatırım	Yeni Bağlı Ortaklık Kuruluşu ve Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1713408
-2026-12-17	IZINV	Yönetim	Yönetim Kurulu Üyesi İstifası ve Yeni Görevlendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1713403
 2026-12-17	IMASM	Sermaye	Sermaye Artırımından Elde Edilecek Fonun Kullanım Yerlerine İlişkin Güncelleme Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713387
 2026-12-17	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713383
 2026-12-17	GWIND	Temettü	Nakit Kar Payı Ödeme Tarihi	KAP	https://www.kap.org.tr/tr/Bildirim/1713382
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-17	YEOTK	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1712843
 2026-12-17	DURKN	Finansal	Kredi Derecelendirme Notu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712839
 2026-12-16	TAE	Finansal	Finansal Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1712832
-2026-12-16	DGNMO	Özel durum	Kurumsal Yönetim Komitesi Üyelerinin Yeniden Belirlenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712824
 ```
