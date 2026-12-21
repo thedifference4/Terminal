@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-18 22:55 Istanbul
+updated: 2026-12-21 09:05 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-21	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı.	KAP	https://www.kap.org.tr/tr/Bildirim/1713980
+2026-12-21	ASTOR	Yeni iş	Yeni Tedarik Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713979
+2026-12-20	ASTOR	Özel durum	BIST Pay Endeksleri Dönemsel Değişiklikleri ve Kurumsal Bilgilendirme Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713977
+2026-12-20	ICUGS	Yönetim	Ana Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1713976
+2026-12-20	ICUGS	Sermaye	Sermaye Tavanı Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1713975
+2026-12-19	YYLGD	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713972
+2026-12-18	EKIM	Geri alım	18 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713969
 2026-12-18	EBEBK	Yönetim	Bağımsız Yönetim Kurulu Üyesi Adayına İlişkin SPK Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1713960
 2026-12-18	BEYAZ	Özel durum	Şirket Unvan Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1713952
 2026-12-18	KLYPV	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713948
@@ -35,11 +42,8 @@ date	code	type	summary	source	url
 2026-12-18	PCILT	Geri alım	18.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713886
 2026-12-18	TCELL	Finansman	Uzun vadeli kredi sözleşmesinin imzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713885
 2026-12-18	EUKYO	Ortak işlemi	Pay Alım Bildirimi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713883
-2026-12-18	RNPOL	Geri alım	Pay Geri Alım42	KAP	https://www.kap.org.tr/tr/Bildirim/1713882
 2026-12-18	ETYAT	Ortak işlemi	Pay Alım Bildirimi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713881
-2026-12-18	BORSK	Geri alım	18.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713880
 2026-12-18	EUYO	Ortak işlemi	Pay Alım Bildirimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713879
-2026-12-18	ENERY	Geri alım	18.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713877
 2026-12-18	KZGYO	Özel durum	Bağlı ortaklığa sermaye taahhütü ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713876
 2026-12-18	KZGYO	Yönetim	Genel Müdür Ataması hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713873
 2026-12-18	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713867
@@ -102,7 +106,6 @@ date	code	type	summary	source	url
 2026-12-17	MARTI	Yatırım	Yeni Bağlı Ortaklık Kuruluşu ve Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1713408
 2026-12-17	IZINV	Yönetim	Yönetim Kurulu Üyesi İstifası ve Yeni Görevlendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1713403
 2026-12-17	FLAP	Yönetim	A GRUBU İMTİYAZLI PAYLAR OLAĞANÜSTÜ ÖZEL KURUL SONUÇLARI (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713396
-2026-12-17	BEYAZ	Yönetim	A GRUBU İMTİYAZLI PAYLAR OLAĞANÜSTÜ ÖZEL KURUL SONUÇLARI (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1713389
 2026-12-17	IMASM	Sermaye	Sermaye Artırımından Elde Edilecek Fonun Kullanım Yerlerine İlişkin Güncelleme Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713387
 2026-12-17	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713383
 2026-12-17	GWIND	Temettü	Nakit Kar Payı Ödeme Tarihi	KAP	https://www.kap.org.tr/tr/Bildirim/1713382
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-16	GWIND	Temettü	Nakit Kar Payı Ödeme Tarihi	KAP	https://www.kap.org.tr/tr/Bildirim/1712682
 2026-12-16	SEGYO	Sermaye	Revize Fon Kullanım Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1712680
 2026-12-16	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712676
-2026-12-16	YKB	Özel durum	Toplu İş Sözleşmesi görüşmelerine başlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1712673
-2026-12-16	MEDTR	Birleşme	Devralma Suretiyle Kolaylaştırılmış Usulde Birleşme İşlemine İlişkin SPK Başvurusu (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1712671
-2026-12-16	GUNDG	Yatırım	Yatırımcı İlişkileri Yöneticisi Görevlendirilmesi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1712666
 ```

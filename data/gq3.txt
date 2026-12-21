@@ -1,7 +1,7 @@
 ## metadata
 market: us
 symbols: 2YY=F, ZT=F, ZN=F, ZB=F, TUR, CEW
-timestamp: 2026-12-18T19:57:47.543632
+timestamp: 2026-12-21T06:04:17.419516
 source: yfinance
 successful_count: 6
 failed_count: 0
@@ -9,9 +9,9 @@ failed_count: 0
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
 2YY=F	2-Year Yield Futures,Dec-2026	us	USD	4.82	1			4.885	3.376	22
-ZT=F	2-Year T-Note Futures,Mar-2027	us	USD	101.8125	451120			104.5391	101.5469	910356
-ZN=F	10-Year T-Note Futures,Mar-2027	us	USD	106.2031	981281			114.375	103.8906	2213007
-ZB=F	U.S. Treasury Bond Futures,Mar-	us	USD	106.4375	215067			119.5938	101.1562	503276
-TUR	iShares MSCI Turkey ETF	us	USD	27.83	151531	9	2.85	43.98	26.94	172341
-CEW	WisdomTree Emerging Currency St	us	USD	19.22	24952		2.43	20.56	17.8	4990
+ZT=F	2-Year T-Note Futures,Mar-2027	us	USD	101.832	23457			104.5391	101.5469	896139
+ZN=F	10-Year T-Note Futures,Mar-2027	us	USD	106.2188	68676			114.375	103.8906	2179059
+ZB=F	U.S. Treasury Bond Futures,Mar-	us	USD	106.4062	23497			119.5938	101.1562	495583
+TUR	iShares MSCI Turkey ETF	us	USD	27.88	196112	9.01	2.85	43.98	26.94	172712
+CEW	WisdomTree Emerging Currency St	us	USD	19.1762	24995		2.43	20.56	17.8	5303
 ```
