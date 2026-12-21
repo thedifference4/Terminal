@@ -97,13 +97,14 @@ def merge_deep_us(raw, deep):
     if not deep or not deep.get('periods') or not fy:
         return raw
     old = [(p, i) for i, p in enumerate(deep['periods']) if p < min(fy)]
-    if not old:
-        return raw
+    di = {p: i for i, p in enumerate(deep['periods'])}
     items = {}
     for k in set(raw['items']) | set(deep['items']):
         a = raw['items'].get(k) or [None] * len(raw['periods'])
         b = deep['items'].get(k) or [None] * len(deep['periods'])
-        items[k] = [b[i] for _, i in old] + list(a)
+        # Yahoo's oldest year is often incomplete: fill its gaps from the 10-K
+        a = [x if x is not None or p not in di else b[di[p]] for x, p in zip(a, raw['periods'])]
+        items[k] = [b[i] for _, i in old] + a
     return {**raw, 'periods': [p for p, _ in old] + raw['periods'], 'items': items}
 
 

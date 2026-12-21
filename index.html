@@ -9750,9 +9750,9 @@ window.FI = (function () {
   // US: data/dcf/deepus/SYM.json (scripts/secdeep.py, SEC 10-K XBRL) holds fiscal years older than Yahoo's four or five
   function mergeDeepUS(raw, deep) {
     const fy = raw.periods.filter((p) => !/^LTM/.test(p)).sort()[0];
-    const old = (deep.periods || []).map((p, i) => [p, i]).filter(([p]) => fy && p < fy);
+    const old = (deep.periods || []).map((p, i) => [p, i]).filter(([p]) => fy && p < fy), di = new Map((deep.periods || []).map((p, i) => [p, i]));
     if (!old.length) return null;
-    const items = {}; new Set([...Object.keys(raw.items), ...Object.keys(deep.items || {})]).forEach((k) => { const d = (deep.items || {})[k] || [], r = raw.items[k] || raw.periods.map(() => null); items[k] = old.map(([, i]) => d[i] ?? null).concat(r); });
+    const items = {}; new Set([...Object.keys(raw.items), ...Object.keys(deep.items || {})]).forEach((k) => { const d = (deep.items || {})[k] || [], r = (raw.items[k] || raw.periods.map(() => null)).map((x, j) => x ?? (di.has(raw.periods[j]) ? d[di.get(raw.periods[j])] ?? null : null)); items[k] = old.map(([, i]) => d[i] ?? null).concat(r); });
     return Object.assign({}, raw, { periods: old.map(([p]) => p).concat(raw.periods), items });
   }
   const finSt = () => (S.finLong !== false && S.stL) || S.st;
