@@ -29,7 +29,7 @@
   LOADERS['t:'] = (g) => fetch('tbb/' + g.slice(2) + '.json?v=' + BV).then((r) => { if (r.status === 404) throw new Error('not downloaded yet: the TBB history is still being fetched'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((raw) => prep(raw, g));
   // whole EVDS datagroups (data45/, page 4's files) as tables with one column: groups 'e:<category>/<datagroup>'
   const EVF = { 'AYLIK': 'monthly', 'ÜÇ AYLIK': 'quarterly', 'YILLIK': 'yearly', 'ALTI AYLIK': 'half-yearly' };
-  LOADERS['e:'] = (g) => fetch((g.startsWith('tuik:') ? 'tuik/d/' + g.slice(5) : 'data45/' + g.split('/').pop()) + '.json?v=' + encodeURIComponent(window.TT_ASOF || '')).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((x) => {
+  LOADERS['e:'] = (g) => fetch((g.startsWith('tuik:') ? 'tuik/d/' + g.slice(5) : 'data45/' + g.split('/').pop()) + (g.startsWith('tuik:') ? '.json.gz?v=' : '.json?v=') + encodeURIComponent(window.TT_ASOF || '')).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return window.TTgunzip(r); }).then((x) => {
     const qe = x.f === 'ÜÇ AYLIK';   // EVDS dates a quarter by its first month, the bank statements by the last: use the last
     const rows = {}; x.d.forEach((d, t) => { const m = +d.slice(5, 7); rows[qe && m % 3 === 1 ? d.slice(0, 5) + String(m + 2).padStart(2, '0') + '-01' : d] = x.v.map((v) => v[t]); });
     const j = prep({ items: x.n.map((n, i) => ({ n: n || x.c[i], code: x.c[i] })), cols: ['Değer'], rows, title: x.t, group: x.t, unit: '', evds: true }, g);

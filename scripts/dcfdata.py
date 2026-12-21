@@ -19,6 +19,7 @@ Modes:
   us       US statements only (Yahoo Finance fundamentals timeseries; SEC frames when the SEC_USER_AGENT secret is set)
 """
 import datetime as dt
+import gzip
 import json
 import math
 import os
@@ -546,9 +547,9 @@ def market_inputs():
                        'gdp_ny': last('TP.PKAUO.S07.B.U'), 'usd_12m': last('TP.PKAUO.S05.C.U'), 'usd_ye': last('TP.PKAUO.S05.B.U'),
                        'policy_12m': last('TP.PKAUO.S04.D.U'), 'policy_24m': last('TP.PKAUO.S04.E.U')}
     # TÜİK CPI, annual December change by year (to restate reported TRY growth in real terms)
-    p = ROOT / 'makro' / 'tuik' / 'd' / 'DF_TUFE_SDMX_TT10.json'
+    p = ROOT / 'makro' / 'tuik' / 'd' / 'DF_TUFE_SDMX_TT10.json.gz'
     if p.exists():
-        d = json.loads(p.read_text(encoding='utf-8'))
+        d = json.loads(gzip.decompress(p.read_bytes()))
         ann = dict(zip(d['d'], d['v'][d['n'].index('Annual rate of change (%)')]))
         m['cpi_dec'] = {k[:4]: v for k, v in ann.items() if k[5:7] == '12' and v is not None}
         lastk = max(k for k, v in ann.items() if v is not None)

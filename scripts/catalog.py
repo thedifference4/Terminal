@@ -147,7 +147,7 @@ def tuik():
             multi = len(fl['files']) > 1
             out.append({'id': 'u:' + x['p'], 's': 'tuik', 'p': [th[0] or 'Other', th[1] if th[1] != th[0] else '', th[2] if th[2] not in (th[0], th[1]) else ''],
                         't': (fl.get('tr') or fl['id']) + (f' ({x["f"].lower()})' if multi else ''), 'f': FREQ.get(x['f'], '?'), 'u': '',
-                        'a': x.get('first', ''), 'z': x.get('last', ''), 'n': x.get('series', 0), 'file': f'tuik/{x["p"]}', 'k': 'cv', 'kb': x.get('kb')})
+                        'a': x.get('first', ''), 'z': x.get('last', ''), 'n': x.get('series', 0), 'file': f'tuik/{x["p"]}.gz', 'k': 'cv', 'kb': x.get('kb')})
     return out
 
 

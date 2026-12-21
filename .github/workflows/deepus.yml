@@ -23,7 +23,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # the source refuses requests without this secret: stop with a note instead of failing on every run
+  key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      ok: ${{ steps.k.outputs.ok }}
+    steps:
+      - id: k
+        env:
+          K: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          if [ -n "$K" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::warning::SEC_USER_AGENT secret is not set (a name and e-mail, required by the SEC); nothing fetched"; fi
   run:
+    needs: key
+    if: needs.key.outputs.ok == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 125
     steps:

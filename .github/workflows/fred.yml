@@ -10,7 +10,21 @@ permissions:
   contents: write
 
 jobs:
+  # the source refuses requests without this secret: stop with a note instead of failing on every run
+  key:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      ok: ${{ steps.k.outputs.ok }}
+    steps:
+      - id: k
+        env:
+          K: ${{ secrets.FRED_API_KEY }}
+        run: |
+          if [ -n "$K" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::warning::FRED_API_KEY secret is not set (free key: fredaccount.stlouisfed.org/apikeys); nothing fetched"; fi
   run:
+    needs: key
+    if: needs.key.outputs.ok == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

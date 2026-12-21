@@ -1,3 +1,5 @@
+// JSON that may be stored gzipped (tuik/d/*.json.gz): inflate on the gzip magic bytes, else the server already decoded it
+window.TTgunzip = (r) => r.arrayBuffer().then((b) => { const u = new Uint8Array(b); return (u[0] === 0x1f && u[1] === 0x8b ? new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text() : new TextDecoder().decode(u)); }).then((t) => JSON.parse(t));
 // Minimal offline runtime: runs the terminal's loaders, calculations and drawings on embedded data.
 (function () {
   const RAW = window.TT_RAW || {};
