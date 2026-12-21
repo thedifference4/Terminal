@@ -1,6 +1,6 @@
 ## metadata
-source: Investing.com sovereign CDS (5Y, USD) · scripts/cds.py · 20 of 29 countries quoted this run; the rest keep their last quote and date
-updated: 2026-12-21 16:41 Istanbul
+source: Investing.com sovereign CDS (5Y, USD) · scripts/cds.py · 15 of 29 countries quoted this run; the rest keep their last quote and date
+updated: 2026-12-21 18:25 Istanbul
 ## data
 ```tsv
 country	sp	cds5y	var1m	var6m	pd	date
@@ -22,14 +22,14 @@ United States	AA+	32.32			0.54	17 Dec
 China	A+	34.53			0.58	18 Dec
 Canada	AAA	39.60	0.00	0.00	0.66	26 Nov
 Belgium	AA-	46.18	18.44	153.04	0.77	22 Nov
-Greece	BBB	48.91			0.82	15 Dec
-Italy	BBB+	58.07			0.97	17 Dec
+Greece	BBB	49.09			0.82	17 Dec
+Italy	BBB+	58.06			0.97	17 Dec
 Israel	A	60.72			1.01	17 Dec
 France	A+	77.88			1.30	17 Dec
 India	BBB	87.67	0.00	0.00	1.46	26 Nov
 Mexico	BBB	99.00			1.65	18 Dec
 Indonesia	BBB	105.81			1.76	18 Dec
-Brazil	BB	142.30			2.37	18 Dec
+Brazil	BB	142.29			2.37	18 Dec
 South Africa	BB	143.14			2.39	17 Dec
 Turkey	BB-	286.72			4.78	17 Dec
 Egypt	B	356.01			5.93	17 Dec
