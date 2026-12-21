@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: EWT, EWA, EWC, EWL, EWP, EWI, KSA, EZA, EPOL, VNM
-timestamp: 2026-12-21T15:22:55.641908
+timestamp: 2026-12-21T15:33:14.701014
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-EWT	iShares MSCI Taiwan ETF	us	USD	78.27	1532392	18.42		1.08	118.47	61.85	8361765
-EWA	iShares MSCI Australia Index Fu	us	USD	26.405	544978	19.02		3.04	30.48	25.35	2801969
-EWC	iShares MSCI Canada Index Fund	us	USD	56.5699	138099	18.22		1.3	62.71	52.97	2292314
-EWL	iShares MSCI Switzerland ETF	us	USD	61.37	76480	25.98	1.42	1.72	66.56	55.97	669485
-EWP	iShares MSCI Spain ETF	us	USD	54.58	70337	13.54	2	2.92	63.44	51.43	596436
-EWI	iShares MSCI Italy ETF	us	USD	54.43	35181	13.12		3.38	63.76	50.48	610396
-KSA	iShares MSCI Saudi Arabia ETF	us	USD	33.94	121975	14.02		2.91	40.83	33.29	728844
-EZA	iShares MSCI South Africa Index	us	USD	59.896	71063	10.1	1.3	8.31	81.76	56.08	175004
-EPOL	iShares MSCI Poland ETF	us	USD	39.58	83111	10.89		3.59	46.03	34.3	636446
-VNM	VanEck Vietnam ETF	us	USD	15.325	133142	10.93		0.23	19.85	15.32	478658
+EWT	iShares MSCI Taiwan ETF	us	USD	78.455	1595536	18.46	1.35	1.08	118.47	61.85	8361765
+EWA	iShares MSCI Australia Index Fu	us	USD	26.4	624862	19.02	0.41	3.04	30.48	25.35	2801969
+EWC	iShares MSCI Canada Index Fund	us	USD	56.56	155343	18.22	1.75	1.3	62.71	52.97	2292314
+EWL	iShares MSCI Switzerland ETF	us	USD	61.4	83524	26	1.42	1.72	66.56	55.97	669485
+EWP	iShares MSCI Spain ETF	us	USD	54.59	73494	13.54	2	2.92	63.44	51.43	596436
+EWI	iShares MSCI Italy ETF	us	USD	54.395	43260	13.11	1.65	3.38	63.76	50.48	610396
+KSA	iShares MSCI Saudi Arabia ETF	us	USD	33.95	142908	13.17		2.91	40.83	33.29	728844
+EZA	iShares MSCI South Africa Index	us	USD	59.9725	72160	10.12	1.3	8.31	81.76	56.08	175004
+EPOL	iShares MSCI Poland ETF	us	USD	39.585	95398	10.89		3.59	46.03	34.3	636446
+VNM	VanEck Vietnam ETF	us	USD	15.34	139506	10.94		0.23	19.85	15.32	478658
 ```
