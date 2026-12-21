@@ -1,20 +1,20 @@
 ## metadata
-window: 2025-12-31 .. 2026-12-21
+window: 2025-12-31 .. 2026-12-22
 base_currency: TRY
 fx_series: USD (borsapy/canlidoviz)
 resolved: ISGYO=bist, TRGYO=bist, ZRGYO=bist, OZKGY=bist, ISGSY=bist, GOZDE=bist, HDFGS=bist, VERTU=bist, KLGYO=bist, SNGYO=bist
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-TRGYO	bist	TRY	last	2025-12-31	2026-12-21	70.3	83.2	0.1835	-0.0116
-ISGSY	bist	TRY	last	2025-12-31	2026-12-21	11.5837	10.12	-0.1264	-0.2704
-ISGYO	bist	TRY	last	2025-12-31	2026-12-21	20.9128	16.6	-0.2062	-0.3371
-GOZDE	bist	TRY	last	2025-12-31	2026-12-21	21.72	16.39	-0.2454	-0.3698
-OZKGY	bist	TRY	last	2025-12-31	2026-12-21	14.032	10.5	-0.2517	-0.3751
-ZRGYO	bist	TRY	last	2025-12-31	2026-12-21	23.3189	15.8	-0.3224	-0.4341
-VERTU	bist	TRY	last	2025-12-31	2026-12-21	42.3	26.84	-0.3655	-0.4701
-KLGYO	bist	TRY	last	2025-12-31	2026-12-21	6.09	3.07	-0.4959	-0.579
-SNGYO	bist	TRY	last	2025-12-31	2026-12-21	4.54	2.07	-0.5441	-0.6192
-HDFGS	bist	TRY	last	2025-12-31	2026-12-21	3.15	1.16	-0.6317	-0.6924
+TRGYO	bist	TRY	last	2025-12-31	2026-12-18	70.3	84.15	0.197	0.0001
+ISGSY	bist	TRY	last	2025-12-31	2026-12-18	11.5837	10.17	-0.122	-0.2664
+ISGYO	bist	TRY	last	2025-12-31	2026-12-18	20.9128	16.41	-0.2153	-0.3444
+OZKGY	bist	TRY	last	2025-12-31	2026-12-18	14.032	10.53	-0.2496	-0.373
+GOZDE	bist	TRY	last	2025-12-31	2026-12-18	21.72	16.16	-0.256	-0.3783
+ZRGYO	bist	TRY	last	2025-12-31	2026-12-18	23.3189	15.81	-0.322	-0.4335
+VERTU	bist	TRY	last	2025-12-31	2026-12-18	42.3	28.26	-0.3319	-0.4418
+KLGYO	bist	TRY	last	2025-12-31	2026-12-18	6.09	3.08	-0.4943	-0.5774
+SNGYO	bist	TRY	last	2025-12-31	2026-12-18	4.54	2.04	-0.5507	-0.6246
+HDFGS	bist	TRY	last	2025-12-31	2026-12-18	3.15	1.17	-0.6286	-0.6897
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.
