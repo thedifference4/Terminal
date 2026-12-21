@@ -1,16 +1,16 @@
 ## metadata
 market: us
 symbols: ^OVX, ^GVZ, ^VXEEM, ^VXTLT, ^VXSLV
-timestamp: 2026-12-21T17:54:39.201481
+timestamp: 2026-12-21T18:05:03.138647
 source: yfinance
 successful_count: 5
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	week_52_high	week_52_low
-^OVX	CBOE Crude Oil Volatility Index	us	USD	37.76	125.99	28.4
+^OVX	CBOE Crude Oil Volatility Index	us	USD	37.75	125.99	28.4
 ^GVZ	CBOE Gold Volatility Index	us	USD	27.71	48.68	21.22
-^VXEEM	CBOE EMERGING MARKETS ETF VOLAT	us	USD	28.38	53.37	15.75
-^VXTLT	CBOE 20+ Year Treasury Bond ETF	us	USD	12.03	19.17	9
-^VXSLV	CBOE SILVER ETF VOLATILITY INDE	us	USD	49.6	124.37	34.96
+^VXEEM	CBOE EMERGING MARKETS ETF VOLAT	us	USD	28.27	53.37	15.75
+^VXTLT	CBOE 20+ Year Treasury Bond ETF	us	USD	12.12	19.17	9
+^VXSLV	CBOE SILVER ETF VOLATILITY INDE	us	USD	49.57	124.37	34.96
 ```

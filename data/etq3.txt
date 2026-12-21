@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLRE, SMH, IBIT, GLD, SLV, USO, VUG, VTV, SCHD, MTUM
-timestamp: 2026-12-21T17:53:03.152277
+timestamp: 2026-12-21T18:03:26.265941
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLRE	State Street Real Estate Select	us	USD	43.9695	3473087	29.36		3.3	46.455	39.725	7700966
-SMH	VanEck Semiconductor ETF	us	USD	461.1	5163049	24.9		0.25	671.83	357.77	10263852
-IBIT	iShares Bitcoin Trust ETF	us	USD	25.405	42602251			0	55.6	24.02	56629115
-GLD	SPDR Gold Shares	us	USD	331.7307	3414007		1.95	0	509.7	313.96	9305957
-SLV	iShares Silver Trust	us	USD	37.9801	9408435			0	109.83	34.48	20285804
-USO	United States Oil Fund	us	USD	137.22	785635			0	171.82	67.35	4418657
-VUG	Vanguard Morningstar Growth ETF	us	USD	82.98	8396112	26.95		0.42	93	69.6333	7912373
-VTV	Vanguard Morningstar Value ETF	us	USD	220.39	2108401	18.53	2.91	1.87	231.99	190.47	3107398
-SCHD	Schwab US Dividend Equity ETF	us	USD	34.1267	18766951	18.36		2.98	36.38	27.28	25879033
-MTUM	iShares MSCI USA Momentum Facto	us	USD	66.995	889400	24.84		0.71	86.3975	57.355	5162200
+XLRE	State Street Real Estate Select	us	USD	44	3517058	30.73		3.3	46.455	39.725	7700966
+SMH	VanEck Semiconductor ETF	us	USD	461.47	5282844	30		0.25	671.83	357.77	10263852
+IBIT	iShares Bitcoin Trust ETF	us	USD	25.365	43342635			0	55.6	24.02	56629115
+GLD	SPDR Gold Shares	us	USD	331.6	3481005		1.95	0	509.7	313.96	9305957
+SLV	iShares Silver Trust	us	USD	37.95	9569674		1.78	0	109.83	34.48	20285804
+USO	United States Oil Fund	us	USD	136.9	797957	41.42	1.98	0	171.82	67.35	4418657
+VUG	Vanguard Morningstar Growth ETF	us	USD	82.975	8930795	26.94	0.38	0.42	93	69.6333	7912373
+VTV	Vanguard Morningstar Value ETF	us	USD	220.46	2244589	18.54	2.91	1.87	231.99	190.47	3107398
+SCHD	Schwab US Dividend Equity ETF	us	USD	34.155	19163561	18.42		2.98	36.38	27.28	25879033
+MTUM	iShares MSCI USA Momentum Facto	us	USD	67.01	920310	24.77		0.71	86.3975	57.355	5162200
 ```
