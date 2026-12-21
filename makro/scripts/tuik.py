@@ -4,12 +4,13 @@ Auth: the API key in TUIK_API_KEY is exchanged for a short-lived bearer token at
 (OpenID password grant, client nsi-ws-consumer), as the tuiksdmx R package does. Neither is ever printed.
 
 Output, one file per dataflow (and per frequency when a flow mixes them), in the same shape as data45/:
-  tuik/d/<ID>.json  {"g": id, "t": title, "f": "AYLIK"|"ÜÇ AYLIK"|"YILLIK"|..., "c": [series key], "n": [series name],
+  tuik/d/<ID>.json.gz  gzipped {"g": id, "t": title, "f": "AYLIK"|"ÜÇ AYLIK"|"YILLIK"|..., "c": [series key], "n": [series name],
                      "d": [dates YYYY-MM-DD], "v": [[values per date] per series], "dims": [...], "fixed": {...}}
   Quarters are dated by their last month, years by December (as the bank statements and the calculator expect).
   tuik/meta/dataflows.json  the catalogue (id, version, names, theme path, files, sizes, last fetch)
 Core flows are refreshed once a day (the largest every three days); the rest of the catalogue is fetched oldest-first within the time budget.
 """
+import gzip
 import csv, io, json, os, re, sys, threading, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -197,8 +198,9 @@ def fetch(f, theme, timeout=90):
     dn = [hdr[i] for i in dcols]
     dims = {d: {'name': hl.get(d, d)} for d in dn}
     lab = lambda di, code: labels.get((di, code)) or code
-    for old in (OUT / 'd').glob(f['id'] + '*.json'):   # the flow's previous files (a frequency may have gone)
-        if old.stem == f['id'] or old.stem.startswith(f['id'] + '__'): old.unlink()
+    for old in (OUT / 'd').glob(f['id'] + '*.json*'):   # the flow's previous files (a frequency may have gone)
+        stem = old.name.split('.json')[0]
+        if stem == f['id'] or stem.startswith(f['id'] + '__'): old.unlink()
     FQ = {'AYLIK': 'M', 'ÜÇ AYLIK': 'Q', 'YILLIK': 'A', 'ALTI AYLIK': 'S', 'HAFTALIK': 'W', 'GÜNLÜK': 'D'}
     files = []
     for fq, ser in data.items():
@@ -211,8 +213,10 @@ def fetch(f, theme, timeout=90):
                'd': ds, 'v': [[ser[k].get(d) for d in ds] for k in keys],
                'dims': [{'id': dn[i], 'name': (dims.get(dn[i]) or {}).get('name', dn[i]), 'codes': {k[i]: lab(i, k[i]) for k in keys}} for i in vary], 'fixed': fixed}
         p = OUT / 'd' / (out['g'] + '.json')
-        p.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
-        files.append({'p': 'd/' + p.name, 'f': fq, 'series': len(keys), 'first': ds[0], 'last': ds[-1], 'kb': p.stat().st_size // 1024})
+        raw = json.dumps(out, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        # stored gzipped (about a ninth of the size: GitHub Pages sites are limited to 1 GB); mtime=0 keeps unchanged data unchanged in git
+        (OUT / 'd' / (p.name + '.gz')).write_bytes(gzip.compress(raw, 9, mtime=0))
+        files.append({'p': 'd/' + p.name, 'f': fq, 'series': len(keys), 'first': ds[0], 'last': ds[-1], 'kb': len(raw) // 1024})
     return {'files': files, 'obs': nobs}
 
 

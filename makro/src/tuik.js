@@ -17,7 +17,7 @@
     });
     return j;
   }
-  LOADERS['u:'] = (g) => fetch('tuik/d/' + g.slice(2) + '.json?v=' + encodeURIComponent(VER)).then((r) => { if (r.status === 404) throw new Error('not downloaded yet'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(prepU);
+  LOADERS['u:'] = (g) => fetch('tuik/d/' + g.slice(2) + '.json.gz?v=' + encodeURIComponent(VER)).then((r) => { if (r.status === 404) throw new Error('not downloaded yet'); if (!r.ok) throw new Error('HTTP ' + r.status); return window.TTgunzip(r); }).then(prepU);
   let metaP = null;
   const meta = () => metaP || (metaP = fetch('tuik/meta/dataflows.json?v=' + encodeURIComponent(VER)).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).catch((e) => { metaP = null; throw e; }));
   // series indices matching a filter {dimId: code | [codes] | RegExp on the label}; '*' = any

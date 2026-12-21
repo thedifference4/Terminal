@@ -7,6 +7,10 @@ name: Heatmap technicals (+ quotes every 15 min, KAP hourly)
 # Cron covers 09:00-22:15 Istanbul = 06:00-19:15 UTC; the "Pick markets" step decides which universes to compute.
 # GitHub runs 15-minute schedules on a best-effort basis: runs can start late or be skipped when its queues are busy.
 # Run manually from the Actions tab with "Run workflow" (computes both).
+# cron-job.org dispatches auto15 (and auto20, at the same minute) every 15 minutes. auto15 does everything, the US volume scan
+# included. GitHub's own schedule and auto20 are backups: the gate job lets them through only when no auto15 run started
+# in the last 20 minutes, so the same prices are not fetched, committed and published several times per quarter hour.
+run-name: Heatmap ${{ github.event.inputs.mode || github.event_name }}
 on:
   schedule:
     - cron: '*/15 6-18 * * 1-5'
@@ -24,15 +28,44 @@ on:
         options: ['all', 'auto15', 'auto20']
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: heatmap-${{ github.event.inputs.mode || 'sched' }}
   cancel-in-progress: false
 jobs:
+  gate:
+    if: github.event_name == 'schedule' || github.event.inputs.mode == 'auto20'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      skip: ${{ steps.g.outputs.skip }}
+    steps:
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '20 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/heatmap.yml/runs?event=workflow_dispatch&per_page=30" \
+            --jq "[.workflow_runs[] | select(.display_title == \"Heatmap auto15\" and .created_at > \"$since\" and .conclusion != \"failure\" and .conclusion != \"cancelled\")] | length" || echo 0)
+          echo "auto15 runs in the last 20 minutes: $n"
+          if [ "${n:-0}" -gt 0 ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
   build:
+    needs: gate
+    if: ${{ !cancelled() && needs.gate.outputs.skip != '1' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          # everything this job reads, without the large research folders (makro data, data/dcf, data/acad, price history)
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/makro/*
+            /makro/index.html
+            !/data/*/*
+            /data/dcf/list.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -60,12 +93,7 @@ jobs:
             else
               if [ "$t" -ge 1000 ] && [ "$t" -le 1825 ]; then m="bist bistx force"; fi
               if [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then m="$m ndx"; fi
-              # safety net: if the 20-minute US scan has not refreshed heat_usx for 25+ minutes, do it in this run too
-              u=$(sed -n 's/^updated: \(.*\) Istanbul$/\1/p' data/heat_usx.txt | head -1)
-              if [ -n "$u" ] && [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then
-                age=$(( ($(date +%s) - $(TZ=Europe/Istanbul date -d "$u" +%s)) / 60 ))
-                if [ "$age" -ge 25 ]; then m="$m usx force"; echo "heat_usx is $age min old -> adding usx"; fi
-              fi
+              if [ "$t" -ge 900 ] && [ "$t" -le 2225 ]; then m="$m usx force"; fi
             fi
           fi
           echo "mode=${mode:-schedule} line=$line Istanbul $t -> '$m'"; echo "m=$m" >> "$GITHUB_OUTPUT"

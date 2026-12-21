@@ -17,6 +17,7 @@ monthly change minus a seasonal factor = mean deviation from a centred 2x12 movi
 calendar month over the last 6 complete years. TÜİK's own s.a. series are used wherever TÜİK publishes one.
 """
 import json
+import gzip
 import pathlib
 import statistics
 import sys
@@ -29,7 +30,7 @@ SA_YEARS = 6
 
 
 def tuik(g):
-    return json.loads((TUIK / f'{g}.json').read_text(encoding='utf-8'))
+    return json.loads(gzip.decompress((TUIK / f'{g}.json.gz').read_bytes()))
 
 
 def code(c):
