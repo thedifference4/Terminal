@@ -31,12 +31,12 @@ KM = {'D1': ('Kartlı ödeme endeksi (nominal)', 'n'), 'D2': ('Kartlı ödeme en
 
 # (industry keywords, TR series, US series): first match wins; then the sector table
 MAP = [
-    (['food retail', 'supermarket', 'food distributors'], ['card.16', 'card.5', 'cpi.01', 'ipi.C10'], ['RSDBS', 'CUSR0000SAF11', 'PCE']),
-    (['apparel', 'footwear', 'department stores', 'textiles'], ['card.9', 'cpi.03', 'ipi.C14', 'ipi.C13'], ['RSCCAS', 'CUSR0000SAA', 'PCE']),
+    (['food retail', 'supermarket', 'food distributors', 'discount stores', 'wholesale distributors'], ['card.16', 'card.5', 'cpi.01', 'ipi.C10'], ['RSDBS', 'CUSR0000SAF11', 'PCE']),
+    (['apparel', 'footwear', 'department stores', 'textiles'], ['card.9', 'cpi.03', 'ipi.C14', 'ipi.C13'], ['RSCCAS', 'CPIAPPSL', 'PCE']),
     (['electronics/appliance stores', 'electronics distributors', 'home furnishings', 'home improvement', 'electronics/appliances', 'household/personal care'],
      ['card.8', 'card.17', 'cpi.05', 'ipi.C27'], ['RSEAS', 'RSFHFS', 'RSBMGESD', 'PCE']),
     (['internet retail', 'catalog/specialty distribution'], ['card.50', 'card.1', 'km.D2'], ['RSNSR', 'RSXFS', 'PCE']),
-    (['drugstore', 'pharmacies'], ['card.19', 'cpi.06'], ['RSHPCS', 'CUSR0000SAM']),
+    (['drugstore', 'pharmacies'], ['card.19', 'cpi.06'], ['RSHPCS', 'CPIMEDSL']),
     (['airlines'], ['card.10', 'card.20', 'cpi.07', 'usd'], ['AIRRPMTSI', 'CUSR0000SETG01', 'PCE']),
     (['hotels', 'restaurants', 'casinos', 'cruise', 'recreational', 'movies', 'other consumer services'], ['card.12', 'card.24', 'cpi.11', 'cpi.09'], ['RSFSDP', 'CUSR0000SEFV', 'PCE']),
     (['beverages', 'tobacco'], ['ipi.C11', 'cpi.02', 'ppi.C11', 'cpi.01'], ['IPG311A2S', 'CUSR0000SAF11', 'PCE']),
@@ -60,8 +60,8 @@ MAP = [
     (['aerospace & defense'], ['ipi.C30', 'usd', 'ipi.C'], ['IPG3364S', 'NEWORDER', 'DGORDER']),
     (['industrial machinery', 'electrical products', 'tools & hardware', 'industrial conglomerates', 'miscellaneous manufacturing'],
      ['ipi.C28', 'ipi.C27', 'ppi.C28', 'usd'], ['IPG333S', 'NEWORDER', 'DGORDER']),
-    (['pharmaceuticals', 'biotechnology', 'medical', 'hospital', 'health'], ['card.19', 'cpi.06', 'ipi.C21', 'ppi.C21'], ['DHLCRC1Q027SBEA', 'CUSR0000SAM', 'RSHPCS']),
-    (['insurance', 'insurance brokers', 'life/health', 'property/casualty', 'multi-line'], ['card.21', 'cpi.12', 'cpi.GENEL'], ['PCE', 'CUSR0000SAM', 'CUSR0000SAH1']),
+    (['pharmaceuticals', 'biotechnology', 'medical', 'hospital', 'health'], ['card.19', 'cpi.06', 'ipi.C21', 'ppi.C21'], ['DHLCRC1Q027SBEA', 'CPIMEDSL', 'RSHPCS']),
+    (['insurance', 'insurance brokers', 'life/health', 'property/casualty', 'multi-line'], ['card.21', 'cpi.12', 'cpi.GENEL'], ['PCE', 'CPIMEDSL', 'CUSR0000SAH1']),
     (['real estate', 'reit'], ['cpi.04', 'card.18', 'card.23'], ['CUSR0000SAH1', 'HOUST', 'TTLCONS']),
     (['marine shipping', 'trucking', 'railroads', 'air freight', 'other transportation'], ['card.20', 'ipi.C', 'usd'], ['TSIFRGHT', 'INDPRO', 'MCOILWTICO']),
     (['pulp & paper', 'containers/packaging', 'paper'], ['ipi.C17', 'ppi.C17', 'ipi.C22'], ['IPG322S', 'IPMAN', 'PPIACO']),
@@ -81,8 +81,8 @@ SECTOR = {
     'Utilities': (['ipi.D', 'ppi.D', 'cpi.04'], ['IPUTIL', 'CUSR0000SEHF01', 'MHHNGSP']),
     'Electronic Technology': (['ipi.C26', 'ipi.C27', 'usd'], ['IPG3344S', 'Y033RC1Q027SBEA', 'NEWORDER']),
     'Technology Services': (['cpi.08', 'km.D1', 'usd'], ['Y001RC1Q027SBEA', 'PNFI', 'PCE']),
-    'Health Technology': (['cpi.06', 'ipi.C21', 'card.19'], ['DHLCRC1Q027SBEA', 'CUSR0000SAM', 'RSHPCS']),
-    'Health Services': (['cpi.06', 'card.19'], ['DHLCRC1Q027SBEA', 'CUSR0000SAM']),
+    'Health Technology': (['cpi.06', 'ipi.C21', 'card.19'], ['DHLCRC1Q027SBEA', 'CPIMEDSL', 'RSHPCS']),
+    'Health Services': (['cpi.06', 'card.19'], ['DHLCRC1Q027SBEA', 'CPIMEDSL']),
     'Transportation': (['card.20', 'cpi.07', 'usd'], ['TSIFRGHT', 'AIRRPMTSI', 'MCOILWTICO']),
     'Communications': (['card.22', 'cpi.08'], ['PCE', 'CUSR0000SAS']),
     'Finance': (['km.D1', 'card.1', 'cpi.GENEL'], ['PCE', 'BUSLOANS', 'REVOLSL']),
@@ -131,7 +131,8 @@ def series(rows, f, flow=False):
     by = {}
     for d, v in rows:
         by.setdefault(d.year, []).append(v)
-    full = {y: vs for y, vs in by.items() if len(vs) >= (50 if f == 'w' else per)}
+    # a monthly year with one month missing still counts (US data for October 2025 were never published)
+    full = {y: vs for y, vs in by.items() if len(vs) >= (50 if f == 'w' else per - 1 if f == 'm' else per)}
     lv = {y: (sum(vs) if flow else sum(vs) / len(vs)) for y, vs in full.items()}
     g = {y: round((lv[y] / lv[y - 1] - 1) * 100, 2) for y in lv if y - 1 in lv and lv[y - 1] > 0}
     vals = [v for _, v in rows]

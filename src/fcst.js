@@ -70,7 +70,8 @@
     const side = m === 'BIST' ? 'tr' : 'us', il = String(ind || '').toLowerCase();
     const hit = (S.d.map || []).find((r) => r.k.some((k) => il.includes(k)));
     const ids = (hit ? hit[side] : (S.d.sec[sec] || {})[side]) || [];
-    return ids.filter((id) => dset()[id]);
+    const inf = S.d.infl && S.d.infl[side];
+    return ids.filter((id) => dset()[id] && id !== inf);  // general CPI is the deflator, not a driver
   }
   function openCo(sym) {
     const c = S.v.co[sym]; if (!c) return;
@@ -95,7 +96,8 @@
       return s.gr ? s.gr[i] : null;
     });
     s.sug = suggested(s.m, s.ind, s.sec);
-    s.stats = Object.keys(D).map((id) => stat(id)).filter((o) => o.n >= 5);
+    const inf = S.d.infl && S.d.infl[s.m === 'BIST' ? 'tr' : 'us'];
+    s.stats = Object.keys(D).filter((id) => id !== inf).map((id) => stat(id)).filter((o) => o.n >= 5);
     const strong = s.stats.filter((o) => !s.sug.includes(o.id) && o.r > 0.5 && o.n >= 7).sort((a, b) => b.r2 - a.r2).slice(0, 4).map((o) => o.id);  // positive links only: with so few years a negative fit is mostly chance
     s.strong = strong;
     S.sel = (s.sug.length ? s.sug : strong).slice(0, 2);
