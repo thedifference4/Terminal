@@ -8,6 +8,7 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: feeds
   cancel-in-progress: false
@@ -54,6 +55,10 @@ jobs:
           if [ "$before" != "$after" ]; then python3 scripts/fundamentals.py || echo "fundamentals.py failed"; fi
       - name: Headline stories for the ALERT band
         run: python3 scripts/stories.py || echo "stories.py failed"
+      - name: Source health (failed, stale or key-less workflows)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/health.py || echo "health.py failed"
       - name: Build page
         run: python3 build.py
       - name: Commit and push

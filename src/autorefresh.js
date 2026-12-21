@@ -34,6 +34,7 @@
       if (m.code !== CODE || m.asof.slice(0, 10) !== DAY) reload = true;
       // live.js refreshes the quote files more often than the page build: leave those alone while live prices are flowing
       const lv = window.TT_LIVE, fresh = lv && Date.now() - lv.at < LIVE_FRESH ? lv.keys : [];
+      Object.keys(window.TTlazy || {}).forEach((k) => { if (m.files[k]) have[k] = window.TT_MAN.files[k] = m.files[k]; }); // not downloaded yet: the first read takes the new version
       const ids = Object.keys(m.files).filter((k) => m.files[k] !== have[k] && !fresh.includes(k));
       const out = {};
       await Promise.all(ids.map(async (k) => {

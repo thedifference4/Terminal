@@ -9,7 +9,7 @@
   const PC = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 1 : d) + '%' : '—';
   const BN = (v) => !isN(v) ? '—' : v >= 1e12 ? '$' + N(v / 1e12, 2) + ' tr' : v >= 1e9 ? '$' + N(v / 1e9, 1) + ' mr' : '$' + N(v / 1e6, 0) + ' mn';
   const st = { d: null, err: '', mk: '', cls: '', q: '', sort: 'aum', dir: -1, page: 0, fol: null };
-  const PER = 200;
+  const PER = 200; document.addEventListener('tt-data', () => { st.fol = null; });
   const COLS = [['s', 'Kod'], ['n', 'Ad'], ['m', 'Piyasa'], ['cls', 'Varlık sınıfı'], ['iss', 'İhraççı'], ['aum', 'AUM'], ['er', 'Gider %'], ['px', 'Fiyat'], ['d1', '1G'], ['w1', '1H'], ['m1', '1A'], ['m3', '3A'], ['ytd', 'YB'], ['y1', '1Y'], ['dy', 'Temettü %'], ['add', '']];
   const visible = () => { const h = document.querySelector('#funds .fsub[data-fn="ETFA"]'); return h && !h.hidden && !document.getElementById('funds').hidden; };
   const redraw = () => ['ea-k', 'ea-ctl', 'ea-head', 'ea-tbl', 'ea-pg'].forEach((n) => window.TTredraw && window.TTredraw(n));

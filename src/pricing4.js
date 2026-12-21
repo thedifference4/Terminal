@@ -17,7 +17,7 @@
   const usdR = (T) => { const c = window.PRC && window.PRC.curve('USD-SOFR'); return c ? c.zero(Math.max(T, 1 / 365)) : 0.04; };
 
   // ---------- chains with recomputed IV and Greeks ----------
-  let CH = null;
+  let CH = null; document.addEventListener('tt-data', () => { CH = null; });
   function chains() {
     if (CH) return CH; const o = json('options'); if (!o || !o.und) return (CH = { asof: null, und: {} });
     const out = { asof: o.asof, und: {} };
