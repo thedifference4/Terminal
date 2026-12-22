@@ -38,6 +38,9 @@ COLS = ['country', 'group', 'tenor', 'yield', 'prev', 'date', 'src']
 errs = []
 
 
+NEAR = {'5Y': ('3Y', '7Y', '10Y'), '7Y': ('5Y', '10Y', '20Y'), '10Y': ('5Y', '7Y', '20Y', '30Y'), '20Y': ('10Y', '30Y'), '30Y': ('10Y', '20Y')}
+
+
 def num(s):
     try:
         return float(str(s).replace('%', '').replace(',', '').strip())
@@ -194,11 +197,23 @@ def main():
                 fresh.setdefault(k, v + (tag,))
         except Exception as e:  # noqa: BLE001
             errs.append(f'{tag}: {str(e)[:90]}')
+    # a quote that has not moved and sits far from every neighbour on the same curve is a dead line, not a price
+    # (Singapore 10Y read 0.69% in Dec 2026 with the 5Y at 2.09%, the 20Y at 2.26% and the market at 2.15%)
+    dead = set()
+    for (n, t), v in fresh.items():
+        near = [fresh.get((n, x), old.get((n, x)))[0] for x in NEAR.get(t, ()) if fresh.get((n, x)) or old.get((n, x))]
+        near = [x for x in near if x is not None]
+        if v[0] == v[1] and v[0] < 15 and len(near) >= 2 and min(abs(x - v[0]) for x in near) > 1.2:
+            dead.add((n, t))
+    if dead:
+        print('durmuş kotasyon, atlandı:', sorted(dead))
     group = {n: g for n, g, _ in COUNTRIES}
     rows, n_new = [], 0
     for name, g, _ in COUNTRIES:
         for t in TENORS:
             k = (name, t)
+            if k in dead:
+                continue
             if k in fresh:
                 y, p, d, src = fresh[k]
                 if not -5 < y < 90:

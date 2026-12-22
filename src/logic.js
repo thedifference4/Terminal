@@ -58,7 +58,7 @@
   const L = (id, fn) => dash.loader(id, { description: '', fn });
   L('rates', md({ TP_BISTTLREF_ORAN: 'tlref', TP_APIFON4: 'aofm', TP_AOFOBAP: 'bist_repo' }));
   L('bills', md(null));
-  L('pka', md({ TP_PKAUO_S01_D_U: 'tufe_ys', TP_PKAUO_S01_E_U: 'tufe_12a', TP_PKAUO_S04_C_U: 'ppk_ilk', TP_PKAUO_S04_H_U: 'ppk_ys', TP_PKAUO_S04_D_U: 'ppk_12a', TP_PKAUO_S05_C_U: 'usd_12a' }));
+  L('pka', md({ TP_PKAUO_S01_D_U: 'tufe_ys', TP_PKAUO_S01_E_U: 'tufe_12a', TP_PKAUO_S01_F_U: 'tufe_24a', TP_PKAUO_S04_C_U: 'ppk_ilk', TP_PKAUO_S04_H_U: 'ppk_ys', TP_PKAUO_S04_D_U: 'ppk_12a', TP_PKAUO_S05_C_U: 'usd_12a' }));
   L('reserves', md({ TP_AB_TOPLAM: 'toplam', TP_AB_C1: 'altin', TP_AB_C2: 'doviz' }));
   ['fx', 'usd', 'gold_hist', 'xu100_hist', 'xu100_daily', 'tech', 'gainers', 'losers', 'crypto', 'bist_quotes', 'bist_hist', 'us_quotes', 'cal_this', 'cal_next', 'cal_global'].forEach((id) => L(id, tsv));
   L('bist', kv);
@@ -198,7 +198,7 @@ C('makro_ozet', ['inflation', 'pka', 'ozet', 'reserves', 'usd'], (inf, pka, ozet
   const li = i[i.length - 1], lp = p[p.length - 1], lz = z[z.length - 1], pz = z[z.length - 2], lu = u[u.length - 1];
   return [{
     tufe: li ? li.rate : null, tufe_ay: li ? li.change : null, tufe_tarih: li ? li.date : null,
-    tufe_ys: lp ? lp.tufe_ys : null, tufe_12a: lp ? lp.tufe_12a : null, ppk_ilk: lp ? lp.ppk_ilk : null, ppk_ys: lp ? lp.ppk_ys : null, ppk_12a: lp ? lp.ppk_12a : null, usd_12a: lp ? lp.usd_12a : null,
+    tufe_ys: lp ? lp.tufe_ys : null, tufe_12a: lp ? lp.tufe_12a : null, tufe_24a: lp ? lp.tufe_24a : null, ppk_ilk: lp ? lp.ppk_ilk : null, ppk_ys: lp ? lp.ppk_ys : null, ppk_12a: lp ? lp.ppk_12a : null, usd_12a: lp ? lp.usd_12a : null,
     reel_ante: lp && o.tlref != null ? R2(o.tlref - lp.tufe_12a) : null,
     reel_post: li && o.tlref != null ? R2(o.tlref - li.rate) : null,
     rez: lz ? lz.toplam / 1000 : null, rez_chg: lz && pz ? (lz.toplam - pz.toplam) / 1000 : null,
