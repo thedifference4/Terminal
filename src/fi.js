@@ -203,7 +203,7 @@ window.FI = (function () {
     return Object.keys(last).filter((k) => k !== 'tarih' && typeof last[k] === 'number').map((k) => {
       const T = FI.mat(k); const fl = FI.flows(k, 1, t0); const c = cpn[k], q = c != null && c < 14; // a coupon this small with TLREF near 39% is a quarter's, paid every 91 days (TRT130629T30)
       let next = fl.length ? fl[0].t : null; if (q && next && next - 91 * DAY > t0) next -= 91 * DAY;
-      return { isin: k, maturity: new Date(T).toISOString().slice(0, 10), years: R2((T - t0) / DAY / 365), price: last[k], chg_1d: prev && typeof prev[k] === 'number' ? R2(last[k] - prev[k]) : null, coupon: c != null ? R2(c * (q ? 4 : 2)) : null, next_coupon: next ? new Date(next).toISOString().slice(0, 10) : null };
+      return { isin: k, date: last.tarih, cpn: c, quarterly: q, maturity: new Date(T).toISOString().slice(0, 10), years: R2((T - t0) / DAY / 365), price: last[k], chg_1d: prev && typeof prev[k] === 'number' ? R2(last[k] - prev[k]) : null, coupon: c != null ? R2(c * (q ? 4 : 2)) : null, next_coupon: next ? new Date(next).toISOString().slice(0, 10) : null };
     }).sort((a, b) => a.years - b.years);
   } });
 
@@ -428,10 +428,6 @@ window.FI = (function () {
     const r = rows('nonres').filter((x) => typeof x.gdds_stock === 'number').sort((a, b) => a.tarih < b.tarih ? -1 : 1);
     if (!r.length) return fail(el, 'No data.');
     TT.chart(el, [{ name: 'GDDS stock, $ bn', color: C[0], area: true, values: r.map((x) => ({ x: TT.parseD(x.tarih), y: x.gdds_stock / 1000 })) }, { name: 'Eurobonds, $ bn', color: C[1], values: r.map((x) => ({ x: TT.parseD(x.tarih), y: x.eurobond_stock / 1000 })) }], { height: 170, yFmt: (v) => '$' + N(v, 0), tipFmt: (v) => '$' + N(v, 2) + ' bn' });
-  });
-  dash.draw('fi-frn', (tb) => {
-    tb.replaceChildren();
-    rows('fi_frn').forEach((r) => { const tr = tb.insertRow(); cell(tr, r.isin, 'hi'); cell(tr, TT.dt(r.maturity)); cell(tr, N(r.years, 2), 'r'); cell(tr, N(r.price, 3), 'r'); tone(cell(tr, r.chg_1d == null ? '—' : (r.chg_1d > 0 ? '+' : '') + N(r.chg_1d, 3), 'r'), r.chg_1d); cell(tr, r.coupon == null ? '—' : PCT(r.coupon), 'r yl'); cell(tr, r.next_coupon ? TT.dt(r.next_coupon) : '—', 'r'); });
   });
   dash.draw('fi-policy', (tb) => {
     tb.replaceChildren();

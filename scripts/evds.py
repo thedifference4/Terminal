@@ -77,6 +77,9 @@ def new_dibs(only):
                 val = {str(i.get('Tarih')): fmt(i.get(col)) for i in fetch([col.replace('_', '.')], first.strftime('%d-%m-%Y'), today.strftime('%d-%m-%Y'))}
                 val = {k: v for k, v in val.items() if v}
                 if not val: print(f, isin, 'EVDS’de değer yok'); continue
+                if f == 'frn' and 'TLREF' in d:   # issue date: the first coupon of a TLREF bond is fixed, later ones follow the index
+                    mi = next((i for i, l in enumerate(lines) if l.startswith('meta:')), None)
+                    if mi is not None and isin not in lines[mi]: lines[mi] += f"; {isin} {o['issue']} tlref"
                 if f == 'linkers':   # issue date and semi-annual real coupon, needed for the real yield
                     c = [fmt(i.get(col + '_ORAN')) for i in fetch([col.replace('_', '.') + '.ORAN'], (today - dt.timedelta(days=12)).strftime('%d-%m-%Y'), today.strftime('%d-%m-%Y'))]
                     c = [x for x in c if x]
