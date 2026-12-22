@@ -162,6 +162,35 @@ def ust_par():
     return len(keep)
 
 
+HIST_F = ROOT / 'data' / 'wgb_hist.txt'
+HIST_T = ('2Y', '10Y')
+
+
+def history(fresh):
+    """data/wgb_hist.txt: one row per day, 2Y and 10Y of every country, for the 1W / 1M changes and the chart of the country
+    card on FIXED INCOME > WB. Each run overwrites today's value, so a past row is the last reading of that day (about 20:40
+    Istanbul, after the European close). CNBC's "previous close" is not used: for European lines it rolls to the same day's
+    close in the evening. Built up from our own runs since 3 Dec 2026."""
+    H = {}
+    if HIST_F.exists():
+        body = HIST_F.read_text(encoding='utf-8').split('```tsv\n', 1)[1].split('```')[0].strip().splitlines()
+        cols = body[0].split('\t')[1:]
+        for l in body[1:]:
+            p = l.split('\t')
+            H[p[0]] = {c: float(v) for c, v in zip(cols, p[1:]) if v}
+    for (n, t), (y, _, d, *_r) in fresh.items():
+        if t not in HIST_T or dt.date.fromisoformat(d).weekday() > 4:
+            continue
+        k = f'{n}|{t}'
+        H.setdefault(d, {})[k] = y
+    days = sorted(H)[-400:]
+    cols = [f'{n}|{t}' for n, _, _ in COUNTRIES for t in HIST_T if any(f'{n}|{t}' in H[d] for d in days)]
+    out = ['## metadata', 'source: last reading of each day, collected by scripts/wgb.py from the quotes in wgb.txt', '## data', '```tsv', '\t'.join(['date'] + cols)]
+    out += ['\t'.join([d] + [f'{H[d][c]:.3f}' if c in H[d] else '' for c in cols]) for d in days]
+    HIST_F.write_text('\n'.join(out + ['```']) + '\n', encoding='utf-8')
+    return len(days)
+
+
 def read_old():
     old = {}
     try:
@@ -203,10 +232,20 @@ def main():
     for (n, t), v in fresh.items():
         near = [fresh.get((n, x), old.get((n, x)))[0] for x in NEAR.get(t, ()) if fresh.get((n, x)) or old.get((n, x))]
         near = [x for x in near if x is not None]
-        if v[0] == v[1] and v[0] < 15 and len(near) >= 2 and min(abs(x - v[0]) for x in near) > 1.2:
+        if len(near) < 2 or v[0] >= 15:
+            continue
+        # neighbours that agree with each other while this point sits a full point away: broken even if it ticks
+        # (the same Singapore line moved by 1 bp on 22 Dec 2026 and slipped through)
+        alone = min(abs(x - v[0]) for x in near)
+        if (v[0] == v[1] and alone > 1.2) or (alone > 1.0 and max(near) - min(near) < 0.6):
             dead.add((n, t))
     if dead:
         print('durmuş kotasyon, atlandı:', sorted(dead))
+    if not fast and len(fresh) >= 40:  # the 5-minute job commits a fixed list of files, so history belongs to the hourly run
+        try:
+            print('geçmiş:', history({k: v for k, v in fresh.items() if k not in dead}), 'gün')
+        except Exception as e:  # noqa: BLE001
+            errs.append(f'history: {str(e)[:90]}')
     group = {n: g for n, g, _ in COUNTRIES}
     rows, n_new = [], 0
     for name, g, _ in COUNTRIES:
