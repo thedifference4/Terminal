@@ -141,6 +141,7 @@
     const x1 = ye >= 0 ? solve((x) => scPath(B, () => x)[ye].y, p.tufe_ys) : null;
     const x2 = ah > ye ? solve((x) => scPath(B, (i) => (i <= ye ? x1 : x))[ah].y, p.tufe_12a) : x1;
     return { path: scPath(B, (i) => (i <= ye ? x1 : x2)), trend: x2, asof: sm }; };
+  window.TTcpiPath = () => { const B = scBase(), s = B && survey(B); return s ? s.path : null; };
   const mine = (B) => { if (sc.a == null) { sc.a = Math.round(B.b.trend * 20) / 20; sc.b = 1.25; } if (!B.months.includes(sc.m)) sc.m = B.months.find((d) => d.slice(5, 7) === '01') || B.months[0];
     return scPath(B, (i, d) => sc.a + (sc.b - sc.a) * Math.min(1, i / 11) + (d === sc.m ? sc.k : 0)); };
   const scAll = () => { const B = scBase(); if (!B) return null; return { B, S: [['Current trend continues', '#ffa028', scPath(B, () => B.b.trend)], ['Survey-consistent', '#3cc8f0', (survey(B) || {}).path], ['Your scenario', '#2ee66b', mine(B)]].filter((x) => x[2]) }; };

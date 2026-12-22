@@ -1,14 +1,10 @@
-// Fixed Income › YAS 4: floating-rate Treasury bonds as an investment: margin over overnight money and expected yield to maturity.
+// Engine of Fixed Income › YAS (src/bonddesk.js): floating-rate Treasury bonds as an investment: margin over overnight money and expected yield to maturity.
 // TLREF-linked: every coupon after the first is the compounded return of the BIST TLREF index over the period, spread zero (checked:
 // eight coupons of 2025–26 reproduced within 0.01). Floating (değişken faizli): the coupon is fixed in advance at the average compound
 // yield of the lira auctions of up to two years in the 91 days before (Dec 2026 coupon of TRT050630T11, 18.24, reproduced exactly).
 (function () {
   const isN = (v) => typeof v === 'number' && isFinite(v), DAY = 864e5;
-  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''], minus: '−' });
-  const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
-  const SN = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d) : '—';
   const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
-  const cell = (tr, t, c) => { const td = tr.insertCell(); td.textContent = t; if (c) td.className = c; return td; };
   const pT = (s) => { s = String(s); return /^\d{4}-/.test(s) ? Date.parse(s.slice(0, 10) + 'T00:00:00Z') : Date.UTC(+s.slice(6, 10), +s.slice(3, 5) - 1, +s.slice(0, 2)); };
   // value of 1 lira rolled at TLREF since the start of the table, at any day
   function index() {
@@ -36,10 +32,4 @@
     }).filter(Boolean).sort((a, b) => a.years - b.years);
   }
   window.TTfrn = calc;
-  dash.draw('fi-frn', (tb) => { tb.replaceChildren(); const R = calc(); if (!R.length) { const c = tb.insertRow().insertCell(); c.colSpan = 11; c.className = 'mu'; c.textContent = 'Prices or the TLREF curve are not loaded yet.'; return; }
-    R.forEach((r) => { const tr = tb.insertRow(), tone = (td, v) => { if (isN(v) && Math.abs(v) >= 0.5) td.classList.add(v > 0 ? 'up' : 'dn'); };
-      cell(tr, r.isin, 'hi'); cell(tr, r.kind, r.kind === 'TLREF' ? 'yl' : 'cy'); cell(tr, N(r.years, 1), 'r'); tone(cell(tr, SN(r.dm, 0), 'r'), r.dm); cell(tr, N(r.y) + '%', 'r yl'); cell(tr, N(r.fixed) + '%', 'r mu'); tone(cell(tr, SN(r.diff, 0), 'r'), r.diff);
-      cell(tr, N(r.price, 3), 'r'); cell(tr, SN(r.chg, 3), 'r mu'); cell(tr, N(r.cpn) + '%', 'r mu'); cell(tr, TT.dt(r.next), 'r mu'); cell(tr, TT.dt(r.maturity), 'mu'); }); });
-  dash.draw('fi-frn-n', (el) => { const R = calc(), t = R.filter((r) => r.kind === 'TLREF'); if (!t.length) { el.textContent = ''; return; } const o = R.filter((r) => r.kind !== 'TLREF'), m = d3.mean(t, (r) => r.dm), d = d3.mean(t, (r) => r.diff), b = t.slice().sort((x, y) => y.dm - x.dm)[0];
-    el.textContent = 'TLREF-linked bonds pay ' + N(Math.abs(m), 0) + ' bp a year ' + (m >= 0 ? 'more' : 'less') + ' than rolling overnight money, on average, if held to maturity; the widest is ' + b.isin + ' at ' + SN(b.dm, 0) + ' bp. If TLREF follows the path the market prices, that is ' + N(Math.abs(d), 0) + ' bp ' + (d >= 0 ? 'more' : 'less') + ' than fixed-coupon bonds of the same maturity.' + (o.length ? ' Bonds tied to auction rates: ' + SN(d3.mean(o, (r) => r.dm), 0) + ' bp over overnight money.' : ''); });
 })();
