@@ -562,17 +562,20 @@ window.FI = (function () {
         src: (yc != null ? 'CNBC benchmark' : sym === '2YY=F' ? 'CME 2Y yield futures' : 'Cboe index') + (sym ? ' · history: ' + sym + ' (Yahoo, weekly)' : usePar ? ' · history: US Treasury par curve (daily)' : '') };
     }).filter(Boolean);
   } });
-  dash.calc('ust_spreads', { inputs: ['ust', 'us_yh', 'fi_matrix'], title: 'ust_spreads', fn: (u, h, mx) => {
+  dash.calc('ust_spreads', { inputs: ['ust', 'ust_par', 'fi_matrix'], title: 'ust_spreads', fn: (u, par, mx) => {
     const y = (t) => ((u || []).find((r) => r.tenor === t) || {}).yield;
-    const s = (sym) => hist(h, sym);
-    const ser = (a, b) => { const B = new Map(s(b).map((p) => [p.date, p.close])); const o = s(a).filter((p) => B.has(p.date)).map((p) => Math.round((p.close - B.get(p.date)) * 100)); const x = window.TTback(h, a, 'm1'), z = window.TTback(h, b, 'm1'); o.ago = x != null && z != null ? (x - z) * 100 : null; return o; }; // aligned by week date
+    // history: US Treasury daily par curve, both legs from the same curve and day, last six months
+    const pr = (par || []).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(String(r.date))).sort((a, b) => a.date < b.date ? -1 : 1);
+    const end = pr.length ? Date.parse(pr[pr.length - 1].date) : 0;
+    const ser = (a, b) => { const v = pr.filter((r) => typeof r[a] === 'number' && typeof r[b] === 'number' && Date.parse(r.date) >= end - 183 * 864e5); const f = (r) => Math.round((r[a] - r[b]) * 100);
+      const o = v.map(f), m = v.filter((r) => Date.parse(r.date) <= end - 30 * 864e5).pop(); o.ago = m ? f(m) : null; return o; };
     const out = [];
     const add = (name, now, series, note) => { if (now == null || isNaN(now)) return; const ch = series && series.length && series.ago != null ? series[series.length - 1] - series.ago : null; out.push({ name, bp: Math.round(now), chg_1m: ch == null ? null : Math.round(ch), lo: series && series.length ? Math.min(...series, now) : null, hi: series && series.length ? Math.max(...series, now) : null, note }); };
-    if (y('2Y') != null && y('5Y') != null) add('UST 2s5s', (y('5Y') - y('2Y')) * 100, ser('^FVX', '2YY=F'));
-    if (y('3M') != null && y('10Y') != null) add('UST 3M10Y', (y('10Y') - y('3M')) * 100, ser('^TNX', '^IRX'));
-    if (y('2Y') != null && y('10Y') != null) add('UST 2s10s', (y('10Y') - y('2Y')) * 100, ser('^TNX', '2YY=F'));
-    if (y('5Y') != null && y('30Y') != null) add('UST 5s30s', (y('30Y') - y('5Y')) * 100, ser('^TYX', '^FVX'));
-    if (y('10Y') != null && y('30Y') != null) add('UST 10s30s', (y('30Y') - y('10Y')) * 100, ser('^TYX', '^TNX'));
+    if (y('2Y') != null && y('5Y') != null) add('UST 2s5s', (y('5Y') - y('2Y')) * 100, ser('5Y', '2Y'));
+    if (y('3M') != null && y('10Y') != null) add('UST 3M10Y', (y('10Y') - y('3M')) * 100, ser('10Y', '3M'));
+    if (y('2Y') != null && y('10Y') != null) add('UST 2s10s', (y('10Y') - y('2Y')) * 100, ser('10Y', '2Y'));
+    if (y('5Y') != null && y('30Y') != null) add('UST 5s30s', (y('30Y') - y('5Y')) * 100, ser('30Y', '5Y'));
+    if (y('10Y') != null && y('30Y') != null) add('UST 10s30s', (y('30Y') - y('10Y')) * 100, ser('30Y', '10Y'));
     // Treasuries are quoted semi-annually, the fitted TRY curve is annually compounded: restate TRY on the Treasury basis first
     const m = (t) => { const v = ((mx || []).find((r) => r.tenor === t) || {}).yield; return typeof v === 'number' ? 200 * (Math.sqrt(1 + v / 100) - 1) : null; };
     if (m('2Y') != null && y('2Y') != null) add('TRY 2Y − UST 2Y', (m('2Y') - y('2Y')) * 100, null, 'local-currency differential, both semi-annual');
