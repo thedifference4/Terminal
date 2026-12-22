@@ -1,9 +1,13 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-22 10:22 Istanbul
+updated: 2026-12-22 11:02 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-22	KCP	Ortak işlemi	PAY ALIM / SATIM İŞLEMLERİNE İLİŞKİN ÖZEL DURUM AÇIKLAMASI	KAP	https://www.kap.org.tr/tr/Bildirim/1714756
+2026-12-22	NURVK	Finansman	TRDNVKAA2625 ISIN Kodlu Kira Sertifikasının İtfasının Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1714748
+2026-12-22	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1714742
+2026-12-22	KTKVK	Finansman	Tertip İhraç Belgesi 10 Milyar TL	KAP	https://www.kap.org.tr/tr/Bildirim/1714718
 2026-12-22	CRDFA	Finansman	TRFTPFCA2612 ISIN Kodlu Bono İtfası Yapılmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1714690
 2026-12-22	ATLFA	Finansman	Bono İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1714676
 2026-12-22	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1714665
@@ -60,10 +64,8 @@ date	code	type	summary	source	url
 2026-12-21	KFILO	Finansman	GERÇEKLEŞMEYEN İTFA VE KUPON ÖDEMESİ (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714497
 2026-12-21	VAKFN	Yönetim	Genel Müdür Yardımcılığı Atama Kararı Hakkında,	KAP	https://www.kap.org.tr/tr/Bildirim/1714491
 2026-12-21	ZKBVK	Finansman	Tertip İhraç Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1714483
-2026-12-21	YKR	Finansman	Borçlanma Aracı İhracı Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1714464
 2026-12-21	CWENE	Yeni iş	Bayi ve Satış Noktaları ile 2027 Yılı Alımlarına İlişkin Sözleşme İmzalanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714462
 2026-12-21	BAGFS	Özel durum	Sürdürülebilirlik Denetçisi Seçimi	KAP	https://www.kap.org.tr/tr/Bildirim/1714456
-2026-12-21	NURVK	Finansman	TRDNVKA92717 ISIN Kodlu Kira Sertifikasının 5. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1714454
 2026-12-21	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1714444
 2026-12-21	BAGFS	Temettü	Kar Payı Dağıtım İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1714429
 2026-12-21	BAGFS	Yönetim	Bağımsız Denetim Kuruluşunun Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714416
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-17	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713383
 2026-12-17	GWIND	Temettü	Nakit Kar Payı Ödeme Tarihi	KAP	https://www.kap.org.tr/tr/Bildirim/1713382
 2026-12-17	TGSAS	Ortak işlemi	Yönetim Kurulu Başkanımız Ve Şirket Ortağımız Sayın Serkan LEKE - Pay Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1713377
-2026-12-17	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 17.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713374
-2026-12-17	KRSTL	Ortak işlemi	Şirket Ortağı Kristal Gıda Dağ.ve Paz.San.ve Tic.A.Ş Pay Alım Bildirimi Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1713366
 ```
