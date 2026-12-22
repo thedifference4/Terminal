@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-22 12:59 Istanbul
+updated: 2026-12-22 13:27 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-22	KARTN	Yönetim	Olağanüstü Genel Kurul Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1714927
+2026-12-22	TUCLK	Sermaye	SPK Başvuru Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1714925
 2026-12-22	ZKBVR	Finansman	TRDZKBVA2638 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Vade Uzatımı Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714916
 2026-12-22	HLGYO	Finansal	Kredi Derecelendirme Sözleşmesinin Yenilenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1714914
 2026-12-22	TRCAS	Özel durum	%30 Oranındaki İştirakimiz Shell & Turcas Petrol A.Ş.?deki Kâr Dağıtımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714895
@@ -130,7 +132,6 @@ date	code	type	summary	source	url
 2026-12-18	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713867
 2026-12-18	TSPOR	Özel durum	Sponsorluk ve Reklam Sözleşmesi Feshi Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713866
 2026-12-18	ANSGR	Özel durum	İFM Katılımcı Belgesi	KAP	https://www.kap.org.tr/tr/Bildirim/1713864
-2026-12-18	TKNSA	Yönetim	Yönetim Kurulu Üyesi Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1713861
 2026-12-18	TUKAS	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1713859
 2026-12-18	EKGYO	Özel durum	İstanbul Esenler Atışalanı Kuzey 1. Etap 1. Oturum Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1713855
 2026-12-18	BVSAN	Yatırım	Finansal Duran Varlık Edinimi	KAP	https://www.kap.org.tr/tr/Bildirim/1713854
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-18	FORTE	Yeni iş	Bağlı Ortaklığımız MilSOFT'un Yeni Sözleşme İmzalaması	KAP	https://www.kap.org.tr/tr/Bildirim/1713419
 2026-12-17	GATEG	Özel durum	Üst Düzey Yönetici Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713413
 2026-12-17	KARTN	Özel durum	Yetkili İşçi Sendikası İle Yürütülen Toplu İş Sözleşmesi Görüşmeleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713411
-2026-12-17	CWENE	Özel durum	CW Solar Cell Enerji A.Ş. Kayıtlı Sermaye Sistemine Geçiş Başvurusu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713410
 ```
