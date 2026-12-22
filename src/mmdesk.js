@@ -74,7 +74,8 @@
     tb.replaceChildren(); const df = curveNow(), o = rows('ois_path')[0]; if (!df || !o) { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.className = 'mu'; td.textContent = 'Curve not available.'; return; }
     const ago = o.ago ? pathDf(o.ago) : null, vi = viopDf();
     TEN.forEach(([k, T]) => { const tr = tb.insertRow(); cell(tr, k, 'hi'); const r = oisRate(df, T); cell(tr, N(r, 2) + '%', 'r yl'); cell(tr, N(onEq(df, T), 2) + '%', 'r');
-      const cmp = isN(r) ? (T <= 1 ? (Math.pow(1 + r / 100 * T, 1 / T) - 1) * 100 : r) : null; cell(tr, N(cmp, 2) + '%', 'r mu');
+      const cmp = isN(r) ? (T <= 1 ? (Math.pow(1 + r / 100 * T, 1 / T) - 1) * 100 : (Math.pow(df(T), -1 / T) - 1) * 100) : null; // from the discount factor: a stub period makes the par rate differ from it
+      cell(tr, N(cmp, 2) + '%', 'r mu');
       const a = ago && T <= 1.5 ? onEq(ago, T) : null, ch = isN(a) ? Math.round((onEq(df, T) - a) * 100) : null; tone(cell(tr, isN(ch) ? SN(ch, 0) : '—', 'r'), ch, true);
       const v = vi && T <= vi.lastT + 0.05 ? onEq(vi.f, T) : null; cell(tr, N(v, 2), 'r'); const bs = isN(v) ? Math.round((v - onEq(df, T)) * 100) : null; tone(cell(tr, isN(bs) ? SN(bs, 0) : '—', 'r mu'), bs);
       cell(tr, T <= 0.3 ? 'bills' : T <= 1.25 ? 'bills + bonds' : 'govt + spread', 'mu'); });

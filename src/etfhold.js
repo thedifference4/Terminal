@@ -5,10 +5,10 @@
 (function () {
   'use strict';
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const LOC = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''], minus: '−' });
+  const LOC = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''], minus: '−' });
   const nf = (v, d) => isN(v) ? LOC.format(',.' + (d == null ? 1 : d) + 'f')(v) : '—';
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const BN = (v) => !isN(v) ? '—' : v >= 1e12 ? '$' + nf(v / 1e12, 2) + ' tr' : v >= 1e9 ? '$' + nf(v / 1e9, 1) + ' mr' : '$' + nf(v / 1e6, 0) + ' mn';
+  const BN = (v) => !isN(v) ? '—' : v >= 1e12 ? '$' + nf(v / 1e12, 2) + 'tn' : v >= 1e9 ? '$' + nf(v / 1e9, 1) + 'bn' : '$' + nf(v / 1e6, 0) + 'mn';
   const key = (s) => String(s || '').toUpperCase().replace('-', '.').replace(/\.IS$/, '');
   let P = null, D = null, INV = null;
   const load = () => P || (P = fetch('data/dcf/etfv.json?v=' + new Date().toISOString().slice(0, 13), { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })

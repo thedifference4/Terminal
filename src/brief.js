@@ -82,6 +82,7 @@
     ['Merkezi Yönetim Borcu', 'Central government debt'], ['Çekirdek Enflasyon Oranı', 'Core inflation'], ['Enflasyon Oranı', 'Inflation'], ['Faiz Kararı', 'Rate decision'], ['Tarım Dışı İstihdam', 'Non-farm payrolls'], ['ÜFE', 'Producer prices'], ['TÜFE', 'Consumer prices'], ['Perakende Satışlar', 'Retail sales'], ['Sanayi Üretimi', 'Industrial production'], ['Cari İşlemler Dengesi', 'Current account'], ['Cari Denge', 'Current account'], ['Bütçe Dengesi', 'Budget balance'], ['İmalat PMI', 'Manufacturing PMI'], ['Hizmet PMI', 'Services PMI'], ['Konut Satışları', 'Home sales']];
   const EVQ = [['(Aylık)', 'm/m'], ['(Yıllık)', 'y/y'], ['(Çeyreklik)', 'q/q'], ['(Final)', 'final'], ['(Öncü)', 'flash']];
   const ev = (s) => { s = String(s); const h = EV.find(([t]) => s.startsWith(t)); if (!h) return s; const rest = EVQ.filter(([t]) => s.includes(t)).map((x) => x[1]); return h[1] + (rest.length ? ' ' + rest.join(', ') : ''); };
+  window.TTev = ev; // also used by the full calendar
   const val = (v) => { v = String(v == null ? '' : v).trim(); if (!v || v === 'nan') return ''; const p = v.includes('%'); return v.replace('%', '').replace(/\./g, '').replace(',', '.').replace('-', '−') + (p ? '%' : ''); };
   dash.draw('br-cal', (el) => {
     el.replaceChildren(); const t = now(), seen = new Set();

@@ -87,21 +87,29 @@
       return o;
     });
   } });
-  dash.calc('e_act', { inputs: ['eco_act'], title: 'e_act', fn: (rows) => {
+  // TÜİK / budget figures kept in data/eco_core.txt (scripts/ecocore.py); they arrive before the EVDS copies and match the published numbers
+  const coreRows = (c, k) => { const o = Array.isArray(c) ? c[0] : c; return (o && o[k] && o[k].rows) || []; };
+  dash.calc('e_act', { inputs: ['eco_act', 'eco_core'], title: 'e_act', fn: (rows, core) => {
     const ip = ser(rows, 'TSANAYMT2021_BCD'), mf = ser(rows, 'TSANAYMT2021_C'), ipy = yoy(ip, 12), mfy = yoy(mf, 12);
     return (rows || []).map((r) => { const d = qdate(r.tarih); const f = (s) => { const p = s.find((x) => +x.d === +d); return p ? p.v : null; }; const i = ip.findIndex((x) => +x.d === +d);
-      return { date: d.toISOString().slice(0, 10), ip: r.TSANAYMT2021_BCD, ip_yoy: f(ipy), mf_yoy: f(mfy), ip_mom: i > 0 ? R2((ip[i].v / ip[i - 1].v - 1) * 100) : null, kko: r.KKO_MA, rkge: r.GY1_N2, tge: r.TG2_Y01, unemp: r.TIG08, lfpr: r.TIG06, emp: r.TIG07 }; }).sort((a, b) => a.date < b.date ? -1 : 1);
+      return { date: d.toISOString().slice(0, 10), ip: r.TSANAYMT2021_BCD, ip_yoy: f(ipy), mf_yoy: f(mfy), ip_mom: i > 0 ? R2((ip[i].v / ip[i - 1].v - 1) * 100) : null, kko: r.KKO_MA, rkge: r.GY1_N2, tge: r.TG2_Y01, unemp: r.TIG08, lfpr: r.TIG06, emp: r.TIG07 }; }).concat(coreRows(core, 'labour').filter((l) => !(rows || []).some((r) => qdate(r.tarih).toISOString().slice(0, 10) === l.date)).map((l) => ({ date: l.date }))).map((r) => { const l = coreRows(core, 'labour').find((x) => x.date === r.date); return l ? Object.assign(r, { unemp: R2(l.unemp), lfpr: R2(l.lfpr), emp: R2(l.emp) }) : r; }).sort((a, b) => a.date < b.date ? -1 : 1);
   } });
-  dash.calc('e_gdp', { inputs: ['eco_gdp'], title: 'e_gdp', fn: (rows) => {
+  dash.calc('e_gdp', { inputs: ['eco_gdp', 'eco_core'], title: 'e_gdp', fn: (rows, core) => {
     const K = { gdp: 'GSYIH60_HY_B1GQ', cons: 'GSYIH60_HY_P311', gov: 'GSYIH60_HY_P32', inv: 'GSYIH60_HY_P51G', exp: 'GSYIH60_HY_P6', imp: 'GSYIH60_HY_P7' };
     const S = {}; Object.entries(K).forEach(([k, c]) => { S[k] = ser(rows, c); });
     return S.gdp.map((p, i) => { const o = { date: p.d.toISOString().slice(0, 10), q: p.d.getUTCFullYear() + ' Q' + (Math.floor(p.d.getUTCMonth() / 3) + 1) };
       Object.keys(S).forEach((k) => { const s = S[k]; const j = s.findIndex((x) => +x.d === +p.d); o[k + '_qq'] = j > 0 ? R2((s[j].v / s[j - 1].v - 1) * 100) : null; o[k + '_yy'] = j >= 4 ? R2((s[j].v / s[j - 4].v - 1) * 100) : null; });
+      // y/y as TÜİK publishes it (unadjusted volumes), not the change of the adjusted index
+      const t = coreRows(core, 'gdp').find((x) => x.q === o.q); if (t) ['gdp', 'cons', 'gov', 'inv', 'exp', 'imp'].forEach((k) => { if (isN(t[k + '_yy'])) o[k + '_yy'] = t[k + '_yy']; });
+      if (t && isN(t.gdp_qq)) o.gdp_qq = t.gdp_qq; // seasonally and calendar adjusted series; EVDS GSYIH60 is another adjustment and reads 1.6 where TÜİK reports 0.6
       o.gdp_saar = isN(o.gdp_qq) ? R2((Math.pow(1 + o.gdp_qq / 100, 4) - 1) * 100) : null; return o; });
   } });
-  dash.calc('e_ext', { inputs: ['eco_ext'], title: 'e_ext', fn: (rows) => {
+  dash.calc('e_ext', { inputs: ['eco_ext', 'eco_core'], title: 'e_ext', fn: (rows, core) => {
     const K = { ca: 'HARICCARIACIK_K1', gold: 'HARICCARIACIK_K4', energy: 'HARICCARIACIK_K7', ca_xg: 'HARICCARIACIK_K8', core: 'HARICCARIACIK_K10', rev: 'KB_GEN01', exp: 'KB_GEN12', int: 'KB_GEN17', prim: 'KB_GEN34', bal: 'KB_GEN35' };
-    const S = {}, RL = {}; Object.entries(K).forEach(([k, c]) => { S[k] = ser(rows, c); RL[k] = roll(S[k], 12); });
+    const S = {}, RL = {}; Object.entries(K).forEach(([k, c]) => { S[k] = ser(rows, c); });
+    const bg = coreRows(core, 'budget'); // central government budget, the headline definition; EVDS KB.GEN is the narrower general budget
+    if (bg.length) { const put = (k, f) => { S[k] = bg.map((r) => ({ d: qdate(r.date.slice(0, 7)), v: f(r) })); }; put('rev', (r) => r.rev); put('exp', (r) => r.exp); put('int', (r) => r.int); put('bal', (r) => r.rev - r.exp); put('prim', (r) => r.rev - r.exp + r.int); }
+    Object.keys(S).forEach((k) => { RL[k] = roll(S[k], 12); });
     const dates = Array.from(new Set([].concat(...Object.values(S)).map((p) => +p.d))).sort((a, b) => a - b);
     return dates.map((d) => { const o = { date: new Date(d).toISOString().slice(0, 10) };
       Object.keys(K).forEach((k) => { const m = S[k].find((x) => +x.d === d), r = RL[k].find((x) => +x.d === d); o[k] = m ? m.v : null; o[k + '_12m'] = r ? r.v : null; });

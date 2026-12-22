@@ -225,7 +225,7 @@
       const tr = tb.insertRow(); if (past) tr.className = 'cal-past';
       cell(tr, when(r), 'hi');
       if (withCountry) cell(tr, r.country, 'cy');
-      const ev = cell(tr, evName(r.event)); ev.title = sv(r.event);
+      const ev = cell(tr, (() => { const a = evName(r.event), b = window.TTev ? window.TTev(r.event) : a; return b !== r.event ? b : a; })()); ev.title = sv(r.event);
       if (!withCountry) { const c = cell(tr, imp(r.importance)); if (r.importance === 'high') c.className = 'dn'; }
       const a = sv(r.actual);
       const recent = past && (Date.parse(now.replace(' ', 'T')) - Date.parse(t.replace(' ', 'T'))) < 864e5;

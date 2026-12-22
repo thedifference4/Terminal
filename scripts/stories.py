@@ -219,11 +219,11 @@ def expectations():
 @story
 def activity():
     r = md('eco_act')
-    u = [y for y in r if isn(y.get('TIG08'))]
+    u = [{'key': x['date'][:7], 'TIG08': x['unemp']} for x in core('labour')] or [y for y in r if isn(y.get('TIG08'))]
     if len(u) >= 2:
         a, p = u[-1], u[-2]
         add('unemp', 'İSTİHDAM', f"İşsizlik oranı {ayek(a['key'])} {ek(pct(a['TIG08']), 'e')} {'yükseldi' if a['TIG08'] > p['TIG08'] else 'geriledi' if a['TIG08'] < p['TIG08'] else 'sabit kaldı'}; bir önceki ay {pct(p['TIG08'])} seviyesindeydi.",
-            'evds', 'eco', 'ACT', 2, a['key'])
+            'tuik', 'eco', 'ACT', 2, a['key'])
     ip = [y for y in r if isn(y.get('TSANAYMT2021_BCD'))]
     if len(ip) >= 13:
         a = ip[-1]
@@ -241,16 +241,22 @@ def activity():
             'evds', 'eco', 'ACT', 1, a['key'])
 
 
+def core(name):
+    """rows of data/eco_core.txt (scripts/ecocore.py): the figures TÜİK publishes"""
+    try:
+        return (json.loads((D / 'eco_core.txt').read_text(encoding='utf-8')).get(name) or {}).get('rows') or []
+    except Exception:  # noqa: BLE001
+        return []
+
+
 @story
 def gdp():
-    r = [x for x in md('eco_gdp') if isn(x.get('GSYIH60_HY_B1GQ'))]
-    if len(r) >= 5:
+    r = [x for x in core('gdp') if isn(x.get('gdp_yy'))]
+    if r:
         a = r[-1]
-        yoy = (a['GSYIH60_HY_B1GQ'] / r[-5]['GSYIH60_HY_B1GQ'] - 1) * 100
-        q = a['tarih'].replace('-Q', '. çeyrekte ').replace('-', ' ')
-        m = re.match(r'(\d{4})-Q(\d)', a['key'])
-        q = f"{m[1]} yılının {m[2]}. çeyreğinde" if m else a['tarih']
-        add('gdp', 'BÜYÜME', f"Türkiye ekonomisi {q} yıllık {pct(abs(yoy))} {'büyüdü' if yoy >= 0 else 'daraldı'}.", 'evds', 'eco', 'GDP', 2, a['key'])
+        yoy, y, q = a['gdp_yy'], a['q'][:4], a['q'][-1]
+        qq = f" Mevsim etkisinden arındırılmış çeyreklik değişim {pct(a['gdp_qq'], 1)} oldu." if isn(a.get('gdp_qq')) else ''
+        add('gdp', 'BÜYÜME', f"Türkiye ekonomisi {y} yılının {q}. çeyreğinde yıllık {pct(abs(yoy), 1)} {'büyüdü' if yoy >= 0 else 'daraldı'}.{qq}", 'tuik', 'eco', 'GDP', 2, a['q'].replace(' ', '-'))
 
 
 @story

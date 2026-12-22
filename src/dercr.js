@@ -14,9 +14,9 @@
     '^MOVE': ['US Treasury (MOVE)', 'Rates', 30], '^VXTLT': ['20Y+ Treasury ETF (TLT)', 'Rates', 30], '^OVX': ['Crude oil (USO)', 'Commodities', 30], '^GVZ': ['Gold (GLD)', 'Commodities', 30], '^VXSLV': ['Silver (SLV)', 'Commodities', 30] };
   window.DVOL = VOL;
   dash.calc('dv_tbl', { inputs: ['volq1', 'volq2', 'volh'], title: 'dv_tbl', fn: (a, b, h) => [].concat(a || [], b || []).filter((q) => isN(q.current_price) && VOL[q.symbol]).map((q) => {
-    const s = hist(h, q.symbol), back = (n) => s.length > n ? s[s.length - 1 - n].close : null;
+    const s = hist(h, q.symbol), back = (k) => window.TTback(h, q.symbol, k);
     const hi = isN(q.week_52_high) && q.week_52_high > 0 ? q.week_52_high : null, lo = isN(q.week_52_low) && q.week_52_low > 0.3 * q.current_price ? q.week_52_low : null; // Yahoo occasionally reports an impossible 52-week low (VXD 2.4)
-    return { sym: q.symbol, name: VOL[q.symbol][0], cls: VOL[q.symbol][1], days: VOL[q.symbol][2], v: q.current_price, hi, lo, pct52: hi && lo && hi > lo ? R2((q.current_price - lo) / (hi - lo) * 100) : null, w1: back(1) != null ? R2(q.current_price - back(1)) : null, m1: back(4) != null ? R2(q.current_price - back(4)) : null, spark: s.map((x) => x.close) };
+    return { sym: q.symbol, name: VOL[q.symbol][0], cls: VOL[q.symbol][1], days: VOL[q.symbol][2], v: q.current_price, hi, lo, pct52: hi && lo && hi > lo ? R2((q.current_price - lo) / (hi - lo) * 100) : null, w1: back('w1') != null ? R2(q.current_price - back('w1')) : null, m1: back('m1') != null ? R2(q.current_price - back('m1')) : null, spark: s.map((x) => x.close) };
   }) });
   dash.calc('dv_term', { inputs: ['dv_tbl'], title: 'dv_term', fn: (t) => (t || []).filter((r) => /^\^VIX(9D|3M|6M|1Y)?$/.test(r.sym)).sort((a, b) => a.days - b.days) });
   // Realised vs implied

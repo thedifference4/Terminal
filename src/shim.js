@@ -98,3 +98,16 @@
     window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (window.innerWidth !== w) { w = window.innerWidth; run(); } }, 150); });
   });
 })();
+
+// Reference close for 1W / 1M / 3M / 6M changes. The weekly files carry dated daily closes in their `ref` column (scripts/autodata.py);
+// without it, the last weekly point at or before that calendar date is used. Counting weekly points back gave a "1W" of only two sessions on a Tuesday.
+window.TTback = function (rows, sym, key) {
+  var r = (rows || []).find(function (x) { return x.symbol === sym; }); if (!r) return null;
+  var ref = r.ref; if (typeof ref === 'string' && ref.charAt(0) === '{') { try { ref = JSON.parse(ref); } catch (e) { ref = null; } }
+  if (ref && typeof ref[key] === 'number') return ref[key];
+  var s = (Array.isArray(r.data) ? r.data : []).filter(function (d) { return typeof d.close === 'number'; }); if (!s.length) return null;
+  var end = new Date(String(s[s.length - 1].date).slice(0, 10) + 'T00:00:00Z');
+  if (key === 'w1') end.setUTCDate(end.getUTCDate() - 7); else end.setUTCMonth(end.getUTCMonth() - ({ m1: 1, m3: 3, m6: 6 })[key]);
+  var lim = end.toISOString().slice(0, 10), v = null; s.forEach(function (d) { if (String(d.date).slice(0, 10) <= lim) v = d.close; });
+  return v == null && key === 'm6' ? s[0].close : v;
+};

@@ -4,10 +4,10 @@
 (function () {
   'use strict';
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 1 : d) + 'f')(v) : '—';
   const PC = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 1 : d) + '%' : '—';
-  const BN = (v) => !isN(v) ? '—' : v >= 1e12 ? '$' + N(v / 1e12, 2) + ' tr' : v >= 1e9 ? '$' + N(v / 1e9, 1) + ' mr' : '$' + N(v / 1e6, 0) + ' mn';
+  const BN = (v) => !isN(v) ? '—' : v >= 1e12 ? '$' + N(v / 1e12, 2) + 'tn' : v >= 1e9 ? '$' + N(v / 1e9, 1) + 'bn' : '$' + N(v / 1e6, 0) + 'mn';
   const st = { d: null, err: '', mk: '', cls: '', q: '', sort: 'aum', dir: -1, page: 0, fol: null };
   const PER = 200; document.addEventListener('tt-data', () => { st.fol = null; });
   const COLS = [['s', 'Kod'], ['n', 'Ad'], ['m', 'Piyasa'], ['cls', 'Varlık sınıfı'], ['iss', 'İhraççı'], ['aum', 'AUM'], ['er', 'Gider %'], ['px', 'Fiyat'], ['d1', '1G'], ['w1', '1H'], ['m1', '1A'], ['m3', '3A'], ['ytd', 'YB'], ['y1', '1Y'], ['dy', 'Temettü %'], ['add', '']];

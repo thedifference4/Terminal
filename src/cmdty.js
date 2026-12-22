@@ -23,11 +23,11 @@
     const q = (a || []).concat(b || [], c || []), h = (h1 || []).concat(h2 || [], h3 || []);
     return CM.map(([sym, name, group, unit]) => {
       const r = q.find((x) => x.symbol === sym); if (!r || !isN(r.current_price)) return null;
-      const s = hist(h, sym); const px = r.current_price; const back = (n) => s.length > n ? s[s.length - 1 - n].close : null;
+      const s = hist(h, sym); const px = r.current_price; const back = (k) => window.TTback(h, sym, k);
       const chg = (v) => v ? R2((px / v - 1) * 100) : null;
       const rets = []; for (let i = 1; i < s.length; i++) rets.push(Math.log(s[i].close / s[i - 1].close));
       const lo = r.week_52_low, hi = r.week_52_high;
-      return { sym, name, group, unit, px, w1: chg(back(1)), m1: chg(back(4)), m3: chg(back(13)), m6: s.length ? chg(s[0].close) : null, vol: rets.length > 4 ? R2(std(rets) * Math.sqrt(52) * 100) : null, lo, hi, pos52: isN(lo) && isN(hi) && hi > lo ? R2((px - lo) / (hi - lo) * 100) : null, from_hi: isN(hi) ? R2((px / hi - 1) * 100) : null, spark: s.map((x) => x.close) };
+      return { sym, name, group, unit, px, w1: chg(back('w1')), m1: chg(back('m1')), m3: chg(back('m3')), m6: chg(back('m6')), vol: rets.length > 4 ? R2(std(rets) * Math.sqrt(52) * 100) : null, lo, hi, pos52: isN(lo) && isN(hi) && hi > lo ? R2((px - lo) / (hi - lo) * 100) : null, from_hi: isN(hi) ? R2((px / hi - 1) * 100) : null, spark: s.map((x) => x.close) };
     }).filter(Boolean);
   } });
 
@@ -219,8 +219,8 @@
     tb.replaceChildren(); const h = H(); const g = ser(h, 'GC=F'), u = ser(h, 'USDTRY=X'); if (g.length < 14 || u.length < 14) return;
     const gu = byDate(u); const d = g.filter((x) => gu[x.date] != null).map((x) => ({ date: x.date, g: x.close, u: gu[x.date] })); if (d.length < 14) return;
     const last = d[d.length - 1];
-    [['1 week', 1], ['1 month', 4], ['3 months', 13], ['6 months', d.length - 1]].forEach(([lab, n]) => {
-      const b = d[d.length - 1 - n]; if (!b) return; const rg = last.g / b.g - 1, ru = last.u / b.u - 1, rt = (1 + rg) * (1 + ru) - 1;
+    [['1 week', 'w1'], ['1 month', 'm1'], ['3 months', 'm3'], ['6 months', 'm6']].forEach(([lab, k]) => {
+      const b = { g: window.TTback(h, 'GC=F', k), u: window.TTback(h, 'USDTRY=X', k) }; if (!b.g || !b.u) return; const rg = last.g / b.g - 1, ru = last.u / b.u - 1, rt = (1 + rg) * (1 + ru) - 1;
       const tr = tb.insertRow(); [[lab, 'cy'], [PC(rt * 100), 'r hi'], [PC(rg * 100), 'r'], [PC(ru * 100), 'r'], [rt ? N(Math.abs(ru) / (Math.abs(rg) + Math.abs(ru)) * 100, 0) + '%' : '—', 'r mu']].forEach(([v, c]) => { const td = tr.insertCell(); td.textContent = v; td.className = c; });
     });
   });
