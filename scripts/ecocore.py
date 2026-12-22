@@ -457,6 +457,8 @@ def gdp():
                'cons_c': r(c_sum(q, ['P311', 'P312']), 1), 'gov_c': r(c_sum(q, ['P32']), 1), 'inv_c': r(c_sum(q, ['P51G']), 1),
                'fdd_c': r(c_sum(q, FDD), 1), 'dd_c': r(c_sum(q, ['B1GQ', 'P6', 'P7'], [1, -1, 1]), 1),
                'nx_c': r(c_sum(q, ['P6', 'P7'], [1, -1]), 1)}
+        # annual growth by expenditure as TÜİK publishes it (unadjusted chained volumes)
+        row.update({k: r(g_sum(q, [c]), 1) for k, c in (('cons_yy', 'P311'), ('gov_yy', 'P32'), ('inv_yy', 'P51G'), ('exp_yy', 'P6'), ('imp_yy', 'P7'))})
         if row['dd_c'] is not None and row['fdd_c'] is not None:
             row['stock_c'] = r(row['dd_c'] - row['fdd_c'], 1)
         out.append(row)
@@ -481,9 +483,27 @@ def qkey(s):
     return s
 
 
+def labour():
+    """Seasonally adjusted unemployment, participation and employment rates (15+), from TÜİK: EVDS carries them weeks later"""
+    d = tuik('DF_ISGUCU_AYLIK_TEMEL_ISGUCU_C')
+    ix = {k: next(i for i, c in enumerate(d['c']) if f'.ISGI_TIG.{n}.Y_GE15.S._T.' in c) for k, n in (('unemp', 8), ('lfpr', 6), ('emp', 7))}
+    rows = [{'date': dt, **{k: d['v'][i][j] for k, i in ix.items()}} for j, dt in enumerate(d['d'])]
+    return {'rows': [x for x in rows if x['unemp'] is not None][-60:]}
+
+
+def budget():
+    """Central government budget (merkezi yönetim), thousand TRY a month: revenue, spending, interest"""
+    a, b = j45('bie_kbmgel'), j45('bie_kbmgid')
+    rev = dict(zip(a['d'], a['v'][a['c'].index('TP.KB.GEL001')]))
+    exp = dict(zip(b['d'], b['v'][b['c'].index('TP.KB.GID001')]))
+    prim = dict(zip(b['d'], b['v'][b['c'].index('TP.KB.GID002')]))   # spending excluding interest
+    rows = [{'date': m, 'rev': rev[m], 'exp': exp[m], 'int': exp[m] - prim[m]} for m in sorted(rev) if None not in (rev.get(m), exp.get(m), prim.get(m))]
+    return {'rows': rows[-60:]}
+
+
 def main():
     out = {}
-    for name, fn in (('cpi', cpi), ('ppi', ppi), ('gdp', gdp)):
+    for name, fn in (('cpi', cpi), ('ppi', ppi), ('gdp', gdp), ('labour', labour), ('budget', budget)):
         try:
             out[name] = fn()
         except Exception as e:  # one broken source must not blank the others

@@ -5,12 +5,12 @@
   const P = window.TTparse;
   dash.loader('pm_rent', { description: '', fn: P.md() });
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
-  const PC = (v, d) => isN(v) ? '%' + N(v, d == null ? 1 : d) : '—';
+  const PC = (v, d) => isN(v) ? N(v, d == null ? 1 : d).replace('-', '−') + '%' : '—';
   const rows = (id) => { const d = dash.data(id); const x = d.status === 'ok' ? d.data : []; return Array.isArray(x) ? x : []; };
   const qd = (t) => { const m = /(\d{4})-Q(\d)/.exec(String(t)); return m ? Date.UTC(+m[1], (+m[2]) * 3 - 2, 15) : null; };
-  const qlab = (t) => String(t).replace('-Q', ' Q');
+  const qlab = (t) => String(t).replace(/-01$/, '').replace('-Q', ' Q');
   const CITIES = [['Türkiye', 'BK_TR', 'BIRIMFIYAT_TR', '#ffd23c'], ['İstanbul', 'BK_ISTANBUL', 'BIRIMFIYAT_IST', '#ff6b6b'], ['Ankara', 'BK_ANKARA', 'BIRIMFIYAT_ANK', '#4fc3f7'], ['İzmir', 'BK_IZMIR', 'BIRIMFIYAT_IZM', '#2ee66b']];
 
   dash.calc('pm_kira', { inputs: ['pm_rent', 'inflation'], title: 'pm_kira', fn: (r, inf) => {
@@ -44,13 +44,13 @@
   dash.draw('kr-yield', (el) => {
     const r = rows('pm_kira');
     TT.chart(el, CITIES.map(([n, rk, , c]) => ({ name: n, color: c, width: n === 'Türkiye' ? 2.4 : 1.5, dots: n === 'Türkiye', values: r.filter((x) => isN(x['y_' + rk])).map((x) => ({ x: qd(x.q), y: x['y_' + rk] })) })).filter((s) => s.values.length),
-      { height: 250, yFmt: (v) => '%' + N(v, 1), tipFmt: (v) => '%' + N(v, 2), empty: 'Veri bekleniyor (data/pm_rent.txt, EVDS).' });
+      { height: 250, yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => N(v, 2) + '%', empty: 'Veri bekleniyor (data/pm_rent.txt, EVDS).' });
   });
   dash.draw('kr-real', (el) => {
     const r = rows('pm_kira');
     const S = [['House price per m², real', 'real_price', '#ffd23c', 2.2], ['Rent, real', 'real_rent', '#ff6b6b', 1.8], ['Commercial property (TGFE), real', 'real_cre', '#4fc3f7', 1.6]];
     TT.chart(el, S.map(([n, k, c, w]) => ({ name: n, color: c, width: w, values: r.filter((x) => isN(x[k])).map((x) => ({ x: qd(x.q), y: x[k] })) })).filter((s) => s.values.length),
-      { height: 250, yFmt: (v) => '%' + N(v, 0), tipFmt: (v) => '%' + N(v, 1), refs: [{ y: 0, label: '0' }], empty: 'Veri bekleniyor.' });
+      { height: 250, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 1) + '%', refs: [{ y: 0, label: '0' }], empty: 'Veri bekleniyor.' });
   });
   dash.draw('kr-tbl', (tb) => {
     tb.replaceChildren(); const x = last(), r = rate(), z = rows('pm_kira').filter((q) => isN(q.price_yoy)).pop();

@@ -99,14 +99,19 @@ def watch(last, last_day):
         cur = float(s.iloc[-1])
         ch = (lambda b: (cur - b) * 100) if k == 'y' else (lambda b: (cur / b - 1) * 100 if b else None)
         at = lambda n: float(s.iloc[-1 - n]) if len(s) > n else None
+        def on(d):  # last close on or before a date
+            p = s[[ix <= d for ix in s.index]]
+            return float(p.iloc[-1]) if len(p) else None
+        wk = on(today - dt.timedelta(days=7)); py, pm = (today.year, today.month - 1) if today.month > 1 else (today.year - 1, 12)
+        mo = on(dt.date(py, pm, min(today.day, 28)))
         ye = s[[ix.year < today.year for ix in s.index]]
-        vals = [ch(at(1)), ch(at(5)) if at(5) else None, ch(at(21)) if at(21) else None, ch(float(ye.iloc[-1])) if len(ye) and s.index[-1].year == today.year else None]
+        vals = [ch(at(1)), ch(wk) if wk else None, ch(mo) if mo else None, ch(float(ye.iloc[-1])) if len(ye) and s.index[-1].year == today.year else None]
         spark = {'d': [ix.isoformat() for ix in s.index[-66:]], 'v': [round(float(v), 6) for v in s.iloc[-66:]]}
         rows.append('\t'.join([g, lab, t, str(nd), k, f'{cur:.{nd + 2}f}', f'{at(1):.{nd + 2}f}'] + ['' if v is None else f'{v:.2f}' for v in vals]
                               + [s.index[-1].isoformat(), json.dumps(spark, separators=(',', ':'))]))
     stamp = dt.datetime.now(TZ).strftime('%Y-%m-%d %H:%M')
     return ('## metadata\nsource: Yahoo Finance (scripts/livequotes.py); BIST and US stocks ~15 min delayed, FX and futures near real time\n'
-            f'updated: {stamp} Istanbul\nchanges: d1 vs previous close; w1/m1 vs 5 and 21 sessions earlier; ytd vs last close of previous year; yields in bp\n'
+            f'updated: {stamp} Istanbul\nchanges: d1 vs previous close; w1/m1 vs the close 7 days and one calendar month earlier; ytd vs last close of previous year; yields in bp\n'
             '## data\n```tsv\ngrp\tlabel\tsym\tdec\tkind\tlast\tprev\td1\tw1\tm1\tytd\tasof\tspark\n' + '\n'.join(rows) + '\n```\n')
 
 

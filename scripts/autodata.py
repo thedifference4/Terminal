@@ -68,6 +68,22 @@ def weekly(s):
     return [(grp.index[-1].strftime('%Y-%m-%d'), float(grp.iloc[-1])) for _, grp in g]
 
 
+def refs(s):
+    """Closes 1 week, 1, 3 and 6 calendar months before today: the weekly points alone cannot give a true 1W change
+    (on a Tuesday the last weekly point is two sessions old)"""
+    def back(months):
+        y, m = NOW.year, NOW.month - months
+        while m <= 0:
+            m += 12; y -= 1
+        return f'{y}-{m:02d}-{min(NOW.day, 28):02d}'
+    out = {}
+    for k, d in (('w1', (NOW - dt.timedelta(days=7)).strftime('%Y-%m-%d')), ('m1', back(1)), ('m3', back(3)), ('m6', back(6))):
+        p = s[[i.strftime('%Y-%m-%d') <= d for i in s.index]]
+        if len(p):
+            out[k] = float(p.iloc[-1])
+    return out
+
+
 def hist():
     files = ['cmh1', 'cmh2', 'cmh3', 'fxh1', 'fxh2', 'fxh3', 'volh', 'us_yh', 'etf_h', 'etf_h2']
     plan = {}
@@ -77,7 +93,7 @@ def hist():
         except Exception as e:  # noqa: BLE001
             print(f'{f}: {e}', file=sys.stderr)
     syms = sorted({r[0] for p in plan.values() for r in p[2]})
-    data = closes(syms, '7mo')
+    data = closes(syms, '8mo')
     cutoff = (NOW - dt.timedelta(days=183)).strftime('%Y-%m-%d')
     for f, (head, cols, rows, tail) in plan.items():
         new, ok = [], 0
@@ -88,10 +104,11 @@ def hist():
                 print(f'  {f} {r[0]}: no data, row kept', file=sys.stderr)
                 continue
             pts = [{'date': d, 'close': c} for d, c in weekly(s) if d >= cutoff]
-            new.append([r[0], '6mo', json.dumps(pts), len(pts), 'weekly'][:len(cols)])
+            new.append([r[0], '6mo', json.dumps(pts), len(pts), 'weekly', json.dumps(refs(s))])
             ok += 1
         if ok:
-            write(f, stamp(head), cols, new, tail)
+            cols = [c for c in cols if c != 'ref'][:5] + ['ref']
+            write(f, stamp(head), cols, [list(r) + [''] * (len(cols) - len(r)) for r in new], tail)
     try:
         head, cols, rows, tail = split('spxd')
         data = closes([r[0] for r in rows], '1mo')

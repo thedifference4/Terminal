@@ -21,6 +21,7 @@
     'TLREF O/N': ['mm', 'BTMM'], 'Türkiye 5Y CDS': ['credit', 'CRPR'], 'Bund 10Y': ['fixed', 'WB'], 'Gilt 10Y': ['fixed', 'WB'], 'JGB 10Y': ['fixed', 'WB'] };
   const SEC = [['tr', 'Türkiye'], ['us', 'US equities'], ['eu', 'Europe'], ['as', 'Asia & EM'], ['rt', 'Rates · yields %, changes bp'], ['fx', 'FX'], ['cm', 'Commodities · front month'], ['vo', 'Volatility'], ['cr', 'Crypto · USD'], ['ir', 'Money market · reference rates %, changes bp']];
 
+  const TODAY = () => new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10); // Istanbul date
   // rows from the rest of the terminal, in the same shape as watch rows
   function extra() {
     const out = [];
@@ -28,7 +29,8 @@
     [['2Y yield', 'Türkiye 2Y'], ['10Y yield', 'Türkiye 10Y']].forEach(([k, lab]) => {
       const r = sdm.find((x) => x.name === k); if (!r || !isN(r.value)) return; const s = (r.spark || []).filter(isN);
       const b = (n) => s.length > n ? (r.value - s[s.length - 1 - n]) * 100 : null;
-      out.push({ grp: 'tr', label: lab, kind: 'y', dec: 2, last: r.value, d1: b(1), w1: b(5), ytd: null, spark: s.slice(-66), note: 'fitted benchmark, annually compounded (GOVT)' });
+      const mv = b(1), sd = s.length > 20 ? d3.deviation(s.slice(-62).map((v, i, a) => i ? (v - a[i - 1]) * 100 : null).filter(isN)) : null;
+      out.push({ grp: 'tr', label: lab, kind: 'y', dec: 2, last: r.value, d1: mv, soft: isN(mv) && isN(sd) && Math.abs(mv) <= 1.5 * sd, w1: b(5), ytd: null, spark: s.slice(-66), note: 'fitted benchmark, annually compounded (GOVT) · a grey 1D is within the usual noise of the curve fit' });
     });
     const tl = rows('rates').filter((r) => isN(r.tlref)).sort((a, b) => a.tarih < b.tarih ? -1 : 1);
     if (tl.length) { const s = tl.map((r) => r.tlref), l = s[s.length - 1], b = (n) => s.length > n ? (l - s[s.length - 1 - n]) * 100 : null; out.push({ grp: 'tr', label: 'TLREF O/N', kind: 'y', dec: 2, last: l, d1: b(1), w1: b(5), spark: s.slice(-66) }); }
@@ -42,6 +44,9 @@
   }
   const board = () => {
     const w = rows('watch').map((r) => { const sp = r.spark && Array.isArray(r.spark.v) ? r.spark : { d: [], v: Array.isArray(r.spark) ? r.spark : [] }; return Object.assign({}, r, { label: String(r.label), grp: String(r.grp), spark: sp.v, sparkD: sp.d }); });
+    // Treasuries: CNBC bond-equivalent yields as on the Fixed Income tab (Yahoo's ^IRX is a discount rate and trails by a session)
+    const ust = rows('ust'); w.forEach((r) => { const m = /^UST (\d+[MY])$/.exec(r.label), u = m && ust.find((x) => x.tenor === m[1]); if (!u || !isN(u.yield) || !u.date) return;
+      Object.assign(r, { last: u.yield, d1: isN(u.chg_1d) ? u.chg_1d : r.d1, w1: isN(u.chg_1w) ? u.chg_1w : r.w1, asof: u.date, note: 'CNBC benchmark yield · ' + u.date }); });
     const all = w.concat(extra());
     const ord = (r) => { const i = w.indexOf(r); return i >= 0 ? i : 1000; };
     return SEC.map(([g, t]) => [g, t, all.filter((r) => r.grp === g).sort((a, b) => {
@@ -69,14 +74,15 @@
         tr.title = r.label + (r.note ? ' · ' + r.note : '') + (go ? ' · click to open' : '');
         const c0 = tr.insertCell(); c0.textContent = r.label; c0.className = 'mk-n';
         const c1 = tr.insertCell(); c1.className = 'r mk-l'; c1.textContent = N(r.last, isN(r.dec) ? Math.min(+r.dec, 4) : 2);
-        [['d1', 'mk-d'], ['w1', ''], ['ytd', '']].forEach(([k, cl]) => { const td = tr.insertCell(); td.className = 'r ' + cl; const v = r[k]; td.textContent = y ? BP(v) : c ? '—' : PC(v); tone(td, v, inv); });
+        [['d1', 'mk-d'], ['w1', ''], ['ytd', '']].forEach(([k, cl]) => { const td = tr.insertCell(); td.className = 'r ' + cl; const v = r[k]; td.textContent = y ? BP(v) : c ? '—' : PC(v); if (k === 'd1' && r.soft) td.classList.add('mu'); else tone(td, v, inv);
+          if (k === 'd1' && r.asof && String(r.asof).slice(0, 10) < TODAY()) { td.style.opacity = 0.6; td.title = 'Last close: ' + String(r.asof).slice(0, 10); } });
         const s = tr.insertCell(); s.className = 'r'; const sp = (r.spark || []).filter(isN); const upS = sp.length > 1 ? ((sp[sp.length - 1] >= sp[0]) !== inv) : true; spark(s, sp, upS);
         if (sp.length > 4) { s.style.cursor = 'zoom-in'; s.title = 'Tıkla: büyüt'; s.addEventListener('click', (e) => { e.stopPropagation(); bigChart(r.label, r, sp, y, inv, upS); }); }
       });
       sec.appendChild(t); el.appendChild(sec);
     });
   });
-  dash.draw('mk-asof', (el) => { const m = /^updated:\s*(.+)$/m.exec((window.TT_RAW || {}).watch || ''); el.textContent = 'Prices as of ' + (m ? m[1] : '—') + '; BIST and US stocks ~15 min delayed. Click a row to open its tab'; });
+  dash.draw('mk-asof', (el) => { const m = /^updated:\s*(.+)$/m.exec((window.TT_RAW || {}).watch || ''); el.textContent = 'Prices as of ' + (m ? m[1] : '—') + '; BIST and US stocks ~15 min delayed. A dimmed 1D is the previous session. Click a row to open its tab'; });
 
   // top strip: the eight numbers most desks keep in view, with today's move
   const K = [['mk-k1', 'BIST 100', 'tr'], ['mk-k2', 'USD/TRY', 'tr'], ['mk-k3', 'Türkiye 2Y', 'tr'], ['mk-k4', 'S&P 500', 'us'], ['mk-k5', 'UST 10Y', 'rt'], ['mk-k6', 'EUR/USD', 'fx'], ['mk-k7', 'Brent', 'cm'], ['mk-k8', 'Gold', 'cm']];
@@ -84,7 +90,7 @@
     const get = () => { for (const [, , list] of board()) { const r = list.find((x) => x.label === lab); if (r) return r; } return null; };
     dash.draw(id, (el) => { const r = get(); el.textContent = r ? N(r.last, r.kind === 'y' ? 2 : isN(r.dec) ? Math.min(+r.dec, 4) : 2) + (r.kind === 'y' ? '%' : '') : '—'; });
     dash.draw(id + '-c', (el) => { const r = get(); el.replaceChildren(); if (!r) { el.textContent = '—'; return; } const inv = r.kind === 'y' || lab === 'USD/TRY';
-      const a = document.createElement('span'); a.textContent = '1D ' + (r.kind === 'y' ? BP(r.d1) + ' bp' : PC(r.d1)); tone(a, r.d1, inv);
+      const a = document.createElement('span'); a.textContent = '1D ' + (r.kind === 'y' ? BP(r.d1) + ' bp' : PC(r.d1)); if (r.soft) a.className = 'mu'; else tone(a, r.d1, inv);
       const b = document.createElement('span'); b.className = 'mu'; b.textContent = ' · ' + (isN(r.ytd) ? 'YTD ' + (r.kind === 'y' ? BP(r.ytd) + ' bp' : PC(r.ytd)) : isN(r.w1) ? '1W ' + (r.kind === 'y' ? BP(r.w1) + ' bp' : PC(r.w1)) : ''); el.append(a, b); });
   });
 

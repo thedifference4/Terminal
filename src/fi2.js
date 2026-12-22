@@ -27,7 +27,7 @@
       if (top) Object.keys(o.t).forEach((k) => { const d = o.t[k].date; if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Date.parse(top) - Date.parse(d) > 4 * 864e5) delete o.t[k]; }); });
     const us = by['United States'], de = by['Germany'];
     const y = (o, t) => o && o.t[t] ? o.t[t].y : null;
-    return Object.values(by).map((o) => {
+    return Object.values(by).filter((o) => Object.values(o.t).some((v) => v.y != null)).map((o) => {
       const c = (cds || []).find((x) => x.country === o.raw) || {}; const rt = (rat || []).find((x) => x.country === o.raw) || {};
       const y10 = y(o, '10Y'), p10 = o.t['10Y'] ? o.t['10Y'].p : null;
       const t10 = o.t['10Y'] || Object.values(o.t).sort((a, b) => (a.date < b.date ? 1 : -1))[0] || {};
@@ -64,7 +64,13 @@
       const x = s[code].sort((p, q) => p.d < q.d ? -1 : 1); let last = null, moves = 0, hikes = 0, cuts = 0;
       for (let i = 1; i < x.length; i++) if (x[i].v !== x[i - 1].v) { last = { d: x[i].d, from: x[i - 1].v, to: x[i].v }; moves++; if (x[i].v > x[i - 1].v) hikes++; else cuts++; }
       const p = (pol || []).find((q) => q.code === code) || {};
-      return { code, country: p.country || code, rate: x[x.length - 1].v, as_of: x[x.length - 1].d, last_date: last ? last.d : null, last_bp: last ? Math.round((last.to - last.from) * 100) : null, hikes, cuts, stance: !last ? 'On hold' : (last.to > last.from ? 'Tightening' : 'Easing') };
+      // decisions after the last month-end come from the BIS daily series (same source as the policy-rate table)
+      if (code !== 'CHN' && p.since && typeof p.prev === 'number' && p.prev !== p.rate) {
+        const nu = String(p.since).slice(0, 7) > String(x[x.length - 1].d).slice(0, 7); if (nu) { moves++; if (p.rate > p.prev) hikes++; else cuts++; }
+        if (!last || String(p.since) >= String(last.d).slice(0, 7)) last = { d: p.since, from: p.prev, to: p.rate };
+      }
+      if (code === 'CHN') last = null;
+      return { code, country: p.country || code, rate: typeof p.rate === 'number' ? p.rate : x[x.length - 1].v, as_of: p.as_of || x[x.length - 1].d, last_date: last ? last.d : null, last_bp: last ? Math.round((last.to - last.from) * 100) : null, hikes, cuts, stance: !last ? 'On hold' : (last.to > last.from ? 'Tightening' : 'Easing') };
     }).sort((p, q) => (q.last_date || '') < (p.last_date || '') ? -1 : 1);
   } });
 
@@ -72,7 +78,7 @@
   dash.calc('cds_tbl', { inputs: ['cds', 'ratings', 'wb'], title: 'cds_tbl', fn: (c, rat, wb) => (c || []).map((r) => {
     const rt = (rat || []).find((x) => x.country === r.country) || {}; const w = (wb || []).find((x) => x.raw === r.country) || {};
     const ns = [notch(rt.sp || r.sp), notch(rt.moodys, true), notch(rt.fitch)].filter((v) => v != null);
-    return { country: nm(r.country), raw: r.country, sp: rt.sp || r.sp, moodys: rt.moodys || null, fitch: rt.fitch || null, avg_notch: ns.length ? R2(d3.mean(ns)) : null, cds: num(r.cds5y), var1m: num(r.var1m), var6m: num(r.var6m), pd: num(r.pd), date: r.date, y10: w.y10 == null ? null : w.y10 };
+    return { country: nm(r.country), raw: r.country, sp: rt.sp || r.sp, moodys: rt.moodys || null, fitch: rt.fitch || null, avg_notch: ns.length ? R2(d3.mean(ns)) : null, cds: num(r.cds5y), var1m: num(r.var1m) === 0 && num(r.var6m) === 0 ? null : num(r.var1m), var6m: num(r.var1m) === 0 && num(r.var6m) === 0 ? null : num(r.var6m), pd: num(r.cds5y) == null ? null : R2((1 - Math.exp(-5 * num(r.cds5y) / 1e4 / 0.6)) * 100), date: r.date, y10: w.y10 == null ? null : w.y10 };
   }).filter((r) => r.cds != null) });
 
   // Debt issuance and outstanding (CBRT securities statistics, weekly; HMB domestic debt stock, monthly)
@@ -250,7 +256,7 @@
       const tr = tb.insertRow(); cell(tr, r.country, r.raw === 'Turkey' ? 'yl' : 'hi');
       ratingCell(tr, r.sp); ratingCell(tr, r.moodys, true); ratingCell(tr, r.fitch);
       cell(tr, N(r.cds, r.cds < 100 ? 1 : 0), 'r yl'); tone(cell(tr, r.var1m == null ? '—' : sgn(r.var1m) + N(Math.abs(r.var1m), 1) + '%', 'r'), r.var1m, true); tone(cell(tr, r.var6m == null ? '—' : sgn(r.var6m) + N(Math.abs(r.var6m), 1) + '%', 'r'), r.var6m, true);
-      cell(tr, N(r.pd, 2) + '%', 'r'); cell(tr, r.y10 == null ? '—' : N(r.y10, 2) + '%', 'r mu'); cell(tr, r.date, 'r mu');
+      cell(tr, N(r.pd, 1) + '%', 'r'); cell(tr, r.y10 == null ? '—' : N(r.y10, 2) + '%', 'r mu'); cell(tr, r.date, 'r mu');
     });
   });
   document.addEventListener('click', (e) => { const h = e.target.closest && e.target.closest('th[data-cdss]'); if (!h) return; const k = h.dataset.cdss; cdsSort = { k, dir: cdsSort.k === k ? -cdsSort.dir : -1 }; dash.draw('cds-table'); });
@@ -291,7 +297,7 @@
   });
   const cdsRow = (c) => rows('cds_tbl').find((r) => r.raw === c);
   kv('cr-k-tr', () => { const r = cdsRow('Turkey'); return r && { text: N(r.cds, 0) + ' bp' }; });
-  kv('cr-k-tr-c', () => { const r = cdsRow('Turkey'); return r && { text: sgn(r.var1m) + N(Math.abs(r.var1m), 1) + '% 1M · PD ' + N(r.pd, 2) + '%', tone: r.var1m, inv: true }; });
+  kv('cr-k-tr-c', () => { const r = cdsRow('Turkey'); return r && { text: (r.var1m == null ? '' : sgn(r.var1m) + N(Math.abs(r.var1m), 1) + '% 1M · ') + 'implied 5Y default prob. ' + N(r.pd, 1) + '%', tone: r.var1m, inv: true }; });
   kv('cr-k-rt', () => ({ text: 'BB- / Ba3 / BB-' }));
   [['us', 'United States'], ['fr', 'France'], ['it', 'Italy'], ['br', 'Brazil']].forEach(([k, c]) => kv('cr-k-' + k, () => { const r = cdsRow(c); return r && { text: N(r.cds, 0) + ' bp', tone: r.var1m, inv: true }; }));
 

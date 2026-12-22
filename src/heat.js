@@ -7,7 +7,7 @@
   const SETS = [['heat_bist', 'hb'], ['heat_ndx', 'hn'], ['heat_bistx', 'hx'], ['heat_usx', 'hu']];
   SETS.forEach(([id]) => dash.loader(id, { description: '', fn: opt(P.tsv) }));
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
   const PC = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), 1) + '%' : '—';
   const VOTES = [['v_sma20', 'SMA20', 'ma'], ['v_sma50', 'SMA50', 'ma'], ['v_sma200', 'SMA200', 'ma'], ['v_st', 'Supertrend', 'ma'], ['v_adx', 'ADX/DMI', 'ma'],
@@ -42,8 +42,8 @@
     kv(k + '-k-pos-c', (r) => 'positive / negative · strong: ' + cnt(r, (x) => x.score > 0.5) + ' / ' + cnt(r, (x) => x.score <= -0.5));
     kv(k + '-k-rsi', (r) => N(d3.mean(r.filter((x) => isN(x.rsi)), (x) => x.rsi), 1));
     kv(k + '-k-rsi-c', (r) => 'average RSI(14) · oversold ' + cnt(r, (x) => isN(x.rsi) && x.rsi <= 30) + ', overbought ' + cnt(r, (x) => isN(x.rsi) && x.rsi >= 70));
-    kv(k + '-k-a200', (r) => { const q = r.filter((x) => isN(x.vs200)); return q.length ? '%' + N(cnt(q, (x) => x.vs200 > 0) / q.length * 100, 0) : '%' + N(cnt(r, (x) => isN(x.vs50) && x.vs50 > 0) / r.length * 100, 0); });
-    kv(k + '-k-a200-c', (r) => { const q = r.filter((x) => isN(x.vs200)); return (q.length ? 'Above 200-day average' : 'Above 50-day average') + ' · 50G: %' + N(cnt(r, (x) => isN(x.vs50) && x.vs50 > 0) / r.length * 100, 0) + ' · 20G: %' + N(cnt(r, (x) => isN(x.vs20) && x.vs20 > 0) / r.length * 100, 0); });
+    kv(k + '-k-a200', (r) => { const q = r.filter((x) => isN(x.vs200)); return q.length ? N(cnt(q, (x) => x.vs200 > 0) / q.length * 100, 0) + '%' : N(cnt(r, (x) => isN(x.vs50) && x.vs50 > 0) / r.length * 100, 0) + '%'; });
+    kv(k + '-k-a200-c', (r) => { const q = r.filter((x) => isN(x.vs200)); return (q.length ? 'Above 200-day average' : 'Above 50-day average') + ' · 50-day ' + N(cnt(r, (x) => isN(x.vs50) && x.vs50 > 0) / r.length * 100, 0) + '% · 20-day ' + N(cnt(r, (x) => isN(x.vs20) && x.vs20 > 0) / r.length * 100, 0) + '%'; });
     kv(k + '-k-adx', (r) => { const q = r.filter((x) => isN(x.adx)); return q.length ? String(cnt(q, (x) => x.adx >= 25)) : '—'; });
     kv(k + '-k-adx-c', (r) => { const q = r.filter((x) => isN(x.adx) && x.adx >= 25); return q.length ? 'strong trend (ADX ≥ 25): ' + cnt(q, (x) => x.pdi > x.mdi) + ' up, ' + cnt(q, (x) => x.pdi <= x.mdi) + ' down' : 'ADX verisi yeni formatla gelir'; });
     kv(k + '-k-vol', (r) => { const q = r.filter((x) => isN(x.relvol)); return q.length ? String(cnt(q, (x) => x.relvol >= 2)) : '—'; });

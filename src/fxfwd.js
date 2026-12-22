@@ -42,8 +42,8 @@
   const stepOf = (m) => m.change_bp; // step measured from today's effective funding (TLREF ≈ AWFC), then meeting to meeting
   kv('fp-k-ppk', () => { const m = rows('fx_path')[0]; return m ? BP(stepOf(m)) : null; });
   kv('fp-k-ppk-c', () => { const m = rows('fx_path')[0]; if (!m) return null; const pr = probs(stepOf(m), st.step); if (document.getElementById('fx') && !document.getElementById('fx').hidden) { const o = rows('ois_path')[0]; const om = o && o.now && o.now.meets[0]; const pol = meta('fx_path', 'policy');
-    return 'VİOP, vs ' + N(pol, 2) + '% policy → ' + N(m.rate_after, 2) + '%' + (om ? ' · bills/bonds (PPK 2) ' + N(om.policy, 2) + '%' : ''); }
-    return dtx(m.meeting) + ' MPC · vs policy rate · ' + pr.map((x) => N(x.p * 100, 0) + '%' + ' ' + x.lab).join(' / '); });
+    return 'VİOP: funding ' + N(m.rate_after - stepOf(m) / 100, 2) + '% → ' + N(m.rate_after, 2) + '% · policy rate ' + N(pol, 2) + '%' + (om ? ' · bills/bonds (PPK 2) ' + N(om.policy, 2) + '%' : ''); }
+    return dtx(m.meeting) + ' MPC · vs current funding rate · ' + pr.map((x) => N(x.p * 100, 0) + '%' + ' ' + x.lab).join(' / '); });
   kv('fp-k-vol', () => { const s = sigma(); return isN(s) ? N(s, 1) + '%' : null; });
   kv('fp-k-vol-c', () => { const j = meta('fx_fwd', 'jump_days_pct'); return 'annualised volatility (' + (VOLS.find((v) => v[0] === st.vol) || [0, ''])[1] + ') · 1Y realised ' + N(meta('fx_fwd', 'vol1y'), 1) + '%' + (isN(j) ? ' · days with |move| > 2%: ' + N(j, 1) + '%' : ''); });
 

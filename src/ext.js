@@ -63,14 +63,14 @@
   dash.draw('dt-usd', (el) => {
     const t = rows('dt_trade'); if (!t.length) return empty(el, DTMSG);
     const f = (k, n, c, w, ds) => ({ name: n, color: c, width: w, dash: ds, values: t.filter((x) => isN(x[k])).map((x) => ({ x: D(x.date), y: x[k] })) });
-    TT.chart(el, [f('exp12', 'İhracat 12A', '#2ee66b', 2.4), f('imp12', 'İthalat 12A', '#ff6b6b', 2.4), f('bal12', 'Dış ticaret dengesi 12A', '#ffd23c', 1.6, true)], { height: 230, yFmt: (v) => '$' + N(v, 0) + 'mr', tipFmt: (v) => '$' + N(v, 1) + 'mr', refs: [{ y: 0, label: '0' }] });
+    TT.chart(el, [f('exp12', 'Exports, 12M', '#2ee66b', 2.4), f('imp12', 'Imports, 12M', '#ff6b6b', 2.4), f('bal12', 'Trade balance, 12M', '#ffd23c', 1.6, true)], { height: 230, yFmt: (v) => '$' + NE(v, 0) + 'bn', tipFmt: (v) => '$' + NE(v, 1) + 'bn', refs: [{ y: 0, label: '0' }] });
   });
   dash.draw('dt-tbl', (tb) => {
     tb.replaceChildren(); const t = rows('dt_trade'); if (!t.length) { const c = tr(tb); const td = c(DTMSG, 'mu'); td.colSpan = 8; return; }
     const ton = (window.TTship && window.TTship.mon) || [];
     t.slice().reverse().slice(0, 13).forEach((x) => { const c = tr(tb); const s = ton.find((z) => z.m === x.m);
-      c(x.m, 'hi'); c(N(x.exp, 1), 'r yl'); tone(c(PC(x.exp_y), 'r'), x.exp_y); c(N(x.imp, 1), 'r'); tone(c(PC(x.imp_y), 'r'), -(x.imp_y || 0)); tone(c(SG(x.bal, 1), 'r'), x.bal); c(N(x.cov, 1) + '%', 'r');
-      const gap = s && isN(s.exp_y) && isN(x.exp_y) ? x.exp_y - s.exp_y : null; c(s ? PC(s.exp_y) : '—', 'r mu'); c(isN(gap) ? SG(gap, 1, ' puan') : '—', 'r mu'); });
+      c(x.m, 'hi'); c(NE(x.exp, 1), 'r yl'); tone(c(PCE(x.exp_y), 'r'), x.exp_y); c(NE(x.imp, 1), 'r'); tone(c(PCE(x.imp_y), 'r'), -(x.imp_y || 0)); tone(c(SGE(x.bal, 1), 'r'), x.bal); c(NE(x.cov, 1) + '%', 'r');
+      const gap = s && isN(s.exp_y) && isN(x.exp_y) ? x.exp_y - s.exp_y : null; c(s ? PCE(s.exp_y) : '—', 'r mu'); c(isN(gap) ? SGE(gap, 1, ' pp') : '—', 'r mu'); });
   });
   kv('dt-k-last', () => { const t = rows('dt_trade'); const x = t[t.length - 1]; return x && { text: '$' + N(x.exp, 1) + 'mr' }; });
   kv('dt-k-last-c', () => { const t = rows('dt_trade'); const x = t[t.length - 1]; return x && { text: 'ihracat ' + x.m + ' · yıllık ' + PC(x.exp_y), tone: x.exp_y }; });

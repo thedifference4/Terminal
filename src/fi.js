@@ -174,15 +174,16 @@ window.FI = (function () {
       const A2 = { USA: 'US', GBR: 'GB', XM: 'XM', JPN: 'JP', CAN: 'CA', AUS: 'AU', CHE: 'CH', SWE: 'SE', NOR: 'NO', NZL: 'NZ', TUR: 'TR', BRA: 'BR', MEX: 'MX', ZAF: 'ZA', IND: 'IN', KOR: 'KR', POL: 'PL', CZE: 'CZ', HUN: 'HU', IDN: 'ID', CHL: 'CL', COL: 'CO' };
       const x = d && d.us && d.us.policy && A2[r.code] ? d.us.policy[A2[r.code]] : null;
       if (x && typeof x.rate === 'number' && String(x.asof) >= String(r.as_of)) {
-        const moved = x.rate !== r.rate; Object.assign(r, { rate: x.rate, as_of: x.asof, src: 'BIS daily' });
+        const moved = x.rate !== r.rate; Object.assign(r, { month: r.as_of, rate: x.rate, as_of: x.asof, since: x.since, prev: x.prev, src: 'BIS daily' });
+        if (moved) { const dl = Math.round((x.rate - (r.spark[r.spark.length - 1])) * 100); if (r.chg_3m != null) r.chg_3m += dl; if (r.chg_12m != null) r.chg_12m += dl; r.spark = r.spark.concat([x.rate]); }
         if (moved && x.since) r.note = 'changed ' + x.since + (typeof x.prev === 'number' ? ' from ' + x.prev + '%' : '') + ' (BIS daily)';
       }
       return r;
     }).map((r) => {
-      // BIS reports China's 1-year loan prime rate (3.00%); the PBoC's policy rate is the 7-day reverse repo, 1.40% since 8 May 2025
+      // BIS still reports China's 1-year loan prime rate (3.00%). The PBoC's main policy rate is the overnight reverse repo, 1.25%,
+      // since 2 Nov 2026; before that it was the 7-day reverse repo (1.40% from 8 May 2025). The change is one of instrument, not a cut.
       if (r.code !== 'CHN') return r;
-      const v = 1.40, since = '2025-05-08';
-      return Object.assign(r, { rate: v, as_of: r.as_of > since ? r.as_of : since, chg_3m: 0, chg_12m: r.as_of >= '2026-05-08' ? 0 : r.chg_12m, spark: (r.spark || []).map(() => v), note: '7-day reverse repo (BIS series is the 1Y LPR)' });
+      return Object.assign(r, { rate: 1.25, as_of: r.as_of > '2026-11-02' ? r.as_of : '2026-11-02', chg_3m: null, chg_12m: null, spark: [], note: 'overnight reverse repo, the main policy rate since 2 Nov 2026 (before: 7-day, 1.40%)' });
     }).sort((x, y) => y.rate - x.rate);
   } });
 })();
@@ -392,12 +393,13 @@ window.FI = (function () {
   const R2 = (v) => v == null || isNaN(v) ? null : Math.round(v * 100) / 100;
   const REGION = { USA: 'DM', XM: 'DM', GBR: 'DM', JPN: 'DM', AUS: 'DM', KOR: 'DM', CZE: 'CEE', POL: 'CEE', HUN: 'CEE', TUR: 'CEE', BRA: 'LatAm', MEX: 'LatAm', ZAF: 'EMEA', IND: 'Asia EM', IDN: 'Asia EM', CHN: 'Asia EM' };
   const col = (rows, key) => (rows || []).filter((r) => typeof r[key] === 'number').sort((a, b) => a.tarih < b.tarih ? -1 : 1);
-  dash.calc('gsov', { inputs: ['fi_policy', 'gcpi', 'gca', 'ggdp1', 'ggdp2'], title: 'gsov', fn: (pol, cpi, ca, g1, g2) => {
+  dash.calc('gsov', { inputs: ['fi_policy', 'gcpi', 'gca', 'ggdp1', 'ggdp2', 'e_cpi'], title: 'gsov', fn: (pol, cpi, ca, g1, g2, tr) => {
     const gdp = {}; [g1, g2].forEach((rs) => { const last = (rs || []).slice().sort((a, b) => a.tarih < b.tarih ? -1 : 1).pop(); if (last) Object.keys(last).forEach((k) => { if (k !== 'tarih' && typeof last[k] === 'number') gdp[k.replace('IMFGDPUSDN_', '')] = last[k]; }); });
     return (pol || []).map((p) => {
       const cc = p.code === 'XM' ? 'DEU' : p.code;
       const s = col(cpi, 'IMFCPIND_' + cc); let yoy = null, cpiAsOf = null;
       if (s.length) { const l = s[s.length - 1]; const y0 = String(+l.tarih.slice(0, 4) - 1) + l.tarih.slice(4); const b = s.find((r) => r.tarih === y0); if (b) { yoy = R2((l['IMFCPIND_' + cc] / b['IMFCPIND_' + cc] - 1) * 100); cpiAsOf = l.tarih; } }
+      if (p.code === 'TUR') { const t = (tr || []).filter((r) => typeof r.headline === 'number').slice(-1)[0]; if (t && String(t.date).slice(0, 7) > String(cpiAsOf || '')) { yoy = R2(t.headline); cpiAsOf = String(t.date).slice(0, 7); } } // TÜİK's release reaches the IMF series weeks later
       const q = p.code === 'XM' ? [] : col(ca, 'IMFCA_' + p.code); const last4 = q.slice(-4);
       const caGdp = last4.length === 4 && gdp[p.code] ? R2(last4.reduce((x, r) => x + r['IMFCA_' + p.code], 0) / 1e9 / gdp[p.code] * 100) : null;
       return { code: p.code, country: p.code === 'XM' ? 'Euro area' : p.country, region: REGION[p.code] || 'Other', policy: p.rate, chg_12m: p.chg_12m, cpi_yoy: yoy, cpi_note: p.code === 'XM' ? 'Germany CPI used' : null, cpi_as_of: cpiAsOf, real_policy: yoy == null ? null : R2(p.rate - yoy), ca_gdp: caGdp, gdp_bn: gdp[p.code] || null };
@@ -535,7 +537,6 @@ window.FI = (function () {
   ['gq1', 'gq2', 'gq3', 'us_yh', 'etf_h', 'etf_h2', 'ust_par'].forEach((id) => dash.loader(id, { description: '', fn: P.tsv }));
   const R2 = (v) => v == null || isNaN(v) ? null : Math.round(v * 100) / 100;
   const hist = (h, sym) => { const r = (h || []).find((x) => x.symbol === sym); return r && Array.isArray(r.data) ? r.data.map((d) => ({ date: String(d.date).slice(0, 10), close: d.close })).sort((a, b) => a.date < b.date ? -1 : 1) : []; };
-  const back = (s, n) => s.length > n ? s[s.length - 1 - n].close : null;
   // Levels and 1D from CNBC benchmark quotes (data/wgb.txt, hourly); 1W–6M changes, trend and 52W range from Yahoo weekly
   // history of the matching Cboe index / CME futures, computed on that series itself so different quoting conventions
   // (e.g. the 13-week bill discount rate vs the 3M bond-equivalent yield) never mix inside one change.
@@ -554,9 +555,9 @@ window.FI = (function () {
       const y = yc != null ? yc : yy; if (y == null) return null;
       const s = sym ? hist(h, sym) : []; const base = yy != null ? yy : y;
       const usePar = !s.length && pr.length && typeof pr[pr.length - 1][tenor] === 'number'; const pbase = usePar ? pr[pr.length - 1][tenor] : null;
-      const d = (n) => { if (usePar) { const v = parAt(tenor, n * 7); return v == null ? null : Math.round((pbase - v) * 100); } const v = back(s, n); return v == null ? null : Math.round((base - v) * 100); };
+      const d = (k, days) => { if (usePar) { const v = parAt(tenor, days); return v == null ? null : Math.round((pbase - v) * 100); } const v = window.TTback(h, sym, k); return v == null ? null : Math.round((base - v) * 100); };
       const d1 = c && typeof c.prev === 'number' && Math.abs(c.yield - c.prev) < 1 ? Math.round((c.yield - c.prev) * 100) : null;
-      return { sym, tenor, yrs, yield: y, date: c ? c.date : null, chg_1d: d1, chg_1w: d(1), chg_1m: d(4), chg_3m: d(13), chg_6m: s.length ? Math.round((base - s[0].close) * 100) : usePar && parAt(tenor, 182) != null ? Math.round((pbase - parAt(tenor, 182)) * 100) : null,
+      return { sym, tenor, yrs, yield: y, date: c ? c.date : null, chg_1d: d1, chg_1w: d('w1', 7), chg_1m: d('m1', 30), chg_3m: d('m3', 91), chg_6m: d('m6', 182),
         lo: yq ? yq.week_52_low : usePar ? d3.min(pr.slice(-252), (r) => r[tenor]) : null, hi: yq ? yq.week_52_high : usePar ? d3.max(pr.slice(-252), (r) => r[tenor]) : null, spark: s.length ? s.map((p) => p.close).concat([base]) : usePar ? pr.filter((r, i) => i % 5 === 0 && Date.parse(r.date) >= Date.parse(pr[pr.length - 1].date) - 182 * 864e5).map((r) => r[tenor]).filter((v) => typeof v === 'number') : [],
         src: (yc != null ? 'CNBC benchmark' : sym === '2YY=F' ? 'CME 2Y yield futures' : 'Cboe index') + (sym ? ' · history: ' + sym + ' (Yahoo, weekly)' : usePar ? ' · history: US Treasury par curve (daily)' : '') };
     }).filter(Boolean);
@@ -564,17 +565,18 @@ window.FI = (function () {
   dash.calc('ust_spreads', { inputs: ['ust', 'us_yh', 'fi_matrix'], title: 'ust_spreads', fn: (u, h, mx) => {
     const y = (t) => ((u || []).find((r) => r.tenor === t) || {}).yield;
     const s = (sym) => hist(h, sym);
-    const ser = (a, b) => { const B = new Map(s(b).map((p) => [p.date, p.close])); return s(a).filter((p) => B.has(p.date)).map((p) => Math.round((p.close - B.get(p.date)) * 100)); }; // aligned by week date
+    const ser = (a, b) => { const B = new Map(s(b).map((p) => [p.date, p.close])); const o = s(a).filter((p) => B.has(p.date)).map((p) => Math.round((p.close - B.get(p.date)) * 100)); const x = window.TTback(h, a, 'm1'), z = window.TTback(h, b, 'm1'); o.ago = x != null && z != null ? (x - z) * 100 : null; return o; }; // aligned by week date
     const out = [];
-    const add = (name, now, series, note) => { if (now == null || isNaN(now)) return; const ch = series && series.length > 4 ? series[series.length - 1] - series[series.length - 5] : null; out.push({ name, bp: Math.round(now), chg_1m: ch == null ? null : Math.round(ch), lo: series && series.length ? Math.min(...series, now) : null, hi: series && series.length ? Math.max(...series, now) : null, note }); };
+    const add = (name, now, series, note) => { if (now == null || isNaN(now)) return; const ch = series && series.length && series.ago != null ? series[series.length - 1] - series.ago : null; out.push({ name, bp: Math.round(now), chg_1m: ch == null ? null : Math.round(ch), lo: series && series.length ? Math.min(...series, now) : null, hi: series && series.length ? Math.max(...series, now) : null, note }); };
     if (y('2Y') != null && y('5Y') != null) add('UST 2s5s', (y('5Y') - y('2Y')) * 100, ser('^FVX', '2YY=F'));
     if (y('3M') != null && y('10Y') != null) add('UST 3M10Y', (y('10Y') - y('3M')) * 100, ser('^TNX', '^IRX'));
     if (y('2Y') != null && y('10Y') != null) add('UST 2s10s', (y('10Y') - y('2Y')) * 100, ser('^TNX', '2YY=F'));
     if (y('5Y') != null && y('30Y') != null) add('UST 5s30s', (y('30Y') - y('5Y')) * 100, ser('^TYX', '^FVX'));
     if (y('10Y') != null && y('30Y') != null) add('UST 10s30s', (y('30Y') - y('10Y')) * 100, ser('^TYX', '^TNX'));
-    const m = (t) => ((mx || []).find((r) => r.tenor === t) || {}).yield;
-    if (m('2Y') != null && y('2Y') != null) add('TRY 2Y − UST 2Y', (m('2Y') - y('2Y')) * 100, null, 'local-currency differential');
-    if (m('5Y') != null && y('5Y') != null) add('TRY 5Y − UST 5Y', (m('5Y') - y('5Y')) * 100, null, 'local-currency differential');
+    // Treasuries are quoted semi-annually, the fitted TRY curve is annually compounded: restate TRY on the Treasury basis first
+    const m = (t) => { const v = ((mx || []).find((r) => r.tenor === t) || {}).yield; return typeof v === 'number' ? 200 * (Math.sqrt(1 + v / 100) - 1) : null; };
+    if (m('2Y') != null && y('2Y') != null) add('TRY 2Y − UST 2Y', (m('2Y') - y('2Y')) * 100, null, 'local-currency differential, both semi-annual');
+    if (m('5Y') != null && y('5Y') != null) add('TRY 5Y − UST 5Y', (m('5Y') - y('5Y')) * 100, null, 'local-currency differential, both semi-annual');
     return out;
   } });
   const ETF = [
@@ -587,8 +589,8 @@ window.FI = (function () {
     const q = (a || []).concat(b || [], c || []);
     return ETF.map(([sym, desc, group]) => {
       const r = q.find((x) => x.symbol === sym); if (!r || typeof r.current_price !== 'number') return null;
-      const s = hist(h, sym), px = r.current_price; const ret = (n) => { const v = back(s, n); return v ? R2((px / v - 1) * 100) : null; };
-      return { sym, desc, group, px, r1w: ret(1), r1m: ret(4), r3m: ret(13), r6m: s.length ? R2((px / s[0].close - 1) * 100) : null, lo: r.week_52_low, hi: r.week_52_high, dy: typeof r.dividend_yield === 'number' ? r.dividend_yield : null, spark: s.map((p) => p.close).concat([px]) };
+      const s = hist(h, sym), px = r.current_price; const ret = (k) => { const v = window.TTback(h, sym, k); return v ? R2((px / v - 1) * 100) : null; };
+      return { sym, desc, group, px, r1w: ret('w1'), r1m: ret('m1'), r3m: ret('m3'), r6m: ret('m6'), lo: r.week_52_low, hi: r.week_52_high, dy: typeof r.dividend_yield === 'number' ? r.dividend_yield : null, spark: s.map((p) => p.close).concat([px]) };
     }).filter(Boolean);
   } });
 })();

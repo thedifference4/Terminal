@@ -24,7 +24,7 @@
     return CCY.map(([code, name, region, sym, inv, bis]) => {
       const r = q.find((x) => x.symbol === sym); if (!r || !isN(r.current_price)) return null;
       const s = hist(h, sym); const val = (px) => inv ? px : 1 / px; // value of 1 unit in USD
-      const v0 = val(r.current_price); const back = (n) => s.length > n ? val(s[s.length - 1 - n].close) : null;
+      const v0 = val(r.current_price); const back = (k) => { const v = window.TTback(h, sym, k); return v ? val(v) : null; };
       const chg = (b) => b ? R2((v0 / b - 1) * 100) : null;
       const rets = []; for (let i = 1; i < s.length; i++) rets.push(Math.log(val(s[i].close) / val(s[i - 1].close)));
       const vol = rets.length > 4 ? R2(std(rets) * Math.sqrt(52) * 100) : null;
@@ -34,7 +34,7 @@
       const aw = code === 'TRY' ? (((dash.data('rates').data || {}).rows || dash.data('rates').data || []).filter ? (((dash.data('rates').data || {}).rows || dash.data('rates').data || []).filter((x) => x && isN(x.aofm)).slice(-1)[0] || {}).aofm : null) : null, rate = isN(aw) ? aw : p ? p.rate : null;
       const carry = isN(rate) && isN(us3m) ? R2(rate - us3m) : null;
       const lo = inv ? r.week_52_low : 1 / r.week_52_high, hi = inv ? r.week_52_high : 1 / r.week_52_low; // in value terms
-      return { code, name, region, sym, quote: r.current_price, inv, w1: chg(back(1)), m1: chg(back(4)), m3: chg(back(13)), m6: s.length ? chg(val(s[0].close)) : null, vol, policy: rate, awfc: isN(aw), carry, carry_vol: carry != null && vol ? R2(carry / vol) : null, pos52: hi > lo ? R2((v0 - lo) / (hi - lo) * 100) : null, spark: s.map((x) => val(x.close)) };
+      return { code, name, region, sym, quote: r.current_price, inv, w1: chg(back('w1')), m1: chg(back('m1')), m3: chg(back('m3')), m6: chg(back('m6')), vol, policy: rate, awfc: isN(aw), carry, carry_vol: carry != null && vol ? R2(carry / vol) : null, pos52: hi > lo ? R2((v0 - lo) / (hi - lo) * 100) : null, spark: s.map((x) => val(x.close)) };
     }).filter(Boolean);
   } });
 
