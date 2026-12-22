@@ -9,6 +9,7 @@ NPL ratio = non-performing / (performing + non-performing). Runs after the BDDK 
 feeds.yml (cheap: local files only).
 """
 import datetime as dt
+import gzip
 import json
 import pathlib
 
@@ -19,8 +20,8 @@ TZ = dt.timezone(dt.timedelta(hours=3))
 
 
 def load(t):
-    p = B / t / 'sektor.json'
-    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
+    p = B / t / 'sektor.json.gz'
+    return json.loads(gzip.decompress(p.read_bytes())) if p.exists() else None
 
 
 def val(row, i, c):

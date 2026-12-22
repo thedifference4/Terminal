@@ -32,21 +32,29 @@ API = BASE + '/api/funds/'
 J = requests.Session()
 J.headers.update({'User-Agent': UA, 'Content-Type': 'application/json', 'Accept': 'application/json', 'Origin': BASE, 'Referer': BASE + '/'})
 CALLS = [0]
+LOST = [0]  # calls in a row that got no connection at all, retries included
+
+
+class Down(RuntimeError):
+    """TEFAS has stopped answering this runner: every further call would only wait for its time-out"""
 
 
 def api(ep, body, tries=4):
     """POST to the 2026 TEFAS JSON API (/api/funds/*); returns resultList."""
-    last = None
+    if LOST[0] >= 2:
+        raise Down('TEFAS does not answer, skipped')
+    last, net = None, False
     for i in range(tries):
         try:
             CALLS[0] += 1
-            r = J.post(API + ep, json=body, timeout=60)
+            r = J.post(API + ep, json=body, timeout=(10, 20 if body.get('fonKodu') else 60))  # one fund answers within a second
             if r.status_code == 429:  # burst block, clears in ~45 s
                 last = '429'
                 print(f'  {ep}: 429, waiting', file=sys.stderr)
                 time.sleep(50)
                 continue
             r.raise_for_status()
+            LOST[0], net = 0, False
             j = r.json()
             if isinstance(j, dict):
                 if j.get('errorMessage'):
@@ -56,7 +64,11 @@ def api(ep, body, tries=4):
         except Exception as e:  # noqa: BLE001
             last = e
             print(f'  {ep} {body.get("fonKodu", body.get("fonTipi", ""))}: {e}', file=sys.stderr)
-            time.sleep(2 * (i + 1))
+            net = isinstance(e, (requests.ConnectionError, requests.Timeout))
+            if i < tries - 1:
+                time.sleep((3, 15, 45)[min(i, 2)] if net else 2 * (i + 1))  # a dropped connection is usually a burst block
+    if net:
+        LOST[0] += 1
     raise RuntimeError(last)
 
 
@@ -149,6 +161,10 @@ def read(name):
 
 
 def write(name, meta, cols, recs, section='funds'):
+    bare = sum(1 for r in recs if r.get('price') is None and r.get('fund_size') is None)
+    if bare > len(recs) // 4:  # TEFAS stopped answering half way: a complete older file is better than one full of gaps
+        print(f'{name}: {bare}/{len(recs)} funds without details, kept', file=sys.stderr)
+        return
     out = ['## metadata'] + [f'{k}: {v}' for k, v in meta.items()] + [f'## {section}', '```tsv', '\t'.join(cols)]
     for r in recs:
         out.append('\t'.join('' if (c == 'company' and not r.get(c)) else fmt(r.get(ALIAS.get(c, c))) for c in cols))

@@ -9,7 +9,7 @@
   r/<uk>.json            Risk Merkezi monthly reports (unpaid loans, cheques, protested bills, loans by sector …)
   meta/*.json            banks, bank groups and group membership by period; index.json lists every file
 Amounts are converted to million TL. Resumable: periods already stored are skipped, the latest two are re-read."""
-import json, os, re, ssl, sys, time, subprocess, threading, pathlib, urllib.request, datetime as dt
+import gzip, json, os, re, ssl, sys, time, subprocess, threading, pathlib, urllib.request, datetime as dt
 import concurrent.futures as cf
 sys.path.insert(0, os.path.dirname(__file__))
 import bddk as BD   # reuse the Store (one file per table, one line per period) and the name normaliser
@@ -200,8 +200,8 @@ def keys():
         d = ROOT / 'm' / fam
         if not d.exists(): continue
         F = {'periods': set(), 'ids': {}, 'names': {}, 'src': {}}
-        for p in sorted(d.glob('*.json')):
-            j = json.loads(p.read_text()); names = [fold(it['n']) for it in j['items']]
+        for p in sorted(d.glob('*.json.gz')):
+            j = json.loads(gzip.decompress(p.read_bytes())); names = [fold(it['n']) for it in j['items']]
             idx = {}
             for k, _, res in KEYS:
                 if k == 'sec':
@@ -223,7 +223,7 @@ def keys():
                 r = [tot(idx[k]) if k in idx else None for k, _, _ in KEYS]
                 r += [tot(idx[k], 1) if k in idx else None for k in ('ast', 'loan', 'dep')]
                 rows[per] = r
-            id_ = p.stem; F['ids'][id_] = rows; F['names'][id_] = j.get('group')
+            id_ = p.name.split('.')[0]; F['ids'][id_] = rows; F['names'][id_] = j.get('group')
             F['src'][id_] = {k: [j['items'][i]['n'] for i in ii] for k, ii in idx.items()} if id_ in ('g5', 'b3') else None
         F['periods'] = sorted(F['periods']); F['src'] = {k: v for k, v in F['src'].items() if v}
         out['fam'][fam] = F
@@ -239,12 +239,12 @@ def save_all():
     return n
 def index():
     files = []
-    for p in sorted(ROOT.glob('[mbr]/**/*.json')):
+    for p in sorted(ROOT.glob('[mbr]/**/*.json.gz')):
         if p.name == 'key.json': continue
         try:
-            with open(p) as f: head = f.readline().rstrip(',\n') + '}'; items = f.readline()
+            with gzip.open(p, 'rt', encoding='utf-8') as f: head = f.readline().rstrip(',\n') + '}'; items = f.readline()
             meta = json.loads(head)
-            files.append({'p': str(p.relative_to(ROOT)), **{k: meta.get(k) for k in ('title', 'group', 'unit', 'cols', 'first', 'last', 'n')}, 'items': items.count('"n":')})
+            files.append({'p': str(p.relative_to(ROOT))[:-3], **{k: meta.get(k) for k in ('title', 'group', 'unit', 'cols', 'first', 'last', 'n')}, 'items': items.count('"n":')})
         except Exception as e: log('index skip', p, e)
     wjson('index.json', {'asof': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'), 'files': files})
 

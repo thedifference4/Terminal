@@ -5383,9 +5383,9 @@ window.TTgunzip = (r) => r.arrayBuffer().then((b) => { const u = new Uint8Array(
     if (ds[0].length === 10) { const gap = (PD(ds[ds.length - 1]) - PD(ds[0])) / 864e5 / (ds.length - 1); return gap > 4 ? 'weekly' : 'daily'; }
     const m = ds.slice(-6).map((d) => +d.slice(5, 7)); return m.every((x) => x % 3 === 0) && ds.length > 3 ? 'quarterly' : 'monthly';
   }
-  LOADERS['b:'] = (g) => fetch('bddk/' + g.slice(2) + '.json?v=' + BV).then((r) => { if (r.status === 404) throw new Error('not downloaded yet: the BDDK history is still being fetched'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((raw) => prep(raw, g));
+  LOADERS['b:'] = (g) => fetch('bddk/' + g.slice(2) + '.json.gz?v=' + BV).then((r) => { if (r.status === 404) throw new Error('not downloaded yet: the BDDK history is still being fetched'); if (!r.ok) throw new Error('HTTP ' + r.status); return window.TTgunzip(r); }).then((raw) => prep(raw, g));
   // the TBB files (tbb/) use the same format: groups 't:<path>'
-  LOADERS['t:'] = (g) => fetch('tbb/' + g.slice(2) + '.json?v=' + BV).then((r) => { if (r.status === 404) throw new Error('not downloaded yet: the TBB history is still being fetched'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then((raw) => prep(raw, g));
+  LOADERS['t:'] = (g) => fetch('tbb/' + g.slice(2) + '.json.gz?v=' + BV).then((r) => { if (r.status === 404) throw new Error('not downloaded yet: the TBB history is still being fetched'); if (!r.ok) throw new Error('HTTP ' + r.status); return window.TTgunzip(r); }).then((raw) => prep(raw, g));
   // whole EVDS datagroups (data45/, page 4's files) as tables with one column: groups 'e:<category>/<datagroup>'
   const EVF = { 'AYLIK': 'monthly', 'ÜÇ AYLIK': 'quarterly', 'YILLIK': 'yearly', 'ALTI AYLIK': 'half-yearly' };
   LOADERS['e:'] = (g) => fetch((g.startsWith('tuik:') ? 'tuik/d/' + g.slice(5) : 'data45/' + g.split('/').pop()) + (g.startsWith('tuik:') ? '.json.gz?v=' : '.json?v=') + encodeURIComponent(window.TT_ASOF || '')).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return window.TTgunzip(r); }).then((x) => {

@@ -1,6 +1,6 @@
 """BDDK bulletins → bddk/ (runs on GitHub's runners; this repo's own shell cannot reach bddk.org.tr).
 
-Datasets (each stored as one JSON file per table/group, one line per period so git deltas stay small):
+Datasets (each stored as one gzipped JSON file per table/group, one line per period; index.json names them without .gz):
   m/  Monthly bulletin (BultenAylik), 17 tables × 16 bank groups, 2002-12 → ; plus table 1 in USD (sector) for the FX rate
   w/  Weekly bulletin (BultenHaftalik), 9 tables × 7 bank groups, 2014 →
   d/  Daily bulletin (BultenGunluk), main balance-sheet items, TRY and USD; the site keeps every day it has seen
@@ -9,7 +9,7 @@ Datasets (each stored as one JSON file per table/group, one line per period so g
   k/  Credit-card terms (fees and rates per card), latest month
 Backfill is resumable: anything already stored is skipped, so hourly runs with a time budget finish the history, then each
 run only adds new periods (and re-reads the latest two, which BDDK occasionally revises)."""
-import json, os, re, sys, time, threading, html as H, pathlib, http.cookiejar, urllib.request, urllib.parse, datetime as dt
+import gzip, json, os, re, sys, time, threading, html as H, pathlib, http.cookiejar, urllib.request, urllib.parse, datetime as dt
 import concurrent.futures as cf
 from html.parser import HTMLParser
 
@@ -112,9 +112,9 @@ class Store:
                 if v not in (None, '', []): s.meta[k] = v
             return s
     def __init__(self, path, **meta):
-        self.path = ROOT / path; self.meta = {}; self.rows = {}; self.items = {}; self.dirty = False
+        self.path = ROOT / (path + '.gz'); self.meta = {}; self.rows = {}; self.items = {}; self.dirty = False
         if self.path.exists():
-            j = json.loads(self.path.read_text())
+            j = json.loads(gzip.decompress(self.path.read_bytes()))
             raw = [it['n'] for it in j['items']]
             if any(re.search(r' \(\d{1,2}\)$', n) and re.sub(r' \(\d{1,2}\)$', '', n) in raw for n in raw):
                 base = [re.sub(r' \(\d{1,2}\)$', '', n) if re.sub(r' \(\d{1,2}\)$', '', n) in raw else n for n in raw]
@@ -156,7 +156,7 @@ class Store:
                 out.append(json.dumps(d) + ':' + json.dumps([r.get(n) for n in names], separators=(',', ':')) + (',' if i < len(dates) - 1 else ''))
             out.append('}}')
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            self.path.write_text('\n'.join(out) + '\n'); self.dirty = False
+            self.path.write_bytes(gzip.compress(('\n'.join(out) + '\n').encode('utf-8'), 9, mtime=0)); self.dirty = False
             return True
 
 STATE_P = ROOT / 'state.json'
@@ -447,11 +447,11 @@ def cards_job(bank, bname):
 def index():
     """bddk/index.json: what exists, for the site's data browser."""
     files = []
-    for p in sorted(ROOT.glob('[mwdfb]/**/*.json')):
+    for p in sorted(ROOT.glob('[mwdfb]/**/*.json.gz')):
         try:
-            with open(p) as f: head = f.readline().rstrip(',\n') + '}'; items = f.readline()
+            with gzip.open(p, 'rt', encoding='utf-8') as f: head = f.readline().rstrip(',\n') + '}'; items = f.readline()
             meta = json.loads(head); n_items = items.count('"n":')
-            files.append({'p': str(p.relative_to(ROOT)), **{k: meta.get(k) for k in ('title', 'group', 'unit', 'cols', 'cur', 'first', 'last', 'n')}, 'items': n_items})
+            files.append({'p': str(p.relative_to(ROOT))[:-3], **{k: meta.get(k) for k in ('title', 'group', 'unit', 'cols', 'cur', 'first', 'last', 'n')}, 'items': n_items})
         except Exception as e: log('index skip', p, e)
     cards = sorted(str(p.relative_to(ROOT)) for p in ROOT.glob('k/*.json'))
     (ROOT / 'index.json').write_text(json.dumps({'asof': dt.datetime.utcnow().strftime('%Y-%m-%dT%H:%MZ'), 'files': files, 'cards': cards,
