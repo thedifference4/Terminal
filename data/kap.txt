@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-22 15:03 Istanbul
+updated: 2026-12-22 16:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-22	BLKOM	Finansman	TRFBLKMA2625 ISIN Kodlu Kodlu Tahvilin 2. Kupon ve İtfa Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1715119
+2026-12-22	HAYVK	Finansman	Tertip İhraç Belgeleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715072
+2026-12-22	OZYSR	Özel durum	Şirketimizin Potansiyel Stratejik İşbirliği Görüşmelerinin Sonuçlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715046
 2026-12-22	MIATK	Özel durum	MİA Teknoloji ile Bareq Information Technology Arasında Suudi Arabistan ve Bölgesel Pazarlarda Stratejik İş Birliği Mutabakat Zaptı İmzalanması Hak.	KAP	https://www.kap.org.tr/tr/Bildirim/1714999
 2026-12-22	ZKBVR	Finansman	TRDZKBVA2612 ISIN kodlu Yurtiçi Kira Sertifikalarının İtfa ve Getiri Ödeme İşlemlerinin Tamamlanması Hk (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714974
 2026-12-22	EKOS	Özel durum	Uludağ Elektrik Dağıtım A.Ş. İhaleleri ile İlgili Güncelleme	KAP	https://www.kap.org.tr/tr/Bildirim/1714969
@@ -34,12 +37,10 @@ date	code	type	summary	source	url
 2026-12-22	ARDYZ	Sermaye	Kayıtlı Sermaye Tavan Artışı ve Süre Uzatımı için Ticaret Bakanlığı Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1714642
 2026-12-22	BRKT	Finansman	TRDBRKT32732 ISIN Kodlu Yurt İçi Kira Sertifikası Satışının Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1714641
 2026-12-22	QNBFF	Finansman	TRFQNBF62713 ISIN kodlu 805,000,000 TL nominal tutarlı 182 gün vadeli finansman bonolarının satışı tamamlanmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1714626
-2026-12-22	LIDFA	Finansman	TRFLDFK32735 ISIN Kodlu Bono Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1714622
 2026-12-22	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı.	KAP	https://www.kap.org.tr/tr/Bildirim/1714621
 2026-12-22	ATAKP	Yatırım	Patates Tohumluğu Üretimine Yönelik Doku Kültürü Laboratuvarı ve Sera Yatırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714620
 2026-12-21	INTET	Halka arz	Halka Arz Fiyatının Belirlenmesinde Esas Alınan Varsayımlara İlişkin Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1714619
 2026-12-21	KLYPV	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1714616
-2026-12-21	TMKS	Finansman	TMKŞ Fair Finansman İkinci Varlık Finansmanı Fonu,TRPTMF242710 ISIN kodlu VDMK'nın Kottan Çıkarılması (+5 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714615
 2026-12-21	KAYSE	Finansal	Faaliyet Raporu - 01.05.2026-31.10.2026 (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714610
 2026-12-21	KARTN	Özel durum	Esas sözleşme değişikliğine ilişkin SPK başvurusunun geri çekilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1714606
 2026-12-21	BETAE	Geri alım	21.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1714604
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-18	YEOTK	Özel durum	Hisse Devir Sözleşmesi İmzalanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713452
 2026-12-18	ENDAE	Yatırım	Hisse Satın Alma Sözleşmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713450
 2026-12-18	BIOEN	Birleşme	Kantur ? Akdaş İnşaat Gıda Pazarlama Sanayi ve Ticaret A.Ş.'nin ("ITC") Şirketimiz Tarafından Devralınması Suretiyle Birleşme İşlemleri Rekabet Kurulu Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713423
-2026-12-18	FORTE	Yeni iş	Bağlı Ortaklığımız MilSOFT'un Yeni Sözleşme İmzalaması	KAP	https://www.kap.org.tr/tr/Bildirim/1713419
 ```
