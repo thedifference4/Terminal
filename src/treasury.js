@@ -142,6 +142,35 @@
       { height: 220, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%', empty: 'No auctions yet.' });
   });
 
+  // AUCR 9: scorecard. Each auction is held against earlier auctions of the same kind, not against a fixed bar: the auction yield
+  // sits above the CBRT value almost every time, so only a gap larger than usual says something about demand
+  const CLN = { bill: 'Bill', f2: 'Fixed ~2Y', f5: 'Fixed ~5Y', f10: 'Fixed ~10Y', frn: 'Floating', cpi: 'CPI-linked' };
+  let scM = null; document.addEventListener('tt-data', () => { scM = null; });
+  const scores = () => {
+    const A = (HZ().auctions || []).filter((a) => CLN[cls(a)]); if (!A.length || !window.FIauct) return [];
+    const key = A.length + '|' + A[A.length - 1].isin + '|' + rows('bonds').length; if (scM && scM.key === key) return scM.v;
+    const M = new Map(window.FIauct(A.filter((a) => /bill|^f\d/.test(cls(a)))).map((x) => [x.date + x.isin, x]));
+    const L = A.map((a) => { const m = M.get(a.date + a.isin) || {}; return { a, k: cls(a), y: a.y, conc: isN(m.conc) ? m.conc : null, src: m.src, market: m.market, later: isN(m.later) ? m.later : null, tail: isN(a.ymax) && isN(a.y) ? (a.ymax - a.y) * 100 : null, cv: isN(a.comp_bids) && a.comp ? a.comp_bids / a.comp : a.cover, comp: a.comp }; });
+    L.forEach((x, i) => { const P = L.slice(0, i).filter((p) => p.k === x.k && Date.parse(x.a.date) - Date.parse(p.a.date) <= 400 * 864e5), med = (f) => { const v = P.map(f).filter(isN); return v.length >= 3 ? d3.median(v) : null; };
+      x.uc = med((p) => p.conc); x.ut = med((p) => p.tail); x.uv = med((p) => p.cv);
+      // a TRY-small competitive sale makes cover and tail meaningless
+      const small = isN(x.comp) && x.comp < 1000, s = [];
+      if (isN(x.conc) && isN(x.uc)) s.push(x.conc > x.uc + 10 ? -1 : x.conc < x.uc - 10 ? 1 : 0);
+      if (!small && isN(x.cv) && isN(x.uv)) s.push(x.cv < x.uv * 0.85 ? -1 : x.cv > x.uv * 1.15 ? 1 : 0);
+      if (!small && isN(x.tail) && isN(x.ut)) s.push(x.tail > x.ut + 5 ? -1 : x.tail < x.ut - 5 ? 1 : 0);
+      x.sum = s.length >= 2 ? d3.sum(s) : null; x.n = s.length; x.verdict = x.sum == null ? null : x.sum <= -2 ? 'Weak' : x.sum === -1 ? 'A bit weak' : x.sum === 0 ? 'Usual' : x.sum === 1 ? 'A bit strong' : 'Strong'; });
+    scM = { key, v: L }; return L;
+  };
+  dash.draw('au-sc', (tb) => { tb.replaceChildren(); const L = scores().slice().reverse().slice(0, 30); if (!L.length) { empty(tb, 11, 'No auction results yet.'); return; }
+    L.forEach((x) => { const tr = tb.insertRow(), pr = (v, u, d, bad, sfx, sg) => { const c = cell(tr, isN(v) ? (sg ? SN(v, d) : N(v, d)) + (sfx || '') : '—', 'r'); if (isN(v) && isN(u)) { c.title = 'usual for this kind: ' + (sg ? SN(u, d) : N(u, d)) + (sfx === '×' ? sfx : ''); if (bad(v, u) > 0) c.classList.add('dn'); else if (bad(v, u) < 0) c.classList.add('up'); } cell(tr, isN(u) ? (sg ? SN(u, d) : N(u, d)) + (sfx === '×' ? sfx : '') : '—', 'r mu'); };
+      cell(tr, dL(x.a.date), 'mu'); const v = cell(tr, x.verdict || '—', x.sum < 0 ? 'dn' : x.sum > 0 ? 'up' : 'mu'); v.title = x.n ? x.n + ' measures compared' : 'fewer than three earlier auctions of this kind'; const c = cell(tr, x.a.isin, 'hi'); c.title = ins(x.a.desc) + ' · ' + tenor(days(x.a.value, x.a.mat)); cell(tr, CLN[x.k], 'yl');
+      pr(x.conc, x.uc, 0, (a, u) => a > u + 10 ? 1 : a < u - 10 ? -1 : 0, x.src === 'curve' ? '*' : '', true); pr(x.cv, x.uv, 2, (a, u) => a < u * 0.85 ? 1 : a > u * 1.15 ? -1 : 0, '×'); pr(x.tail, x.ut, 0, (a, u) => a > u + 5 ? 1 : a < u - 5 ? -1 : 0);
+      cell(tr, isN(x.later) ? SN(x.later, 0) : '—', 'r mu'); }); });
+  dash.draw('au-sc-n', (el) => { const L = scores(); if (!L.length) { el.textContent = ''; return; } const F = L.filter((x) => /^f/.test(x.k) && isN(x.conc)), m = (v, f) => d3.mean(v.map(f).filter(isN)), n = Math.min(6, Math.floor(F.length / 2)); if (n < 3) { el.textContent = ''; return; }
+    const a = F.slice(-n), b = F.slice(-2 * n, -n), ca = m(a, (x) => x.conc), cb = m(b, (x) => x.conc), va = m(a, (x) => x.cv), vb = m(b, (x) => x.cv), day = L[L.length - 1].a.date.slice(0, 7), R = L.filter((x) => x.a.date.slice(0, 7) === day && x.verdict);
+    el.textContent = 'In the last ' + n + ' fixed-coupon auctions (' + dL(a[0].a.date) + ' – ' + dL(a[n - 1].a.date) + ') the Treasury paid on average ' + N(ca, 0) + ' bp more than the last market value, against ' + N(cb, 0) + ' bp in the ' + n + ' before; bids were ' + N(va, 2) + '× the amount sold, against ' + N(vb, 2) + '×.' + (R.length ? ' Latest month: ' + R.map((x) => x.a.isin + ' (' + CLN[x.k] + ') ' + x.verdict.toLowerCase()).join(', ') + '.' : ''); });
+  dash.draw('au-sc-ch', (host) => { const L = scores(); TT.chart(host, [['f2', '#ffa028'], ['f5', '#2ee66b'], ['f10', '#c792ea']].map(([k, c]) => ({ name: CLN[k], color: c, width: 1.4, dots: true, values: L.filter((x) => x.k === k && isN(x.conc)).map((x) => ({ x: new Date(x.a.date + 'T00:00:00Z'), y: x.conc })) })).filter((s) => s.values.length), { height: 230, yFmt: (v) => N(v, 0), tipFmt: (v) => SN(v, 0) + ' bp', refs: [{ y: 0, label: 'market value' }], empty: 'No auctions yet.' }); });
+
   // AUCR 3: borrowing vs domestic debt service (history + plan)
   const RB = { n: 24 };
   dash.draw('au-rb-ctl', (box) => {

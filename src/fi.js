@@ -148,6 +148,25 @@ window.FI = (function () {
     return out;
   } });
 
+  // Auctions of fixed bonds and bills against the market just before them: the CBRT value dated the auction day (set the previous
+  // afternoon), or for a first issue the curve of that day. The auction yield is recomputed from the average price with the same
+  // act/365 formula: the Treasury annualises 182-day periods as half-years, which alone reads about 0.12 points lower.
+  window.FIauct = (list) => {
+    const g = (id) => { const d = dash.data(id); return d.status === 'ok' ? d.data : null; };
+    const bonds = g('bonds'), bills = g('bills'); if (!bonds || !bills) return [];
+    const cpn = couponMap(g('coupons1'), g('coupons2')), R = sortedRows(bonds), BR = sortedRows(bills);
+    const own = (i, k) => { if (/^TRB/.test(k)) { const b = BR.filter((r) => r.tarih === (R[i] || {}).tarih)[0]; if (!b || typeof b[k] !== 'number') return null; const t0 = parseT(b.tarih); return FI.ytm(b[k], FI.flows(k, 0, t0), t0) * 100; }
+      const r = R[i]; if (!r || typeof r[k] !== 'number' || cpn[k] == null) return null; const t0 = parseT(r.tarih); return FI.ytm(r[k], FI.flows(k, cpn[k], t0), t0) * 100; };
+    return (list || []).map((a) => {
+      const bill = /^TRB/.test(a.isin), c = bill ? 0 : cpn[a.isin]; if (c == null || !(a.px > 0)) return null;
+      const v = parseT(a.value), fl = FI.flows(a.isin, c, v); if (!fl.length) return null; const y = FI.ytm(a.px, fl, v) * 100;
+      const i = R.findIndex((r) => r.tarih >= a.date); if (i < 1 || parseT(R[i].tarih) - parseT(a.date) > 4 * DAY) return { isin: a.isin, date: a.date, y };
+      let m = own(i, a.isin), src = 'own'; if (m == null && !bill) { const f = FI.bench(yieldsOn(R[i], cpn, nearestBill(bills, R[i].tarih)).map((p) => ({ t: p.t, y: p.y * 100 }))); const T = (fl[fl.length - 1].t - v) / DAY / 365; if (f && T >= 1) { m = f.y(T); src = 'curve'; } }
+      const z = own(i + 5, a.isin);
+      return { isin: a.isin, date: a.date, y, market: m, src, conc: m == null ? null : (y - m) * 100, later: z == null ? null : (z - y) * 100 };
+    }).filter(Boolean);
+  };
+
   // CPI-linked bonds: real yield from the CBRT value (dirty, uplift included) and break-even inflation against the nominal curve.
   // Index ratio = reference CPI on the day ÷ on the issue date; the reference is interpolated within the month between the CPI of
   // three and two months earlier. Reproduces the real yields of seven 2025–26 auctions to within 0.02 points.
