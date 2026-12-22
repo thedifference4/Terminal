@@ -3,15 +3,15 @@ source: Yahoo Finance (scripts/livequotes.py)
 ## data
 ```tsv
 label	price	chg_pct
-USD/TRY	51.4508	0.26
-EUR/TRY	55.0154	0.26
-GBP/TRY	65.6923	0.03
-EUR/USD	1.0689	0.08
+USD/TRY	51.4621	0.28
+EUR/TRY	55.0210	0.27
+GBP/TRY	65.6692	-0.01
+EUR/USD	1.0687	0.06
 DXY	106.24	0.08
-Gram altın	5986.31	-0.21
-Ons altın	3618.9	-0.47
-Gümüş	41.83	-0.23
-Platin	1308.6	-0.58
+Gram altın	5994.08	-0.08
+Ons altın	3622.8	-0.36
+Gümüş	42.01	0.19
+Platin	1311.6	-0.35
 Brent	88.26	-2.59
 BIST 100	11095.96	0.78
 BIST 30	14049.68	0.94
@@ -19,7 +19,7 @@ S&P 500	7348.54	0.65
 Nasdaq 100	27895.60	0.25
 DAX	25786.48	1.26
 ABD 10Y	5.010	0.62
-Bitcoin	44709	-3.66
+Bitcoin	44889	-3.27
 THYAO	339.50	0.52
 GARAN	141.10	0.93
 AKBNK	58.95	3.33
