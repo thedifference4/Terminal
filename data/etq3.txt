@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLRE, SMH, IBIT, GLD, SLV, USO, VUG, VTV, SCHD, MTUM
-timestamp: 2026-12-22T14:33:10.215653
+timestamp: 2026-12-22T14:47:53.838997
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLRE	State Street Real Estate Select	us	USD	44.11	352952	29.45		3.3	46.455	39.9	7729196
-SMH	VanEck Semiconductor ETF	us	USD	442.55	918524	23.89		0.25	671.83	358.06	10288466
-IBIT	iShares Bitcoin Trust ETF	us	USD	25.655	8153139			0	55.6	24.02	56897109
-GLD	SPDR Gold Shares	us	USD	329.17	509915		1.94	0	509.7	313.96	9318896
-SLV	iShares Silver Trust	us	USD	37.14	3448286			0	109.83	34.48	20287944
-USO	United States Oil Fund	us	USD	141.9	517895			0	171.82	67.35	4308006
-VUG	Vanguard Morningstar Growth ETF	us	USD	81.98	350399	26.62		0.42	93	69.6333	8008138
-VTV	Vanguard Morningstar Value ETF	us	USD	220.16	94808	18.52	2.91	1.87	231.99	190.47	3124014
-SCHD	Schwab US Dividend Equity ETF	us	USD	34.38	6326986	18.49		2.98	36.38	27.28	26001096
-MTUM	iShares MSCI USA Momentum Facto	us	USD	66.47	39903	24.64		0.71	86.3975	57.355	4224941
+XLRE	State Street Real Estate Select	us	USD	44.08	761209	29.43		3.3	46.455	39.9	7729196
+SMH	VanEck Semiconductor ETF	us	USD	441.6373	1563514	23.84		0.25	671.83	358.06	10288466
+IBIT	iShares Bitcoin Trust ETF	us	USD	25.6346	9313359			0	55.6	24.02	56897109
+GLD	SPDR Gold Shares	us	USD	331.08	774648		1.95	0	509.7	313.96	9318896
+SLV	iShares Silver Trust	us	USD	37.505	5143333			0	109.83	34.48	20287944
+USO	United States Oil Fund	us	USD	141.85	607887			0	171.82	67.35	4308006
+VUG	Vanguard Morningstar Growth ETF	us	USD	81.9802	572003	26.62		0.42	93	69.6333	8008138
+VTV	Vanguard Morningstar Value ETF	us	USD	220.185	209453	18.52	2.91	1.87	231.99	190.47	3124014
+SCHD	Schwab US Dividend Equity ETF	us	USD	34.35	7186685	18.48		2.98	36.38	27.28	26001096
+MTUM	iShares MSCI USA Momentum Facto	us	USD	66.4	79767	24.62		0.71	86.3975	57.355	4224941
 ```
