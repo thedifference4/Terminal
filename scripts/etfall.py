@@ -112,6 +112,48 @@ def followed():
     return {x for x in s if re.fullmatch(r'[A-Z0-9.]{1,6}', x)}
 
 
+def returns(keep, tr):
+    """1W, 1M, 3M, YTD and 1Y from Yahoo's dividend-adjusted daily closes, from the close on or before the same calendar day:
+    the definition of the ETF monitor. TradingView's Perf.* fields start from an opening price and leave dividends out.
+    Counted back from today's Istanbul date, as scripts/market.py does."""
+    import pandas as pd
+    import yfinance as yf
+    want = [(r, s.replace('.', '-')) for s, r in keep.items()] + [(r, s + '.IS') for s, r in tr.items()]
+    done = 0
+    for i in range(0, len(want), 150):
+        part = want[i:i + 150]
+        try:
+            df = yf.download([t for _, t in part], period='13mo', interval='1d', auto_adjust=True, progress=False, group_by='ticker', threads=8)
+        except Exception as e:  # noqa: BLE001
+            print(f'yahoo batch {i}: {e}', file=sys.stderr)
+            continue
+        for r, t in part:
+            try:
+                s = df[t]['Close'].dropna()
+            except Exception:  # noqa: BLE001
+                continue
+            if len(s) < 3 or abs(float(s.iloc[-1]) / r['px'] - 1) > 0.2:   # not the same instrument, or a split only one side knows
+                continue
+            s.index = pd.to_datetime(s.index).tz_localize(None).normalize()
+            end = s.index[-1]
+            if (dt.datetime.now() - end).days > 7:
+                continue
+            day = pd.Timestamp(dt.datetime.now(TZ).date())
+            at = {'w1': day - pd.Timedelta(days=7), 'm1': day - pd.DateOffset(months=1), 'm3': day - pd.DateOffset(months=3),
+                  'ytd': pd.Timestamp(day.year - 1, 12, 31), 'y1': day - pd.DateOffset(years=1)}
+            for k, d in at.items():
+                p = s[s.index <= d]
+                if len(p):
+                    r[k] = round((float(s.iloc[-1]) / float(p.iloc[-1]) - 1) * 100, 4)
+                else:
+                    r.pop(k, None)   # listed later than that
+            r['rs'] = 1
+            done += 1
+        time.sleep(1)
+    print(f'returns from daily closes: {done}/{len(want)}')
+    return done
+
+
 def main():
     ok = valid('america')
     if 'px' not in ok:
@@ -138,6 +180,10 @@ def main():
     if 'px' in okt:
         k2, d2 = scan('turkey', okt, (0, 300), 'volume')
         tr = rows_of(k2, d2, 'bist')
+    try:
+        returns(keep, tr)
+    except Exception as e:  # noqa: BLE001  (TradingView's figures stay)
+        print(f'returns: {e}', file=sys.stderr)
     rows = sorted(list(keep.values()) + list(tr.values()), key=lambda r: (r['m'] != 'etf', -(r.get('aum') or 0), -(r.get('vol') or 0)))
     now = dt.datetime.now(TZ)
     out = {'asof': now.strftime('%Y-%m-%d %H:%M'), 'source': 'TradingView scanner: US-listed ETFs (assets ≥ $300 mn + ETFs followed in Funds & ETFs), Borsa İstanbul ETFs',

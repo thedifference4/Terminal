@@ -111,3 +111,6 @@ window.TTback = function (rows, sym, key) {
   var lim = end.toISOString().slice(0, 10), v = null; s.forEach(function (d) { if (String(d.date).slice(0, 10) <= lim) v = d.close; });
   return v == null && key === 'm6' ? s[0].close : v;
 };
+
+// 'YYYY-MM…' → 'Jan 2027' (TT.mShort already adds a year to January, for chart axes)
+window.TTmY = function (s) { s = String(s || ''); var m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+s.slice(5, 7) - 1]; return m ? m + ' ' + s.slice(0, 4) : s; };

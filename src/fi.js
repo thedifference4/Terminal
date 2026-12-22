@@ -381,7 +381,7 @@ window.FI = (function () {
       const td = tr.insertCell(); const w = 90, h = 18; const s = r.spark; const xs = d3.scaleLinear().domain([0, s.length - 1]).range([1, w - 1]); const ys = d3.scaleLinear().domain(d3.extent(s)[0] === d3.extent(s)[1] ? [s[0] - 1, s[0] + 1] : d3.extent(s)).range([h - 2, 2]);
       const svg = d3.select(td).append('svg').attr('width', w).attr('height', h).attr('aria-hidden', 'true');
       svg.append('path').attr('d', d3.line().x((v, i) => xs(i)).y((v) => ys(v)).curve(d3.curveStepAfter)(s)).style('fill', 'none').style('stroke', r.code === 'TUR' ? '#ffd23c' : '#3cc8f0').style('stroke-width', 1.5);
-      cell(tr, TT.mShort(TT.parseD(r.as_of)) + ' ' + r.as_of.slice(0, 4), 'r mu');
+      cell(tr, window.TTmY(r.as_of), 'r mu');
     });
   });
 })();

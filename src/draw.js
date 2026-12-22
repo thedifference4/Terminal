@@ -33,7 +33,7 @@
   val('k-ppk', 'makro_ozet', 'ppk_ilk', TT.pct); val('k-ppk-s', 'makro_ozet', 'ppk_ilk', TT.pct);
   val('k-ppk-ys', 'makro_ozet', 'ppk_ys', TT.pct); val('k-ppk-12', 'makro_ozet', 'ppk_12a', TT.pct);
   val('k-tufe', 'makro_ozet', 'tufe', TT.pct);
-  val('k-tufe-ay', 'makro_ozet', 'tufe_ay', (v, r) => 'm/m ' + TT.pct(v) + ' · ' + (r.tufe_tarih ? TT.mShort(TT.parseD(r.tufe_tarih)) + ' ' + String(r.tufe_tarih).slice(0, 4) : ''));
+  val('k-tufe-ay', 'makro_ozet', 'tufe_ay', (v, r) => 'm/m ' + TT.pct(v) + ' · ' + (r.tufe_tarih ? window.TTmY(r.tufe_tarih) : ''));
   val('k-bek-ys', 'makro_ozet', 'tufe_ys', TT.pct); val('k-bek-12', 'makro_ozet', 'tufe_12a', TT.pct);
   val('k-reel', 'makro_ozet', 'reel_ante', (v) => sgn(v) + N(Math.abs(v), 2) + ' pp', true);
   val('k-reel-post', 'makro_ozet', 'reel_post', (v) => sgn(v) + N(Math.abs(v), 2) + ' pp', true);
@@ -188,7 +188,7 @@
       const tr = tb.insertRow(); cell(tr, lbl, 'hi'); cell(tr, N(a[k], d) + u, 'r'); cell(tr, N(b[k], d) + u, 'r');
       const diff = (typeof a[k] === 'number' && typeof b[k] === 'number') ? b[k] - a[k] : null; cell(tr, diff == null ? '—' : sgn(diff) + N(Math.abs(diff), d), 'r mu');
     });
-    const tr = tb.insertRow(); const td = cell(tr, 'Survey months: ' + TT.mShort(TT.parseD(a.tarih)) + ' ' + a.tarih.slice(0, 4) + ' → ' + TT.mShort(TT.parseD(b.tarih)) + ' ' + b.tarih.slice(0, 4), 'mu'); td.colSpan = 4;
+    const tr = tb.insertRow(); const td = cell(tr, 'Survey months: ' + window.TTmY(a.tarih) + ' → ' + window.TTmY(b.tarih), 'mu'); td.colSpan = 4;
   });
 
   // ---- HİSSE ----
