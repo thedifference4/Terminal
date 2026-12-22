@@ -1,19 +1,19 @@
 ## metadata
 market: us
 symbols: ZL=F, ZM=F, KE=F, ZO=F, ZR=F, OJ=F, HE=F, GF=F
-timestamp: 2026-12-22T19:18:18.278444
+timestamp: 2026-12-22T20:01:13.577883
 source: yfinance
 successful_count: 8
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	week_52_high	week_52_low
-ZL=F	ZL=F	us	USX	58.5	79318	79.69	48
-ZM=F	ZM=F	us	USD	340.7	74349	377.6	286.4
-KE=F	KE=F	us	USX	592	21645	836.75	508.25
-ZO=F	ZO=F	us	USX	356.25	256	446.5	257
-ZR=F	ZR=F	us	USD	19.845	867	19.455	9.33
-OJ=F	OJ=F	us	USX	133.9	1783	240	112.15
+ZL=F	ZL=F	us	USX	58.54	87279	79.69	48
+ZM=F	ZM=F	us	USD	340.4	80049	377.6	286.4
+KE=F	KE=F	us	USX	594.5	25200	836.75	508.25
+ZO=F	ZO=F	us	USX	355.5	276	446.5	257
+ZR=F	ZR=F	us	USD	19.71	89	19.455	9.33
+OJ=F	OJ=F	us	USX	135.4	1792	240	112.15
 HE=F	HE=F	us	USX	57.9	22611	103.35	49.825
 GF=F	GF=F	us	USX	320.675	7787	378.5	315.125
 ```
