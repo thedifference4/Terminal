@@ -1,10 +1,11 @@
 ## metadata
 source: GitHub Actions run history (scripts/health.py)
-updated: 2026-12-22 00:18 Istanbul
+updated: 2026-12-22 10:26 Istanbul
 checked: 23
 ## data
 ```tsv
 name	state	last_ok	note
+Limanlar (PortWatch)	hata	20.12 07:53	son 4 çalışma hata verdi
 FRED makro	anahtar		GitHub secret bekliyor: FRED_API_KEY
 ABD uzun bilançolar	anahtar		GitHub secret bekliyor: SEC_USER_AGENT
 ```

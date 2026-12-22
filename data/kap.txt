@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-22 10:03 Istanbul
+updated: 2026-12-22 10:22 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-22	CRDFA	Finansman	TRFTPFCA2612 ISIN Kodlu Bono İtfası Yapılmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1714690
+2026-12-22	ATLFA	Finansman	Bono İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1714676
 2026-12-22	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1714665
 2026-12-22	EKTVK	Finansman	TRDEVKS32763 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1714652
 2026-12-22	DENVA	Finansman	TRFDNGV62717 ISIN Kodlu Bono Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1714651
@@ -63,8 +65,6 @@ date	code	type	summary	source	url
 2026-12-21	BAGFS	Özel durum	Sürdürülebilirlik Denetçisi Seçimi	KAP	https://www.kap.org.tr/tr/Bildirim/1714456
 2026-12-21	NURVK	Finansman	TRDNVKA92717 ISIN Kodlu Kira Sertifikasının 5. Kupon Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1714454
 2026-12-21	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1714444
-2026-12-21	ATLFA	Finansman	Kupon Oranı Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1714437
-2026-12-21	EMVAR	Finansman	Şirketimiz Tarafından İhraç Edilmiş Olan TRDEMVKA2630 ISIN Kodlu Kira Sertifikasının İtfası Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714436
 2026-12-21	BAGFS	Temettü	Kar Payı Dağıtım İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1714429
 2026-12-21	BAGFS	Yönetim	Bağımsız Denetim Kuruluşunun Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714416
 2026-12-21	CANTE	Yönetim	Bağımsız Yönetim Kurulu Üyesi Ataması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714413
