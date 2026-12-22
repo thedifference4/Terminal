@@ -14,9 +14,14 @@
   window.FIrating = { SP, MO, notch };
   const ALIAS = { 'Turkey': 'Türkiye' };
   const nm = (c) => ALIAS[c] || c;
+  // our own daily readings (data/wgb_hist.txt, lazy): {country|tenor: [[ms, yield], …]}
+  let hM = null; const wbHist = window.TTwbHist = () => { const t = (window.TT_RAW || {}).wgb_hist || ''; if (hM && hM.n === t.length) return hM.v; const v = {}; if (t) { const b = t.split('```tsv\n')[1].split('```')[0].trim().split('\n').map((l) => l.split('\t')); b.slice(1).forEach((r) => b[0].forEach((c, i) => { if (i && r[i]) (v[c] = v[c] || []).push([Date.parse(r[0]), +r[i]]); })); } hM = { n: t.length, v }; return v; };
+  // change in bp of a country's yield over n days; the reading compared with may be at most four days older than asked
+  const wbChg = (c, t, y, asof, n) => { const a = wbHist()[c + '|' + t]; if (!a || y == null || !asof) return null; const lim = Date.parse(asof) - n * 864e5, p = a.filter((x) => x[0] <= lim).pop(); return p && lim - p[0] <= 4 * 864e5 && Math.abs(y - p[1]) < 5 ? Math.round((y - p[1]) * 100) : null; };
 
   // World government bond monitor: one row per country
-  dash.calc('wb', { inputs: ['wgb', 'cds', 'ratings'], title: 'wb', fn: (w, cds, rat) => {
+  dash.calc('wb', { inputs: ['wgb', 'cds', 'ratings', 'ust'], title: 'wb', fn: (w, cds, rat, ust) => {
+    const u10 = (ust || []).find((r) => r.tenor === '10Y') || {}; // the US has a real close series: same changes as WB 3
     const by = {};
     (w || []).forEach((r) => { const c = r.country; (by[c] = by[c] || { country: nm(c), raw: c, group: r.group, t: {} }).t[r.tenor] = { y: num(r.yield), p: num(r.prev), date: String(r.date || ''), src: r.src || '' }; });
     const fm = /fetched:\s*(\d{4}-\d{2}-\d{2})/.exec((window.TT_RAW && window.TT_RAW.wgb) || ''); const ref = fm ? Date.parse(fm[1] + 'T00:00:00Z') : Date.now();
@@ -34,11 +39,14 @@
       const asof = t10.date || ''; const stale = age(asof) > 4; // weekend + holiday tolerance
       return {
         country: o.country, raw: o.raw, group: o.group, y3m: y(o, '3M'), y2: y(o, '2Y'), y5: y(o, '5Y'), y10, y30: y(o, '30Y'),
-        chg10: !stale && y10 != null && p10 != null && Math.abs(y10 - p10) <= 1 ? Math.round((y10 - p10) * 100) : null, // >100 bp in a day = bad previous quote
+        w10: stale ? null : wbChg(o.raw, '10Y', y10, asof, 7), m10: stale ? null : wbChg(o.raw, '10Y', y10, asof, 30),
+        // our own reading of the day before comes first: the feed's previous close of European bonds rolls to the same day in the evening
+        chg10: !stale && wbChg(o.raw, '10Y', y10, asof, 1) != null ? wbChg(o.raw, '10Y', y10, asof, 1) : !stale && y10 != null && p10 != null && Math.abs(y10 - p10) <= 1 ? Math.round((y10 - p10) * 100) : null, // >100 bp in a day = bad previous quote
         s2s10: y10 != null && y(o, '2Y') != null ? Math.round((y10 - y(o, '2Y')) * 100) : null,
         s5s30: y(o, '30Y') != null && y(o, '5Y') != null ? Math.round((y(o, '30Y') - y(o, '5Y')) * 100) : null,
         vs_ust: y10 != null && y(us, '10Y') != null ? Math.round((y10 - y(us, '10Y')) * 100) : null,
         vs_bund: y10 != null && y(de, '10Y') != null ? Math.round((y10 - y(de, '10Y')) * 100) : null,
+        ...(o.raw === 'United States' ? { chg10: u10.chg_1d, w10: u10.chg_1w, m10: u10.chg_1m } : {}),
         asof, src: t10.src || '', sp: rt.sp || c.sp || null, moodys: rt.moodys || null, fitch: rt.fitch || null, cds: num(c.cds5y), stale
       };
     });
@@ -137,58 +145,60 @@
   const my = (iso, long) => { const d = TT.parseD(iso); return MS[d.getUTCMonth()] + ' ' + (long ? d.getUTCFullYear() : String(d.getUTCFullYear()).slice(2)); };
   const ISO = { 'United States': 'US', 'United Kingdom': 'UK', 'South Korea': 'KR', 'South Africa': 'ZA', 'Switzerland': 'CH', 'Sweden': 'SE', 'Denmark': 'DK', 'Germany': 'DE', 'Netherlands': 'NL', 'Finland': 'FI', 'Australia': 'AU', 'Ireland': 'IE', 'Austria': 'AT', 'Portugal': 'PT', 'Japan': 'JP', 'Spain': 'ES', 'China': 'CN', 'Canada': 'CA', 'Belgium': 'BE', 'Greece': 'GR', 'Italy': 'IT', 'Israel': 'IL', 'India': 'IN', 'France': 'FR', 'Indonesia': 'ID', 'Mexico': 'MX', 'Brazil': 'BR', 'Egypt': 'EG' };
 
-  // ---------- WB: world government bond monitor ----------
-  let wbFilter = 'ALL', wbSort = { k: 'y10', dir: -1 };
+  // ---------- WB: world government bond desk: table, card of the picked country ----------
+  let wbFilter = 'ALL', wbSort = { k: 'y10', dir: -1 }, wbSel = 'Turkey';
   const inGroup = (r) => !r.stale && (wbFilter === 'ALL' || r.group === wbFilter || (wbFilter === 'DM' && (r.group === 'US' || r.group === 'EZ')));
-  dash.draw('wb-table', (tb) => {
-    tb.replaceChildren();
-    rows('wb').filter(inGroup).sort((a, b) => ((a[wbSort.k] ?? -1e9) > (b[wbSort.k] ?? -1e9) ? 1 : -1) * wbSort.dir).forEach((r) => {
-      const tr = tb.insertRow(); cell(tr, r.country, r.raw === 'Turkey' ? 'yl' : 'hi'); if (r.stale) { tr.style.opacity = 0.5; tr.title = 'No live quote for this country: values are the last snapshot (' + (r.asof || '?') + ')'; }
-      const ac = cell(tr, r.asof ? r.asof.slice(8, 10) + '.' + r.asof.slice(5, 7) : '—', 'mu'); ac.title = (r.src ? 'Source: ' + r.src : '') + (r.stale ? ' · older than 4 days' : ''); if (r.stale) ac.style.color = '#ffa028';
-      ['y2', 'y5', 'y10', 'y30'].forEach((k) => cell(tr, r[k] == null ? '—' : N(r[k], r[k] >= 10 ? 2 : 3), 'r' + (k === 'y10' ? ' yl' : '')));
-      tone(cell(tr, BP(r.chg10), 'r'), r.chg10, true);
-      tone(cell(tr, BP(r.s2s10), 'r'), r.s2s10); cell(tr, BP(r.vs_ust), 'r'); cell(tr, BP(r.vs_bund), 'r');
-      ratingCell(tr, r.sp); ratingCell(tr, r.moodys, true); ratingCell(tr, r.fitch);
-      cell(tr, r.cds == null ? '—' : N(r.cds, 0), 'r');
+  const Y = (v) => v == null ? '—' : N(v, v >= 10 ? 2 : 3);
+  const wbPick = (c) => { wbSel = c; dash.draw('wb-table'); dash.draw('wb-card'); if (matchMedia('(max-width:1100px)').matches) document.querySelector('[data-draw="wb-card"]').scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+  dash.draw('wb-table', (t) => {
+    t.replaceChildren(); const R = rows('wb'), month = R.filter((r) => r.m10 != null).length >= 10, hd = t.createTHead().insertRow(), tb = t.createTBody();
+    [['country', 'Country', ''], ['y2', '2Y', 'r'], ['y5', '5Y', 'r'], ['y10', '10Y', 'r'], ['y30', '30Y', 'r'], ['chg10', '1D', 'r', '10-year yield, change in bp from the last reading of the day before'], ['w10', '1W', 'r', '10-year yield, change in bp over a week'], month && ['m10', '1M', 'r', '10-year yield, change in bp over a month'], ['s2s10', '2s10s', 'r', '10-year minus 2-year yield, bp'], ['vs_ust', 'vs UST', 'r', '10-year yield minus the US 10-year, bp'], ['sp', 'S&P', 'r'], ['moodys', 'Moody’s', 'r'], ['fitch', 'Fitch', 'r'], ['cds', '5Y CDS', 'r', 'bp']].filter(Boolean).forEach(([k, n, c, tip]) => { const th = document.createElement('th'); th.className = c; th.textContent = n + (wbSort.k === k ? (wbSort.dir < 0 ? ' ▼' : ' ▲') : ''); if (tip) th.title = tip; th.style.cursor = 'pointer'; th.onclick = () => { wbSort = { k, dir: wbSort.k === k ? -wbSort.dir : k === 'country' ? 1 : -1 }; dash.draw('wb-table'); }; hd.appendChild(th); });
+    const val = (r) => ['sp', 'moodys', 'fitch'].includes(wbSort.k) ? (r[wbSort.k] ? -window.FIrating.notch(r[wbSort.k], wbSort.k === 'moodys') : null) : r[wbSort.k];
+    R.filter(inGroup).sort((a, b) => { const x = val(a), y = val(b); if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * wbSort.dir; }).forEach((r) => {
+      const tr = tb.insertRow(); tr.className = 'mk-go' + (r.raw === wbSel ? ' bk-on' : ''); tr.tabIndex = 0; tr.onclick = () => wbPick(r.raw); tr.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wbPick(r.raw); } };
+      cell(tr, r.country, r.raw === 'Turkey' ? 'yl' : 'hi').title = 'quote of ' + TT.dt(r.asof) + (r.src ? ', ' + r.src : '');
+      ['y2', 'y5', 'y10', 'y30'].forEach((k) => cell(tr, Y(r[k]), 'r' + (k === 'y10' ? ' yl' : '')));
+      ['chg10', 'w10'].concat(month ? ['m10'] : []).forEach((k) => tone(cell(tr, BP(r[k]), 'r'), r[k], true));
+      tone(cell(tr, BP(r.s2s10), 'r'), r.s2s10); cell(tr, BP(r.vs_ust), 'r');
+      ratingCell(tr, r.sp); ratingCell(tr, r.moodys, true); ratingCell(tr, r.fitch); cell(tr, r.cds == null ? '—' : N(r.cds, 0), 'r');
     });
   });
-  document.addEventListener('click', (e) => {
-    const f = e.target.closest && e.target.closest('[data-wbf]'); if (f) { wbFilter = f.dataset.wbf; document.querySelectorAll('[data-wbf]').forEach((x) => x.setAttribute('aria-pressed', String(x === f))); TT.anim = true; dash.draw('wb-table'); dash.draw('wb-bars'); TT.anim = false; return; }
-    const h = e.target.closest && e.target.closest('th[data-wbs]'); if (h) { const k = h.dataset.wbs; wbSort = { k, dir: wbSort.k === k ? -wbSort.dir : -1 }; dash.draw('wb-table'); }
-  });
-
-  // 10Y yield ranking (horizontal bars, axis capped so double-digit yields do not flatten the rest)
-  dash.draw('wb-bars', (el) => {
-    d3.select(el).selectAll('*').remove();
-    const d = rows('wb').filter(inGroup).filter((r) => r.y10 != null).sort((a, b) => b.y10 - a.y10);
-    if (!d.length) return;
-    const W = Math.max(300, el.clientWidth), rowH = d.length > 30 ? 12 : 15, m = { t: 6, r: 52, b: 22, l: 104 }, H = m.t + m.b + d.length * rowH;
-    const cap = Math.min(d3.max(d, (r) => r.y10), 14);
-    const x = d3.scaleLinear().domain([0, cap]).range([m.l, W - m.r]).nice();
-    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', '10-year government bond yields by country');
-    svg.append('g').attr('class', 'grid').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickSize(-(H - m.t - m.b)).tickFormat(''));
-    svg.append('g').attr('class', 'axis').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat((v) => v + '%').tickSizeOuter(0));
-    const col = (r) => r.stale ? '#4a4a4a' : r.raw === 'Turkey' ? '#ffd23c' : r.group === 'EM' ? '#ffa028' : r.group === 'EZ' ? '#3cc8f0' : r.group === 'US' ? '#ff6b9a' : '#7fd4ff';
-    const g = svg.append('g').selectAll('g').data(d).join('g').attr('transform', (r, i) => `translate(0,${m.t + i * rowH})`);
-    g.append('text').attr('x', m.l - 6).attr('y', rowH / 2 + 3.5).attr('text-anchor', 'end').style('fill', (r) => r.raw === 'Turkey' ? '#ffd23c' : '#cfcfcf').style('font-size', '10.5px').text((r) => r.country);
-    const b = g.append('rect').attr('x', m.l).attr('y', 2).attr('height', rowH - 4).style('fill', col).style('opacity', 0.85).attr('width', anim() ? 0 : (r) => Math.max(1, x(Math.min(r.y10, cap)) - m.l));
-    if (anim()) b.transition().delay((r, i) => i * 18).duration(600).ease(d3.easeCubicOut).attr('width', (r) => Math.max(1, x(Math.min(r.y10, cap)) - m.l));
-    g.append('text').attr('x', (r) => x(Math.min(r.y10, cap)) + 4).attr('y', rowH / 2 + 3.5).style('fill', '#e8e8e8').style('font-size', '10px').text((r) => N(r.y10, 2) + (r.stale ? '*' : '') + (r.y10 > cap ? ' ▸' : ''));
+  document.addEventListener('click', (e) => { const f = e.target.closest && e.target.closest('[data-wbf]'); if (f) { wbFilter = f.dataset.wbf; document.querySelectorAll('[data-wbf]').forEach((x) => x.setAttribute('aria-pressed', String(x === f))); dash.draw('wb-table'); } });
+  dash.draw('wb-sum', (e) => { const R = rows('wb').filter((r) => !r.stale && r.y10 != null); if (!R.length) { e.textContent = ''; return; } e.replaceChildren(); const b = (t) => { const x = document.createElement('b'); x.textContent = t; x.style.color = '#ffd23c'; return x; };
+    const W = R.filter((r) => r.w10 != null), us = R.find((r) => r.raw === 'United States'), de = R.find((r) => r.raw === 'Germany'), D = W.filter((r) => r.group !== 'EM'), up = D.filter((r) => r.w10 > 0).length, mx = (a, s) => a.slice().sort((x, y) => (y.w10 - x.w10) * s)[0];
+    if (W.length > 8 && D.length) { e.append('Over the past week 10-year yields rose in ', b(up + ' of ' + D.length + ' developed markets'), ' (median ' + BP(d3.median(D, (r) => r.w10)) + ' bp). Largest rise: ' + mx(W, 1).country + ' (' + BP(mx(W, 1).w10) + ' bp); ' + (mx(W, -1).w10 < 0 ? 'largest fall: ' : 'smallest rise: ') + mx(W, -1).country + ' (' + BP(mx(W, -1).w10) + ' bp). '); }
+    if (us && de) e.append('US Treasuries pay ', b(N(us.vs_bund, 0) + ' bp'), ' more than Bunds at 10 years.'); });
+  dash.draw('wb-card', (box) => {
+    box.replaceChildren(); const R = rows('wb'), r = R.find((x) => x.raw === wbSel && !x.stale) || R.find((x) => x.raw === 'United States'); if (!r) { box.textContent = 'No yields yet.'; return; }
+    const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, tr = r.raw === 'Turkey', us = R.find((x) => x.raw === 'United States') || {}, G = { US: 'Developed', DM: 'Developed', EZ: 'Euro area', EM: 'Emerging' }[r.group];
+    const h = el('div', 'bk-h'); h.append(el('b', null, r.country), el('span', 'yl', G), el('span', 'mu', 'quotes of ' + TT.dt(r.asof) + (r.src ? ' · ' + r.src.replace(' (old)', '') : ''))); box.append(h);
+    const s = []; const same = R.filter((x) => !x.stale && x.raw !== r.raw && x.y10 != null && x.group === r.group), hi = same.filter((x) => x.y10 > r.y10).length;
+    if (r.y10 != null) s.push('Its 10-year bond yields ' + Y(r.y10) + '%' + (r.w10 == null ? '' : r.w10 ? ', ' + N(Math.abs(r.w10), 0) + ' bp ' + (r.w10 > 0 ? 'more' : 'less') + ' than a week ago' : ', the same as a week ago') + (r.raw === 'United States' ? '.' : ', and ' + N(Math.abs(r.vs_ust), 0) + ' bp ' + (r.vs_ust >= 0 ? 'more' : 'less') + ' than the US 10-year.')); else s.push('There is no current 10-year quote.');
+    if (r.s2s10 != null) s.push(r.s2s10 < 0 ? 'The curve is inverted: two-year money costs ' + N(-r.s2s10, 0) + ' bp more than ten-year.' : 'Ten-year money costs ' + N(r.s2s10, 0) + ' bp more than two-year.');
+    if (r.y10 != null && r.group !== 'US' && same.length > 3) s.push(hi ? 'Among ' + (same.length + 1) + ' ' + (r.group === 'EZ' ? 'euro-area' : r.group === 'EM' ? 'emerging' : 'other developed') + ' markets here it ranks ' + (hi + 1) + ' by yield, highest first.' : 'It is the highest yield among ' + (same.length + 1) + ' ' + (r.group === 'EZ' ? 'euro-area' : r.group === 'EM' ? 'emerging' : 'other developed') + ' markets here.');
+    if (tr) s.push('Quoted semi-annually, like US Treasuries; GOVT shows the same bonds at annual compounding, 3–4 points higher.'); box.append(el('p', 'bk-v', s.join(' ')));
+    const kvb = el('div', 'kv bk-kv'), add = (l, v, c, tn, inv) => { const d = el('div'); d.append(el('div', 'l', l)); const y = el('div', 'v', v); if (tn != null) tone(y, tn, inv); d.append(y, el('div', 'c', c || ' ')); kvb.append(d); };
+    add('10Y', Y(r.y10) + (r.y10 == null ? '' : '%'), BP(r.chg10) + ' bp 1D · ' + BP(r.w10) + ' bp 1W'); add('2Y', Y(r.y2) + (r.y2 == null ? '' : '%'), '2s10s ' + BP(r.s2s10) + ' bp'); add('vs US / Bund 10Y', BP(r.vs_ust), 'bp · vs Bund ' + BP(r.vs_bund));
+    add('Ratings', r.sp || '—', 'Moody’s ' + (r.moodys || '—') + ' · Fitch ' + (r.fitch || '—')); add('5Y CDS', r.cds == null ? '—' : N(r.cds, 0) + ' bp', r.cds == null ? 'not quoted here' : 'dollar default risk'); add('30Y', Y(r.y30) + (r.y30 == null ? '' : '%'), r.s5s30 == null ? '' : '5s30s ' + BP(r.s5s30) + ' bp'); box.append(kvb);
+    const cur = (c, name, color, w, dash_) => ({ name, color, width: w, dots: !dash_, dash: dash_, values: curveOf(c) }), S = [cur(r.raw, r.country, '#ffa028', 2.2)]; if (!tr && r.y10 < 20) { if (r.raw !== 'United States') S.push(cur('United States', 'United States', '#ff6b9a', 1.3, true)); if (r.raw !== 'Germany') S.push(cur('Germany', 'Germany', '#3cc8f0', 1.3, true)); }
+    if (S[0].values.length > 2) { box.append(el('div', 'bk-sub', 'Yield curve' + (S.length > 1 ? ' against the US and Germany' : ''))); const c = el('div', 'tt-chart'); c.style.minHeight = '180px'; box.append(c); TT.xy(c, S.filter((x) => x.values.length > 1), { height: 180, xFmt: (v) => v === 0 ? '0' : N(v, 0) + 'Y', yFmt: (v) => N(v, 1) + '%', tipX: (v) => (v < 1 ? N(v * 12, 0) + 'M' : N(v, 0) + 'Y'), tipY: (v) => N(v, 3) + '%' }); }
+    // the US has a year of daily par yields; everyone else our own readings since 3 Dec 2026
+    const usp = r.raw === 'United States' ? rows('ust_par').filter((x) => /^\d{4}-/.test(String(x.date)) && typeof x['10Y'] === 'number').sort((a, b) => a.date < b.date ? -1 : 1).map((x) => ({ x: TT.parseD(x.date), y: x['10Y'] })) : null, H = usp && usp.length ? usp : (window.TTwbHist()[r.raw + '|10Y'] || []).map(([x, y]) => ({ x: new Date(x), y }));
+    if (H.length > 3) { box.append(el('div', 'bk-sub', '10-year yield, ' + (usp && usp.length ? 'last year (Treasury par curve)' : 'daily since ' + TT.dt(H[0].x)))); const c = el('div', 'tt-chart'); c.style.minHeight = '140px'; box.append(c); TT.chart(c, [{ name: '10Y', color: '#ffa028', width: 1.6, values: H }], { height: S[0].values.length > 2 ? 140 : 260, yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => N(v, 3) + '%' }); }
   });
 
   // IYC: compare curves across countries
   const IYC_ALL = [['United States', '#ff6b9a'], ['Germany', '#3cc8f0'], ['United Kingdom', '#2ee66b'], ['France', '#c86bff'], ['Italy', '#ffa028'], ['Japan', '#e8e8e8'], ['Canada', '#7fd4ff'], ['Australia', '#ffd23c'], ['Brazil', '#9be15d'], ['Mexico', '#ff9a5c'], ['South Africa', '#d0a3ff'], ['Turkey', '#ffd23c']];
   const iycSel = { 'United States': true, 'Germany': true, 'United Kingdom': true, 'Japan': true, 'Italy': true, 'France': false, 'Canada': false, 'Australia': false, 'Brazil': false, 'Mexico': false, 'South Africa': false, 'Turkey': false };
+  const curveOf = (c) => { const w = rows('wgb').filter((r) => r.country === c && typeof r.yield === 'number'), top = w.map((r) => r.date).sort().pop(); return w.filter((r) => T[r.tenor] != null && Date.parse(top) - Date.parse(r.date) <= 4 * 864e5).map((r) => ({ x: T[r.tenor], y: r.yield })).sort((a, b) => a.x - b.x); };
   const T = { '3M': 0.25, '6M': 0.5, '1Y': 1, '2Y': 2, '3Y': 3, '5Y': 5, '7Y': 7, '10Y': 10, '20Y': 20, '30Y': 30 };
   dash.draw('iyc-btns', (el) => {
     el.replaceChildren(...IYC_ALL.map(([c, color]) => { const b = document.createElement('button'); b.dataset.iyc = c; b.setAttribute('aria-pressed', String(!!iycSel[c])); b.textContent = c === 'Turkey' ? 'TÜRKİYE' : c.toUpperCase(); b.style.setProperty('--sw', color); return b; }));
   });
   dash.draw('iyc', (el) => {
-    const top = {}; rows('wgb').forEach((r) => { if (!top[r.country] || r.date > top[r.country]) top[r.country] = r.date; });
-    const w = rows('wgb').filter((r) => !top[r.country] || Date.parse(top[r.country]) - Date.parse(r.date) <= 4 * 864e5); // same-date curve per country
-    const series = IYC_ALL.filter(([c]) => iycSel[c]).map(([c, color]) => ({ name: c === 'Turkey' ? 'Türkiye' : c, color, dots: true, width: 2, values: w.filter((r) => r.country === c && T[r.tenor] != null && typeof r.yield === 'number').map((r) => ({ x: T[r.tenor], y: r.yield })).sort((a, b) => a.x - b.x) })).filter((s) => s.values.length > 1);
+    const series = IYC_ALL.filter(([c]) => iycSel[c]).map(([c, color]) => ({ name: c === 'Turkey' ? 'Türkiye' : c, color, dots: true, width: 2, values: curveOf(c) })).filter((s) => s.values.length > 1);
     if (!series.length) { d3.select(el).selectAll('*').remove(); return; }
-    TT.xy(el, series, { height: 300, xFmt: (v) => v === 0 ? '0' : N(v, 0) + 'Y', yFmt: (v) => N(v, 1) + '%', tipX: (v) => (v < 1 ? N(v * 12, 0) + 'M' : N(v, 0) + 'Y'), tipY: (v) => N(v, 3) + '%' });
+    TT.xy(el, series, { height: 260, xFmt: (v) => v === 0 ? '0' : N(v, 0) + 'Y', yFmt: (v) => N(v, 1) + '%', tipX: (v) => (v < 1 ? N(v * 12, 0) + 'M' : N(v, 0) + 'Y'), tipY: (v) => N(v, 3) + '%' });
   });
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-iyc]'); if (!b) return; iycSel[b.dataset.iyc] = !iycSel[b.dataset.iyc]; b.setAttribute('aria-pressed', String(iycSel[b.dataset.iyc])); TT.anim = true; dash.draw('iyc'); TT.anim = false; });
 

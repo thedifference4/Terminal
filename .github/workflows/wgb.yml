@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name "fi-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/wgb.txt data/ust_par.txt data/news.txt data/cds.txt data/cds_hist.txt index.html data/manifest.txt
+          git add data/wgb.txt data/wgb_hist.txt data/ust_par.txt data/news.txt data/cds.txt data/cds_hist.txt index.html data/manifest.txt
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Fixed income feeds $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
           for i in 1 2 3; do

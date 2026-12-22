@@ -1,5 +1,5 @@
 ## metadata
-source: worldgovernmentbonds.com world credit ratings, snapshot 2026-11-26; Turkey row checked against agency announcements (Fitch BB- since Sep 2024)
+source: worldgovernmentbonds.com world credit ratings, checked 2026-12-22 against agency announcements and a December list (corrected: South Africa, Ireland, Portugal, Colombia)
 ## data
 ```tsv
 country	sp	moodys	fitch
@@ -12,9 +12,9 @@ Spain	A+	A3	A
 Netherlands	AAA	Aaa	AAA
 Belgium	AA-	A1	A+
 Austria	AA+	Aa1	AA
-Portugal	A+	A3	A
+Portugal	A+	A2	A+
 Greece	BBB	Baa3	BBB
-Ireland	AA+	Aa3	AA
+Ireland	AA+	Aa2	AA
 Finland	AA+	Aa1	AA
 Switzerland	AAA	Aaa	AAA
 Sweden	AAA	Aaa	AAA
@@ -36,10 +36,10 @@ Philippines	BBB+	Baa2	BBB
 Vietnam	BB+	Ba2	BB+
 Brazil	BB	Ba1	BB
 Mexico	BBB	Baa3	BBB-
-Colombia	BB-	Baa3	BB+
+Colombia	BB-	Baa3	BB
 Chile	A	A2	A-
 Peru	BBB-	Baa1	BBB
-South Africa	BB	Ba2	BB-
+South Africa	BB+	Ba2	BB
 Poland	A-	A2	A-
 Czech Republic	AA-	Aa3	AA-
 Hungary	BBB-	Baa2	BBB

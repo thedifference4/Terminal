@@ -691,7 +691,7 @@ window.FI = (function () {
     const r = rows('gbond_etf'); if (!r.length) return;
     const h = dash.data('etf_h').status === 'ok' ? dash.data('etf_h').data : [];
     const series = PERF.map(([sym, color]) => { const x = h.find((q) => q.symbol === sym); if (!x || !Array.isArray(x.data) || !x.data.length) return null; const base = x.data[0].close; return { name: sym, color, width: sym === 'EMB' || sym === 'EMLC' ? 2.2 : 1.5, values: x.data.map((d) => ({ x: TT.parseD(d.date), y: d.close / base * 100 })) }; }).filter(Boolean);
-    TT.chart(el, series, { height: 230, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 2), refs: [{ y: 100, label: '100' }] });
+    TT.chart(el, series, { height: 380, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 2), refs: [{ y: 100, label: '100' }] });
   });
   dash.draw('g-etf', (tb) => {
     tb.replaceChildren(); let grp = null;
