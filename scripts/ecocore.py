@@ -224,8 +224,38 @@ def cpi():
         sa5 = s5(n5) if n5 else {}
         table.append({'name': lbl, 'mom': r(m.get(last)), 'mom_prev': r(m.get(prev)), 'sa': r(sa5.get(last)), 'sa_prev': r(sa5.get(prev)),
                       'yoy': r(y.get(last)), 'yoy_prev': r(y.get(prev)), 'yoy_yago': r(y.get(yago))})
-    return {'rows': rows, 'table': table, 'last': last, 'prev': prev, 'yago': yago,
+    return {'rows': rows, 'table': table, 'last': last, 'prev': prev, 'yago': yago, 'scen': scenario_base(cpi_m, cpi_sa, head['Annual rate of change (%)']),
             'n_sub': len(subs), 'weights_year': 2026}
+
+
+def scenario_base(m, sa, yy):
+    """Inputs of the INFL 13 scenario panel: published m/m and y/y, the seasonal pattern implied by TÜİK's own adjustment
+    (unadjusted minus adjusted m/m, median of the last five readings of each calendar month, re-centred on zero) and how far
+    a simple "current trend continues" projection would have missed from each of the last 36 starting months."""
+    ds = [d for d in sorted(m) if m.get(d) is not None and sa.get(d) is not None and yy.get(d) is not None]
+
+    def seas(hist):
+        f = {}
+        for k in range(1, 13):
+            v = [m[d] - sa[d] for d in hist if int(d[5:7]) == k][-5:]
+            f[k] = statistics.median(v) if v else 0.0
+        c = sum(f.values()) / 12
+        return {k: v - c for k, v in f.items()}
+
+    miss = {1: [], 3: [], 6: [], 12: []}
+    for i in range(max(60, len(ds) - 36), len(ds)):   # each origin uses only months known then
+        f, tr = seas(ds[:i + 1]), sum(sa[d] for d in ds[i - 2:i + 1]) / 3
+        y = 1 + yy[ds[i]] / 100
+        for h in range(1, 13):
+            if i + h >= len(ds):
+                break
+            d = ds[i + h]
+            y *= (1 + (tr + f[int(d[5:7])]) / 100) / (1 + m[ds[i + h - 12]] / 100)
+            if h in miss:
+                miss[h].append(abs((y - 1) * 100 - yy[d]))
+    f = seas(ds)
+    return {'last': ds[-1], 'yoy': yy[ds[-1]], 'mom': [[d, m[d]] for d in ds[-13:]], 'seas': [r(f[k], 3) for k in range(1, 13)],
+            'trend': r(sum(sa[d] for d in ds[-3:]) / 3, 3), 'miss': {str(h): [r(statistics.mean(v), 1), len(v)] for h, v in miss.items() if v}}
 
 
 # subclass -> TÜİK special-aggregate leaf group (TT05/TT06 names); the 14 leaves cover the whole basket

@@ -125,6 +125,6 @@
     tb.replaceChildren(); const s = rows('pm_hs'); if (!s.length) return; const a = s[s.length - 1], y = s[s.length - 13];
     [['Total home sales', 'total'], ['Seasonally adjusted', 'sa'], ['Mortgaged sales', 'mortgage'], ['First-hand sales', 'first'], ['İstanbul', 'ist'], ['Ankara', 'ank'], ['İzmir', 'izm']].forEach(([n, k]) => { const tr = tb.insertRow(); cell(tr, n, 'hi'); cell(tr, N(a[k], 0), 'r yl'); cell(tr, y ? N(y[k], 0) : '—', 'r mu'); const ch = y && isN(y[k]) && y[k] ? (a[k] / y[k] - 1) * 100 : null; tone(cell(tr, PC(ch), 'r'), ch); });
     const tr = tb.insertRow(); cell(tr, '12-month total', 'hi'); cell(tr, N(a.sum12, 0), 'r yl'); cell(tr, y ? N(y.sum12, 0) : '—', 'r mu'); const ch = y && y.sum12 ? (a.sum12 / y.sum12 - 1) * 100 : null; tone(cell(tr, PC(ch), 'r'), ch);
-    const h = tb.closest('table').querySelector('thead tr'); if (h) { h.children[1].textContent = TT.mShort(D(a.date)) + ' ' + a.date.slice(0, 4); if (y) h.children[2].textContent = TT.mShort(D(y.date)) + ' ' + y.date.slice(0, 4); }
+    const h = tb.closest('table').querySelector('thead tr'); if (h) { h.children[1].textContent = window.TTmY(a.date); if (y) h.children[2].textContent = window.TTmY(y.date); }
   });
 })();

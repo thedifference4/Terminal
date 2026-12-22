@@ -250,7 +250,7 @@
   // ===== Economics =====
   const LST = (id, k) => { const v = rows(id).filter((r) => isN(r[k])); return v.length ? v[v.length - 1] : null; };
   const kvE = (name, id, k, fmt, sub) => { kv(name, () => { const r = LST(id, k); return r && { text: fmt(r[k]) }; }); kv(name + '-c', () => { const r = LST(id, k); return r && { text: sub(r) }; }); };
-  const mo = (d) => d ? TT.mShort(D(d)) + ' ' + String(d).slice(0, 4) : '';
+  const mo = (d) => d ? window.TTmY(d) : '';
   kvE('ec-k-cpi', 'e_cpi', 'headline', (v) => N(v, 2) + '%', (r) => 'y/y · m/m ' + PC(r.mom, 2) + ' · ' + mo(r.date));
   kvE('ec-k-core', 'e_cpi', 'coreC', (v) => N(v, 2) + '%', (r) => 'core C y/y · services ' + N(r.services, 1) + '%');
   kvE('ec-k-gdp', 'e_gdp', 'gdp_yy', (v) => PC(v), (r) => 'y/y · q/q s.a. ' + PC(r.gdp_qq) + ' · ' + r.q);

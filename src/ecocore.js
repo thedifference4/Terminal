@@ -7,7 +7,7 @@
   const N = (v, d) => v == null || isNaN(v) ? '—' : L.format(',.' + (d == null ? 2 : d) + 'f')(v);
   const sgn = (v) => v > 0 ? '+' : v < 0 ? '−' : '';
   const D = (s) => TT.parseD(s);
-  const mo = (d) => d ? TT.mShort(D(d)) + ' ' + String(d).slice(0, 4) : '';
+  const mo = (d) => d ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+String(d).slice(5, 7) - 1] + ' ' + String(d).slice(0, 4) : '';
   dash.loader('eco_core', { description: '', fn: (r) => { try { return [JSON.parse(r && r.answer != null ? r.answer : r)]; } catch (e) { return []; } } });
   const get = (k) => { const d = dash.data('eco_core'); const o = d.status === 'ok' && d.data && d.data[0]; return o && o[k] ? o[k] : null; };
   const cell = (tr, text, cls) => { const td = tr.insertCell(); td.textContent = text; if (cls) td.className = cls; return td; };
@@ -124,4 +124,40 @@
     row('Private consumption', 'cons_c', true); row('Government consumption', 'gov_c', true); row('Investment', 'inv_c', true); row('Inventories & statistical discrepancy', 'stock_c', true);
     row('Domestic demand', 'dd_c', true); row('Net exports', 'nx_c', true);
   });
+
+  // ---------- INFL 13: scenarios. Inputs: cpi.scen of data/eco_core.txt ----------
+  // m/m = seasonally adjusted trend + the month's seasonal factor + any one-off; y/y is chained from the last published y/y
+  const CBRT = { asof: '12 Nov 2026', ye: { 2026: 29.5, 2027: 21, 2028: 13.5 } }; // Inflation Report 2026-IV: forecast for 2026, interim targets after
+  const sc = { a: null, b: null, k: 0, m: null };
+  const scBase = () => { const c = get('cpi'), b = c && c.scen; if (!b || !b.mom || b.mom.length < 13) return null;
+    const y0 = +b.last.slice(0, 4), m0 = +b.last.slice(5, 7), H = 24 - m0; // to December of next year
+    const months = []; for (let h = 1; h <= H; h++) { const t = m0 - 1 + h; months.push(y0 + Math.floor(t / 12) + '-' + String(t % 12 + 1).padStart(2, '0') + '-01'); }
+    return { b, y0, m0, H, months }; };
+  const scPath = (B, tr) => { const past = B.b.mom.slice(-12).map((x) => x[1]); let y = 1 + B.b.yoy / 100;
+    return B.months.map((d, i) => { const m = tr(i, d) + B.b.seas[+d.slice(5, 7) - 1]; past.push(m); y *= (1 + m / 100) / (1 + past[i] / 100); return { date: d, m, y: (y - 1) * 100 }; }); };
+  const solve = (f, goal) => { let lo = -2, hi = 12; for (let i = 0; i < 50; i++) { const x = (lo + hi) / 2; if (f(x) < goal) lo = x; else hi = x; } return (lo + hi) / 2; };
+  const survey = (B) => { const r = dash.data('pka'); const p = (r.status === 'ok' && Array.isArray(r.data) ? r.data : []).filter((x) => isN(x.tufe_12a) && isN(x.tufe_ys)).sort((a, b) => (a.tarih < b.tarih ? -1 : 1)).pop(); if (!p) return null;
+    const sm = String(p.tarih).slice(0, 7), sy = +sm.slice(0, 4); const ye = B.months.findIndex((d) => d.slice(0, 7) === sy + '-12'), ah = B.months.findIndex((d) => d.slice(0, 7) === (sy + 1) + sm.slice(4)); if (ah < 0) return null;
+    const x1 = ye >= 0 ? solve((x) => scPath(B, () => x)[ye].y, p.tufe_ys) : null;
+    const x2 = ah > ye ? solve((x) => scPath(B, (i) => (i <= ye ? x1 : x))[ah].y, p.tufe_12a) : x1;
+    return { path: scPath(B, (i) => (i <= ye ? x1 : x2)), trend: x2, asof: sm }; };
+  const mine = (B) => { if (sc.a == null) { sc.a = Math.round(B.b.trend * 20) / 20; sc.b = 1.25; } if (!B.months.includes(sc.m)) sc.m = B.months.find((d) => d.slice(5, 7) === '01') || B.months[0];
+    return scPath(B, (i, d) => sc.a + (sc.b - sc.a) * Math.min(1, i / 11) + (d === sc.m ? sc.k : 0)); };
+  const scAll = () => { const B = scBase(); if (!B) return null; return { B, S: [['Current trend continues', '#ffa028', scPath(B, () => B.b.trend)], ['Survey-consistent', '#3cc8f0', (survey(B) || {}).path], ['Your scenario', '#2ee66b', mine(B)]].filter((x) => x[2]) }; };
+  const scDraw = () => ['is-ch', 'is-tbl', 'is-need', 'is-sum'].forEach((n) => window.TTredraw(n));
+  dash.draw('is-ctl', (el) => { const B = scBase(); if (!B) { el.replaceChildren(); return; } mine(B); if (el.dataset.last === B.b.last && el.childElementCount) return; el.dataset.last = B.b.last; el.replaceChildren();
+    const rng = (txt, k, mn, mx, st, f) => { const l = document.createElement('label'), b = document.createElement('b'), i = document.createElement('input'); Object.assign(i, { type: 'range', min: mn, max: mx, step: st }); i.value = sc[k]; const lab = () => { b.textContent = ' ' + f(sc[k]); }; lab(); i.oninput = () => { sc[k] = +i.value; lab(); scDraw(); }; l.append(txt, b, i); el.appendChild(l); };
+    rng('Monthly trend now', 'a', 0, 4, 0.05, (v) => N(v, 2) + '%'); rng('Monthly trend in a year', 'b', 0, 4, 0.05, (v) => N(v, 2) + '%'); rng('One-off price shock', 'k', -1, 5, 0.25, (v) => sgn(v) + N(Math.abs(v), 2) + ' pp');
+    const l = document.createElement('label'), se = document.createElement('select'); B.months.forEach((d) => { const o = document.createElement('option'); o.value = d; o.textContent = mo(d); o.selected = d === sc.m; se.appendChild(o); }); se.onchange = () => { sc.m = se.value; scDraw(); }; l.append('Month of the shock', se); el.appendChild(l); });
+  dash.draw('is-ch', (el) => { const A = scAll(); if (!A) return; const c = get('cpi'), h = dash.data('e_cpi'), past = (h.status === 'ok' ? h.data : []).filter((r) => isN(r.headline)).slice(-13), j = { x: D(A.B.b.last), y: A.B.b.yoy }; if (!c) return;
+    TT.chart(el, [{ name: 'Annual CPI inflation, published', color: '#e8e8e8', width: 2.2, values: past.map((r) => ({ x: D(r.date), y: r.headline })) }].concat(A.S.map(([n, col, p], i) => ({ name: n, color: col, width: i === 2 ? 2.4 : 1.8, dash: i < 2, values: [j].concat(p.map((r) => ({ x: D(r.date), y: r.y }))) }))),
+      { height: 260, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 1) + '%' }); });
+  dash.draw('is-tbl', (tb) => { const A = scAll(); tb.replaceChildren(); if (!A) return; A.B.months.forEach((d, i) => { const tr = tb.insertRow(); cell(tr, mo(d), 'hi'); for (let k = 0; k < 3; k++) { const p = A.S[k] && A.S[k][2][i]; cell(tr, p ? N(p.m, 2) : '—', 'r mu'); cell(tr, p ? N(p.y, 1) + '%' : '—', k === 2 ? 'r yl' : 'r'); } }); });
+  dash.draw('is-need', (tb) => { const A = scAll(); tb.replaceChildren(); if (!A) return; const B = A.B, n = B.H - 1, y1 = B.y0 + 1, tgt = CBRT.ye[y1];
+    Array.from(new Set([15, 20, 25, 30].concat(tgt || []))).sort((a, b) => a - b).forEach((g) => { const x = solve((v) => scPath(B, () => v)[n].y, g), p = scPath(B, () => x).slice(-12), avg = (Math.pow(p.reduce((q, r) => q * (1 + r.m / 100), 1), 1 / 12) - 1) * 100;
+      const tr = tb.insertRow(); cell(tr, N(g, g % 1 ? 1 : 0) + '%' + (g === tgt ? ' · CBRT interim target' : ''), g === tgt ? 'yl' : 'hi'); cell(tr, N(avg, 2) + '%', 'r'); const d = x - B.b.trend; tone(cell(tr, sgn(d) + N(Math.abs(d), 2) + ' pp', 'r'), d, 1); }); });
+  dash.draw('is-sum', (el) => { const A = scAll(); if (!A) { el.textContent = '—'; return; } const B = A.B, ye = B.months.findIndex((d) => d.slice(5, 7) === '12'), t = A.S[0][2], m = A.S[A.S.length - 1][2], e = m.length - 1, ms = B.b.miss || {};
+    el.textContent = 'Your scenario ends ' + B.months[ye].slice(0, 4) + ' at ' + N(m[ye].y, 1) + '%' + (e > ye ? ' and ' + B.months[e].slice(0, 4) + ' at ' + N(m[e].y, 1) + '%' : '') + '; if the last three months’ pace (' + N(B.b.trend, 2) + '% a month, seasonally adjusted) simply continued, ' + N(t[e].y, 1) + '%.'
+      + (ms[12] ? ' Treat these as arithmetic, not forecasts: over the last three years, assuming the current pace would continue missed by ' + N((ms[3] || [])[0], 1) + ' points three months ahead and ' + N(ms[12][0], 1) + ' points a year ahead, on average.' : ''); });
+  document.addEventListener('tt-data', () => { const e = document.querySelector('[data-draw="is-ctl"]'); if (e) delete e.dataset.last; });
 })();
