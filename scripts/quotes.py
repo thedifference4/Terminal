@@ -13,6 +13,7 @@ FILES = ('b30q1 b30q2 b30q3 bsq1 bsq2 cmc_bz cmc_cl cmc_ng cmq1 cmq2 cmq3 crypto
          'bist_quotes nav_q').split()
 COLS = ['symbol', 'name', 'market', 'currency', 'current_price', 'volume', 'market_cap', 'pe_ratio', 'pb_ratio',
         'dividend_yield', 'week_52_high', 'week_52_low', 'avg_volume']
+FULL = os.environ.get('QUOTES_FULL') == '1'  # hourly (feeds.yml): PRIVATE tab files symbol by symbol, for roe and beta
 EXTRA = ['roe', 'beta', 'forward_pe']  # only for the PRIVATE tab files (pm*); other files keep their layout
 
 
@@ -31,10 +32,56 @@ def header(market, syms, src, ok, bad):
             f"successful_count: {ok}\nfailed_count: {bad}\n## data\n```tsv\n")
 
 
-def stock_rows(market, syms, extra=False):
+BATCH = {}  # Yahoo ticker -> quote dict, filled once per run
+
+
+def load_batch(tickers):
+    """All quotes in a few calls of 50 symbols (one call per symbol took over 3 minutes for ~360 symbols). Whatever is
+    missing here is fetched symbol by symbol as before."""
+    try:
+        from yfinance.data import YfData
+        yd = YfData()
+    except Exception as e:  # noqa: BLE001
+        print('batch quotes unavailable:', e, file=sys.stderr); return
+    ts = sorted(set(tickers))
+    for i in range(0, len(ts), 50):
+        try:
+            r = yd.get('https://query1.finance.yahoo.com/v7/finance/quote', params={'symbols': ','.join(ts[i:i + 50]), 'formatted': 'false'}, timeout=20)
+            for q in r.json()['quoteResponse']['result']:
+                BATCH[q['symbol']] = q
+        except Exception as e:  # noqa: BLE001
+            print('batch', i, str(e)[:150], file=sys.stderr)
+        time.sleep(0.3)
+    print('batch quotes:', len(BATCH), '/', len(ts))
+
+
+def previous(path):
+    """symbol -> row of the file as it is now (return on equity and beta are only in the slow per-symbol call)"""
+    try:
+        ls = open(path, encoding='utf-8').read().split('```tsv\n', 1)[1].split('```', 1)[0].strip().split('\n')
+        h = ls[0].split('\t'); return {r[0]: dict(zip(h, r)) for r in (l.split('\t') for l in ls[1:])}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def batch_row(market, s, q, old):
+    return {
+        'symbol': s, 'name': s if market == 'bist' else (q.get('shortName') or q.get('longName') or s), 'market': market,
+        'currency': q.get('currency') or '', 'current_price': num(q['regularMarketPrice']), 'volume': num(q.get('regularMarketVolume'), 0),
+        'market_cap': num(q.get('marketCap'), 0) if q.get('quoteType') == 'EQUITY' else '', 'pe_ratio': num(q.get('trailingPE'), 2),
+        'pb_ratio': num(q.get('priceToBook'), 2), 'dividend_yield': num(q.get('dividendYield'), 2),
+        'week_52_high': num(q.get('fiftyTwoWeekHigh')), 'week_52_low': num(q.get('fiftyTwoWeekLow')),
+        'avg_volume': '' if market == 'bist' else num(q.get('averageDailyVolume3Month'), 0),
+        'roe': old.get('roe', ''), 'beta': old.get('beta', ''), 'forward_pe': num(q.get('forwardPE'), 2)}
+
+
+def stock_rows(market, syms, extra=False, old=None):
     rows = []
     for s in syms:
         t = s + '.IS' if market == 'bist' else s
+        q = BATCH.get(t)
+        if q and q.get('regularMarketPrice') is not None and not (extra and FULL):
+            rows.append(batch_row(market, s, q, (old or {}).get(s, {}))); continue
         try:
             tk = yf.Ticker(t); fi = tk.fast_info
             try: info = tk.info or {}
@@ -61,7 +108,7 @@ def stock_rows(market, syms, extra=False):
 
 def fx_rows(syms):
     m = {'USD': 'USDTRY=X', 'EUR': 'EURTRY=X', 'GBP': 'GBPTRY=X', 'CHF': 'CHFTRY=X', 'JPY': 'JPYTRY=X', 'BRENT': 'BZ=F'}
-    last = lambda t: float(yf.Ticker(t).fast_info['lastPrice'])
+    last = lambda t: float((BATCH.get(t) or {}).get('regularMarketPrice') or yf.Ticker(t).fast_info['lastPrice'])
     today = dt.date.today().isoformat(); rows = []
     for s in syms:
         try:
@@ -113,6 +160,14 @@ def roll(f, syms):
 
 def main():
     only = set(sys.argv[1:]); n = 0
+    want = ['USDTRY=X', 'EURTRY=X', 'GBPTRY=X', 'CHFTRY=X', 'JPYTRY=X', 'BZ=F', 'GC=F']
+    for f in FILES:
+        if f in ('fx', 'crypto') or (only and f not in only): continue
+        try:
+            t = open(os.path.join(D, f + '.txt'), encoding='utf-8').read(); m = re.search(r'^market: *(\S+)', t, re.M).group(1)
+            want += [x + '.IS' if m == 'bist' else x for x in roll(f, [x.strip() for x in re.search(r'^symbols: *(.+)$', t, re.M).group(1).split(',') if x.strip()])]
+        except Exception: pass
+    load_batch(want)
     for f in FILES:
         if only and f not in only: continue
         p = os.path.join(D, f + '.txt')
@@ -123,7 +178,7 @@ def main():
             syms = roll(f, syms)
             if f == 'fx': cols, rows = fx_rows(syms); src = 'yfinance'
             elif f == 'crypto': cols, rows = crypto_rows(syms); src = 'exchange'
-            else: cols, rows = stock_rows(market, syms, extra=f.startswith('pm')); src = 'yfinance'
+            else: cols, rows = stock_rows(market, syms, extra=f.startswith('pm'), old=previous(p)); src = 'yfinance'
             if not rows: print(f, 'boş, atlandı'); continue
             out = header(market, syms, src, len(rows), len(syms) - len(rows)) + '\t'.join(cols) + '\n'
             out += ''.join('\t'.join(r.get(c, '') for c in cols) + '\n' for r in rows) + '```\n'

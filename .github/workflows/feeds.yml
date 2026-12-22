@@ -32,6 +32,8 @@ jobs:
       - name: Precious-metal futures curves
         run: python3 scripts/metals.py || echo "metals.py failed"
       - name: Live quotes
+        env:
+          QUOTES_FULL: '1'
         run: python3 scripts/quotes.py || echo "quotes.py failed"
       - name: Reference money-market rates (SOFR, EFFR, €STR, EURIBOR, SONIA)
         run: python3 scripts/refrates.py || echo "refrates.py failed"
