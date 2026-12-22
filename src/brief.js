@@ -25,17 +25,18 @@
   const line = (el, head, parts, to, tag) => { const d = document.createElement('div'); d.className = 'br-l'; const h = document.createElement('b'); h.textContent = head; const p = document.createElement('span'); p.append(...parts); d.append(h, p); if (tag) d.append(span(tag, 'br-t')); go(d, to); el.appendChild(d); return d; };
   const none = (el, t) => { const d = document.createElement('div'); d.className = 'mu br-n'; d.textContent = t; el.appendChild(d); };
 
-  const curve = () => { const h = rows('fi_hist'), out = {}; ['2Y', '7Y'].forEach((t) => { const s = h.filter((r) => r.tenor === t && isN(r.yield)).sort((a, b) => a.date < b.date ? -1 : 1); const l = s[s.length - 1], q = s[s.length - 2]; if (l) out[t] = { v: l.yield, d: q ? (l.yield - q.yield) * 100 : null, date: String(l.date).slice(0, 10) }; }); return out; };
+  const curve = () => { const h = rows('fi_hist'), out = {}; ['2Y', '7Y'].forEach((t) => { const s = h.filter((r) => r.tenor === t && isN(r.yield)).sort((a, b) => a.date < b.date ? -1 : 1); const l = s[s.length - 1], q = s[s.length - 2]; if (l) out[t] = { v: l.yield, d: q ? (l.yield - q.yield) * 100 : null, sd: d3.deviation(s.slice(-62, -1).map((r, i, a) => i ? (r.yield - a[i - 1].yield) * 100 : null).filter(isN)), date: String(l.date).slice(0, 10) }; }); return out; };
   const breadth = () => { const r = rows('heat_bist').filter((x) => isN(x.chg1d)); return { r, up: r.filter((x) => x.chg1d > 0).length, dn: r.filter((x) => x.chg1d < 0).length }; };
 
-  // one sentence
+  // one sentence. The Turkish yields come from a curve fitted to bond prices, which wobbles from day to day: a change is
+  // called a move only when it is larger than 1.5 times the usual one
   dash.draw('br-head', (el) => {
     el.replaceChildren(); const S = [], xu = W('BIST 100'), fx = W('USD/TRY'), c = curve()['2Y'], sp = W('S&P 500'), b = breadth();
     const mv = (v, up, dn, flat, f) => Math.abs(v) < 0.1 ? flat : (v > 0 ? up : dn) + ' ' + f(Math.abs(v));
     const p1 = (v) => N(v, 1) + '%', on = (d) => { const x = day(d); return x === 'today' ? '' : ' on ' + (LONG[x] || x); };
     if (xu && isN(xu.d1)) S.push('Turkish stocks ' + (day(xu.asof) === 'today' ? mv(xu.d1, 'are up', 'are down', 'are flat', p1) : mv(xu.d1, 'rose', 'fell', 'were flat', p1)) + (b.r.length ? ' with ' + (xu.d1 < 0 ? b.dn + ' of ' + b.r.length + ' lower' : b.up + ' of ' + b.r.length + ' higher') : '') + on(xu.asof));
     if (fx && isN(fx.d1)) S.push('the lira ' + (day(fx.asof) === 'today' ? 'is ' : 'ended ' + (LONG[day(fx.asof)] || day(fx.asof)) + ' ') + (Math.abs(fx.d1) < 0.1 ? 'steady' : N(Math.abs(fx.d1), 1) + '% ' + (fx.d1 > 0 ? 'weaker' : 'stronger')) + ' at ' + N(fx.last, 2) + ' per dollar');
-    if (c && isN(c.d)) S.push('the 2-year yield ' + (day(c.date) === 'today' ? 'is ' : 'was ') + (Math.abs(c.d) < 3 ? 'little changed' : (c.d > 0 ? 'up ' : 'down ') + N(Math.abs(c.d), 0) + ' bp') + ' at ' + N(c.v, 2) + '%' + on(c.date));
+    if (c) S.push('the 2-year yield ' + (day(c.date) === 'today' ? 'is ' : 'was ') + (isN(c.d) && c.sd > 0 && Math.abs(c.d) > 1.5 * c.sd ? (c.d > 0 ? 'up ' : 'down ') + N(Math.abs(c.d), 0) + ' bp at ' : '') + N(c.v, 2) + '%' + on(c.date));
     let t = S.join(', '); if (t) t += '. ';
     if (sp && isN(sp.d1)) { const f = W('S&P 500 fut.'); t += 'The S&P 500 ' + mv(sp.d1, 'gained', 'lost', 'was flat', p1) + on(sp.asof) + (f && isN(f.d1) && day(sp.asof) !== 'today' ? '; its futures ' + mv(f.d1, 'are up', 'are down', 'are flat', p1) : '') + '.'; }
     el.textContent = t ? t[0].toUpperCase() + t.slice(1) : 'Market data not loaded yet.';
@@ -47,7 +48,7 @@
       line(el, 'Stocks', [span(PC(xu.d1), col(xu.d1)), ' to ' + N(xu.last, 0) + ' · best ' + sy(s[0]) + ' ', span(PC(s[0].chg1d), col(s[0].chg1d)), ', worst ' + sy(z) + ' ', span(PC(z.chg1d), col(z.chg1d))], 'equity/BIST', tag(xu.asof)); }
     const u = W('USD/TRY'), e = W('EUR/TRY');
     if (u) line(el, 'Lira', ['USD/TRY ' + N(u.last, 2) + ' ', span(PC(u.d1), col(u.d1, 1)), ', week ', span(PC(u.w1), col(u.w1, 1))].concat(e ? [' · EUR/TRY ' + N(e.last, 2) + ' ', span(PC(e.d1), col(e.d1, 1))] : []), 'fx/FXC', tag(u.asof));
-    if (c['2Y']) line(el, 'Bonds', ['2Y ' + N(c['2Y'].v, 2) + '% '].concat(isN(c['2Y'].d) ? [span(BP(c['2Y'].d), col(c['2Y'].d, 1))] : [], c['7Y'] ? [' · 7Y ' + N(c['7Y'].v, 2) + '% ', span(isN(c['7Y'].d) ? BP(c['7Y'].d) : '', col(c['7Y'].d, 1))] : []), 'fixed/GOVT', day(c['2Y'].date) === 'today' ? '' : day(c['2Y'].date));
+    if (c['2Y']) line(el, 'Bonds', ['2Y ' + N(c['2Y'].v, 2) + '% '].concat(isN(c['2Y'].d) ? [span(BP(c['2Y'].d), Math.abs(c['2Y'].d) > 1.5 * c['2Y'].sd ? col(c['2Y'].d, 1) : 'mu')] : [], c['7Y'] ? [' · 7Y ' + N(c['7Y'].v, 2) + '% ', span(isN(c['7Y'].d) ? BP(c['7Y'].d) : '', Math.abs(c['7Y'].d) > 1.5 * c['7Y'].sd ? col(c['7Y'].d, 1) : 'mu')] : []), 'fixed/GOVT', day(c['2Y'].date) === 'today' ? '' : day(c['2Y'].date)).title = 'Yields of a curve fitted to TRY bond prices. Usual daily change: 2Y ±' + N(c['2Y'].sd, 0) + ' bp' + (c['7Y'] ? ', 7Y ±' + N(c['7Y'].sd, 0) + ' bp' : '') + '; smaller moves are mostly noise of the fit';
     const tl = rows('rates').filter((r) => isN(r.tlref)).sort((x, y) => x.tarih < y.tarih ? -1 : 1), pol = (rows('mm_policy')[0] || {}).policy;
     if (tl.length) { const l = tl[tl.length - 1], q = tl[tl.length - 2], d = q ? (l.tlref - q.tlref) * 100 : null; line(el, 'Money', ['TLREF ' + N(l.tlref, 2) + '%' + (isN(d) ? Math.abs(d) < 1 ? ', unchanged' : ', ' + BP(d) : '') + (isN(pol) ? ' · policy rate ' + N(pol, 2) + '%' : '')], 'mm/BTMM', day(l.tarih) === 'today' ? '' : day(l.tarih)); }
     const h = rows('cds_hist').filter((r) => r.country === 'Turkey' && isN(r.bp)).sort((x, y) => x.date < y.date ? -1 : 1), k = h[h.length - 1];
