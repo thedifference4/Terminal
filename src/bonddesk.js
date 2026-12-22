@@ -70,6 +70,7 @@
     if (r.k === 'bill') { const T = pT(r.maturity); return [rows('bills').filter((x) => isN(x[r.isin])).sort((a, b) => a.tarih < b.tarih ? -1 : 1).map((x) => ({ date: x.tarih, v: (Math.pow(100 / x[r.isin], 365 * DAY / (T - pT(x.tarih))) - 1) * 100 })).filter((x) => { const d = new Date(pT(x.date)).getUTCDay(); return d && d !== 6; }), 'Yield']; }
     return [rows('frn').filter((x) => isN(x[r.isin])).sort((a, b) => a.tarih < b.tarih ? -1 : 1).map((x) => ({ date: x.tarih, v: x[r.isin] })), 'Dirty price'];
   }
+  window.TTbhist = (isin, k) => k === 'cpi' ? (() => { const l = rows('fi_linkers').find((r) => r.isin === isin); return l ? history({ isin, k, src: l }) : [[], '']; })() : history({ isin, k, maturity: new Date(window.FI.mat(isin)).toISOString().slice(0, 10) });
   dash.draw('bk-card', (box) => {
     box.replaceChildren(); const m = M(), r = picked(); if (!r) { box.textContent = 'Pick a bond in the table.'; return; }
     const A = (window.TTauct ? window.TTauct() : []).filter((x) => x.a.isin === r.isin), stock = A.length ? A[A.length - 1].a.stock : null, fx = r.k === 'fix', FI = window.FI, days = lab()[2];
