@@ -182,8 +182,9 @@ window.FI = (function () {
     const cpn = couponMap(fc, []); const last = rows[rows.length - 1], prev = rows[rows.length - 2];
     const t0 = parseT(last.tarih);
     return Object.keys(last).filter((k) => k !== 'tarih' && typeof last[k] === 'number').map((k) => {
-      const T = FI.mat(k); const fl = FI.flows(k, 1, t0); const next = fl.length ? fl[0].t : null;
-      return { isin: k, maturity: new Date(T).toISOString().slice(0, 10), years: R2((T - t0) / DAY / 365), price: last[k], chg_1d: prev && typeof prev[k] === 'number' ? R2(last[k] - prev[k]) : null, coupon: cpn[k] != null ? R2(cpn[k] * 2) : null, next_coupon: next ? new Date(next).toISOString().slice(0, 10) : null };
+      const T = FI.mat(k); const fl = FI.flows(k, 1, t0); const c = cpn[k], q = c != null && c < 14; // a coupon this small with TLREF near 39% is a quarter's, paid every 91 days (TRT130629T30)
+      let next = fl.length ? fl[0].t : null; if (q && next && next - 91 * DAY > t0) next -= 91 * DAY;
+      return { isin: k, maturity: new Date(T).toISOString().slice(0, 10), years: R2((T - t0) / DAY / 365), price: last[k], chg_1d: prev && typeof prev[k] === 'number' ? R2(last[k] - prev[k]) : null, coupon: c != null ? R2(c * (q ? 4 : 2)) : null, next_coupon: next ? new Date(next).toISOString().slice(0, 10) : null };
     }).sort((a, b) => a.years - b.years);
   } });
 
@@ -245,12 +246,12 @@ window.FI = (function () {
   kv('fi-k-nr-c', () => { const r = rows('nonres').filter((x) => typeof x.gdds_flow === 'number').sort((a, b) => a.tarih < b.tarih ? -1 : 1); const l = r[r.length - 1]; return l && { text: (l.gdds_flow >= 0 ? '+' : '−') + '$' + N(Math.abs(l.gdds_flow), 0) + ' mn week to ' + TT.dt(l.tarih), tone: l.gdds_flow }; });
 
   dash.draw('fi-lk', (tb) => { tb.replaceChildren(); const r = rows('fi_linkers'); if (!r.length) { const c = tb.insertRow().insertCell(); c.colSpan = 8; c.className = 'mu'; c.textContent = 'No CPI-linked bond prices yet.'; return; }
-    r.forEach((x) => { const tr = tb.insertRow(), m = x.hist.filter((h) => Date.parse(h.date) <= Date.parse(x.date) - 30 * 864e5).pop(), d = m && m.be != null && x.be != null ? x.be - m.be : null;
+    r.forEach((x) => { const tr = tb.insertRow(); if (!(x.repriced && Date.parse(x.date) - Date.parse(x.repriced) <= 31 * 864e5)) tr.style.opacity = 0.55; const m = x.hist.filter((h) => Date.parse(h.date) <= Date.parse(x.date) - 30 * 864e5).pop(), d = m && m.be != null && x.be != null ? x.be - m.be : null;
       cell(tr, x.isin, 'hi'); cell(tr, TT.dt(x.maturity), 'mu'); cell(tr, N(x.years, 1), 'r'); cell(tr, PCT(x.real), 'r'); cell(tr, PCT(x.nominal), 'r mu'); cell(tr, PCT(x.be), 'r yl'); cell(tr, d == null ? '—' : (d > 0 ? '+' : d < 0 ? '−' : '') + N(Math.abs(d), 1), 'r mu'); cell(tr, x.repriced ? TT.dt(x.repriced) : x.hist.length > 40 ? 'over ' + Math.floor(x.hist.length / 21) + ' months ago' : '—', 'r mu'); }); });
   dash.draw('fi-lk-ch', (el) => { const r = rows('fi_linkers'); if (!r.length) return; TT.chart(el, r.map((x, i) => ({ name: 'Break-even to ' + TT.dt(x.maturity), color: C[i % C.length], width: 1.6, values: x.hist.filter((h) => h.be != null).map((h) => ({ x: TT.parseD(h.date), y: h.be })) })), { height: 210, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%' }); });
-  dash.draw('fi-lk-n', (el) => { const r = rows('fi_linkers').filter((x) => x.be != null), p = rows('pka').filter((x) => typeof x.tufe_12a === 'number').slice(-1)[0]; if (!r.length || !p) { el.textContent = ''; return; }
+  dash.draw('fi-lk-n', (el) => { const fr = (x) => x.repriced && Date.parse(x.date) - Date.parse(x.repriced) <= 31 * 864e5, r = rows('fi_linkers').filter((x) => x.be != null && fr(x)), p = rows('pka').filter((x) => typeof x.tufe_12a === 'number').slice(-1)[0]; if (!r.length || !p) { el.textContent = rows('fi_linkers').length ? 'None of these bonds has been repriced in the last month, so the break-evens below are out of date.' : ''; return; }
     const lo = Math.min(...r.map((x) => x.be)), hi = Math.max(...r.map((x) => x.be));
-    el.textContent = 'Bond prices imply average inflation of ' + N(lo, 1) + (hi - lo > 0.15 ? '–' + N(hi, 1) : '') + '% a year to 2029–31, against ' + N(p.tufe_12a, 1) + '% in 12 months and ' + N(p.tufe_24a, 1) + '% in 24 months in the CBRT survey. Part of the gap is the premium investors ask for inflation risk and for holding nominal bonds, so read it as the price of inflation protection, not as a forecast.'; });
+    el.textContent = 'Bond prices imply average inflation of ' + N(lo, 1) + (hi - lo > 0.15 ? '–' + N(hi, 1) : '') + '% a year to ' + Array.from(new Set(r.map((x) => x.maturity.slice(0, 4)))).join('–') + ' (bonds repriced in the last month), against ' + N(p.tufe_12a, 1) + '% in 12 months and ' + N(p.tufe_24a, 1) + '% in 24 months in the CBRT survey. Part of the gap is the premium investors ask for inflation risk and for holding nominal bonds, so read it as the price of inflation protection, not as a forecast.'; });
 
   // Yield curve
   let curveSel = { 'Today': true, '1W ago': true, '1M ago': true, '1D ago': false };
