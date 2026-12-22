@@ -8,6 +8,7 @@ The page shows a rotating subset (it swaps part of the set every 30 minutes), so
 A story whose data is missing is simply skipped. Runs hourly in feeds.yml and after EVDS / BDDK refreshes.
 """
 import datetime as dt
+import gzip
 import json
 import math
 import pathlib
@@ -365,8 +366,8 @@ def reer():
 
 # ------------------------------------------------------------------ BDDK (makro/bddk)
 def bddk(path):
-    p = BD / path
-    return json.loads(p.read_text(encoding='utf-8')) if p.exists() else None
+    p = BD / (path + '.gz')
+    return json.loads(gzip.decompress(p.read_bytes())) if p.exists() else None
 
 
 @story

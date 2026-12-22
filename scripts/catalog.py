@@ -134,7 +134,7 @@ def rows_src(src, sec, base):
         if src == 'bddk' and pre == 'b':
             fq = 'Q'
         out.append({'id': f'{src[0]}:' + f['p'], 's': src, 'p': [sec[pre], f.get('group') or '', ''], 't': f.get('title') or f['p'], 'f': fq,
-                    'u': f.get('unit') or '', 'a': a, 'z': z, 'n': (f.get('items') or 0) * max(1, len(f.get('cols') or [])), 'file': f'{base}/{f["p"]}', 'k': 'rows'})
+                    'u': f.get('unit') or '', 'a': a, 'z': z, 'n': (f.get('items') or 0) * max(1, len(f.get('cols') or [])), 'file': f'{base}/{f["p"]}.gz', 'k': 'rows'})
     return out
 
 

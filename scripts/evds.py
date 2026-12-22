@@ -89,13 +89,15 @@ def update(p):
 
 def main():
     if not KEY: sys.exit('EVDS_API_KEY tanımlı değil; atlandı')
-    only = set(sys.argv[1:])
+    only = set(sys.argv[1:]); lost = 0
     for p in sorted(glob.glob(os.path.join(D, '*.txt'))):
         f = os.path.basename(p)[:-4]
         if only and f not in only: continue
         if '| Tarih |' not in open(p, encoding='utf-8').read(): continue
-        try: print(f, 'güncellenen satır:', update(p))
-        except Exception as e: print(f, 'HATA', str(e)[:200])
+        try: print(f, 'güncellenen satır:', update(p)); lost = 0
+        except Exception as e:
+            print(f, 'HATA', str(e)[:200], flush=True); lost += 1
+            if lost >= 3: print('EVDS üst üste 3 tabloda yanıt vermedi; kalanlar sonraki çalışmaya bırakıldı'); break
         time.sleep(0.5)
 
 

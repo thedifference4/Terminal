@@ -16,7 +16,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from tefas import api, f  # noqa: E402
+from tefas import Down, api, f  # noqa: E402
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 OUT = os.path.join(D, 'fund_all.txt')
@@ -136,6 +136,9 @@ def main():
                 funds[c].update({'size': f(i.get('portBuyukluk')), 'investors': f(i.get('yatirimciSayi')), 'price': f(i.get('sonFiyat')),
                                  'd1': f(i.get('gunlukGetiri')), 'det_date': NOW.strftime('%Y-%m-%d')})
                 ok += 1
+        except Down as e:
+            print(e, file=sys.stderr)
+            break
         except Exception as e:  # noqa: BLE001
             print(f'{c} detail: {e}', file=sys.stderr)
         time.sleep(0.2)
