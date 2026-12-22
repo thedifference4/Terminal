@@ -17,7 +17,7 @@
     p.hidden = !r.length || off === key; if (p.hidden) return;   // closed: stays closed until the list changes
     const h = document.createElement('b'); h.textContent = '⚠ ' + r.length + ' kaynak:'; h.style.color = COL[r.some((x) => x[1] === 'hata') ? 'hata' : 'eski'];
     const x = document.createElement('button'); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', 'Uyarıyı kapat'); x.onclick = () => { try { localStorage.setItem('src-off', key); } catch (e) { /* */ } p.hidden = true; };
-    p.replaceChildren(h, ...r.map((x) => { const s = document.createElement('span'); const n = document.createElement('b'); n.textContent = x[0]; n.style.color = COL[x[1]] || ''; s.append(n, ' ' + x[3] + (x[2] ? ' · son başarılı ' + x[2] : '')); return s; }), x);
+    p.replaceChildren(h, ...r.map((x) => { const s = document.createElement('span'); const n = document.createElement('b'); n.textContent = x[0]; n.style.color = COL[x[1]] || ''; const q = document.createElement('i'); q.textContent = ' ' + x[3] + (x[2] ? ' · son başarılı ' + x[2] : ''); s.title = q.textContent.trim(); s.append(n, q); return s; }), x);
   }
   document.addEventListener('tt-run', draw); document.addEventListener('DOMContentLoaded', draw);
 })();
