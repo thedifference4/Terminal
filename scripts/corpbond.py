@@ -21,7 +21,7 @@ import kap
 
 OUT, SEEN = kap.DATA / 'corpbond.txt', kap.DATA / 'corpbond_seen.json'
 FORM = 'Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)'
-BACK, LIMIT = 105, 330      # days of filings to cover, pages to read in one run
+BACK, LIMIT, PAUSE = 105, 360, 3.0   # days of filings to cover; pages to read in one run; seconds between pages (KAP answers 429 to anything faster)
 ISIN = re.compile(r'\bTR[A-Z][A-Z0-9]{8}\d\b')
 MISS = re.compile(r'gerçekleşmeyen|yapılamamış|ödenememiş|ödenemeyen|temerrüt|temerrüd', re.I)
 BASK = re.compile(r'\bbask\b|borçlanma aracı sahipleri kurulu', re.I)
@@ -126,21 +126,30 @@ def parse(html):
     return o
 
 
+def window(frm, to):
+    """Filings of a date window. The endpoint returns at most 2,000 rows, so a full answer is split in two."""
+    rows = None
+    for mt in ('IGS', ''):
+        body = {'fromDate': frm.strftime('%Y-%m-%d'), 'toDate': to.strftime('%Y-%m-%d'), 'memberType': mt, 'mkkMemberOidList': [], 'inactiveMkkMemberOidList': [], 'disclosureClass': '',
+                'subjectList': [], 'isLate': '', 'mainSector': '', 'sector': '', 'subSector': '', 'marketOid': '', 'index': '', 'bdkReview': '',
+                'bdkMemberOidList': [], 'year': '', 'term': '', 'ruleType': '', 'period': '', 'fromSrc': False, 'srcCategory': '', 'disclosureIndexList': []}
+        rows = kap.call('POST', kap.BASE + '/tr/api/disclosure/members/byCriteria', body)
+        if rows:
+            break
+    if rows and len(rows) >= 2000 and to > frm:
+        mid = frm + (to - frm) / 2
+        mid = mid.replace(hour=0, minute=0, second=0, microsecond=0)
+        return window(frm, mid) + window(mid + dt.timedelta(days=1), to)
+    return rows or []
+
+
 def listing(now):
-    out = {}
-    for k in range(0, BACK, 7):
+    out, now = {}, now.replace(hour=0, minute=0, second=0, microsecond=0)
+    for k in range(0, BACK, 5):
         to = now - dt.timedelta(days=k)
-        frm = to - dt.timedelta(days=6)
-        rows = None
-        for mt in ('IGS', ''):
-            body = {'fromDate': frm.strftime('%Y-%m-%d'), 'toDate': to.strftime('%Y-%m-%d'), 'memberType': mt, 'mkkMemberOidList': [], 'inactiveMkkMemberOidList': [], 'disclosureClass': '',
-                    'subjectList': [], 'isLate': '', 'mainSector': '', 'sector': '', 'subSector': '', 'marketOid': '', 'index': '', 'bdkReview': '',
-                    'bdkMemberOidList': [], 'year': '', 'term': '', 'ruleType': '', 'period': '', 'fromSrc': False, 'srcCategory': '', 'disclosureIndexList': []}
-            rows = kap.call('POST', kap.BASE + '/tr/api/disclosure/members/byCriteria', body)
-            if rows:
-                break
-        n = 0
-        for r in rows or []:
+        frm = to - dt.timedelta(days=4)
+        rows, n = window(frm, to), 0
+        for r in rows:
             b = r.get('disclosureBasic') if isinstance(r.get('disclosureBasic'), dict) else r
             idx, t = b.get('disclosureIndex'), kap.parse_dt(b.get('publishDate'))
             if not idx or not t:
@@ -151,8 +160,19 @@ def listing(now):
                 n += 1
                 out[int(idx)] = {'d': t.strftime('%Y-%m-%d'), 'code': kap.clean(b.get('stockCodes') or b.get('stockCode')).replace(' ', '').split(',')[0],
                                  'co': kap.clean(b.get('companyTitle') or b.get('memberTitle') or b.get('kapTitle')), 'sum': summ, 'form': form, 'miss': miss, 'bask': bask}
-        print(f'list {frm:%d.%m}-{to:%d.%m}: {len(rows or [])} filings, {n} kept')
+        print(f'list {frm:%d.%m}-{to:%d.%m}: {len(rows)} filings, {n} kept')
     return out
+
+
+def page(idx):
+    """A filing's page; None when KAP keeps answering 429, and the run then stops until the next schedule."""
+    for wait in (90, 0):
+        r = kap.S.get(f'{kap.BASE}/tr/Bildirim/{idx}', headers={'Accept': 'text/html'}, timeout=40)
+        if r.status_code != 429:
+            r.raise_for_status()
+            return r.text
+        time.sleep(wait)
+    return None
 
 
 def main():
@@ -165,8 +185,9 @@ def main():
     if not L:
         print('no filings listed', file=sys.stderr)
         return
-    done = bad = 0
-    for idx in sorted(L, reverse=True):
+    done = bad = foreign = 0
+    first = lambda i: (not (L[i]['miss'] or L[i]['bask']), not any(k not in bonds for k in ISIN.findall(L[i]['sum'])), -i)   # events, then bonds not read yet, then the rest; newest first
+    for idx in sorted(L, key=first):
         f = L[idx]
         if idx in seen:
             continue
@@ -177,11 +198,13 @@ def main():
         if done >= LIMIT:
             break
         done += 1
-        time.sleep(0.5)
+        time.sleep(PAUSE)
         try:
-            r = kap.S.get(f'{kap.BASE}/tr/Bildirim/{idx}', headers={'Accept': 'text/html'}, timeout=40)
-            r.raise_for_status()
-            o = parse(r.text)
+            html = page(idx)
+            if html is None:
+                print(f'  KAP rate limit after {done} pages, the rest waits for the next run', file=sys.stderr)
+                break
+            o = parse(html)
         except Exception as e:  # noqa: BLE001
             print(f'  {idx}: {e}', file=sys.stderr)
             bad += 1
@@ -189,6 +212,10 @@ def main():
                 break
             continue
         isin = o.get('isin') or ''
+        if isin and not isin.startswith('TR'):
+            foreign += 1        # bonds sold abroad: not lira bonds of this table
+            seen.add(idx)
+            continue
         if not ISIN.fullmatch(isin):
             isin = known[0] if len(known) == 1 else ''
         if f['miss'] or f['bask']:
@@ -200,14 +227,17 @@ def main():
                 if b:       # a later form can leave out what an earlier one had
                     keep = {**{k: v for k, v in b.items() if k in FIELDS.values()}, **keep}
                 bonds[isin] = dict(keep, isin=isin, idx=idx, d=f['d'], co=f['co'], code=f['code'])
-        elif f['form'] and bad < 4:
+        elif f['form'] and not f['miss'] and bad < 4:
             bad += 1
-            t = markup(r.text)
+            t = markup(html)
             i = t.find('ISIN')
-            print(f'  {idx}: no terms read; page {len(r.text)} chars, form {len(t)}, near ISIN: {t[max(0, i - 200):i + 300]!r}', file=sys.stderr)
+            print(f'  {idx}: no terms read; page {len(html)} chars, form {len(t)}, near ISIN: {t[max(0, i - 200):i + 300]!r}', file=sys.stderr)
         seen.add(idx)
     lim = (now - dt.timedelta(days=30)).strftime('%Y-%m-%d')
     B = sorted((b for b in bonds.values() if (b.get('mat') or '') >= lim), key=lambda b: b['mat'])
+    old_cp = (now - dt.timedelta(days=200)).strftime('%Y-%m-%d')
+    for b in B:             # the page needs the last coupons and the coming ones
+        b['cp'] = [c for c in b.get('cp', []) if (c[1] or '') >= old_cp][:8]
     cut = (now - dt.timedelta(days=370)).strftime('%Y-%m-%d')
     E = sorted((e for e in ev.values() if e['d'] >= cut), key=lambda e: -e['idx'])
     if not B:
@@ -216,7 +246,7 @@ def main():
     OUT.write_text(json.dumps({'asof': now.strftime('%Y-%m-%d %H:%M'), 'source': 'KAP www.kap.org.tr, issuers’ filings', 'from': (now - dt.timedelta(days=BACK)).strftime('%Y-%m-%d'), 'left': sum(1 for i in L if i not in seen), 'bonds': B, 'events': E}, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     SEEN.write_text(json.dumps(sorted(i for i in seen if i in L)), encoding='utf-8')
     live = [b for b in B if b['mat'] >= today]
-    print(f'pages read {done}, failed {bad}; bonds {len(B)} (live {len(live)}), floating with spread {sum(1 for b in live if b.get("spr") is not None)}, fixed with rate {sum(1 for b in live if b.get("comp") or b.get("simple"))}, '
+    print(f'pages read {done}, failed {bad}, sold abroad {foreign}; bonds {len(B)} (live {len(live)}), floating with spread {sum(1 for b in live if b.get("spr") is not None)}, fixed with rate {sum(1 for b in live if b.get("comp") or b.get("simple"))}, '
           f'rated {sum(1 for b in live if b.get("rating"))}, coupons {sum(1 for b in live if b.get("cp"))}; events {len(E)}; still to read {sum(1 for i in L if i not in seen)}')
     for b in live[:2] + live[-2:]:
         print(json.dumps(b, ensure_ascii=False)[:700])
