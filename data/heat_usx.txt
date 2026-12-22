@@ -1,10 +1,10 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: Nasdaq-100 dışı ABD · hacimle öne çıkanlar
-updated: 2026-12-22 19:32 Istanbul
+updated: 2026-12-22 19:47 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
-MP	MP Materials Corp.	40.11	11.9453	20.8861	18.1443	58.3998	-0.6114	-0.8769	0.2655	36.687	37.4862	50.7233	52.0954	33.688	101.4008	18.523	30.9221	20.1491	3.66	-1	0.8325	-17.9884	2.3611	-47.7734	6.9033	0	31.63	52.16		1	1	-1	-1	0	0	1	0	0	0	1	1	0	1	0.1429	0.4286	0.2857	yatay	660737535	5.0511
-USAR	USA Rare Earth, Inc.	5.515	6.0577	17.5906	-12.0415	40.2058	-0.8627	-0.8586	-0.004	6.3008	7.8317	16.403	22.5657	17.1575	-59.4216	31.9298	22.9935	30.7851	-0.86	-1	0.3127	-70.4897	1.4484	-83.186	13.0856	-1	6.9151	44.3444		-1	-1	-1	-1	-1	-1	-1	0	0	0	-1	1	0	1	-1	0.1429	-0.4286	düşüş	178840267	3.0986
+MP	MP Materials Corp.	39.855	11.2336	20.1175	17.3932	57.8981	-0.6318	-0.881	0.2493	36.6743	37.4811	50.722	51.2734	33.4139	98.9875	18.523	30.9221	20.1491	3.405	-1	0.811	-20.4546	2.4444	-48.1055	6.9475	0	31.63	52.4173		1	1	-1	-1	0	0	1	0	0	0	1	1	0	1	0.1429	0.4286	0.2857	yatay	679704260	4.8387
+USAR	USA Rare Earth, Inc.	5.4122	4.0808	15.3987	-13.681	39.1569	-0.8709	-0.8603	-0.0106	6.2956	7.8296	16.4025	21.6825	16.8632	-61.8559	31.933	22.9775	30.7915	-0.9628	-1	0.2903	-73.1392	1.5391	-83.4994	13.3313	-1	6.9151	44.6244		-1	-1	-1	-1	-1	-1	-1	0	0	0	-1	1	0	1	-1	0.1429	-0.4286	düşüş	186490166	3.0466
 ```
