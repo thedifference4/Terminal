@@ -23,13 +23,29 @@ OUT, SEEN = kap.DATA / 'corpbond.txt', kap.DATA / 'corpbond_seen.json'
 FORM = 'Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)'
 BACK, LIMIT, PAUSE = 105, 360, 3.0   # days of filings to cover; pages to read in one run; seconds between pages (KAP answers 429 to anything faster)
 ISIN = re.compile(r'\bTR[A-Z][A-Z0-9]{8}\d\b')
-MISS = re.compile(r'gerçekleşmeyen|yapılamamış|ödenememiş|ödenemeyen|temerrüt|temerrüd', re.I)
-BASK = re.compile(r'\bbask\b|borçlanma aracı sahipleri kurulu', re.I)
+MISS = re.compile(r'gerçekleşmeyen (?:itfa|kupon|getiri|anapara|ödeme)|(?:ödeme|itfa).{0,120}yapılamamış|ödenememiş|ödenemeyen')
+DEFR = re.compile(r'(?:derecelendirme|not).{0,120}temerrüt|temerrüt.{0,60}(?:derecelendirme|not)')
+BASK = re.compile(r'\bbask\b|borçlanma aracı sahipleri kurulu')
+NOISE = re.compile(r'TAKAS VE SAKLAMA|MERKEZİ KAYIT|BORSA İSTANBUL')   # their notices are about share lending or repeat the issuers' own filings
 FIELDS = {'Bildirim Konusu': 'topic', 'Türü': 'type', 'Vade Tarihi': 'mat', 'Vade (Gün Sayısı)': 'days', 'Satış Şekli': 'sale', 'Satışı Gerçekleştirilen Nominal Tutar': 'amt',
           'Vade Başlangıç Tarihi': 'start', 'Satışın Tamamlanma Tarihi': 'sold', 'İhraç Fiyatı': 'px', 'Faiz Oranı Türü': 'kind', 'Değişken Faiz Referansı': 'ref', 'Ek Getiri (%)': 'spr',
           'Faiz Oranı - Yıllık Basit (%)': 'simple', 'Faiz Oranı - Yıllık Bileşik (%)': 'comp', 'ISIN Kodu': 'isin', 'Kupon Sayısı': 'n', 'Döviz Cinsi': 'ccy', 'Kupon Ödeme Sıklığı': 'freq',
           'İhraççının Derecelendirme Notu var mı?': 'rated', 'Derecelendirme Notunu Veren Kuruluş': 'agency', 'Derecelendirme Notu': 'rating', 'Notun Verilme Tarihi': 'rdate', 'Yatırım Yapılabilir Seviyede mi?': 'ig'}
 NUMS, DATES = ('days', 'amt', 'px', 'spr', 'simple', 'comp', 'n'), ('mat', 'start', 'sold', 'rdate')
+
+
+def event(co, summ):
+    """missed: a payment not made; rating: an agency's default grade; meeting: holders called to change the schedule; off: that meeting dropped."""
+    t = low(summ)
+    if NOISE.search(co):
+        return None
+    if MISS.search(t):
+        return 'missed'
+    if DEFR.search(t):
+        return 'rating'
+    if BASK.search(t):
+        return 'off' if 'yapılmaması' in t else 'meeting'
+    return None
 
 
 def squash(s):
@@ -155,11 +171,12 @@ def listing(now):
             if not idx or not t:
                 continue
             subj, summ = kap.clean(b.get('subject') or b.get('title')), kap.clean(b.get('summary'))
-            form, miss, bask = subj == FORM, bool(MISS.search(low(summ)) or MISS.search(low(subj))), bool(BASK.search(low(summ)))
-            if form or miss or bask:
+            co = kap.clean(b.get('companyTitle') or b.get('memberTitle') or b.get('kapTitle'))
+            form, k = subj == FORM, event(co, summ)
+            if form or k:
                 n += 1
                 out[int(idx)] = {'d': t.strftime('%Y-%m-%d'), 'code': kap.clean(b.get('stockCodes') or b.get('stockCode')).replace(' ', '').split(',')[0],
-                                 'co': kap.clean(b.get('companyTitle') or b.get('memberTitle') or b.get('kapTitle')), 'sum': summ, 'form': form, 'miss': miss, 'bask': bask}
+                                 'co': co, 'sum': summ, 'form': form, 'ev': k}
         print(f'list {frm:%d.%m}-{to:%d.%m}: {len(rows)} filings, {n} kept')
     return out
 
@@ -179,20 +196,20 @@ def main():
     now = dt.datetime.now(kap.TZ)
     today = now.strftime('%Y-%m-%d')
     old = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {}
-    bonds, ev = {b['isin']: b for b in old.get('bonds', [])}, {e['idx']: e for e in old.get('events', [])}
+    bonds, ev = {b['isin']: b for b in old.get('bonds', [])}, {e['idx']: dict(e, k=event(e['co'], e['sum'])) for e in old.get('events', []) if event(e['co'], e['sum'])}
     seen = set(json.loads(SEEN.read_text())) if SEEN.exists() else set()
     L = listing(now)
     if not L:
         print('no filings listed', file=sys.stderr)
         return
     done = bad = foreign = 0
-    first = lambda i: (not (L[i]['miss'] or L[i]['bask']), not any(k not in bonds for k in ISIN.findall(L[i]['sum'])), -i)   # events, then bonds not read yet, then the rest; newest first
+    first = lambda i: (not L[i]['ev'], not any(k not in bonds for k in ISIN.findall(L[i]['sum'])), -i)   # events, then bonds not read yet, then the rest; newest first
     for idx in sorted(L, key=first):
         f = L[idx]
         if idx in seen:
             continue
         known = ISIN.findall(f['sum'])
-        if f['form'] and not f['miss'] and not f['bask'] and known and all(i in bonds and bonds[i]['idx'] > idx for i in known):
+        if f['form'] and not f['ev'] and known and all(i in bonds and bonds[i]['idx'] > idx for i in known):
             seen.add(idx)       # an older filing about a bond already read
             continue
         if done >= LIMIT:
@@ -218,8 +235,8 @@ def main():
             continue
         if not ISIN.fullmatch(isin):
             isin = known[0] if len(known) == 1 else ''
-        if f['miss'] or f['bask']:
-            ev[idx] = {'idx': idx, 'd': f['d'], 'co': f['co'], 'code': f['code'], 'k': 'missed' if f['miss'] else 'meeting', 'sum': f['sum'], 'isin': isin or (known[0] if known else '')}
+        if f['ev']:
+            ev[idx] = {'idx': idx, 'd': f['d'], 'co': f['co'], 'code': f['code'], 'k': f['ev'], 'sum': f['sum'], 'isin': isin or (known[0] if known else '')}
         if isin and o.get('mat'):
             b = bonds.get(isin)
             if not b or idx > b['idx']:
@@ -227,7 +244,7 @@ def main():
                 if b:       # a later form can leave out what an earlier one had
                     keep = {**{k: v for k, v in b.items() if k in FIELDS.values()}, **keep}
                 bonds[isin] = dict(keep, isin=isin, idx=idx, d=f['d'], co=f['co'], code=f['code'])
-        elif f['form'] and not f['miss'] and bad < 4:
+        elif f['form'] and not f['ev'] and bad < 4:
             bad += 1
             t = markup(html)
             i = t.find('ISIN')
