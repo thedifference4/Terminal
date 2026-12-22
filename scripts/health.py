@@ -44,7 +44,10 @@ def runs(wf):
     r = subprocess.run(['gh', 'api', f'repos/{REPO}/actions/workflows/{wf}/runs?status=completed&branch=main&per_page=40'], capture_output=True, text=True)
     if r.returncode:
         raise RuntimeError(r.stderr[:150])
-    return [x for x in json.loads(r.stdout)['workflow_runs'] if x['conclusion'] in ('success', 'failure', 'timed_out', 'startup_failure')]
+    # a job killed by its time limit is reported as 'cancelled', like a run replaced in the queue; the long ones are the time-outs
+    long = lambda x: (when(x) - dt.datetime.fromisoformat(x['run_started_at'].replace('Z', '+00:00'))).total_seconds() > 900
+    return [x for x in json.loads(r.stdout)['workflow_runs']
+            if x['conclusion'] in ('success', 'failure', 'timed_out', 'startup_failure') or (x['conclusion'] == 'cancelled' and long(x))]
 
 
 def when(x):
