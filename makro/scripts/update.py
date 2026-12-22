@@ -170,6 +170,21 @@ def cell(v):
         return ''
 
 
+class Guard:
+    """When EVDS is down every call runs into its time-out and the job is killed with nothing saved. Stop asking after 3 feeds
+    in a row have failed or `minutes` have passed; what has arrived by then is merged and committed."""
+
+    def __init__(self, minutes):
+        self.t0, self.max, self.row, self.said = time.time(), minutes * 60, 0, False
+
+    def stop(self):
+        s = self.row >= 3 or time.time() - self.t0 > self.max
+        if s and not self.said:
+            self.said = True
+            print('EVDS does not answer, the rest is left for the next run' if self.row >= 3 else 'time limit reached, the rest is left for the next run', flush=True)
+        return s
+
+
 def fetch():
     key = os.environ.get('EVDS_API_KEY', '').strip()
     if not key:
@@ -177,7 +192,10 @@ def fetch():
     DELTA.mkdir(exist_ok=True)
     ok = bad = 0
     log = []
+    guard = Guard(15)
     for i, codes, freq, start, end in windows():
+        if guard.stop():
+            break
         target = DATA / f'{i}.txt'
         new_feed = not target.exists()
         if new_feed:
@@ -202,8 +220,11 @@ def fetch():
                 time.sleep(3 * (attempt + 1))
         if items is None:
             bad += 1
+            guard.row += 1
             log.append(f'{i}: FAILED {err}')
+            print(log[-1], flush=True)
             continue
+        guard.row = 0
         if new_feed:
             cols = [c.replace('.', '_') for c in codes.split('-')]
             head = ['Tarih'] + (['YEARWEEK'] if any('YEARWEEK' in it for it in items) else []) + ['TP_' + c[3:] if c.startswith('TP_') else c for c in cols]
@@ -349,7 +370,10 @@ def groups():
             fh.write('\n'.join(extra) + '\n')
     today = dt.datetime.now(TZ).date()
     log = []
+    guard = Guard(20)
     for line in (DATA45 / 'groups.tsv').read_text(encoding='utf-8').splitlines():
+        if guard.stop():
+            break
         dg, cat, title, freq, first = (line.split('\t') + [''] * 5)[:5]
         path = DATA45 / f'{dg}.json'
         old = json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
@@ -407,8 +431,10 @@ def groups():
                 break
             items.extend(got)
         if items is None:
+            guard.row += 1
             log.append(f'{dg}: FAILED {err}')
             continue
+        guard.row = 0
         codes = [c for c, _ in names.get(dg, [])]
         nm = dict(names.get(dg, []))
         seen = {k for it in items for k in it if k.startswith('TP_')}
