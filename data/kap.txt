@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-22 16:12 Istanbul
+updated: 2026-12-22 17:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-22	GARFA	Finansman	Yurtdışında Borçlanma Aracı İhracının Tamamlanması Hk. - XS3602684972	KAP	https://www.kap.org.tr/tr/Bildirim/1715198
+2026-12-22	BRGFK	Finansman	TRFBUFKA2615 ISIN Kodlu Bono 2.Kupon Faiz Oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1715193
+2026-12-22	EMNIS	Özel durum	Konkordato 61. Taksit Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1715183
+2026-12-22	YKB	Finansman	Özkaynak hesaplamasına dahil edilebilir nitelikte yurtiçinde ihraç edilen borçlanma aracının kupon oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1715179
+2026-12-22	AVOD	Yönetim	2025 yılı A Grubu İmtiyazlı Pay Sahipleri Olağan Genel Kurul Toplantısı'nın Ertelenmesi Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715167
 2026-12-22	BLKOM	Finansman	TRFBLKMA2625 ISIN Kodlu Kodlu Tahvilin 2. Kupon ve İtfa Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1715119
 2026-12-22	HAYVK	Finansman	Tertip İhraç Belgeleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715072
 2026-12-22	OZYSR	Özel durum	Şirketimizin Potansiyel Stratejik İşbirliği Görüşmelerinin Sonuçlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715046
@@ -32,11 +37,8 @@ date	code	type	summary	source	url
 2026-12-22	ATLFA	Finansman	Bono İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1714676
 2026-12-22	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1714665
 2026-12-22	EKTVK	Finansman	TRDEVKS32763 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1714652
-2026-12-22	DENVA	Finansman	TRFDNGV62717 ISIN Kodlu Bono Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1714651
 2026-12-22	BFREN	Özel durum	2026 Yılı Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1714645
 2026-12-22	ARDYZ	Sermaye	Kayıtlı Sermaye Tavan Artışı ve Süre Uzatımı için Ticaret Bakanlığı Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1714642
-2026-12-22	BRKT	Finansman	TRDBRKT32732 ISIN Kodlu Yurt İçi Kira Sertifikası Satışının Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1714641
-2026-12-22	QNBFF	Finansman	TRFQNBF62713 ISIN kodlu 805,000,000 TL nominal tutarlı 182 gün vadeli finansman bonolarının satışı tamamlanmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1714626
 2026-12-22	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı.	KAP	https://www.kap.org.tr/tr/Bildirim/1714621
 2026-12-22	ATAKP	Yatırım	Patates Tohumluğu Üretimine Yönelik Doku Kültürü Laboratuvarı ve Sera Yatırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714620
 2026-12-21	INTET	Halka arz	Halka Arz Fiyatının Belirlenmesinde Esas Alınan Varsayımlara İlişkin Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1714619
@@ -127,7 +129,6 @@ date	code	type	summary	source	url
 2026-12-18	MARMR	Yatırım	Yatırımcı İlişkileri Birimi	KAP	https://www.kap.org.tr/tr/Bildirim/1713904
 2026-12-18	INTEK	Yönetim	Şirketimiz Yönetim Kurulu Üyeleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713901
 2026-12-18	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 18.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1713897
-2026-12-18	ACSEL	Yönetim	Şirketimiz Yönetim Kurulu Üyeleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713889
 2026-12-18	EUKYO	Ortak işlemi	Pay Alım Bildirimi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713883
 2026-12-18	ETYAT	Ortak işlemi	Pay Alım Bildirimi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713881
 2026-12-18	EUYO	Ortak işlemi	Pay Alım Bildirimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713879
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-18	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713468
 2026-12-18	YEOTK	Özel durum	Hisse Devir Sözleşmesi İmzalanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713452
 2026-12-18	ENDAE	Yatırım	Hisse Satın Alma Sözleşmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713450
-2026-12-18	BIOEN	Birleşme	Kantur ? Akdaş İnşaat Gıda Pazarlama Sanayi ve Ticaret A.Ş.'nin ("ITC") Şirketimiz Tarafından Devralınması Suretiyle Birleşme İşlemleri Rekabet Kurulu Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713423
 ```
