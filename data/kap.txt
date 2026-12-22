@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-22 17:03 Istanbul
+updated: 2026-12-22 17:13 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-22	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1715230
+2026-12-22	NETCD	Yeni iş	T.C. Enerji ve Tabii Kaynaklar Bakanlığı TEDAŞ Genel Müdürlüğü ile Sözleşme İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715229
+2026-12-22	BIENY	Finansman	TRFBNYPA2616 Finansman bonosu 2. kupon oranı belirlenmesi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715227
+2026-12-22	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1715225
+2026-12-22	LIDFA	Finansman	TRFLDFK42726 ISIN Kodlu Bono Kupon Oranı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715224
+2026-12-22	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1715223
+2026-12-22	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1715221
 2026-12-22	GARFA	Finansman	Yurtdışında Borçlanma Aracı İhracının Tamamlanması Hk. - XS3602684972	KAP	https://www.kap.org.tr/tr/Bildirim/1715198
 2026-12-22	BRGFK	Finansman	TRFBUFKA2615 ISIN Kodlu Bono 2.Kupon Faiz Oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1715193
 2026-12-22	EMNIS	Özel durum	Konkordato 61. Taksit Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1715183
@@ -34,9 +41,7 @@ date	code	type	summary	source	url
 2026-12-22	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1714742
 2026-12-22	KTKVK	Finansman	Tertip İhraç Belgesi 10 Milyar TL	KAP	https://www.kap.org.tr/tr/Bildirim/1714718
 2026-12-22	CRDFA	Finansman	TRFTPFCA2612 ISIN Kodlu Bono İtfası Yapılmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1714690
-2026-12-22	ATLFA	Finansman	Bono İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1714676
 2026-12-22	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1714665
-2026-12-22	EKTVK	Finansman	TRDEVKS32763 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1714652
 2026-12-22	BFREN	Özel durum	2026 Yılı Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1714645
 2026-12-22	ARDYZ	Sermaye	Kayıtlı Sermaye Tavan Artışı ve Süre Uzatımı için Ticaret Bakanlığı Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1714642
 2026-12-22	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı.	KAP	https://www.kap.org.tr/tr/Bildirim/1714621
@@ -159,9 +164,4 @@ date	code	type	summary	source	url
 2026-12-18	DUNYH	Özel durum	Komite Üyelerinde Değişiklik Yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1713633
 2026-12-18	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1713605
 2026-12-18	PASEU	Özel durum	Middle Corridor Multimodal (MCM) ile Uzun Vadeli ve Münhasır Stratejik İş Birliği Anlaşması İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713603
-2026-12-18	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713601
-2026-12-18	MEKMD	Finansal	Kredi Derecelendirme Notu Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1713581
-2026-12-18	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713468
-2026-12-18	YEOTK	Özel durum	Hisse Devir Sözleşmesi İmzalanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713452
-2026-12-18	ENDAE	Yatırım	Hisse Satın Alma Sözleşmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713450
 ```
