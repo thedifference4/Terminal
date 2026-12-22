@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: BIL, SGOV, SHV, USFR, TFLO, MINT, JPST, ICSH, GBIL, TBLL
-timestamp: 2026-12-22T14:17:43.844426
+timestamp: 2026-12-22T14:33:10.221520
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	dividend_yield	week_52_high	week_52_low	avg_volume
-BIL	State Street SPDR Bloomberg 1-3	us	USD	91.58	21446875	3.66	91.71	91.3	12734320
-SGOV	iShares 0-3 Month Treasury Bond	us	USD	100.3	26805308	3.62	100.74	100.28	25401923
-SHV	iShares 0-1 Year Treasury Bond 	us	USD	109.88	3004792	3.64	110.45	109.86	4071993
-USFR	WisdomTree Floating Rate Treasu	us	USD	50.48	6852482	3.73	50.54	50.28	7039401
-TFLO	iShares Treasury Floating Rate 	us	USD	50.45	3104762	3.73	50.71	50.41	2323126
-MINT	PIMCO Enhanced Short Maturity A	us	USD	100.56	1842406	4.06	100.82	100.23	2189685
-JPST	JPMorgan Ultra-Short Income ETF	us	USD	50.3	9671210	4.13	50.79	50.18	8250095
-ICSH	iShares Ultra Short Duration Bo	us	USD	50.16	2058770	4.11	50.75	50.15	1869601
-GBIL	Goldman Sachs Access Treasury 0	us	USD	100.04	1767761	3.57	100.26	99.82	909223
-TBLL	Invesco Short Term Treasury ETF	us	USD	105.34	170710	3.6	105.86	105.33	416971
+BIL	State Street SPDR Bloomberg 1-3	us	USD	91.2799	1055242	3.66	91.71	91.27	12734320
+SGOV	iShares 0-3 Month Treasury Bond	us	USD	100.31	2686930	3.62	100.74	100.28	25401923
+SHV	iShares 0-1 Year Treasury Bond 	us	USD	109.885	61831	3.64	110.45	109.86	4071993
+USFR	WisdomTree Floating Rate Treasu	us	USD	50.48	260214	3.73	50.54	50.28	7039401
+TFLO	iShares Treasury Floating Rate 	us	USD	50.44	60347	3.73	50.71	50.41	2323126
+MINT	PIMCO Enhanced Short Maturity A	us	USD	100.575	42833	4.06	100.82	100.23	2189685
+JPST	JPMorgan Ultra-Short Income ETF	us	USD	50.315	273028	4.13	50.79	50.18	8250095
+ICSH	iShares Ultra Short Duration Bo	us	USD	50.17	44708	4.11	50.75	50.15	1869601
+GBIL	Goldman Sachs Access Treasury 0	us	USD	100.05	23183	3.57	100.26	99.82	909223
+TBLL	Invesco Short Term Treasury ETF	us	USD	105.3599	23435	3.6	105.86	105.33	416971
 ```
