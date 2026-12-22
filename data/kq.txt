@@ -1,15 +1,15 @@
 ## metadata
 market: bist
 symbols: FENER, GSRAY, BJKAS, TSPOR
-timestamp: 2026-12-22T09:34:41.512142
+timestamp: 2026-12-22T09:47:45.524036
 source: yfinance
 successful_count: 4
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	week_52_high	week_52_low
-FENER	FENER	bist	TRY	1.72	9210080	9.94	1.64
-GSRAY	GSRAY	bist	TRY	0.65	16957966	1.37	0.64
-BJKAS	BJKAS	bist	TRY	0.95	24427496	3.2	0.9
-TSPOR	TSPOR	bist	TRY	0.69	55164329	1.28	0.68
+symbol	name	market	currency	current_price	volume	market_cap	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low
+FENER	FENER	bist	TRY	1.72	10746852	10750000128		1.26	0	9.94	1.64
+GSRAY	GSRAY	bist	TRY	0.66	16978398	8910000128	16.5	0.5	0	1.37	0.64
+BJKAS	BJKAS	bist	TRY	0.95	24676817	4146340608		1	0	3.2	0.9
+TSPOR	TSPOR	bist	TRY	0.69	55938575	5175000064		0.38	0	1.28	0.68
 ```
