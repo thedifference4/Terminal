@@ -122,29 +122,28 @@ window.FI = (function () {
   dash.calc('fi_curves', { inputs: ['bonds', 'coupons1', 'coupons2', 'bills'], title: 'fi_curves', fn: (bonds, c1, c2, bills) => {
     const rows = sortedRows(bonds); if (!rows.length) return [];
     const cpn = couponMap(c1, c2); const L = rows.length - 1;
-    const fits = [['Today', L], ['1D ago', L - 1], ['1W ago', backIdx(rows, L, 7)], ['1M ago', backIdx(rows, L, 30)]].filter(([, i]) => i != null && i >= 0).map(([name, i]) => {
+    const fits = [['Today', L], ['1D ago', L - 1], ['1W ago', backIdx(rows, L, 7)], ['1M ago', backIdx(rows, L, 30)], ['3M ago', backIdx(rows, L, 91)], ['6M ago', backIdx(rows, L, 182)]].filter(([, i]) => i != null && i >= 0).map(([name, i]) => {
       const r = rows[i]; const pts = yieldsOn(r, cpn, nearestBill(bills, r.tarih));
-      return { name, date: r.tarih, fit: FI.bench(pts.map((p) => ({ t: p.t, y: p.y * 100 }))), maxT: pts.length ? pts[pts.length - 1].t : 8 };
+      return { name, date: r.tarih, fit: FI.bench(pts.map((p) => ({ t: p.t, y: p.y * 100 }))), minT: pts.length ? pts[0].t : 0, maxT: pts.length ? pts[pts.length - 1].t : 8 };
     });
     const out = [];
-    fits.forEach((f) => { if (!f.fit) return; for (let t = 0.25; t <= Math.min(10, f.maxT + 0.01); t += 0.125) out.push({ curve: f.name, date: f.date, tenor: R2(t), yield: R2(f.fit.ns(t)), bench: R2(f.fit.y(t)) }); });
+    fits.forEach((f) => { if (!f.fit) return; for (let t = 0.25; t <= Math.min(10, f.maxT + 0.01); t += 0.125) if (t >= f.minT - 0.1) out.push({ curve: f.name, date: f.date, tenor: R2(t), yield: R2(f.fit.ns(t)), bench: R2(f.fit.y(t)) }); });
     return out;
   } });
 
   dash.calc('fi_matrix', { inputs: ['fi_curves'], title: 'fi_matrix', fn: (curves) => {
     const c = curves || []; if (!c.length) return [];
-    const at = (name, t) => { const pts = c.filter((r) => r.curve === name); if (!pts.length) return null; const p = pts.reduce((a, b) => Math.abs(b.tenor - t) < Math.abs(a.tenor - t) ? b : a); return Math.abs(p.tenor - t) < 0.2 ? p.bench : null; };
+    const at = (name, t) => { const pts = c.filter((r) => r.curve === name); if (!pts.length) return null; const p = pts.reduce((a, b) => Math.abs(b.tenor - t) < Math.abs(a.tenor - t) ? b : a); return Math.abs(p.tenor - t) < 0.05 ? p.bench : null; };
     return [['3M', 0.25], ['6M', 0.5], ['1Y', 1], ['2Y', 2], ['3Y', 3], ['5Y', 5], ['7Y', 7]].map(([lbl, t]) => {
       const y = at('Today', t); const d = (n) => { const v = at(n, t); return y == null || v == null ? null : Math.round((y - v) * 100); };
-      return { tenor: lbl, years: t, yield: y, chg_1d: d('1D ago'), chg_1w: d('1W ago'), chg_1m: d('1M ago') };
+      return { tenor: lbl, years: t, yield: y, chg_1d: d('1D ago'), chg_1w: d('1W ago'), chg_1m: d('1M ago'), chg_3m: d('3M ago'), chg_6m: d('6M ago') };
     }).filter((r) => r.yield != null);
   } });
 
-  // Benchmark (fitted) 2Y / 5Y / 7Y history
+  // Benchmark (fitted) 1Y / 2Y / 5Y / 7Y, every weekday of the price history (since January 2026)
   dash.calc('fi_hist', { inputs: ['bonds', 'coupons1', 'coupons2', 'bills'], title: 'fi_hist', fn: (bonds, c1, c2, bills) => {
     const all = sortedRows(bonds); const cpn = couponMap(c1, c2); const out = [];
-    const lim = all.length ? parseT(all[all.length - 1].tarih) - 95 * DAY : 0;
-    all.filter((r) => parseT(r.tarih) >= lim).forEach((r) => { const pts = yieldsOn(r, cpn, nearestBill(bills, r.tarih)); const f = FI.bench(pts.map((p) => ({ t: p.t, y: p.y * 100 }))); if (!f) return; [[1, '1Y'], [2, '2Y'], [5, '5Y'], [7, '7Y']].forEach(([t, n]) => out.push({ date: r.tarih, tenor: n, yield: R2(f.y(t)) })); });
+    all.forEach((r) => { const pts = yieldsOn(r, cpn, nearestBill(bills, r.tarih)); const f = FI.bench(pts.map((p) => ({ t: p.t, y: p.y * 100 }))); if (!f) return; [[1, '1Y'], [2, '2Y'], [5, '5Y'], [7, '7Y']].forEach(([t, n]) => out.push({ date: r.tarih, tenor: n, yield: R2(f.y(t)) })); });
     return out;
   } });
 
@@ -267,7 +266,7 @@ window.FI = (function () {
   dash.draw('fi-lk', (tb) => { tb.replaceChildren(); const r = rows('fi_linkers'); if (!r.length) { const c = tb.insertRow().insertCell(); c.colSpan = 8; c.className = 'mu'; c.textContent = 'No CPI-linked bond prices yet.'; return; }
     r.forEach((x) => { const tr = tb.insertRow(); if (!(x.repriced && Date.parse(x.date) - Date.parse(x.repriced) <= 31 * 864e5)) tr.style.opacity = 0.55; const m = x.hist.filter((h) => Date.parse(h.date) <= Date.parse(x.date) - 30 * 864e5).pop(), d = m && m.be != null && x.be != null ? x.be - m.be : null;
       cell(tr, x.isin, 'hi'); cell(tr, TT.dt(x.maturity), 'mu'); cell(tr, N(x.years, 1), 'r'); cell(tr, PCT(x.real), 'r'); cell(tr, PCT(x.nominal), 'r mu'); cell(tr, PCT(x.be), 'r yl'); cell(tr, d == null ? '—' : (d > 0 ? '+' : d < 0 ? '−' : '') + N(Math.abs(d), 1), 'r mu'); cell(tr, x.repriced ? TT.dt(x.repriced) : x.hist.length > 40 ? 'over ' + Math.floor(x.hist.length / 21) + ' months ago' : '—', 'r mu'); }); });
-  dash.draw('fi-lk-ch', (el) => { const r = rows('fi_linkers'); if (!r.length) return; TT.chart(el, r.map((x, i) => ({ name: 'Break-even to ' + TT.dt(x.maturity), color: C[i % C.length], width: 1.6, values: x.hist.filter((h) => h.be != null).map((h) => ({ x: TT.parseD(h.date), y: h.be })) })), { height: 210, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%' }); });
+  dash.draw('fi-lk-ch', (el) => { const r = rows('fi_linkers'); if (!r.length) return; TT.chart(el, r.map((x, i) => ({ name: 'To ' + TT.dt(x.maturity), color: C[i % C.length], width: 1.6, values: x.hist.filter((h) => h.be != null).map((h) => ({ x: TT.parseD(h.date), y: h.be })) })), { height: 210, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%' }); });
   dash.draw('fi-lk-n', (el) => { const fr = (x) => x.repriced && Date.parse(x.date) - Date.parse(x.repriced) <= 31 * 864e5, r = rows('fi_linkers').filter((x) => x.be != null && fr(x)), p = rows('pka').filter((x) => typeof x.tufe_12a === 'number').slice(-1)[0]; if (!r.length || !p) { el.textContent = rows('fi_linkers').length ? 'None of these bonds has been repriced in the last month, so the break-evens below are out of date.' : ''; return; }
     const lo = Math.min(...r.map((x) => x.be)), hi = Math.max(...r.map((x) => x.be));
     el.textContent = 'Bond prices imply average inflation of ' + N(lo, 1) + (hi - lo > 0.15 ? '–' + N(hi, 1) : '') + '% a year to ' + Array.from(new Set(r.map((x) => x.maturity.slice(0, 4)))).join('–') + ' (bonds repriced in the last month), against ' + N(p.tufe_12a, 1) + '% in 12 months and ' + N(p.tufe_24a, 1) + '% in 24 months in the CBRT survey. Part of the gap is the premium investors ask for inflation risk and for holding nominal bonds, so read it as the price of inflation protection, not as a forecast.'; });
@@ -277,7 +276,7 @@ window.FI = (function () {
   dash.draw('fi-curve', (el) => {
     const c = rows('fi_curves'), b = rows('fi_bonds');
     if (!c.length) return fail(el, 'Curve could not be fitted.');
-    const col = { 'Today': C[0], '1D ago': C[5], '1W ago': C[1], '1M ago': '#8a8a8a' };
+    const col = { 'Today': C[0], '1D ago': C[5], '1W ago': C[1], '1M ago': '#8a8a8a', '3M ago': C[3], '6M ago': '#ff6b6b' };
     const series = Object.keys(col).filter((n) => curveSel[n]).map((n) => ({ name: n + ' (fitted)', color: col[n], dash: n !== 'Today', width: n === 'Today' ? 2.5 : 1.5, values: c.filter((r) => r.curve === n).map((r) => ({ x: r.tenor, y: r.yield })) }));
     series.push({ name: 'Bonds', color: C[6], dots: true, width: 0, values: b.filter((r) => r.type === 'Bond').map((r) => ({ x: r.years, y: r.ytm })) });
     series.push({ name: 'Bills', color: C[4], dots: true, width: 0, values: b.filter((r) => r.type === 'Bill').map((r) => ({ x: r.years, y: r.ytm })) });
@@ -300,9 +299,11 @@ window.FI = (function () {
 
   dash.draw('fi-matrix', (tb) => {
     tb.replaceChildren();
-    rows('fi_matrix').forEach((r) => {
+    // colour is scaled column by column: a month's moves would drown a day's
+    const MX = rows('fi_matrix'), top = {}; ['chg_1d', 'chg_1w', 'chg_1m', 'chg_3m', 'chg_6m'].forEach((k) => { top[k] = Math.max(20, ...MX.map((r) => Math.abs(r[k] || 0))); });
+    MX.forEach((r) => {
       const tr = tb.insertRow(); cell(tr, r.tenor, 'hi'); cell(tr, PCT(r.yield), 'r');
-      ['chg_1d', 'chg_1w', 'chg_1m'].forEach((k) => { const td = cell(tr, BP(r[k]), 'r'); td.style.background = heat(r[k]) || ''; });
+      ['chg_1d', 'chg_1w', 'chg_1m', 'chg_3m', 'chg_6m'].forEach((k) => { const td = cell(tr, BP(r[k]), 'r'); td.style.background = r[k] == null ? '' : `rgba(${r[k] > 0 ? '255,69,69' : '46,230,107'},${0.55 * Math.abs(r[k]) / top[k]})`; });
     });
   });
 
@@ -390,10 +391,15 @@ window.FI = (function () {
     g.select('text.vl').attr('x', W - mr + 6).attr('y', bh - 3).style('fill', '#e8e8e8').style('font-size', '10.5px').text((d) => N(d.total, 2) + '% · ann ' + N(d.ann, 1) + '%');
   }
 
+  // one window for the yield history and the debt monitor
+  window.FIwin = { v: 91, L: [[31, '1M'], [91, '3M'], [182, '6M'], [9999, 'All']], from: (last) => window.FIwin.v > 9000 ? '0' : new Date(Date.parse(last + 'T00:00:00Z') - window.FIwin.v * 864e5).toISOString().slice(0, 10) };
+  ['fi-win-a', 'fi-win-b'].forEach((n) => dash.draw(n, (el) => { el.replaceChildren(...window.FIwin.L.map(([d, t]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.setAttribute('aria-pressed', String(window.FIwin.v === d)); b.onclick = () => { window.FIwin.v = d; ['fi-win-a', 'fi-win-b', 'fi-bench', 'tr-sdm', 'tr-sdm-n'].forEach((x) => dash.draw(x)); }; return b; })); }));
   dash.draw('fi-bench', (el) => {
     const h = rows('fi_hist'); if (!h.length) return fail(el, 'No history.');
     const col = { '1Y': C[4], '2Y': C[0], '5Y': C[1], '7Y': C[3] };
-    TT.chart(el, Object.keys(col).map((k) => ({ name: k, color: col[k], values: h.filter((r) => r.tenor === k).map((r) => ({ x: TT.parseD(r.date), y: r.yield })) })), { height: 230, yFmt: (v) => N(v, 0) + '%' });
+    const from = window.FIwin.from(h[h.length - 1].date), S = Object.keys(col).map((k) => ({ name: k, color: col[k], width: 1.8, values: h.filter((r) => r.tenor === k && r.date >= from).map((r) => ({ x: TT.parseD(r.date), y: r.yield })) }));
+    S.push({ name: 'TLREF, compounded', color: '#8a8a8a', width: 1.2, dash: true, values: rows('rates').filter((r) => typeof r.tlref === 'number' && r.tarih >= from && r.tarih >= h[0].date).sort((a, b) => a.tarih < b.tarih ? -1 : 1).map((r) => ({ x: TT.parseD(r.tarih), y: (Math.pow(1 + r.tlref / 36500, 365) - 1) * 100 })) });
+    TT.chart(el, S.filter((s) => s.values.length), { height: 230, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%' });
   });
   dash.draw('fi-liq', (el) => {
     const r = rows('fi_liq'); if (!r.length) return fail(el, 'No liquidity data.');
@@ -443,25 +449,27 @@ window.FI = (function () {
   } });
 
   // Türkiye sovereign debt monitor: benchmarks, curve spreads, butterfly, real yield with 1M statistics
-  dash.calc('tr_sdm', { inputs: ['fi_hist', 'makro_ozet'], title: 'tr_sdm', fn: (h, mk) => {
+  dash.calc('tr_sdm', { inputs: ['fi_hist', 'pka'], title: 'tr_sdm', fn: (h, pka) => {
     const all = Array.from(new Set((h || []).map((r) => r.date))).sort();
     if (!all.length) return [];
     const lim = Date.parse(all[all.length - 1] + 'T00:00:00Z') - 31 * 864e5;
     const dates = all.filter((d) => Date.parse(d + 'T00:00:00Z') >= lim); // statistics over the last month only
-    const y = (d, t) => { const r = h.find((x) => x.date === d && x.tenor === t); return r ? r.yield : null; };
+    const Y = new Map((h || []).map((r) => [r.date + r.tenor, r.yield])), y = (d, t) => { const v = Y.get(d + t); return v == null ? NaN : v; };
     // two-year real yield: year one at the 12-month expectation, year two at the 24-month one
-    const exp12 = ((mk || [])[0] || {}).tufe_12a, exp24 = ((mk || [])[0] || {}).tufe_24a, exp2y = exp12 == null ? null : exp24 == null ? exp12 : (Math.sqrt((1 + exp12 / 100) * (1 + exp24 / 100)) - 1) * 100;
+    // the survey known on that day: a month's survey counts from the 11th of its month
+    const PK = (pka || []).filter((r) => typeof r.tufe_12a === 'number').sort((a, b) => a.tarih < b.tarih ? -1 : 1), ex = (d) => PK.filter((r) => r.tarih.slice(0, 7) + '-11' <= d).pop() || {};
+    const e12 = (d) => ex(d).tufe_12a, e2y = (d) => { const e = ex(d); return e.tufe_12a == null ? null : e.tufe_24a == null ? e.tufe_12a : (Math.sqrt((1 + e.tufe_12a / 100) * (1 + e.tufe_24a / 100)) - 1) * 100; };
     const defs = [
       ['Benchmarks', '1Y yield', (d) => y(d, '1Y'), '%'], ['Benchmarks', '2Y yield', (d) => y(d, '2Y'), '%'], ['Benchmarks', '5Y yield', (d) => y(d, '5Y'), '%'], ['Benchmarks', '7Y yield', (d) => y(d, '7Y'), '%'],
       ['Curves', '2s5s', (d) => (y(d, '5Y') - y(d, '2Y')) * 100, 'bp'], ['Curves', '2s7s', (d) => (y(d, '7Y') - y(d, '2Y')) * 100, 'bp'], ['Curves', '5s7s', (d) => (y(d, '7Y') - y(d, '5Y')) * 100, 'bp'], ['Curves', '1s2s', (d) => (y(d, '2Y') - y(d, '1Y')) * 100, 'bp'],
       ['Butterflies', '2s5s7s', (d) => (2 * y(d, '5Y') - y(d, '2Y') - y(d, '7Y')) * 100, 'bp'], ['Butterflies', '1s2s5s', (d) => (2 * y(d, '2Y') - y(d, '1Y') - y(d, '5Y')) * 100, 'bp'],
-      ['Real', '1Y real (vs 12M CPI exp.)', (d) => exp12 == null ? null : ((1 + y(d, '1Y') / 100) / (1 + exp12 / 100) - 1) * 100, '%'], ['Real', '2Y real (vs 2-year CPI exp.)', (d) => exp2y == null ? null : ((1 + y(d, '2Y') / 100) / (1 + exp2y / 100) - 1) * 100, '%']
+      ['Real', '1Y real (vs 12M CPI exp.)', (d) => e12(d) == null ? null : ((1 + y(d, '1Y') / 100) / (1 + e12(d) / 100) - 1) * 100, '%'], ['Real', '2Y real (vs 2-year CPI exp.)', (d) => e2y(d) == null ? null : ((1 + y(d, '2Y') / 100) / (1 + e2y(d) / 100) - 1) * 100, '%']
     ];
     return defs.map(([group, name, f, unit]) => {
       const s = dates.map((d) => f(d)).filter((v) => v != null && !isNaN(v));
       if (!s.length) return null;
       const cur = s[s.length - 1], prev = s[s.length - 2], avg = d3.mean(s), sd = d3.deviation(s) || 0;
-      return { group, name, unit, value: R2(cur), chg_1d: prev == null ? null : R2(unit === '%' ? (cur - prev) * 100 : cur - prev), low: R2(d3.min(s)), high: R2(d3.max(s)), avg: R2(avg), z: sd ? R2((cur - avg) / sd) : 0, spark: s.map(R2) };
+      return { group, name, unit, value: R2(cur), chg_1d: prev == null ? null : R2(unit === '%' ? (cur - prev) * 100 : cur - prev), low: R2(d3.min(s)), high: R2(d3.max(s)), avg: R2(avg), z: sd ? R2((cur - avg) / sd) : 0, spark: s.map(R2), full: all.map((d) => [d, R2(f(d))]).filter((x) => x[1] != null) };
     }).filter(Boolean);
   } });
 })();
@@ -527,10 +535,15 @@ window.FI = (function () {
   });
 
   // Türkiye sovereign debt monitor table with 1M range bars, z-scores and sparklines
+  // the monitor over the chosen window
+  const sdmW = () => rows('tr_sdm').map((r) => { const f = r.full, from = window.FIwin.from(f[f.length - 1][0]), s = f.filter((x) => x[0] >= from).map((x) => x[1]), avg = d3.mean(s), sd = d3.deviation(s) || 0; return Object.assign({}, r, { low: d3.min(s), high: d3.max(s), avg, z: sd ? (r.value - avg) / sd : 0, pct: d3.mean(s, (v) => v <= r.value ? 1 : 0) * 100, first: f.find((x) => x[0] >= from)[0], spark: s }); });
+  dash.draw('tr-sdm-n', (el) => { const R = sdmW(); el.replaceChildren(); if (!R.length) return; const b = (t) => { const x = document.createElement('b'); x.textContent = t; x.style.color = '#ffd23c'; return x; }, v = (r, q) => r.unit === '%' ? N(q, 2) + '%' : sgn(q) + N(Math.abs(q), 0) + ' bp', far = R.filter((r) => Math.abs(r.z) >= 1.5).sort((x, y) => Math.abs(y.z) - Math.abs(x.z)).slice(0, 3);
+    el.append('Since ' + TT.dt(R[0].first) + ': '); if (!far.length) { const m = R.slice().sort((x, y) => Math.abs(y.z) - Math.abs(x.z))[0]; el.append('nothing is unusually far from its average; the furthest is ', b(m.name), ' at ' + v(m, m.value) + ' against ' + v(m, m.avg) + '.'); return; }
+    far.forEach((r, i) => el.append(i ? '; ' : '', b(r.name), ' at ' + v(r, r.value) + ', ' + (r.z > 0 ? 'high' : 'low') + ' against an average of ' + v(r, r.avg))); el.append('.'); });
   dash.draw('tr-sdm', (tb) => {
     tb.replaceChildren();
     let grp = null;
-    rows('tr_sdm').forEach((r) => {
+    sdmW().forEach((r) => {
       if (r.group !== grp) { grp = r.group; const tr = tb.insertRow(); const td = cell(tr, grp.toUpperCase(), 'am'); td.colSpan = 9; td.style.fontSize = '10px'; td.style.letterSpacing = '.06em'; td.style.paddingTop = '6px'; }
       const tr = tb.insertRow(); const isPct = r.unit === '%';
       cell(tr, r.name, 'hi'); cell(tr, isPct ? N(r.value, 2) + '%' : sgn(r.value) + N(Math.abs(r.value), 0) + ' bp', 'r');
