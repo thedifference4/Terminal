@@ -1,0 +1,45 @@
+name: Company bonds (KAP filings)
+# FIXED INCOME > CORP: scripts/corpbond.py reads the issue, coupon and redemption filings of companies and banks on KAP
+# → data/corpbond.txt. Weekdays 13:12 and 20:12 Istanbul. No Claude involvement. Manual: Actions › Company bonds › Run workflow.
+on:
+  schedule:
+    - cron: '12 10,17 * * 1-5'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['scripts/corpbond.py', '.github/workflows/corpbond.yml']
+permissions:
+  contents: write
+concurrency:
+  group: corpbond
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet requests beautifulsoup4
+      - name: KAP filings
+        run: python3 scripts/corpbond.py
+      - name: Build page
+        run: python3 build.py
+      - name: Commit and push
+        run: |
+          git config user.name "corpbond-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/corpbond.txt data/corpbond_seen.json index.html data/manifest.txt || true
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Company bonds $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main || { git rebase --abort; exit 1; }
+            python3 build.py
+            git add index.html data/manifest.txt
+            git diff --cached --quiet || git commit -m "Rebuild index.html after company bonds"
+            git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
