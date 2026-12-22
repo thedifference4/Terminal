@@ -70,7 +70,8 @@ def batch_row(market, s, q, old):
         'currency': q.get('currency') or '', 'current_price': num(q['regularMarketPrice']), 'volume': num(q.get('regularMarketVolume'), 0),
         'market_cap': num(q.get('marketCap'), 0) if q.get('quoteType') == 'EQUITY' else '', 'pe_ratio': num(q.get('trailingPE'), 2),
         'pb_ratio': num(q.get('priceToBook'), 2), 'dividend_yield': num(q.get('dividendYield'), 2),
-        'week_52_high': num(q.get('fiftyTwoWeekHigh')), 'week_52_low': num(q.get('fiftyTwoWeekLow')),
+        # the batch answer has a 0 for the 52-week low of some indices and futures (VIX): keep the last good value
+        'week_52_high': num(q.get('fiftyTwoWeekHigh') or old.get('week_52_high')), 'week_52_low': num(q.get('fiftyTwoWeekLow') or old.get('week_52_low')),
         'avg_volume': '' if market == 'bist' else num(q.get('averageDailyVolume3Month'), 0),
         'roe': old.get('roe', ''), 'beta': old.get('beta', ''), 'forward_pe': num(q.get('forwardPE'), 2)}
 
