@@ -29,8 +29,8 @@
     [['2Y yield', 'Türkiye 2Y'], ['10Y yield', 'Türkiye 10Y']].forEach(([k, lab]) => {
       const r = sdm.find((x) => x.name === k); if (!r || !isN(r.value)) return; const s = (r.spark || []).filter(isN);
       const b = (n) => s.length > n ? (r.value - s[s.length - 1 - n]) * 100 : null;
-      const mv = b(1), sd = s.length > 20 ? d3.deviation(s.slice(-62).map((v, i, a) => i ? (v - a[i - 1]) * 100 : null).filter(isN)) : null;
-      out.push({ grp: 'tr', label: lab, kind: 'y', dec: 2, last: r.value, d1: mv, soft: isN(mv) && isN(sd) && Math.abs(mv) <= 1.5 * sd, w1: b(5), ytd: null, spark: s.slice(-66), note: 'fitted benchmark, annually compounded (GOVT) · a grey 1D is within the usual noise of the curve fit' });
+      const mv = b(1);
+      out.push({ grp: 'tr', label: lab, kind: 'y', dec: 2, last: r.value, d1: mv, w1: b(5), ytd: null, spark: s.slice(-66), note: 'constant maturity, from CBRT bond prices, annually compounded (GOVT)' });
     });
     const tl = rows('rates').filter((r) => isN(r.tlref)).sort((a, b) => a.tarih < b.tarih ? -1 : 1);
     if (tl.length) { const s = tl.map((r) => r.tlref), l = s[s.length - 1], b = (n) => s.length > n ? (l - s[s.length - 1 - n]) * 100 : null; out.push({ grp: 'tr', label: 'TLREF O/N', kind: 'y', dec: 2, last: l, d1: b(1), w1: b(5), spark: s.slice(-66) }); }
@@ -74,7 +74,7 @@
         tr.title = r.label + (r.note ? ' · ' + r.note : '') + (go ? ' · click to open' : '');
         const c0 = tr.insertCell(); c0.textContent = r.label; c0.className = 'mk-n';
         const c1 = tr.insertCell(); c1.className = 'r mk-l'; c1.textContent = N(r.last, isN(r.dec) ? Math.min(+r.dec, 4) : 2);
-        [['d1', 'mk-d'], ['w1', ''], ['ytd', '']].forEach(([k, cl]) => { const td = tr.insertCell(); td.className = 'r ' + cl; const v = r[k]; td.textContent = y ? BP(v) : c ? '—' : PC(v); if (k === 'd1' && r.soft) td.classList.add('mu'); else tone(td, v, inv);
+        [['d1', 'mk-d'], ['w1', ''], ['ytd', '']].forEach(([k, cl]) => { const td = tr.insertCell(); td.className = 'r ' + cl; const v = r[k]; td.textContent = y ? BP(v) : c ? '—' : PC(v); tone(td, v, inv);
           if (k === 'd1' && r.asof && String(r.asof).slice(0, 10) < TODAY()) { td.style.opacity = 0.6; td.title = 'Last close: ' + String(r.asof).slice(0, 10); } });
         const s = tr.insertCell(); s.className = 'r'; const sp = (r.spark || []).filter(isN); const upS = sp.length > 1 ? ((sp[sp.length - 1] >= sp[0]) !== inv) : true; spark(s, sp, upS);
         if (sp.length > 4) { s.style.cursor = 'zoom-in'; s.title = 'Tıkla: büyüt'; s.addEventListener('click', (e) => { e.stopPropagation(); bigChart(r.label, r, sp, y, inv, upS); }); }
@@ -90,7 +90,7 @@
     const get = () => { for (const [, , list] of board()) { const r = list.find((x) => x.label === lab); if (r) return r; } return null; };
     dash.draw(id, (el) => { const r = get(); el.textContent = r ? N(r.last, r.kind === 'y' ? 2 : isN(r.dec) ? Math.min(+r.dec, 4) : 2) + (r.kind === 'y' ? '%' : '') : '—'; });
     dash.draw(id + '-c', (el) => { const r = get(); el.replaceChildren(); if (!r) { el.textContent = '—'; return; } const inv = r.kind === 'y' || lab === 'USD/TRY';
-      const a = document.createElement('span'); a.textContent = '1D ' + (r.kind === 'y' ? BP(r.d1) + ' bp' : PC(r.d1)); if (r.soft) a.className = 'mu'; else tone(a, r.d1, inv);
+      const a = document.createElement('span'); a.textContent = '1D ' + (r.kind === 'y' ? BP(r.d1) + ' bp' : PC(r.d1)); tone(a, r.d1, inv);
       const b = document.createElement('span'); b.className = 'mu'; b.textContent = ' · ' + (isN(r.ytd) ? 'YTD ' + (r.kind === 'y' ? BP(r.ytd) + ' bp' : PC(r.ytd)) : isN(r.w1) ? '1W ' + (r.kind === 'y' ? BP(r.w1) + ' bp' : PC(r.w1)) : ''); el.append(a, b); });
   });
 

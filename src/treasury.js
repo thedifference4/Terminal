@@ -118,7 +118,7 @@
       cell(tr, a ? N(a.y, 2) + '%' : done ? 'see results' : 'upcoming', a ? 'r' : 'r mu'); cell(tr, a && isN(a.comp_bids) && a.comp ? N(a.comp_bids / a.comp, 2) + '×' : '—', 'r'); cell(tr, a ? N(a.sold / 1e3, 1) : '—', 'r');
     });
   });
-  dash.draw('au-cal-note', (p) => { const s = strat(); p.textContent = s.title ? s.title + ' (published ' + dL(s.date) + '). January–February calendars are provisional.' : ''; });
+  dash.draw('au-cal-note', (p) => { const s = strat(); p.textContent = s.title ? s.title.replace(/İç Borçlanma Stratejisi/, 'domestic borrowing strategy').replace(/Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık/g, (m) => ({ Ocak: 'January', Şubat: 'February', Mart: 'March', Nisan: 'April', Mayıs: 'May', Haziran: 'June', Temmuz: 'July', Ağustos: 'August', Eylül: 'September', Ekim: 'October', Kasım: 'November', Aralık: 'December' }[m])) + ' (published ' + dL(s.date) + '). January–February calendars are provisional.' : ''; });
 
   // AUCR 2: auction results
   const AU = { f: 'all' };
@@ -170,7 +170,7 @@
     tb.replaceChildren(); const by = d3.rollups(rollM(), (v) => ({ svc: d3.sum(v, (x) => x.svc), bor: d3.sum(v, (x) => x.bor), pr: d3.sum(v, (x) => x.pr), int: d3.sum(v, (x) => x.int), n: v.length }), (x) => x.ym.slice(0, 4)).sort((a, b) => b[0] - a[0]).slice(0, 8);
     by.forEach(([y, v]) => { const tr = tb.insertRow(); cell(tr, y + (v.n < 12 ? ' (' + v.n + 'M)' : ''), 'hi'); cell(tr, N(v.pr, 0), 'r mu'); cell(tr, N(v.int, 0), 'r mu'); cell(tr, N(v.svc, 0), 'r'); cell(tr, N(v.bor, 0), 'r'); const r = v.bor / v.svc * 100; const c = cell(tr, N(r, 1) + '%', 'r'); c.className = 'r ' + (r >= 100 ? 'up' : 'dn'); cell(tr, N(v.int / v.svc * 100, 0) + '%', 'r mu'); });
   });
-  dash.draw('au-tl-note', (p) => { const n = (ST().rollover || {}).tl_note; p.textContent = n ? 'HMB: ' + n.replace(/2026 yılı (\w+) ayında TL cinsi iç borç çevirme oranı %([\d,]+)'dir\./, (m, a, b) => 'TRY-denominated rollover only, ' + a + ': ' + b.replace(',', '.') + '%.') : ''; });
+  dash.draw('au-tl-note', (p) => { const n = (ST().rollover || {}).tl_note; p.textContent = n ? 'HMB: ' + n.replace(/\d{4} yılı ([^\s]+) ayında TL cinsi iç borç çevirme oranı %([\d,]+)['’]d[ıiuü]r\.?/, (m, a, b) => 'TRY-denominated rollover only, ' + ({ Ocak: 'January', Şubat: 'February', Mart: 'March', Nisan: 'April', Mayıs: 'May', Haziran: 'June', Temmuz: 'July', Ağustos: 'August', Eylül: 'September', Ekim: 'October', Kasım: 'November', Aralık: 'December' }[a] || a) + ': ' + b.replace(',', '.') + '%.') : ''; });
 
   // AUCR 4: repayment wall, next 12 months
   dash.draw('au-wall', (host) => {
@@ -261,12 +261,15 @@
   // FX-denominated DİBS / gold
   const fxIss = () => (ST().fx_issues || []).map((x) => Object.assign({}, x, { ccy: /Altın/i.test(x.type) ? 'XAU' : /Avro|Euro/i.test(x.type) ? 'EUR' : 'USD', ann: isN(x.rate) ? x.rate * 2 : null }));
   function fxOut() { const o = { usd: 0, eur: 0, gold: 0 }; fxIss().filter((x) => x.mat > today).forEach((x) => { if (x.ccy === 'XAU') o.gold += x.amt || 0; else if (x.ccy === 'EUR') o.eur += x.amt || 0; else o.usd += x.amt || 0; }); return o; }
+  // US Treasury par yield at a maturity on a given day (data/ust_par.txt); today's eurobond yield says nothing about a coupon set months ago
+  const ustOn = (d, T) => { const r = rows('ust_par').filter((x) => /^\d{4}-/.test(String(x.date)) && String(x.date) <= d).sort((a, b) => a.date < b.date ? -1 : 1).pop(); if (!r || Date.parse(d) - Date.parse(r.date) > 7 * 864e5) return null;
+    return interp([[1 / 12, r['1M']], [0.25, r['3M']], [0.5, r['6M']], [1, r['1Y']], [2, r['2Y']], [3, r['3Y']], [5, r['5Y']]].filter((p) => isN(p[1])), T); };
   dash.draw('eu-fx', (tb) => {
     tb.replaceChildren(); const I = fxIss().slice().reverse().slice(0, 40), B = bonds(); if (!I.length) { empty(tb, 10, 'No FX / gold issues yet.'); return; }
     I.forEach((x) => { const tr = tb.insertRow(), live = x.mat > today; if (!live) tr.style.opacity = 0.55;
       cell(tr, dL(x.date), 'mu'); cell(tr, x.isin, 'hi'); cell(tr, /Kira/i.test(x.type) ? (x.ccy === 'XAU' ? 'Gold lease cert.' : x.ccy + ' lease cert.') : x.ccy === 'XAU' ? 'Gold bond' : x.ccy + ' bond', 'yl'); cell(tr, tenor(x.days), 'r'); cell(tr, dL(x.mat), 'mu');
       cell(tr, N(x.rate, 2) + '%', 'r mu'); cell(tr, N(x.ann, 2) + '%', 'r');
-      const T = x.days / 365.25, eb = x.ccy === 'USD' ? usdAt(B, T).y : null; cell(tr, isN(eb) ? N(eb, 2) + '%' : '—', 'r mu'); cell(tr, isN(eb) && isN(x.ann) ? SN((x.ann - eb) * 100, 0) : '—', 'r');
+      const T = x.days / 365.25, eb = x.ccy === 'USD' ? ustOn(x.date, T) : null; cell(tr, isN(eb) ? N(eb, 2) + '%' : '—', 'r mu'); cell(tr, isN(eb) && isN(x.ann) ? SN((x.ann - eb) * 100, 0) : '—', 'r');
       cell(tr, x.ccy === 'XAU' ? N(x.amt / 1e3, 0) + ' kg' : x.ccy + ' ' + N(x.amt / 1e6, 0) + ' mn', 'r'); cell(tr, live ? 'outstanding' : 'redeemed', 'mu'); });
   });
   dash.draw('eu-fx-next', (tb) => {

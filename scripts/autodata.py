@@ -48,9 +48,9 @@ def fnum(v):
 
 
 # ---------------------------------------------------------------- yfinance histories
-def closes(tickers, period, interval='1d'):
+def closes(tickers, period, interval='1d', adj=False):
     import yfinance as yf
-    df = yf.download(tickers, period=period, interval=interval, group_by='ticker', auto_adjust=False, threads=True, progress=False)
+    df = yf.download(tickers, period=period, interval=interval, group_by='ticker', auto_adjust=adj, threads=True, progress=False)
     out = {}
     for t in tickers:
         try:
@@ -94,11 +94,13 @@ def hist():
             print(f'{f}: {e}', file=sys.stderr)
     syms = sorted({r[0] for p in plan.values() for r in p[2]})
     data = closes(syms, '8mo')
+    etf = sorted({r[0] for f in ('etf_h', 'etf_h2') if f in plan for r in plan[f][2]})
+    adj = closes(etf, '8mo', adj=True) if etf else {}   # bond ETFs: distributions are most of the return
     cutoff = (NOW - dt.timedelta(days=183)).strftime('%Y-%m-%d')
     for f, (head, cols, rows, tail) in plan.items():
         new, ok = [], 0
         for r in rows:
-            s = data.get(r[0])
+            s = (adj if f.startswith('etf_h') else data).get(r[0])
             if s is None or len(s) < 10:
                 new.append(r)
                 print(f'  {f} {r[0]}: no data, row kept', file=sys.stderr)

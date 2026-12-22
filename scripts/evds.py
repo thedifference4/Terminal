@@ -5,7 +5,7 @@
 istenir; aynı tarihli satırın dolu hücreleri güncellenir, yeni tarihler sona eklenir, `Bugünün tarihi:` ve
 `(N satır.)` satırları yenilenir. Hata veren dosyaya dokunulmaz. Anahtar: EVDS_API_KEY ortam değişkeni.
 """
-import datetime as dt, glob, os, re, sys, time
+import datetime as dt, glob, json, os, re, sys, time
 import requests
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
@@ -44,6 +44,53 @@ def fetch(codes, start, end, freq=None):
     raise RuntimeError(err)
 
 
+def new_dibs(only):
+    """Domestic government securities sold at auction (data/hazine.txt) that a price table does not have yet get their own column,
+    filled back to the table's first date. A code is added only once EVDS returns values for it, so an unknown code cannot
+    break the table's normal request. Without this the curve kept the bonds it was first set up with and missed every new issue."""
+    try:
+        A = json.load(open(os.path.join(D, 'hazine.txt'), encoding='utf-8'))['auctions']
+    except Exception as e:
+        print('hazine.txt okunamadı', str(e)[:100]); return
+    today = dt.date.today(); live = {}
+    for a in A:
+        if a['mat'] > (today + dt.timedelta(days=30)).isoformat():
+            o = live.setdefault(a['isin'], {'desc': a['desc'], 'issue': a['value']}); o['issue'] = min(o['issue'], a['value'])
+    for isin, o in sorted(live.items()):
+        d, bond = o['desc'], isin.startswith('TRT')
+        if bond and 'Sabit' in d: plan = [('bonds', ''), ('coupons2', '_ORAN')]
+        elif not bond: plan = [('bills', '')]
+        elif 'TLREF' in d or 'Değişken' in d: plan = [('frn', ''), ('frn_coupons', '_ORAN')]
+        elif 'TÜFE' in d: plan = [('linkers', '')]
+        else: continue   # zero-coupon TRT lines and anything unknown
+        if only and not any(f in only for f, _ in plan): continue
+        for f, sfx in plan:
+            p = os.path.join(D, f + '.txt'); lines = open(p, encoding='utf-8').read().split('\n')
+            hi = next(i for i, l in enumerate(lines) if l.startswith('| Tarih |')); col = f'TP_{isin}{sfx}'
+            every = lines[hi] + (open(os.path.join(D, 'coupons1.txt'), encoding='utf-8').read() if f == 'coupons2' else '')
+            if col in every: continue
+            days = [l.split('|')[1].strip() for l in lines[hi + 2:] if l.startswith('|')]
+            days = [x for x in days if re.fullmatch(r'\d\d-\d\d-\d{4}', x)]
+            first = min((dt.datetime.strptime(x, '%d-%m-%Y').date() for x in days), default=today)
+            if f == 'linkers': first = min(first, today - dt.timedelta(days=330))
+            try:
+                val = {str(i.get('Tarih')): fmt(i.get(col)) for i in fetch([col.replace('_', '.')], first.strftime('%d-%m-%Y'), today.strftime('%d-%m-%Y'))}
+                val = {k: v for k, v in val.items() if v}
+                if not val: print(f, isin, 'EVDS’de değer yok'); continue
+                if f == 'linkers':   # issue date and semi-annual real coupon, needed for the real yield
+                    c = [fmt(i.get(col + '_ORAN')) for i in fetch([col.replace('_', '.') + '.ORAN'], (today - dt.timedelta(days=12)).strftime('%d-%m-%Y'), today.strftime('%d-%m-%Y'))]
+                    c = [x for x in c if x]
+                    if not c: continue
+                    mi = next(i for i, l in enumerate(lines) if l.startswith('meta:')); lines[mi] += f"; {isin} {o['issue']} {c[-1]}"
+            except Exception as e:
+                print(f, isin, 'HATA', str(e)[:120]); continue
+            lines[hi] += f' {col} |'; lines[hi + 1] += ' --- |'
+            for i in range(hi + 2, len(lines)):
+                if lines[i].startswith('|'): lines[i] += f" {val.get(lines[i].split('|')[1].strip(), '')} |"
+            open(p, 'w', encoding='utf-8').write('\n'.join(lines)); print(f, 'yeni sütun', col, len(val), 'değer')
+            time.sleep(0.4)
+
+
 def update(p):
     lines = open(p, encoding='utf-8').read().split('\n')
     hi = next(i for i, l in enumerate(lines) if l.startswith('| Tarih |'))
@@ -56,7 +103,7 @@ def update(p):
     codes = [c.replace('_', '.') for c in cols[1:] if c != 'YEARWEEK']
     today = dt.date.today()
     lb = lookback(order)
-    DEEP = {'bonds.txt': (300, 330), 'mm_daily.txt': (395, 420), 'mm_weekly.txt': (395, 420), 'rates.txt': (395, 420)}
+    DEEP = {'bonds.txt': (300, 330), 'linkers.txt': (300, 330), 'mm_daily.txt': (395, 420), 'mm_weekly.txt': (395, 420), 'rates.txt': (395, 420)}
     if os.path.basename(p) in DEEP and order:  # one-off deep backfill: bond history ~1y; money-market tables back past the previous year-end and 12 months (YTD / 1Y columns)
         need, deep = DEEP[os.path.basename(p)]
         ds = [dt.datetime.strptime(x, '%d-%m-%Y').date() for x in order if re.fullmatch(r'\d\d-\d\d-\d{4}', x)]
@@ -90,6 +137,7 @@ def update(p):
 def main():
     if not KEY: sys.exit('EVDS_API_KEY tanımlı değil; atlandı')
     only = set(sys.argv[1:]); lost = 0
+    if not only or only & {'bonds', 'coupons2', 'bills', 'frn', 'frn_coupons', 'linkers'}: new_dibs(only)
     for p in sorted(glob.glob(os.path.join(D, '*.txt'))):
         f = os.path.basename(p)[:-4]
         if only and f not in only: continue

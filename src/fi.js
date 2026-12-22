@@ -60,7 +60,17 @@ window.FI = (function () {
     const fn = (t) => { const f = nsF(t, best.tau); return best.beta[0] + best.beta[1] * f[1] + best.beta[2] * f[2]; };
     return { tau: best.tau, b0: best.beta[0], b1: best.beta[1], b2: best.beta[2], rmse: Math.sqrt(best.sse / pts.length), y: fn };
   }
-  return { DAY, mat, flows, pv, ytm, risk, nsFit };
+  // Point of the curve at a given maturity: the smooth fit plus the gap of the neighbouring bonds to it, interpolated between them.
+  // The pure fit is a compromise over the whole curve, so a move in a six-week bill leaked into the 2-year (−22 bp on a day when
+  // the bonds around two years fell 6–10). Tested on 130 days: average gap to the bonds' own daily change 0.4 bp instead of 6.6 at 2Y.
+  function bench(pts) {
+    const f = nsFit(pts); if (!f) return null; const g = {};
+    pts.forEach((p) => { const k = p.t.toFixed(2); (g[k] = g[k] || []).push([p.t, p.y - f.y(p.t)]); });
+    const r = Object.values(g).map((a) => [a.reduce((q, x) => q + x[0], 0) / a.length, a.reduce((q, x) => q + x[1], 0) / a.length]).sort((a, b) => a[0] - b[0]);
+    const res = (t) => { if (t <= r[0][0]) return r[0][1]; for (let i = 1; i < r.length; i++) if (t <= r[i][0]) { const a = r[i - 1], b = r[i]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); } return r[r.length - 1][1]; };
+    return Object.assign({}, f, { ns: f.y, y: (t) => f.y(t) + res(t) });
+  }
+  return { DAY, mat, flows, pv, ytm, risk, nsFit, bench };
 })();
 
 (function () {
@@ -114,16 +124,16 @@ window.FI = (function () {
     const cpn = couponMap(c1, c2); const L = rows.length - 1;
     const fits = [['Today', L], ['1D ago', L - 1], ['1W ago', backIdx(rows, L, 7)], ['1M ago', backIdx(rows, L, 30)]].filter(([, i]) => i != null && i >= 0).map(([name, i]) => {
       const r = rows[i]; const pts = yieldsOn(r, cpn, nearestBill(bills, r.tarih));
-      return { name, date: r.tarih, fit: FI.nsFit(pts.map((p) => ({ t: p.t, y: p.y * 100 }))), maxT: pts.length ? pts[pts.length - 1].t : 8 };
+      return { name, date: r.tarih, fit: FI.bench(pts.map((p) => ({ t: p.t, y: p.y * 100 }))), maxT: pts.length ? pts[pts.length - 1].t : 8 };
     });
     const out = [];
-    fits.forEach((f) => { if (!f.fit) return; for (let t = 0.25; t <= Math.min(10, f.maxT + 0.01); t += 0.125) out.push({ curve: f.name, date: f.date, tenor: R2(t), yield: R2(f.fit.y(t)) }); });
+    fits.forEach((f) => { if (!f.fit) return; for (let t = 0.25; t <= Math.min(10, f.maxT + 0.01); t += 0.125) out.push({ curve: f.name, date: f.date, tenor: R2(t), yield: R2(f.fit.ns(t)), bench: R2(f.fit.y(t)) }); });
     return out;
   } });
 
   dash.calc('fi_matrix', { inputs: ['fi_curves'], title: 'fi_matrix', fn: (curves) => {
     const c = curves || []; if (!c.length) return [];
-    const at = (name, t) => { const pts = c.filter((r) => r.curve === name); if (!pts.length) return null; const p = pts.reduce((a, b) => Math.abs(b.tenor - t) < Math.abs(a.tenor - t) ? b : a); return Math.abs(p.tenor - t) < 0.2 ? p.yield : null; };
+    const at = (name, t) => { const pts = c.filter((r) => r.curve === name); if (!pts.length) return null; const p = pts.reduce((a, b) => Math.abs(b.tenor - t) < Math.abs(a.tenor - t) ? b : a); return Math.abs(p.tenor - t) < 0.2 ? p.bench : null; };
     return [['3M', 0.25], ['6M', 0.5], ['1Y', 1], ['2Y', 2], ['3Y', 3], ['5Y', 5], ['7Y', 7]].map(([lbl, t]) => {
       const y = at('Today', t); const d = (n) => { const v = at(n, t); return y == null || v == null ? null : Math.round((y - v) * 100); };
       return { tenor: lbl, years: t, yield: y, chg_1d: d('1D ago'), chg_1w: d('1W ago'), chg_1m: d('1M ago') };
@@ -134,8 +144,27 @@ window.FI = (function () {
   dash.calc('fi_hist', { inputs: ['bonds', 'coupons1', 'coupons2', 'bills'], title: 'fi_hist', fn: (bonds, c1, c2, bills) => {
     const all = sortedRows(bonds); const cpn = couponMap(c1, c2); const out = [];
     const lim = all.length ? parseT(all[all.length - 1].tarih) - 95 * DAY : 0;
-    all.filter((r) => parseT(r.tarih) >= lim).forEach((r) => { const pts = yieldsOn(r, cpn, nearestBill(bills, r.tarih)); const f = FI.nsFit(pts.map((p) => ({ t: p.t, y: p.y * 100 }))); if (!f) return; [[1, '1Y'], [2, '2Y'], [5, '5Y'], [7, '7Y']].forEach(([t, n]) => out.push({ date: r.tarih, tenor: n, yield: R2(f.y(t)) })); });
+    all.filter((r) => parseT(r.tarih) >= lim).forEach((r) => { const pts = yieldsOn(r, cpn, nearestBill(bills, r.tarih)); const f = FI.bench(pts.map((p) => ({ t: p.t, y: p.y * 100 }))); if (!f) return; [[1, '1Y'], [2, '2Y'], [5, '5Y'], [7, '7Y']].forEach(([t, n]) => out.push({ date: r.tarih, tenor: n, yield: R2(f.y(t)) })); });
     return out;
+  } });
+
+  // CPI-linked bonds: real yield from the CBRT value (dirty, uplift included) and break-even inflation against the nominal curve.
+  // Index ratio = reference CPI on the day ÷ on the issue date; the reference is interpolated within the month between the CPI of
+  // three and two months earlier. Reproduces the real yields of seven 2025–26 auctions to within 0.02 points.
+  dash.loader('linkers', { description: '', fn: window.TTparse.md(null) });
+  dash.calc('fi_linkers', { inputs: ['linkers', 'eco_cpi', 'bonds', 'coupons1', 'coupons2', 'bills'], title: 'fi_linkers', fn: (lk, ec, bonds, c1, c2, bills) => {
+    const M = {}; ((/^meta:\s*(.+)$/m.exec((window.TT_RAW || {}).linkers || '') || [])[1] || '').split(';').forEach((x) => { const [i, d, c] = x.trim().split(/\s+/); if (i && d) M[i] = { issue: d, c: +c }; });
+    const cpi = {}; (ec || []).forEach((r) => { const m = /^(\d{4})-(\d{1,2})/.exec(String(r.tarih)); const v = r.TUKFIY2025_GENEL; if (m && typeof v === 'number') cpi[+m[1] * 12 + +m[2] - 1] = v; });
+    const ref = (t) => { const d = new Date(t), k = d.getUTCFullYear() * 12 + d.getUTCMonth(), a = cpi[k - 3], b = cpi[k - 2]; if (!a || !b) return null; const n = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate(); return a + (d.getUTCDate() - 1) / n * (b - a); };
+    const cpn = couponMap(c1, c2), B = {}; sortedRows(bonds).forEach((r) => { B[r.tarih] = r; }); const N = {};
+    const nom = (d, t) => { if (!(d in N)) { const r = B[d]; N[d] = r ? FI.bench(yieldsOn(r, cpn, nearestBill(bills, d)).map((p) => ({ t: p.t, y: p.y * 100 }))) : null; } return N[d] ? N[d].y(t) : null; };
+    const out = {};
+    sortedRows(lk).slice(-90).forEach((r) => { const t0 = parseT(r.tarih); Object.keys(M).forEach((k) => {
+      if (typeof r[k] !== 'number') return; const a = ref(t0), b = ref(parseT(M[k].issue)); if (!a || !b) return;
+      const fl = FI.flows(k, M[k].c, t0); if (!fl.length) return; const y = FI.ytm(r[k] / (a / b), fl, t0), T = (fl[fl.length - 1].t - t0) / DAY / 365, n = nom(r.tarih, T);
+      (out[k] = out[k] || []).push({ date: r.tarih, real: y * 100, nom: n, be: n == null ? null : ((1 + n / 100) / (1 + y) - 1) * 100, years: T, ratio: a / b }); }); });
+    return Object.keys(out).map((k) => { const h = out[k], l = h[h.length - 1]; let tr = null; for (let i = h.length - 1; i > 0; i--) if (Math.abs(h[i].real - h[i - 1].real) > 0.02) { tr = h[i].date; break; }
+      return { isin: k, maturity: new Date(FI.mat(k)).toISOString().slice(0, 10), date: l.date, years: R2(l.years), coupon: M[k].c * 2, ratio: l.ratio, real: R2(l.real), nominal: R2(l.nom), be: R2(l.be), repriced: tr, hist: h }; }).sort((a, b) => a.years - b.years);
   } });
 
   // Daily yield to maturity of each fixed-coupon bond, from CBRT indicative prices (weekdays only), for the bond-selection history panel
@@ -205,13 +234,23 @@ window.FI = (function () {
 
   // KPIs
   const kv = (name, fn) => dash.draw(name, (el) => { const r = fn(); el.textContent = r && r.text != null ? r.text : '—'; if (r && 'tone' in r) tone(el, r.tone, r.inv); });
-  ['2Y', '5Y', '7Y'].forEach((t) => { kv('fi-k-' + t, () => { const m = mtx(t); return m && { text: PCT(m.yield) }; }); kv('fi-k-' + t + '-c', () => { const m = mtx(t); return m && { text: BP(m.chg_1d) + ' bp 1D · ' + BP(m.chg_1w) + ' bp 1W', tone: m.chg_1d, inv: true }; }); });
+  ['2Y', '5Y'].forEach((t) => { kv('fi-k-' + t, () => { const m = mtx(t); return m && { text: PCT(m.yield) }; }); kv('fi-k-' + t + '-c', () => { const m = mtx(t); return m && { text: BP(m.chg_1d) + ' bp 1D · ' + BP(m.chg_1w) + ' bp 1W', tone: m.chg_1d, inv: true }; }); });
+  kv('fi-k-10Y', () => { const x = trLive().find((r) => r.tenor === '10Y'); return x && { text: PCT(x.yield) }; });
+  kv('fi-k-10Y-c', () => { const x = trLive().find((r) => r.tenor === '10Y'); return x && { text: (x.chg == null ? '' : BP(x.chg) + ' bp 1D · ') + 'benchmark, CNBC · ' + TT.dt(x.date), tone: x.chg, inv: true }; });
   kv('fi-k-slope', () => { const a = mtx('2Y'), b = mtx('7Y'); return a && b && { text: BP(Math.round((b.yield - a.yield) * 100)) + ' bp', tone: b.yield - a.yield }; });
   kv('fi-k-slope2', () => { const a = mtx('3M'), b = mtx('2Y'); return a && b && { text: BP(Math.round((b.yield - a.yield) * 100)) + ' bp' }; });
   kv('fi-k-net', () => { const r = rows('fi_liq'); const l = r[r.length - 1]; return l && { text: (l.net_bn > 0 ? '+' : '−') + N(Math.abs(l.net_bn), 0) + ' bn TRY', tone: l.net_bn, inv: true }; });
   kv('fi-k-net-c', () => { const r = rows('fi_liq'); const l = r[r.length - 1]; return l && { text: (l.net_bn > 0 ? 'CBRT lending: liquidity deficit' : 'CBRT absorbing: liquidity surplus') + ' · ' + TT.dt(l.date) }; });
   kv('fi-k-nr', () => { const r = rows('nonres').filter((x) => typeof x.gdds_stock === 'number').sort((a, b) => a.tarih < b.tarih ? -1 : 1); const l = r[r.length - 1]; return l && { text: '$' + N(l.gdds_stock / 1000, 2) + ' bn' }; });
   kv('fi-k-nr-c', () => { const r = rows('nonres').filter((x) => typeof x.gdds_flow === 'number').sort((a, b) => a.tarih < b.tarih ? -1 : 1); const l = r[r.length - 1]; return l && { text: (l.gdds_flow >= 0 ? '+' : '−') + '$' + N(Math.abs(l.gdds_flow), 0) + ' mn week to ' + TT.dt(l.tarih), tone: l.gdds_flow }; });
+
+  dash.draw('fi-lk', (tb) => { tb.replaceChildren(); const r = rows('fi_linkers'); if (!r.length) { const c = tb.insertRow().insertCell(); c.colSpan = 8; c.className = 'mu'; c.textContent = 'No CPI-linked bond prices yet.'; return; }
+    r.forEach((x) => { const tr = tb.insertRow(), m = x.hist.filter((h) => Date.parse(h.date) <= Date.parse(x.date) - 30 * 864e5).pop(), d = m && m.be != null && x.be != null ? x.be - m.be : null;
+      cell(tr, x.isin, 'hi'); cell(tr, TT.dt(x.maturity), 'mu'); cell(tr, N(x.years, 1), 'r'); cell(tr, PCT(x.real), 'r'); cell(tr, PCT(x.nominal), 'r mu'); cell(tr, PCT(x.be), 'r yl'); cell(tr, d == null ? '—' : (d > 0 ? '+' : d < 0 ? '−' : '') + N(Math.abs(d), 1), 'r mu'); cell(tr, x.repriced ? TT.dt(x.repriced) : x.hist.length > 40 ? 'over ' + Math.floor(x.hist.length / 21) + ' months ago' : '—', 'r mu'); }); });
+  dash.draw('fi-lk-ch', (el) => { const r = rows('fi_linkers'); if (!r.length) return; TT.chart(el, r.map((x, i) => ({ name: 'Break-even to ' + TT.dt(x.maturity), color: C[i % C.length], width: 1.6, values: x.hist.filter((h) => h.be != null).map((h) => ({ x: TT.parseD(h.date), y: h.be })) })), { height: 210, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%' }); });
+  dash.draw('fi-lk-n', (el) => { const r = rows('fi_linkers').filter((x) => x.be != null), p = rows('pka').filter((x) => typeof x.tufe_12a === 'number').slice(-1)[0]; if (!r.length || !p) { el.textContent = ''; return; }
+    const lo = Math.min(...r.map((x) => x.be)), hi = Math.max(...r.map((x) => x.be));
+    el.textContent = 'Bond prices imply average inflation of ' + N(lo, 1) + (hi - lo > 0.15 ? '–' + N(hi, 1) : '') + '% a year to 2029–31, against ' + N(p.tufe_12a, 1) + '% in 12 months and ' + N(p.tufe_24a, 1) + '% in 24 months in the CBRT survey. Part of the gap is the premium investors ask for inflation risk and for holding nominal bonds, so read it as the price of inflation protection, not as a forecast.'; });
 
   // Yield curve
   let curveSel = { 'Today': true, '1W ago': true, '1M ago': true, '1D ago': false };
@@ -227,9 +266,10 @@ window.FI = (function () {
   });
   // Live Turkish benchmarks: CNBC quotes (world-bond file, every ~5 min through live.json). CNBC quotes them on a semi-annual
   // bond-equivalent basis; (1 + y/2)² − 1 restates them in the annual compounding of this page (2Y then sits within ~0.2 pt of the fit)
+  const ann = (y) => (Math.pow(1 + y / 200, 2) - 1) * 100;
   const trLive = () => { const tr = rows('wgb').filter((x) => x.country === 'Turkey' && /^CNBC/.test(String(x.src)) && typeof x.yield === 'number' && /^\d{4}-\d{2}-\d{2}$/.test(String(x.date))); if (!tr.length) return [];
     const day = tr.map((x) => x.date).sort().pop();
-    return tr.filter((x) => x.date === day).map((x) => ({ tenor: x.tenor, years: /M$/.test(x.tenor) ? parseInt(x.tenor, 10) / 12 : parseInt(x.tenor, 10), yield: (Math.pow(1 + x.yield / 200, 2) - 1) * 100 })); };
+    return tr.filter((x) => x.date === day).map((x) => ({ tenor: x.tenor, years: /M$/.test(x.tenor) ? parseInt(x.tenor, 10) / 12 : parseInt(x.tenor, 10), date: x.date, yield: ann(x.yield), chg: typeof x.prev === 'number' && Math.abs(x.yield - x.prev) < 3 ? Math.round((ann(x.yield) - ann(x.prev)) * 100) : null })); };
   dash.draw('fi-live-s', (el) => { const r = trLive(), up = /fetched: \S+ (\d{2}:\d{2})/.exec((window.TT_RAW && window.TT_RAW.wgb) || '');
     el.textContent = r.length ? 'live ' + r.map((x) => x.tenor + ' ' + N(x.yield, 2) + '%').join(' · ') + (up ? ' (' + up[1] + ')' : '') : ''; });
   document.addEventListener('click', (e) => {
@@ -285,7 +325,7 @@ window.FI = (function () {
     if (y == null || isNaN(y)) { out.textContent = 'Enter a valid number.'; return; }
     const k = FI.risk(y, fl, t0);
     const oz = (rows('ozet')[0] || {}), curve = rows('fi_curves').filter((c) => c.curve === 'Today');
-    const fitAt = curve.length ? curve.reduce((a, c) => Math.abs(c.tenor - r.years) < Math.abs(a.tenor - r.years) ? c : a).yield : null;
+    const fitAt = curve.length ? (() => { const b = d3.bisector((c) => c.tenor).left(curve, r.years); if (b <= 0) return curve[0].yield; if (b >= curve.length) return curve[curve.length - 1].yield; const p = curve[b - 1], q = curve[b]; return p.yield + (q.yield - p.yield) * (r.years - p.tenor) / (q.tenor - p.tenor); })() : null;
     const comp = (s) => s == null ? null : (Math.pow(1 + s / 100 / 365, 365) - 1) * 100;
     const items = [
       ['Dirty price', N(k.price, 3)], ['Yield (compounded)', PCT(y * 100)], ['Yield (simple, s.a.)', PCT((r.type === 'Bill' ? (Math.pow(1 + y, r.years) - 1) / r.years : 2 * (Math.sqrt(1 + y) - 1)) * 100)],
@@ -353,7 +393,7 @@ window.FI = (function () {
   dash.draw('fi-bench', (el) => {
     const h = rows('fi_hist'); if (!h.length) return fail(el, 'No history.');
     const col = { '1Y': C[4], '2Y': C[0], '5Y': C[1], '7Y': C[3] };
-    TT.chart(el, Object.keys(col).map((k) => ({ name: k + ' fitted', color: col[k], values: h.filter((r) => r.tenor === k).map((r) => ({ x: TT.parseD(r.date), y: r.yield })) })), { height: 230, yFmt: (v) => N(v, 0) + '%' });
+    TT.chart(el, Object.keys(col).map((k) => ({ name: k, color: col[k], values: h.filter((r) => r.tenor === k).map((r) => ({ x: TT.parseD(r.date), y: r.yield })) })), { height: 230, yFmt: (v) => N(v, 0) + '%' });
   });
   dash.draw('fi-liq', (el) => {
     const r = rows('fi_liq'); if (!r.length) return fail(el, 'No liquidity data.');
@@ -413,12 +453,13 @@ window.FI = (function () {
     const lim = Date.parse(all[all.length - 1] + 'T00:00:00Z') - 31 * 864e5;
     const dates = all.filter((d) => Date.parse(d + 'T00:00:00Z') >= lim); // statistics over the last month only
     const y = (d, t) => { const r = h.find((x) => x.date === d && x.tenor === t); return r ? r.yield : null; };
-    const exp12 = ((mk || [])[0] || {}).tufe_12a;
+    // two-year real yield: year one at the 12-month expectation, year two at the 24-month one
+    const exp12 = ((mk || [])[0] || {}).tufe_12a, exp24 = ((mk || [])[0] || {}).tufe_24a, exp2y = exp12 == null ? null : exp24 == null ? exp12 : (Math.sqrt((1 + exp12 / 100) * (1 + exp24 / 100)) - 1) * 100;
     const defs = [
       ['Benchmarks', '1Y yield', (d) => y(d, '1Y'), '%'], ['Benchmarks', '2Y yield', (d) => y(d, '2Y'), '%'], ['Benchmarks', '5Y yield', (d) => y(d, '5Y'), '%'], ['Benchmarks', '7Y yield', (d) => y(d, '7Y'), '%'],
       ['Curves', '2s5s', (d) => (y(d, '5Y') - y(d, '2Y')) * 100, 'bp'], ['Curves', '2s7s', (d) => (y(d, '7Y') - y(d, '2Y')) * 100, 'bp'], ['Curves', '5s7s', (d) => (y(d, '7Y') - y(d, '5Y')) * 100, 'bp'], ['Curves', '1s2s', (d) => (y(d, '2Y') - y(d, '1Y')) * 100, 'bp'],
       ['Butterflies', '2s5s7s', (d) => (2 * y(d, '5Y') - y(d, '2Y') - y(d, '7Y')) * 100, 'bp'], ['Butterflies', '1s2s5s', (d) => (2 * y(d, '2Y') - y(d, '1Y') - y(d, '5Y')) * 100, 'bp'],
-      ['Real', '1Y real (vs 12M CPI exp.)', (d) => exp12 == null ? null : ((1 + y(d, '1Y') / 100) / (1 + exp12 / 100) - 1) * 100, '%'], ['Real', '2Y real (vs 12M CPI exp.)', (d) => exp12 == null ? null : ((1 + y(d, '2Y') / 100) / (1 + exp12 / 100) - 1) * 100, '%']
+      ['Real', '1Y real (vs 12M CPI exp.)', (d) => exp12 == null ? null : ((1 + y(d, '1Y') / 100) / (1 + exp12 / 100) - 1) * 100, '%'], ['Real', '2Y real (vs 2-year CPI exp.)', (d) => exp2y == null ? null : ((1 + y(d, '2Y') / 100) / (1 + exp2y / 100) - 1) * 100, '%']
     ];
     return defs.map(([group, name, f, unit]) => {
       const s = dates.map((d) => f(d)).filter((v) => v != null && !isNaN(v));

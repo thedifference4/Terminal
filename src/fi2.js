@@ -27,7 +27,7 @@
       if (top) Object.keys(o.t).forEach((k) => { const d = o.t[k].date; if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Date.parse(top) - Date.parse(d) > 4 * 864e5) delete o.t[k]; }); });
     const us = by['United States'], de = by['Germany'];
     const y = (o, t) => o && o.t[t] ? o.t[t].y : null;
-    return Object.values(by).filter((o) => Object.values(o.t).some((v) => v.y != null)).map((o) => {
+    return Object.values(by).filter((o) => ['2Y', '5Y', '10Y', '30Y'].some((k) => o.t[k] && o.t[k].y != null)).map((o) => {
       const c = (cds || []).find((x) => x.country === o.raw) || {}; const rt = (rat || []).find((x) => x.country === o.raw) || {};
       const y10 = y(o, '10Y'), p10 = o.t['10Y'] ? o.t['10Y'].p : null;
       const t10 = o.t['10Y'] || Object.values(o.t).sort((a, b) => (a.date < b.date ? 1 : -1))[0] || {};
