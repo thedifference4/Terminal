@@ -47,12 +47,14 @@ class Busy(Exception):
 
 
 def query(layer, params, tries=6):
-    url = BASE + layer + '/FeatureServer/0/query?' + urllib.parse.urlencode(dict({'f': 'json'}, **params))
+    url, body = BASE + layer + '/FeatureServer/0/query', urllib.parse.urlencode(dict({'f': 'json'}, **params))
+    if len(body) < 1500:  # a longer address is answered with 404, so long queries go in the request body
+        url, body = url + '?' + body, None
     err = None
     for a in range(tries):
         try:
             try:
-                with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
+                with urllib.request.urlopen(urllib.request.Request(url, headers=UA, data=body.encode() if body else None), timeout=90) as r:
                     j = json.load(r)
             except urllib.error.HTTPError as e:
                 if e.code != 429:
