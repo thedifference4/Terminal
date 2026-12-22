@@ -1,6 +1,6 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-22 19:03 Istanbul
+updated: 2026-12-22 20:06 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
@@ -33,7 +33,7 @@ metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl va
 vix	OYNAKLIK	Wall Street'in korku endeksi VIX 17,6'da bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
 cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 283 baz puan seviyesinde; son bir aydaki değişim %—.	piyasa	credit		2	
 breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %12 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 41, teknik görünümü olumlu hisse sayısı 16.	ısı	heat	BIST	2	
-breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %55 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
+breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %54 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
 fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde TUPRS, ALARK ve AHGAZ yer alıyor.	skor	heat	TEMEL	2	
 fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: GUBRF, ALBRK, MAVI, LMKDC. Bu hisselerde temel skor 100 üzerinden 72 puana kadar çıkıyor.	skor	heat	TEMEL	1	
 fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,7 medyan F/K ile Finans, en pahalısı 21,7 F/K ile Metal ve madencilik oldu.	skor	heat	TEMEL	1	
