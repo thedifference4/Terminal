@@ -68,7 +68,7 @@
         if (c === 'n' || c === 'iss' || c === 'cls') { td.textContent = (c === 'cls' && CN[v]) || v || '—'; td.className = 'mu'; td.style.cssText = 'max-width:' + (c === 'n' ? 260 : 140) + 'px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap'; td.title = v || ''; return; }
         if (c === 'm') { td.textContent = x.m === 'bist' ? 'BIST' : 'US'; td.className = 'mu'; return; }
         td.className = 'r';
-        if (c === 'aum') td.textContent = BN(v); else if (c === 'px') td.textContent = N(v, 2); else if (c === 'er' || c === 'dy') td.textContent = isN(v) ? N(v, 2) : '—';
+        if (c === 'aum') td.textContent = x.m === 'bist' ? BN(v).replace('$', '₺') : BN(v); else if (c === 'px') td.textContent = N(v, 2); else if (c === 'er' || c === 'dy') td.textContent = isN(v) ? N(v, 2) : '—';
         else { td.textContent = PC(v); if (isN(v)) td.classList.add(v > 0 ? 'up' : v < 0 ? 'dn' : 'mu'); }
       });
     });

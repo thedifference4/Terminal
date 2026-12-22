@@ -139,6 +139,9 @@ def returns(keep, tr):
             if (dt.datetime.now() - end).days > 7:
                 continue
             day = pd.Timestamp(dt.datetime.now(TZ).date())
+            wk = s[s.index <= day - pd.Timedelta(days=7)]   # broken Yahoo history (GMSTR: a unit split shown as +792% in a week)
+            if len(wk) and r.get('w1') is not None and abs((float(s.iloc[-1]) / float(wk.iloc[-1]) - 1) * 100 - r['w1']) > 30:
+                continue
             at = {'w1': day - pd.Timedelta(days=7), 'm1': day - pd.DateOffset(months=1), 'm3': day - pd.DateOffset(months=3),
                   'ytd': pd.Timestamp(day.year - 1, 12, 31), 'y1': day - pd.DateOffset(years=1)}
             for k, d in at.items():
@@ -166,6 +169,8 @@ def main():
         keep = {s: r for s, r in us.items() if (r.get('aum') or 0) >= MIN_AUM}
     else:  # no AUM field: the most traded (dollar volume)
         keep = dict(sorted(us.items(), key=lambda kv: -(kv[1].get('vol') or 0) * (kv[1].get('px') or 0))[:1200])
+    # over-the-counter lines of foreign funds (…F tickers): not US-listed, days without a trade, so their returns mean little
+    keep = {s: r for s, r in keep.items() if r.get('x') != 'OTC'}
     miss = sorted(followed() - set(keep))
     for s in miss:
         if s in us:
