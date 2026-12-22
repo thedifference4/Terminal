@@ -14,7 +14,7 @@
   const CASH = [['path', 'Market-priced path'], ['flat', 'TLREF stays'], ['survey', 'CBRT survey path'], ['mine', 'My view']];
   // Withholding tax of an individual (Income Tax Law, provisional art. 67). Lira government securities: 0% if bought by 31 Dec 2026 (Presidential Decree 11444,
   // Official Gazette 20 Jun 2026), 10% without an extension. Money market funds: 17.5% (Decree 10041, 9 Jul 2025). Update when a decree changes them.
-  const TAX = { until: '2026-12-31', bond: 0, after: 10, cash: 17.5 }, today = new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10), inWin = today <= TAX.until;
+  const TAX = { until: '2026-12-31', bond: 0, after: 10, cash: 17.5 }, today = new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10), inWin = today <= TAX.until; window.TTbondTax = TAX;
   const KIND = { fix: ['Fixed', '#ffa028'], bill: ['Bill', '#3cc8f0'], tl: ['TLREF', '#2ee66b'], auc: ['Auction rate', '#c86bff'], cpi: ['CPI-linked', '#ff6b9a'] };
   const st = { h: 91, cash: 'path', f: 'all', sort: 'ex', dir: -1, sel: null, win: 183, amt: 1e6, tax: 0, tb: inWin ? TAX.bond : TAX.after, tc: TAX.cash, end: null, y2: null };
   try { st.tax = +localStorage.getItem('tt-bk-tax') || 0; } catch (e) { /* no storage */ }
@@ -66,6 +66,8 @@
     if (!memo.alt) memo.alt = model(!st.tax); const o = memo.alt && memo.alt.rows.filter((r) => (r.k === 'fix' || r.k === 'bill') && isN(r.ex)), ow = o ? o.filter((r) => r.ex > 0).length : 0;
     if (o) e.append(st.tax ? ' Before tax ' + (ow || 'none') + ' of ' + o.length + ' would.' : ' After tax for an individual (' + N(st.tb, 0) + '% on the bonds, ' + N(st.tc, 1) + '% on a money market fund) ', st.tax ? '' : b((ow || 'none') + ' of ' + o.length + (ow === 1 ? ' does.' : ' do.')));
     if (st.tax && st.tb === TAX.bond && inWin) e.append(' The 0% rate covers bonds bought by ' + TT.dt(TAX.until) + '; it was extended several times before.'); if (st.tax && !inWin) e.append(' The 0% rate ended on ' + TT.dt(TAX.until) + ' in the rules this page knows: check for an extension and correct the rate.'); });
+
+  window.TTbondPick = (isin) => { st.sel = isin; st.f = 'all'; redraw(true); };
 
   // ---------- table ----------
   const COLS = [['isin', 'Bond', ''], ['k', 'Type', ''], ['maturity', 'Maturity', ''], ['years', 'Years', 'r'], ['price', 'Price', 'r', 'CBRT indicative value, dirty, per 100'], ['y', 'Yield', 'r', 'annual, to maturity; floaters on the market-priced TLREF path, CPI-linked bonds with the inflation of the CBRT survey (≈)'], ['d1', '1D', 'r', 'yield change, bp (real yield for CPI-linked bonds)'], ['d30', '1M', 'r', 'yield change, bp'], ['rc', 'vs curve', 'r', 'bp above (cheap) or below (rich) the fitted curve'], ['tot', 'Return', 'r', 'over the chosen period; curve unchanged unless you enter a 2Y yield; margins and real yields unchanged'], ['ex', 'vs overnight', 'r', 'return minus overnight money, percentage points'], ['be', 'Room', 'r', 'move of the curve, bp, after which the bond only equals overnight money; negative = yields have to fall']];
