@@ -157,11 +157,11 @@ C('fx_tablo', ['fx'], (fx) => {
   if (eur) add('EUR/TRY', eur.last, eur.as_of, 4);
   if (gbp) add('GBP/TRY', gbp.last, gbp.as_of, 4);
   if (chf) add('CHF/TRY', chf.last, chf.as_of, 4);
-  if (jpy) add('100 JPY/TRY', jpy.last, jpy.as_of, 4);
+  if (jpy) add('100 JPY/TRY', jpy.last * 100, jpy.as_of, 2);
   if (eur && usd) add('EUR/USD', eur.last / usd.last, eur.as_of, 4);
   if (gbp && usd) add('GBP/USD', gbp.last / usd.last, gbp.as_of, 4);
   if (chf && usd) add('USD/CHF', usd.last / chf.last, usd.as_of, 4);
-  if (jpy && usd) add('USD/JPY', usd.last / jpy.last * 100, usd.as_of, 2);
+  if (jpy && usd) add('USD/JPY', usd.last / jpy.last, usd.as_of, 1);
   return out;
 });
 

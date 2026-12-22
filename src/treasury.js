@@ -161,6 +161,7 @@
       x.sum = s.length >= 2 ? d3.sum(s) : null; x.n = s.length; x.verdict = x.sum == null ? null : x.sum <= -2 ? 'Weak' : x.sum === -1 ? 'A bit weak' : x.sum === 0 ? 'Usual' : x.sum === 1 ? 'A bit strong' : 'Strong'; });
     scM = { key, v: L }; return L;
   };
+  window.TTauct = scores;
   dash.draw('au-sc', (tb) => { tb.replaceChildren(); const L = scores().slice().reverse().slice(0, 30); if (!L.length) { empty(tb, 11, 'No auction results yet.'); return; }
     L.forEach((x) => { const tr = tb.insertRow(), pr = (v, u, d, bad, sfx, sg) => { const c = cell(tr, isN(v) ? (sg ? SN(v, d) : N(v, d)) + (sfx || '') : '—', 'r'); if (isN(v) && isN(u)) { c.title = 'usual for this kind: ' + (sg ? SN(u, d) : N(u, d)) + (sfx === '×' ? sfx : ''); if (bad(v, u) > 0) c.classList.add('dn'); else if (bad(v, u) < 0) c.classList.add('up'); } cell(tr, isN(u) ? (sg ? SN(u, d) : N(u, d)) + (sfx === '×' ? sfx : '') : '—', 'r mu'); };
       cell(tr, dL(x.a.date), 'mu'); const v = cell(tr, x.verdict || '—', x.sum < 0 ? 'dn' : x.sum > 0 ? 'up' : 'mu'); v.title = x.n ? x.n + ' measures compared' : 'fewer than three earlier auctions of this kind'; const c = cell(tr, x.a.isin, 'hi'); c.title = ins(x.a.desc) + ' · ' + tenor(days(x.a.value, x.a.mat)); cell(tr, CLN[x.k], 'yl');

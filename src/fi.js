@@ -306,26 +306,6 @@ window.FI = (function () {
     });
   });
 
-  // Screener
-  let scrFilter = 'all', scrSort = { k: 'years', dir: 1 };
-  dash.draw('fi-screener', (tb) => {
-    tb.replaceChildren();
-    let b = rows('fi_bonds').slice();
-    b = b.filter((r) => scrFilter === 'all' || (scrFilter === 'bill' && r.type === 'Bill') || (scrFilter === 's' && r.type === 'Bond' && r.years < 2) || (scrFilter === 'm' && r.years >= 2 && r.years < 5) || (scrFilter === 'l' && r.years >= 5));
-    b.sort((x, y) => ((x[scrSort.k] ?? -1e9) > (y[scrSort.k] ?? -1e9) ? 1 : -1) * scrSort.dir);
-    b.forEach((r) => {
-      const tr = tb.insertRow(); tr.style.cursor = 'pointer'; tr.addEventListener('click', () => { const s = document.querySelector('#fi-calc-bond'); if (s) { s.value = r.isin; s.dispatchEvent(new Event('change')); s.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } });
-      cell(tr, r.isin, 'hi'); cell(tr, r.type, r.type === 'Bill' ? 'cy' : ''); cell(tr, TT.dt(r.maturity)); cell(tr, N(r.years, 2), 'r'); cell(tr, r.coupon == null ? '—' : PCT(r.coupon), 'r'); cell(tr, N(r.price, 3), 'r');
-      cell(tr, PCT(r.ytm), 'r yl'); cell(tr, PCT(r.simple), 'r'); cell(tr, N(r.mod_dur, 2), 'r'); cell(tr, N(r.convexity, 2), 'r'); cell(tr, N(r.dv01, 0), 'r');
-      ['chg_1d', 'chg_1w', 'chg_1m'].forEach((k) => tone(cell(tr, BP(r[k]), 'r'), r[k], true));
-      const rc = cell(tr, r.rich_cheap == null ? '—' : BP(r.rich_cheap) + (r.rich_cheap > 15 ? ' cheap' : r.rich_cheap < -15 ? ' rich' : ''), 'r'); tone(rc, r.rich_cheap);
-    });
-  });
-  document.addEventListener('click', (e) => {
-    const f = e.target.closest && e.target.closest('[data-scr]'); if (f) { scrFilter = f.dataset.scr; document.querySelectorAll('[data-scr]').forEach((x) => x.setAttribute('aria-pressed', String(x === f))); dash.draw('fi-screener'); return; }
-    const h = e.target.closest && e.target.closest('th[data-sort]'); if (h) { const k = h.dataset.sort; scrSort = { k, dir: scrSort.k === k ? -scrSort.dir : 1 }; dash.draw('fi-screener'); }
-  });
-
   // Yield & spread calculator
   dash.draw('fi-calc-bond', (sel) => {
     const b = rows('fi_bonds'); const cur = sel.value;
@@ -350,7 +330,7 @@ window.FI = (function () {
     const items = [
       ['Dirty price', N(k.price, 3)], ['Yield (compounded)', PCT(y * 100)], ['Yield (simple, s.a.)', PCT((r.type === 'Bill' ? (Math.pow(1 + y, r.years) - 1) / r.years : 2 * (Math.sqrt(1 + y) - 1)) * 100)],
       ['Macaulay duration', N(k.mac, 3) + ' yrs'], ['Modified duration', N(k.mod, 3)], ['Convexity', N(k.conv, 3)], ['DV01 per 1mn TRY', 'TRY ' + N(k.dv01 * 1e4, 0)],
-      ['Rich/cheap vs fitted curve', fitAt == null ? '—' : BP(Math.round((y * 100 - fitAt) * 100)) + ' bp'],
+      ['Rich/cheap vs fitted curve', r.rich_cheap != null ? BP(Math.round(r.rich_cheap + (y * 100 - r.ytm) * 100)) + ' bp' : fitAt == null ? '—' : BP(Math.round((y * 100 - fitAt) * 100)) + ' bp'],
       ['Spread to TLREF (comp.)', oz.tlref == null ? '—' : BP(Math.round((y * 100 - comp(oz.tlref)) * 100)) + ' bp'],
       ['Spread to CBRT AWFC (comp.)', oz.aofm == null ? '—' : BP(Math.round((y * 100 - comp(oz.aofm)) * 100)) + ' bp'],
       ...(window.PRC ? window.PRC.yasSpreads(fl, t0, y, k.price) : []),
