@@ -370,7 +370,7 @@ def groups():
             fh.write('\n'.join(extra) + '\n')
     today = dt.datetime.now(TZ).date()
     log = []
-    guard = Guard(20)
+    guard = Guard(28)
     for line in (DATA45 / 'groups.tsv').read_text(encoding='utf-8').splitlines():
         if guard.stop():
             break
@@ -431,7 +431,8 @@ def groups():
                 break
             items.extend(got)
         if items is None:
-            guard.row += 1
+            if 'HTTP Error 4' not in err:   # a withdrawn group (400) says nothing about the server: three of them in a row used to stop every later group
+                guard.row += 1
             log.append(f'{dg}: FAILED {err}')
             continue
         guard.row = 0
