@@ -40,7 +40,8 @@
 
   function animate(root) {
     if (!root || !TT.motion()) return;
-    root.querySelectorAll('.pn').forEach((p, i) => { if (p.offsetParent === null) return; p.classList.remove('enter'); void p.offsetWidth; p.style.animationDelay = (i * 50) + 'ms'; p.classList.add('enter'); });
+    // the delay counts the panels in sight only: counting hidden ones left the last tabs blank for seconds
+    const L = Array.from(root.querySelectorAll('.pn')).filter((p) => p.offsetParent !== null); L.forEach((p) => p.classList.remove('enter')); void root.offsetWidth; L.forEach((p, i) => { p.style.animationDelay = Math.min(i, 5) * 30 + 'ms'; p.classList.add('enter'); });
   }
   function applyFn(page) {
     const fns = fnsIn(page); if (!fns.length) return;

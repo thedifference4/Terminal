@@ -106,7 +106,7 @@
   dash.draw('au-ych', (host) => {
     const A = HZ().auctions || []; const S = [['bill', 'T-bills', '#3cc8f0'], ['f2', 'Fixed ~2Y', '#ffa028'], ['f5', 'Fixed ~5Y', '#2ee66b'], ['f10', 'Fixed ~10Y', '#c792ea'], ['frn', 'TLREF / FRN', '#ff6b6b']];
     TT.chart(host, S.map(([k, n, c]) => ({ name: n, color: c, width: 1.4, dots: true, values: A.filter((a) => cls(a) === k && isN(a.y)).map((a) => ({ x: new Date(a.date + 'T00:00:00Z'), y: a.y })) })).filter((s) => s.values.length),
-      { height: 220, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%', empty: 'No auctions yet.' });
+      { height: 340, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%', empty: 'No auctions yet.' });
   });
 
   // AUCR 2: scorecard. Each auction is held against earlier auctions of the same kind, not against a fixed bar: the auction yield
@@ -189,7 +189,7 @@
   const kindOld = (box, k, d) => { const K = scores().filter((q) => q.k === k && q.a.date < d).slice(-8); if (K.length > 1) earlier(box, K, k, 'Earlier auctions of the same kind' + (CLN[k] ? ', ' + CLN[k].toLowerCase() : ''), 190); };
   function earlier(box, E, k, title, mh) { if (!E.length) return; box.append(el('div', { cls: 'bk-sub', text: title })); const w = el('div', { cls: 'tw' }); w.style.cssText = 'max-height:' + (mh || 132) + 'px;overflow:auto'; const t = el('table', { cls: 'tb sticky bk-t' }), h = t.createTHead().insertRow(), b = t.createTBody(); ['Date', 'Yield', 'Over market, bp', 'Bid/cover', 'Sold, TRY bn', 'Demand'].forEach((q, i) => h.appendChild(el('th', { text: q, cls: i && i < 5 ? 'r' : '' })));
     E.slice().reverse().forEach((x) => { const tr = b.insertRow(); cell(tr, dL(x.a.date), 'mu'); cell(tr, N(x.a.y) + '%', 'r'); cell(tr, SN(x.conc, 0), 'r'); cell(tr, isN(x.cv) ? N(x.cv) + '×' : '—', 'r'); cell(tr, N(x.a.sold / 1e3, 1), 'r'); cell(tr, x.verdict || '—', x.sum < 0 ? 'dn' : x.sum > 0 ? 'up' : 'mu'); }); w.append(t); box.append(w); }
-  dash.draw('au-sc-ch', (host) => { const L = scores(); TT.chart(host, [['f2', '#ffa028'], ['f5', '#2ee66b'], ['f10', '#c792ea']].map(([k, c]) => ({ name: CLN[k], color: c, width: 1.4, dots: true, values: L.filter((x) => x.k === k && isN(x.conc)).map((x) => ({ x: new Date(x.a.date + 'T00:00:00Z'), y: x.conc })) })).filter((s) => s.values.length), { height: 230, yFmt: (v) => N(v, 0), tipFmt: (v) => SN(v, 0) + ' bp', refs: [{ y: 0, label: 'market value' }], empty: 'No auctions yet.' }); });
+  dash.draw('au-sc-ch', (host) => { const L = scores(); TT.chart(host, [['f2', '#ffa028'], ['f5', '#2ee66b'], ['f10', '#c792ea']].map(([k, c]) => ({ name: CLN[k], color: c, width: 1.4, dots: true, values: L.filter((x) => x.k === k && isN(x.conc)).map((x) => ({ x: new Date(x.a.date + 'T00:00:00Z'), y: x.conc })) })).filter((s) => s.values.length), { height: 340, yFmt: (v) => N(v, 0), tipFmt: (v) => SN(v, 0) + ' bp', refs: [{ y: 0, label: 'market value' }], empty: 'No auctions yet.' }); });
 
   // DEBT 1–3: borrowing vs domestic debt service (history + plan)
   const RB = { n: 24 };
