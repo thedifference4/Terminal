@@ -179,7 +179,7 @@
     if (tr) s.push('Quoted semi-annually, like US Treasuries; GOVT shows the same bonds at annual compounding, 3–4 points higher.'); box.append(el('p', 'bk-v', s.join(' ')));
     const kvb = el('div', 'kv bk-kv'), add = (l, v, c, tn, inv) => { const d = el('div'); d.append(el('div', 'l', l)); const y = el('div', 'v', v); if (tn != null) tone(y, tn, inv); d.append(y, el('div', 'c', c || ' ')); kvb.append(d); };
     add('10Y', Y(r.y10) + (r.y10 == null ? '' : '%'), BP(r.chg10) + ' bp 1D · ' + BP(r.w10) + ' bp 1W'); add('2Y', Y(r.y2) + (r.y2 == null ? '' : '%'), '2s10s ' + BP(r.s2s10) + ' bp'); add('vs US / Bund 10Y', BP(r.vs_ust), 'bp · vs Bund ' + BP(r.vs_bund));
-    add('Ratings', r.sp || '—', 'Moody’s ' + (r.moodys || '—') + ' · Fitch ' + (r.fitch || '—')); add('5Y CDS', r.cds == null ? '—' : N(r.cds, 0) + ' bp', r.cds == null ? 'not quoted here' : 'dollar default risk'); add('30Y', Y(r.y30) + (r.y30 == null ? '' : '%'), r.s5s30 == null ? '' : '5s30s ' + BP(r.s5s30) + ' bp'); box.append(kvb);
+    add('Ratings', r.sp || '—', 'Moody’s ' + (r.moodys || '—') + ' · Fitch ' + (r.fitch || '—')); add('5Y CDS', r.cds == null ? '—' : N(r.cds, 0) + ' bp', r.cds == null ? 'not quoted here' : 'dollar default risk' + (() => { const h = rows('cds_hist').filter((x) => x.country === (r.country === 'Türkiye' ? 'Turkey' : r.country)).map((x) => String(x.date)).sort().pop(); return h ? ' · quote of ' + TT.dt(h) : ''; })()); add('30Y', Y(r.y30) + (r.y30 == null ? '' : '%'), r.s5s30 == null ? '' : '5s30s ' + BP(r.s5s30) + ' bp'); box.append(kvb);
     const cur = (c, name, color, w, dash_) => ({ name, color, width: w, dots: !dash_, dash: dash_, values: curveOf(c) }), S = [cur(r.raw, r.country, '#ffa028', 2.2)]; if (!tr && r.y10 < 20) { if (r.raw !== 'United States') S.push(cur('United States', 'United States', '#ff6b9a', 1.3, true)); if (r.raw !== 'Germany') S.push(cur('Germany', 'Germany', '#3cc8f0', 1.3, true)); }
     if (S[0].values.length > 2) { box.append(el('div', 'bk-sub', 'Yield curve' + (S.length > 1 ? ' against the US and Germany' : ''))); const c = el('div', 'tt-chart'); c.style.minHeight = '180px'; box.append(c); TT.xy(c, S.filter((x) => x.values.length > 1), { height: 180, xFmt: (v) => v === 0 ? '0' : N(v, 0) + 'Y', yFmt: (v) => N(v, 1) + '%', tipX: (v) => (v < 1 ? N(v * 12, 0) + 'M' : N(v, 0) + 'Y'), tipY: (v) => N(v, 3) + '%' }); }
     // the US has a year of daily par yields; everyone else our own readings since 3 Dec 2026
@@ -398,7 +398,7 @@
     ['UST history', () => meta('us_yh'), 4, 'Yahoo Finance weekly closes, hourly feed'],
     ['Bond ETFs', () => meta('gq1'), 3, 'Yahoo Finance quotes'],
     ['News', () => meta('news'), 3, 'Google News RSS, four times a day'],
-    ['CDS', () => meta('cds'), 4, 'Investing.com, hourly on weekdays; rows keep their own quote date'],
+    ['CDS, Türkiye', () => rows('cds_hist').filter((r) => r.country === 'Turkey').map((r) => iso(r.date)).filter(Boolean).sort().pop() || null, 5, 'Investing.com, read hourly on weekdays; the date is that of the quote, which the source publishes one or two days late'],
     ['Ratings', () => meta('ratings'), 120, 'compiled snapshot (manual); agency actions are rare'],
   ];
   dash.draw('fi-status', (el) => {
