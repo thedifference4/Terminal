@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-23 15:02 Istanbul
+updated: 2026-12-23 16:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-23	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1715843
+2026-12-23	TAVHL	Yatırım	Almatı Havalimanı Pay Alımının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715834
+2026-12-23	MAVI	Sermaye	Sermaye Azaltımına İlişkin SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1715828
+2026-12-23	EKOFA	Finansman	TRFEKOFA2610 ISIN kodlu bono itfası.	KAP	https://www.kap.org.tr/tr/Bildirim/1715826
+2026-12-23	INTET	Özel durum	Ankara-Kırıkkale-Delice Otoyolu Projesi İşlerinin Kapsamının Genişletilmesine İlişkin Teklifimizin Onaylanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715810
+2026-12-23	IEYHO	Sermaye	Dolaylı iştirakimizin sermaye artırımı hk.da	KAP	https://www.kap.org.tr/tr/Bildirim/1715808
 2026-12-23	EUPWR	Özel durum	Ortaklığımızın Yeni İş Gelişmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715805
 2026-12-23	PA1	Ortak işlemi	Pay Alım Satım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715790
 2026-12-23	VAKVK	Finansman	TRDVVRKA2923 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715789
@@ -34,7 +40,6 @@ date	code	type	summary	source	url
 2026-12-23	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1715570
 2026-12-23	AKM	Finansman	23.12.2026 Vadeli Borçlanma Aracının İtfası (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715539
 2026-12-23	TAC	Finansman	TRFTCMDA2625 Bono İtfa Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715527
-2026-12-23	NRBNK	Finansman	TRSNURLA2728 ISIN Kodlu Tahvil Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715520
 2026-12-23	MIATK	Özel durum	BIST Pay Endeksleri Dönemsel Değişikliklerine İlişkin Başvurumuz Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715518
 2026-12-23	LINK	Özel durum	Kent Güvenlik Yönetim Sistemi (KGYS) Genişleme Projesinin Başarıyla Tamamlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715515
 2026-12-23	GPO	Ortak işlemi	Pay Alım Satım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1715507
@@ -159,9 +164,4 @@ date	code	type	summary	source	url
 2026-12-21	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1714128
 2026-12-21	OFSYM	Özel durum	Lidaş Adana Lisanslı Depo Faaliyete Başlaması	KAP	https://www.kap.org.tr/tr/Bildirim/1714088
 2026-12-21	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1714075
-2026-12-21	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1714068
-2026-12-21	MAGEN	Satış	Pay Satışları Hakkında Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1714024
-2026-12-21	KBORU	Yeni iş	Yeni İş Sözleşmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1714019
-2026-12-21	ODAS	Özel durum	BIST Sürdürülebilirlik Endeksi?ne Dahil Olunması	KAP	https://www.kap.org.tr/tr/Bildirim/1714017
-2026-12-21	YONGA	Özel durum	So-Mass Markamız Kapsamında İstanbul'da Deneyim Merkezi Açılmasına İlişkin Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1714014
 ```
