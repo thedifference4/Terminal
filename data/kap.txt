@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-23 12:00 Istanbul
+updated: 2026-12-23 13:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-23	EGSER	Özel durum	Toplu İş Sözleşmesi Görüşmelerine Başlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715721
+2026-12-23	DCTTR	Yatırım	Bağlı Ortaklık GES Yatırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715716
+2026-12-23	OTKAR	Sermaye	Tahsisli Sermaye Artırımına İlişkin Borsa İstanbul A.Ş. Başvurusu Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715714
+2026-12-23	ISMEN	Finansman	Borçlanma Aracı İhracı-Satışın Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715702
+2026-12-23	TMKS	Finansman	TMKŞ Tarfin Birinci Varlık Finansmanı Fonu (TRPTMKTK2615) Kısmi Ödeme Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1715700
 2026-12-23	CRDFA	Özel durum	Şube Kapanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715683
 2026-12-23	CANTE	Yönetim	Olağan Genel Kurul Toplantısı Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1715631
 2026-12-23	BRGFK	Finansman	TRFBUFKA2615 ISIN Kodlu Bono 2.Kupon ve Anapara Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715628
@@ -24,7 +29,6 @@ date	code	type	summary	source	url
 2026-12-23	GPO	Ortak işlemi	Pay Alım Satım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1715507
 2026-12-23	ARDYZ	Yeni iş	Veri merkezi yapay zekâ yazılım altyapısı bilişim ürünlerinin tedarik siparişi hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715503
 2026-12-23	VDFAS	Finansman	2.Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1715501
-2026-12-23	OTKAR	Sermaye	Tahsisli Sermaye Artırımına İlişkin SPK Onayı hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715496
 2026-12-23	CWENE	Özel durum	Yeni Nesil Yüksek Verimli Güneş Hücresi Patent Tescili Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715487
 2026-12-23	ARDYZ	Geri alım	22.12.2026 Tarihli Hisse Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1715486
 2026-12-23	LIDFA	Finansman	TRFLDFK42726 ISIN Kodlu Bono Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1715484
@@ -76,10 +80,8 @@ date	code	type	summary	source	url
 2026-12-22	GLCVY	Özel durum	İhale sonrası Devir ve Temlik İşlemlerinin tamamlanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715325
 2026-12-22	EKOFA	Finansman	TRFEKOFA2610 ISIN kodlu Bono 2. kupon faiz oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1715324
 2026-12-22	TRALT	Özel durum	Birleşmiş Milletler Küresel İlkeler Sözleşmesi (UN Global Compact) İmzacısı Olunması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715322
-2026-12-22	AKCVR	Finansman	BASK Sonucu İtfa Tarihinin Revize Edilmesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715321
 2026-12-22	PRDGS	Yönetim	Genel Müdür Ataması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715317
 2026-12-22	KAYSE	Özel durum	Katılım Finansı İlkeleri Bilgi Formu	KAP	https://www.kap.org.tr/tr/Bildirim/1715316
-2026-12-22	NURVK	Finansman	WorqCompany Dış Ticaret A.Ş. Gerçekleşmeyen Getiri Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715314
 2026-12-22	ALBTN	Yönetim	Bağımsız denetim kuruluşu seçiminin tescili ve ilanı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715313
 2026-12-22	ISMEN	Birleşme	Futurance Kripto Varlık Alım Satım Platformu Anonim Şirketi Paylarının Satın Alınmasına İlişkin Kapanış İşlemleri.	KAP	https://www.kap.org.tr/tr/Bildirim/1715306
 2026-12-22	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1715230
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-21	KCAER	Özel durum	Avrupa Birliği?nin Made in Europe Düzenlemesi Hakkında Basında Yer Alan Haberlere İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1714013
 2026-12-21	MIATK	Yatırım	Tripy ile ABD Merkezli Bir Şirket Arasında Veri Merkezi Yatırımları Konusunda Münhasırlık Sözleşmesi Hak.	KAP	https://www.kap.org.tr/tr/Bildirim/1714012
 2026-12-21	GRSEL	Özel durum	Yeni Kazanılan İhaleler (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714009
-2026-12-21	ORZAX	Yatırım	Özbekistan'da Gummy Üretim Tesisine İlişkin Sözleşmelerin İmzalanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1713988
-2026-12-21	ASTOR	Yeni iş	Yeni Tedarik Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713979
 ```
