@@ -12,6 +12,8 @@ import time
 
 import requests
 
+from chain import bundle
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data' / 'cbrt_targets.txt'
 BASE = 'https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Publications/Reports/Inflation+Report/{y}/Inflation+Report+{y}+-+{q}'
@@ -21,11 +23,11 @@ S = requests.Session()
 S.headers.update(UA)
 
 
-def get(url, n=4):
+def get(url, n=2):
     """The site drops some connections: a few quiet retries, then the caller gives up."""
     for i in range(n):
         try:
-            return S.get(url, timeout=90)
+            return S.get(url, timeout=90, verify=bundle('www.tcmb.gov.tr'))
         except requests.RequestException as e:
             print('  try', i + 1, type(e).__name__, str(getattr(e, '__context__', '') or e)[-170:])
             if i == n - 1:
