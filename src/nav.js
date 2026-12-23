@@ -48,7 +48,16 @@
     const sec = document.getElementById(page);
     sec.querySelectorAll(':scope > .fsub').forEach((s) => { s.hidden = s.dataset.fn !== fnOf[page]; });
     sec.querySelectorAll(':scope > .fnbar button[data-fn]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.fn === fnOf[page])));
+    group(sec, page);
   }
+  // a tab that holds several functions ([data-grp]): its functions ([data-g]) show in the same bar while it is open; it reopens on the one used last
+  const grpOf = {}; try { Object.assign(grpOf, JSON.parse(localStorage.getItem('tlft-grp') || '{}')); } catch (e) { /* storage blocked */ }
+  function group(sec, page) {
+    const on = sec.querySelector(':scope > .fnbar [data-g][data-fn="' + fnOf[page] + '"]'), g = on && on.dataset.g; if (g) { grpOf[g] = on.dataset.fn; try { localStorage.setItem('tlft-grp', JSON.stringify(grpOf)); } catch (e) { /* ignore */ } }
+    sec.querySelectorAll(':scope > .fnbar [data-grp]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.grp === g)));
+    let first = true; sec.querySelectorAll(':scope > .fnbar [data-g]').forEach((b) => { b.hidden = b.dataset.g !== g; b.classList.toggle('f1', !b.hidden && first); if (!b.hidden) first = false; });
+  }
+  const lastIn = (g) => { const L = Array.from(document.querySelectorAll('.fnbar [data-g="' + g + '"]')), b = L.find((x) => x.dataset.fn === grpOf[g]) || L[0]; return b ? b.dataset.fn : null; };
   function render(root) {
     animate(root);
     TT.anim = true; if (window.TTrun) window.TTrun(); TT.anim = false;
@@ -106,6 +115,7 @@
   function go(text) {
     const v = String(text || '').trim().toUpperCase().replace(/\s*<?GO>?$/, '');
     if (!v) return false;
+    const gb = /^[A-Z]+$/.test(v) && document.querySelector('.fnbar [data-grp="' + v + '"]'); if (gb) { show(gb.closest('section.page').id, lastIn(v)); return true; }
     let t = ALIAS[v];
     if (!t) { for (const p of PAGES) if (fnsIn(p).includes(v)) { t = [p, v]; break; } }
     if (!t) return false;
@@ -119,6 +129,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.addEventListener('click', () => { show(b.dataset.tab); }));
     document.querySelectorAll('.fnbar button[data-fn]').forEach((b) => b.addEventListener('click', () => setFn(b.dataset.fn)));
+    document.querySelectorAll('.fnbar button[data-grp]').forEach((b) => b.addEventListener('click', () => setFn(lastIn(b.dataset.grp))));
     document.querySelectorAll('[data-uni-btn]').forEach((b) => b.addEventListener('click', () => { setUni(b.dataset.uniBtn); render(document.getElementById('equity')); }));
     try { const u = localStorage.getItem('tlft-uni'); if (u) setUni(u); } catch (e) { /* ignore */ }
     const cmd = document.getElementById('cmd');
