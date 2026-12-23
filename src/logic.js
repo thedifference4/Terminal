@@ -24,6 +24,8 @@
     return { columns: head, rows };
   };
   // Borsa ```tsv block. Cells that look like JSON arrays are parsed.
+  // sector names in the fundamentals files are Turkish; the page shows the TradingView names
+  const SEC_EN = { 'Finans': 'Finance', 'Elektronik teknoloji': 'Electronic Technology', 'Teknoloji hizmetleri': 'Technology Services', 'Sağlık teknolojisi': 'Health Technology', 'Dayanıklı tüketim': 'Consumer Durables', 'Dayanıksız tüketim': 'Consumer Non-Durables', 'Tüketici hizmetleri': 'Consumer Services', 'Perakende': 'Retail Trade', 'Enerji hammaddeleri': 'Energy Minerals', 'Metal ve madencilik': 'Non-Energy Minerals', 'Proses sanayi': 'Process Industries', 'İmalat': 'Producer Manufacturing', 'Endüstriyel hizmetler': 'Industrial Services', 'Ulaştırma': 'Transportation', 'Kamu hizmetleri (enerji)': 'Utilities', 'İletişim': 'Communications', 'Dağıtım': 'Distribution Services', 'Ticari hizmetler': 'Commercial Services', 'Sağlık hizmetleri': 'Health Services', 'Diğer': 'Miscellaneous' };
   const tsv = ({ answer }) => {
     const text = toText(answer);
     const m = text.match(/```tsv\s*\n([\s\S]*?)```/);
@@ -40,7 +42,7 @@
       head.forEach((h, i) => {
         const v = (c[i] || '').trim();
         if (v.startsWith('[') || v.startsWith('{')) { try { o[h] = JSON.parse(v); return; } catch (e) { /* keep text */ } }
-        o[h] = (h === 'date' || h === 'time' || h === 'as_of' || h === 'previous' || h === 'symbol' || h === 'name') ? v : num(v);
+        o[h] = (h === 'date' || h === 'time' || h === 'as_of' || h === 'previous' || h === 'symbol' || h === 'name') ? v : h === 'sector' && SEC_EN[v] ? SEC_EN[v] : num(v);
       });
       return o;
     });
@@ -55,6 +57,8 @@
     return [o];
   };
   window.TTparse = { md, tsv, kv };
+  window.TTsecEn = (v) => SEC_EN[v] || v;
+  window.TTturn = (v) => v === 'zarardan kâra' ? 'loss to profit' : v === 'kârdan zarara' ? 'profit to loss' : v; // KAP statement field q_turn
   const L = (id, fn) => dash.loader(id, { description: '', fn });
   L('rates', md({ TP_BISTTLREF_ORAN: 'tlref', TP_APIFON4: 'aofm', TP_AOFOBAP: 'bist_repo' }));
   L('bills', md(null));

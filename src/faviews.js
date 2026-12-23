@@ -2,13 +2,13 @@
 // built from data/fa_bist (KAP statements) and data/fa_ndx (TradingView). Same layout as Cash flow (src/cashflow.js).
 (function () {
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 1 : d) + 'f')(v) : '—';
   const PC = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 1 : d) + '%' : '—';
   const P0 = (v, d) => isN(v) ? N(v, d == null ? 1 : d) + '%' : '—';
   const PP = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), 1) + ' puan' : '—';
   const X = (v, d) => isN(v) ? N(v, d == null ? 1 : d) + '×' : '—';
-  const BN = (v, us) => !isN(v) ? '—' : (us ? '$' : '') + (Math.abs(v) >= 1e9 ? N(v / 1e9, 1) + ' mr' : N(v / 1e6, 0) + ' mn');
+  const BN = (v, us) => !isN(v) ? '—' : (us ? '$' : '') + (Math.abs(v) >= 1e9 ? N(v / 1e9, 1) + 'bn' : N(v / 1e6, 0) + 'm');
   const rows = (id) => { const d = dash.data(id); return d && d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
   const med = (a) => { const v = a.filter(isN).sort((x, y) => x - y); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : null; };
   const COLOR = (s) => !isN(s) ? '#2a2a2a' : s > 0.6 ? '#0f8a3c' : s >= 0.3 ? '#16723a' : s >= 0.1 ? '#22543a' : s > -0.1 ? '#3a3a3a' : s > -0.3 ? '#5c2a2a' : s > -0.6 ? '#8a2626' : '#c42020';
@@ -41,13 +41,13 @@
       },
       kpi: (P) => {
         const up = P.filter((x) => x.q_net_yoy > 0 || x.q_turn === 'zarardan kâra').length, dn = P.filter((x) => x.q_net_yoy < 0 || x.q_turn === 'kârdan zarara').length, ms = med(P.map((x) => x.q_sales_yoy)), c = cpi();
-        return [['NET KÂRI ARTAN', N(up, 0), up + dn ? N(up / (up + dn) * 100, 0) + '% · last quarter, y/y' : '—', 'up'], ['NET KÂRI AZALAN', N(dn, 0), 'including those that swung to a loss', 'dn'],
-          ['MEDIAN SALES GROWTH', PC(ms, 0), isN(c) ? 'CPI ' + P0(c) + ' · reel ' + PC(((1 + ms / 100) / (1 + c / 100) - 1) * 100, 0) : 'last quarter, y/y', ms > (c || 0) ? 'up' : 'dn'],
-          ['ZARARDAN KÂRA / KÂRDAN ZARARA', P.filter((x) => x.q_turn === 'zarardan kâra').length + ' / ' + P.filter((x) => x.q_turn === 'kârdan zarara').length, 'last quarter vs the same quarter a year earlier']];
+        return [['NET PROFIT UP', N(up, 0), up + dn ? N(up / (up + dn) * 100, 0) + '% · last quarter, y/y' : '—', 'up'], ['NET PROFIT DOWN', N(dn, 0), 'including those that swung to a loss', 'dn'],
+          ['MEDIAN SALES GROWTH', PC(ms, 0), isN(c) ? 'CPI ' + P0(c) + ' · real ' + PC(((1 + ms / 100) / (1 + c / 100) - 1) * 100, 0) : 'last quarter, y/y', ms > (c || 0) ? 'up' : 'dn'],
+          ['LOSS TO PROFIT / PROFIT TO LOSS', P.filter((x) => x.q_turn === 'zarardan kâra').length + ' / ' + P.filter((x) => x.q_turn === 'kârdan zarara').length, 'last quarter vs the same quarter a year earlier']];
       },
-      tip: (x) => 'Last quarter (' + (x.fper || '—') + ') net kâr ' + BN(x.q_net) + ' (last year ' + BN(x.q_net_prev) + ', ' + (x.q_turn || PC(x.q_net_yoy, 0)) + ') · sales ' + PC(x.q_sales_yoy, 0),
+      tip: (x) => 'Last quarter (' + (x.fper || '—') + ') net profit ' + BN(x.q_net) + ' (last year ' + BN(x.q_net_prev) + ', ' + (TTturn(x.q_turn) || PC(x.q_net_yoy, 0)) + ') · sales ' + PC(x.q_sales_yoy, 0),
       cols: [['symbol', 'Code'], ['sector', 'Sector'], ['fper', 'Period'], ['q_sales', 'Quarter sales', 'r', (v) => BN(v)], ['q_sales_yoy', 'Sales y/y', 'r', (v) => PC(v, 0), ud], ['q_net', 'Quarter net profit', 'r', (v) => BN(v), ud], ['q_net_prev', 'Same quarter last year', 'r', (v) => BN(v), ud],
-        ['q_net_yoy', 'Net profit y/y', 'r', (v, x) => x.q_turn || PC(v, 0), (v, x) => x.q_turn === 'zarardan kâra' ? 'up' : x.q_turn === 'kârdan zarara' ? 'dn' : ud(v)], ['q_margin_chg', 'Margin change', 'r', PP, ud], ['rev_g', 'Sales (YTD)', 'r', (v) => PC(v, 0), ud], ['eps_g', 'Net profit (YTD)', 'r', (v) => PC(v, 0), ud], ['s_growth', 'Growth score', 'r', (v) => N(v, 0), (v) => v >= 60 ? 'up' : v <= 40 ? 'dn' : '']],
+        ['q_net_yoy', 'Net profit y/y', 'r', (v, x) => TTturn(x.q_turn) || PC(v, 0), (v, x) => x.q_turn === 'zarardan kâra' ? 'up' : x.q_turn === 'kârdan zarara' ? 'dn' : ud(v)], ['q_margin_chg', 'Margin change', 'r', PP, ud], ['rev_g', 'Sales (YTD)', 'r', (v) => PC(v, 0), ud], ['eps_g', 'Net profit (YTD)', 'r', (v) => PC(v, 0), ud], ['s_growth', 'Growth score', 'r', (v) => N(v, 0), (v) => v >= 60 ? 'up' : v <= 40 ? 'dn' : '']],
       sec: [['q_sales_yoy', 'Sales y/y', (v) => PC(v, 0)], ['q_net_yoy', 'Net profit y/y', (v) => PC(v, 0)], ['q_margin_chg', 'Margin change', PP]],
     },
     yld: {
@@ -55,18 +55,18 @@
       metrics: {
         tot: ['Total yield (dividend + FCF)', (v) => P0(v), (v, u) => clamp((v - (u === 'ndx' ? 4 : 8)) / 10)],
         dy: ['Dividend yield', (v) => P0(v, 2), (v, u) => clamp((v - (u === 'ndx' ? 0.8 : 2)) / 3)],
-        ey: ['Kâr verimi (1 / F/K)', (v) => P0(v), (v, u) => clamp((v - (u === 'ndx' ? ust10() || 4.5 : (tlref() || 35) / 3)) / 10)],
-        fcf_yield: ['FCF verimi', (v) => PC(v), (v) => clamp(v / 10)],
-        gap: ['Kâr verimi − faiz', PP, (v) => clamp(v / 15)],
+        ey: ['Earnings yield (1 / P/E)', (v) => P0(v), (v, u) => clamp((v - (u === 'ndx' ? ust10() || 4.5 : (tlref() || 35) / 3)) / 10)],
+        fcf_yield: ['FCF yield', (v) => PC(v), (v) => clamp(v / 10)],
+        gap: ['Earnings yield − interest rate', PP, (v) => clamp(v / 15)],
       },
       prep: (x, u) => { const r = u === 'ndx' ? ust10() : tlref(); x.ey = ey(x); x.tot = (isN(x.dy) ? x.dy : 0) + (isN(x.fcf_yield) ? x.fcf_yield : 0); if (!isN(x.dy) && !isN(x.fcf_yield)) x.tot = null; x.gap = isN(x.ey) && isN(r) ? x.ey - r : null; },
       kpi: (P, u) => { const r = u === 'ndx' ? ust10() : tlref();
         return [[u === 'ndx' ? 'ABD 10 YILLIK' : 'TLREF (O/N)', P0(r, 2), u === 'ndx' ? 'compared with the earnings yield' : 'compared with the earnings yield (TRY deposit/repo return)'], ['MEDIAN DIVIDEND YIELD', P0(med(P.map((x) => x.dy)), 2), P.filter((x) => x.dy > 0).length + ' companies pay a dividend'],
-          ['MEDIAN EARNINGS YIELD', P0(med(P.map((x) => x.ey))), 'F/K > 0 olanlar'], ['EARNINGS YIELD ABOVE RATES', N(P.filter((x) => x.gap > 0).length, 0), 'companies (earnings yield > ' + (u === 'ndx' ? '10Y' : 'TLREF') + ')', 'up']]; },
-      tip: (x) => 'Dividend ' + P0(x.dy, 2) + ' · kâr verimi ' + P0(x.ey) + ' · FCF verimi ' + PC(x.fcf_yield) + ' · vs interest rate ' + PP(x.gap),
-      cols: [['symbol', 'Code'], ['sector', 'Sector'], ['tot', 'Toplam verim', 'r', (v) => P0(v), ud], ['dy', 'Dividend', 'r', (v) => P0(v, 2)], ['ey', 'Kâr verimi', 'r', (v) => P0(v)], ['fcf_yield', 'FCF verimi', 'r', (v) => PC(v), ud], ['gap', 'Kâr verimi − faiz', 'r', PP, ud],
-        ['pe', 'F/K', 'r', (v) => N(v, 1)], ['div_fcf', 'Dividend / FCF', 'r', (v) => isN(v) ? N(v, 0) + '%' : '—'], ['mcap', 'Mkt cap', 'r', (v, x) => BN(v, x.mk === 'us')]],
-      sec: [['dy', 'Dividend', (v) => P0(v, 2)], ['ey', 'Kâr verimi', (v) => P0(v)], ['fcf_yield', 'FCF verimi', (v) => PC(v)]],
+          ['MEDIAN EARNINGS YIELD', P0(med(P.map((x) => x.ey))), 'companies with a profit'], ['EARNINGS YIELD ABOVE RATES', N(P.filter((x) => x.gap > 0).length, 0), 'companies (earnings yield > ' + (u === 'ndx' ? '10Y' : 'TLREF') + ')', 'up']]; },
+      tip: (x) => 'Dividend ' + P0(x.dy, 2) + ' · earnings yield ' + P0(x.ey) + ' · FCF yield ' + PC(x.fcf_yield) + ' · vs interest rate ' + PP(x.gap),
+      cols: [['symbol', 'Code'], ['sector', 'Sector'], ['tot', 'Total yield', 'r', (v) => P0(v), ud], ['dy', 'Dividend', 'r', (v) => P0(v, 2)], ['ey', 'Earnings yield', 'r', (v) => P0(v)], ['fcf_yield', 'FCF yield', 'r', (v) => PC(v), ud], ['gap', 'Earnings yield − interest rate', 'r', PP, ud],
+        ['pe', 'P/E', 'r', (v) => N(v, 1)], ['div_fcf', 'Dividend / FCF', 'r', (v) => isN(v) ? N(v, 0) + '%' : '—'], ['mcap', 'Mkt cap', 'r', (v, x) => BN(v, x.mk === 'us')]],
+      sec: [['dy', 'Dividend', (v) => P0(v, 2)], ['ey', 'Earnings yield', (v) => P0(v)], ['fcf_yield', 'FCF yield', (v) => PC(v)]],
     },
     hl: { // was 'fh', which collided with the fund-holdings draws (fh-head, fh-tbl, fh-k) on Funds › FHLD
       unis: [['b100', 'BIST 100'], ['ball', 'All BIST'], ['ndx', 'Nasdaq-100']],
@@ -109,7 +109,7 @@
         const t = document.createElement('div'); t.className = 'ht-tile'; t.style.cursor = 'pointer'; const v = x[st.color];
         t.style.background = isN(v) ? COLOR(m[2](v, st.uni)) : '#222';
         t.title = x.symbol + ' · ' + (x.name || '') + '\n' + (x.sector || '') + '\n' + V.tip(x) + '\nClick: stock card';
-        const b = document.createElement('b'); b.textContent = x.symbol; const s = document.createElement('span'); s.textContent = id === 'ern' && st.color === 'q_net_yoy' && x.q_turn ? (x.q_turn === 'zarardan kâra' ? 'zarar→kâr' : 'kâr→zarar') : isN(v) ? m[1](v) : '—';
+        const b = document.createElement('b'); b.textContent = x.symbol; const s = document.createElement('span'); s.textContent = id === 'ern' && st.color === 'q_net_yoy' && x.q_turn ? (x.q_turn === 'zarardan kâra' ? 'loss→profit' : 'profit→loss') : isN(v) ? m[1](v) : '—';
         t.append(b, s); t.addEventListener('click', (e) => { e.stopPropagation(); if (window.STcard) window.STcard(x.symbol, x.mk); }); el.appendChild(t);
       });
     });
@@ -132,8 +132,8 @@
     });
     dash.draw(id + '-sec', (tb) => {
       tb.replaceChildren(); const P = data();
-      const th = tb.parentElement && tb.parentElement.tHead; if (th) th.innerHTML = '<tr><th>Sector</th><th class="r">Companies</th><th class="r">' + V.metrics[st.color][0] + ' (medyan)</th>' + V.sec.map(([, l]) => '<th class="r">' + l + '</th>').join('') + '</tr>';
-      Array.from(d3.group(P, (x) => x.sector || 'Diğer'), ([s, v]) => ({ s, n: v.length, m: med(v.map((x) => x[st.color])), cols: V.sec.map(([k]) => med(v.map((x) => x[k]))) }))
+      const th = tb.parentElement && tb.parentElement.tHead; if (th) th.innerHTML = '<tr><th>Sector</th><th class="r">Companies</th><th class="r">' + V.metrics[st.color][0] + ' (median)</th>' + V.sec.map(([, l]) => '<th class="r">' + l + '</th>').join('') + '</tr>';
+      Array.from(d3.group(P, (x) => x.sector || 'Miscellaneous'), ([s, v]) => ({ s, n: v.length, m: med(v.map((x) => x[st.color])), cols: V.sec.map(([k]) => med(v.map((x) => x[k]))) }))
         .filter((r) => r.n >= 2).sort((a, b) => { const sg = ['nd_ebitda', 'de'].includes(st.color) ? -1 : 1; if (!isN(a.m)) return 1; if (!isN(b.m)) return -1; return (b.m - a.m) * sg; }).forEach((r) => {
           const tr = tb.insertRow(); cell(tr, r.s, ''); cell(tr, String(r.n), 'r mu');
           const td = cell(tr, isN(r.m) ? V.metrics[st.color][1](r.m) : '—', 'r'); td.style.background = isN(r.m) ? COLOR(V.metrics[st.color][2](r.m, st.uni)) : '';

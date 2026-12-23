@@ -7,13 +7,13 @@
   // functions that were merged into others: old links, saved state and alerts follow them to their new home
   const MOVED = {
     'analiz/PORT': ['port', 'PORT'], 'analiz/MC': ['port', 'MC'], 'analiz/BL': ['port', 'BL'],
-    'equity/EQS': ['equity', 'BIST'], 'equity/IMAP': ['equity', 'BIST'], 'equity/BSEC': ['equity', 'BIST'], 'equity/TECH': ['equity', 'BIST'], 'equity/KAPS': ['equity', 'KAP'], 'fixed/UST': ['fixed', 'WB'], 'credit/LOAN': ['credit', 'TRCR'], 'credit/CORP': ['credit', 'CRPR'], 'funds/FSCR': ['funds', 'FUND'], 'funds/ETFR': ['funds', 'ETF'], 'equity/SCRN': ['equity', 'HMAP'], 'equity/BT': ['equity', 'HMAP'], 'equity/TMAP': ['equity', 'BIST'], 'eco/ACT': ['eco', 'GDP'], 'eco/CAL': ['eco', 'ECST'], 'eco/CB': ['eco', 'CBNK'], 'cmdty/AGRI': ['cmdty', 'ENGY'], 'cmdty/KMCV': ['cmdty', 'METL'], 'fx/FXV': ['fx', 'FXC'], 'fixed/BVAL': ['fixed', 'YAS'], 'fixed/OAS1': ['fixed', 'YAS'], 'fixed/YT': ['fixed', 'YAS'], 'fixed/SWAP': ['fixed', 'GOVT'], 'fixed/NEWS': ['piyasa', 'NEWS'], 'news/KAP': ['equity', 'KAP'], 'news/KAPS': ['equity', 'KAP'], 'news/TOP': ['piyasa', 'NEWS'], 'news/GNDM': ['piyasa', 'NEWS'],
+    'equity/EQS': ['equity', 'BIST'], 'equity/IMAP': ['equity', 'BIST'], 'equity/BSEC': ['equity', 'BIST'], 'equity/TECH': ['equity', 'BIST'], 'equity/KAPS': ['equity', 'KAP'], 'fixed/UST': ['fixed', 'WB'], 'credit/LOAN': ['credit', 'TRCR'], 'credit/CORP': ['credit', 'CRPR'], 'funds/FSCR': ['funds', 'FUND'], 'funds/ETFR': ['funds', 'ETF'], 'equity/BT': ['equity', 'SCRN'], 'equity/TMAP': ['equity', 'BIST'], 'eco/ACT': ['eco', 'GDP'], 'eco/CAL': ['eco', 'ECST'], 'eco/CB': ['eco', 'CBNK'], 'cmdty/AGRI': ['cmdty', 'ENGY'], 'cmdty/KMCV': ['cmdty', 'METL'], 'fx/FXV': ['fx', 'FXC'], 'fixed/BVAL': ['fixed', 'YAS'], 'fixed/OAS1': ['fixed', 'YAS'], 'fixed/YT': ['fixed', 'YAS'], 'fixed/SWAP': ['fixed', 'GOVT'], 'fixed/NEWS': ['piyasa', 'NEWS'], 'news/KAP': ['equity', 'KAP'], 'news/KAPS': ['equity', 'KAP'], 'news/TOP': ['piyasa', 'NEWS'], 'news/GNDM': ['piyasa', 'NEWS'],
     'fx/REZV': ['fx', 'RES'], 'fx/CBFX': ['fx', 'RES'], 'fx/FWDP': ['fx', 'FRD'], 'deriv/OIS': ['mm', 'OIS'], 'deriv/VPPK': ['mm', 'OIS'], 'deriv/VIDX': ['deriv', 'FMON'], 
     'deriv/STRC': ['credit', 'CRPR'], 'deriv/FUT': ['mm', 'USMM'], 'deriv/LIKT': ['mm', 'LIQ'], 'eco/ECO': ['eco', 'INFL'], 'eco/TCMB': ['data', 'TCMB'], 'eco/BDDK': ['data', 'BDDK'], 'eco/TBB': ['data', 'TBB'], 'eco/TUIK': ['data', 'TUIK'], 'eco/UDAT': ['data', 'UDAT'],
     'funds/FSRT': ['funds', 'FUND'], 'funds/FCAT': ['funds', 'FUND'], 'funds/FDES': ['funds', 'FUND'], 'funds/BETF': ['fixed', 'WB'],
     'credit/NPL': ['credit', 'TRCR'], 'private/KIRA': ['eco', 'HOUS'], 'private/TRPM': ['eco', 'HOUS'], 'private/ALTS': ['funds', 'ETF'], 'private/RLAS': ['funds', 'ETF'], 'private/PCRD': ['credit', 'CRPR'],
     'mm/TLC': ['mm', 'BTMM'], 'mm/REAL': ['mm', 'BTMM'], 'mm/CP': ['mm', 'RRR'],
-    'ship/NAVL': ['ship', 'AIR'], 'ship/TRPT': ['ship', 'SEA'], 'ship/CHKP': ['ship', 'SEA'], 'ship/HVLM': ['ship', 'AIR'], 'ship/KARA': ['ship', 'AIR'], 'ship/AIS': ['ship', 'LIVE', 'SEA'], 'ship/HAVA': ['ship', 'LIVE', 'AIR'], 'ship/DTIC': ['eco', 'BOP'], 'deriv/BSM': ['deriv', 'OVME'], 'fixed/NIM': ['fixed', 'DEBT'], 'deriv/ICVS': ['deriv', 'SWPM'], 'deriv/OVCV': ['deriv', 'CDSW'], 'deriv/OVDV': ['deriv', 'OMON'], 'heat/HMAP': ['equity', 'HMAP'], 'heat/TEMEL': ['equity', 'HMAP', 'TT'], 'heat/BIST': ['equity', 'HMAP', 'BIST'], 'heat/BISTX': ['equity', 'HMAP', 'BISTX'], 'heat/NDX': ['equity', 'HMAP', 'NDX'], 'heat/USX': ['equity', 'HMAP', 'USX']
+    'ship/NAVL': ['ship', 'AIR'], 'ship/TRPT': ['ship', 'SEA'], 'ship/CHKP': ['ship', 'SEA'], 'ship/HVLM': ['ship', 'AIR'], 'ship/KARA': ['ship', 'AIR'], 'ship/AIS': ['ship', 'LIVE', 'SEA'], 'ship/HAVA': ['ship', 'LIVE', 'AIR'], 'ship/DTIC': ['eco', 'BOP'], 'deriv/BSM': ['deriv', 'OVME'], 'fixed/NIM': ['fixed', 'DEBT'], 'deriv/ICVS': ['deriv', 'SWPM'], 'deriv/OVCV': ['deriv', 'CDSW'], 'deriv/OVDV': ['deriv', 'OMON'], 'heat/HMAP': ['equity', 'HMAP'], 'heat/TEMEL': ['equity', 'FA', 'TT'], 'heat/BIST': ['equity', 'HMAP', 'BIST'], 'heat/BISTX': ['equity', 'HMAP', 'BISTX'], 'heat/NDX': ['equity', 'HMAP', 'NDX'], 'heat/USX': ['equity', 'HMAP', 'USX']
   };
   // Logistics › LIVE: vessels or flights
   function setLive(u) {
@@ -24,12 +24,13 @@
   }
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-live-btn]'); if (b) setLive(b.dataset.liveBtn); });
   // heat map universe (one technical tab, four universes)
+  let uniOf = {}; try { uniOf = JSON.parse(localStorage.getItem('tlft-unis') || '{}') || {}; } catch (e) { uniOf = {}; }
   function setUni(u) {
     if (u && document.querySelector('#ship [data-live="' + u + '"]') && !document.querySelector('#equity [data-uni="' + u + '"]')) return setLive(u);
-    const sec = document.getElementById('equity'); if (!sec || !u || !sec.querySelector('[data-uni="' + u + '"]')) return;
+    const box = u && document.querySelector('#equity [data-uni="' + u + '"]'), sec = box && box.closest('.fsub'); if (!sec) return; // every tab of Equities has its own choice
     sec.querySelectorAll('[data-uni]').forEach((d) => { d.hidden = d.dataset.uni !== u; });
     sec.querySelectorAll('[data-uni-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.uniBtn === u)));
-    try { localStorage.setItem('tlft-uni', u); } catch (e) { /* ignore */ }
+    uniOf[sec.dataset.fn] = u; try { localStorage.setItem('tlft-unis', JSON.stringify(uniOf)); } catch (e) { /* ignore */ }
   }
   const fnOf = {}; // page -> current function
   try { Object.assign(fnOf, JSON.parse(localStorage.getItem('tlft-fns') || '{}')); } catch (e) { /* storage blocked */ }
@@ -112,6 +113,7 @@
   ['VCR', 'ROIC', 'RONIC', 'EVA', 'VALUE'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'VCR']; });
   ['FCST', 'FORECAST', 'DRIVERS', 'TAHMIN', 'MARGIN'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'FCST']; });
   ['REF', 'DAMODARAN', 'DAMO', 'FRENCH', 'FAMA', 'FF', 'ERP', 'CRP', 'BETAS', 'RESEARCH'].forEach((k) => { if (!ALIAS[k]) ALIAS[k] = ['analiz', 'REF']; });
+  Object.assign(ALIAS, { BIST: ['equity', 'BIST'], VALU: ['equity', 'VALU'], CHEAP: ['equity', 'VALU'], FLOWS: ['equity', 'VALU'], FA: ['equity', 'FA'], TEMEL: ['equity', 'FA', 'TT'], ERN: ['equity', 'FA', 'ERN'], CF: ['equity', 'FA', 'CF'], YLD: ['equity', 'FA', 'YLD'], FH: ['equity', 'FA', 'FH'], SCRN: ['equity', 'SCRN'], EQS: ['equity', 'SCRN'], BT: ['equity', 'SCRN'], OPT: ['equity', 'OPT'], MPT: ['equity', 'OPT', 'MPT'], ETFH: ['equity', 'OPT', 'ETFH'], USA: ['equity', 'HMAP', 'USA'], KAP: ['equity', 'KAP'] });
   ALIAS.BETF = MOVED['funds/BETF']; ALIAS.CARRY = ['fx', 'FRD']; ALIAS.HMAP = ['equity', 'HMAP']; ALIAS.TOP = ['piyasa', 'NEWS'];
   function go(text) {
     const v = String(text || '').trim().toUpperCase().replace(/\s*<?GO>?$/, '');
@@ -132,7 +134,7 @@
     document.querySelectorAll('.fnbar button[data-fn]').forEach((b) => b.addEventListener('click', () => setFn(b.dataset.fn)));
     document.querySelectorAll('.fnbar button[data-grp]').forEach((b) => b.addEventListener('click', () => setFn(lastIn(b.dataset.grp))));
     document.querySelectorAll('[data-uni-btn]').forEach((b) => b.addEventListener('click', () => { setUni(b.dataset.uniBtn); render(document.getElementById('equity')); }));
-    try { const u = localStorage.getItem('tlft-uni'); if (u) setUni(u); } catch (e) { /* ignore */ }
+    Object.values(uniOf).forEach((u) => setUni(u));
     const cmd = document.getElementById('cmd');
     if (cmd) cmd.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { cmd.value = ''; cmd.blur(); return; }

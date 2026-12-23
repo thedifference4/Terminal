@@ -6,7 +6,7 @@
   const opt = (f) => (a) => (typeof a.answer === 'string' && !a.answer.trim()) ? [] : f(a);
   ['fa_bist', 'fa_ndx', 'fa_sec_bist', 'fa_sec_ndx'].forEach((id) => dash.loader(id, { description: '', fn: opt(P.tsv) }));
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
   const S = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), 2) : '—';
   const PC = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 1 : d) + '%' : '—';
@@ -16,7 +16,7 @@
     bist: { heat: 'heat_bist', fa: 'fa_bist', sec: 'fa_sec_bist', label: 'BIST 100', cur: 'TL' },
     bistx: { heat: 'heat_bistx', fa: 'fa_bist', sec: 'fa_sec_bist', label: 'BIST ex-100 · volume leaders', cur: 'TL' },
     ndx: { heat: 'heat_ndx', fa: 'fa_ndx', sec: 'fa_sec_ndx', label: 'Nasdaq-100', cur: '$' },
-    usall: { heat: 'usall', fa: 'fa_us', sec: 'fa_sec_us', label: 'ABD · tüm şirketler (VCR evreni)', cur: '$', lazy: 1 },
+    usall: { heat: 'usall', fa: 'fa_us', sec: 'fa_sec_us', label: 'US companies (VCR universe)', cur: '$', lazy: 1 },
   };
   // US all: fundamentals data/fa_us.txt + fa_sec_us.txt (read on demand), technical rating and prices from the live
   // all-US snapshot (usall branch, scripts/usall.py; window.USALLget in usall.js), refreshed during the US session
@@ -61,7 +61,7 @@
   const kv = (name, fn) => dash.draw(name, (el) => { const r = data(); el.textContent = r.length ? fn(r) : '—'; });
   const cnt = (r, f) => r.filter(f).length;
   kv('fa-k-n', (r) => String(r.length));
-  kv('fa-k-n-c', (r) => UNI[st.uni].label + ' · temel verisi ' + cnt(r, (x) => isN(x.fund)) + ' stocks');
+  kv('fa-k-n-c', (r) => UNI[st.uni].label + ' · fundamentals for ' + cnt(r, (x) => isN(x.fund)) + ' stocks');
   kv('fa-k-f', (r) => N(d3.mean(r.filter((x) => isN(x.fscore)), (x) => x.fscore), 0));
   kv('fa-k-f-c', () => 'average fundamental score (0–100, pool median ≈ 50) · ' + (meta(UNI[st.uni].fa) || '—'));
   kv('fa-k-c', (r) => cnt(r, (x) => x.comb >= 0.1) + ' / ' + cnt(r, (x) => x.comb <= -0.1));
@@ -78,28 +78,28 @@
     const lab = (t) => { const s = document.createElement('span'); s.className = 'mu'; s.textContent = t; s.style.margin = '0 4px 0 8px'; el.appendChild(s); };
     const mk = (label, key, val) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-pressed', String(st[key] === val));
       b.addEventListener('click', () => { st[key] = val; redraw(); }); el.appendChild(b); };
-    lab('Universe:'); mk('BIST 100', 'uni', 'bist'); mk('BIST ex-100 · volume', 'uni', 'bistx'); mk('Nasdaq-100', 'uni', 'ndx'); mk('ABD · tüm şirketler (VCR)', 'uni', 'usall');
+    lab('Universe:'); mk('BIST 100', 'uni', 'bist'); mk('BIST ex-100 · volume', 'uni', 'bistx'); mk('Nasdaq-100', 'uni', 'ndx'); mk('US companies', 'uni', 'usall');
     if (st.uni === 'usall') { lab('Size:'); [['', 'All'], ['mega', 'Mega'], ['large', 'Large'], ['mid', 'Mid'], ['small', 'Small'], ['micro', 'Micro']].forEach(([v, t]) => mk(t, 'cap', v));
-      const q = Object.assign(document.createElement('input'), { type: 'text', value: st.q || '', placeholder: 'kod / ad' }); q.style.cssText = 'width:100px;margin-left:6px;font:inherit;font-size:11px;background:#000;color:var(--yl);border:1px solid #3a3a3a;padding:1px 4px';
+      const q = Object.assign(document.createElement('input'), { type: 'text', value: st.q || '', placeholder: 'code / name' }); q.style.cssText = 'width:100px;margin-left:6px;font:inherit;font-size:11px;background:#000;color:var(--yl);border:1px solid #3a3a3a;padding:1px 4px';
       q.oninput = () => { st.q = q.value; clearTimeout(q.__t); q.__t = setTimeout(() => ['fa-grid', 'fa-tbl', 'fa-scatter'].concat(KPI).forEach((n) => window.TTredraw(n)), 250); }; el.appendChild(q); }
     lab('Colour:'); mk('Combined', 'color', 'comb'); mk('Fundamental', 'color', 'fund'); mk('Technical', 'color', 'tech');
     lab('Sort:'); mk('Combined', 'sort', 'comb'); mk('Fundamental', 'sort', 'fund'); mk('Technical', 'sort', 'tech'); mk('Valuation', 'sort', 'val'); mk('Profitability', 'sort', 'prof'); mk('Growth', 'sort', 'growth'); mk('Health', 'sort', 'health'); mk('Cash flow', 'sort', 'cash'); mk('Cheap for its sector', 'sort', 'cheap'); mk('A–Z', 'sort', 'az');
     lab('Show:'); mk('All', 'filter', ''); mk('Combined +', 'filter', 'pos'); mk('Combined −', 'filter', 'neg'); mk('Both +', 'filter', 'both'); mk('Both −', 'filter', 'bothneg'); mk('Divergent', 'filter', 'div');
   });
   const PER = (p) => { const m = /^(\d{4})\/(\d{2})$/.exec(String(p || '')); return m ? m[1] + '/' + ({ '03': 'Q1', '06': 'Q2', '09': 'Q3', '12': 'Q4' }[m[2]] || m[2]) : '—'; };
-  const BN = (v) => isN(v) ? (Math.abs(v) >= 1e9 ? N(v / 1e9, 1) + ' mr TL' : N(v / 1e6, 0) + ' mn TL') : '—';
+  const BN = (v) => isN(v) ? (Math.abs(v) >= 1e9 ? N(v / 1e9, 1) + 'bn TL' : N(v / 1e6, 0) + 'm TL') : '—';
   const tip = (x) => x.symbol + (x.name ? ' · ' + x.name : '') + (x.sector ? '\n' + x.sector : '') +
-    '\nCombined ' + S(x.comb) + ' (' + LABEL(x.comb) + ') = ½ teknik ' + S(x.tech) + ' + ½ temel ' + S(x.fund) +
-    '\nTemel skor ' + N(x.fscore, 0) + '/100 · valuation ' + N(x.s_val, 0) + ' · profitability ' + N(x.s_prof, 0) + ' · growth ' + N(x.s_growth, 0) + ' · health ' + N(x.s_health, 0) + ' · cash flow ' + N(x.s_cash, 0) +
-    '\nF/K ' + N(x.pe, 1) + ' · PD/DD ' + N(x.pb, 2) + ' · EV/EBITDA ' + N(x.ev_ebitda, 1) + ' · ROE ' + PC(x.roe) + ' · net marj ' + PC(x.net_margin) +
-    '\nSector median: P/E ' + N(x.sec_pe, 1) + ' · PD/DD ' + N(x.sec_pb, 2) + ' · EV/EBITDA ' + N(x.sec_ev, 1) + (isN(x.pe_rel) ? ' · stock P/E vs sector ' + PC(x.pe_rel, 0) : '') +
+    '\nCombined ' + S(x.comb) + ' (' + LABEL(x.comb) + ') = ½ technical ' + S(x.tech) + ' + ½ fundamental ' + S(x.fund) +
+    '\nFundamental score ' + N(x.fscore, 0) + '/100 · valuation ' + N(x.s_val, 0) + ' · profitability ' + N(x.s_prof, 0) + ' · growth ' + N(x.s_growth, 0) + ' · health ' + N(x.s_health, 0) + ' · cash flow ' + N(x.s_cash, 0) +
+    '\nP/E ' + N(x.pe, 1) + ' · P/B ' + N(x.pb, 2) + ' · EV/EBITDA ' + N(x.ev_ebitda, 1) + ' · ROE ' + PC(x.roe) + ' · net margin ' + PC(x.net_margin) +
+    '\nSector median: P/E ' + N(x.sec_pe, 1) + ' · P/B ' + N(x.sec_pb, 2) + ' · EV/EBITDA ' + N(x.sec_ev, 1) + (isN(x.pe_rel) ? ' · stock P/E vs sector ' + PC(x.pe_rel, 0) : '') +
     '\nPEG ' + N(x.peg, 2) + ' · F/SNA ' + N(x.p_fcf, 1) + ' · ROIC ' + PC(x.roic) + ' · Piotroski ' + N(x.piotroski, 0) + '/9 · Altman Z ' + N(x.altman, 1) +
     '\nRevenue growth ' + PC(x.rev_g) + ' · EPS growth ' + PC(x.eps_g) + ' · debt/equity ' + N(x.de, 2) + ' · dividend ' + PC(x.dy, 2) +
-    (x.fsrc === 'K' ? '\nKAP ' + PER(x.fper) + ' · son 12 ay net kâr ' + BN(x.net_ttm) + ' · sales ' + BN(x.sales_ttm) + (isN(x.ebitda_ttm) ? ' · EBITDA ' + BN(x.ebitda_ttm) : '') + ' · equity ' + BN(x.equity) + (isN(x.net_debt) ? ' · net debt ' + BN(x.net_debt) : '') + (isN(x.q_net) ? ' · last-quarter net profit ' + BN(x.q_net) : '') + (isN(x.fxpos) ? ' · net FX pos./equity ' + PC(x.fxpos, 0) : '') : '\nFinancials: TradingView (no KAP data)') +
-    '\nFiyat ' + N(x.price) + ' · 1G ' + PC(x.chg1d) + ' · 1A ' + PC(x.chg1m);
+    (x.fsrc === 'K' ? '\nKAP ' + PER(x.fper) + ' · trailing 12-month net profit ' + BN(x.net_ttm) + ' · sales ' + BN(x.sales_ttm) + (isN(x.ebitda_ttm) ? ' · EBITDA ' + BN(x.ebitda_ttm) : '') + ' · equity ' + BN(x.equity) + (isN(x.net_debt) ? ' · net debt ' + BN(x.net_debt) : '') + (isN(x.q_net) ? ' · last-quarter net profit ' + BN(x.q_net) : '') + (isN(x.fxpos) ? ' · net FX pos./equity ' + PC(x.fxpos, 0) : '') : '\nFinancials: TradingView (no KAP data)') +
+    '\nPrice ' + N(x.price) + ' · 1D ' + PC(x.chg1d) + ' · 1M ' + PC(x.chg1m);
   dash.draw('fa-grid', (el) => {
     el.replaceChildren(); const r = view();
-    if (!data().length) return el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: st.uni === 'usall' ? 'ABD verisi yükleniyor… (data/fa_us.txt + usall)' : 'No data (data/' + UNI[st.uni].heat + '.txt, data/' + UNI[st.uni].fa + '.txt).' }));
+    if (!data().length) return el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: st.uni === 'usall' ? 'Loading US data…' : 'No data (data/' + UNI[st.uni].heat + '.txt, data/' + UNI[st.uni].fa + '.txt).' }));
     if (!r.length) return el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: 'No stock fits this filter.' }));
     const all = r.length; if (st.uni === 'usall' && all > CAP) r.length = CAP;
     r.forEach((x) => {
@@ -109,21 +109,21 @@
       const i = document.createElement('i'); i.textContent = 'T ' + S(x.tech) + ' · F ' + S(x.fund);
       t.append(b, v, i); el.appendChild(t);
     });
-    if (r.length < all) el.appendChild(Object.assign(document.createElement('div'), { className: 'mu', textContent: `${all} hisseden sıralamaya göre ilk ${r.length} gösteriliyor · büyüklük, arama ve “Show” filtreleriyle daraltın`, style: 'flex-basis:100%;font-size:11px;padding:4px' }));
+    if (r.length < all) el.appendChild(Object.assign(document.createElement('div'), { className: 'mu', textContent: `first ${r.length} of ${all} stocks in this order · narrow with size, search and “Show”`, style: 'flex-basis:100%;font-size:11px;padding:4px' }));
   });
   dash.draw('fa-scatter', (el) => {
     el.replaceChildren(); let r = view().filter((x) => isN(x.tech) && isN(x.fund)); if (st.uni === 'usall') r = r.slice(0, CAP); if (!r.length) return;
     const W = Math.max(320, el.clientWidth || 520), H = 360, m = { l: 40, r: 12, t: 12, b: 34 };
     const x = d3.scaleLinear().domain([-1, 1]).range([m.l, W - m.r]), y = d3.scaleLinear().domain([-1, 1]).range([H - m.b, m.t]);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Fundamental and technical score distribution');
-    const q = [[0, 1, 'Teknik + · Temel −', 'start'], [1, 1, 'Both positive', 'end'], [0, -1, 'Both negative', 'start'], [1, -1, 'Temel + · Teknik −', 'end']];
+    const q = [[0, 1, 'Technical + · Fundamental −', 'start'], [1, 1, 'Both positive', 'end'], [0, -1, 'Both negative', 'start'], [1, -1, 'Fundamental + · Technical −', 'end']];
     q.forEach(([qx, qy, t, a]) => svg.append('text').attr('x', qx ? W - m.r - 4 : m.l + 4).attr('y', qy > 0 ? m.t + 12 : H - m.b - 6).attr('text-anchor', a).attr('fill', '#777').attr('font-size', 10).text(t));
     svg.append('g').attr('transform', 'translate(0,' + y(0) + ')').attr('stroke', '#444').append('line').attr('x1', m.l).attr('x2', W - m.r);
     svg.append('g').attr('transform', 'translate(' + x(0) + ',0)').attr('stroke', '#444').append('line').attr('y1', m.t).attr('y2', H - m.b);
     svg.append('g').attr('transform', 'translate(0,' + (H - m.b) + ')').call(d3.axisBottom(x).ticks(5)).attr('color', '#888');
     svg.append('g').attr('transform', 'translate(' + m.l + ',0)').call(d3.axisLeft(y).ticks(5)).attr('color', '#888');
-    svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').attr('fill', '#aaa').attr('font-size', 10).text('temel skor →');
-    svg.append('text').attr('x', 4).attr('y', m.t - 2).attr('fill', '#aaa').attr('font-size', 10).text('↑ teknik derece');
+    svg.append('text').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').attr('fill', '#aaa').attr('font-size', 10).text('fundamental score →');
+    svg.append('text').attr('x', 4).attr('y', m.t - 2).attr('fill', '#aaa').attr('font-size', 10).text('↑ technical rating');
     const g = svg.append('g');
     r.forEach((d) => {
       const c = g.append('g').attr('transform', 'translate(' + x(d.fund) + ',' + y(d.tech) + ')');
@@ -143,7 +143,7 @@
       const te = c(S(x.tech), 'r'); te.style.background = COLOR(x.tech); te.style.color = '#fff';
       const fu = c(S(x.fund), 'r'); fu.style.background = COLOR(x.fund); fu.style.color = '#fff';
       ['s_val', 's_prof', 's_growth', 's_health', 's_cash'].forEach((k) => { const td = c(N(x[k], 0), 'r'); if (isN(x[k])) td.classList.add(x[k] >= 60 ? 'up' : x[k] <= 40 ? 'dn' : 'mu'); });
-      c(isN(x.pe) ? (x.pe > 0 ? N(x.pe, 1) : 'zarar') : '—', 'r mu'); c(N(x.sec_pe, 1), 'r mu');
+      c(isN(x.pe) ? (x.pe > 0 ? N(x.pe, 1) : 'loss') : '—', 'r mu'); c(N(x.sec_pe, 1), 'r mu');
       const rel = c(isN(x.pe_rel) ? PC(x.pe_rel, 0) : '—', 'r'); if (isN(x.pe_rel)) rel.classList.add(x.pe_rel <= -20 ? 'up' : x.pe_rel >= 20 ? 'dn' : 'mu');
       c(N(x.pb, 2), 'r mu'); c(isN(x.ev_ebitda) ? (x.ev_ebitda > 0 ? N(x.ev_ebitda, 1) : 'neg.') : '—', 'r mu');
       ud(c(PC(x.roe), 'r'), x.roe); ud(c(PC(x.net_margin), 'r'), x.net_margin); ud(c(PC(x.rev_g, 0), 'r'), x.rev_g); ud(c(PC(x.eps_g, 0), 'r'), x.eps_g);
@@ -157,7 +157,7 @@
     });
   });
   // Sector view: medians over the whole pool (BIST: ~575 stocks; Nasdaq-100)
-  const SEC = { pe: 'Medyan F/K', pe_w: 'Weighted P/E', pb: 'Medyan PD/DD', ev_ebitda: 'Median EV/EBITDA', roe: 'Medyan ROE', fscore: 'Fundamental score' };
+  const SEC = { pe: 'Median P/E', pe_w: 'Weighted P/E', pb: 'Median P/B', ev_ebitda: 'Median EV/EBITDA', roe: 'Median ROE', fscore: 'Fundamental score' };
   st.secm = 'pe';
   const secRows = () => rows(UNI[st.uni].sec).filter((r) => r.sector);
   dash.draw('fa-sec', (tb) => {
@@ -175,7 +175,7 @@
       b.addEventListener('click', () => { st.secm = k; window.TTredraw('fa-sec-ctl'); window.TTredraw('fa-sec-bars'); }); el.appendChild(b); });
   });
   dash.draw('fa-sec-bars', (el) => {
-    const k = st.secm, r = secRows().filter((x) => isN(x[k]) && x.sector !== 'Diğer' && x.sector !== 'Miscellaneous' && x.n >= 4).sort((a, b) => a[k] - b[k]);
+    const k = st.secm, r = secRows().filter((x) => isN(x[k]) && x.sector !== 'Miscellaneous' && x.n >= 4).sort((a, b) => a[k] - b[k]);
     if (!r.length) { el.replaceChildren(); return; }
     const pct = k === 'roe', d = k === 'pb' ? 2 : k === 'fscore' ? 0 : 1;
     TT.hbars(el, r.map((x) => ({ label: x.sector, v: x[k], color: k === 'fscore' || k === 'roe' ? (x[k] >= (k === 'roe' ? 0 : 50) ? '#2ee66b' : '#ff4545') : '#ffa028' })), { lw: 170, rh: 20, fmt: (v) => (pct ? '%' : '') + N(v, d) });

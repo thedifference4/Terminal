@@ -3,11 +3,11 @@
 // Score (fundamentals.py cf_score): FCF yield 35%, CFO / net profit 20%, CFO / EBITDA 15%, net debt / EBITDA 15%, interest cover 15%.
 (function () {
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 1 : d) + 'f')(v) : '—';
   const PC = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 1 : d) + '%' : '—';
   const X = (v, d) => isN(v) ? N(v, d == null ? 1 : d) + '×' : '—';
-  const BN = (v, us) => !isN(v) ? '—' : (us ? '$' : '') + (Math.abs(v) >= 1e9 ? N(v / 1e9, 1) + ' mr' : N(v / 1e6, 0) + ' mn');
+  const BN = (v, us) => !isN(v) ? '—' : (us ? '$' : '') + (Math.abs(v) >= 1e9 ? N(v / 1e9, 1) + 'bn' : N(v / 1e6, 0) + 'm');
   const rows = (id) => { const d = dash.data(id); return d && d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
   const med = (a) => { const v = a.filter(isN).sort((x, y) => x - y); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : null; };
   const cell = (tr, t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
@@ -15,7 +15,7 @@
   // metric: [label, format, scale for colour (value → −1…+1), better]
   const M = {
     cf_score: ['Cash-flow score', (v) => N(v, 0), (v) => (v - 50) / 35],
-    fcf_yield: ['FCF verimi', (v) => PC(v), (v) => v / 10],
+    fcf_yield: ['FCF yield', (v) => PC(v), (v) => v / 10],
     cfo_ni: ['Operating cash flow / net profit', (v) => X(v, 2), (v) => (v - 1) / 0.8],
     cash_conv: ['Cash conversion (OCF / EBITDA)', (v) => N(v, 0) + '%', (v) => (v - 70) / 50],
     nd_ebitda: ['Net debt / EBITDA', (v) => X(v), (v) => -(v - 1.5) / 2.5],
@@ -46,7 +46,7 @@
     set('fy', PC(fy), fy > 0 ? 'up' : 'dn'); set('fyc', P.length + ' companies · median');
     set('neg', P.length ? N(neg / P.length * 100, 0) + '%' : '—'); set('negc', neg + ' companies with negative free cash flow');
     set('cn', us ? '—' : X(med(P.map((x) => x.cfo_ni)), 2)); set('cnc', us ? 'BIST only (KAP)' : 'median · above 1×: profit turns into cash');
-    set('nd', us ? '—' : X(med(P.map((x) => x.nd_ebitda)))); set('ndc', us ? 'BIST only (KAP)' : 'medyan · negatif = net nakit');
+    set('nd', us ? '—' : X(med(P.map((x) => x.nd_ebitda)))); set('ndc', us ? 'BIST only (KAP)' : 'median · negative = net cash');
   });
   dash.draw('cf-grid', (el) => {
     el.replaceChildren(); const P = pool(), m = M[st.color]; const us = st.uni === 'ndx';
@@ -54,14 +54,14 @@
     P.slice().sort((a, b) => (isN(b[st.color]) ? b[st.color] : -1e9) - (isN(a[st.color]) ? a[st.color] : -1e9)).forEach((x) => {
       const t = document.createElement('div'); t.className = 'ht-tile'; t.style.cursor = 'pointer'; const v = x[st.color];
       t.style.background = isN(v) ? COLOR(Math.max(-1, Math.min(1, m[2](v)))) : '#222';
-      t.title = x.symbol + ' · ' + (x.name || '') + '\n' + x.sector + '\nFCF ' + BN(x.fcf_ttm, us) + ' · FCF verimi ' + PC(x.fcf_yield) + (us ? '' : ' · FNA/net kâr ' + X(x.cfo_ni, 2) + ' · net debt/EBITDA ' + X(x.nd_ebitda)) + '\nClick: stock card';
+      t.title = x.symbol + ' · ' + (x.name || '') + '\n' + x.sector + '\nFCF ' + BN(x.fcf_ttm, us) + ' · FCF yield ' + PC(x.fcf_yield) + (us ? '' : ' · OCF/net profit ' + X(x.cfo_ni, 2) + ' · net debt/EBITDA ' + X(x.nd_ebitda)) + '\nClick: stock card';
       const b = document.createElement('b'); b.textContent = x.symbol; const s = document.createElement('span'); s.textContent = isN(v) ? m[1](v) : '—';
       t.append(b, s); t.addEventListener('click', (e) => { e.stopPropagation(); if (window.STcard) window.STcard(x.symbol, x.mk); }); el.appendChild(t);
     });
   });
-  const COLS = [['symbol', 'Code'], ['sector', 'Sector'], ['cf_score', 'Skor', 'r'], ['cfo_ttm', 'Faaliyet NA', 'r'], ['capex_ttm', 'Capex', 'r'], ['fcf_ttm', 'Serbest NA', 'r'], ['fcf_yield', 'FCF verimi', 'r'],
-    ['cfo_ni', 'FNA / net kâr', 'r'], ['cash_conv', 'OCF / EBITDA', 'r'], ['capex_sales', 'Capex / sales', 'r'], ['capex_dep', 'Capex / depreciation', 'r'], ['nd_ebitda', 'Net debt / EBITDA', 'r'], ['int_cov', 'Interest cover', 'r'], ['div_fcf', 'Dividend / FCF', 'r'], ['fper', 'Period']];
-  const USCOLS = [['symbol', 'Code'], ['sector', 'Sector'], ['cf_score', 'Skor', 'r'], ['fcf_yield', 'FCF verimi', 'r'], ['fcf_m', 'FCF margin', 'r'], ['p_fcf', 'F / FCF', 'r'], ['net_margin', 'Net marj', 'r'], ['de', 'Debt / equity', 'r']];
+  const COLS = [['symbol', 'Code'], ['sector', 'Sector'], ['cf_score', 'Score', 'r'], ['cfo_ttm', 'Operating CF', 'r'], ['capex_ttm', 'Capex', 'r'], ['fcf_ttm', 'Free CF', 'r'], ['fcf_yield', 'FCF yield', 'r'],
+    ['cfo_ni', 'OCF / net profit', 'r'], ['cash_conv', 'OCF / EBITDA', 'r'], ['capex_sales', 'Capex / sales', 'r'], ['capex_dep', 'Capex / depreciation', 'r'], ['nd_ebitda', 'Net debt / EBITDA', 'r'], ['int_cov', 'Interest cover', 'r'], ['div_fcf', 'Dividend / FCF', 'r'], ['fper', 'Period']];
+  const USCOLS = [['symbol', 'Code'], ['sector', 'Sector'], ['cf_score', 'Score', 'r'], ['fcf_yield', 'FCF yield', 'r'], ['fcf_m', 'FCF margin', 'r'], ['p_fcf', 'P / FCF', 'r'], ['net_margin', 'Net margin', 'r'], ['de', 'Debt / equity', 'r']];
   const cols = () => st.uni === 'ndx' ? USCOLS : COLS;
   dash.draw('cf-head', (tr) => {
     tr.replaceChildren(); cols().forEach(([k, t, c]) => { const th = document.createElement('th'); th.textContent = t + (st.sort === k ? (st.dir < 0 ? ' ▼' : ' ▲') : ''); if (c) th.className = c; th.style.cursor = 'pointer';
@@ -91,7 +91,7 @@
   });
   dash.draw('cf-sec', (tb) => {
     tb.replaceChildren(); const P = pool(), us = st.uni === 'ndx';
-    Array.from(d3.group(P, (x) => x.sector || 'Diğer'), ([s, v]) => ({ s, n: v.length, sc: med(v.map((x) => x.cf_score)), fy: med(v.map((x) => x.fcf_yield)), cn: med(v.map((x) => x.cfo_ni)), nd: med(v.map((x) => x.nd_ebitda)), cx: med(v.map((x) => x.capex_sales)), neg: v.filter((x) => isN(x.fcf_ttm) && x.fcf_ttm < 0).length }))
+    Array.from(d3.group(P, (x) => x.sector || 'Miscellaneous'), ([s, v]) => ({ s, n: v.length, sc: med(v.map((x) => x.cf_score)), fy: med(v.map((x) => x.fcf_yield)), cn: med(v.map((x) => x.cfo_ni)), nd: med(v.map((x) => x.nd_ebitda)), cx: med(v.map((x) => x.capex_sales)), neg: v.filter((x) => isN(x.fcf_ttm) && x.fcf_ttm < 0).length }))
       .filter((r) => r.n >= 2).sort((a, b) => (b.sc || 0) - (a.sc || 0)).forEach((r) => {
         const tr = tb.insertRow(); cell(tr, r.s, ''); cell(tr, String(r.n), 'r mu'); const td = cell(tr, N(r.sc, 0), 'r'); td.style.background = isN(r.sc) ? COLOR((r.sc - 50) / 35) : '';
         cell(tr, PC(r.fy), 'r ' + (r.fy > 0 ? 'up' : 'dn')); cell(tr, us ? '—' : X(r.cn, 2), 'r'); cell(tr, us ? '—' : (isN(r.nd) && r.nd < 0 ? 'net nakit' : X(r.nd)), 'r'); cell(tr, us ? '—' : (isN(r.cx) ? N(r.cx, 1) + '%' : '—'), 'r'); cell(tr, us ? '—' : String(r.neg), 'r mu');
