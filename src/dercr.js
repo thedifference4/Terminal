@@ -50,11 +50,11 @@
       const sync = cs && Math.abs(Date.parse(cs[1]) - Date.parse(p1[1])) <= 15 * 6e4;
       const lag2 = p2 ? Math.abs(Date.parse(p2[1]) - Date.parse(p1[1])) / 6e4 : null; const carry = isN(F2) && dd > 0 && lag2 <= 60 ? R2((F2 / F1 - 1) * 360 / dd * 100) : null;
       return Object.assign({ root, name, c1: l1[0].split('.')[0], c2: l2[0].split('.')[0], F1, F2, S: sync ? S : null, Sstale: !sync && S != null ? S : null, t1: p1[1], ts: cs ? cs[1] : null, d1, dd, carry,
-        basis: sync ? R2(F1 - S) : null, basis_pct: sync ? R2((F1 / S - 1) * 100) : null, spread: isN(F2) ? F2 - F1 : null }, extra ? extra(dv, pc) : {}); }).filter(Boolean); };
+        basis: sync ? R2(F1 - S) : null, basis_pct: sync ? R2((F1 / S - 1) * 100) : null, spread: isN(F2) && lag2 <= 60 ? F2 - F1 : null, old2: isN(F2) && lag2 > 60 ? p2[1] : null }, extra ? extra(dv, pc) : {}); }).filter(Boolean); };
   dash.calc('df_eq', { inputs: ['gq1'], title: 'df_eq', fn: (g) => { const tb = ((g || []).find((r) => r.symbol === '^IRX') || {}).current_price;
     return futRows([['ES', 'E-mini S&P 500', 1.2], ['NQ', 'E-mini Nasdaq 100', 0.7], ['YM', 'E-mini Dow', 1.7], ['RTY', 'E-mini Russell 2000', 1.3], ['NKD', 'Nikkei 225 (USD)', 1.6]], false, (dv) => ({ dy: dv, tbill: tb }))
       .map((r) => Object.assign(r, { fair: isN(r.S) && isN(tb) ? R2(r.S * (tb - r.dy) / 100 * r.d1 / 360) : null, div_implied: isN(tb) && isN(r.carry) ? R2(tb - r.carry) : null })); } });
-  dash.calc('df_fx', { inputs: ['fi_policy'], title: 'df_fx', fn: (pol) => { const P2 = (c) => ((pol || []).find((r) => r.code === c) || {}).rate; const us = P2('USA');
+  dash.calc('df_fx', { inputs: ['fi_policy'], title: 'df_fx', fn: (pol) => { const bis = (() => { try { return JSON.parse((window.TT_RAW || {}).mmdesk || 'null').us.policy; } catch (e) { return {}; } })(), P2 = (c) => c === 'CHE' ? (bis.CH || {}).rate : ((pol || []).find((r) => r.code === c) || {}).rate; const us = P2('USA');
     return futRows([['6E', 'EUR/USD', 0, 'XM'], ['6B', 'GBP/USD', 0, 'GBR'], ['6S', 'CHF/USD', 0, 'CHE'], ['6A', 'AUD/USD', 0, 'AUS'], ['6C', 'CAD/USD', 0, 'CAN']], true, (dv, pc) => ({ policy: isN(us) && isN(P2(pc)) ? R2(us - P2(pc)) : null })); } });
 
   // ---- Credit (Türkiye) ----
@@ -133,7 +133,7 @@
   });
   dash.draw('df-fx', (tb) => {
     tb.replaceChildren(); const r = rows('df_fx'); if (!r.length) { const td = tb.insertRow().insertCell(); td.colSpan = 9; td.className = 'mu'; td.textContent = 'Waiting for the futures snapshot.'; return; }
-    r.forEach((x) => { const tr = tb.insertRow(); cell(tr, x.root, 'yl'); cell(tr, x.name, 'hi'); cell(tr, x.c1 + ' ' + N(x.F1, 4), 'r'); cell(tr, x.c2 + ' ' + N(x.F2, 4), 'r mu'); cell(tr, isN(x.S) ? N(x.S, 4) : isN(x.Sstale) ? N(x.Sstale, 4) : '—', 'r mu');
+    r.forEach((x) => { const tr = tb.insertRow(); cell(tr, x.root, 'yl'); cell(tr, x.name, 'hi'); cell(tr, x.c1 + ' ' + N(x.F1, 4), 'r'); const c2 = cell(tr, x.c2 + ' ' + N(x.F2, 4) + (x.old2 ? '*' : ''), 'r mu'); if (x.old2) c2.title = 'Last traded ' + x.old2.replace('T', ' ').replace('Z', ' UTC') + ', too long before the front contract for a rate gap'; cell(tr, isN(x.S) ? N(x.S, 4) : isN(x.Sstale) ? N(x.Sstale, 4) : '—', 'r mu');
       tone(cell(tr, isN(x.spread) ? SN(x.spread * 1e4, 1) : '—', 'r'), x.spread); cell(tr, x.dd + 'd', 'r mu'); tone(cell(tr, PC(x.carry, 2), 'r yl'), x.carry); cell(tr, isN(x.policy) ? SN(x.policy, 2) + '%' : '—', 'r');
       const gap = isN(x.carry) && isN(x.policy) ? x.carry - x.policy : null; cell(tr, isN(gap) ? SN(gap, 2) : '—', 'r mu'); });
   });

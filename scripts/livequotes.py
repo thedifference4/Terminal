@@ -68,6 +68,37 @@ WATCH = [
 ]
 
 
+def bist_days(t, s):
+    """Yahoo sometimes drops a session of the BIST indices (22 Dec 2026 was missing), so the day's change spans two days.
+    Days that Yahoo lacks are filled from Borsa İstanbul data: data/xu100_daily.txt, or borsapy for the other indices."""
+    if t not in ('XU100.IS', 'XU030.IS', 'XBANK.IS'):
+        return s
+    try:
+        have, add = {ix if isinstance(ix, dt.date) and not isinstance(ix, dt.datetime) else ix.date() for ix in s.index}, {}
+        ref = {}
+        for ln in open(os.path.join(D, 'xu100_daily.txt'), encoding='utf-8'):
+            c = ln.rstrip('\n').split('\t')
+            if len(c) >= 5 and re.match(r'\d{4}-\d{2}-\d{2}', c[0]):
+                ref[dt.date.fromisoformat(c[0][:10])] = float(c[4])
+        miss = [d for d in ref if d not in have and min(have) < d < max(have)]
+        if not miss:
+            return s
+        if t == 'XU100.IS':
+            add = {d: ref[d] for d in miss}
+        else:
+            import borsapy as bp
+            h = bp.Index(t.split('.')[0]).history(start=(min(miss) - dt.timedelta(days=10)).isoformat())
+            col = 'Close' if 'Close' in h.columns else 'close'
+            add = {ix.date(): float(v) for ix, v in h[col].items() if ix.date() in miss}
+        if add:
+            dates = isinstance(s.index[0], dt.date) and not isinstance(s.index[0], dt.datetime)
+            idx = list(add) if dates else [pd.Timestamp(d) for d in add]
+            s = pd.concat([s, pd.Series(list(add.values()), index=idx)]).sort_index()
+    except Exception as e:  # noqa: BLE001
+        print('bist_days', t, str(e)[:120])
+    return s
+
+
 def watch(last, last_day):
     """Market watch board: last price, change on the previous close (today's live 1-minute price when the market traded today),
     1-week, 1-month and year-to-date change, and a ~3-month daily close series for the sparkline. One batched daily download."""
@@ -80,6 +111,7 @@ def watch(last, last_day):
             s = (d[t]['Close'] if isinstance(d.columns, pd.MultiIndex) else d['Close']).dropna()
             s.index = [ix.date() for ix in s.index]
             s = s[~pd.Index(s.index).duplicated(keep='last')]
+            s = bist_days(t, s)
             day = last_day.get(t)
             if t in last and day is not None:  # today's live price as today's close
                 s.loc[day] = last[t]
@@ -126,6 +158,7 @@ def band(last, last_day):
     for t in tick:
         try:
             s = (d[t]['Close'] if isinstance(d.columns, pd.MultiIndex) else d['Close']).dropna()
+            s = bist_days(t, s)
             if len(s) < 2:
                 continue
             day = last_day.get(t)
