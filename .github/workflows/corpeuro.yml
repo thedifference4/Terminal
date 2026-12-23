@@ -1,5 +1,5 @@
 name: Company eurobonds (bank price list)
-# FIXED INCOME > CORP: scripts/corpeuro.py reads the public eurobond price list of DenizBank AG (Vienna) when a new edition is out
+# FIXED INCOME > EUCO: scripts/corpeuro.py reads the public eurobond price list of DenizBank AG (Vienna) when a new edition is out
 # → data/corpeuro.txt. Weekdays 13:37 Istanbul. No Claude involvement. Manual: Actions › Company eurobonds › Run workflow.
 on:
   schedule:
