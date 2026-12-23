@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """History tables for the Equities page (.github/workflows/eqhist.yml, after the BIST close and after the night price run).
 
-  data/eq_idx.txt    weekly closes, 3 years: the 24 world indices of WEI and the dollar rates of their currencies   Yahoo Finance
+  data/eq_idx.txt    closes, 5 years: the 24 world indices of WEI, gold and the dollar rates of their currencies   Yahoo Finance
   data/eq_sec.txt    BIST 100 and sector indices: high, low and close per session                                      data/bsq*
   data/eq_br.txt     daily breadth of the BIST 100 members, one year                                                data/px
   data/eq_val.txt    one row a day: BIST 100 multiples from the KAP statements, against TLREF                       data/fa_bist
@@ -16,7 +16,7 @@ D = pathlib.Path(__file__).resolve().parent.parent / 'data'
 NOW = dt.datetime.now(dt.timezone(dt.timedelta(hours=3)))
 ONLY = set(sys.argv[1:])
 IDX = ('^GSPC ^IXIC ^DJI ^RUT ^GSPTSE ^BVSP ^MXX XU100.IS ^STOXX50E ^GDAXI ^FTSE ^FCHI ^IBEX FTSEMIB.MI ^AEX ^SSMI '
-       '^N225 ^HSI 000001.SS ^KS11 ^TWII ^BSESN ^AXJO ^JKSE').split()
+       '^N225 ^HSI 000001.SS ^KS11 ^TWII ^BSESN ^AXJO ^JKSE GC=F').split()
 FX = 'EURUSD=X GBPUSD=X AUDUSD=X CAD=X BRL=X MXN=X TRY=X CHF=X JPY=X HKD=X CNY=X KRW=X TWD=X INR=X IDR=X'.split()
 SEC = 'XU100 XBANK XUSIN XHOLD XELKT XGMYO XULAS XKMYA XMANA XUTEK XGIDA XINSA XTRZM XSGRT XILTM XTEKS XMESY XTAST XUMAL XKAGT'.split()
 
@@ -41,7 +41,7 @@ def sig(v):
 def idx():
     import pandas as pd
     import yfinance as yf
-    df = yf.download(IDX + FX, period='3y', interval='1d', auto_adjust=False, threads=True, progress=False)['Close']
+    df = yf.download(IDX + FX, period='5y', interval='1d', auto_adjust=False, threads=True, progress=False)['Close']
     df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
     # Yahoo can drop a BIST session: Borsa İstanbul closes win
     for l in (D / 'xu100_daily.txt').read_text(encoding='utf-8').splitlines():
@@ -56,7 +56,8 @@ def idx():
     for i in g.index:
         keep[('w', (i - pd.Timedelta(days=i.weekday())).date())] = i
         keep[('m', i.year, i.month)] = i
-    days = sorted(set(keep.values()) | set(g.index[-34:]))
+    near = [i for i in g.index for y in (1, 3) if -8 <= (i - (g.index[-1] - pd.DateOffset(years=y))).days <= 3]  # exact one- and three-year windows
+    days = sorted(set(keep.values()) | set(g.index[-34:]) | set(near))
     rows = [[i.strftime('%Y-%m-%d')] + [sig(v) for v in g.loc[i].values] for i in days]
     return write('eq_idx.txt', ['date'] + got, 'Yahoo Finance (BIST 100: Borsa İstanbul); last session of each week and month, daily for the last seven weeks', rows)
 

@@ -17,6 +17,9 @@
     ['Gold & metals', '#ffd23c', ['km', 'kmbyf', 'kmkba', 'kmkks', 'vmau', 'khau']], ['Funds', '#c86bff', ['byf', 'ybyf', 'yyf', 'fkb', 'gykb', 'gsykb']], ['Other', '#8a8a8a', []]];
   const FX = new Set(['yhs', 'eut', 'kba', 'kibd', 'kksd', 'kksyd', 'dot', 'osdb', 'oksyd', 'ybkb', 'ybosb', 'yba', 'vmd', 'khd', 'ybyf', 'ymk']);
   const grpOf = (k) => (GR.find((g) => g[2].includes(k)) || GR[GR.length - 1])[0];
+  // TEFAS categories are Turkish: shown in English, the original stays in the tooltip
+  const CEN = [['Para Piyasası', 'Money market'], ['Serbest', 'Hedge (free) funds'], ['Borçlanma Araçları', 'Debt securities'], ['Hisse Senedi Yoğun', 'Equity-intensive'], ['Katılım Hisse', 'Participation, equity'], ['Hisse Senedi', 'Equity'], ['Kıymetli Madenler', 'Precious metals'], ['Katılım Değişken', 'Participation, flexible'], ['Katılım Standart', 'Participation, standard'], ['Katılım Katkı', 'Participation, state contribution'], ['Katılım', 'Participation'], ['Fon Sepeti', 'Fund of funds'], ['Değişken', 'Flexible'], ['Karma', 'Balanced'], ['Altın Katılım', 'Gold, participation'], ['Altın', 'Gold'], ['Gümüş', 'Silver'], ['Endeks', 'Index'], ['Yabancı', 'Foreign'], ['Başlangıç Katılım', 'Starter, participation'], ['Başlangıç', 'Starter'], ['Devlet Katkısı', 'State contribution'], ['Dış Borçlanma', 'Eurobonds'], ['Kamu Yabancı Para', 'Government FX debt'], ['Kamu Borçlanma', 'Government debt'], ['Kira Sertifikas', 'Lease certificates'], ['Merkezi Alacağın', 'Receivables (central)'], ['OKS Katılım', 'Auto-enrolment, participation'], ['OKS', 'Auto-enrolment, standard'], ['Standart', 'Standard'], ['Yaşam Döngüsü', 'Life-cycle / target date'], ['Özel Sektör', 'Corporate debt']];
+  window.TTfcat = (c) => { const s = String(c || ''), m = CEN.find(([k]) => s.startsWith(k)); return m ? m[1] : s; };
   const KIND = { YAT: 'Investment fund', EMK: 'Pension fund', BYF: 'Exchange-traded fund' };
   const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => typeof v === 'number' && isFinite(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
@@ -60,7 +63,7 @@
     const grp = GR.map(([n, c]) => [n, c, o.grp[n] || 0]).filter((x) => x[2] > 0.05);
     const sum = grp.reduce((s, x) => s + x[2], 0) || 1;
     box.innerHTML = '<div class="fu-in"><button class="fu-x" title="Close (Esc)">✕</button>' +
-      '<div class="fu-h"><b>' + esc(o.code) + '</b> ' + esc(o.name) + '</div><div class="fu-s">' + esc(KIND[o.kind] || o.kind) + ' · ' + esc(o.category) + (isN(o.risk) ? ' · risk class ' + o.risk + ' of 7' : '') + '</div>' +
+      '<div class="fu-h"><b>' + esc(o.code) + '</b> ' + esc(o.name) + '</div><div class="fu-s">' + esc(KIND[o.kind] || o.kind) + ' · ' + esc(window.TTfcat(o.category)) + (isN(o.risk) ? ' · risk class ' + o.risk + ' of 7' : '') + '</div>' +
       '<div class="fu-g"><div><h3>FACTS</h3>' + tbl([['Price', isN(o.price) ? N(o.price, 6) + ' TRY' : '—'], ['Fund size', BN(o.size) + ' TRY'], ['Investors', N(o.investors, 0)], ['1-day return', PC(o.d1, 2)],
         ['Size & investors as of', esc(String(o.det_date || 'daily fund file'))], ['Funds in category', String(peers.length)]]) +
       '<p class="note"><a href="https://www.tefas.gov.tr/FonAnaliz.aspx?FonKod=' + encodeURIComponent(o.code) + '" target="_blank" rel="noopener">Open on TEFAS ↗</a></p></div>' +
@@ -109,7 +112,7 @@
     const inp = document.createElement('input'); inp.placeholder = 'Search code or name…'; inp.value = S.q;
     const sel = (opts, v, cb) => { const s = document.createElement('select'); opts.forEach(([k, t]) => { const o = document.createElement('option'); o.value = k; o.textContent = t; if (k === v) o.selected = true; s.appendChild(o); }); s.onchange = () => cb(s.value); return s; };
     const kinds = sel([['', 'All types'], ['YAT', 'Investment funds'], ['EMK', 'Pension funds'], ['BYF', 'Exchange-traded funds']], S.kind, (v) => { S.kind = v; S.cat = ''; render(); });
-    const cats = () => sel([['', 'All categories']].concat(D.cats.filter((c) => !S.kind || c.startsWith(S.kind + '|')).map((c) => [c.split('|')[1], c.split('|')[1] + (S.kind ? '' : ' (' + c.split('|')[0] + ')')])), S.cat, (v) => { S.cat = v; render(); });
+    const cats = () => sel([['', 'All categories']].concat(D.cats.filter((c) => !S.kind || c.startsWith(S.kind + '|')).map((c) => [c.split('|')[1], window.TTfcat(c.split('|')[1]) + (S.kind ? '' : ' (' + c.split('|')[0] + ')')])), S.cat, (v) => { S.cat = v; render(); });
     let catSel = cats();
     const mins = sel([['0', 'any size'], ['1e8', '≥ 100m TRY'], ['1e9', '≥ 1bn TRY'], ['1e10', '≥ 10bn TRY']], String(S.min || 0), (v) => { S.min = +v; render(); });
     const tilt = sel(Object.entries(TILT), S.tilt, (v) => { S.tilt = v; render(); });
@@ -137,7 +140,7 @@
         COLS.forEach(([c, , cl]) => { const td = tr.insertCell(); const x = o[c];
           if (c === 'code') { td.textContent = o.code; td.className = 'fu-code'; td.dataset.fund = o.code; return; }
           if (c === 'name') { td.textContent = o.name.length > 58 ? o.name.slice(0, 56) + '…' : o.name; td.title = o.name; return; }
-          if (c === 'category') { td.textContent = o.category.replace(/ Şemsiye Fonu$| Fonu$/, ''); td.className = 'mu'; return; }
+          if (c === 'category') { td.textContent = window.TTfcat(o.category); td.title = o.category; td.className = 'mu'; return; }
           td.className = cl || '';
           if (c === 'size') td.textContent = BN(x); else if (c === 'investors') td.textContent = N(x, 0); else if (c === 'risk') td.textContent = isN(x) ? String(x) : '—';
           else if (c === 'eq' || c === 'gold' || c === 'fx') { td.textContent = o.al.length ? N(x, 0) : '—'; td.classList.add('mu'); }
@@ -158,7 +161,7 @@
       const tr = tb.insertRow(); const c = (t, cl) => { const td = tr.insertCell(); td.textContent = t; if (cl) td.className = cl; return td; };
       tr.classList.add('mk-go'); tr.title = 'Show these funds in the screener';
       tr.onclick = () => { Object.assign(S, { q: '', kind, cat, sort: 'r1y', dir: -1, min: 0, tilt: '' }); dash.draw('fu-scr'); const h = document.querySelector('[data-draw="fu-scr"]'); if (h) h.closest('.pn').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-      c(cat.replace(/ Şemsiye Fonu$| Fonu$/, ''), 'cy'); c(kind, 'mu'); c(String(a.length), 'r'); c(tot > 0 ? BN(tot) : '—', 'r');
+      c(window.TTfcat(cat), 'cy'); c(kind, 'mu'); c(String(a.length), 'r'); c(tot > 0 ? BN(tot) : '—', 'r');
       ['r1m', 'r3m', 'ytd', 'r1y', 'r3y'].forEach((p) => { const v = med(a.map((o) => o[p])); tone(c(PC(v), 'r'), v); });
       ['Equity', 'Government debt', 'Corporate debt', 'Cash & money market', 'Gold & metals', 'Funds'].forEach((g) => c(N(mix(g), 0), 'r mu'));
     });

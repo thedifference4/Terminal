@@ -73,13 +73,13 @@
         const t = document.createElement('div'); t.className = 'ht-tile'; t.style.background = st.color === 'score' ? COLOR(x.score) : CHG_COLOR(x[st.color]);
         const votes = VOTES.filter(([v]) => isN(x[v])).map(([v, n]) => n + ' ' + (x[v] > 0 ? '▲' : x[v] < 0 ? '▼' : '•')).join(' · ');
         t.title = x.symbol + (x.name ? ' · ' + x.name : '') + '\nFiyat ' + N(x.price) + ' · 1D ' + PC(x.chg1d) + ' · 1W ' + PC(x.chg1w) + ' · 1M ' + PC(x.chg1m) +
-          '\nDerece ' + N(x.score, 2) + ' (' + LABEL(x.score) + ')' + (x.full ? ' · trend ' + N(x.ma_rating, 2) + ' / oscillator ' + N(x.osc_rating, 2) : '') +
+          '\nRating ' + N(x.score, 2) + ' (' + LABEL(x.score) + ')' + (x.full ? ' · trend ' + N(x.ma_rating, 2) + ' / oscillator ' + N(x.osc_rating, 2) : '') +
           '\nRSI ' + N(x.rsi, 1) + (x.zone ? ' (' + x.zone + ')' : '') + (isN(x.stoch_k) ? ' · Stok %K ' + N(x.stoch_k, 0) : '') + (isN(x.cci) ? ' · CCI ' + N(x.cci, 0) : '') + (isN(x.adx) ? ' · ADX ' + N(x.adx, 0) : '') + (isN(x.mfi) ? ' · MFI ' + N(x.mfi, 0) : '') +
           (isN(x.ichimoku) ? '\nIchimoku: ' + (x.ichimoku > 0 ? 'above the cloud' : x.ichimoku < 0 ? 'below the cloud' : 'inside the cloud') + (isN(x.psar) ? ' · SAR ' + N(x.psar) + (x.price > x.psar ? ' (below, rising)' : ' (above, falling)') : '') : '') + (x.cross ? '\n' + (x.cross === 'golden' ? 'Golden cross: SMA50 crossed above SMA200 in the last 10 days' : 'Death cross: SMA50 crossed below SMA200 in the last 10 days') : '') +
           '\n20G ' + PC(x.vs20) + ' · 50G ' + PC(x.vs50) + (isN(x.vs200) ? ' · 200G ' + PC(x.vs200) : '') + (isN(x.turnover) ? '\nCiro ' + N(x.turnover / 1e6, 0) + 'm ' + (id === 'heat_usx' ? '$' : 'TL') + (isN(x.relvol_adj) ? ' · volume vs session ' + N(x.relvol_adj, 1) + '× avg' : '') : '') + (isN(x.relvol) ? '\nHacim ' + N(x.relvol, 1) + '× avg · from 52W high ' + PC(x.hi52) + ' · ATR %' + N(x.atrp, 1) : '') + (votes ? '\n' + votes : '');
         t.title = x.symbol + (x.name ? ' · ' + x.name : '') + ' · ' + LABEL(x.score) + ' ' + N(x.score, 2) + ' · RSI ' + N(x.rsi, 0) + '\nClick: stock card';
         const s = document.createElement('b'); s.textContent = x.symbol;
-        const v = document.createElement('span'); v.textContent = st.color === 'score' ? (x.full ? LABEL(x.score).replace('Strong ', 'G.') : 'RSI ' + N(x.rsi, 0)) : PC(x[st.color]);
+        const v = document.createElement('span'); v.textContent = st.color === 'score' ? (x.full ? LABEL(x.score).replace('Strong positive', 'Positive +').replace('Strong negative', 'Negative −') : 'RSI ' + N(x.rsi, 0)) : PC(x[st.color]);
         const z = document.createElement('i'); z.textContent = 'RSI ' + N(x.rsi, 0) + (isN(x.chg1d) && st.color === 'score' ? ' · ' + PC(x.chg1d) : '');
         t.append(s, v, z); if (x.zone) t.classList.add(x.rsi >= 70 ? 'ob' : 'os'); if (isN(x.relvol) && x.relvol >= 2) t.classList.add('vol'); el.appendChild(t);
       });

@@ -24,16 +24,15 @@ jobs:
       - run: pip install --quiet requests pdfplumber
       - name: Fund portfolios
         run: python3 scripts/fundhold.py
-      - name: Remove the temporary probe branch
-        continue-on-error: true
-        run: git push origin --delete probe || true
+      - name: What funds bought and sold
+        run: python3 scripts/fundmoves.py || echo "fundmoves.py failed"
       - name: Build page
         run: python3 build.py
       - name: Commit and push
         run: |
           git config user.name "fundhold-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/fund_hold.json data/fund_hold_top.txt index.html data/manifest.txt
+          git add data/fund_hold.json data/fund_hold_top.txt data/fund_snap.json data/fund_moves.txt index.html data/manifest.txt
           if git diff --cached --quiet; then echo "no change"; exit 0; fi
           git commit -m "Fund portfolios $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
           for i in 1 2 3 4; do

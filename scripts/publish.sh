@@ -3,7 +3,7 @@
 git config user.name "feeds-bot"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 python3 build.py || exit 1
-git add data/*.txt index.html
+git add data/*.txt data/fund_size.tsv index.html
 if git diff --cached --quiet; then echo "no change"; exit 0; fi
 git commit -q -m "$1 $(TZ=Europe/Istanbul date +'%d.%m.%Y %H:%M')"
 for i in 1 2 3; do

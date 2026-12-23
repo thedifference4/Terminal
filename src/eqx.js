@@ -300,7 +300,7 @@
     const bar = el.querySelector('.sc-rng'), cv = el.querySelector('.sc-cv'); let n = 126;
     PX.load(sym).then((all) => {
       const draw = () => {
-        bar.replaceChildren(); [[63, '3A'], [126, '6A'], [252, '1Y'], [504, '2Y']].forEach(([v, t]) => btn(bar, t, n === v, () => { n = v; draw(); }));
+        bar.replaceChildren(); [[63, '3M'], [126, '6M'], [252, '1Y'], [504, '2Y']].forEach(([v, t]) => btn(bar, t, n === v, () => { n = v; draw(); }));
         lab(bar, 'candles · SMA50 (blue) · SMA200 (purple) · volume');
         const c = all.map((r) => r.c), m50 = sma(c, 50), m200 = sma(c, 200), off = Math.max(0, all.length - n), px = all.slice(off);
         cv.replaceChildren(); cv.className = 'sc-cv';

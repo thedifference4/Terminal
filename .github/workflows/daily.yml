@@ -37,6 +37,8 @@ jobs:
           FUND_DETAILS: ${{ github.event_name == 'workflow_dispatch' && '3000' || '450' }}
           FUND_BUDGET: ${{ github.event_name == 'workflow_dispatch' && '2400' || '900' }}
         run: python3 scripts/fundall.py || echo "fundall.py failed"
+      - name: Money in and out of funds
+        run: python3 scripts/fundflow.py || echo "fundflow.py failed"
       - name: Fund cards (fd1-fd6)
         run: python3 scripts/autodata.py fd || echo "fund cards failed"
       - name: Headline stories for the ALERT band
