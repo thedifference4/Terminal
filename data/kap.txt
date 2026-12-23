@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-23 10:22 Istanbul
+updated: 2026-12-23 11:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-23	ATAGY	Özel durum	Kilis Ata Corner Projesi İnşaat Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715621
+2026-12-23	YKB	Finansman	Özkaynak hesaplamasına dahil edilebilir nitelikte yurtiçinde ihraç edilen borçlanma aracının kupon ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1715620
+2026-12-23	HALKF	Finansman	TRFHLFK92714 ISIN Kodlu Finansman Bonosu 1.Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1715604
+2026-12-23	EUPWR	Özel durum	Ortaklığımızın Yeni İş Gelişmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1715599
+2026-12-23	TVB	Finansman	GMTN Programı Çerçevesinde Türkiye Dışında Sürdürülebilir Borçlanma Aracı İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1715587
+2026-12-23	BORSK	Özel durum	İcra Kurulu Başkanı Emir Haktan Dişli?nin Pay Alım İşlemi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715583
+2026-12-23	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1715575
 2026-12-23	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1715570
 2026-12-23	AKM	Finansman	23.12.2026 Vadeli Borçlanma Aracının İtfası (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715539
 2026-12-23	TAC	Finansman	TRFTCMDA2625 Bono İtfa Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715527
@@ -72,10 +79,7 @@ date	code	type	summary	source	url
 2026-12-22	KAYSE	Özel durum	Katılım Finansı İlkeleri Bilgi Formu	KAP	https://www.kap.org.tr/tr/Bildirim/1715316
 2026-12-22	NURVK	Finansman	WorqCompany Dış Ticaret A.Ş. Gerçekleşmeyen Getiri Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715314
 2026-12-22	ALBTN	Yönetim	Bağımsız denetim kuruluşu seçiminin tescili ve ilanı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715313
-2026-12-22	ISTVY	Finansman	TRFIVYS32711 ISIN Kodlu finansman bonosunun 1.kupon ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1715309
 2026-12-22	ISMEN	Birleşme	Futurance Kripto Varlık Alım Satım Platformu Anonim Şirketi Paylarının Satın Alınmasına İlişkin Kapanış İşlemleri.	KAP	https://www.kap.org.tr/tr/Bildirim/1715306
-2026-12-22	YKFIN	Finansman	XS3433866640 ISIN kodlu Yurtdışı Borçlanma Aracı Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1715275
-2026-12-22	HALKF	Finansman	TRFHLFK92714 ISIN KODLU FİNANSMAN BONOSU 1.KUPON ORANI AÇIKLAMASI	KAP	https://www.kap.org.tr/tr/Bildirim/1715268
 2026-12-22	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1715230
 2026-12-22	NETCD	Yeni iş	T.C. Enerji ve Tabii Kaynaklar Bakanlığı TEDAŞ Genel Müdürlüğü ile Sözleşme İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715229
 2026-12-22	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1715225
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-12-21	ASTOR	Yeni iş	Yeni Tedarik Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1713979
 2026-12-20	ASTOR	Özel durum	BIST Pay Endeksleri Dönemsel Değişiklikleri ve Kurumsal Bilgilendirme Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713977
 2026-12-20	ICUGS	Yönetim	Ana Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1713976
-2026-12-20	ICUGS	Sermaye	Sermaye Tavanı Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1713975
-2026-12-18	BEYAZ	Özel durum	Şirket Unvan Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1713952
-2026-12-18	TEZOL	Özel durum	Vergi İncelemesi Sonucu Düzenlenen İhbarnameler Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713924
-2026-12-18	PRKAB	Özel durum	Lisans Sözleşmesi, Hizmet Sözleşmeleri hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713922
 ```
