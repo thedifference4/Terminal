@@ -198,7 +198,7 @@
   dash.draw('iyc', (el) => {
     const series = IYC_ALL.filter(([c]) => iycSel[c]).map(([c, color]) => ({ name: c === 'Turkey' ? 'Türkiye' : c, color, dots: true, width: 2, values: curveOf(c) })).filter((s) => s.values.length > 1);
     if (!series.length) { d3.select(el).selectAll('*').remove(); return; }
-    TT.xy(el, series, { height: 260, xFmt: (v) => v === 0 ? '0' : N(v, 0) + 'Y', yFmt: (v) => N(v, 1) + '%', tipX: (v) => (v < 1 ? N(v * 12, 0) + 'M' : N(v, 0) + 'Y'), tipY: (v) => N(v, 3) + '%' });
+    TT.xy(el, series, { height: 185, xFmt: (v) => v === 0 ? '0' : N(v, 0) + 'Y', yFmt: (v) => N(v, 1) + '%', tipX: (v) => (v < 1 ? N(v * 12, 0) + 'M' : N(v, 0) + 'Y'), tipY: (v) => N(v, 3) + '%' });
   });
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-iyc]'); if (!b) return; iycSel[b.dataset.iyc] = !iycSel[b.dataset.iyc]; b.setAttribute('aria-pressed', String(iycSel[b.dataset.iyc])); TT.anim = true; dash.draw('iyc'); TT.anim = false; });
 
@@ -403,16 +403,18 @@
   ];
   dash.draw('fi-status', (el) => {
     el.replaceChildren();
-    const k = document.createElement('span'); k.className = 'k'; k.textContent = 'DATA'; el.appendChild(k);
     const now = Date.now();
     SRC.forEach(([label, get, late, note], i) => {
       const d = get(); const age = d ? Math.floor((now - Date.parse(d + 'T00:00:00Z')) / 864e5) : null;
       const s = document.createElement('span'); s.className = 'fis'; s.title = note + (age != null ? ' · ' + age + ' day(s) old' : '');
-      s.textContent = (i ? ' · ' : '') + label + ' ';
+      s.textContent = label + ' ';
       const b = document.createElement('b'); b.textContent = d ? d.slice(8, 10) + '.' + d.slice(5, 7) : 'n/a';
       b.style.color = age == null ? '#8a8a8a' : age > late ? '#ffa028' : '#2ee66b'; s.appendChild(b); el.appendChild(s);
     });
   });
+
+  dash.draw('fi-status-s', (el) => { const now = Date.now(), D = SRC.map(([label, get, late]) => { const d = get(); return { label, d, late: d && Math.floor((now - Date.parse(d + 'T00:00:00Z')) / 864e5) > late }; }), last = D.map((x) => x.d).filter(Boolean).sort().pop(), L = D.filter((x) => x.late); el.replaceChildren(); el.title = L.length ? 'Late: ' + L.map((x) => x.label).join(', ') : 'Dates of all sources'; const b = document.createElement('b'); b.textContent = L.length ? '● ' + L.length + ' late' : '●'; b.style.color = L.length ? '#ffa028' : '#2ee66b'; el.append('Data ' + (last ? last.slice(8, 10) + '.' + last.slice(5, 7) : '') + ' ', b); });
+  document.addEventListener('click', (e) => { const d = document.querySelector('.fidat[open]'); if (d && !d.contains(e.target)) d.open = false; });
 
   dash.draw('fi-sum', (el) => {
     const mx = rows('fi_matrix'), y = (t) => mx.find((r) => r.tenor === t) || null;
