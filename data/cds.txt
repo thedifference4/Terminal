@@ -1,36 +1,36 @@
 ## metadata
 source: Investing.com sovereign CDS (5Y, USD) · scripts/cds.py · 20 of 29 countries quoted this run; the rest keep their last quote and date
-updated: 2026-12-22 16:40 Istanbul
+updated: 2026-12-23 17:32 Istanbul
 ## data
 ```tsv
 country	sp	cds5y	var1m	var6m	pd	date
-Switzerland	AAA	7.00			0.12	18 Dec
+Switzerland	AAA	6.99	-0.29		0.12	21 Dec
 Sweden	AAA	9.40	-7.93	21.45	0.16	25 Nov
 Denmark	AAA	9.98	-2.16	17.41	0.17	25 Nov
+Germany	AAA	12.75	-2.37		0.21	21 Dec
 Netherlands	AAA	13.12	-3.81	70.83	0.22	26 Nov
-Germany	AAA	13.26			0.22	18 Dec
 Finland	AA+	15.16	-2.19	26.76	0.25	22 Nov
-Australia	AAA	16.17	-3.23		0.27	21 Dec
+Australia	AAA	16.18	-3.17		0.27	22 Dec
 Ireland	AA+	17.12	-2.95	19.80	0.29	22 Nov
 Austria	AA+	18.29	0.49	56.19	0.30	22 Nov
-South Korea	AA	22.39	-0.97		0.37	21 Dec
-United Kingdom	AA	24.10			0.40	18 Dec
+South Korea	AA	22.39	-0.97		0.37	22 Dec
+United Kingdom	AA	24.06	-6.13		0.40	21 Dec
 Portugal	A+	24.23	-3.62	61.43	0.40	25 Nov
-Spain	A+	27.35			0.46	18 Dec
-Japan	A+	30.85	7.60		0.51	21 Dec
-United States	AA+	31.53			0.53	18 Dec
-China	A+	34.19	-0.38		0.57	21 Dec
+Spain	A+	27.07	-8.67		0.45	21 Dec
+Japan	A+	30.61	6.77		0.51	22 Dec
+United States	AA+	31.53	-10.65		0.53	21 Dec
+China	A+	34.20	-0.35		0.57	22 Dec
 Canada	AAA	39.60	0.00	0.00	0.66	26 Nov
 Belgium	AA-	46.18	18.44	153.04	0.77	22 Nov
 Greece	BBB	49.15			0.82	18 Dec
-Italy	BBB+	58.12			0.97	18 Dec
-Israel	A	60.57			1.01	18 Dec
-France	A+	77.81			1.30	18 Dec
+Italy	BBB+	57.35	-8.42		0.96	21 Dec
+Israel	A	60.40	-4.48		1.01	21 Dec
+France	A+	78.08	-12.98		1.30	21 Dec
 India	BBB	87.67	0.00	0.00	1.46	26 Nov
-Mexico	BBB	98.33	-6.20		1.64	21 Dec
-Indonesia	BBB	104.98	1.87		1.75	21 Dec
-South Africa	BB	141.31			2.36	18 Dec
-Brazil	BB	141.63	-17.32		2.36	21 Dec
-Turkey	BB-	283.34			4.72	18 Dec
-Egypt	B	353.11			5.89	18 Dec
+Mexico	BBB	97.68	-6.82		1.63	22 Dec
+Indonesia	BBB	104.49	1.40		1.74	22 Dec
+South Africa	BB	139.81	-6.04		2.33	21 Dec
+Brazil	BB	141.16	-17.59		2.35	22 Dec
+Turkey	BB-	278.53	6.27		4.64	21 Dec
+Egypt	B	342.09	-8.84		5.70	21 Dec
 ```
