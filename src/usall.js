@@ -4,13 +4,13 @@
 (function () {
   'use strict';
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 1 : d) + 'f')(v) : '—';
   const PC = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 1 : d) + '%' : '—';
-  const BN = (v) => !isN(v) ? '—' : v >= 1e12 ? '$' + N(v / 1e12, 2) + ' tr' : v >= 1e9 ? '$' + N(v / 1e9, 1) + ' mr' : '$' + N(v / 1e6, 0) + ' mn';
+  const BN = (v) => !isN(v) ? '—' : v >= 1e12 ? '$' + N(v / 1e12, 2) + 'tn' : v >= 1e9 ? '$' + N(v / 1e9, 1) + 'bn' : '$' + N(v / 1e6, 0) + 'm';
   const SRC = 'https://raw.githubusercontent.com/thedifference4/Terminal/usall/data/usall.json';
-  const CAPS = [['', 'Hepsi'], ['mega', 'Mega (≥$200 mr)'], ['large', 'Büyük ($10–200 mr)'], ['mid', 'Orta ($2–10 mr)'], ['small', 'Küçük ($300 mn–2 mr)'], ['micro', 'Mikro ($50–300 mn)']];
-  const COLM = [['d1', '1 gün', 4], ['w1', '1 hafta', 8], ['m1', '1 ay', 15], ['ytd', 'Yılbaşından', 40], ['y1', '1 yıl', 50], ['tr', 'Teknik derece', 0.6]];
+  const CAPS = [['', 'All'], ['mega', 'Mega (≥$200bn)'], ['large', 'Large ($10–200bn)'], ['mid', 'Mid ($2–10bn)'], ['small', 'Small ($300m–2bn)'], ['micro', 'Micro ($50–300m)']];
+  const COLM = [['d1', '1 day', 4], ['w1', '1 week', 8], ['m1', '1 month', 15], ['ytd', 'YTD', 40], ['y1', '1 year', 50], ['tr', 'Technical rating', 0.6]];
   const st = { d: null, err: '', t: 0, cap: '', sec: '', q: '', color: 'd1', sort: 'mc', dir: -1, page: 0 };
   const COLOR = (s) => !isN(s) ? '#2a2a2a' : s > 0.6 ? '#0f8a3c' : s >= 0.3 ? '#16723a' : s >= 0.1 ? '#22543a' : s > -0.1 ? '#3a3a3a' : s > -0.3 ? '#5c2a2a' : s > -0.6 ? '#8a2626' : '#c42020';
   const visible = () => { const h = document.querySelector('#equity [data-uni="USA"]'); return h && !h.hidden && !h.closest('.fsub').hidden && !document.getElementById('equity').hidden; };
@@ -33,40 +33,40 @@
   dash.draw('ua-k', (el) => {
     if (visible()) load();
     const R = view(), set = (k, v, c) => { const x = el.querySelector('[data-k="' + k + '"]'); if (x) { x.textContent = v; if (c != null) x.className = 'v ' + c; } };
-    if (!st.d) { set('n', st.err ? 'yok' : '…'); set('nc', st.err ? 'usall verisi yüklenemedi (' + st.err + ')' : 'yükleniyor'); return; }
+    if (!st.d) { set('n', st.err ? '—' : '…'); set('nc', st.err ? 'the US data could not be loaded (' + st.err + ')' : 'loading'); return; }
     const up = R.filter((r) => r.d1 > 0).length, dn = R.filter((r) => r.d1 < 0).length;
-    set('n', N(R.length, 0)); set('nc', 'hisse · güncelleme ' + String(st.d.asof || '').slice(5).replace(/^(\d\d)-(\d\d)/, '$2.$1') + ' İstanbul');
-    set('ad', up + ' / ' + dn, up >= dn ? 'up' : 'dn'); set('adc', 'yükselen / düşen · bugün');
-    const m1 = med(R.map((r) => r.d1)); set('md', PC(m1, 2), m1 >= 0 ? 'up' : 'dn'); set('mdc', 'medyan günlük değişim');
+    set('n', N(R.length, 0)); set('nc', 'stocks · updated ' + String(st.d.asof || '').slice(5).replace(/^(\d\d)-(\d\d)/, '$2.$1') + ' Istanbul');
+    set('ad', up + ' / ' + dn, up >= dn ? 'up' : 'dn'); set('adc', 'advancing / declining · today');
+    const m1 = med(R.map((r) => r.d1)); set('md', PC(m1, 2), m1 >= 0 ? 'up' : 'dn'); set('mdc', 'median change today');
     const sm = med(all().filter((r) => r.cap === 'small' || r.cap === 'micro').map((r) => r.d1)), lg = med(all().filter((r) => r.cap === 'mega' || r.cap === 'large').map((r) => r.d1));
-    set('sl', PC(isN(sm) && isN(lg) ? sm - lg : null, 2), isN(sm) && isN(lg) ? (sm >= lg ? 'up' : 'dn') : ''); set('slc', 'küçük − büyük şirket medyanı · bugün (' + PC(sm, 2) + ' / ' + PC(lg, 2) + ')');
+    set('sl', PC(isN(sm) && isN(lg) ? sm - lg : null, 2), isN(sm) && isN(lg) ? (sm >= lg ? 'up' : 'dn') : ''); set('slc', 'small minus large company median · today (' + PC(sm, 2) + ' / ' + PC(lg, 2) + ')');
   });
   dash.draw('ua-ctl', (el) => {
-    el.replaceChildren(); lab(el, 'Büyüklük:'); CAPS.forEach(([k, t]) => btn(el, t, st.cap === k, () => { st.cap = k; st.page = 0; redraw(); }));
-    lab(el, 'Sektör:'); const s = document.createElement('select'); s.innerHTML = '<option value="">Hepsi</option>' + Array.from(new Set(all().map((r) => r.sec).filter(Boolean))).sort().map((x) => '<option' + (x === st.sec ? ' selected' : '') + '>' + x + '</option>').join(''); s.onchange = () => { st.sec = s.value; st.page = 0; redraw(); }; el.appendChild(s);
-    lab(el, 'Ara:'); const q = Object.assign(document.createElement('input'), { type: 'text', value: st.q, placeholder: 'kod / ad' }); q.style.width = '110px'; q.oninput = () => { st.q = q.value; st.page = 0; clearTimeout(q.__t); q.__t = setTimeout(() => ['ua-k', 'ua-map', 'ua-tbl', 'ua-sec'].forEach((n) => window.TTredraw(n)), 250); }; el.appendChild(q);
-    lab(el, 'Renk:'); COLM.forEach(([k, t]) => btn(el, t, st.color === k, () => { st.color = k; ['ua-ctl', 'ua-map', 'ua-sec'].forEach((n) => window.TTredraw(n)); }));
+    el.replaceChildren(); lab(el, 'Size:'); CAPS.forEach(([k, t]) => btn(el, t, st.cap === k, () => { st.cap = k; st.page = 0; redraw(); }));
+    lab(el, 'Sector:'); const s = document.createElement('select'); s.innerHTML = '<option value="">All</option>' + Array.from(new Set(all().map((r) => r.sec).filter(Boolean))).sort().map((x) => '<option' + (x === st.sec ? ' selected' : '') + '>' + x + '</option>').join(''); s.onchange = () => { st.sec = s.value; st.page = 0; redraw(); }; el.appendChild(s);
+    lab(el, 'Search:'); const q = Object.assign(document.createElement('input'), { type: 'text', value: st.q, placeholder: 'code / name' }); q.style.width = '110px'; q.oninput = () => { st.q = q.value; st.page = 0; clearTimeout(q.__t); q.__t = setTimeout(() => ['ua-k', 'ua-map', 'ua-tbl', 'ua-sec'].forEach((n) => window.TTredraw(n)), 250); }; el.appendChild(q);
+    lab(el, 'Colour:'); COLM.forEach(([k, t]) => btn(el, t, st.color === k, () => { st.color = k; ['ua-ctl', 'ua-map', 'ua-sec'].forEach((n) => window.TTredraw(n)); }));
   });
   dash.draw('ua-map', (el) => {
     el.replaceChildren(); const R = view().filter((r) => isN(r.mc)).sort((a, b) => b.mc - a.mc).slice(0, 500);
-    if (!R.length) { el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: st.err ? 'Veri yok: ' + st.err : 'Yükleniyor…' })); return; }
+    if (!R.length) { el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: st.err ? 'No data: ' + st.err : 'Loading…' })); return; }
     const sc = (COLM.find((c) => c[0] === st.color) || COLM[0])[2];
     const W = Math.max(600, el.clientWidth || 1200), H = Math.round(Math.max(460, Math.min(700, W * 0.48)));
     const root = d3.hierarchy({ children: Array.from(d3.group(R, (r) => r.sec || 'Other'), ([k, v]) => ({ name: k, children: v })) }).sum((d) => d.mc || 0).sort((a, b) => b.value - a.value);
     d3.treemap().size([W, H]).paddingTop(13).paddingInner(1).round(true)(root);
-    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'ABD hisseleri sektör haritası');
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'US stocks sector map');
     svg.selectAll('g.s').data(root.children).join('g').each(function (s) { const g = d3.select(this); g.append('rect').attr('x', s.x0).attr('y', s.y0).attr('width', s.x1 - s.x0).attr('height', s.y1 - s.y0).attr('fill', '#0d0d0d').attr('stroke', '#333');
       if (s.x1 - s.x0 > 40) g.append('text').attr('x', s.x0 + 3).attr('y', s.y0 + 10).attr('fill', '#ffa028').attr('font-size', 9.5).text(s.data.name.slice(0, Math.floor((s.x1 - s.x0) / 6))); });
     const lf = svg.selectAll('g.l').data(root.leaves()).join('g').attr('transform', (d) => `translate(${d.x0},${d.y0})`).style('cursor', 'pointer');
     lf.append('rect').attr('width', (d) => Math.max(0, d.x1 - d.x0)).attr('height', (d) => Math.max(0, d.y1 - d.y0)).attr('fill', (d) => { const v = d.data[st.color]; return COLOR(isN(v) ? Math.max(-1, Math.min(1, v / sc)) : null); });
-    lf.append('title').text((d) => `${d.data.s} · ${d.data.n || ''}\n${d.data.sec || ''} · ${d.data.ind || ''}\n${BN(d.data.mc)} · $${N(d.data.px, 2)} · 1G ${PC(d.data.d1)} · 1A ${PC(d.data.m1)} · YB ${PC(d.data.ytd)}\nTıkla: Markowitz sepetine ekle`);
+    lf.append('title').text((d) => `${d.data.s} · ${d.data.n || ''}\n${d.data.sec || ''} · ${d.data.ind || ''}\n${BN(d.data.mc)} · $${N(d.data.px, 2)} · 1D ${PC(d.data.d1)} · 1M ${PC(d.data.m1)} · YTD ${PC(d.data.ytd)}\nClick: add to the Markowitz basket`);
     lf.filter((d) => d.x1 - d.x0 > 30 && d.y1 - d.y0 > 16).append('text').attr('x', (d) => (d.x1 - d.x0) / 2).attr('y', (d) => (d.y1 - d.y0) / 2 + 3).attr('text-anchor', 'middle').attr('fill', '#fff').attr('font-weight', 700)
       .attr('font-size', (d) => Math.max(8.5, Math.min(18, (d.x1 - d.x0) / 5))).text((d) => d.data.s);
     lf.on('click', (e, d) => { if (window.STcard && window.STcard(d.data.s, 'us')) return; if (window.MPT) { window.MPT.add(d.data.s, 'us'); flash(d.data.s); } });
   });
-  function flash(s) { const n = document.querySelector('[data-k="nc"]'); if (n) n.textContent = s + ' Markowitz sepetine eklendi'; }
-  const COLS = [['add', ''], ['s', 'Kod'], ['n', 'Şirket'], ['sec', 'Sektör'], ['cap', 'Büyüklük'], ['mc', 'Piy. değ.', 'r'], ['px', 'Fiyat', 'r'], ['d1', '1G', 'r'], ['w1', '1H', 'r'], ['m1', '1A', 'r'], ['ytd', 'YB', 'r'], ['y1', '1Y', 'r'],
-    ['rv', 'Hacim×', 'r'], ['rsi', 'RSI', 'r'], ['tr', 'Teknik', 'r'], ['pe', 'F/K', 'r'], ['pb', 'PD/DD', 'r'], ['dy', 'Temettü', 'r'], ['bt', 'Beta', 'r']];
+  function flash(s) { const n = document.querySelector('[data-k="nc"]'); if (n) n.textContent = s + ' added to the Markowitz basket'; }
+  const COLS = [['add', ''], ['s', 'Code'], ['n', 'Company'], ['sec', 'Sector'], ['cap', 'Size'], ['mc', 'Mkt cap', 'r'], ['px', 'Price', 'r'], ['d1', '1D', 'r'], ['w1', '1W', 'r'], ['m1', '1M', 'r'], ['ytd', 'YTD', 'r'], ['y1', '1Y', 'r'],
+    ['rv', 'Vol ×', 'r'], ['rsi', 'RSI', 'r'], ['tr', 'Technical', 'r'], ['pe', 'P/E', 'r'], ['pb', 'P/B', 'r'], ['dy', 'Dividend', 'r'], ['bt', 'Beta', 'r']];
   dash.draw('ua-head', (tr) => {
     tr.replaceChildren(); COLS.forEach(([k, t, c]) => { const th = document.createElement('th'); th.textContent = t + (st.sort === k ? (st.dir < 0 ? ' ▼' : ' ▲') : ''); if (c) th.className = c; if (k !== 'add') { th.style.cursor = 'pointer'; th.onclick = () => { if (st.sort === k) st.dir = -st.dir; else { st.sort = k; st.dir = ['s', 'n', 'sec', 'cap'].includes(k) ? 1 : -1; } st.page = 0; redraw(); }; } tr.appendChild(th); });
   });
@@ -79,11 +79,11 @@
       const tr = tb.insertRow();
       COLS.forEach(([c]) => {
         const td = tr.insertCell(); const v = r[c];
-        if (c === 'add') { const on = window.MPT && window.MPT.has(r.s, 'us'); td.innerHTML = `<button type="button" title="Markowitz sepetine ekle" style="font:inherit;background:none;border:1px solid #333;color:${on ? '#2ee66b' : '#ffa028'};cursor:pointer;padding:0 5px">${on ? '✓' : '+'}</button>`; td.firstChild.onclick = () => { window.MPT && window.MPT.add(r.s, 'us'); td.firstChild.textContent = '✓'; td.firstChild.style.color = '#2ee66b'; }; return; }
-        if (c === 's') { td.textContent = r.s; td.className = 'hi'; td.title = 'TradingView’da aç'; td.style.cursor = 'pointer'; td.onclick = () => { if (!(window.STcard && window.STcard(r.s, 'us'))) window.open('https://www.tradingview.com/symbols/' + (r.x || 'NASDAQ') + '-' + r.s.replace('.', '_') + '/', '_blank', 'noopener'); }; return; }
+        if (c === 'add') { const on = window.MPT && window.MPT.has(r.s, 'us'); td.innerHTML = `<button type="button" title="Add to the Markowitz basket" style="font:inherit;background:none;border:1px solid #333;color:${on ? '#2ee66b' : '#ffa028'};cursor:pointer;padding:0 5px">${on ? '✓' : '+'}</button>`; td.firstChild.onclick = () => { window.MPT && window.MPT.add(r.s, 'us'); td.firstChild.textContent = '✓'; td.firstChild.style.color = '#2ee66b'; }; return; }
+        if (c === 's') { td.textContent = r.s; td.className = 'hi'; td.title = 'Open the stock card'; td.style.cursor = 'pointer'; td.onclick = () => { if (!(window.STcard && window.STcard(r.s, 'us'))) window.open('https://www.tradingview.com/symbols/' + (r.x || 'NASDAQ') + '-' + r.s.replace('.', '_') + '/', '_blank', 'noopener'); }; return; }
         if (c === 'n') { td.textContent = String(r.n || '').slice(0, 30); td.className = 'mu'; return; }
         if (c === 'sec') { td.textContent = String(r.sec || '').slice(0, 22); td.className = 'mu'; return; }
-        if (c === 'cap') { td.textContent = { mega: 'mega', large: 'büyük', mid: 'orta', small: 'küçük', micro: 'mikro' }[r.cap] || ''; td.className = 'mu'; return; }
+        if (c === 'cap') { td.textContent = { mega: 'mega', large: 'large', mid: 'mid', small: 'small', micro: 'micro' }[r.cap] || ''; td.className = 'mu'; return; }
         td.className = 'r';
         if (c === 'mc') td.textContent = BN(v);
         else if (c === 'px') td.textContent = N(v, 2);
@@ -96,8 +96,8 @@
       });
     });
     const pgn = document.querySelector('[data-draw="ua-pg"]');
-    if (pgn) { pgn.replaceChildren(); const tot = Math.ceil(R.length / PAGE); lab(pgn, R.length + ' hisse · sayfa ' + (st.page + 1) + ' / ' + Math.max(1, tot));
-      btn(pgn, '‹ önceki', false, () => { if (st.page > 0) { st.page--; window.TTredraw('ua-tbl'); } }); btn(pgn, 'sonraki ›', false, () => { if (st.page < tot - 1) { st.page++; window.TTredraw('ua-tbl'); } }); }
+    if (pgn) { pgn.replaceChildren(); const tot = Math.ceil(R.length / PAGE); lab(pgn, R.length + ' stocks · page ' + (st.page + 1) + ' / ' + Math.max(1, tot));
+      btn(pgn, '‹ previous', false, () => { if (st.page > 0) { st.page--; window.TTredraw('ua-tbl'); } }); btn(pgn, 'next ›', false, () => { if (st.page < tot - 1) { st.page++; window.TTredraw('ua-tbl'); } }); }
   });
   dash.draw('ua-sec', (tb) => {
     tb.replaceChildren(); const R = view();

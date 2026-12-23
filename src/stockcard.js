@@ -3,7 +3,7 @@
 // for BIST, the fund ownership from data/fund_hold_top.txt. Same look as the fund card (src/fundx.js, .fu-card).
 (function () {
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
   const PC = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 1 : d) + '%' : '—';
   const S = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), 2) : '—';
@@ -35,7 +35,7 @@
   const pill = (v, lab) => '<div class="sc-p"><span>' + esc(lab) + '</span><div><i style="width:' + (isN(v) ? Math.max(2, Math.min(100, v)) : 0) + '%;background:' + (isN(v) ? (v >= 60 ? '#16a34a' : v >= 40 ? '#a3a3a3' : '#dc2626') : '#333') + '"></i></div><b>' + N(v, 0) + '</b></div>';
   const tbl = (r) => '<table class="tb">' + r.map((x) => '<tr><td class="mu">' + x[0] + '</td><td class="r' + (x[2] ? ' ' + x[2] : '') + '">' + x[1] + '</td>' + (x.length > 3 ? '<td class="r mu">' + x[3] + '</td>' : '') + '</tr>').join('') + '</table>';
   const ud = (v) => isN(v) ? (v > 0 ? 'up' : v < 0 ? 'dn' : '') : '';
-  const BN = (v, cur) => !isN(v) ? '—' : (cur === '$' ? '$' : '') + (Math.abs(v) >= 1e12 ? N(v / 1e12, 2) + ' tr' : Math.abs(v) >= 1e9 ? N(v / 1e9, 1) + ' mr' : N(v / 1e6, 0) + ' mn') + (cur === '$' ? '' : ' TL');
+  const BN = (v, cur) => !isN(v) ? '—' : (cur === '$' ? '$' : '') + (Math.abs(v) >= 1e12 ? N(v / 1e12, 2) + 'tn' : Math.abs(v) >= 1e9 ? N(v / 1e9, 1) + 'bn' : N(v / 1e6, 0) + 'm') + (cur === '$' ? '' : ' TL');
 
   let box = null;
   function open(sym, ctx) {
@@ -79,11 +79,11 @@
     } else L1 += '<p class="note">This stock is not in the technical heat-map universe.</p>';
     L1 += '</div>';
     // fundamentals
-    let R1 = '<div><h3>TEMEL' + (f.fsrc === 'K' ? ' · KAP ' + PER(f.fper) + ' · son 12 ay' : f.fsrc === 'T' ? ' · TradingView' : '') + '</h3>';
+    let R1 = '<div><h3>TEMEL' + (f.fsrc === 'K' ? ' · KAP ' + PER(f.fper) + ' · trailing 12 months' : f.fsrc === 'T' ? ' · TradingView' : '') + '</h3>';
     if (o.fa) {
       R1 += '<div class="sc-ps">' + pill(f.s_val, 'Valuation') + pill(f.s_prof, 'Profitability') + pill(f.s_growth, 'Growth') + pill(f.s_health, 'Health') + pill(f.s_cash, 'Cash flow') + '</div>' +
         '<table class="tb"><thead><tr><th></th><th class="r">Stock</th><th class="r">Sector median</th></tr></thead>' +
-        [['F/K', N(f.pe, 1), N(f.sec_pe, 1)], ['PD/DD', N(f.pb, 2), N(f.sec_pb, 2)], ['EV/EBITDA', N(f.ev_ebitda, 1), N(f.sec_ev, 1)], ['PEG', N(f.peg, 2), ''], ['P/S · P/FCF', N(f.ps, 2) + ' · ' + N(f.p_fcf, 1), '']]
+        [['P/E', N(f.pe, 1), N(f.sec_pe, 1)], ['P/B', N(f.pb, 2), N(f.sec_pb, 2)], ['EV/EBITDA', N(f.ev_ebitda, 1), N(f.sec_ev, 1)], ['PEG', N(f.peg, 2), ''], ['P/S · P/FCF', N(f.ps, 2) + ' · ' + N(f.p_fcf, 1), '']]
           .map(([a, b, c]) => '<tr><td class="mu">' + a + '</td><td class="r">' + b + '</td><td class="r mu">' + c + '</td></tr>').join('') + '</table>' +
         tbl([['ROE · ROA · ROIC', PC(f.roe) + ' · ' + PC(f.roa) + ' · ' + PC(f.roic)],
           ['Gross · operating · net margin', PC(f.gross_margin) + ' · ' + PC(f.op_margin) + ' · ' + PC(f.net_margin)],
@@ -100,9 +100,9 @@
             ['Free cash flow · FCF yield', BN(f.fcf_ttm) + ' · ' + PC(f.fcf_yield), ud(f.fcf_ttm)],
             ['OCF / net profit · OCF / EBITDA', (isN(f.cfo_ni) ? N(f.cfo_ni, 2) + '×' : '—') + ' · ' + (isN(f.cash_conv) ? N(f.cash_conv, 0) + '%' : '—'), isN(f.cfo_ni) ? (f.cfo_ni >= 1 ? 'up' : f.cfo_ni < 0.5 ? 'dn' : '') : ''],
             ['Net debt / EBITDA · interest cover', (isN(f.nd_ebitda) ? (f.nd_ebitda < 0 ? 'net nakit' : N(f.nd_ebitda, 1) + '×') : '—') + ' · ' + (isN(f.int_cov) ? N(f.int_cov, 1) + '×' : '—')],
-            ['Last-quarter net profit / sales (y/y)', (f.q_turn || PC(f.q_net_yoy, 0)) + ' / ' + PC(f.q_sales_yoy, 0), f.q_turn === 'zarardan kâra' ? 'up' : f.q_turn === 'kârdan zarara' ? 'dn' : ud(f.q_net_yoy)],
+            ['Last-quarter net profit / sales (y/y)', (TTturn(f.q_turn) || PC(f.q_net_yoy, 0)) + ' / ' + PC(f.q_sales_yoy, 0), f.q_turn === 'zarardan kâra' ? 'up' : f.q_turn === 'kârdan zarara' ? 'dn' : ud(f.q_net_yoy)],
             ['Cash-flow score', isN(f.cf_score) ? N(f.cf_score, 0) + '/100' : '—', isN(f.cf_score) ? (f.cf_score >= 60 ? 'up' : f.cf_score <= 40 ? 'dn' : '') : '']] : []));
-    } else R1 += '<p class="note">' + (o.mkt === 'us' ? 'No fundamental data for this stock yet (US fundamentals: Nasdaq-100 and, in Equities › HMAP › TT › ABD · tüm şirketler, every US company).' : 'No fundamental data for this stock.') + '</p>';
+    } else R1 += '<p class="note">' + (o.mkt === 'us' ? 'No fundamental data for this stock yet (US fundamentals: Nasdaq-100 and, in Equities › FA › US companies, every US company).' : 'No fundamental data for this stock.') + '</p>';
     R1 += '</div>';
     // fund ownership (BIST)
     let F1 = '';
@@ -124,9 +124,9 @@
     if (window.ETFH && o.mkt === 'us') window.ETFH.load().then(() => { const H = window.ETFH.holders(sym); if (!H.length || box.hidden || box.__sym !== sym) return;
       const tot = H.reduce((a, h) => a + (h.usd || 0), 0), d = document.createElement('div');
       d.innerHTML = '<h3>HELD BY ETFs · TOP-10 POSITIONS</h3><div class="sc-top"><div class="sc-ch"><span>ETFs holding it</span><b>' + H.length + '</b></div><div class="sc-ch"><span>Held through ETFs (est.)</span><b>' + BN(tot) + '</b></div>' +
-        '<div class="sc-ch"><span>Largest</span><b>' + H.slice(0, 6).map((h) => esc(h.e) + ' ' + N(h.w * 100, 1) + '%').join(' · ') + '</b></div></div><p class="note"><a href="#" data-sc-etf="1">All ETFs holding it: Equities › HMAP › ETF holdings ↗</a></p>';
+        '<div class="sc-ch"><span>Largest</span><b>' + H.slice(0, 6).map((h) => esc(h.e) + ' ' + N(h.w * 100, 1) + '%').join(' · ') + '</b></div></div><p class="note"><a href="#" data-sc-etf="1">All ETFs holding it: Equities › OPT › ETF holdings ↗</a></p>';
       const anchor = box.querySelector('.fu-g'); if (anchor) anchor.after(d);
-      d.querySelector('[data-sc-etf]').onclick = (e) => { e.preventDefault(); box.hidden = true; if (window.TTshow) window.TTshow('equity', 'HMAP'); setTimeout(() => { const b = document.querySelector('[data-uni-btn="ETFH"]'); if (b) b.click(); }, 80); }; }).catch(() => {});
+      d.querySelector('[data-sc-etf]').onclick = (e) => { e.preventDefault(); box.hidden = true; if (window.TTshow) window.TTshow('equity', 'OPT'); setTimeout(() => { const b = document.querySelector('[data-uni-btn="ETFH"]'); if (b) b.click(); }, 80); }; }).catch(() => {});
     box.__sym = sym;
     return true;
   }
@@ -134,7 +134,7 @@
 
   // clicks in the heatmap tab: tiles (first <b> is the code) and table rows (first cell)
   document.addEventListener('click', (e) => {
-    const sec = e.target.closest && e.target.closest('#equity .fsub[data-fn="HMAP"], #heat'); if (!sec) return;
+    const sec = e.target.closest && e.target.closest('#equity .fsub[data-fn="HMAP"], #equity .fsub[data-fn="FA"], #heat'); if (!sec) return;
     let sym = '', host = null;
     const tile = e.target.closest('.ht-tile');
     if (tile) { const b = tile.querySelector('b'); sym = b ? b.textContent.trim() : ''; host = tile.parentElement; }

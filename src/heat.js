@@ -12,9 +12,9 @@
   const PC = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), 1) + '%' : '—';
   const VOTES = [['v_sma20', 'SMA20', 'ma'], ['v_sma50', 'SMA50', 'ma'], ['v_sma200', 'SMA200', 'ma'], ['v_st', 'Supertrend', 'ma'], ['v_adx', 'ADX/DMI', 'ma'],
     ['v_ichi', 'Ichimoku', 'ma'], ['v_psar', 'Parabolic SAR', 'ma'],
-    ['v_rsi', 'RSI(14)', 'osc'], ['v_stoch', 'Stokastik', 'osc'], ['v_cci', 'CCI(20)', 'osc'], ['v_macd', 'MACD', 'osc'], ['v_mom', 'Momentum', 'osc'],
+    ['v_rsi', 'RSI(14)', 'osc'], ['v_stoch', 'Stochastic', 'osc'], ['v_cci', 'CCI(20)', 'osc'], ['v_macd', 'MACD', 'osc'], ['v_mom', 'Momentum', 'osc'],
     ['v_mfi', 'MFI(14)', 'osc'], ['v_obv', 'OBV', 'osc']];
-  const TREND = { bullish: 'rising', bearish: 'falling', neutral: 'yatay', yukselis: 'rising', dusus: 'falling' };
+  const TREND = { bullish: 'rising', bearish: 'falling', neutral: 'flat', yukselis: 'rising', dusus: 'falling', 'yükseliş': 'rising', 'düşüş': 'falling', yatay: 'flat' };
   // rating in [−1, 1]; TradingView bands
   const LABEL = (s) => !isN(s) ? '—' : s > 0.5 ? 'Strong positive' : s >= 0.1 ? 'Positive' : s <= -0.5 ? 'Strong negative' : s <= -0.1 ? 'Negative' : 'Neutral';
   const COLOR = (s) => !isN(s) ? '#2a2a2a' : s > 0.5 ? '#0f8a3c' : s >= 0.3 ? '#16723a' : s >= 0.1 ? '#22543a' : s > -0.1 ? '#3a3a3a' : s > -0.3 ? '#5c2a2a' : s > -0.5 ? '#8a2626' : '#c42020';
@@ -45,7 +45,7 @@
     kv(k + '-k-a200', (r) => { const q = r.filter((x) => isN(x.vs200)); return q.length ? N(cnt(q, (x) => x.vs200 > 0) / q.length * 100, 0) + '%' : N(cnt(r, (x) => isN(x.vs50) && x.vs50 > 0) / r.length * 100, 0) + '%'; });
     kv(k + '-k-a200-c', (r) => { const q = r.filter((x) => isN(x.vs200)); return (q.length ? 'Above 200-day average' : 'Above 50-day average') + ' · 50-day ' + N(cnt(r, (x) => isN(x.vs50) && x.vs50 > 0) / r.length * 100, 0) + '% · 20-day ' + N(cnt(r, (x) => isN(x.vs20) && x.vs20 > 0) / r.length * 100, 0) + '%'; });
     kv(k + '-k-adx', (r) => { const q = r.filter((x) => isN(x.adx)); return q.length ? String(cnt(q, (x) => x.adx >= 25)) : '—'; });
-    kv(k + '-k-adx-c', (r) => { const q = r.filter((x) => isN(x.adx) && x.adx >= 25); return q.length ? 'strong trend (ADX ≥ 25): ' + cnt(q, (x) => x.pdi > x.mdi) + ' up, ' + cnt(q, (x) => x.pdi <= x.mdi) + ' down' : 'ADX verisi yeni formatla gelir'; });
+    kv(k + '-k-adx-c', (r) => { const q = r.filter((x) => isN(x.adx) && x.adx >= 25); return q.length ? 'strong trend (ADX ≥ 25): ' + cnt(q, (x) => x.pdi > x.mdi) + ' up, ' + cnt(q, (x) => x.pdi <= x.mdi) + ' down' : 'no ADX data'; });
     kv(k + '-k-vol', (r) => { const q = r.filter((x) => isN(x.relvol)); return q.length ? String(cnt(q, (x) => x.relvol >= 2)) : '—'; });
     kv(k + '-k-vol-c', (r) => { const q = r.filter((x) => isN(x.relvol)).sort((a, b) => b.relvol - a.relvol).slice(0, 4); return q.length ? 'volume 2× the 20-day average · ' + q.map((x) => x.symbol + ' ' + N(x.relvol, 1) + '×').join(', ') : 'volume data arrives with the new format'; });
 
@@ -72,11 +72,11 @@
       r.forEach((x) => {
         const t = document.createElement('div'); t.className = 'ht-tile'; t.style.background = st.color === 'score' ? COLOR(x.score) : CHG_COLOR(x[st.color]);
         const votes = VOTES.filter(([v]) => isN(x[v])).map(([v, n]) => n + ' ' + (x[v] > 0 ? '▲' : x[v] < 0 ? '▼' : '•')).join(' · ');
-        t.title = x.symbol + (x.name ? ' · ' + x.name : '') + '\nFiyat ' + N(x.price) + ' · 1G ' + PC(x.chg1d) + ' · 1H ' + PC(x.chg1w) + ' · 1A ' + PC(x.chg1m) +
+        t.title = x.symbol + (x.name ? ' · ' + x.name : '') + '\nFiyat ' + N(x.price) + ' · 1D ' + PC(x.chg1d) + ' · 1W ' + PC(x.chg1w) + ' · 1M ' + PC(x.chg1m) +
           '\nDerece ' + N(x.score, 2) + ' (' + LABEL(x.score) + ')' + (x.full ? ' · trend ' + N(x.ma_rating, 2) + ' / oscillator ' + N(x.osc_rating, 2) : '') +
           '\nRSI ' + N(x.rsi, 1) + (x.zone ? ' (' + x.zone + ')' : '') + (isN(x.stoch_k) ? ' · Stok %K ' + N(x.stoch_k, 0) : '') + (isN(x.cci) ? ' · CCI ' + N(x.cci, 0) : '') + (isN(x.adx) ? ' · ADX ' + N(x.adx, 0) : '') + (isN(x.mfi) ? ' · MFI ' + N(x.mfi, 0) : '') +
           (isN(x.ichimoku) ? '\nIchimoku: ' + (x.ichimoku > 0 ? 'above the cloud' : x.ichimoku < 0 ? 'below the cloud' : 'inside the cloud') + (isN(x.psar) ? ' · SAR ' + N(x.psar) + (x.price > x.psar ? ' (below, rising)' : ' (above, falling)') : '') : '') + (x.cross ? '\n' + (x.cross === 'golden' ? 'Golden cross: SMA50 crossed above SMA200 in the last 10 days' : 'Death cross: SMA50 crossed below SMA200 in the last 10 days') : '') +
-          '\n20G ' + PC(x.vs20) + ' · 50G ' + PC(x.vs50) + (isN(x.vs200) ? ' · 200G ' + PC(x.vs200) : '') + (isN(x.turnover) ? '\nCiro ' + N(x.turnover / 1e6, 0) + ' mn ' + (id === 'heat_usx' ? '$' : 'TL') + (isN(x.relvol_adj) ? ' · volume vs session ' + N(x.relvol_adj, 1) + '× ort.' : '') : '') + (isN(x.relvol) ? '\nHacim ' + N(x.relvol, 1) + '× ort. · 52H zirveden ' + PC(x.hi52) + ' · ATR %' + N(x.atrp, 1) : '') + (votes ? '\n' + votes : '');
+          '\n20G ' + PC(x.vs20) + ' · 50G ' + PC(x.vs50) + (isN(x.vs200) ? ' · 200G ' + PC(x.vs200) : '') + (isN(x.turnover) ? '\nCiro ' + N(x.turnover / 1e6, 0) + 'm ' + (id === 'heat_usx' ? '$' : 'TL') + (isN(x.relvol_adj) ? ' · volume vs session ' + N(x.relvol_adj, 1) + '× avg' : '') : '') + (isN(x.relvol) ? '\nHacim ' + N(x.relvol, 1) + '× avg · from 52W high ' + PC(x.hi52) + ' · ATR %' + N(x.atrp, 1) : '') + (votes ? '\n' + votes : '');
         t.title = x.symbol + (x.name ? ' · ' + x.name : '') + ' · ' + LABEL(x.score) + ' ' + N(x.score, 2) + ' · RSI ' + N(x.rsi, 0) + '\nClick: stock card';
         const s = document.createElement('b'); s.textContent = x.symbol;
         const v = document.createElement('span'); v.textContent = st.color === 'score' ? (x.full ? LABEL(x.score).replace('Strong ', 'G.') : 'RSI ' + N(x.rsi, 0)) : PC(x[st.color]);

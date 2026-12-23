@@ -4,7 +4,7 @@
 // rebuilt on our own files: data/heat_* (technicals), data/fa_* (fundamentals), data/px/<SYM>.tsv (daily OHLCV, pxhist.yml).
 (function () {
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const L = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ''] });
+  const L = d3.formatLocale({ decimal: '.', thousands: ',', grouping: [3], currency: ['', ''] });
   const N = (v, d) => isN(v) ? L.format(',.' + (d == null ? 2 : d) + 'f')(v) : '—';
   const PC = (v, d) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), d == null ? 1 : d) + '%' : '—';
   const S = (v) => isN(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + N(Math.abs(v), 2) : '—';
@@ -128,7 +128,7 @@
     ['divx', 'Strong price, weak fundamentals', (x) => isN(x.fund) && x.fund <= -0.2 && x.rating >= 0.2, 'rating'],
   ];
   const sc = { idea: 'all', uni: '', sector: '', q: '', sort: 'chg1d', dir: -1 };
-  const COLS = [['symbol', 'Code'], ['uni', 'List'], ['sector', 'Sector'], ['price', 'Price', 'r'], ['chg1d', '1D', 'r'], ['chg1w', '1W', 'r'], ['chg1m', '1M', 'r'], ['hi52', 'To 52W high', 'r'], ['rsi', 'RSI', 'r'], ['relvol', 'Vol ×', 'r'], ['adx', 'ADX', 'r'], ['rating', 'Technical', 'r'], ['fscore', 'Fundamental', 'r'], ['comb', 'Combined', 'r'], ['pe', 'F/K', 'r'], ['pb', 'PD/DD', 'r'], ['roe', 'ROE', 'r'], ['mcap', 'Mkt cap', 'r']];
+  const COLS = [['symbol', 'Code'], ['uni', 'List'], ['sector', 'Sector'], ['price', 'Price', 'r'], ['chg1d', '1D', 'r'], ['chg1w', '1W', 'r'], ['chg1m', '1M', 'r'], ['hi52', 'To 52W high', 'r'], ['rsi', 'RSI', 'r'], ['relvol', 'Vol ×', 'r'], ['adx', 'ADX', 'r'], ['rating', 'Technical', 'r'], ['fscore', 'Fundamental', 'r'], ['comb', 'Combined', 'r'], ['pe', 'P/E', 'r'], ['pb', 'P/B', 'r'], ['roe', 'ROE', 'r'], ['mcap', 'Mkt cap', 'r']];
   function scView() {
     const all = merged(); const idea = IDEAS.find((i) => i[0] === sc.idea) || IDEAS[0];
     let r = all.filter((x) => (!sc.uni || x.uni === sc.uni) && (!sc.sector || x.sector === sc.sector) && (!sc.q || (x.symbol + ' ' + (x.name || '')).toUpperCase().includes(sc.q.toUpperCase())));
@@ -146,7 +146,7 @@
     IDEAS.forEach(([k, t]) => btn(a, t + ' · ' + counts[k], sc.idea === k, () => { sc.idea = k; sc.sortAuto = true; redrawSc(); }));
     const b = document.createElement('div'); b.className = 'nw-bar';
     lab(b, 'List:'); btn(b, 'All', !sc.uni, () => { sc.uni = ''; redrawSc(); }); SETS.forEach(([, l]) => btn(b, l, sc.uni === l, () => { sc.uni = l; redrawSc(); }));
-    lab(b, 'Sector:'); const sel = document.createElement('select'); sel.innerHTML = '<option value="">Hepsi</option>' + Array.from(new Set(all.map((x) => x.sector).filter(Boolean))).sort((x, y) => x.localeCompare(y, 'tr')).map((s) => '<option' + (s === sc.sector ? ' selected' : '') + '>' + s.replace(/</g, '') + '</option>').join(''); sel.onchange = () => { sc.sector = sel.value; redrawSc(); }; b.appendChild(sel);
+    lab(b, 'Sector:'); const sel = document.createElement('select'); sel.innerHTML = '<option value="">All</option>' + Array.from(new Set(all.map((x) => x.sector).filter(Boolean))).sort((x, y) => x.localeCompare(y, 'tr')).map((s) => '<option' + (s === sc.sector ? ' selected' : '') + '>' + s.replace(/</g, '') + '</option>').join(''); sel.onchange = () => { sc.sector = sel.value; redrawSc(); }; b.appendChild(sel);
     lab(b, 'Search:'); const q = Object.assign(document.createElement('input'), { type: 'text', value: sc.q, placeholder: 'code / name' }); q.style.width = '120px'; q.oninput = () => { sc.q = q.value; clearTimeout(q.__t); q.__t = setTimeout(() => window.TTredraw('sc-tbl'), 200); }; b.appendChild(q);
     el.append(a, b);
   });
@@ -166,7 +166,7 @@
       cell(tr, isN(x.relvol) ? N(x.relvol, 1) + '×' : '—', 'r ' + (x.relvol >= 2 ? 'yl' : 'mu')); cell(tr, N(x.adx, 0), 'r mu');
       [x.rating, null, x.comb].forEach((v, i) => { if (i === 1) { const td = cell(tr, N(x.fscore, 0), 'r'); td.style.color = !isN(x.fscore) ? '' : x.fscore >= 60 ? 'var(--up)' : x.fscore <= 40 ? 'var(--dn)' : ''; return; } const td = cell(tr, S(v), 'r'); td.style.background = isN(v) ? COLOR(v) : ''; });
       cell(tr, N(x.pe, 1), 'r'); cell(tr, N(x.pb, 2), 'r'); cell(tr, PC(x.roe), 'r ' + ud(x.roe));
-      cell(tr, isN(x.mcap) ? (x.mk === 'us' ? '$' : '') + N(x.mcap / 1e9, 1) + ' mr' : '—', 'r mu');
+      cell(tr, isN(x.mcap) ? (x.mk === 'us' ? '$' : '') + N(x.mcap / 1e9, 1) + 'bn' : '—', 'r mu');
     });
   });
   const redrawSc = () => ['sc-ctl', 'sc-head', 'sc-tbl'].forEach((n) => window.TTredraw(n));
@@ -185,7 +185,7 @@
     const r = merged().filter((x) => x.uni === (tm.uni === 'bist' ? 'BIST 100' : 'Nasdaq-100') && isN(x.mcap) && x.mcap > 0);
     if (!r.length) { el.appendChild(Object.assign(document.createElement('div'), { className: 'tt-empty', textContent: 'No data (data/' + id + '.txt + market cap).' })); return; }
     const W = Math.max(600, el.clientWidth || 1200), H = Math.round(Math.max(460, Math.min(720, W * 0.5)));
-    const by = d3.group(r, (x) => x.sector || 'Diğer');
+    const by = d3.group(r, (x) => x.sector || 'Miscellaneous');
     const root = d3.hierarchy({ children: Array.from(by, ([k, v]) => ({ name: k, children: v })) }).sum((d) => d.mcap || 0).sort((a, b) => b.value - a.value);
     d3.treemap().size([W, H]).paddingTop(14).paddingInner(1).paddingOuter(1).round(true)(root);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Sector map by market cap');
@@ -196,7 +196,7 @@
     });
     const leaf = svg.selectAll('g.lf').data(root.leaves()).join('g').attr('transform', (d) => 'translate(' + d.x0 + ',' + d.y0 + ')').style('cursor', 'pointer').on('click', (e, d) => card(d.data.symbol, d.data.mk));
     leaf.append('rect').attr('width', (d) => Math.max(0, d.x1 - d.x0)).attr('height', (d) => Math.max(0, d.y1 - d.y0)).attr('fill', (d) => tmCol(tm.color, d.data[tm.color]));
-    leaf.append('title').text((d) => d.data.symbol + ' · ' + (d.data.name || '') + '\n' + d.data.sector + '\nMarket cap ' + N(d.data.mcap / 1e9, 1) + ' mr · 1G ' + PC(d.data.chg1d) + ' · 1H ' + PC(d.data.chg1w) + ' · 1A ' + PC(d.data.chg1m) + '\nTeknik ' + S(d.data.rating) + ' · Temel ' + N(d.data.fscore, 0) + ' · Combined ' + S(d.data.comb) + '\nClick: stock card');
+    leaf.append('title').text((d) => d.data.symbol + ' · ' + (d.data.name || '') + '\n' + d.data.sector + '\nMarket cap ' + N(d.data.mcap / 1e9, 1) + 'bn · 1D ' + PC(d.data.chg1d) + ' · 1W ' + PC(d.data.chg1w) + ' · 1M ' + PC(d.data.chg1m) + '\nTechnical ' + S(d.data.rating) + ' · Fundamental ' + N(d.data.fscore, 0) + ' · Combined ' + S(d.data.comb) + '\nClick: stock card');
     leaf.filter((d) => d.x1 - d.x0 > 34 && d.y1 - d.y0 > 18).append('text').attr('x', (d) => (d.x1 - d.x0) / 2).attr('y', (d) => (d.y1 - d.y0) / 2 - ((d.y1 - d.y0) > 34 ? 3 : -4)).attr('text-anchor', 'middle').attr('fill', '#fff')
       .attr('font-size', (d) => Math.max(9, Math.min(20, (d.x1 - d.x0) / 5))).attr('font-weight', 700).text((d) => d.data.symbol);
     leaf.filter((d) => d.x1 - d.x0 > 40 && d.y1 - d.y0 > 34).append('text').attr('x', (d) => (d.x1 - d.x0) / 2).attr('y', (d) => (d.y1 - d.y0) / 2 + Math.max(9, Math.min(16, (d.x1 - d.x0) / 7)))
@@ -205,7 +205,7 @@
   dash.draw('tm-sec', (tb) => {
     tb.replaceChildren(); const r = merged().filter((x) => x.uni === (tm.uni === 'bist' ? 'BIST 100' : 'Nasdaq-100') && isN(x.mcap));
     const tot = d3.sum(r, (x) => x.mcap) || 1;
-    Array.from(d3.group(r, (x) => x.sector || 'Diğer'), ([k, v]) => { const w = d3.sum(v, (x) => x.mcap); const wa = (f) => d3.sum(v.filter((x) => isN(x[f])), (x) => x.mcap * x[f]) / (d3.sum(v.filter((x) => isN(x[f])), (x) => x.mcap) || 1); return { k, n: v.length, w, d: wa('chg1d'), wk: wa('chg1w'), m: wa('chg1m'), best: v.slice().sort((a, b) => (b.chg1d || -99) - (a.chg1d || -99))[0] }; })
+    Array.from(d3.group(r, (x) => x.sector || 'Miscellaneous'), ([k, v]) => { const w = d3.sum(v, (x) => x.mcap); const wa = (f) => d3.sum(v.filter((x) => isN(x[f])), (x) => x.mcap * x[f]) / (d3.sum(v.filter((x) => isN(x[f])), (x) => x.mcap) || 1); return { k, n: v.length, w, d: wa('chg1d'), wk: wa('chg1w'), m: wa('chg1m'), best: v.slice().sort((a, b) => (b.chg1d || -99) - (a.chg1d || -99))[0] }; })
       .sort((a, b) => b.w - a.w).forEach((s) => {
         const tr = tb.insertRow(); cell(tr, s.k, ''); cell(tr, String(s.n), 'r mu'); cell(tr, N(s.w / tot * 100, 1) + '%', 'r');
         [s.d, s.wk, s.m].forEach((v) => cell(tr, PC(v, 2), 'r ' + ud(v))); const b = cell(tr, s.best ? s.best.symbol + ' ' + PC(s.best.chg1d) : '—', 'hi'); if (s.best) { b.style.cursor = 'pointer'; b.onclick = () => card(s.best.symbol, s.best.mk); }
@@ -234,8 +234,8 @@
     lab(el, 'Period:'); const per = document.createElement('select'); per.innerHTML = [[126, '6 months'], [252, '1 year'], [504, '2 years']].map(([v, t]) => '<option value="' + v + '"' + (v === bt.period ? ' selected' : '') + '>' + t + '</option>').join(''); per.onchange = () => { bt.period = +per.value; runBt(); }; el.appendChild(per);
     setTimeout(runBt, 50);
   });
-  const KP = [['Strategy return', (r) => PC(r.tot * 100), (r) => ud(r.tot)], ['Buy-and-hold return', (r) => PC(r.bh * 100), (r) => ud(r.bh)], ['Annual (CAGR)', (r) => PC(r.cagr * 100), (r) => ud(r.cagr)], ['Max drawdown', (r) => PC(r.maxdd * 100) + ' (al-tut ' + PC(r.bhdd * 100, 0) + ')', () => 'dn'],
-    ['Sharpe · Sortino', (r) => N(r.sharpe, 2) + ' · ' + N(r.sortino, 2)], ['Trades · win rate', (r) => r.trades.length + ' · ' + (isN(r.win) ? N(r.win * 100, 0) + '%' : '—')], ['Profit factor · avg trade', (r) => (isFinite(r.pf) ? N(r.pf, 2) : '∞') + ' · ' + PC(r.avg * 100)], ['Piyasada kalma', (r) => N(r.exposure * 100, 0) + '%'],
+  const KP = [['Strategy return', (r) => PC(r.tot * 100), (r) => ud(r.tot)], ['Buy-and-hold return', (r) => PC(r.bh * 100), (r) => ud(r.bh)], ['Annual (CAGR)', (r) => PC(r.cagr * 100), (r) => ud(r.cagr)], ['Max drawdown', (r) => PC(r.maxdd * 100) + ' (buy-and-hold ' + PC(r.bhdd * 100, 0) + ')', () => 'dn'],
+    ['Sharpe · Sortino', (r) => N(r.sharpe, 2) + ' · ' + N(r.sortino, 2)], ['Trades · win rate', (r) => r.trades.length + ' · ' + (isN(r.win) ? N(r.win * 100, 0) + '%' : '—')], ['Profit factor · avg trade', (r) => (isFinite(r.pf) ? N(r.pf, 2) : '∞') + ' · ' + PC(r.avg * 100)], ['Time in market', (r) => N(r.exposure * 100, 0) + '%'],
     ['Today', (r) => r.pos ? 'IN POSITION (long)' : 'IN CASH (wait)', (r) => r.pos ? 'up' : 'mu']];
   dash.draw('bt-kpi', (el) => {
     el.replaceChildren(); const r = bt.res; if (bt.busy) { el.textContent = 'Calculating…'; return; } if (bt.err) { el.textContent = bt.err; return; } if (!r) return;
@@ -283,8 +283,8 @@
   }
   dash.draw('bt-scan-ctl', (el) => {
     el.replaceChildren(); el.classList.add('nw-bar');
-    btn(el, bt.scanBusy ? 'Scanning… ' + (bt.scan || []).length : 'BIST 100’de tara', false, () => { if (!bt.scanBusy) runScan('bist'); });
-    btn(el, 'Nasdaq-100’de tara', false, () => { if (!bt.scanBusy) runScan('ndx'); });
+    btn(el, bt.scanBusy ? 'Scanning… ' + (bt.scan || []).length : 'Scan BIST 100', false, () => { if (!bt.scanBusy) runScan('bist'); });
+    btn(el, 'Scan Nasdaq-100', false, () => { if (!bt.scanBusy) runScan('ndx'); });
     lab(el, 'Selected strategy and parameters; sorted by Sharpe ratio. Click a code to test that stock.');
   });
   dash.draw('bt-scan', (tb) => {
@@ -318,10 +318,10 @@
           g.append('rect').attr('x', x(r.ds)).attr('width', Math.max(1, bw)).attr('y', yv(r.v)).attr('height', Math.max(0, H + HV - yv(r.v))).attr('fill', up ? 'rgba(46,230,107,.3)' : 'rgba(255,77,77,.3)'); });
         [[m50, '#3cc8f0'], [m200, '#c86bff']].forEach(([a, col]) => { const pts = px.map((r, i) => [x(r.ds) + bw / 2, a[off + i]]).filter((p) => isFinite(p[1])); if (pts.length) svg.append('path').attr('d', d3.line()(pts.map((p) => [p[0], y(p[1])]))).attr('fill', 'none').attr('stroke', col).attr('stroke-width', 1.2); });
         const last = px[px.length - 1], first = px[0];
-        svg.append('text').attr('x', W - m.r).attr('y', m.t + 10).attr('text-anchor', 'end').attr('fill', last.c >= first.c ? '#2ee66b' : '#ff4d4d').attr('font-size', 11).text('period ' + PC((last.c / first.c - 1) * 100) + ' · son ' + last.ds.split('-').reverse().join('.'));
+        svg.append('text').attr('x', W - m.r).attr('y', m.t + 10).attr('text-anchor', 'end').attr('fill', last.c >= first.c ? '#2ee66b' : '#ff4d4d').attr('font-size', 11).text('period ' + PC((last.c / first.c - 1) * 100) + ' · last ' + last.ds.split('-').reverse().join('.'));
         // hover readout
         const hov = svg.append('text').attr('x', m.l + 4).attr('y', m.t + 10).attr('fill', '#ccc').attr('font-size', 10.5);
-        svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H + HV).attr('fill', 'transparent').on('mousemove', (e) => { const [mx] = d3.pointer(e); const i = Math.max(0, Math.min(px.length - 1, Math.floor((mx - m.l) / (x.step())))); const r = px[i]; hov.text(r.ds.split('-').reverse().join('.') + '  A ' + N(r.o) + '  Y ' + N(r.h) + '  D ' + N(r.l) + '  K ' + N(r.c) + '  volume ' + N(r.v / 1e6, 1) + ' mn'); }).on('mouseleave', () => hov.text(''));
+        svg.append('rect').attr('x', m.l).attr('y', 0).attr('width', W - m.l - m.r).attr('height', H + HV).attr('fill', 'transparent').on('mousemove', (e) => { const [mx] = d3.pointer(e); const i = Math.max(0, Math.min(px.length - 1, Math.floor((mx - m.l) / (x.step())))); const r = px[i]; hov.text(r.ds.split('-').reverse().join('.') + '  O ' + N(r.o) + '  H ' + N(r.h) + '  L ' + N(r.l) + '  C ' + N(r.c) + '  volume ' + N(r.v / 1e6, 1) + 'm'); }).on('mouseleave', () => hov.text(''));
       };
       draw();
     }).catch(() => { cv.textContent = 'No price history for this stock yet (updated daily at 23:40).'; });

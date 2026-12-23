@@ -6,7 +6,7 @@
   const pct = (a, b) => isN(a) && isN(b) && b ? R2((a / b - 1) * 100) : null;
   const WG = ['1', '2', '3'], WW = ['1w', '1m', 'ytd', '1y'], BW = ['1w', '1m', 'ytd'];
   ['wiq1', 'wiq2', 'wiq3', 'b30q1', 'b30q2', 'b30q3', 'bsq1', 'bsq2']
-    .concat(WG.flatMap((g) => WW.map((w) => `wir${g}_${w}`)), WG.flatMap((g) => BW.map((w) => `b30r${g}_${w}`)), ['1', '2'].flatMap((g) => BW.map((w) => `bsa${g}_${w}`)))
+    .concat(WG.flatMap((g) => WW.map((w) => `wir${g}_${w}`)), WG.flatMap((g) => BW.map((w) => `b30r${g}_${w}`)))
     .forEach((id) => dash.loader(id, { description: '', fn: P.tsv }));
   ['eco_cpi', 'eco_act', 'eco_gdp', 'eco_ext'].forEach((id) => dash.loader(id, { description: '', fn: P.md() }));
 
@@ -14,15 +14,17 @@
   const WI = { '^GSPC': ['S&P 500', 'United States'], '^IXIC': ['Nasdaq Composite', 'United States'], '^DJI': ['Dow Jones Industrials', 'United States'], '^RUT': ['Russell 2000', 'United States'], '^GSPTSE': ['S&P/TSX Composite', 'Canada'], '^BVSP': ['Ibovespa', 'Brazil'], '^MXX': ['S&P/BMV IPC', 'Mexico'],
     'XU100.IS': ['BIST 100', 'Türkiye'], '^STOXX50E': ['Euro Stoxx 50', 'Euro area'], '^GDAXI': ['DAX', 'Germany'], '^FTSE': ['FTSE 100', 'United Kingdom'], '^FCHI': ['CAC 40', 'France'], '^IBEX': ['IBEX 35', 'Spain'], 'FTSEMIB.MI': ['FTSE MIB', 'Italy'], '^AEX': ['AEX', 'Netherlands'], '^SSMI': ['SMI', 'Switzerland'],
     '^N225': ['Nikkei 225', 'Japan'], '^HSI': ['Hang Seng', 'Hong Kong'], '000001.SS': ['Shanghai Composite', 'China'], '^KS11': ['KOSPI', 'South Korea'], '^TWII': ['TAIEX', 'Taiwan'], '^BSESN': ['Sensex', 'India'], '^AXJO': ['S&P/ASX 200', 'Australia'], '^JKSE': ['Jakarta Composite', 'Indonesia'] };
-  dash.calc('wi_tbl', { inputs: ['wiq1', 'wiq2', 'wiq3'].concat(WG.flatMap((g) => WW.map((w) => `wir${g}_${w}`))), title: 'wi_tbl', fn: (...a) => {
-    const out = [];
+  dash.calc('wi_tbl', { inputs: ['wiq1', 'wiq2', 'wiq3'].concat(WG.flatMap((g) => WW.map((w) => `wir${g}_${w}`)), ['xu100_daily']), title: 'wi_tbl', fn: (...a) => {
+    const out = [], xd = a[15] || [];
     WG.forEach((g, gi) => (a[gi] || []).forEach((q) => {
       if (!isN(q.current_price)) return;
       const meta = WI[q.symbol] || [q.name, ''];
       const region = q.symbol === 'XU100.IS' ? 'Europe, Middle East & Africa' : ['Americas', 'Europe, Middle East & Africa', 'Asia-Pacific'][gi];
-      const o = { sym: q.symbol, name: meta[0], country: meta[1], region, ccy: q.currency, px: q.current_price, hi: isN(q.week_52_high) && q.week_52_high > 0 ? q.week_52_high : null, lo: isN(q.week_52_low) && q.week_52_low > 0 ? q.week_52_low : null };
+      const o = { sym: q.symbol, prev: isN(q.prev_close) ? q.prev_close : null, name: meta[0], country: meta[1], region, ccy: q.currency, px: q.current_price, hi: isN(q.week_52_high) && q.week_52_high > 0 ? q.week_52_high : null, lo: isN(q.week_52_low) && q.week_52_low > 0 ? q.week_52_low : null };
       WW.forEach((w, wi) => { const r = (a[3 + gi * 4 + wi] || []).find((x) => x.asset === q.symbol); o[w] = r ? pct(q.current_price, r.start_price) : null; o[w + '_start'] = r ? r.start_date : null; });
-      o.from_hi = o.hi && o.lo ? pct(o.px, o.hi) : null;
+      if (q.symbol === 'XU100.IS' && xd.length > 1) { const s = xd.slice().sort((p, r) => String(p.date) < String(r.date) ? -1 : 1).filter((r) => isN(r.close)), n = s.length; o.prev = s[n - 2].close; if (Math.abs(o.px / s[n - 1].close - 1) > 0.0005 && !isN(q.prev_close)) o.prev = s[n - 1].close; }
+      if (q.symbol === '^STOXX50E' && !o.ccy) o.ccy = 'EUR';
+      o['1d'] = isN(o.prev) ? pct(o.px, o.prev) : null; o.from_hi = o.hi && o.lo ? pct(o.px, o.hi) : null;
       out.push(o);
     }));
     const RO = ['Americas', 'Europe, Middle East & Africa', 'Asia-Pacific'];
@@ -52,17 +54,17 @@
   const BS = { XBANK: 'Banks', XUSIN: 'Industrials', XHOLD: 'Holdings & investment', XELKT: 'Electricity', XGMYO: 'Real estate inv. trusts', XULAS: 'Transport', XKMYA: 'Chemicals & petroleum', XMANA: 'Basic metals', XUTEK: 'Technology', XGIDA: 'Food & beverage',
     XINSA: 'Construction', XTRZM: 'Tourism', XSGRT: 'Insurance', XILTM: 'Telecoms', XTEKS: 'Textiles & leather', XMESY: 'Metal products & machinery', XTAST: 'Stone & soil (cement)', XUMAL: 'Financials', XKAGT: 'Paper & printing', XFINK: 'Leasing & factoring' };
   const HIDE = { XFINK: 1 }; // source history shows a structural break (52W high ≈ 14× the current level)
-  dash.calc('bsec', { inputs: ['bsq1', 'bsq2'].concat(['1', '2'].flatMap((g) => BW.map((w) => `bsa${g}_${w}`)), ['wi_tbl']), title: 'bsec', fn: (q1, q2, ...rest) => {
-    const wi = rest[6] || []; const xu = wi.find((r) => r.sym === 'XU100.IS') || {};
-    const out = [];
-    [q1, q2].forEach((q, gi) => (q || []).forEach((r) => {
-      if (!isN(r.current_price) || HIDE[r.symbol]) return;
-      const o = { sym: r.symbol, name: BS[r.symbol] || r.symbol, px: r.current_price, hi: r.week_52_high, lo: r.week_52_low };
-      BW.forEach((w, wi2) => { const a = (rest[gi * 3 + wi2] || []).find((z) => z.symbol === r.symbol); const d = a && Array.isArray(a.data) ? a.data.filter((x) => isN(x.close)) : []; o[w] = d.length ? pct(r.current_price, d[d.length - 1].close) : null; o['rel_' + w] = isN(o[w]) && isN(xu[w]) ? R2(((1 + o[w] / 100) / (1 + xu[w] / 100) - 1) * 100) : null; });
-      o.from_hi = isN(r.week_52_high) ? pct(r.current_price, r.week_52_high) : null;
-      out.push(o);
-    }));
-    return out;
+  // Windows are counted from the last session in data/eq_sec.txt (one close per session; weekly or monthly bars further back)
+  dash.loader('eq_sec', { description: '', fn: P.tsv });
+  dash.calc('bsec', { inputs: ['bsq1', 'bsq2', 'eq_sec'], title: 'bsec', fn: (q1, q2, H) => {
+    const by = d3.group((H || []).map((r) => ({ s: r.symbol, d: String(r.date).slice(0, 10), h: r.high, l: r.low, c: r.close })), (r) => r.s), xs = by.get('XU100') || [];
+    if (!xs.length) return [];
+    const D0 = xs[xs.length - 1].d, sh = (f) => { const t = new Date(D0 + 'T00:00:00Z'); f(t); return t.toISOString().slice(0, 10); }, prev = xs[xs.length - 2];
+    const T = { '1d': prev ? prev.d : D0, '1w': sh((t) => t.setUTCDate(t.getUTCDate() - 7)), '1m': sh((t) => t.setUTCMonth(t.getUTCMonth() - 1)), '3m': sh((t) => t.setUTCMonth(t.getUTCMonth() - 3)), ytd: (+D0.slice(0, 4) - 1) + '-12-31' };
+    const at = (s, d) => { let v = null; (by.get(s) || []).forEach((r) => { if (r.d <= d) v = r; }); return v && (new Date(d) - new Date(v.d)) / 864e5 <= 8 ? v.c : null; };
+    const mk = (s, px) => { const S = by.get(s) || [], y = sh((t) => t.setUTCFullYear(t.getUTCFullYear() - 1)), W = S.filter((r) => r.d > y), o = { sym: s, name: BS[s] || s, px, date: D0, hi: Math.max(px, d3.max(W, (r) => r.h) || 0) || null, lo: Math.min(px, d3.min(W, (r) => r.l) || px) }; Object.keys(T).forEach((k) => { o[k] = pct(px, at(s, T[k])); }); o.from_hi = pct(px, o.hi); return o; };
+    const q = new Map([].concat(q1 || [], q2 || []).filter((r) => isN(r.current_price)).map((r) => [r.symbol, r.current_price])), xu = mk('XU100', xs[xs.length - 1].c);
+    return [xu].concat(Array.from(q, ([s, px]) => HIDE[s] || !by.has(s) ? null : mk(s, px)).filter(Boolean)).map((o) => { Object.keys(T).forEach((k) => { o['rel_' + k] = o.sym !== 'XU100' && isN(o[k]) && isN(xu[k]) ? R2(((1 + o[k] / 100) / (1 + xu[k] / 100) - 1) * 100) : null; }); return o; });
   } });
 
   // ---- Türkiye macro ----
@@ -182,13 +184,15 @@
   dash.draw('wei-table', (tb) => {
     tb.replaceChildren(); let g = null;
     rows('wi_tbl').forEach((r) => {
-      if (r.region !== g) { g = r.region; grpRow(tb, g, 11); }
+      if (r.region !== g) { g = r.region; grpRow(tb, g, 13); }
       const tr = tb.insertRow(); tr.title = r.sym; cell(tr, r.name, 'hi' + (r.sym === 'XU100.IS' ? ' yl' : '')); cell(tr, r.country, 'mu'); cell(tr, N(r.px, r.px < 2000 ? 2 : 0), 'r'); cell(tr, r.ccy, 'mu');
-      [['1w', 5], ['1m', 10], ['ytd', 30], ['1y', 40]].forEach(([k, s]) => { const td = cell(tr, PC(r[k]), 'r'); td.style.background = heat(r[k], s); });
+      const u = window.TTwiUsd ? window.TTwiUsd(r) : {};
+      [['1d', 3], ['1w', 5], ['1m', 10], ['ytd', 30], ['1y', 40]].forEach(([k, s]) => { const td = cell(tr, PC(r[k]), 'r'); td.style.background = heat(r[k], s); }); [['ytd', 30], ['1y', 40]].forEach(([k, s]) => { const td = cell(tr, PC(u[k]), 'r'); td.style.background = heat(u[k], s); });
       rangeBar(tr.insertCell(), r.lo, r.hi, r.px); tone(cell(tr, PC(r.from_hi), 'r'), r.from_hi);
     });
   });
-  dash.draw('wei-bars', (el) => { const k = weiPer(); TT.hbars(el, rows('wi_tbl').filter((r) => isN(r[k])).sort((a, b) => b[k] - a[k]).map((r) => ({ label: r.name + ' · ' + r.country, v: r[k], hl: r.sym === 'XU100.IS' })), { lw: 270 }); });
+  const weiCur = seg('data-weic', 'loc', () => dash.draw('wei-bars'));
+  dash.draw('wei-bars', (el) => { const k = weiPer(), us = weiCur() === 'usd' && window.TTwiUsd; TT.hbars(el, rows('wi_tbl').map((r) => ({ r, v: us ? window.TTwiUsd(r)[k] : r[k] })).filter((x) => isN(x.v)).sort((a, b) => b.v - a.v).map(({ r, v }) => ({ label: r.name + ' · ' + r.country, v, hl: r.sym === 'XU100.IS' })), { lw: 270 }); });
 
   // IMAP: BIST 30 treemap
   const imPer = seg('data-imp', '1m', () => { dash.draw('im-map'); dash.draw('im-sec'); });
@@ -210,16 +214,18 @@
     lf.append('text').attr('x', 4).attr('y', 14).style('fill', '#fff').style('font-size', (d) => (d.x1 - d.x0) > 70 ? '12px' : '10px').style('font-weight', 700).text((d) => (d.x1 - d.x0) > 30 && (d.y1 - d.y0) > 16 ? d.data.sym : '');
     lf.append('text').attr('x', 4).attr('y', 27).style('fill', '#eee').style('font-size', '10px').text((d) => (d.x1 - d.x0) > 40 && (d.y1 - d.y0) > 30 ? PC(d.data[k]) : '');
   });
+  // The quote feed divides a lira price by a book value in dollars or euros for companies that report in foreign currency (ENKAI 52, THYAO 20): the KAP figures are used
+  const kap30 = (r) => { const f = rows('fa_bist').find((x) => x.symbol === r.sym); return f ? Object.assign({}, r, { pe: isN(f.pe) && f.pe > 0 ? f.pe : null, pb: isN(f.pb) ? f.pb : r.pb, dy: isN(f.dy) ? f.dy : r.dy }) : r; };
   dash.draw('im-table', (tb) => {
     tb.replaceChildren();
-    rows('b30').forEach((r) => { const tr = tb.insertRow(); cell(tr, r.sym, 'yl'); cell(tr, r.sector, 'mu'); cell(tr, N(r.px, 2), 'r');
+    rows('b30').map(kap30).forEach((r) => { const tr = tb.insertRow(); cell(tr, r.sym, 'yl'); cell(tr, r.sector, 'mu'); cell(tr, N(r.px, 2), 'r');
       [['1w', 6], ['1m', 12], ['ytd', 40]].forEach(([k, s]) => { const td = cell(tr, PC(r[k]), 'r'); td.style.background = heat(r[k], s); });
       cell(tr, r.pe == null ? '—' : N(r.pe, 1), 'r'); cell(tr, r.pb == null ? '—' : N(r.pb, 1), 'r'); cell(tr, r.dy == null ? '—' : N(r.dy, 1) + '%', 'r'); cell(tr, N(r.mcap / 1e9, 0), 'r'); cell(tr, N(r.w, 1) + '%', 'r mu'); rangeBar(tr.insertCell(), r.lo, r.hi, r.px); tone(cell(tr, PC(r.from_hi), 'r'), r.from_hi); });
   });
   dash.draw('im-sec', (el) => { const k = imPer(); TT.hbars(el, rows('b30_sec').filter((r) => isN(r[k])).sort((a, b) => b[k] - a[k]).map((r) => ({ label: r.sector + ' (' + r.n + ')', v: r[k] })), { lw: 190 }); });
   dash.draw('im-val', (el) => {
     d3.select(el).selectAll('*').remove();
-    const d = rows('b30').filter((r) => isN(r.pe) && r.pe > 0 && r.pe < 60 && isN(r.pb)); if (!d.length) return;
+    const d = rows('b30').map(kap30).filter((r) => isN(r.pe) && r.pe > 0 && r.pe < 60 && isN(r.pb)); if (!d.length) return;
     const W2 = Math.max(300, el.clientWidth), H = 300, m = { t: 14, r: 16, b: 30, l: 40 };
     const x = d3.scaleLinear().domain([0, d3.max(d, (r) => r.pb) * 1.1]).nice().range([m.l, W2 - m.r]), y = d3.scaleLinear().domain([0, d3.max(d, (r) => r.pe) * 1.1]).nice().range([H - m.b, m.t]);
     const rr = d3.scaleSqrt().domain([0, d3.max(d, (r) => r.mcap)]).range([3, 16]);
@@ -237,13 +243,12 @@
 
   // BSEC
   const bsPer = seg('data-bsp', '1m', () => dash.draw('bs-bars'));
-  dash.draw('bs-bars', (el) => { const k = bsPer(); const xu = (W('XU100.IS') || {})[k]; TT.hbars(el, rows('bsec').filter((r) => isN(r[k])).sort((a, b) => b[k] - a[k]).map((r) => ({ label: r.sym + ' · ' + r.name, v: r[k] })), { lw: 230, refs: [{ v: xu, label: 'BIST 100', color: '#ffd23c' }] }); });
+  dash.draw('bs-bars', (el) => { const k = bsPer(); const xu = (rows('bsec').find((r) => r.sym === 'XU100') || {})[k]; TT.hbars(el, rows('bsec').filter((r) => isN(r[k]) && r.sym !== 'XU100').sort((a, b) => b[k] - a[k]).map((r) => ({ label: r.sym + ' · ' + r.name, v: r[k] })), { lw: 230, refs: [{ v: xu, label: 'BIST 100', color: '#ffd23c' }] }); });
   dash.draw('bs-table', (tb) => {
-    tb.replaceChildren(); const xu = W('XU100.IS');
-    if (xu) { const tr = tb.insertRow(); cell(tr, 'XU100', 'yl'); cell(tr, 'BIST 100 (benchmark)', 'hi'); cell(tr, N(xu.px, 0), 'r'); ['1w', '1m', 'ytd'].forEach((k) => tone(cell(tr, PC(xu[k]), 'r'), xu[k])); ['1w', '1m', 'ytd'].forEach(() => cell(tr, '—', 'r mu')); rangeBar(tr.insertCell(), xu.lo, xu.hi, xu.px); tone(cell(tr, PC(xu.from_hi), 'r'), xu.from_hi); }
-    rows('bsec').slice().sort((a, b) => (b.rel_ytd || -999) - (a.rel_ytd || -999)).forEach((r) => { const tr = tb.insertRow(); cell(tr, r.sym, 'yl'); cell(tr, r.name, 'hi'); cell(tr, N(r.px, r.px < 3000 ? 2 : 0), 'r');
-      ['1w', '1m', 'ytd'].forEach((k) => tone(cell(tr, PC(r[k]), 'r'), r[k]));
-      [['rel_1w', 4], ['rel_1m', 8], ['rel_ytd', 25]].forEach(([k, s]) => { const td = cell(tr, PC(r[k]), 'r'); td.style.background = heat(r[k], s); });
+    tb.replaceChildren(); const B = rows('bsec'), P4 = ['1d', '1w', '1m', '3m', 'ytd'], SC = { rel_1d: 2, rel_1w: 4, rel_1m: 8, rel_ytd: 25 };
+    B.slice().sort((a, b) => (a.sym === 'XU100' ? -1 : b.sym === 'XU100' ? 1 : (b.rel_ytd ?? -999) - (a.rel_ytd ?? -999))).forEach((r) => { const x = r.sym === 'XU100', tr = tb.insertRow(); cell(tr, r.sym, 'yl'); cell(tr, x ? 'BIST 100 (benchmark)' : r.name, 'hi'); cell(tr, N(r.px, r.px < 3000 ? 2 : 0), 'r');
+      P4.forEach((k) => tone(cell(tr, PC(r[k]), 'r'), r[k]));
+      ['rel_1w', 'rel_1m', 'rel_ytd'].forEach((k) => { const td = cell(tr, x ? '—' : PC(r[k]), 'r' + (x ? ' mu' : '')); if (!x) td.style.background = heat(r[k], SC[k]); });
       rangeBar(tr.insertCell(), r.lo, r.hi, r.px); tone(cell(tr, PC(r.from_hi), 'r'), r.from_hi); });
   });
 

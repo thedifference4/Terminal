@@ -75,7 +75,7 @@ Dosyadaki `market:` ve `symbols:` satırları çağrının kendisidir. Çıktıy
 - `gainers.txt` / `losers.txt`: `scan_stocks` index=XU100 preset=`big_gainers` / `big_losers`.
 - Günlük geçmiş serileri (`usd.txt` USD fx, `gold_hist.txt` gram-altin fx, `xu100_daily.txt` XU100 bist): `get_historical_data` period=5d ile son günleri al; dosyada olmayan tarihleri satır olarak ekle, aynı tarih varsa satırı değiştir, `data_points:` sayısını ve `timestamp:` satırını güncelle. `xu100_hist.txt` haftalık barlardır: son haftanın kapanışını güncelle.
 - `cal_this.txt` / `cal_next.txt` / `cal_global.txt`: `get_economic_calendar` (TR this_week, TR next_week, global this_week). Dosyanın sonundaki `period:` satırını koru.
-- Getiri tabloları (`etr*`, `wir*`, `b30r*`, `bsa*`, `pmr*`): `compare_assets`; pencere ve varlıklar dosyanın `window:` ve `resolved:` satırlarındadır. Pencereyi bugüne kaydır (1w=7 gün, 1m=1 ay, 3m, ytd=yılbaşı, 1y). Zaman kalmazsa bunları atla.
+- Getiri tabloları (`etr*`, `wir*`, `b30r*`, `pmr*`): `compare_assets`; pencere ve varlıklar dosyanın `window:` ve `resolved:` satırlarındadır. Pencereyi bugüne kaydır (1w=7 gün, 1m=1 ay, 3m, ytd=yılbaşı, 1y). Zaman kalmazsa bunları atla.
 - `fq*` / `fd*` / `fmm` / `fdebt` (TEFAS) ve `*_h*`, `cmh*`, `fxh*`, `spxd`, `volh`, `us_yh`, `bist_hist`, `tech`, `cmc_*`, `futs*`: önceki biçimi birebir koruyabiliyorsan güncelle, emin değilsen dokunma.
 - `news`, `wgb`, `cds`, `ratings`, `tr_ratings`: web kaynaklı elle derlenmiş dosyalar; güncelleme turunda dokunma.
 

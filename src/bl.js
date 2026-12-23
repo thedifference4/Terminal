@@ -12,10 +12,10 @@
   const KEY = 'tt-bl-basket-v1', VKEY = 'tt-bl-views-v1';
   const DEF = [['SPY', 'etf'], ['QQQ', 'etf'], ['IWM', 'etf'], ['EFA', 'etf'], ['EEM', 'etf'], ['TLT', 'etf'], ['IEF', 'etf'], ['LQD', 'etf'], ['GLD', 'etf'], ['VNQ', 'etf']];
   const PRE = [
-    ['Çok varlıklı (hisse · tahvil · altın)', DEF],
-    ['ABD sektörleri', ['XLK', 'XLF', 'XLE', 'XLV', 'XLI', 'XLY', 'XLP', 'XLU', 'XLB', 'XLC'].map((s) => [s, 'etf'])],
-    ['Ülkeler', ['SPY', 'EWJ', 'EWG', 'EWU', 'FXI', 'INDA', 'EWZ', 'TUR', 'EWY', 'EWT'].map((s) => [s, 'etf'])],
-    ['Tahvil merdiveni', ['SHY', 'IEF', 'TLT', 'TIP', 'LQD', 'HYG', 'EMB', 'MBB'].map((s) => [s, 'etf'])],
+    ['Multi-asset (equity · bonds · gold)', DEF],
+    ['US sectors', ['XLK', 'XLF', 'XLE', 'XLV', 'XLI', 'XLY', 'XLP', 'XLU', 'XLB', 'XLC'].map((s) => [s, 'etf'])],
+    ['Countries', ['SPY', 'EWJ', 'EWG', 'EWU', 'FXI', 'INDA', 'EWZ', 'TUR', 'EWY', 'EWT'].map((s) => [s, 'etf'])],
+    ['Bond ladder', ['SHY', 'IEF', 'TLT', 'TIP', 'LQD', 'HYG', 'EMB', 'MBB'].map((s) => [s, 'etf'])],
   ];
   const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? d : v; } catch (e) { return d; } };
   const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } document.dispatchEvent(new Event('bl-basket')); };
@@ -58,26 +58,26 @@
     const M = C(); if (!M) return; M.css();
     const { nf, pc, esc } = M;
     const S = { cur: 'USD', years: 3, tau: 0.05, delta: 2.5, cap: 0.4, D: null, err: '', busy: false, wm: null, aum: null };
-    root.innerHTML = `<div class="mpt"><div><div class="bx"><h4>ETF sepeti (yalnız ETF)</h4><div class="chips" data-k="chips"></div>
-      <div style="display:flex;gap:3px;margin-top:5px"><input data-k="add" placeholder="ETF ekle: SPY, TLT, GLDTR…" list="bl-dl-${root.id}" style="flex:1;text-transform:uppercase"></div><datalist id="bl-dl-${root.id}"></datalist>
+    root.innerHTML = `<div class="mpt"><div><div class="bx"><h4>ETF basket (ETFs only)</h4><div class="chips" data-k="chips"></div>
+      <div style="display:flex;gap:3px;margin-top:5px"><input data-k="add" placeholder="Add ETF: SPY, TLT, GLDTR…" list="bl-dl-${root.id}" style="flex:1;text-transform:uppercase"></div><datalist id="bl-dl-${root.id}"></datalist>
       <div class="seg" style="margin-top:5px" data-k="pre"></div></div>
-      <div class="bx"><h4>Görüşler</h4><div data-k="views"></div><div class="seg" style="margin-top:5px"><button data-k="vabs">+ Mutlak görüş</button><button data-k="vrel">+ Göreli görüş</button></div>
-      <p class="note" style="margin:4px 0 0">Mutlak: “GLD yılda %8 getirir”. Göreli: “QQQ, SPY’den yılda %2 daha iyi”. Güven %100’e yaklaştıkça görüş tam uygulanır, %0’a yaklaştıkça piyasa dengesi kalır.</p></div>
-      <div class="bx"><h4>Ayarlar</h4><div class="seg" data-k="tau"></div><div class="seg" style="margin-top:4px" data-k="del"></div><div class="seg" style="margin-top:4px" data-k="cap"></div><div class="seg" style="margin-top:4px" data-k="cur"></div><div class="seg" style="margin-top:4px" data-k="yrs"></div></div></div>
+      <div class="bx"><h4>Views</h4><div data-k="views"></div><div class="seg" style="margin-top:5px"><button data-k="vabs">+ Absolute view</button><button data-k="vrel">+ Relative view</button></div>
+      <p class="note" style="margin:4px 0 0">Absolute: “GLD returns 8% a year”. Relative: “QQQ beats SPY by 2% a year”. Near 100% confidence the view is applied in full; near 0% the market equilibrium stays.</p></div>
+      <div class="bx"><h4>Settings</h4><div class="seg" data-k="tau"></div><div class="seg" style="margin-top:4px" data-k="del"></div><div class="seg" style="margin-top:4px" data-k="cap"></div><div class="seg" style="margin-top:4px" data-k="cur"></div><div class="seg" style="margin-top:4px" data-k="yrs"></div></div></div>
       <div><div class="kp" data-k="kp"></div>
-      <div class="bx"><h4>Ağırlık değişimi · piyasa (AUM) → Black-Litterman</h4><div data-k="wch"></div></div>
-      <div class="bx"><h4>Beklenen getiri değişimi · denge (π) → görüşlerle (μ_BL)</h4><div data-k="rch"></div></div>
-      <div class="bx"><h4>Ayrıntı</h4><div class="tw"><table class="tb"><thead><tr><th>ETF</th><th>Ad</th><th class="r">AUM</th><th class="r">Piyasa ağırlığı</th><th class="r">Denge getirisi π</th><th class="r">Geçmiş ortalama</th><th class="r">BL getirisi</th><th class="r">Δ getiri</th><th class="r">BL ağırlığı (yalnız alım)</th><th class="r">Δ ağırlık</th><th class="r">Sınırsız BL ağırlığı</th><th class="r">Risk</th></tr></thead><tbody data-k="tbl"></tbody></table></div></div>
-      <p class="note">Black-Litterman: Markowitz’in geçmiş ortalamalara aşırı duyarlılığını gidermek için başlangıç noktası olarak piyasanın kendi ağırlıklarından (burada ETF’lerin yönetilen varlıkları, AUM) geri çözülen denge getirilerini (π = δ·Σ·w) alır, sonra yatırımcının görüşlerini güven düzeyleriyle harmanlar. Görüş yoksa portföy piyasa ağırlıklarıdır; görüş eklendikçe ağırlıklar yalnız görüşlerin ilgilendirdiği yönde ve güvenle orantılı değişir. τ: denge tahminindeki belirsizlik; δ: risk iştahsızlığı (yüksek δ daha temkinli). Kovaryans: haftalık düzeltilmiş kapanışlar (Yahoo Finance), ×52, korelasyonlar %10 büzülür; TL ETF’ler USD/TRY ile çevrilir. Görüşler tarayıcınızda saklanır. Yatırım tavsiyesi değildir.</p></div></div>`;
+      <div class="bx"><h4>Weight change · market (AUM) → Black-Litterman</h4><div data-k="wch"></div></div>
+      <div class="bx"><h4>Expected-return change · equilibrium (π) → with views (μ_BL)</h4><div data-k="rch"></div></div>
+      <div class="bx"><h4>Detail</h4><div class="tw"><table class="tb"><thead><tr><th>ETF</th><th>Name</th><th class="r">AUM</th><th class="r">Market weight</th><th class="r">Equilibrium return π</th><th class="r">Past average</th><th class="r">BL return</th><th class="r">Δ return</th><th class="r">BL weight (long only)</th><th class="r">Δ weight</th><th class="r">Unconstrained BL weight</th><th class="r">Risk</th></tr></thead><tbody data-k="tbl"></tbody></table></div></div>
+      <p class="note">Black-Litterman: to cure Markowitz’s oversensitivity to past averages it starts from the equilibrium returns implied by the market’s own weights (here the ETFs’ assets under management, AUM; π = δ·Σ·w) and then blends in the investor’s views by their confidence. With no views the portfolio is the market weights; each view moves weights only in its own direction and in proportion to confidence. τ: uncertainty of the equilibrium estimate; δ: risk aversion (higher is more cautious). Covariance: weekly adjusted closes (Yahoo Finance), ×52, correlations shrunk 10%; lira ETFs converted with USD/TRY. Views are stored in your browser. Not investment advice.</p></div></div>`;
     const q = (k) => root.querySelector('[data-k="' + k + '"]');
     const seg = (el, items, cur, fn) => { el.innerHTML = items.map(([v, l]) => `<button data-v="${v}" aria-pressed="${String(v) === String(cur)}">${l}</button>`).join(''); el.onclick = (e) => { const b = e.target.closest('button'); if (b) fn(b.dataset.v); }; };
-    const chips = () => { const b = basket(); q('chips').innerHTML = b.length ? b.map((x, i) => `<span class="chip"><b>${esc(x.s)}</b><i>${x.m === 'bist' ? 'BIST' : 'ABD'}</i><button data-i="${i}" title="Çıkar">✕</button></span>`).join('') + ' <button class="chip" data-clear="1" style="cursor:pointer">Temizle</button>' : '<span class="mu">Sepet boş.</span>'; };
+    const chips = () => { const b = basket(); q('chips').innerHTML = b.length ? b.map((x, i) => `<span class="chip"><b>${esc(x.s)}</b><i>${x.m === 'bist' ? 'BIST' : 'US'}</i><button data-i="${i}" title="Remove">✕</button></span>`).join('') + ' <button class="chip" data-clear="1" style="cursor:pointer">Clear</button>' : '<span class="mu">The basket is empty.</span>'; };
     q('chips').onclick = (e) => { const x = e.target.closest('button'); if (!x) return; if (x.dataset.clear) sv(KEY, []); else { const b = basket(); b.splice(+x.dataset.i, 1); sv(KEY, b); } };
     seg(q('pre'), PRE.map(([l], i) => [i, l]), -1, (i) => sv(KEY, PRE[+i][1].map(([s, m]) => ({ s, m }))));
     const addSym = async (raw) => {
       const s = raw.trim().toUpperCase().replace(/\.IS$/, ''); if (!s) return;
       const E = await etfs(), r = (E.rows || []).find((x) => x.s === s);
-      if (!r) { q('add').value = ''; q('add').placeholder = s + ' ETF listesinde yok'; return; }
+      if (!r) { q('add').value = ''; q('add').placeholder = s + ' is not in the ETF list'; return; }
       const b = basket(); if (!b.some((x) => x.s === s)) { b.push({ s, m: r.m === 'bist' ? 'bist' : 'etf' }); sv(KEY, b); } q('add').value = '';
     };
     q('add').addEventListener('keydown', (e) => { if (e.key === 'Enter') addSym(q('add').value); });
@@ -85,22 +85,22 @@
     const vEdit = () => {
       const V = views(), syms = basket().map((x) => x.s), opt = (cur) => syms.map((s) => `<option${s === cur ? ' selected' : ''}>${esc(s)}</option>`).join('');
       q('views').innerHTML = V.length ? V.map((v, i) => `<div data-i="${i}" style="display:flex;flex-wrap:wrap;gap:3px;align-items:center;border-bottom:1px solid #1d1d1d;padding:3px 0">
-        <select data-f="a">${opt(v.a)}</select>${v.t === 'rel' ? `<span class="mu">,</span><select data-f="b">${opt(v.b)}</select><span class="mu">’den yılda</span>` : '<span class="mu">yılda</span>'}
-        <input data-f="q" type="number" step="0.5" value="${v.q}" style="width:58px"><span class="mu">%${v.t === 'rel' ? ' daha iyi' : ' getirir'}</span>
-        <span class="mu" style="margin-left:4px">güven</span><input data-f="c" type="range" min="5" max="100" value="${v.c}" style="width:80px"><b data-f="cl">%${v.c}</b><button data-del="1" title="Sil" style="background:none;border:0;color:#888;cursor:pointer">✕</button></div>`).join('') : '<span class="mu">Görüş yok: sonuç piyasa (AUM) ağırlıklarıdır.</span>';
+        <select data-f="a">${opt(v.a)}</select>${v.t === 'rel' ? `<span class="mu">beats</span><select data-f="b">${opt(v.b)}</select><span class="mu">by</span>` : '<span class="mu">returns</span>'}
+        <input data-f="q" type="number" step="0.5" value="${v.q}" style="width:58px"><span class="mu">% a year</span>
+        <span class="mu" style="margin-left:4px">confidence</span><input data-f="c" type="range" min="5" max="100" value="${v.c}" style="width:80px"><b data-f="cl">${v.c}%</b><button data-del="1" title="Delete" style="background:none;border:0;color:#888;cursor:pointer">✕</button></div>`).join('') : '<span class="mu">No views: the result is the market (AUM) weights.</span>';
     };
     q('views').addEventListener('input', (e) => { const row = e.target.closest('[data-i]'); if (!row) return; const V = views(), v = V[+row.dataset.i], f = e.target.dataset.f; if (!f) return;
-      v[f] = f === 'q' || f === 'c' ? +e.target.value : e.target.value; if (f === 'c') row.querySelector('[data-f=cl]').textContent = '%' + v.c; localStorage.setItem(VKEY, JSON.stringify(V)); clearTimeout(q('views').__t); q('views').__t = setTimeout(show, 120); });
+      v[f] = f === 'q' || f === 'c' ? +e.target.value : e.target.value; if (f === 'c') row.querySelector('[data-f=cl]').textContent = v.c + '%'; localStorage.setItem(VKEY, JSON.stringify(V)); clearTimeout(q('views').__t); q('views').__t = setTimeout(show, 120); });
     q('views').addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') show(); });
     q('views').addEventListener('click', (e) => { const d = e.target.closest('[data-del]'); if (!d) return; const V = views(); V.splice(+d.closest('[data-i]').dataset.i, 1); localStorage.setItem(VKEY, JSON.stringify(V)); vEdit(); show(); });
     const addView = (t) => { const s = basket().map((x) => x.s); if (!s.length) return; const V = views(); V.push(t === 'rel' ? { t, a: s[0], b: s[1] || s[0], q: 2, c: 50 } : { t, a: s[0], q: 6, c: 50 }); localStorage.setItem(VKEY, JSON.stringify(V)); vEdit(); show(); };
     q('vabs').onclick = () => addView('abs'); q('vrel').onclick = () => addView('rel');
     const ctl = () => {
-      seg(q('tau'), [[0.025, 'τ 0,025'], [0.05, 'τ 0,05'], [0.1, 'τ 0,10'], [0.25, 'τ 0,25']], S.tau, (v) => { S.tau = +v; show(); });
-      seg(q('del'), [['imp', 'δ piyasadan (ERP / σ²)'], [1.5, 'δ 1,5 (cesur)'], [2.5, 'δ 2,5'], [3.5, 'δ 3,5'], [5, 'δ 5 (temkinli)']], S.delta, (v) => { S.delta = v === 'imp' ? v : +v; show(); });
-      seg(q('cap'), [[1, 'Sınırsız'], [0.5, 'ETF başı ≤ %50'], [0.4, '≤ %40'], [0.25, '≤ %25']], S.cap, (v) => { S.cap = +v; show(); });
-      seg(q('cur'), [['USD', 'USD bazında'], ['TRY', 'TL bazında']], S.cur, (v) => { S.cur = v; run(); });
-      seg(q('yrs'), [[1, 'Geçmiş 1 yıl'], [2, '2 yıl'], [3, '3 yıl']], S.years, (v) => { S.years = +v; run(); });
+      seg(q('tau'), [[0.025, 'τ 0.025'], [0.05, 'τ 0.05'], [0.1, 'τ 0.10'], [0.25, 'τ 0.25']], S.tau, (v) => { S.tau = +v; show(); });
+      seg(q('del'), [['imp', 'δ from the market (ERP / σ²)'], [1.5, 'δ 1.5 (bold)'], [2.5, 'δ 2.5'], [3.5, 'δ 3.5'], [5, 'δ 5 (cautious)']], S.delta, (v) => { S.delta = v === 'imp' ? v : +v; show(); });
+      seg(q('cap'), [[1, 'No cap'], [0.5, 'Per ETF ≤ 50%'], [0.4, '≤ 40%'], [0.25, '≤ 25%']], S.cap, (v) => { S.cap = +v; show(); });
+      seg(q('cur'), [['USD', 'in USD'], ['TRY', 'in TRY']], S.cur, (v) => { S.cur = v; run(); });
+      seg(q('yrs'), [[1, 'Past 1 year'], [2, '2 years'], [3, '3 years']], S.years, (v) => { S.years = +v; run(); });
     };
     const bars = (el, rows, keys, cols, labels, fmt) => {
       el.innerHTML = ''; const W = Math.max(420, el.clientWidth || 800), H = 230, m = { l: 46, r: 10, t: 18, b: 28 };
@@ -117,8 +117,8 @@
     };
     function show() {
       ctl(); chips(); const kp = q('kp'), D = S.D;
-      if (S.busy) { kp.innerHTML = '<div style="grid-column:1/-1">Hesaplanıyor…</div>'; return; }
-      if (S.err || !D) { kp.innerHTML = '<div style="grid-column:1/-1">' + esc(S.err || 'En az 2 ETF ekleyin.') + '</div>'; ['wch', 'rch', 'tbl'].forEach((k) => { q(k).innerHTML = ''; }); return; }
+      if (S.busy) { kp.innerHTML = '<div style="grid-column:1/-1">Calculating…</div>'; return; }
+      if (S.err || !D) { kp.innerHTML = '<div style="grid-column:1/-1">' + esc(S.err || 'Add at least 2 ETFs.') + '</div>'; ['wch', 'rch', 'tbl'].forEach((k) => { q(k).innerHTML = ''; }); return; }
       const n = D.mu.length, rf = M.rfOf(S.cur), wm = S.wm, V = views();
       // δ implied by the market: δ = (E[R_m] − r_f) / σ_m², with the mature-market equity risk premium (Damodaran) and the AUM portfolio's variance
       const vm = wm.reduce((a, x, i) => a + x * mvec(D.S, wm)[i], 0), dl = S.delta === 'imp' ? Math.max(0.5, Math.min(10, ERP / Math.max(1e-6, vm))) : S.delta;
@@ -127,12 +127,12 @@
       let wu = mvec(inv(R.Sb.map((r) => r.map((x) => x * dl))), R0.mu); const su = d3.sum(wu); wu = Math.abs(su) > 1e-9 ? wu.map((x) => x / su) : wu;
       const st = (mu, Sg, w) => { const r = M.dot(mu, w), v = Math.sqrt(Math.max(0, M.dot(w, M.mv(Sg, w)))); return { r, v, sh: v ? (r - rf) / v : null }; }; // mu: total returns
       const a = st(R.mu, R.Sb, wm), b = st(R.mu, R.Sb, wl), turn = d3.sum(wl.map((x, i) => Math.abs(x - wm[i]))) / 2;
-      kp.innerHTML = [['Piyasa portföyü · beklenen getiri / risk', pc(a.r) + ' / ' + pc(a.v)], ['BL portföyü · beklenen getiri / risk', pc(b.r) + ' / ' + pc(b.v), b.r >= a.r ? 'up' : 'dn'], ['Sharpe · piyasa → BL', nf(a.sh, 2) + ' → ' + nf(b.sh, 2)], ['Ağırlık değişimi (devir)', pc(turn, 0)]]
+      kp.innerHTML = [['Market portfolio · expected return / risk', pc(a.r) + ' / ' + pc(a.v)], ['BL portfolio · expected return / risk', pc(b.r) + ' / ' + pc(b.v), b.r >= a.r ? 'up' : 'dn'], ['Sharpe · market → BL', nf(a.sh, 2) + ' → ' + nf(b.sh, 2)], ['Weight change (turnover)', pc(turn, 0)]]
         .map(([l, v, c]) => `<div><span>${l}</span><b class="${c || ''}">${v}</b></div>`).join('') +
-        `<div style="grid-column:1/-1" class="mu">${R.used.length} görüş uygulandı${V.length > R.used.length ? ' (' + (V.length - R.used.length) + ' görüş sepette olmayan ETF içerdiği için atlandı)' : ''} · τ ${nf(S.tau, 3)} · δ ${nf(dl, 2)}${S.delta === "imp" ? " (piyasadan: ERP " + pc(ERP) + ")" : ""} · rf ${pc(rf)} · ${D.dates.length} hafta · ${S.cur}${D.miss.length ? ' · fiyat geçmişi olmayan: ' + esc(D.miss.join(', ')) : ''}${S.aum ? '' : ' · AUM bulunamadı, piyasa ağırlıkları eşit alındı'}</div>`;
+        `<div style="grid-column:1/-1" class="mu">${R.used.length} view(s) applied${V.length > R.used.length ? ' (' + (V.length - R.used.length) + ' skipped: ETF not in the basket)' : ''} · τ ${nf(S.tau, 3)} · δ ${nf(dl, 2)}${S.delta === "imp" ? " (from the market: ERP " + pc(ERP) + ")" : ""} · rf ${pc(rf)} · ${D.dates.length} weeks · ${S.cur}${D.miss.length ? ' · no price history: ' + esc(D.miss.join(', ')) : ''}${S.aum ? '' : ' · no AUM found, market weights set equal'}</div>`;
       const rows = D.syms.map((x, i) => ({ s: x.s, wm: wm[i], wl: wl[i], pi: R.pi[i], mu: R.mu[i] }));
-      bars(q('wch'), rows, ['wm', 'wl'], ['#5f6b7a', '#ffa028'], ['Piyasa (AUM) ağırlığı', 'Black-Litterman ağırlığı'], (v) => nf(v * 100, 0) + '%');
-      bars(q('rch'), rows, ['pi', 'mu'], ['#5f6b7a', '#3cc8f0'], ['Denge getirisi π', 'Görüşlerle BL getirisi'], (v) => nf(v * 100, 1) + '%');
+      bars(q('wch'), rows, ['wm', 'wl'], ['#5f6b7a', '#ffa028'], ['Market (AUM) weight', 'Black-Litterman weight'], (v) => nf(v * 100, 0) + '%');
+      bars(q('rch'), rows, ['pi', 'mu'], ['#5f6b7a', '#3cc8f0'], ['Equilibrium return π', 'BL return with views'], (v) => nf(v * 100, 1) + '%');
       const E = S.etfmap || new Map();
       q('tbl').innerHTML = D.syms.map((x, i) => { const e = E.get(x.s) || {}, dm = R.mu[i] - R.pi[i], dw = wl[i] - wm[i];
         return `<tr><td class="hi">${esc(x.s)}</td><td class="mu" style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.n || '')}</td><td class="r mu">${e.aum ? (e.aum >= 1e12 ? '$' + nf(e.aum / 1e12, 2) + ' tr' : e.aum >= 1e9 ? '$' + nf(e.aum / 1e9, 1) + ' mr' : '$' + nf(e.aum / 1e6, 0) + ' mn') : '—'}</td><td class="r">${pc(wm[i])}</td><td class="r">${pc(R.pi[i])}</td><td class="r mu">${pc(D.mu[i])}</td><td class="r hi">${pc(R.mu[i])}</td><td class="r ${dm > 1e-4 ? 'up' : dm < -1e-4 ? 'dn' : 'mu'}">${dm > 0 ? '+' : ''}${pc(dm, 2)}</td><td class="r">${pc(wl[i])}</td><td class="r ${dw > 5e-4 ? 'up' : dw < -5e-4 ? 'dn' : 'mu'}">${dw > 0 ? '+' : ''}${pc(dw)}</td><td class="r mu">${pc(wu[i])}</td><td class="r">${pc(Math.sqrt(D.S[i][i]))}</td></tr>`; }).join('');
@@ -143,7 +143,7 @@
       if (b.length < 2) { S.D = null; S.err = ''; show(); return; }
       S.busy = true; show();
       const [D, E] = await Promise.all([M.build(b, S.cur, S.years), etfs()]); if (my !== tok) return; S.busy = false;
-      if (D.err) { S.err = D.err.replace('hissenin', 'ETF’nin'); S.D = null; show(); return; }
+      if (D.err) { S.err = D.err.replace('stocks need', 'ETFs need').replace('the stocks', 'the ETFs'); S.D = null; show(); return; }
       S.etfmap = new Map((E.rows || []).map((r) => [r.s, r]));
       const aum = D.syms.map((x) => (S.etfmap.get(x.s) || {}).aum), has = aum.filter((v) => v > 0);
       S.aum = has.length > 0;

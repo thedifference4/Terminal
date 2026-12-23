@@ -6,8 +6,7 @@
   gainers, losers               BIST 100 stocks moving ≥ 3 %    yfinance (universe = heat_bist.txt)
   nav_h                         shipping names, weekly closes  yfinance
   etr*, wir*, b30r*, pmr*, pmrt return tables per window        yfinance (+ USD/TRY for the currency leg)
-  bsa*                          sector-index base closes        borsapy Index
-Every file keeps its layout; a file whose data cannot be built is left untouched. `python3 scripts/market.py usd xu100 returns` runs only those parts (usd, gold_hist, xu100, movers, nav_h, returns, bsa).
+Every file keeps its layout; a file whose data cannot be built is left untouched. `python3 scripts/market.py usd xu100 returns` runs only those parts (usd, gold_hist, xu100, movers, nav_h, returns).
 """
 import datetime as dt
 import glob
@@ -273,38 +272,6 @@ def returns_tables():
     return f'{done}/{len(plan)} tablo'
 
 
-def sector_bases():
-    import borsapy as bp
-    files = [os.path.basename(f)[:-4] for f in sorted(glob.glob(os.path.join(D, 'bsa*_*.txt')))]
-    hist, done = {}, 0
-    for f in files:
-        txt = read(f)
-        body = txt.split('```tsv', 1)[1].split('```', 1)[0].strip().split('\n')
-        syms = [l.split('\t')[0] for l in body[1:] if l.strip()]
-        base = win_start(f.split('_')[1])
-        rows = []
-        for s in syms:
-            try:
-                if s not in hist:
-                    h = ohlc(bp.Index(s).history(start=(TODAY - dt.timedelta(days=400)).isoformat()))
-                    h.index = pd.to_datetime(h.index).tz_localize(None).normalize()
-                    hist[s] = h.Close
-                c = hist[s][hist[s].index <= pd.Timestamp(base)].tail(2)
-                if len(c) < 1:
-                    continue
-                data = [{'date': i.strftime('%Y-%m-%d'), 'close': round(float(v), 2)} for i, v in c.items()]
-                rows.append([s, data[0]['date'], data[-1]['date'], json.dumps(data, ensure_ascii=False), str(len(data))])
-            except Exception as e:  # noqa: BLE001
-                print('  ', f, s, str(e)[:80])
-        if len(rows) < max(1, len(syms) // 2):
-            print('  ', f, f'yalnız {len(rows)}/{len(syms)}; atlandı')
-            continue
-        meta = meta_block(txt)
-        write(f, tsv_section(meta, 'data', ['symbol', 'start_date', 'end_date', 'data', 'data_points'], rows))
-        done += 1
-    return f'{done}/{len(files)} dosya'
-
-
 def main():
     run('usd', lambda: fx_hist('usd', 'USD'))
     run('gold_hist', lambda: fx_hist('gold_hist', 'gram-altin'))
@@ -312,7 +279,6 @@ def main():
     run('movers', movers)
     run('nav_h', nav_h)
     run('returns', returns_tables)
-    run('bsa', sector_bases)
 
 
 if __name__ == '__main__':

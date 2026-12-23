@@ -2,13 +2,12 @@
 """History tables for the Equities page (.github/workflows/eqhist.yml, after the BIST close and after the night price run).
 
   data/eq_idx.txt    weekly closes, 3 years: the 24 world indices of WEI and the dollar rates of their currencies   Yahoo Finance
-  data/eq_sec.txt    BIST 100 and sector indices: 52-week high / low with dates, last sessions, weekly closes       borsapy
+  data/eq_sec.txt    BIST 100 and sector indices: high, low and close per session                                      data/bsq*
   data/eq_br.txt     daily breadth of the BIST 100 members, one year                                                data/px
   data/eq_val.txt    one row a day: BIST 100 multiples from the KAP statements, against TLREF                       data/fa_bist
 `python3 scripts/eqhist.py br val` runs only those parts. A part that fails leaves its file untouched.
 """
 import datetime as dt
-import json
 import pathlib
 import re
 import sys
@@ -44,37 +43,51 @@ def idx():
     import yfinance as yf
     df = yf.download(IDX + FX, period='3y', interval='1d', auto_adjust=False, threads=True, progress=False)['Close']
     df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
-    df = df.ffill(limit=6)
+    # Yahoo can drop a BIST session: Borsa İstanbul closes win
+    for l in (D / 'xu100_daily.txt').read_text(encoding='utf-8').splitlines():
+        if re.match(r'\d{4}-\d\d-\d\d', l):
+            df.loc[pd.Timestamp(l[:10]), 'XU100.IS'] = float(l.split('\t')[4])
+    df = df.sort_index().ffill(limit=6)
     got = [c for c in IDX + FX if c in df and df[c].notna().sum() > 300]
     if len(got) < 0.8 * len(IDX + FX):
         raise RuntimeError(f'only {len(got)} series')
-    w = df[got].groupby(pd.Grouper(freq='W-FRI')).last()
-    last = df.index[-1]
-    rows = [[(min(i, last)).strftime('%Y-%m-%d')] + [sig(v) for v in r] for i, r in zip(w.index, w.values)]
-    return write('eq_idx.txt', ['date'] + got, 'Yahoo Finance; weekly closes, last row = latest session', rows)
+    g = df[got]
+    keep = {}  # Fridays (or the last session of the week), month-ends, and every session of the last weeks
+    for i in g.index:
+        keep[('w', (i - pd.Timedelta(days=i.weekday())).date())] = i
+        keep[('m', i.year, i.month)] = i
+    days = sorted(set(keep.values()) | set(g.index[-34:]))
+    rows = [[i.strftime('%Y-%m-%d')] + [sig(v) for v in g.loc[i].values] for i in days]
+    return write('eq_idx.txt', ['date'] + got, 'Yahoo Finance (BIST 100: Borsa İstanbul); last session of each week and month, daily for the last seven weeks', rows)
 
 
 def sec():
-    import borsapy as bp
-    rows, bad = [], []
-    for s in SEC:
-        try:
-            h = bp.Index(s).history(start=(NOW.date() - dt.timedelta(days=375)).isoformat())
-            h.columns = [str(c).title() for c in h.columns]
-            h = h.dropna(subset=['Close'])
-            h.index = [i.date() for i in h.index]
-            y = h[[i >= NOW.date() - dt.timedelta(days=365) for i in h.index]]
-            hi, lo = y['High'].idxmax(), y['Low'].idxmin()
-            last = [[i.isoformat(), round(float(v), 2)] for i, v in h['Close'].tail(8).items()]
-            wk = {}
-            for i, v in h['Close'].items():
-                wk[i - dt.timedelta(days=i.weekday())] = [i.isoformat(), round(float(v), 2)]
-            rows.append([s, round(float(y['High'].max()), 2), hi, round(float(y['Low'].min()), 2), lo, json.dumps(last), json.dumps(list(wk.values()))])
-        except Exception as e:  # noqa: BLE001
-            bad.append(s); print('  ', s, str(e)[:100])
-    if len(rows) < 15:
-        raise RuntimeError(f'only {len(rows)} sectors')
-    return write('eq_sec.txt', ['symbol', 'hi52', 'hi52_date', 'lo52', 'lo52_date', 'daily', 'weekly'], 'Borsa Istanbul indices through borsapy', rows)
+    """Adds the last session to the sector closes. borsapy no longer returns history for the sector indices (since 8 Dec 2026),
+    so the file grows by one row per index and session from data/bsq*.txt; the BIST 100 comes from data/xu100_daily.txt."""
+    xu = [l.split('\t') for l in (D / 'xu100_daily.txt').read_text(encoding='utf-8').splitlines() if re.match(r'\d{4}-\d\d-\d\d', l)]
+    day = xu[-1][0][:10]
+    rows = {(r['symbol'], r['date']): [r['symbol'], r['date'], r['high'], r['low'], r['close']] for r in table('eq_sec.txt')}
+    have = {k[1] for k in rows}
+    for r in xu:
+        if r[0][:10] > min(have):
+            rows[('XU100', r[0][:10])] = ['XU100', r[0][:10], r[2], r[3], r[4]]
+    n = 0
+    for f in ('bsq1.txt', 'bsq2.txt'):
+        ts = re.search(r'timestamp: (\S+)', (D / f).read_text(encoding='utf-8')).group(1)[:16]
+        if ts < day + 'T15:14':  # UTC: the session is not over yet
+            print('  ', f, ts, 'is older than the close of', day); continue
+        if ts[:10] > day and ts[11:] > '06:55':  # a newer session is already trading
+            print('  ', f, ts, 'belongs to a newer session than', day); continue
+        for r in table(f):
+            s, c = r['symbol'], float(r['current_price'] or 0)
+            if s not in SEC or not c:
+                continue
+            hi, lo = float(r['week_52_high'] or 0), float(r['week_52_low'] or 0)  # for the sector indices the source gives the day's range here
+            ok = c <= hi <= c * 1.12 and c * 0.88 <= lo <= c and s != 'XBANK'
+            rows[(s, day)] = [s, day, hi if ok else c, lo if ok else c, c]; n += 1
+    old = (NOW.date() - dt.timedelta(days=400)).isoformat()
+    out = [v for k, v in sorted(rows.items()) if k[1] >= old]
+    return write('eq_sec.txt', ['symbol', 'date', 'high', 'low', 'close'], 'sector-index closes; monthly bars to Jul 2026, weekly to Oct, daily since 2 Nov 2026 (TradingView), then data/bsq*.txt', out) + f', {n} new'
 
 
 def br():

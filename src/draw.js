@@ -203,7 +203,7 @@
   dash.draw('t-us', (tb) => {
     tb.replaceChildren();
     rows('us_quotes').forEach((r) => {
-      const tr = tb.insertRow(); cell(tr, r.symbol, 'hi'); cell(tr, String(r.name || '').slice(0, 34)); cell(tr, N(r.current_price, 2), 'r'); cell(tr, N(r.pe_ratio, 1), 'r'); cell(tr, N(r.pb_ratio, 1), 'r');
+      const tr = tb.insertRow(); cell(tr, r.symbol, 'hi'); cell(tr, String(r.name || '').slice(0, 34)); cell(tr, N(r.current_price, 2), 'r'); cell(tr, N(r.pe_ratio, 1), 'r'); cell(tr, ['SPY', 'QQQ', 'DIA'].includes(r.symbol) ? '—' : N(r.pb_ratio, 1), 'r'); // the quote feed has no usable price/book for funds
       cell(tr, typeof r.market_cap === 'number' ? N(r.market_cap / 1e9, 0) : '—', 'r'); cell(tr, N(r.week_52_low, 2), 'r mu'); rangeCell(tr, r.week_52_low, r.week_52_high, r.current_price); cell(tr, N(r.week_52_high, 2), 'r mu');
       const off = typeof r.week_52_high === 'number' ? (r.current_price / r.week_52_high - 1) * 100 : null; tone(cell(tr, P(off), 'r'), off);
     });
