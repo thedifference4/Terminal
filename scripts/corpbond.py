@@ -208,6 +208,8 @@ def main():
         return
     done = bad = foreign = 0
     redo = {b['idx'] for b in bonds.values() if b['isin'].startswith('TRD') and b.get('v') != 2}
+    # coupon lists used to be cut at eight rows: read those again
+    redo |= {b['idx'] for b in bonds.values() if len(b.get('cp') or []) == 8 and (b['cp'][-1][1] or '') < (b.get('mat') or '')}
     seen -= redo
     first = lambda i: (not L[i]['ev'], not any(k not in bonds for k in ISIN.findall(L[i]['sum'])), -i)   # events, then bonds not read yet, then the rest; newest first
     for idx in sorted(L, key=first):
@@ -260,7 +262,7 @@ def main():
     B = sorted((b for b in bonds.values() if (b.get('mat') or '') >= lim), key=lambda b: b['mat'])
     old_cp = (now - dt.timedelta(days=200)).strftime('%Y-%m-%d')
     for b in B:             # the page needs the last coupons and the coming ones
-        b['cp'] = [c for c in b.get('cp', []) if (c[1] or '') >= old_cp][:8]
+        b['cp'] = [c for c in b.get('cp', []) if (c[1] or '') >= old_cp][:40]
     cut = (now - dt.timedelta(days=370)).strftime('%Y-%m-%d')
     E = sorted((e for e in ev.values() if e['d'] >= cut), key=lambda e: -e['idx'])
     if not B:

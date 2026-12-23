@@ -32,6 +32,7 @@
     const p = window.TTcpiPath && window.TTcpiPath(); if (p) p.forEach((x) => { const k = +x.date.slice(0, 4) * 12 + +x.date.slice(5, 7) - 1; if (!(k in m) && m[k - 1]) m[k] = m[k - 1] * (1 + x.m / 100); });
     return (t) => { const d = new Date(t), k = d.getUTCFullYear() * 12 + d.getUTCMonth(), a = m[k - 3], b = m[k - 2]; if (!a || !b) return null; const n = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate(); return a + (d.getUTCDate() - 1) / n * (b - a); };
   }
+  window.TTcpiRef = cpiRef;
   function model(tax) {
     const W = view(), tb = tax ? st.tb / 100 : 0, tc = tax ? st.tc / 100 : 0, C = window.TTcarry && window.TTcarry(st.h, st.cash, { end: endRate(), shift: W && W.at, tb, tc }); if (!C) return null;
     const T = st.h / 365, G = 1 + C.gross / 100, by = new Map(C.rows.map((r) => [r.isin, r])), out = [];

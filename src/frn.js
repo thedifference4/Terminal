@@ -28,8 +28,8 @@
         flows.push({ t: yr(b), cf: k * 100 + (b === T ? 100 : 0) }); });
       const root = (f) => { let lo = -0.5, hi = 2; for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (f(m) > r.price) lo = m; else hi = m; } return (lo + hi) / 2; };
       const y = root((m) => d3.sum(flows, (f) => f.cf / Math.pow(1 + m, f.t))), dm = root((m) => d3.sum(flows, (f) => f.cf / g(f.t) / Math.pow(1 + m, f.t))), yrs = yr(T), fx = bench(yrs);
-      return { isin: r.isin, kind: tl ? 'TLREF' : 'Auction rate', years: yrs, price: r.price, chg: r.chg_1d, cpn: r.coupon, next: new Date(ends[0]).toISOString().slice(0, 10), maturity: r.maturity, y: y * 100, dm: dm * 1e4, fixed: fx, diff: (y * 100 - fx) * 100 };
+      return { isin: r.isin, kind: tl ? 'TLREF' : 'Auction rate', years: yrs, price: r.price, chg: r.chg_1d, cpn: r.coupon, next: new Date(ends[0]).toISOString().slice(0, 10), maturity: r.maturity, y: y * 100, dm: dm * 1e4, fixed: fx, diff: (y * 100 - fx) * 100, flows, date: r.date, quarterly: r.quarterly };
     }).filter(Boolean).sort((a, b) => a.years - b.years);
   }
-  window.TTfrn = calc;
+  window.TTfrn = calc; window.TTtlref = index;
 })();
