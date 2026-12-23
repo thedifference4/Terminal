@@ -84,8 +84,10 @@
     const v90 = fxMeta('vol90'), tw = rows('wcrs').find((x) => x.code === 'TRY'), ve = tw && isN(tw.vol) ? tw.vol : fxMeta('vol_ewma');
     const u = rows('fx_fwd').filter((x) => x.pair === 'USDTRY' && isN(x.ann_dep_pct)).sort((a, b) => Math.abs(a.days - 365) - Math.abs(b.days - 365))[0];
     const exp = sv && isN(sv.usd_12a) && isN(s) ? (sv.usd_12a / s - 1) * 100 : null;
+    // a year of overnight lira along the priced rate path, compounded daily (src/carry.js)
+    const C1 = window.TTcash && window.TTcash('path'), G = C1 ? C1.g(1) : Math.pow(1 + r.tlref / 36500, 365), u1 = (rows('ust').find((x) => x.tenor === '1Y') || {}).yield, us1 = isN(u1) ? u1 : us; // one-year bill for the one-year comparisons, as in FX › PATH 1
     return [{ tlref: r.tlref, us, carry, vol: isN(ve) ? ve : v90, v90, ratio: isN(ve || v90) && (ve || v90) > 0 ? carry / (ve || v90) : null, fwd_dep: u ? u.ann_dep_pct : null, fwd_days: u ? u.days : null,
-      exp_dep: exp, usd12: sv ? sv.usd_12a : null, spot: s, net_survey: isN(exp) ? ((1 + r.tlref / 100) / (1 + exp / 100) * (1 + 0) - 1) * 100 - us : null, be: isN(s) ? s * (1 + carry / 100) : null }];
+      exp_dep: exp, usd12: sv ? sv.usd_12a : null, spot: s, g1: G, net_survey: isN(exp) && isN(G) ? (G / (1 + exp / 100) / (1 + us1 / 100) - 1) * 100 : null, be: isN(s) && isN(G) ? s * G / (1 + us1 / 100) : null }];
   } });
   const cr = () => rows('mm_carry')[0];
   kv('mm2-k-carry', () => { const c = cr(); return c ? PP(c.carry, 1) + ' pp' : null; });
@@ -105,7 +107,8 @@
     line('Nominal carry', PP(c.carry) + ' pp', 'in favour of TRY', c.carry);
     line('Annual depreciation priced by VİOP', P(c.fwd_dep), c.fwd_days ? c.fwd_days + '-day contract · largely mirrors the rate gap' : '');
     line('Survey 12-month depreciation expectation', P(c.exp_dep), 'CBRT Survey of Market Participants · ' + N(c.usd12, 2));
-    line('Net USD return if the survey is right', isN(c.exp_dep) ? PP(((1 + c.tlref / 100) / (1 + c.exp_dep / 100) - 1) * 100 - c.us) + ' pp' : '—', 'if USD/TRY rises as much as the survey expects', isN(c.exp_dep) ? ((1 + c.tlref / 100) / (1 + c.exp_dep / 100) - 1) * 100 - c.us : 0);
+    line('Lira overnight, one year', isN(c.g1) ? PP((c.g1 - 1) * 100) + '%' : '—', 'rolled daily along the rate path that bills and bonds price');
+    line('Gain over dollars if the survey is right', isN(c.net_survey) ? PP(c.net_survey) + '%' : '—', 'in dollars, against one-year US bills, if USD/TRY rises as much as the survey expects', c.net_survey || 0);
     line('USD/TRY volatility (annualised)', P(c.vol, 1), '6M realised, weekly returns: same measure as FRD 6 and FXV 2');
     line('Carry-to-volatility', N(c.ratio, 1), 'above 1 is usually seen as attractive. TLREF-based here; FRD 6 uses the CBRT funding rate. Realised volatility is low because the lira is managed, so the ratio comes out very high', c.ratio >= 1 ? 1 : 0);
     line('1-year breakeven USD/TRY', N(c.be, 4), 'staying in TRY pays as long as USD/TRY stays below this');

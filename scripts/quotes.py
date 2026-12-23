@@ -11,7 +11,7 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 FILES = ('b30q1 b30q2 b30q3 bsq1 bsq2 cmc_bz cmc_cl cmc_ng cmq1 cmq2 cmq3 crypto etq1 etq2 etq3 etq4 etq5 etq6 futq futs1 futs2 '
          'futs_spot fx fxq1 fxq2 gq1 gq2 gq3 kq pmq1 pmq2 pmq3 pmqt struct us_quotes usmm volq1 volq2 wiq1 wiq2 wiq3 '
          'bist_quotes nav_q').split()
-COLS = ['symbol', 'name', 'market', 'currency', 'current_price', 'volume', 'market_cap', 'pe_ratio', 'pb_ratio',
+COLS = ['symbol', 'name', 'market', 'currency', 'current_price', 'prev_close', 'volume', 'market_cap', 'pe_ratio', 'pb_ratio',
         'dividend_yield', 'week_52_high', 'week_52_low', 'avg_volume']
 FULL = os.environ.get('QUOTES_FULL') == '1'  # hourly (feeds.yml): PRIVATE tab files symbol by symbol, for roe and beta
 EXTRA = ['roe', 'beta', 'forward_pe']  # only for the PRIVATE tab files (pm*); other files keep their layout
@@ -67,7 +67,7 @@ def previous(path):
 def batch_row(market, s, q, old):
     return {
         'symbol': s, 'name': s if market == 'bist' else (q.get('shortName') or q.get('longName') or s), 'market': market,
-        'currency': q.get('currency') or '', 'current_price': num(q['regularMarketPrice']), 'volume': num(q.get('regularMarketVolume'), 0),
+        'currency': q.get('currency') or '', 'current_price': num(q['regularMarketPrice']), 'prev_close': num(q.get('regularMarketPreviousClose')) if s.endswith('=X') else '', 'volume': num(q.get('regularMarketVolume'), 0),
         'market_cap': num(q.get('marketCap'), 0) if q.get('quoteType') == 'EQUITY' else '', 'pe_ratio': num(q.get('trailingPE'), 2),
         'pb_ratio': num(q.get('priceToBook'), 2), 'dividend_yield': num(q.get('dividendYield'), 2),
         # the batch answer has a 0 for the 52-week low of some indices and futures (VIX): keep the last good value

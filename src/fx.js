@@ -34,7 +34,7 @@
       const aw = code === 'TRY' ? (((dash.data('rates').data || {}).rows || dash.data('rates').data || []).filter ? (((dash.data('rates').data || {}).rows || dash.data('rates').data || []).filter((x) => x && isN(x.aofm)).slice(-1)[0] || {}).aofm : null) : null, rate = isN(aw) ? aw : p ? p.rate : null;
       const carry = isN(rate) && isN(us3m) ? R2(rate - us3m) : null;
       const lo = inv ? r.week_52_low : 1 / r.week_52_high, hi = inv ? r.week_52_high : 1 / r.week_52_low; // in value terms
-      return { code, name, region, sym, quote: r.current_price, inv, w1: chg(back('w1')), m1: chg(back('m1')), m3: chg(back('m3')), m6: chg(back('m6')), vol, policy: rate, awfc: isN(aw), carry, carry_vol: carry != null && vol ? R2(carry / vol) : null, pos52: hi > lo ? R2((v0 - lo) / (hi - lo) * 100) : null, spark: s.map((x) => val(x.close)) };
+      return { code, name, region, sym, quote: r.current_price, inv, d1: isN(r.prev_close) && r.prev_close > 0 && Math.abs(r.current_price / r.prev_close - 1) < 0.15 ? R2((v0 / val(r.prev_close) - 1) * 100) : null, w1: chg(back('w1')), m1: chg(back('m1')), m3: chg(back('m3')), m6: chg(back('m6')), vol, policy: rate, awfc: isN(aw), carry, carry_vol: carry != null && vol ? R2(carry / vol) : null, pos52: hi > lo ? R2((v0 - lo) / (hi - lo) * 100) : null, spark: s.map((x) => val(x.close)) };
     }).filter(Boolean);
   } });
 
@@ -46,8 +46,8 @@
     return (w || []).filter((r) => r.code !== 'TRY').map((r) => {
       const inUsd = r.inv ? r.quote : 1 / r.quote; const per = usd * inUsd; const scale = ['JPY', 'KRW', 'IDR', 'CLP', 'COP', 'HUF'].includes(r.code) ? 100 : 1;
       const chg = (k) => r[k] != null && tr && tr[k] != null ? R2(((1 + r[k] / 100) / (1 + tr[k] / 100) - 1) * 100) : null; // change of the currency vs TRY
-      return { code: r.code, name: r.name, region: r.region, per: per * scale, scale, w1: chg('w1'), m1: chg('m1'), m3: chg('m3'), m6: chg('m6') };
-    }).concat([{ code: 'USD', name: 'US dollar', region: 'USD', per: usd, scale: 1, w1: tr ? R2((1 / (1 + tr.w1 / 100) - 1) * 100) : null, m1: tr ? R2((1 / (1 + tr.m1 / 100) - 1) * 100) : null, m3: tr ? R2((1 / (1 + tr.m3 / 100) - 1) * 100) : null, m6: tr ? R2((1 / (1 + tr.m6 / 100) - 1) * 100) : null, src: usdY }]);
+      return { code: r.code, name: r.name, region: r.region, per: per * scale, scale, d1: chg('d1'), w1: chg('w1'), m1: chg('m1'), m3: chg('m3'), m6: chg('m6') };
+    }).concat([{ code: 'USD', name: 'US dollar', region: 'USD', per: usd, scale: 1, d1: tr && isN(tr.d1) ? R2((1 / (1 + tr.d1 / 100) - 1) * 100) : null, w1: tr ? R2((1 / (1 + tr.w1 / 100) - 1) * 100) : null, m1: tr ? R2((1 / (1 + tr.m1 / 100) - 1) * 100) : null, m3: tr ? R2((1 / (1 + tr.m3 / 100) - 1) * 100) : null, m6: tr ? R2((1 / (1 + tr.m6 / 100) - 1) * 100) : null, src: usdY }]);
   } });
 
   // Cross matrix among majors + TRY (row currency priced in column currency)
@@ -125,7 +125,7 @@
   // KPIs
   const fxl = (s) => (rows('fx').find((r) => r.symbol === s) || {}).last;
   kv('fx-k-usd', () => ({ text: N(fxl('USD'), 4) }));
-  kv('fx-k-usd-c', () => { const t = W('TRY'); return t && { text: 'TRY ' + PC(t.m1) + ' 1M vs USD', tone: t.m1 }; });
+  kv('fx-k-usd-c', () => { const t = rows('try_mon').find((r) => r.code === 'USD'); return t && { text: (t.d1 == null ? '' : PC(t.d1) + ' 1D · ') + PC(t.w1) + ' 1W · ' + PC(t.m1) + ' 1M', tone: t.m1, inv: true }; });
   kv('fx-k-eur', () => ({ text: N(fxl('EUR'), 4) }));
   kv('fx-k-eur-c', () => { const e = W('EUR'); return e && { text: 'EUR/USD ' + N(e.quote, 4) }; });
   kv('fx-k-bsk', () => { const b = rows('fx_basket')[0]; return b && { text: N(b.basket, 4) }; });
@@ -144,7 +144,7 @@
     rows('try_mon').sort((a, b) => (a.code === 'USD' ? -1 : b.code === 'USD' ? 1 : 0)).forEach((r) => {
       const tr = tb.insertRow(); cell(tr, (r.scale > 1 ? r.scale + ' ' : '') + r.code + '/TRY', r.code === 'USD' || r.code === 'EUR' ? 'yl' : 'hi'); cell(tr, r.name, 'mu');
       cell(tr, N(r.per, r.scale === 1 && r.per > 5 ? 4 : dp(r.per)), 'r');
-      ['w1', 'm1', 'm3', 'm6'].forEach((k) => { const td = cell(tr, PC(r[k]), 'r'); td.style.background = heat(r[k] == null ? null : -r[k], 6); });
+      ['d1', 'w1', 'm1', 'm3', 'm6'].forEach((k) => { const td = cell(tr, PC(r[k]), 'r'); td.style.background = heat(r[k] == null ? null : -r[k], 6); });
     });
   });
   dash.draw('fx-matrix', (tb) => {
@@ -187,9 +187,9 @@
   dash.draw('fx-wcrs', (tb) => {
     tb.replaceChildren(); let g = null;
     rows('wcrs').filter((r) => wReg === 'ALL' || r.region === wReg).forEach((r) => {
-      if (r.region !== g && wReg === 'ALL') { g = r.region; const tr = tb.insertRow(); const td = cell(tr, g.toUpperCase(), 'am'); td.colSpan = 11; td.style.fontSize = '10px'; td.style.paddingTop = '6px'; }
+      if (r.region !== g && wReg === 'ALL') { g = r.region; const tr = tb.insertRow(); const td = cell(tr, g.toUpperCase(), 'am'); td.colSpan = 12; td.style.fontSize = '10px'; td.style.paddingTop = '6px'; }
       const tr = tb.insertRow(); cell(tr, r.code, r.code === 'TRY' ? 'yl' : 'hi'); cell(tr, (r.inv ? r.code + '/USD' : 'USD/' + r.code), 'mu'); cell(tr, N(r.quote, dp(r.quote)), 'r');
-      ['w1', 'm1', 'm3', 'm6'].forEach((k) => { const td = cell(tr, PC(r[k]), 'r'); td.style.background = heat(r[k]); });
+      ['d1', 'w1', 'm1', 'm3', 'm6'].forEach((k) => { const td = cell(tr, PC(r[k]), 'r'); td.style.background = heat(r[k]); });
       spark(tr.insertCell(), r.spark, (r.m6 || 0) >= 0 ? '#2ee66b' : '#ff4545');
       cell(tr, r.vol == null ? '—' : N(r.vol, 1) + '%', 'r'); cell(tr, r.pos52 == null ? '—' : N(r.pos52, 0) + '%', 'r mu');
     });
@@ -221,7 +221,7 @@
       const tr = tb.insertRow(); cell(tr, r.code, r.code === 'TRY' ? 'yl' : 'hi'); cell(tr, r.name, 'mu'); const pc = cell(tr, N(r.policy, 2) + '%', 'r'); if (r.awfc) pc.title = 'CBRT effective funding rate (AWFC), not the policy rate'; tone(cell(tr, sgn(r.carry) + N(Math.abs(r.carry), 2) + ' pp', 'r'), r.carry);
       cell(tr, r.vol == null ? '—' : N(r.vol, 1) + '%', 'r'); const c = cell(tr, r.carry_vol == null ? '—' : N(r.carry_vol, 2), 'r yl'); c.style.background = heat(r.carry_vol, cvMax); if (r.code === 'TRY') c.title = 'TRY is off the scale: managed-float volatility is very low, so the colours are scaled to the other currencies';
       const td = cell(tr, PC(r.m6), 'r'); tone(td, r.m6);
-      const tot = r.m6 != null && r.carry != null ? r.m6 + r.carry / 2 : null; tone(cell(tr, PC(tot), 'r'), tot);
+      const tot = r.m6 != null && r.carry != null ? ((1 + r.m6 / 100) * (1 + r.policy / 200) / (1 + (r.policy - r.carry) / 200) - 1) * 100 : null; tone(cell(tr, PC(tot), 'r'), tot);
     });
   });
   document.addEventListener('click', (e) => { const h = e.target.closest && e.target.closest('th[data-carrys]'); if (!h) return; const k = h.dataset.carrys; cSort = { k, dir: cSort.k === k ? -cSort.dir : -1 }; dash.draw('fx-carry'); });
@@ -251,7 +251,7 @@
   // CBRT FX: REER and operations
   dash.draw('fx-reer', (el) => {
     const r = rows('fx_reer'); if (!r.length) return;
-    TT.chart(el, [['All countries', 'all', '#ffa028', 2.4], ['Emerging economies', 'em', '#3cc8f0', 1.5], ['Advanced economies', 'dm', '#2ee66b', 1.5]].map(([n, k, c, w]) => ({ name: n, color: c, width: w, values: r.map((x) => ({ x: TT.parseD(x.date), y: x[k] })) })), { height: 240, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 2), refs: [{ y: 100, label: '2025 = 100' }] });
+    TT.chart(el, [['All countries', 'all', '#ffa028', 2.4], ['Emerging economies', 'em', '#3cc8f0', 1.5], ['Advanced economies', 'dm', '#2ee66b', 1.5]].map(([n, k, c, w]) => ({ name: n, color: c, width: w, values: r.map((x) => ({ x: TT.parseD(x.date), y: x[k] })) })), { height: 180, yFmt: (v) => N(v, 0), tipFmt: (v) => N(v, 2), refs: [{ y: 100, label: '2025 = 100' }] });
   });
   dash.draw('fx-ops', (el) => {
     const r = rows('fx_ops'); if (!r.length) return;
