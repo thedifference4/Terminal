@@ -63,6 +63,7 @@ def main():
 <script>{read('src/shim.js')}</script>
 </head>
 <body>
+{read('src/splash.html')}
 <div id="dash-root">
 {body}
 </div>

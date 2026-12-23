@@ -1,0 +1,16 @@
+<!-- Opening splash: slogan spins in full screen, then the terminal shows. Once per browser session (auto-refresh reloads skip it); click or any key skips. -->
+<div id="tt-splash" aria-label="Sizin de bir Ağababanız var" role="img"><style>
+#tt-splash{position:fixed;inset:0;z-index:2147483647;background:#000;display:flex;align-items:center;justify-content:center;perspective:1100px;transition:opacity .55s ease;font-family:"IBM Plex Mono","JetBrains Mono",Menlo,Consolas,monospace;cursor:pointer}
+#tt-splash.out{opacity:0;pointer-events:none}
+#tt-splash .sp{transform-style:preserve-3d;animation:ttSpin 2.6s cubic-bezier(.45,.05,.25,1) forwards;text-align:center}
+#tt-splash .k{color:#8a8a8a;font-size:clamp(11px,1.3vw,15px);letter-spacing:.5em;margin-bottom:2.2vh}
+#tt-splash .s{color:#ffa028;font-weight:700;font-size:clamp(24px,4.6vw,78px);letter-spacing:.01em;line-height:1.15;max-width:94vw;text-shadow:0 0 28px rgba(255,160,40,.45),0 0 2px #ffd23c}
+#tt-splash .l{margin:2.6vh auto 0;height:2px;width:0;background:#ffa028;box-shadow:0 0 12px #ffa028;animation:ttLine 1s 1.9s ease-out forwards}
+@keyframes ttSpin{0%{transform:rotateY(-720deg) scale(.35);opacity:0}15%{opacity:1}100%{transform:rotateY(0) scale(1);opacity:1}}
+@keyframes ttLine{to{width:min(70vw,900px)}}
+@media (prefers-reduced-motion:reduce){#tt-splash .sp{animation:none}#tt-splash .l{animation:none;width:min(70vw,900px)}}
+</style><div class="sp"><div class="k">AĞABABA TERMINAL</div><div class="s">Sizin de bir Ağababanız var</div><div class="l"></div></div></div>
+<script>(function(){var el=document.getElementById('tt-splash');var seen=false;try{seen=sessionStorage.getItem('tt-splash')==='1';sessionStorage.setItem('tt-splash','1');}catch(e){}
+if(seen){el.remove();return;}var t0=Date.now(),gone=false;function out(){if(gone)return;gone=true;el.classList.add('out');setTimeout(function(){el.remove();},600);}
+el.addEventListener('click',out);document.addEventListener('keydown',out,{once:true});
+window.addEventListener('load',function(){setTimeout(out,Math.max(0,3400-(Date.now()-t0)));});setTimeout(out,6000);})();</script>
