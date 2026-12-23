@@ -1,9 +1,10 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-23 10:07 Istanbul
+updated: 2026-12-23 10:22 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-23	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1715570
 2026-12-23	AKM	Finansman	23.12.2026 Vadeli Borçlanma Aracının İtfası (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715539
 2026-12-23	TAC	Finansman	TRFTCMDA2625 Bono İtfa Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715527
 2026-12-23	NRBNK	Finansman	TRSNURLA2728 ISIN Kodlu Tahvil Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715520
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-18	BEYAZ	Özel durum	Şirket Unvan Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1713952
 2026-12-18	TEZOL	Özel durum	Vergi İncelemesi Sonucu Düzenlenen İhbarnameler Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1713924
 2026-12-18	PRKAB	Özel durum	Lisans Sözleşmesi, Hizmet Sözleşmeleri hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1713922
-2026-12-18	NETGL	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1713921
 ```
