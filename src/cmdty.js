@@ -19,15 +19,18 @@
     ['ZM=F', 'Soybean meal', 'Agriculture', '$/short t', 1], ['OJ=F', 'Orange juice', 'Agriculture', '¢/lb', 1], ['GF=F', 'Feeder cattle', 'Agriculture', '¢/lb', 1], ['HE=F', 'Lean hogs', 'Agriculture', '¢/lb', 1]];
   window.CMLIST = CM;
 
-  dash.calc('cm_tbl', { inputs: ['cmq1', 'cmq2', 'cmq3', 'cmh1', 'cmh2', 'cmh3'], title: 'cm_tbl', fn: (a, b, c, h1, h2, h3) => {
+  // The feed jumps to the next contract a few days before the old one ends. For oil and US gas the week and month changes are then measured on the
+  // old contract, so the gap between two contracts does not look like a price move (Henry Hub showed −18% in a week on 23 Dec 2026).
+  const rolled = (cv, px) => { const s = (cv || []).map((r) => ({ sym: r.symbol, date: parse(r.symbol), px: r.current_price })).filter((r) => r.date && isN(r.px)).sort((a, b) => a.date - b.date), i = s.findIndex((r) => Math.abs(r.px / px - 1) < 0.002); if (i !== 1) return null; const l = lastDay(s[0].sym, s[0].date), d = l ? (asof - l) / 864e5 : 99; return d < 20 ? { k: s[0].px / s[1].px, w: d < 7, m: true, from: s[0].sym } : null; };
+  dash.calc('cm_tbl', { inputs: ['cmq1', 'cmq2', 'cmq3', 'cmh1', 'cmh2', 'cmh3', 'cmc_cl', 'cmc_ng'], title: 'cm_tbl', fn: (a, b, c, h1, h2, h3, ccl, cng) => {
     const q = (a || []).concat(b || [], c || []), h = (h1 || []).concat(h2 || [], h3 || []);
     return CM.map(([sym, name, group, unit]) => {
       const r = q.find((x) => x.symbol === sym); if (!r || !isN(r.current_price)) return null;
       const s = hist(h, sym); const px = r.current_price; const back = (k) => window.TTback(h, sym, k);
-      const chg = (v) => v ? R2((px / v - 1) * 100) : null;
+      const rl = sym === 'CL=F' ? rolled(ccl, px) : sym === 'NG=F' ? rolled(cng, px) : null, chg = (v, k) => v ? R2((px * (k || 1) / v - 1) * 100) : null;
       const rets = []; for (let i = 1; i < s.length; i++) rets.push(Math.log(s[i].close / s[i - 1].close));
       const lo = r.week_52_low, hi = r.week_52_high;
-      return { sym, name, group, unit, px, w1: chg(back('w1')), m1: chg(back('m1')), m3: chg(back('m3')), m6: chg(back('m6')), vol: rets.length > 4 ? R2(std(rets) * Math.sqrt(52) * 100) : null, lo, hi, pos52: isN(lo) && isN(hi) && hi > lo ? R2((px - lo) / (hi - lo) * 100) : null, from_hi: isN(hi) ? R2((px / hi - 1) * 100) : null, spark: s.map((x) => x.close) };
+      return { sym, name, group, unit, px, roll: rl, w1: chg(back('w1'), rl && rl.w ? rl.k : 1), m1: chg(back('m1'), rl ? rl.k : 1), m3: chg(back('m3')), m6: chg(back('m6')), vol: rets.length > 4 ? R2(std(rets) * Math.sqrt(52) * 100) : null, lo, hi, pos52: isN(lo) && isN(hi) && hi > lo ? R2((px - lo) / (hi - lo) * 100) : null, from_hi: isN(hi) ? R2((px / hi - 1) * 100) : null, spark: s.map((x) => x.close) };
     }).filter(Boolean);
   } });
 
@@ -37,7 +40,11 @@
   const asof = (() => { const m = /(\d{2})\.(\d{2})\.(\d{4})/.exec(String(window.TT_ASOF || '')); return m ? new Date(Date.UTC(+m[3], +m[2] - 1, +m[1])) : new Date(); })();
   // Brent last-day financial: contract month M expires on the last business day of M-2, so drop it once that month is reached.
   const live = (r, brent) => !brent || (r.date.getUTCFullYear() * 12 + r.date.getUTCMonth() - 2) > (asof.getUTCFullYear() * 12 + asof.getUTCMonth());
-  const curve = (rows, brent) => (rows || []).map((r) => ({ sym: r.symbol, date: parse(r.symbol), px: r.current_price })).filter((r) => r.date && isN(r.px) && live(r, brent)).sort((a, b) => a.date - b.date);
+  // Last trading day: WTI three business days before the 25th of the month before, Henry Hub three business days before the first of the month (US holidays ignored)
+  const bd = (d, n) => { const t = new Date(d); while (n > 0 || [0, 6].includes(t.getUTCDay())) { t.setUTCDate(t.getUTCDate() - 1); if (![0, 6].includes(t.getUTCDay())) n -= 1; } return t; };
+  const lastDay = (sym, date) => { if (/^CL/.test(sym)) { const t = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() - 1, 25)); return [0, 6].includes(t.getUTCDay()) || (t.getUTCMonth() === 11) ? bd(t, 4) : bd(t, 3); } return /^NG/.test(sym) ? bd(date, 3) : null; };
+  const over = (r) => { const l = lastDay(r.symbol || r.sym, r.date); return l && l < asof; };
+  const curve = (rows, brent) => (rows || []).map((r) => ({ sym: r.symbol, date: parse(r.symbol), px: r.current_price })).filter((r) => r.date && isN(r.px) && live(r, brent) && !over(r)).sort((a, b) => a.date - b.date);
   dash.calc('cm_curves', { inputs: ['cmc_cl', 'cmc_bz', 'cmc_ng'], title: 'cm_curves', fn: (cl, bz, ng) => {
     const out = [];
     [['WTI', cl], ['Brent', bz], ['Henry Hub gas', ng]].forEach(([name, rows]) => curve(rows, name === 'Brent').forEach((r, i, a) => out.push({ curve: name, sym: r.sym, date: r.date.toISOString().slice(0, 10), px: r.px, months: Math.round((r.date - a[0].date) / (30.44 * 864e5)), vs_front: R2((r.px / a[0].px - 1) * 100) })));
@@ -107,7 +114,7 @@
     rows('cm_tbl').filter((r) => grp === 'ALL' || r.group === grp).forEach((r) => {
       if (r.group !== g) { g = r.group; const tr = tb.insertRow(); const td = cell(tr, g.toUpperCase(), 'am'); td.colSpan = 12; td.style.fontSize = '10px'; td.style.paddingTop = '6px'; }
       const tr = tb.insertRow(); cell(tr, r.name, 'hi'); cell(tr, r.sym.replace('=F', ''), 'mu'); cell(tr, N(r.px, dp(r.px)), 'r yl'); cell(tr, r.unit, 'mu');
-      ['w1', 'm1', 'm3', 'm6'].forEach((k) => { const td = cell(tr, PC(r[k], 1), 'r'); td.style.background = heat(r[k], 15); });
+      ['w1', 'm1', 'm3', 'm6'].forEach((k) => { const rl = r.roll && (k === 'm1' || (k === 'w1' && r.roll.w)), td = cell(tr, PC(r[k], 1) + (rl ? '*' : ''), 'r'); td.style.background = heat(r[k], 15); if (rl) td.title = 'The feed moved to the next contract: the change is measured on the old one (' + r.roll.from + ')'; });
       spark(tr.insertCell(), r.spark, (r.m6 || 0) >= 0 ? '#2ee66b' : '#ff4545'); rangeBar(tr.insertCell(), r.lo, r.hi, r.px);
       cell(tr, r.vol == null ? '—' : N(r.vol, 0) + '%', 'r');
     });
@@ -119,7 +126,7 @@
   dash.draw('cm-heat', (el) => {
     d3.select(el).selectAll('*').remove();
     const d = rows('cm_tbl').filter((r) => r[hmPer] != null); if (!d.length) return;
-    const W = Math.max(300, el.clientWidth), cols = W > 700 ? 5 : 4, gap = 3, tw = (W - gap * (cols - 1)) / cols, th = 56;
+    const W = Math.max(300, el.clientWidth), cols = W > 1100 ? 7 : W > 700 ? 5 : 4, gap = 3, tw = (W - gap * (cols - 1)) / cols, th = 56;
     const H = Math.ceil(d.length / cols) * (th + gap);
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Commodity performance heatmap');
     const g = svg.selectAll('g').data(d).join('g').attr('transform', (r, i) => `translate(${(i % cols) * (tw + gap)},${Math.floor(i / cols) * (th + gap)})`);
@@ -128,7 +135,7 @@
     g.append('rect').attr('width', tw).attr('height', th).style('fill', (r) => heat(r[hmPer], 15)).style('opacity', an ? 0 : 1).transition().duration(an ? 600 : 0).delay((r, i) => an ? i * 25 : 0).style('opacity', 1);
     g.append('text').attr('x', 7).attr('y', 16).style('fill', '#e8e8e8').style('font-size', '10.5px').style('font-weight', 700).text((r) => r.name.length > 22 ? r.name.slice(0, 21) + '…' : r.name);
     g.append('text').attr('x', 7).attr('y', 34).style('fill', '#ffd23c').style('font-size', '12px').text((r) => N(r.px, dp(r.px)) + ' ' + r.unit);
-    g.append('text').attr('x', 7).attr('y', 50).style('fill', (r) => r[hmPer] >= 0 ? '#2ee66b' : '#ff6b6b').style('font-size', '11.5px').style('font-weight', 700).text((r) => PC(r[hmPer], 1));
+    g.append('text').attr('x', 7).attr('y', 50).style('fill', '#fff').style('font-size', '11.5px').style('font-weight', 700).text((r) => PC(r[hmPer], 1));
   });
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-cmper]'); if (!b) return; hmPer = b.dataset.cmper; document.querySelectorAll('[data-cmper]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); TT.anim = true; dash.draw('cm-heat'); TT.anim = false; });
 
