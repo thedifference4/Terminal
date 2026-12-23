@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: LQD, BWX, BNDX, TIP, AGG, IGOV, JNK, VWOB, DX-Y.NYB, ^VIX
-timestamp: 2026-12-23T18:16:55.583433
+timestamp: 2026-12-23T18:32:05.259108
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-LQD	iShares iBoxx $ Investment Grad	us	USD	102.87	8539040	31.11	0.76	4.85	111.93	101.2	31598530
-BWX	State Street SPDR Bloomberg Int	us	USD	20.735	598836			2.5	23.12	20.7	883306
-BNDX	Vanguard Total International Bo	us	USD	46.915	4227570			4.63	49.23	46.63	5747254
-TIP	iShares TIPS Bond ETF	us	USD	104.12	1102920	11.7	0.83	4.27	111.98	103.76	2214967
-AGG	iShares Core U.S. Aggregate Bon	us	USD	95.295	8231370	121.55	0.83	4.14	101.46	93.84	12386251
-IGOV	iShares International Treasury 	us	USD	37.735	228828			1.48	43.12	37.66	193917
-JNK	State Street SPDR Bloomberg Hig	us	USD	91.21	788669	19.11	0.84	6.9	98.03	90.84	4712554
-VWOB	Vanguard Emerging Markets Gover	us	USD	62.4099	515374			6.16	68.41	62.21	718164
-DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	106.341					106.65	95.55	
-^VIX	CBOE Volatility Index	us	USD	16.19					40.03	13.38	
+LQD	iShares iBoxx $ Investment Grad	us	USD	102.86	9092480	31.1	0.76	4.85	111.93	101.2	31598530
+BWX	State Street SPDR Bloomberg Int	us	USD	20.73	637569			2.5	23.12	20.7	883306
+BNDX	Vanguard Total International Bo	us	USD	46.915	4515338			4.63	49.23	46.63	5747254
+TIP	iShares TIPS Bond ETF	us	USD	104.15	1159971	11.7	0.83	4.27	111.98	103.76	2214967
+AGG	iShares Core U.S. Aggregate Bon	us	USD	95.295	8442030	121.55	0.83	4.14	101.46	93.84	12386251
+IGOV	iShares International Treasury 	us	USD	37.74	244831			1.48	43.12	37.66	193917
+JNK	State Street SPDR Bloomberg Hig	us	USD	91.21	821132	19.11	0.84	6.9	98.03	90.84	4712554
+VWOB	Vanguard Emerging Markets Gover	us	USD	62.4	530861			6.16	68.41	62.21	718164
+DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	106.334					106.65	95.55	
+^VIX	CBOE Volatility Index	us	USD	16.09					40.03	13.38	
 ```
