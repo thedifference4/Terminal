@@ -1,9 +1,21 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-23 18:58 Istanbul
+updated: 2026-12-23 20:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-23	TATGD	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1716224
+2026-12-23	MEYSU	Satış	Taşınmaz Alımına İlişkin Tapu Devrinin Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1716223
+2026-12-23	AAGYO	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1716222
+2026-12-23	HDFFL	Finansman	TRFHDAKA2615 ISIN Kodlu Finansman Bonosunun 2. Kupon Oranının Belirlenmesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716221
+2026-12-23	FLAP	Yönetim	Güncel Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1716210
+2026-12-23	ISATR	Geri alım	Pay Geri Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1716209
+2026-12-23	AYES	Geri alım	23.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716205
+2026-12-23	EREGL	Sermaye	Kayıtlı Sermaye Tavanının Artırılması ve Geçerlilik Süresinin Uzatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1716204
+2026-12-23	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1716202
+2026-12-23	DAGI	Geri alım	23 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716200
+2026-12-23	TOASO	Finansal	JCR-ER Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1716199
+2026-12-23	EGPRO	Geri alım	23.12.2026 Tarihli Pay Geri Alım İşlemleri Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1716195
 2026-12-23	BORSK	Özel durum	İcra Kurulu Başkanı Emir Haktan Dişli?nin Pay Alım İşlemi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716194
 2026-12-23	ULUUN	Geri alım	23.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716192
 2026-12-23	ZERGY	Geri alım	Pay Geri Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1716190
@@ -22,15 +34,9 @@ date	code	type	summary	source	url
 2026-12-23	MAVI	Geri alım	23.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716171
 2026-12-23	PRKME	Geri alım	23 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716170
 2026-12-23	AHGAZ	Geri alım	23.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716167
-2026-12-23	ENERY	Geri alım	23.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716166
 2026-12-23	EKTVK	Finansman	Şirketimiz Tarafından İhraç Edilmiş Olan TRDEVKSA26C9 ISIN Kodlu Kira Sertifikasının İtfası Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716165
 2026-12-23	HALKB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil Kupon Oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1716164
 2026-12-23	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1716160
-2026-12-23	KRVGD	Geri alım	23.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716159
-2026-12-23	UNLU	Geri alım	23.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716158
-2026-12-23	QUICK	Geri alım	Pay Geri Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1716157
-2026-12-23	LMKDC	Geri alım	23.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716153
-2026-12-23	ULUFA	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716123
 2026-12-23	BAKAB	Finansman	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1716121
 2026-12-23	YKB	Özel durum	Bankasürans iş birliğine ilişkin ihale sürecinin başlatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1716119
 2026-12-23	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716118
@@ -73,7 +79,6 @@ date	code	type	summary	source	url
 2026-12-23	VAKVK	Finansman	TRDVVRKA2923 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715789
 2026-12-23	MOGAN	Özel durum	GÜRİŞ İnşaat ve Mühendislik A.Ş. Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1715785
 2026-12-23	KAPLM	Özel durum	Şirketimiz Bursa Şubesi Adres Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715781
-2026-12-23	BRKT	Finansman	Yurt İçi Kira Sertifikası İhracına İlişkin SPK Tertip İhraç Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715778
 2026-12-23	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1715774
 2026-12-23	PBT	Yönetim	23 Aralık 2026 tarihli Olağanüstü Genel Kurul Toplantısında Alınan Kararlar	KAP	https://www.kap.org.tr/tr/Bildirim/1715763
 2026-12-23	BULGS	Yönetim	Yönetim Kurulu Üye Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715754
@@ -159,9 +164,4 @@ date	code	type	summary	source	url
 2026-12-21	OZKGY	Sermaye	Bağlı Ortaklık Sermaye Artırımına İştirak Edilmesi Hak.	KAP	https://www.kap.org.tr/tr/Bildirim/1714590
 2026-12-21	CRFSA	Yönetim	Esas Sözleşme tadiline ilişkin SPK onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1714579
 2026-12-21	CITAS	Özel durum	2026 YILI SON ÇEYREĞİNDE AÇILAN YENİ MAĞAZALARIN CİROYA %12-13 ETKİSİNİN OLDUĞUNA İLİŞKİN KARAR HAKKINDA (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714571
-2026-12-21	VEYAS	Temettü	Bağlı Ortaklıklarımızdan Kâr Payı Dağıtım İşlemlerinin Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1714549
-2026-12-21	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 21.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1714545
-2026-12-21	JCRAV	Finansal	KREDİ DERECELENDİRME İPTAL BİLDİRİMİ (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714540
-2026-12-21	MZHLD	Satış	Güçbirliği Tekstil Makineleri TİB Satış İhale İlanı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714539
-2026-12-21	ARCLK	Finansal	JCR-ER Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1714537
 ```
