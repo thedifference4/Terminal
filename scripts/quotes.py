@@ -161,7 +161,7 @@ def roll(f, syms):
 
 def main():
     only = set(sys.argv[1:]); n = 0
-    want = ['USDTRY=X', 'EURTRY=X', 'GBPTRY=X', 'CHFTRY=X', 'JPYTRY=X', 'BZ=F', 'GC=F']
+    want = ['USDTRY=X', 'EURTRY=X', 'EURUSD=X', 'GBPTRY=X', 'CHFTRY=X', 'JPYTRY=X', 'BZ=F', 'GC=F']
     for f in FILES:
         if f in ('fx', 'crypto') or (only and f not in only): continue
         try:
@@ -169,6 +169,10 @@ def main():
             want += [x + '.IS' if m == 'bist' else x for x in roll(f, [x.strip() for x in re.search(r'^symbols: *(.+)$', t, re.M).group(1).split(',') if x.strip()])]
         except Exception: pass
     load_batch(want)
+    # Yahoo's EURTRY=X is thinly quoted and lags the two legs (0.2% off on 23 Dec 2026), so EUR/TRY is USD/TRY x EUR/USD everywhere
+    u, e = (BATCH.get(t, {}).get('regularMarketPrice') for t in ('USDTRY=X', 'EURUSD=X'))
+    if u and e and 'EURTRY=X' in BATCH:
+        BATCH['EURTRY=X']['regularMarketPrice'] = u * e
     for f in FILES:
         if only and f not in only: continue
         p = os.path.join(D, f + '.txt')
