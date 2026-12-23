@@ -104,11 +104,8 @@
   } });
 
   dash.calc('fx_reer', { inputs: ['reer'], title: 'fx_reer', fn: (r) => (r || []).filter((x) => isN(x.RK_T1_Y)).sort((a, b) => a.tarih < b.tarih ? -1 : 1).map((x) => ({ date: x.tarih, all: x.RK_T1_Y, em: x.RK_T2_Y, dm: x.RK_T3_Y })) });
-  const todayISO = () => { const a = /(\d\d)\.(\d\d)\.(\d{4})/.exec(window.TT_ASOF || ''); return a ? a[3] + '-' + a[2] + '-' + a[1] : new Date().toISOString().slice(0, 10); };
-  dash.calc('fx_ops', { inputs: ['fxops'], title: 'fx_ops', fn: (r) => { const all = (r || []).filter((x) => isN(x.SWAPTEKTAR_TOTALSTOKSATIMYONLU) && x.tarih <= todayISO()).sort((a, b) => a.tarih < b.tarih ? -1 : 1);
-    // weekly rows (with YEARWEEK) and, for recent weeks, daily rows: keep the daily ones where they exist
-    const dl = all.filter((x) => !x.YEARWEEK); const d0 = dl.length ? Date.parse(dl[0].tarih) - 6 * 864e5 : Infinity;
-    return all.filter((x) => !x.YEARWEEK || Date.parse(x.tarih) < d0).map((x) => ({ date: x.tarih, swap_sell: x.SWAPTEKTAR_TOTALSTOKSATIMYONLU / 1000, swap_buy: x.SWAPTEKTAR_TOTALSTOKALIMYONLU / 1000, fwd_total: x.TLUZVADDOV_S3 / 1000, fwd_cbrt: x.TLUZVADDOV_S2 / 1000 })); } });
+  dash.calc('fx_ops', { inputs: ['fxops'], title: 'fx_ops', fn: (r) => {
+    return window.TTdays(r, (x) => isN(x.SWAPTEKTAR_TOTALSTOKSATIMYONLU)).map((x) => ({ date: x.tarih, swap_sell: x.SWAPTEKTAR_TOTALSTOKSATIMYONLU / 1000, swap_buy: x.SWAPTEKTAR_TOTALSTOKALIMYONLU / 1000, fwd_total: x.TLUZVADDOV_S3 / 1000, fwd_cbrt: x.TLUZVADDOV_S2 / 1000 })); } });
 })();
 
 (function () {

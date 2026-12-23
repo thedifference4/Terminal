@@ -79,14 +79,19 @@ def viop():
 
 def yahoo():
     import yfinance as yf
-    px = yf.download(['USDTRY=X', 'EURTRY=X', '^IRX'], period='2y', interval='1d', auto_adjust=False, progress=False, group_by='ticker')
+    px = yf.download(['USDTRY=X', 'EURTRY=X', 'EURUSD=X', '^IRX'], period='2y', interval='1d', auto_adjust=False, progress=False, group_by='ticker')
     res = {}
-    for t in ('USDTRY=X', 'EURTRY=X', '^IRX'):
+    for t in ('USDTRY=X', 'EURTRY=X', 'EURUSD=X', '^IRX'):
         try:
             s = px[t]['Close'].dropna()
             res[t] = s
         except Exception:  # noqa: BLE001
             res[t] = None
+    # Yahoo's EURTRY=X is thinly quoted and lags the two legs (0.2% off on 23 Dec 2026), so EUR/TRY is USD/TRY x EUR/USD everywhere
+    if res.get('USDTRY=X') is not None and res.get('EURUSD=X') is not None:
+        j = (res['USDTRY=X'] * res['EURUSD=X']).dropna()
+        if len(j):
+            res['EURTRY=X'] = j
     return res
 
 

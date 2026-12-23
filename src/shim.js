@@ -113,4 +113,7 @@ window.TTback = function (rows, sym, key) {
 };
 
 // 'YYYY-MM…' → 'Jan 2027' (TT.mShort already adds a year to January, for chart axes)
+// EVDS tables that hold weekly rows (the Friday value, with YEARWEEK) and, from Nov 2026, daily rows as well. The daily rows leave out the Fridays
+// that already had a weekly row, so both kinds are needed: every date once, oldest first, nothing after today.
+window.TTdays = function (rows, ok) { var m = new Map(), t = new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10); (rows || []).forEach(function (r) { if (r.tarih <= t && ok(r) && !(m.has(r.tarih) && r.YEARWEEK)) m.set(r.tarih, r); }); return Array.from(m.values()).sort(function (a, b) { return a.tarih < b.tarih ? -1 : 1; }); };
 window.TTmY = function (s) { s = String(s || ''); var m = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+s.slice(5, 7) - 1]; return m ? m + ' ' + s.slice(0, 4) : s; };

@@ -58,18 +58,17 @@
     const K = byT(A(rl).filter((r) => isN(r.DOVVARNC_K14)));
     const O = A(ops).slice();
     let prev = null;
-    // the file holds weekly rows (Friday, with YEARWEEK) and, from Nov 2026, daily rows: keep the daily rows where they exist,
-    // then take the last observation of each week (UTC, Mon–Sun) so every change below is week-on-week; the latest week is week-to-date
-    const all = byT(A(bs).filter((r) => isN(r.AB_A02) && isN(r.AB_A10))); const dl = all.filter((r) => !r.YEARWEEK);
-    const d0 = dl.length ? Date.parse(dl[0].tarih) - 6 * 864e5 : Infinity; const wk = new Map();
-    all.filter((r) => !r.YEARWEEK || Date.parse(r.tarih) < d0).forEach((r) => wk.set(Math.floor((Date.parse(r.tarih) / 864e5 + 3) / 7), r));
+    // weekly rows and, from Nov 2026, daily rows (TTdays, src/shim.js):
+    // take the last observation of each week (UTC, Mon–Sun) so every change below is week-on-week; the latest week is week-to-date
+    const wk = new Map();
+    window.TTdays(A(bs), (r) => isN(r.AB_A02) && isN(r.AB_A10) && isN(U.get(r.tarih))).forEach((r) => wk.set(Math.floor((Date.parse(r.tarih) / 864e5 + 3) / 7), r));
     return [...wk.values()].map((r) => {
       const u = U.get(r.tarih); if (!isN(u)) return null;
       const f = (v) => isN(v) ? v / u / 1e6 : null; // TL thousand → $ bn
       const o = { date: r.tarih, assets: f(r.AB_A02), fxl: f(r.AB_A10), ext: f(r.AB_A11), kamu: f(r.AB_A13), banks: f(r.AB_A14), usd: u };
       o.other = o.fxl - (o.ext || 0) - (o.kamu || 0) - (o.banks || 0);
       o.net = o.assets - o.fxl;
-      const k = K.filter((x) => x.tarih <= r.tarih).pop(); o.swapfwd = k ? k.DOVVARNC_K14 / 1000 : null; o.swapMonth = k ? k.tarih : null;
+      const k = K.filter((x) => Date.UTC(+x.tarih.slice(0, 4), +x.tarih.slice(5, 7), 0) <= Date.parse(r.tarih)).pop(); /* the template gives the position at the end of the month */ o.swapfwd = k ? k.DOVVARNC_K14 / 1000 : null; o.swapMonth = k ? k.tarih : null;
       o.exswap = isN(o.swapfwd) ? o.net + o.swapfwd : null;
       const sw = O.filter((x) => x.date <= r.tarih).pop(); o.cbswap = sw ? sw.swap_buy : null;
       if (prev) { o.d_net = o.net - prev.net; o.c_assets = o.assets - prev.assets; o.c_ext = -(o.ext - prev.ext); o.c_banks = -(o.banks - prev.banks); o.c_kamu = -(o.kamu - prev.kamu); o.c_other = -(o.other - prev.other); }
@@ -119,12 +118,9 @@
       tone(c(SGE(x.d_net, 2), 'r'), x.d_net); COMP.forEach(([k]) => tone(c(SGE(x[k], 2), 'r mu'), x[k])); }); });
 
   // ---------- LIKT ----------
-  // the file holds weekly rows (dated by the week's Friday, with YEARWEEK) and, for recent weeks, daily rows: use the daily
-  // rows where they exist so a week is not counted twice and the latest point is the latest business day
+  // weekly rows and, from Nov 2026, daily rows: every date once (TTdays, src/shim.js)
   dash.calc('lq_w', { inputs: ['liq_w'], title: 'lq_w', fn: (r) => {
-    const all = byT(A(r).filter((x) => isN(x.APIFON3))); const daily = all.filter((x) => !x.YEARWEEK);
-    const d0 = daily.length ? Date.parse(daily[0].tarih) - 6 * 864e5 : Infinity;
-    return all.filter((x) => !x.YEARWEEK || Date.parse(x.tarih) < d0).map((x) => ({ date: x.tarih, fund: x.APIFON1_TOP / 1000, absorb: x.APIFON2_TOP / 1000, net: x.APIFON3 / 1000 }));
+    return window.TTdays(A(r), (x) => isN(x.APIFON3)).map((x) => ({ date: x.tarih, fund: x.APIFON1_TOP / 1000, absorb: x.APIFON2_TOP / 1000, net: x.APIFON3 / 1000 }));
   } });
   const LQ = () => rows('lq_w'), LQL = () => { const r = LQ(); return r[r.length - 1]; };
   kv('lq-k-net', () => { const x = LQL(); return x && { text: (x.net > 0 ? 'Deficit ' : 'Surplus ') + NE(Math.abs(x.net), 0) + ' bn TRY', tone: -x.net }; });

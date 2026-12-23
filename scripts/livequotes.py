@@ -91,6 +91,9 @@ def watch(last, last_day):
     if 'GC=F' in ser and 'USDTRY=X' in ser:
         j = pd.concat([ser['GC=F'], ser['USDTRY=X']], axis=1, join='inner').dropna()
         ser['GRAM'] = j.iloc[:, 0] * j.iloc[:, 1] / 31.1035
+    if 'EURUSD=X' in ser and 'USDTRY=X' in ser:
+        j = pd.concat([ser['EURUSD=X'], ser['USDTRY=X']], axis=1, join='inner').dropna()
+        ser['EURTRY=X'] = j.iloc[:, 0] * j.iloc[:, 1]
     rows = []
     for g, lab, t, nd, k in WATCH:
         s = ser.get(t)
@@ -137,6 +140,8 @@ def band(last, last_day):
     if all(k in cur for k in ('GC=F', 'USDTRY=X')):
         cur['GRAM'] = cur['GC=F'] * cur['USDTRY=X'] / 31.1035
         prev['GRAM'] = prev['GC=F'] * prev['USDTRY=X'] / 31.1035
+    if all(k in cur for k in ('EURUSD=X', 'USDTRY=X')):
+        cur['EURTRY=X'], prev['EURTRY=X'] = cur['EURUSD=X'] * cur['USDTRY=X'], prev['EURUSD=X'] * prev['USDTRY=X']
     rows = []
     for lab, t, nd in BAND:
         if t in cur and t in prev and cur[t] and prev[t]:
@@ -186,6 +191,10 @@ def main():
                     last[t] = float(s.iloc[-1])
             except Exception:  # noqa: BLE001
                 pass
+    # Yahoo's EURTRY=X is thinly quoted and lags the two legs (0.2% off on 23 Dec 2026), so EUR/TRY is USD/TRY x EUR/USD everywhere
+    if 'USDTRY=X' in last and 'EURUSD=X' in last:
+        last['EURTRY=X'] = last['USDTRY=X'] * last['EURUSD=X']
+        last_day['EURTRY=X'] = last_day.get('USDTRY=X') or last_day.get('EURTRY=X')
     now = dt.datetime.now(TZ)
     out, changed = {}, 0
     for f, (head, cols, rows, tail, market) in files.items():
