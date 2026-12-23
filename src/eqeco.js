@@ -117,7 +117,7 @@
       ['rev', 'exp'].forEach((k) => { const i = RL[k].findIndex((x) => +x.d === d); o[k + '_g'] = i >= 12 ? R2((RL[k][i].v / RL[k][i - 12].v - 1) * 100) : null; });
       return o; });
   } });
-  dash.calc('e_score', { inputs: ['e_cpi', 'e_act', 'e_gdp', 'e_ext', 'ggdp2', 'makro_ozet'], title: 'e_score', fn: (cpi, act, gdp, ext, g2, mk) => {
+  dash.calc('e_score', { inputs: ['e_cpi', 'e_act', 'e_gdp', 'e_ext', 'ggdp2', 'makro_ozet', 'pka'], title: 'e_score', fn: (cpi, act, gdp, ext, g2, mk, pk) => {
     const last = (rs, k) => { const v = (rs || []).filter((r) => isN(r[k])); return v.length ? v[v.length - 1] : null; };
     const prev = (rs, k, n) => { const v = (rs || []).filter((r) => isN(r[k])); return v.length > n ? v[v.length - 1 - n] : null; };
     const spark = (rs, k, n) => (rs || []).filter((r) => isN(r[k])).slice(-(n || 24)).map((r) => r[k]);
@@ -139,12 +139,12 @@
     add('Labour', 'Labour force participation (s.a.)', act, 'lfpr', '%', { good: 1 });
     add('External', 'Current account, 12m sum ($bn)', ext, 'ca_12m', '$bn', { good: 1, f: (v) => R2(v / 1000) });
     add('External', 'Current account ex gold & energy, 12m ($bn)', ext, 'core_12m', '$bn', { good: 1, f: (v) => R2(v / 1000) });
-    if (gdpUsd) { const a = last(ext, 'ca_12m'); if (a) L.push({ group: 'External', name: 'Current account, % of GDP (12m)', unit: '%', value: R2(a.ca_12m / 1000 / gdpUsd * 100), prev: null, yago: null, period: a.date, good: 1, spark: [] }); }
+    if (gdpUsd) { const a = last(ext, 'ca_12m'); if (a) L.push({ group: 'External', name: 'Current account, % of GDP (12m)', unit: '%', value: R2(a.ca_12m / 1000 / gdpUsd * 100), prev: (() => { const p = prev(ext, 'ca_12m', 1); return p ? R2(p.ca_12m / 1000 / gdpUsd * 100) : null; })(), yago: null, period: a.date, good: 1, spark: [] }); }
     add('Fiscal', 'Budget balance, 12m sum (TRY bn)', ext, 'bal_12m', 'bn', { good: 1, f: (v) => R2(v / 1e6) });
     add('Fiscal', 'Primary balance, 12m sum (TRY bn)', ext, 'prim_12m', 'bn', { good: 1, f: (v) => R2(v / 1e6) });
     add('Fiscal', 'Interest spending, 12m sum (TRY bn)', ext, 'int_12m', 'bn', { good: -1, f: (v) => R2(v / 1e6) });
-    const m = (mk || [])[0] || {};
-    if (isN(m.tufe_12a)) L.push({ group: 'Expectations', name: 'CPI expected in 12 months (market participants)', unit: '%', value: m.tufe_12a, prev: null, yago: null, period: null, good: -1, spark: [] });
+    const sv = (pk || []).filter((r) => isN(r.tufe_12a)).sort((a, b) => a.tarih < b.tarih ? -1 : 1).map((r) => ({ date: r.tarih, tufe_12a: r.tufe_12a }));
+    add('Expectations', 'CPI expected in 12 months (market participants)', sv, 'tufe_12a', '%', { good: -1 });
     return L;
   } });
 })();
@@ -275,8 +275,8 @@
   const bars = (name, id, k, o) => dash.draw(name, (el) => { const s = rows(id).filter((r) => isN(r[k])); if (!s.length) return; TT.bars(el, s.map((r) => ({ x: D(r.date), y: r[k] })), Object.assign({ height: 150, signColor: true }, o || {})); });
 
   // INFL
-  line('in-main', 'e_cpi', [['Headline CPI', 'headline', '#ffd23c', 2.4], ['Core C', 'coreC', '#ff9a5c', 1.8], ['Core B', 'coreB', '#ffa028', 1.4, true], ['Producer prices (D-PPI)', 'ppi', '#7fd4ff', 1.6]]);
-  line('in-groups', 'e_cpi', [['Services', 'services', '#c86bff', 2], ['Rent', 'rent', '#ff6b6b', 1.6], ['Core goods', 'goods', '#3cc8f0', 1.8], ['Food & non-alcoholic bev.', 'food', '#2ee66b', 1.6], ['Energy', 'energy', '#ffa028', 1.6]]);
+  line('in-main', 'e_cpi', [['Headline CPI', 'headline', '#ffd23c', 2.4], ['Core C', 'coreC', '#ff9a5c', 1.8], ['Core B', 'coreB', '#ffa028', 1.4, true], ['Producer prices (D-PPI)', 'ppi', '#7fd4ff', 1.6]], { height: 310 });
+  line('in-groups', 'e_cpi', [['Services', 'services', '#c86bff', 2], ['Rent', 'rent', '#ff6b6b', 1.6], ['Core goods', 'goods', '#3cc8f0', 1.8], ['Food & non-alcoholic bev.', 'food', '#2ee66b', 1.6], ['Energy', 'energy', '#ffa028', 1.6]], { height: 310 });
   bars('in-mom', 'e_cpi', 'mom', { label: 'Headline CPI, m/m', yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => N(v, 2) + '%', signColor: false, color: '#ffd23c' });
   line('in-house', 'e_cpi', [['House prices, nominal y/y', 'house', '#3cc8f0', 2], ['House prices, real y/y', 'house_real', '#2ee66b', 2], ['Headline CPI', 'headline', '#ffd23c', 1.2, true]]);
   dash.draw('in-table', (tb) => {

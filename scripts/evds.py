@@ -111,6 +111,9 @@ def update(p):
         need, deep = DEEP[os.path.basename(p)]
         ds = [dt.datetime.strptime(x, '%d-%m-%Y').date() for x in order if re.fullmatch(r'\d\d-\d\d-\d{4}', x)]
         if ds and min(ds) > today - dt.timedelta(days=need): lb = deep
+    # seasonally adjusted, national-accounts and balance-of-payments figures are revised years back: read the whole table again
+    REV = {'eco_act.txt': 1300, 'eco_ext.txt': 1300, 'eco_gdp.txt': 2000, 'trade.txt': 1300, 'eco_fin.txt': 1300, 'eco_long.txt': 8200, 'mm_sv.txt': 200}
+    lb = max(lb, REV.get(os.path.basename(p), 0))
     if not order: lb = 8200  # a new, empty table: fill its whole history (monthly CPI tables go back to 2004)
     start = (today - dt.timedelta(days=lb)).strftime('%d-%m-%Y')
     fq = next((l.split(':', 1)[1].strip() for l in lines[:hi] if l.startswith('Frekans:')), None)

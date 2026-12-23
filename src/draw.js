@@ -216,7 +216,8 @@
   // time has passed without a figure yet are marked as awaiting. Times are Istanbul time; "now" is the live clock, not the build time.
   const calNow = () => { const p = {}; new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date()).forEach((x) => { p[x.type] = x.value; }); return p.year + '-' + p.month + '-' + p.day + ' ' + (p.hour === '24' ? '00' : p.hour) + ':' + p.minute; };
   const evName = (s) => String(s || '').replace(/\s*\(-\)\s*$/, '').replace(/\s{2,}/g, ' ').trim();
-  const sv = (v) => v == null ? '' : String(v);
+  // the calendar comes in Turkish notation (%73,4 · 25,87): shown as 73.4% and 25.87
+  const sv = (v) => { if (v == null) return ''; const s = String(v), m = /^(%?)([-+−]?)(%?)([\d.]*\d)(?:,(\d+))?(.*)$/.exec(s.trim()); if (!m || /[a-zğüşöçı]{4,}/i.test(m[6]) || /\d/.test(m[6])) return s; const pc = m[1] || m[3] || /^%$/.test(m[6].trim()), i = m[5] != null || /^\d{1,3}(\.\d{3})+$/.test(m[4]) ? m[4].replace(/\./g, ',') : m[4]; return (m[2] === '-' ? '−' : m[2]) + i + (m[5] != null ? '.' + m[5] : '') + (pc ? '%' : m[6]); };
   const calTable = (tb, list, withCountry) => {
     tb.replaceChildren(); const now = calNow(); let marked = false;
     list.forEach((r) => {
