@@ -46,6 +46,10 @@
   const draw = (all) => (all ? ['cb-ctl', 'cb-tbl', 'cb-card', 'cb-rt'] : ['cb-tbl', 'cb-card']).forEach((n) => dash.draw(n));
   const med = (v) => { const x = v.filter(isN); return x.length ? d3.median(x) : null; };
 
+  // medians for HORZ: floating margins by rating, and the yield of fixed paper sold in the last 60 days for about h days; securities with a reported problem left out
+  window.TTpriv = () => { const m = model(); if (!m) return null; const ok = m.B.filter((b) => !b.ev.length && b.cls !== 'abs'), s = (q) => { const v = ok.filter((b) => b.tl && isN(b.spr) && q.includes(b.bk)).map((b) => b.spr); return { v: med(v), n: v.length }; }, lim = new Date(pT(today()) - 60 * DAY).toISOString().slice(0, 10);
+    return { key: m.asof + m.B.length, hi: s(['AAA', 'AA']), a: s(['A']), short: (h) => { const v = ok.filter((b) => !b.fl && isN(b.y) && b.start >= lim && b.days >= h * 0.6 && b.days <= h * 1.4 && ['AAA', 'AA', 'A'].includes(b.bk)); return v.length < 5 ? null : { v: med(v.map((b) => b.y)), n: v.length, lo: Math.round(h * 0.6), hi: Math.round(h * 1.4) }; } }; };
+
   dash.draw('cb-ctl', (box) => { box.replaceChildren(); const seg = (t, S, k) => { const w = el('span', 'bk-g'); w.append(el('span', 'mu', t)); const s = el('span', 'seg'); S.forEach(([v, n]) => { const b = el('button', null, n); b.type = 'button'; b.setAttribute('aria-pressed', String(st[k] === v)); b.onclick = () => { st[k] = v; draw(true); }; s.append(b); }); w.append(s); box.append(w); };
     seg('Issuer', [['all', 'All']].concat(Object.keys(KD).map((k) => [k, KD[k][0]])), 'k'); seg('Rate', [['all', 'All'], ['fl', 'Floating'], ['fx', 'Fixed']], 'r'); });
   dash.draw('cb-sum', (e) => { e.replaceChildren(); const m = model(); if (!m || !m.B.length) { e.textContent = 'Waiting for the first run of scripts/corpbond.py (GitHub Actions).'; return; } const b = (t) => { const x = el('b', null, t); x.style.color = '#ffd23c'; return x; }, F = m.B.filter((x) => x.tl && isN(x.spr) && x.cls !== 'abs'), S = (q) => { const v = F.filter((x) => q.includes(x.bk)).map((x) => x.spr); return v.length >= 5 ? med(v) : null; }, hi = S(['AAA', 'AA']), lo = S(['A']), bb = S(['BBB', 'Lower']);

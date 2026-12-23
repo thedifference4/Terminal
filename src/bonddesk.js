@@ -46,6 +46,8 @@
   }
   let memo = null; const M = () => { const key = [st.h, st.cash, st.tax, st.tb, st.tc, st.end, st.y2, rows('fi_hist').length, rows('fi_bonds').length, rows('fi_linkers').length, rows('fi_frn').length, (rows('fi_bonds')[0] || {}).date, !!(window.TTcpiPath && window.TTcpiPath())].join('|'); if (!memo || memo.key !== key || !memo.v) memo = { key, v: model(st.tax), alt: null }; return memo.v; };
   document.addEventListener('tt-data', () => { memo = null; });
+  // the same table for another page (HORZ), with its own assumptions
+  window.TTdesk = (o) => { const keep = Object.assign({}, st); Object.assign(st, { h: o.h, cash: o.cash, end: o.end, y2: o.y2 }); try { return model(o.tax); } finally { Object.assign(st, keep); } };
   const redraw = (all) => (all ? ['bk-ctl', 'bk-sum', 'bk-tbl', 'bk-card', 'bk-map'] : ['bk-tbl', 'bk-card', 'bk-map']).forEach((n) => dash.draw(n));
   const lab = () => HZ.find((x) => x[0] === st.h);
   const list = () => { const m = M(); if (!m) return []; const g = (r) => st.sort === 'k' ? r.k : st.sort === 'maturity' || st.sort === 'isin' ? r[st.sort] : r[st.sort]; return m.rows.filter((r) => st.f === 'all' || r.k === st.f || (st.f === 'fix' && r.k === 'bill')).sort((a, b) => { const x = g(a), y = g(b); if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * st.dir || a.years - b.years; }); };
