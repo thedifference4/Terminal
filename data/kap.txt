@@ -1,9 +1,17 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-23 20:00 Istanbul
+updated: 2026-12-23 21:02 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-23	EKIM	Geri alım	23 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716239
+2026-12-23	MERKO	Geri alım	Pay Geri Alım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716238
+2026-12-23	GUBRF	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1716228
+2026-12-23	SARKY	Finansal	Finansal Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1716227
+2026-12-23	EYGYO	Finansal	EYG GYO Kredi Derecelendirme Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1716226
+2026-12-23	TNZTP	Geri alım	23.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716225
+2026-12-23	TATGD	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1716224
+2026-12-23	MEYSU	Satış	Taşınmaz Alımına İlişkin Tapu Devrinin Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1716223
 2026-12-23	AAGYO	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1716222
 2026-12-23	HDFFL	Finansman	TRFHDAKA2615 ISIN Kodlu Finansman Bonosunun 2. Kupon Oranının Belirlenmesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716221
 2026-12-23	FLAP	Yönetim	Güncel Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1716210
@@ -28,10 +36,6 @@ date	code	type	summary	source	url
 2026-12-23	ISSEN	Yönetim	Ortaklık Aleyhine Açılmış Davaya İlişkin Gelişmeler (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716176
 2026-12-23	ISSEN	Birleşme	Sermaye Piyasası Kurulu Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716174
 2026-12-23	KZGYO	Geri alım	23.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716173
-2026-12-23	GLYHO	Geri alım	23.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716172
-2026-12-23	MAVI	Geri alım	23.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716171
-2026-12-23	PRKME	Geri alım	23 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716170
-2026-12-23	AHGAZ	Geri alım	23.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716167
 2026-12-23	EKTVK	Finansman	Şirketimiz Tarafından İhraç Edilmiş Olan TRDEVKSA26C9 ISIN Kodlu Kira Sertifikasının İtfası Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716165
 2026-12-23	HALKB	Finansman	Yurtiçinde Nitelikli Yatırımcılara Sermaye Benzeri Tahvil Kupon Oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1716164
 2026-12-23	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1716160
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-12-21	ATSYH	Temettü	2025 yılı II.Olağan Genel Kurul Toplantısı'nın gerçekleştirilmesi, kar payı dağıtılmamasına karar verilmesi ve Genel kurul kararlarının tescili hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1714594
 2026-12-21	ATSYH	Yönetim	Genel Kurul Toplantımız Ticaret Sicil Gaztesinde tescil edilmiştir.	KAP	https://www.kap.org.tr/tr/Bildirim/1714593
 2026-12-21	OZKGY	Sermaye	Bağlı Ortaklık Sermaye Artırımına İştirak Edilmesi Hak.	KAP	https://www.kap.org.tr/tr/Bildirim/1714590
-2026-12-21	CRFSA	Yönetim	Esas Sözleşme tadiline ilişkin SPK onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1714579
-2026-12-21	CITAS	Özel durum	2026 YILI SON ÇEYREĞİNDE AÇILAN YENİ MAĞAZALARIN CİROYA %12-13 ETKİSİNİN OLDUĞUNA İLİŞKİN KARAR HAKKINDA (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1714571
-2026-12-21	VEYAS	Temettü	Bağlı Ortaklıklarımızdan Kâr Payı Dağıtım İşlemlerinin Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1714549
-2026-12-21	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin olarak 21.12.2026 tarihindeki Günlük Pay Alım Teklifleri	KAP	https://www.kap.org.tr/tr/Bildirim/1714545
 ```
