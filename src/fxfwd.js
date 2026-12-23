@@ -103,8 +103,8 @@
     r.forEach((m) => { const tr = tb.insertRow(); const c = (t, cls) => { const td = tr.insertCell(); td.textContent = t; if (cls) td.className = cls; return td; };
       const stp = stepOf(m);
       const af = meta('fx_path', 'aofm'), cum = isN(af) ? Math.round((m.rate_after - af) * 100) : m.cum_bp;
-      c(dtx(m.meeting), 'hi'); c(N(m.rate_after, 2) + '%', 'r'); const k = c(BP(cum), 'r'); k.classList.toggle('dn', cum < 0); k.classList.toggle('up', cum > 0);
-      const a = c(BP(stp), 'r'); a.classList.toggle('dn', stp < 0); a.classList.toggle('up', stp > 0);
+      c(dtx(m.meeting), 'hi'); c(N(m.rate_after, 2) + '%', 'r'); const k = c(BP(cum), 'r'); k.classList.toggle('up', cum < 0); k.classList.toggle('dn', cum > 0); // as in PPK 1: lower rates green
+      const a = c(BP(stp), 'r'); a.classList.toggle('up', stp < 0); a.classList.toggle('dn', stp > 0);
       c(isN(m.vs_policy_bp) ? BP(m.vs_policy_bp) : '—', 'r mu'); c(probs(stp, st.step).map((x) => N(x.p * 100, 0) + '%' + ' ' + x.lab).join(' · '), 'mu'); });
   });
   dash.draw('fp-ppk-bars', (el) => {
@@ -152,7 +152,7 @@
   });
   dash.draw('fp-hist', (el) => {
     const h = rows('fx_fwd_hist').filter((r) => r.date);
-    TT.chart(el, [{ name: 'Front-month implied TRY yield', color: '#ffd23c', width: 2, values: h.map((r) => ({ x: D(r.date), y: r.y1 })) },
+    TT.chart(el, [{ name: 'Implied TRY yield, nearest contract with 20 days or more', color: '#ffd23c', width: 2, values: h.map((r) => ({ x: D(r.date), y: r.d1 >= 20 ? r.y1 : r.y2 })) },
       { name: 'Implied rate after next MPC', color: '#ff6b6b', width: 2, values: h.map((r) => ({ x: D(r.date), y: r.next_rate })) },
       { name: 'Implied rate at the end of the path', color: '#2ee66b', width: 1.6, dash: true, values: h.map((r) => ({ x: D(r.date), y: r.end_rate })) }],
     { height: 200, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%', empty: 'History builds up: one row is added each day.' });

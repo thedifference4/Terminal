@@ -24,7 +24,7 @@
     const all = series.flatMap((s) => s.values).filter((v) => v.y != null && !isNaN(v.y));
     if (!all.length) { const p = document.createElement('div'); p.className = 'tt-empty'; p.textContent = o.empty || 'No data.'; el.appendChild(p); return; }
     const lg = d3.select(el).append('div').attr('class', 'tt-legend');
-    series.forEach((s) => lg.append('span').attr('class', s.dash ? 'dash' : null).style('--sw', s.color).text(s.name));
+    series.filter((s) => s.name).forEach((s) => lg.append('span').attr('class', s.dash ? 'dash' : null).style('--sw', s.color).text(s.name));
     const W = Math.max(260, el.clientWidth), H = (o.height || 240) + TT.fillOf(el);
     const yExt = d3.extent(all.concat((o.refs || []).map((r) => ({ y: r.y }))), (d) => d.y);
     const pad = Math.max(0.25, (yExt[1] - yExt[0]) * 0.08);
@@ -127,7 +127,7 @@
     const all = series.flatMap((s) => s.values).filter((v) => v.y != null && !isNaN(v.y));
     if (!all.length) return;
     const lg = d3.select(el).append('div').attr('class', 'tt-legend');
-    series.forEach((s) => lg.append('span').attr('class', s.dash ? 'dash' : null).style('--sw', s.color).text(s.name));
+    series.filter((s) => s.name).forEach((s) => lg.append('span').attr('class', s.dash ? 'dash' : null).style('--sw', s.color).text(s.name));
     const W = Math.max(280, el.clientWidth), H = (o.height || 260) + TT.fillOf(el), m = { t: 8, r: 16, b: 24, l: 44 };
     // x starts at 0 for maturity curves; series with negative x or o.xFit use their own extent
     const xe = d3.extent(all, (d) => d.x), xFit = o.xFit || xe[0] < 0;

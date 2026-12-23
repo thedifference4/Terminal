@@ -67,7 +67,7 @@
     const r = rows('mm_real');
     TT.chart(el, [{ name: 'Real TLREF vs past inflation (ex-post)', color: '#ffa028', width: 2, values: r.filter((x) => isN(x.post)).map((x) => ({ x: TT.parseD(x.date), y: x.post })) },
       { name: 'Real TLREF vs 12-month expectation (ex-ante)', color: '#2ee66b', width: 2, values: r.filter((x) => isN(x.ante)).map((x) => ({ x: TT.parseD(x.date), y: x.ante })) }],
-    { height: 240, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%', refs: [{ y: 0, label: '0' }], empty: 'No data.' });
+    { height: 320, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%', refs: [{ y: 0, label: '0' }], empty: 'No data.' });
   });
   const kv = (n, f) => dash.draw(n, (el) => { const v = f(); el.textContent = v == null ? '—' : v; });
   const lr = () => rows('mm_real').filter((x) => isN(x.post) || isN(x.ante)).pop();

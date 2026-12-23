@@ -58,7 +58,7 @@
   dash.calc('wirp', { inputs: ['futs1', 'futs2', 'fi_policy'], title: 'wirp', fn: (a, b, pol) => {
     const us = (pol || []).find((p) => p.code === 'USA');
     const out = [];
-    (a || []).concat(b || []).forEach((r) => { const f = parseFut(r.symbol); if (!f || typeof r.current_price !== 'number') return; out.push({ symbol: r.symbol, kind: f.kind === 'ZQ' ? 'Fed funds (1M)' : 'SOFR (3M)', date: f.date.toISOString().slice(0, 10), price: r.current_price, rate: R2(100 - r.current_price), lo: r.week_52_low, hi: r.week_52_high, volume: r.volume }); });
+    (a || []).concat(b || []).forEach((r) => { const f = parseFut(r.symbol); if (!f || typeof r.current_price !== 'number') return; out.push({ symbol: r.symbol, kind: f.kind === 'ZQ' ? 'Fed funds (1M)' : 'SOFR (3M)', date: f.date.toISOString().slice(0, 10), price: r.current_price, rate: Math.round((100 - r.current_price) * 1e4) / 1e4, lo: r.week_52_low, hi: r.week_52_high, volume: r.volume }); });
     out.sort((x, y) => x.date < y.date ? -1 : 1);
     const ff0 = out.find((x) => x.kind.startsWith('Fed'));
     out.forEach((x) => { x.vs_front = ff0 && x.kind.startsWith('Fed') ? Math.round((x.rate - ff0.rate) * 100) : null; x.vs_policy = us ? Math.round((x.rate - us.rate) * 100) : null; });
