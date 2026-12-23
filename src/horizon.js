@@ -62,7 +62,7 @@
     out.sort((a, b) => b.net - a.net); const v = { h, T, G, base, items: out, tb, view: D.view, usd: s1, spot: S && S.s, until: TB.until, late: today > TB.until }; if (memo.size > 40) memo.clear(); memo.set(key, v); return v;
   }
   const PAN = ['hz-ctl', 'hz-sum', 'hz-tbl', 'hz-all', 'hz-fx', 'ht-sum', 'ht-tbl', 'ht-chart', 'hm-sum', 'hm-tbl'], redraw = () => PAN.forEach((n) => dash.draw(n));
-  document.addEventListener('tt-data', () => memo.clear()); window.TThorz = { h: () => st.h, tax: () => st.tax, build };
+  document.addEventListener('tt-data', () => memo.clear()); window.TThorz = { h: () => st.h, tax: () => st.tax, build, usdAt };
 
   // ---------- controls and headline ----------
   dash.draw('hz-ctl', (box) => { box.replaceChildren();
