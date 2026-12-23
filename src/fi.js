@@ -253,15 +253,7 @@ window.FI = (function () {
 
   // KPIs
   const kv = (name, fn) => dash.draw(name, (el) => { const r = fn(); el.textContent = r && r.text != null ? r.text : '—'; if (r && 'tone' in r) tone(el, r.tone, r.inv); });
-  ['2Y', '5Y'].forEach((t) => { kv('fi-k-' + t, () => { const m = mtx(t); return m && { text: PCT(m.yield) }; }); kv('fi-k-' + t + '-c', () => { const m = mtx(t); return m && { text: BP(m.chg_1d) + ' bp 1D · ' + BP(m.chg_1w) + ' bp 1W', tone: m.chg_1d, inv: true }; }); });
-  kv('fi-k-10Y', () => { const x = trLive().find((r) => r.tenor === '10Y'); return x && { text: PCT(x.yield) }; });
-  kv('fi-k-10Y-c', () => { const x = trLive().find((r) => r.tenor === '10Y'); return x && { text: (x.chg == null ? '' : BP(x.chg) + ' bp 1D · ') + 'benchmark, CNBC · ' + TT.dt(x.date), tone: x.chg, inv: true }; });
-  kv('fi-k-slope', () => { const a = mtx('2Y'), b = mtx('7Y'); return a && b && { text: BP(Math.round((b.yield - a.yield) * 100)) + ' bp', tone: b.yield - a.yield }; });
-  kv('fi-k-slope2', () => { const a = mtx('3M'), b = mtx('2Y'); return a && b && { text: BP(Math.round((b.yield - a.yield) * 100)) + ' bp' }; });
-  kv('fi-k-net', () => { const r = rows('fi_liq'); const l = r[r.length - 1]; return l && { text: (l.net_bn > 0 ? '+' : '−') + N(Math.abs(l.net_bn), 0) + ' bn TRY', tone: l.net_bn, inv: true }; });
-  kv('fi-k-net-c', () => { const r = rows('fi_liq'); const l = r[r.length - 1]; return l && { text: (l.net_bn > 0 ? 'CBRT lending: liquidity deficit' : 'CBRT absorbing: liquidity surplus') + ' · ' + TT.dt(l.date) }; });
-  kv('fi-k-nr', () => { const r = rows('nonres').filter((x) => typeof x.gdds_stock === 'number').sort((a, b) => a.tarih < b.tarih ? -1 : 1); const l = r[r.length - 1]; return l && { text: '$' + N(l.gdds_stock / 1000, 2) + ' bn' }; });
-  kv('fi-k-nr-c', () => { const r = rows('nonres').filter((x) => typeof x.gdds_flow === 'number').sort((a, b) => a.tarih < b.tarih ? -1 : 1); const l = r[r.length - 1]; return l && { text: (l.gdds_flow >= 0 ? '+' : '−') + '$' + N(Math.abs(l.gdds_flow), 0) + ' mn week to ' + TT.dt(l.tarih), tone: l.gdds_flow }; });
+  window.TTtrLive = () => trLive();
 
   dash.draw('fi-lk', (tb) => { tb.replaceChildren(); const r = rows('fi_linkers'); if (!r.length) { const c = tb.insertRow().insertCell(); c.colSpan = 8; c.className = 'mu'; c.textContent = 'No CPI-linked bond prices yet.'; return; }
     r.forEach((x) => { const tr = tb.insertRow(); if (!(x.repriced && Date.parse(x.date) - Date.parse(x.repriced) <= 31 * 864e5)) tr.style.opacity = 0.55; const m = x.hist.filter((h) => Date.parse(h.date) <= Date.parse(x.date) - 30 * 864e5).pop(), d = m && m.be != null && x.be != null ? x.be - m.be : null;
@@ -408,7 +400,7 @@ window.FI = (function () {
   dash.draw('fi-nr', (el) => {
     const r = rows('nonres').filter((x) => typeof x.gdds_flow === 'number').sort((a, b) => a.tarih < b.tarih ? -1 : 1);
     if (!r.length) return fail(el, 'No data.');
-    TT.bars(el, r.map((x) => ({ x: TT.parseD(x.tarih), y: x.gdds_flow })), { height: 180, label: 'Non-resident weekly net purchases of GDDS, $ mn', color: C[4], yFmt: (v) => N(v, 0), tipFmt: (v) => '$' + N(v, 0) + ' mn', signColor: true });
+    TT.bars(el, r.map((x) => ({ x: TT.parseD(x.tarih), y: x.gdds_flow })), { height: 140, label: 'Non-resident weekly net purchases of GDDS, $ mn', color: C[4], yFmt: (v) => N(v, 0), tipFmt: (v) => '$' + N(v, 0) + ' mn', signColor: true });
   });
   dash.draw('fi-nr-stock', (el) => {
     const r = rows('nonres').filter((x) => typeof x.gdds_stock === 'number').sort((a, b) => a.tarih < b.tarih ? -1 : 1);
@@ -679,7 +671,7 @@ window.FI = (function () {
       { name: 'Today', color: '#ffa028', width: 2.5, dots: true, values: pts((x) => x.yield) },
       { name: '1M ago', color: '#3cc8f0', dash: true, width: 1.5, values: pts((x) => x.chg_1m == null ? null : x.yield - x.chg_1m / 100) },
       { name: '6M ago', color: '#8a8a8a', dash: true, width: 1.5, values: pts((x) => x.chg_6m == null ? null : x.yield - x.chg_6m / 100) }
-    ], { height: 230, xFmt: (v) => v === 0 ? '0' : N(v, 0) + 'Y', yFmt: (v) => N(v, 1) + '%', tipX: (v) => N(v, 2) + ' yrs', tipY: (v) => N(v, 3) + '%' });
+    ], { height: 175, xFmt: (v) => v === 0 ? '0' : N(v, 0) + 'Y', yFmt: (v) => N(v, 1) + '%', tipX: (v) => N(v, 2) + ' yrs', tipY: (v) => N(v, 3) + '%' });
   });
   dash.draw('g-ust', (tb) => {
     tb.replaceChildren();

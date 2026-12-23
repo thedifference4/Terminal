@@ -20,6 +20,11 @@
     const T = window.TTtreas, E = T ? T.euroSpread() : null; if (E) out.push({ name: 'Dollar eurobond spread, median', lvl: N(E.v, 0) + ' bp', d1: E.d1, d7: E.d7, usual: null, z: null, d: E.d });
     out.push(mv('Overnight rate, TLREF', rows('rates').map((r) => ({ d: r.tarih, v: r.tlref })), 100, '%'), mv('Türkiye CDS 5Y', rows('cds_hist').filter((r) => r.country === 'Turkey').map((r) => ({ d: r.date, v: r.bp })), 1, 'bp'));
     out.push(mv('US Treasury 10Y', rows('ust_par').filter((r) => /^\d{4}-/.test(String(r.date))).map((r) => ({ d: r.date, v: r['10Y'] })), 100, '%'));
+    // single figures that used to stand in a strip of their own
+    const live = (window.TTtrLive ? window.TTtrLive() : []).find((r) => r.tenor === '10Y'); if (live) out.splice(2, 0, { name: 'Lira 10Y benchmark, CNBC', lvl: N(live.yield, 2) + '%', d1: live.chg, d7: null, usual: null, z: null, d: live.date });
+    const X = rows('fi_matrix'), a = X.find((r) => r.tenor === '3M'), b = X.find((r) => r.tenor === '2Y'), df = (k) => a && b && isN(a[k]) && isN(b[k]) ? b[k] - a[k] : null, h2 = H.length ? H.map((r) => r.date).sort().pop() : null; if (a && b && h2) out.splice(live ? 3 : 2, 0, { name: 'Slope, 3M to 2Y', lvl: SN((b.yield - a.yield) * 100) + ' bp', d1: df('chg_1d'), d7: df('chg_1w'), usual: null, z: null, d: h2 });
+    const q = rows('fi_liq'), l = q[q.length - 1]; if (l) out.push({ name: 'CBRT net funding, TRY bn', lvl: SN(l.net_bn), d1: null, d7: null, usual: null, z: null, d: l.date, say: l.net_bn > 0 ? 'banks short of cash' : 'cash surplus' });
+    const nr = rows('nonres').filter((r) => isN(r.gdds_stock)).sort((x, y) => x.tarih < y.tarih ? -1 : 1).pop(); if (nr) out.push({ name: 'Foreigners’ lira bonds', lvl: '$' + N(nr.gdds_stock / 1000, 1) + ' bn', d1: null, d7: null, t7: isN(nr.gdds_flow) ? (nr.gdds_flow < 0 ? '−' : '+') + '$' + N(Math.abs(nr.gdds_flow)) + ' mn' : '—', c7: nr.gdds_flow, usual: null, z: null, d: nr.tarih });
     return out.filter(Boolean).map((r) => Object.assign(r, { big: isN(r.z) && Math.abs(r.z) >= 2 && Math.abs(r.d1) >= 3 }));
   }
   const today = () => new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10);
@@ -30,11 +35,11 @@
       T.redemptions().forEach((r) => { if (r[3] >= 20000) add(r[0], 'Treasury repays domestic debt', 'TRY ' + N(r[3] / 1e3) + ' bn'); }); }
     rows('ppk_takvim').forEach((r) => add(String(r.tarih), 'Central Bank rate decision', '', 'hi'));
     if (window.TTbondTax) add(window.TTbondTax.until, 'Last day to buy lira bonds at ' + window.TTbondTax.bond + '% withholding tax, unless extended', '', 'hi');
-    out.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); const cut = out.slice(0, 9), mpc = out.find((x) => /rate decision/.test(x.what)); if (mpc && !cut.includes(mpc)) cut[8] = mpc; return cut;
+    out.sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0); const cut = out.slice(0, 11), mpc = out.find((x) => /rate decision/.test(x.what)); if (mpc && !cut.includes(mpc)) cut[10] = mpc; return cut;
   }
   dash.draw('td-mv', (tb) => { tb.replaceChildren(); moves().forEach((r) => { const tr = tb.insertRow(); if (r.go) { tr.className = 'mk-go'; tr.title = 'Open its card'; tr.onclick = () => { if (window.TTshow) window.TTshow('fixed', 'YAS'); if (window.TTbondPick) window.TTbondPick(r.go); }; }
     const big = r.big, bp = (v) => { const c = cell(tr, SN(v), 'r'); if (isN(v) && Math.abs(v) >= 0.5) c.classList.add(v > 0 ? 'dn' : 'up'); return c; };
-    cell(tr, r.name, 'hi'); cell(tr, r.lvl, 'r yl'); const c = bp(r.d1); if (big) c.style.fontWeight = '700'; cell(tr, isN(r.usual) ? '±' + N(r.usual) : '—', 'r mu'); cell(tr, !isN(r.z) ? '—' : big ? 'large move' : 'normal', big ? 'yl' : 'mu'); bp(r.d7); cell(tr, TT.dt(r.d), 'mu'); }); });
+    cell(tr, r.name, 'hi'); cell(tr, r.lvl, 'r yl'); const c = bp(r.d1); if (big) c.style.fontWeight = '700'; cell(tr, isN(r.usual) ? '±' + N(r.usual) : '—', 'r mu'); cell(tr, r.say ? r.say : !isN(r.z) ? '' : big ? 'large move' : 'normal', big ? 'yl' : 'mu'); if (r.t7) cell(tr, r.t7, 'r ' + (r.c7 >= 0 ? 'up' : 'dn')); else bp(r.d7); cell(tr, TT.dt(r.d), 'mu'); }); });
   dash.draw('td-sum', (el) => { const M = moves(), Z = M.filter((r) => isN(r.z)); if (!Z.length) { el.textContent = 'Not enough price history yet.'; return; } const big = Z.filter((r) => r.big).sort((a, b) => Math.abs(b.z) - Math.abs(a.z)), b = document.createElement('b'); b.style.color = '#ffd23c'; el.replaceChildren();
     if (!big.length) { b.textContent = 'A normal day. '; el.append(b, 'Nothing here moved much more than it usually does.'); return; }
     b.textContent = big.length === 1 ? 'One large move. ' : big.length + ' large moves. '; el.append(b, big.map((r) => r.name.replace('Bond that moved most: ', '') + ' ' + SN(r.d1) + ' bp (usual day ±' + N(r.usual) + ')').join('; ') + '.' + (Z.length > big.length ? ' The rest was normal.' : '')); });
