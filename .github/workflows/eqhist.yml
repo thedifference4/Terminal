@@ -1,0 +1,30 @@
+# Equities history tables (scripts/eqhist.py): world indices and currencies, BIST sector indices, breadth, multiples.
+name: Equity history
+on:
+  schedule:
+    - cron: '50 15 * * 1-5'
+    - cron: '20 22 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: 'idx sec br val (empty = all)'
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: eqhist
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet yfinance pandas borsapy
+      - run: python3 scripts/eqhist.py ${{ github.event.inputs.parts }}
+      - run: bash scripts/publish.sh "Equity history"
