@@ -8,6 +8,7 @@ import json
 import pathlib
 import re
 import sys
+import time
 
 import requests
 
@@ -16,6 +17,20 @@ OUT = ROOT / 'data' / 'cbrt_targets.txt'
 BASE = 'https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Publications/Reports/Inflation+Report/{y}/Inflation+Report+{y}+-+{q}'
 UA = {'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36'}
 Q = ['I', 'II', 'III', 'IV']
+S = requests.Session()
+S.headers.update(UA)
+
+
+def get(url, n=4):
+    """The site drops some connections: a few quiet retries, then the caller gives up."""
+    for i in range(n):
+        try:
+            return S.get(url, timeout=90)
+        except requests.RequestException as e:
+            print('  try', i + 1, type(e).__name__, str(getattr(e, '__context__', '') or e)[-170:])
+            if i == n - 1:
+                raise
+            time.sleep(8 * (i + 1))
 MON = 'January|February|March|April|May|June|July|August|September|October|November|December'
 
 
@@ -50,12 +65,12 @@ def main():
     for _ in range(3):
         url = BASE.format(y=y, q=Q[q])
         try:
-            r = requests.get(url, headers=UA, timeout=60)
+            r = get(url)
             pdf = [u for u in re.findall(r'href="([^"]+\.pdf[^"]*)"', r.text) if 'MOD=AJPERES' in u or u.lower().endswith('.pdf')] if r.ok else []
             print(url.rsplit('/', 1)[1], r.status_code, len(pdf), 'pdf')
             for u in pdf[:6]:
                 u = u.replace('&amp;', '&')
-                b = requests.get(u if u.startswith('http') else 'https://www.tcmb.gov.tr' + u, headers=UA, timeout=120)
+                b = get(u if u.startswith('http') else 'https://www.tcmb.gov.tr' + u)
                 if b.content[:4] != b'%PDF':
                     continue
                 with pdfplumber.open(io.BytesIO(b.content)) as p:
