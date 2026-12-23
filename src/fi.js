@@ -280,7 +280,9 @@ window.FI = (function () {
   const ann = (y) => (Math.pow(1 + y / 200, 2) - 1) * 100;
   const trLive = () => { const tr = rows('wgb').filter((x) => x.country === 'Turkey' && /^CNBC/.test(String(x.src)) && typeof x.yield === 'number' && /^\d{4}-\d{2}-\d{2}$/.test(String(x.date))); if (!tr.length) return [];
     const day = tr.map((x) => x.date).sort().pop();
-    return tr.filter((x) => x.date === day).map((x) => ({ tenor: x.tenor, years: /M$/.test(x.tenor) ? parseInt(x.tenor, 10) / 12 : parseInt(x.tenor, 10), date: x.date, yield: ann(x.yield), chg: typeof x.prev === 'number' && Math.abs(x.yield - x.prev) < 3 ? Math.round((ann(x.yield) - ann(x.prev)) * 100) : null })); };
+    // changes against our own daily readings: in the evening CNBC sets "previous close" to the close of the same day, which made every change 0
+    const H = window.TTwbHist ? window.TTwbHist() : {}, ch = (x, n) => { const lim = Date.parse(x.date) - n * 864e5, p = (H['Turkey|' + x.tenor] || []).filter((q) => q[0] <= lim).pop(); return p && lim - p[0] <= 4 * 864e5 && Math.abs(x.yield - p[1]) < 5 ? Math.round((ann(x.yield) - ann(p[1])) * 100) : null; };
+    return tr.filter((x) => x.date === day).map((x) => ({ tenor: x.tenor, years: /M$/.test(x.tenor) ? parseInt(x.tenor, 10) / 12 : parseInt(x.tenor, 10), date: x.date, yield: ann(x.yield), chg: ch(x, 1), chg7: ch(x, 7) })); };
   dash.draw('fi-live-s', (el) => { const r = trLive(), up = /fetched: \S+ (\d{2}:\d{2})/.exec((window.TT_RAW && window.TT_RAW.wgb) || '');
     el.textContent = r.length ? 'live ' + r.map((x) => x.tenor + ' ' + N(x.yield, 2) + '%').join(' · ') + (up ? ' (' + up[1] + ')' : '') : ''; });
   document.addEventListener('click', (e) => {
