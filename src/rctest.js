@@ -18,9 +18,10 @@
     const D = srt(B).map((r) => {
       const t0 = pT(r.tarih), p = {}, pts = []; Object.keys(r).forEach((k) => { if (k === 'tarih' || !isN(r[k]) || cp[k] == null) return; const fl = FI.flows(k, cp[k], t0), y = FI.ytm(r[k], fl, t0); if (!isN(y)) return; p[k] = { P: r[k], fl, t: (FI.mat(k) - t0) / DAY / 365, y: y * 100 }; pts.push({ t: p[k].t, y: p[k].y }); });
       while (bi + 1 < bills.length && bills[bi + 1].tarih <= r.tarih) bi++; const b = bills[bi]; if (b) Object.keys(b).forEach((k) => { if (!/^TRB/.test(k) || !isN(b[k])) return; const t = (FI.mat(k) - pT(b.tarih)) / DAY / 365; if (t > 7 / 365) pts.push({ t, y: (Math.pow(100 / b[k], 1 / t) - 1) * 100 }); });
-      const f = FI.nsFit(pts); if (f) Object.values(p).forEach((x) => { x.res = (x.y - f.y(x.t)) * 100; x.C = FI.pv(f.y(x.t) / 100, x.fl, t0); }); return { d: r.tarih, t0, p }; });
+      const f = FI.nsFit(pts); if (f) Object.values(p).forEach((x) => { x.res = (x.y - f.y(x.t)) * 100; x.C = FI.pv(f.y(x.t) / 100, x.fl, t0); }); return { d: r.tarih, t0, p, f }; });
     return (memo = { key, D, by: {} });
   }
+  window.TTpanel = panel;
   function test(h) {
     const M = panel(); if (!M) return null; if (M.by[h]) return M.by[h]; const D = M.D, C = [];
     for (let i = 0; i + 1 + h < D.length; i++) { const s = D[i], a = D[i + 1], b = D[i + 1 + h]; Object.keys(s.p).forEach((k) => { const q = s.p[k], x = a.p[k], z = b.p[k]; if (!x || !z || z.t < 0.5 || !isN(q.res) || !isN(x.C) || !isN(z.C)) return; const c = d3.sum(x.fl.filter((f) => f.t <= b.t0), (f) => f.cf); C.push({ i, r: q.res, g: ((z.P + c) / x.P - (z.C + c) / x.C) * 100, e: z.res }); }); }
