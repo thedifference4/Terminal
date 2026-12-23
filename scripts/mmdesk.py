@@ -32,6 +32,9 @@ def log(*a):
 def get(url, **kw):
     for i in range(3):
         try:
+            if '//www.tcmb.gov.tr' in url:
+                from chain import bundle
+                kw.setdefault('verify', bundle('www.tcmb.gov.tr'))
             r = S.get(url, timeout=45, **kw)
             if r.status_code == 200:
                 return r
