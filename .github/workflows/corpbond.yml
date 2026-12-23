@@ -1,9 +1,9 @@
 name: Company bonds (KAP filings)
 # FIXED INCOME > CORP: scripts/corpbond.py reads the issue, coupon and redemption filings of companies and banks on KAP
-# → data/corpbond.txt. Weekdays 12:12, 16:12 and 21:12 Istanbul, three seconds between pages. No Claude involvement. Manual: Actions › Company bonds › Run workflow.
+# → data/corpbond.txt. Weekdays 12:12, 15:12, 18:12 and 21:12 Istanbul, three seconds between pages. No Claude involvement. Manual: Actions › Company bonds › Run workflow.
 on:
   schedule:
-    - cron: '12 9,13,18 * * 1-5'
+    - cron: '12 9,12,15,18 * * 1-5'
   workflow_dispatch: {}
   push:
     branches: [main]

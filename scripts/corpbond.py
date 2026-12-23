@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lira bonds and bills of Turkish companies and banks for FIXED INCOME > CORP, from the issuers' own KAP filings.
+"""Lira bonds, bills and lease certificates of Turkish companies and banks for FIXED INCOME > CORP, from the issuers' own KAP filings.
 
 Runs on GitHub Actions (.github/workflows/corpbond.yml). Every issue, coupon and redemption is announced on KAP with the form
 "Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)", which repeats the terms of the security:
@@ -20,7 +20,7 @@ from bs4 import BeautifulSoup
 import kap
 
 OUT, SEEN = kap.DATA / 'corpbond.txt', kap.DATA / 'corpbond_seen.json'
-FORM = 'Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim (Faiz İçeren)'
+FORMS = {f'Pay Dışında Sermaye Piyasası Aracı İşlemlerine İlişkin Bildirim ({x})' for x in ('Faiz İçeren', 'Faizsiz')}     # the second one is lease certificates (sukuk)
 BACK, LIMIT, PAUSE = 105, 360, 3.0   # days of filings to cover; pages to read in one run; seconds between pages (KAP answers 429 to anything faster)
 ISIN = re.compile(r'\bTR[A-Z][A-Z0-9]{8}\d\b')
 MISS = re.compile(r'gerçekleşmeyen (?:itfa|kupon|getiri|anapara|ödeme)|(?:ödeme|itfa).{0,120}yapılamamış|ödenememiş|ödenemeyen')
@@ -31,6 +31,9 @@ FIELDS = {'Bildirim Konusu': 'topic', 'Türü': 'type', 'Vade Tarihi': 'mat', 'V
           'Vade Başlangıç Tarihi': 'start', 'Satışın Tamamlanma Tarihi': 'sold', 'İhraç Fiyatı': 'px', 'Faiz Oranı Türü': 'kind', 'Değişken Faiz Referansı': 'ref', 'Ek Getiri (%)': 'spr',
           'Faiz Oranı - Yıllık Basit (%)': 'simple', 'Faiz Oranı - Yıllık Bileşik (%)': 'comp', 'ISIN Kodu': 'isin', 'Kupon Sayısı': 'n', 'Döviz Cinsi': 'ccy', 'Kupon Ödeme Sıklığı': 'freq',
           'İhraççının Derecelendirme Notu var mı?': 'rated', 'Derecelendirme Notunu Veren Kuruluş': 'agency', 'Derecelendirme Notu': 'rating', 'Notun Verilme Tarihi': 'rdate', 'Yatırım Yapılabilir Seviyede mi?': 'ig'}
+# the lease certificate form says return (getiri, kâr payı) where the bond form says interest
+ALIKE = [(re.compile(p), k) for p, k in ((r'(Getiri|Kar Payı|Kâr Payı|Kira).{0,20} (Oranı )?Türü$', 'kind'), (r'Değişken .{0,30}Referansı$', 'ref'), (r'Ek Getiri.{0,12}$', 'spr'),
+         (r'(Getiri|Kar Payı|Kâr Payı|Kira).{0,20}Yıllık Basit.{0,8}$', 'simple'), (r'(Getiri|Kar Payı|Kâr Payı|Kira).{0,20}Yıllık Bileşik.{0,8}$', 'comp'), (r'(Fon Kullanıcısı|Kaynak Kuruluş)( ?/.{0,30}| Unvanı| Ünvanı)?$', 'who'))]
 NUMS, DATES = ('days', 'amt', 'px', 'spr', 'simple', 'comp', 'n'), ('mat', 'start', 'sold', 'rdate')
 
 
@@ -99,7 +102,7 @@ def parse(html):
         t.decompose()
     tok = [x for x in (squash(s) for s in soup.stripped_strings) if x]
     norm = {squash(k).rstrip(' ?'): v for k, v in FIELDS.items()}
-    lab = lambda x: norm.get(x.rstrip(' ?:*'))
+    lab = lambda x: norm.get(x.rstrip(' ?:*')) or (next((k for p, k in ALIKE if p.match(x.rstrip(' ?:*'))), None) if len(x) < 70 else None)
     o, plan = {}, False
     for i, x in enumerate(tok):
         if x.startswith('Sermaye Piyasası Aracının İtfa Planı') or x == 'Kupon Sıra No':
@@ -125,8 +128,8 @@ def parse(html):
         if c and c[0].startswith('Kupon Sıra No'):
             head = c
         elif head and c and re.fullmatch(r'\d{1,3}', c[0]) and len(c) >= 5:
-            g = lambda name: next((c[i] for i, h in enumerate(head) if i < len(c) and h.startswith(name)), '')
-            cp.append([int(c[0]), day(g('Ödeme Tarihi')), num(g('Faiz Oranı - Dönemsel')), num(g('Faiz Oranı - Yıllık Basit')), num(g('Faiz Oranı - Yıllık Bileşik')), 1 if g('Ödemesi Gerçekleştirildi').startswith('Evet') else 0])
+            g = lambda name: next((c[i] for i, h in enumerate(head) if i < len(c) and (name in h if name[0] == ' ' else h.startswith(name))), '')
+            cp.append([int(c[0]), day(g('Ödeme Tarihi')), num(g(' Dönemsel')), num(g(' Yıllık Basit')), num(g(' Yıllık Bileşik')), 1 if g('Ödemesi Gerçekleştirildi').startswith('Evet') else 0])
         elif c and c[0].startswith('Derecelendirme Notunu Veren') and len(c) >= 3:
             rh = c                       # rating table laid out in columns: the values are in the next row
         elif rh and len(c) >= 3:
@@ -139,6 +142,8 @@ def parse(html):
             o['paid'] = 1 if c[-1].startswith('Evet') else 0
             head = None
     o['cp'] = cp
+    o['v'] = 2                            # version of this reader: older entries of lease certificates are read again
+    o['tok'] = tok
     return o
 
 
@@ -172,7 +177,7 @@ def listing(now):
                 continue
             subj, summ = kap.clean(b.get('subject') or b.get('title')), kap.clean(b.get('summary'))
             co = kap.clean(b.get('companyTitle') or b.get('memberTitle') or b.get('kapTitle'))
-            form, k = subj == FORM, event(co, summ)
+            form, k = subj in FORMS, event(co, summ)
             if form or k:
                 n += 1
                 out[int(idx)] = {'d': t.strftime('%Y-%m-%d'), 'code': kap.clean(b.get('stockCodes') or b.get('stockCode')).replace(' ', '').split(',')[0],
@@ -202,7 +207,9 @@ def main():
     if not L:
         print('no filings listed', file=sys.stderr)
         return
-    done = bad = foreign = 0
+    done = bad = foreign = shown = 0
+    redo = {b['idx'] for b in bonds.values() if b['isin'].startswith('TRD') and b.get('v') != 2}
+    seen -= redo
     first = lambda i: (not L[i]['ev'], not any(k not in bonds for k in ISIN.findall(L[i]['sum'])), -i)   # events, then bonds not read yet, then the rest; newest first
     for idx in sorted(L, key=first):
         f = L[idx]
@@ -222,6 +229,10 @@ def main():
                 print(f'  KAP rate limit after {done} pages, the rest waits for the next run', file=sys.stderr)
                 break
             o = parse(html)
+            tok = o.pop('tok')
+            if 'Kira Sertifikası' in (o.get('type') or '') and shown < 2:
+                shown += 1      # field names of the form, to check the reader against
+                print(f'  form {idx}: ' + ' ¦ '.join(tok)[:5200])
         except Exception as e:  # noqa: BLE001
             print(f'  {idx}: {e}', file=sys.stderr)
             bad += 1
@@ -239,10 +250,10 @@ def main():
             ev[idx] = {'idx': idx, 'd': f['d'], 'co': f['co'], 'code': f['code'], 'k': f['ev'], 'sum': f['sum'], 'isin': isin or (known[0] if known else '')}
         if isin and o.get('mat'):
             b = bonds.get(isin)
-            if not b or idx > b['idx']:
+            if not b or idx > b['idx'] or idx in redo:
                 keep = {k: v for k, v in o.items() if v not in (None, '', [])}
                 if b:       # a later form can leave out what an earlier one had
-                    keep = {**{k: v for k, v in b.items() if k in FIELDS.values()}, **keep}
+                    keep = {**{k: v for k, v in b.items() if k in FIELDS.values() or k == 'who'}, **keep}
                 bonds[isin] = dict(keep, isin=isin, idx=idx, d=f['d'], co=f['co'], code=f['code'])
         elif f['form'] and not f['ev'] and bad < 4:
             bad += 1
@@ -264,7 +275,7 @@ def main():
     SEEN.write_text(json.dumps(sorted(i for i in seen if i in L)), encoding='utf-8')
     live = [b for b in B if b['mat'] >= today]
     print(f'pages read {done}, failed {bad}, sold abroad {foreign}; bonds {len(B)} (live {len(live)}), floating with spread {sum(1 for b in live if b.get("spr") is not None)}, fixed with rate {sum(1 for b in live if b.get("comp") or b.get("simple"))}, '
-          f'rated {sum(1 for b in live if b.get("rating"))}, coupons {sum(1 for b in live if b.get("cp"))}; events {len(E)}; still to read {sum(1 for i in L if i not in seen)}')
+          f'lease certificates {sum(1 for b in live if b['isin'].startswith('TRD'))} (with originator {sum(1 for b in live if b.get('who'))}), rated {sum(1 for b in live if b.get("rating"))}, coupons {sum(1 for b in live if b.get("cp"))}; events {len(E)}; still to read {sum(1 for i in L if i not in seen)}')
     for b in live[:2] + live[-2:]:
         print(json.dumps(b, ensure_ascii=False)[:700])
 
