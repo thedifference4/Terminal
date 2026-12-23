@@ -69,10 +69,9 @@ CM = 'BZ=F CL=F NG=F TTF=F RB=F HO=F GC=F SI=F PL=F PA=F HG=F ALI=F ZW=F ZC=F ZS
 def cm():
     import pandas as pd
     import yfinance as yf
-    df = yf.download(CM, period='max', interval='1mo', auto_adjust=False, threads=True, progress=False)['Close']
+    df = yf.download(CM, start=f'{NOW.year - 15}-01-01', interval='1d', auto_adjust=False, threads=True, progress=False)['Close']  # monthly bars of Yahoo have gaps
     df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
-    df = df[df.index >= pd.Timestamp(NOW.year - 15, 1, 1)]
-    df = df.groupby([df.index.year, df.index.month]).last()
+    df = df.sort_index().ffill(limit=5).groupby([df.index.year, df.index.month]).last()
     got = [c for c in CM if c in df and df[c].notna().sum() > 60]
     if len(got) < 20:
         raise RuntimeError(f'only {len(got)} commodities')
