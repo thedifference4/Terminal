@@ -67,7 +67,7 @@ def previous(path):
 def batch_row(market, s, q, old):
     return {
         'symbol': s, 'name': s if market == 'bist' else (q.get('shortName') or q.get('longName') or s), 'market': market,
-        'currency': q.get('currency') or '', 'current_price': num(q['regularMarketPrice']), 'prev_close': num(q.get('regularMarketPreviousClose')) if s.endswith('=X') else '', 'volume': num(q.get('regularMarketVolume'), 0),
+        'currency': q.get('currency') or '', 'current_price': num(q['regularMarketPrice']), 'prev_close': num(q.get('regularMarketPreviousClose')) if s.endswith('=X') or s.startswith('^') or '.' in s else '', 'volume': num(q.get('regularMarketVolume'), 0),
         'market_cap': num(q.get('marketCap'), 0) if q.get('quoteType') == 'EQUITY' else '', 'pe_ratio': num(q.get('trailingPE'), 2),
         'pb_ratio': num(q.get('priceToBook'), 2), 'dividend_yield': num(q.get('dividendYield'), 2),
         # the batch answer has a 0 for the 52-week low of some indices and futures (VIX): keep the last good value
