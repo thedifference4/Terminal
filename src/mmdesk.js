@@ -110,10 +110,13 @@
     const a1 = r.r1m * 365 / n1, tl = tlWin(f1, d);
     return { ...r, d, a1, a3: isN(r.r3m) ? r.r3m * 365 / n3 : null, tl, ex: isN(tl) ? a1 - tl : null };
   });
+  // short name of a fund, and what src/mmx.js needs from this file
+  const fName = (r) => String(r.name || '').replace(/ PORTFÖY| YÖNETİMİ| A\.Ş\.| PARA PİYASASI| \(TL\)| FONU| SERBEST/g, '').trim().slice(0, 22);
+  window.TTmmf = { list: MMF, mix: (f) => mixOf(f), tl: tlWin, ago: mAgo, name: fName, avg: () => { const g = MMF().filter((r) => r.kind === 'YAT' && okY(r)), w = d3.sum(g, (r) => r.size); return w ? d3.sum(g, (r) => r.size * r.a1) / w : null; } };
   dash.draw('mmf-tbl', (tb) => {
     tb.replaceChildren(); const f = MMF().filter((r) => r.kind === 'YAT'); if (!f.length) { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.className = 'mu'; td.textContent = 'No TEFAS data.'; return; }
     const aum = d3.sum(f, (r) => r.size);
-    f.sort((a, b) => b.size - a.size).slice(0, 10 + Math.floor((+tb.dataset.fillh || 0) / 22)).forEach((r) => { const tr = tb.insertRow(); cell(tr, r.code, 'yl'); const c = cell(tr, String(r.name || '').replace(/ PORTFÖY| YÖNETİMİ| A\.Ş\.| PARA PİYASASI| \(TL\)| FONU| SERBEST/g, '').trim().slice(0, 22), 'hi'); c.title = r.name + ' · data ' + dL(r.d);
+    f.sort((a, b) => b.size - a.size).slice(0, 10 + Math.floor((+tb.dataset.fillh || 0) / 22)).forEach((r) => { const tr = tb.insertRow(); cell(tr, r.code, 'yl'); const c = cell(tr, fName(r), 'hi'); c.title = r.name + ' · data ' + dL(r.d);
       cell(tr, N(r.size / 1e9, 0), 'r'); cell(tr, N(r.size / aum * 100, 1) + '%', 'r mu'); cell(tr, N(r.a1, 1) + '%', 'r'); cell(tr, N(r.a3, 1) + '%', 'r mu');
       tone(cell(tr, isN(r.ex) ? SN(Math.round(r.ex * 100), 0) : '—', 'r'), r.ex); cell(tr, isN(r.investors) ? N(r.investors / 1e3, 0) + 'k' : '—', 'r mu'); });
   });
@@ -145,7 +148,7 @@
   const chg = (s, n) => s.length > n ? last(s).v - s[s.length - 1 - n].v : null;
   dash.draw('liq-auto', (tb) => {
     tb.replaceChildren(); AB.forEach(([k, name, kind]) => { const s = series('mm_on', k); if (!s.length) return; const tr = tb.insertRow(); cell(tr, name, 'hi'); cell(tr, N(last(s).v / 1e6, 0), 'r yl');
-      [1, 5, 21].forEach((n) => { const c = chg(s, n); const v = isN(c) ? c / 1e6 : null; tone(cell(tr, isN(v) ? SN(v, 0) : '—', 'r'), v, kind === 'drain'); }); cell(tr, dL(last(s).d), 'mu'); });
+      [1, 5, 21].forEach((n) => { const c = chg(s, n); const v = isN(c) ? Math.round(c / 1e6) : null; tone(cell(tr, isN(v) ? SN(v, 0) : '—', 'r'), v, kind === 'drain'); }); cell(tr, dL(last(s).d), 'mu'); });
   });
   dash.draw('liq-tga', (host) => {
     const s = series('mm_on', 'AB_A25').slice(-260); if (!s.length) { host.innerHTML = '<div class="tt-empty">No data yet.</div>'; return; }
@@ -196,6 +199,7 @@
       ['Interest per period', isN(rem) ? 'TRY ' + N(req * rem / 100 * 14 / 365 / 1e3, 0) + ' bn' : '—', 'liquidity injected every 2 weeks'],
       ['Reserve cost, ≤3M dep.', isN(rem) && isN(r3) && af ? N(r3 / 100 * (af.v - rem) * 100, 0) + ' bp' : '—', isN(r3) ? N(r3, 0) + '% × (AWFC − remuneration)' : '']]);
   });
+  window.TTrr = () => { const R = RR(); if (!R) return null; const M = remNow(), dq = M.dep(M.cur), af = last(series('rates', 'aofm')); return { ratio: R.ratio, rem: dq && af ? af.v * dq.factor : null, req: isN(R.cur.req) ? R.cur.req : R.pub[3], est: R.cur.k > 0, en: R.cur.en }; };
   dash.draw('rr-per', (tb) => {
     tb.replaceChildren(); const R = RR(); if (!R) { const td = tb.insertRow().insertCell(); td.colSpan = 8; td.className = 'mu'; td.textContent = 'Waiting for the reserve-requirement feed.'; return; }
     const pubs = R.tm.slice(-4).reverse().map((t) => { const f = R.fm.find((x) => x[0] === t[0]), w = R.wa.find((x) => x[0] === t[0]); return { calc: t[0], st: t[1], en: t[2], req: t[3], held: t[4], f, w, pub: true }; });
@@ -242,7 +246,7 @@
     const o = rows('ois_path')[0]; ((o && o.now && o.now.meets) || []).filter((m) => m.official).forEach((m) => inR(m.date) && ev.push([m.date, 'MPC', 'CBRT rate decision (14:00)', null, 'hi']));
     const hz = json('hazine') || {}, st = hz.strategy || {};
     (st.calendar || []).forEach((c) => { if (inR(c.date)) ev.push([c.date, 'Auction', (c.desc || 'DİBS') + ' ' + (c.method === 'Direct sale' ? 'direct sale' : 'auction') + ', settles ' + dL(c.value), null, 'yl']); });
-    (st.redemptions || []).forEach(([d, mkt, pub, tot]) => { if (inR(d) && tot / 1e3 >= 2) ev.push([d, 'Redemption', 'Treasury domestic debt payment (market ' + N(mkt / 1e3, 1) + ' bn, public ' + N(pub / 1e3, 1) + ' bn)', tot / 1e3, 'up']); });
+    (st.redemptions || []).forEach(([d, mkt, pub, tot]) => { if (inR(d) && tot / 1e3 >= 2) ev.push([d, 'Redemption', 'Treasury domestic debt payment (market ' + N(mkt / 1e3, 1) + ' bn, public ' + N(pub / 1e3, 1) + ' bn)', tot / 1e3, 'up', mkt / 1e3]); });
     const tm = ((MD().rr || {}).tl_maint || []).slice(-1)[0];
     if (tm) for (let i = 1; i < 12; i++) { const c = addD(tm[0], 14 * i), st = addD(c, 14); if (inR(st)) ev.push([st, 'Reserves', 'Reserve maintenance period ' + dL(st) + '–' + dL(addD(st, 13)) + ' starts (liabilities of ' + dL(c) + ')', null, 'mu']); }
     for (let i = 0; i < 5; i++) { const b = new Date(Date.parse(today.slice(0, 8) + '01T00:00:00Z')); b.setUTCMonth(b.getUTCMonth() + i); const y = b.getUTCFullYear(), m = b.getUTCMonth() + 1, mm = String(m).padStart(2, '0');
@@ -253,9 +257,11 @@
       if (inR(mw)) ev.push([mw, 'Month-end', 'Month-end: social security premiums, window dressing' + (m % 3 === 0 ? ', quarter-end' : ''), null, 'mu']); }
     return ev.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
   }
+  window.TTliqCal = calendar;
   dash.draw('liq-cal', (tb) => {
     tb.replaceChildren(); const ev = calendar(); if (!ev.length) return; let lastD = null;
-    ev.slice(0, 16 + Math.floor((+tb.dataset.fillh || 0) / 24)).forEach(([d, k, t, amt, cls]) => { const tr = tb.insertRow(); if (d === today) tr.style.background = 'rgba(255,160,40,0.12)'; const wk = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(d + 'T00:00:00Z').getUTCDay()];
+    const n = 25 + Math.floor((+tb.dataset.fillh || 0) / 24), cut = ev.slice(0, n), mp = ev.find((x) => x[1] === 'MPC'); if (mp && !cut.includes(mp)) cut[cut.length - 1] = mp; // the next rate decision always shows
+    cut.forEach(([d, k, t, amt, cls]) => { const tr = tb.insertRow(); if (d === today) tr.style.background = 'rgba(255,160,40,0.12)'; const wk = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][new Date(d + 'T00:00:00Z').getUTCDay()];
       cell(tr, d === lastD ? '' : wk + ' ' + dL(d), 'mu'); cell(tr, k, cls); cell(tr, t, '').style.whiteSpace = 'normal'; cell(tr, isN(amt) ? N(amt, 1) : '', 'r'); lastD = d; });
   });
 
@@ -268,6 +274,7 @@
       const c = cell(tr, k, 'yl'); c.title = n; cell(tr, N(L.r, 2) + '%', 'r hi'); cell(tr, N(L.p1, 2), 'r mu'); cell(tr, N(L.p25, 2), 'r mu'); cell(tr, N(L.p75, 2), 'r mu'); cell(tr, N(L.p99, 2), 'r mu'); cell(tr, N(L.vol, 0), 'r');
       tone(cell(tr, p1 ? SN(Math.round((L.r - p1.r) * 100), 0) : '—', 'r'), p1 ? L.r - p1.r : null, true); tone(cell(tr, m1 ? SN(Math.round((L.r - m1.r) * 100), 0) : '—', 'r'), m1 ? L.r - m1.r : null, true); cell(tr, dL(L.d), 'mu'); });
   });
+  window.TTus = () => { const R = US().rates || {}, s = (R.SOFR || []).slice(-1)[0], e = (R.EFFR || []).slice(-1)[0], g = US().tga || [], l = g[g.length - 1], p = l && g.filter((x) => x[0] <= addD(l[0], -28)).pop(); return s && e ? { sofr: s.r, r: e.r, lo: e.lo, hi: e.hi, tga4: l && p ? l[1] - p[1] : null } : null; };
   dash.draw('us-fund-k', (box) => {
     const R = US().rates || {}, ops = US().ops || {}, s = (R.SOFR || []).slice(-1)[0], e = (R.EFFR || []).slice(-1)[0], t = (R.TGCR || []).slice(-1)[0], rrp = (ops.rrp || []).slice(-1)[0];
     if (!s) { box.replaceChildren(); return; }
@@ -294,6 +301,6 @@
   // euro and sterling benchmarks (scripts/refrates.py, moved here from MARKETS, which keeps a four-line summary)
   dash.draw('us-eur', (tb) => {
     tb.replaceChildren(); rows('refrates').filter((r) => !/^SOFR$|^EFFR$|^OBFR$/.test(String(r.label))).forEach((r) => { const tr = tb.insertRow(); cell(tr, String(r.label), 'yl'); cell(tr, N(r.last, 3) + '%', 'r hi');
-      tone(cell(tr, isN(r.d1) ? SN(r.d1, 1) : '—', 'r'), r.d1, true); tone(cell(tr, isN(r.w1) ? SN(r.w1, 1) : '—', 'r'), r.w1, true); cell(tr, String(r.note || '').slice(0, 60), 'mu'); });
+      tone(cell(tr, isN(r.d1) ? SN(r.d1, 1) : '—', 'r'), r.d1, true); tone(cell(tr, isN(r.w1) ? SN(r.w1, 1) : '—', 'r'), r.w1, true); cell(tr, String(r.note || ''), 'mu').style.whiteSpace = 'normal'; });
   });
 })();

@@ -94,7 +94,7 @@
   dash.calc('ois_curve', { inputs: ['egri', 'fi_bonds', 'fi_curves', 'ois_path'], title: 'ois_curve', fn: (egri, bonds, curves, path) => {
     const out = [];
     (egri || []).forEach((b) => out.push({ kind: 'Bill', code: b.kod, maturity: b.vade, days: b.gun, price: b.fiyat, simple: b.ois_esdegeri, on: b.ima_ortalama_on, fwd: b.ima_forward_on }));
-    (bonds || []).filter((b) => b.type === 'Bond' && b.years <= 3.2).forEach((b) => out.push({ kind: 'Bond', code: b.isin, maturity: b.maturity, days: Math.round(b.years * 365), price: b.price, coupon: b.coupon, ytm: b.ytm, on: R2(effToOn(b.ytm)) }));
+    (bonds || []).filter((b) => b.type === 'Bond' && b.years <= 3.2).forEach((b) => out.push({ kind: 'Bond', code: b.isin, maturity: b.maturity, days: b.date ? Math.round((T(b.maturity) - T(b.date)) / DAY) : Math.round(b.years * 365), price: b.price, coupon: b.coupon, ytm: b.ytm, on: R2(effToOn(b.ytm)) }));
     (curves || []).filter((c) => c.curve === 'Today' && c.tenor <= 3).forEach((c) => out.push({ kind: 'Fitted', days: Math.round(c.tenor * 365), on: R2(effToOn(c.yield)) }));
     const P = path && path[0] && path[0].now;
     if (P) { // average O/N implied by the fitted step path, to show fit quality
@@ -162,7 +162,11 @@
     const pq = polls().filter((z) => z.meeting === m1.date);
     if (pq.length) { add('. Economists polled before the meeting (' + pq.map((z) => z.source + ', ' + fmtDs(D(z.date)) + ', n=' + z.n).join('; ') + ') expect '); add(N(pq[0].median) + '%', 1); add(' (' + pq[0].detail + ')'); }
     add('. CBRT survey (' + (s ? d3.utcFormat('%B %Y')(D(s.tarih)) : '—') + '): '); add(s ? N(s.ppk_ilk) + '%' : '—', 1); add(' at the next meeting, '); add(s ? N(s.ppk_12a) + '%' : '—', 1); add(' in 12 months.');
-    if (p.raw && p.raw.meets[0]) { add(' Unadjusted bills would imply '); add(BP(p.raw.meets[0].chg_bp) + ' bp', 1); add(', but over the past six months bills priced the 3-month overnight rate ' + Math.abs(p.gap_bp || 0) + ' bp below what TLREF then averaged; the yellow line removes that bias (fully up to 3 months, fading out by one year). Beyond March 2027 the path comes from bonds and includes term premium.'); }
+  });
+
+  dash.draw('ois-bias', (el) => {
+    const p = P(), n = p.now; el.replaceChildren(); if (!n) return; const add = (t, b) => { const e = document.createElement(b ? 'b' : 'span'); e.textContent = t; el.appendChild(e); };
+    if (p.raw && p.raw.meets[0]) { add('Unadjusted bills would imply '); add(BP(p.raw.meets[0].chg_bp) + ' bp', 1); add(', but over the past six months bills priced the 3-month overnight rate ' + Math.abs(p.gap_bp || 0) + ' bp below what TLREF then averaged; the yellow line in the chart removes that bias (fully up to 3 months, fading out by one year). Beyond ' + fmtD(new Date(n.t0 + n.last_bill_days * 864e5)) + ', the last bill, the path comes from bonds and includes term premium.'); }
   });
 
   // PPK 2: policy path chart. Last four months of what happened (TLREF, CBRT funding) next to the next twelve months the
@@ -238,7 +242,7 @@
     // survey (SMP) and polls: markers only, no lines between different questions
     const sg = svg.append('g').selectAll('g').data(smp).join('g').attr('transform', (d) => `translate(${x(d.x)},${y(d.y)})`);
     sg.append('circle').attr('r', 4.5).style('fill', '#000').style('stroke', C.smp).style('stroke-width', 2);
-    sg.append('text').attr('x', 7).attr('y', 4).style('fill', C.smp).style('font-size', '10px').text((d) => 'SMP ' + d.lab + ' ' + N(d.y));
+    sg.append('text').attr('x', 7).attr('y', (d) => isN(p.policy) && Math.abs(d.y - p.policy) < 0.4 ? 26 : 4).style('fill', C.smp).style('font-size', '10px').text((d) => 'SMP ' + d.lab + ' ' + N(d.y));
     pl.forEach((q, i) => { const xx = x(D(q.meeting)) + (i ? 0 : 0), yy = y(q.median); if (i && pl[i - 1].meeting === q.meeting) return; const k = pl.filter((z) => z.meeting === q.meeting);
       svg.append('path').attr('d', d3.symbol(d3.symbolDiamond, 70)()).attr('transform', `translate(${xx},${yy})`).style('fill', C.poll);
       svg.append('text').attr('x', xx + 8).attr('y', yy + 4).style('fill', C.poll).style('font-size', '10px').text(k.map((z) => z.source).join(', ') + ' ' + N(q.median) + ' (' + fmtDs(D(q.date)) + ')'); });
@@ -340,11 +344,11 @@
     const pol = rows('polrates1').filter((r) => isN(r.BISPOLFAIZ_TUR)).sort((a, b) => a.tarih < b.tarih ? -1 : 1);
     const yrs = Array.from(new Set(pk.map((r) => r.tarih.slice(0, 4))));
     const cols = ['#3cc8f0', '#2ee66b', '#c86bff'];
-    const ser = [{ name: 'Actual policy rate (BIS)', color: '#ffffff', width: 2, step: true, values: pol.map((r) => ({ x: D(r.tarih), y: r.BISPOLFAIZ_TUR })) },
+    const ser = [{ name: 'Actual policy rate (BIS)', color: '#ffffff', width: 2, step: true, values: pol.map((r) => ({ x: D(r.tarih), y: r.BISPOLFAIZ_TUR })).concat(isN(P().policy) && pol.length ? [{ x: D(pk[pk.length - 1].tarih), y: P().policy }] : []).sort((a, b) => a.x - b.x) },
       { name: 'Expected at next MPC', color: '#ffa028', width: 1.6, values: pk.map((r) => ({ x: D(r.tarih), y: r.ppk_ilk })) }];
     yrs.forEach((yy, i) => ser.push({ name: 'Expected end-' + yy, color: cols[i % 3], width: 1.6, values: pk.filter((r) => r.tarih.slice(0, 4) === yy).map((r) => ({ x: D(r.tarih), y: r.ppk_ys })) }));
     ser.push({ name: 'Expected in 12 months', color: '#c86bff', width: 1.4, dash: true, values: pk.map((r) => ({ x: D(r.tarih), y: r.ppk_12a })) });
-    TT.chart(el, ser, { height: 250, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v) + '%' });
+    TT.chart(el, ser, { height: 340, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v) + '%' });
   });
 })();
 

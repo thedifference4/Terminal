@@ -46,7 +46,7 @@
     add('CBRT', 'O/N deposit auction, wtd avg', ser(d, 'ondep'), 'sterilisation auctions');
     add('CBRT', 'Avg funding cost (AWFC)', ser(rr, 'aofm'));
     add('Market', 'BIST-TLREF', ser(rr, 'tlref'), 'O/N reference rate');
-    add('Market', 'BIST O/N repo, wtd avg', ser(rr, 'repo'));
+    add('Market', 'BIST O/N repo, wtd avg', ser((rates || []).slice().sort((a, b) => a.tarih < b.tarih ? -1 : 1), 'bist_repo')); // published before TLREF
     // T-bills: shown with every other bill and bond in MONEY MKTS › OIS 3 (no longer repeated here)
     add('Bank funding', 'TRY deposits ≤1M (new business)', ser(w, 'd1m'), null, 'w');
     add('Bank funding', 'TRY deposits ≤3M', ser(w, 'd3m'), null, 'w');
@@ -77,6 +77,7 @@
       const hi = b.find((x) => x.gun >= 91), lo = b.slice().reverse().find((x) => x.gun <= 91);
       if (lo && hi && hi.gun !== lo.gun) return lo.ois_esdegeri + (hi.ois_esdegeri - lo.ois_esdegeri) * (91 - lo.gun) / (hi.gun - lo.gun);
       return (hi || lo).ois_esdegeri; })();
+    const on2 = (y) => 36500 * (Math.pow(1 + y / 200, 2 / 365) - 1); // at 38% the compounding convention alone is worth 3 points, so Türkiye's yield is put on the overnight basis first
     const P2 = { 'United States': 'USA', 'United Kingdom': 'GBR', 'Turkey': 'TUR', 'Germany': 'XM', 'Japan': 'JPN', 'Australia': 'AUS', 'Canada': 'CAN', 'Brazil': 'BRA', 'Mexico': 'MEX', 'South Africa': 'ZAF', 'India': 'IND', 'South Korea': 'KOR', 'Poland': 'POL', 'Hungary': 'HUN', 'Czech Republic': 'CZE', 'Indonesia': 'IDN', 'China': 'CHN' };
     return Object.keys(P2).map((c) => {
       const snap = {};
@@ -84,7 +85,7 @@
       const p = (pol || []).find((x) => x.code === P2[c]);
       let y3 = g('3M'); const y1 = g('1Y'), y2 = g('2Y');
       if (c === 'Turkey' && tr3m != null) { y3 = Math.round(tr3m * 1000) / 1000; delete snap['3M']; }
-      return { country: c === 'Turkey' ? 'Türkiye' : c === 'Germany' ? 'Euro area (Germany)' : c, policy: p ? p.rate : null, as_of: p ? p.as_of : null, y3m: y3, y1y: y1, y2y: y2, s2_pol: y2 != null && p ? Math.round((y2 - p.rate) * 100) : null, snap };
+      return { country: c === 'Turkey' ? 'Türkiye' : c === 'Germany' ? 'Euro area (Germany)' : c, policy: p ? p.rate : null, as_of: p ? p.as_of : null, y3m: y3, y1y: y1, y2y: y2, s2_pol: y2 != null && p ? Math.round(((c === 'Turkey' ? on2(y2) : y2) - p.rate) * 100) : null, tr2: c === 'Turkey' && y2 != null ? on2(y2) : null, snap };
     }).filter((r) => r.y2y != null || r.y3m != null);
   } });
 })();
@@ -122,7 +123,7 @@
   dash.draw('mm-corridor', (el) => {
     const d = rows('mm_d').filter((r) => typeof r.hi === 'number'); if (!d.length) return;
     const S = (name, k, color, o) => Object.assign({ name, color, values: d.filter((r) => typeof r[k] === 'number').map((r) => ({ x: TT.parseD(r.date), y: r[k] })) }, o || {});
-    TT.chart(el, [S('O/N lending (top)', 'hi', '#ff4545', { dash: true, step: true }), S('1W repo (policy)', 'policy', '#ffd23c', { step: true, width: 2.4 }), S('O/N borrowing (floor)', 'lo', '#2ee66b', { dash: true, step: true }), S('TLREF', 'tlref', '#ffa028'), S('AWFC', 'aofm', '#3cc8f0'), S('BIST O/N repo', 'repo', '#c86bff')], { height: 260, yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => N(v, 2) + '%' });
+    TT.chart(el, [S('O/N lending (top)', 'hi', '#ff4545', { dash: true, step: true }), S('1W repo (policy)', 'policy', '#ffd23c', { step: true, width: 2.4 }), S('O/N borrowing (floor)', 'lo', '#2ee66b', { dash: true, step: true }), S('TLREF', 'tlref', '#ffa028'), S('AWFC', 'aofm', '#3cc8f0'), S('BIST O/N repo', 'repo', '#c86bff')], { height: 370, yFmt: (v) => N(v, 1) + '%', tipFmt: (v) => N(v, 2) + '%' });
   });
   dash.draw('mm-table', (tb) => {
     tb.replaceChildren(); let g = null; const pr = (rows('mm_tbl').find((x) => /policy rate/.test(x.name)) || {}).value;
@@ -193,7 +194,7 @@
     rows('mm_global').forEach((r) => {
       const tr = tb.insertRow(); cell(tr, r.country, r.country === 'Türkiye' ? 'yl' : 'hi'); const pc = cell(tr, r.policy == null ? '—' : N(r.policy, 2) + '%', 'r'); { const a = awfc(); if (r.country === 'Türkiye' && a != null && r.policy != null && a - r.policy >= 1) { pc.textContent = N(r.policy, 2) + '% (eff. ' + N(a, 2) + '%)'; pc.title = 'Quoted 1W repo rate; effective funding cost (AWFC) is higher because CBRT funds at the O/N lending window'; } }
       [['y3m', '3M'], ['y1y', '1Y'], ['y2y', '2Y']].forEach(([k, t]) => { const sd = r.snap && r.snap[t]; const td = cell(tr, r[k] == null ? '—' : N(r[k], 3) + '%' + (sd ? '*' : ''), sd ? 'r mu' : 'r'); if (sd) td.title = 'Weekly snapshot, ' + sd + ' (no daily quote in the connected sources)'; });
-      tone(cell(tr, BP(r.s2_pol), 'r'), r.s2_pol);
+      const g2 = cell(tr, BP(r.s2_pol), 'r'); tone(g2, r.s2_pol); if (r.tr2 != null) g2.title = '2Y yield as an overnight rate: ' + N(r.tr2, 2) + '%';
     });
   });
   kv('mm-k-us3m', () => { const r = rows('gq1').find((x) => x.symbol === '^IRX'); return r && { text: N(r.current_price, 3) + '%' }; });
