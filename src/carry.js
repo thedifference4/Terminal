@@ -35,5 +35,5 @@
     }).filter(Boolean).sort((a, b) => a.years - b.years);
     return { rows: out, cash: c, gross: (G - 1) * 100, ann: (Math.pow(G, 1 / T) - 1) * 100, on: 365 * (Math.pow(G, 1 / h) - 1) * 100, tl: cash.tl };
   }
-  window.TTcarry = calc;
+  window.TTcarry = calc; window.TTcash = cashFn;
 })();

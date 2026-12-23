@@ -123,6 +123,8 @@
     f.forEach((r) => String(r.alloc || '').split(';').forEach((kv) => { const [k, v] = kv.split(':'); const w = parseFloat(v); if (!k || !isFinite(w)) return; let i = MIX.findIndex((m) => m[1].includes(k)); if (i < 0) i = MIX.length - 1; acc[i] += r.size * w / 100; }));
     const cov = d3.sum(acc); return MIX.map((m, i) => ({ name: m[0], v: acc[i], sh: cov ? acc[i] / cov * 100 : null })).concat([{ tot, cov }]); };
   const okY = (r) => isN(r.a1) && r.a1 > 0 && r.a1 < 80;
+// gap to TLREF over three months, points a year: one month is distorted when the overnight rate jumps (fund prices fall first)
+  window.TTmmfEx = () => { const g = MMF().filter((r) => r.kind === 'YAT' && okY(r) && isN(r.a3) && r.a3 > 0 && r.a3 < 80).map((r) => ({ size: r.size, x: r.a3 - tlWin(mAgo(r.d, 3), r.d) })).filter((r) => isN(r.x)), w = d3.sum(g, (r) => r.size); return w ? Math.round(d3.sum(g, (r) => r.size * r.x) / w * 100) / 100 : null; };
   dash.draw('mmf-k', (box) => {
     const all = MMF(), f = all.filter((r) => r.kind === 'YAT'), pe = all.filter((r) => r.kind === 'EMK'); if (!f.length) { box.replaceChildren(); return; }
     const aum = d3.sum(f, (r) => r.size), g = f.filter(okY), ga = d3.sum(g, (r) => r.size), w = d3.sum(g, (r) => r.size * r.a1) / ga, gx = g.filter((r) => isN(r.ex)), ex = d3.sum(gx, (r) => r.size * r.ex) / d3.sum(gx, (r) => r.size);
