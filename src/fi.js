@@ -427,7 +427,7 @@ window.FI = (function () {
   const P = window.TTparse;
   ['gcpi', 'gca', 'ggdp1', 'ggdp2'].forEach((id) => dash.loader(id, { description: '', fn: P.md(null) }));
   const R2 = (v) => v == null || isNaN(v) ? null : Math.round(v * 100) / 100;
-  const REGION = { USA: 'DM', XM: 'DM', GBR: 'DM', JPN: 'DM', AUS: 'DM', KOR: 'DM', CZE: 'CEE', POL: 'CEE', HUN: 'CEE', TUR: 'CEE', BRA: 'LatAm', MEX: 'LatAm', ZAF: 'EMEA', IND: 'Asia EM', IDN: 'Asia EM', CHN: 'Asia EM' };
+  const REGION = { USA: 'DM', XM: 'DM', GBR: 'DM', JPN: 'DM', AUS: 'DM', KOR: 'DM', CAN: 'DM', CZE: 'CEE', POL: 'CEE', HUN: 'CEE', TUR: 'CEE', BRA: 'LatAm', MEX: 'LatAm', ZAF: 'EMEA', IND: 'Asia EM', IDN: 'Asia EM', CHN: 'Asia EM' };
   const col = (rows, key) => (rows || []).filter((r) => typeof r[key] === 'number').sort((a, b) => a.tarih < b.tarih ? -1 : 1);
   dash.calc('gsov', { inputs: ['fi_policy', 'gcpi', 'gca', 'ggdp1', 'ggdp2', 'e_cpi'], title: 'gsov', fn: (pol, cpi, ca, g1, g2, tr) => {
     const gdp = {}; [g1, g2].forEach((rs) => { const last = (rs || []).slice().sort((a, b) => a.tarih < b.tarih ? -1 : 1).pop(); if (last) Object.keys(last).forEach((k) => { if (k !== 'tarih' && typeof last[k] === 'number') gdp[k.replace('IMFGDPUSDN_', '')] = last[k]; }); });
