@@ -35,7 +35,7 @@
   kv('hv-k-int-c', () => { const t = ptot(PX()); return t && { text: 'international · y/y ' + PC(t.p[1]), tone: t.p[1] }; });
   kv('hv-k-dom', () => { const t = ptot(PX()); return t && { text: mil(t.b[0]) }; });
   kv('hv-k-dom-c', () => { const t = ptot(PX()); return t && { text: 'domestic · y/y ' + PC(t.p[0]), tone: t.p[0] }; });
-  K('hv-k-cg', CG, (v) => N(v / 1000, 0) + 'k t', 'cargo (tonnes)');
+  K('hv-k-cg', CG, (v) => N(v / 1e6, 2) + 'm t', 'cargo (tonnes)');
   K('hv-k-ac', AC, (v) => N(v / 1000, 0) + 'k', 'commercial flights');
   kv('hv-k-ist', () => { const t = find(PX(), 'İstanbul (*)'); return t && { text: mil(t.b[2]) }; });
   kv('hv-k-ist-c', () => { const t = find(PX(), 'İstanbul (*)'); return t && { text: 'IST airport · y/y ' + PC(t.p[2]), tone: t.p[2] }; });
