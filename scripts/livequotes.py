@@ -80,7 +80,7 @@ def bist_days(t, s):
             c = ln.rstrip('\n').split('\t')
             if len(c) >= 5 and re.match(r'\d{4}-\d{2}-\d{2}', c[0]):
                 ref[dt.date.fromisoformat(c[0][:10])] = float(c[4])
-        miss = [d for d in ref if d not in have and min(have) < d < max(have)]
+        miss = [d for d in ref if d not in have and min(have) < d]  # also after the last bar: today's price is added only later
         if not miss:
             return s
         if t == 'XU100.IS':
