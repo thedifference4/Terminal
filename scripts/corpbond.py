@@ -29,7 +29,7 @@ BASK = re.compile(r'\bbask\b|borçlanma aracı sahipleri kurulu')
 NOISE = re.compile(r'TAKAS VE SAKLAMA|MERKEZİ KAYIT|BORSA İSTANBUL')   # their notices are about share lending or repeat the issuers' own filings
 FIELDS = {'Bildirim Konusu': 'topic', 'Türü': 'type', 'Vade Tarihi': 'mat', 'Vade (Gün Sayısı)': 'days', 'Satış Şekli': 'sale', 'Satışı Gerçekleştirilen Nominal Tutar': 'amt',
           'Vade Başlangıç Tarihi': 'start', 'Satışın Tamamlanma Tarihi': 'sold', 'İhraç Fiyatı': 'px', 'Faiz Oranı Türü': 'kind', 'Değişken Faiz Referansı': 'ref', 'Ek Getiri (%)': 'spr',
-          'Faiz Oranı - Yıllık Basit (%)': 'simple', 'Faiz Oranı - Yıllık Bileşik (%)': 'comp', 'ISIN Kodu': 'isin', 'Kupon Sayısı': 'n', 'Döviz Cinsi': 'ccy', 'Kupon Ödeme Sıklığı': 'freq',
+          'Faiz Oranı - Yıllık Basit (%)': 'simple', 'Faiz Oranı - Yıllık Bileşik (%)': 'comp', 'ISIN Kodu': 'isin', 'Garantör': 'gar', 'Kupon Sayısı': 'n', 'Döviz Cinsi': 'ccy', 'Kupon Ödeme Sıklığı': 'freq',
           'İhraççının Derecelendirme Notu var mı?': 'rated', 'Derecelendirme Notunu Veren Kuruluş': 'agency', 'Derecelendirme Notu': 'rating', 'Notun Verilme Tarihi': 'rdate', 'Yatırım Yapılabilir Seviyede mi?': 'ig'}
 # the lease certificate form says return (getiri, kâr payı) where the bond form says interest
 ALIKE = [(re.compile(p), k) for p, k in ((r'(Getiri|Kar Payı|Kâr Payı|Kira).{0,20} (Oranı )?Türü$', 'kind'), (r'Değişken .{0,30}Referansı$', 'ref'), (r'Ek Getiri.{0,12}$', 'spr'),
@@ -143,7 +143,6 @@ def parse(html):
             head = None
     o['cp'] = cp
     o['v'] = 2                            # version of this reader: older entries of lease certificates are read again
-    o['tok'] = tok
     return o
 
 
@@ -207,7 +206,7 @@ def main():
     if not L:
         print('no filings listed', file=sys.stderr)
         return
-    done = bad = foreign = shown = 0
+    done = bad = foreign = 0
     redo = {b['idx'] for b in bonds.values() if b['isin'].startswith('TRD') and b.get('v') != 2}
     seen -= redo
     first = lambda i: (not L[i]['ev'], not any(k not in bonds for k in ISIN.findall(L[i]['sum'])), -i)   # events, then bonds not read yet, then the rest; newest first
@@ -229,10 +228,6 @@ def main():
                 print(f'  KAP rate limit after {done} pages, the rest waits for the next run', file=sys.stderr)
                 break
             o = parse(html)
-            tok = o.pop('tok')
-            if 'Kira Sertifikası' in (o.get('type') or '') and shown < 2:
-                shown += 1      # field names of the form, to check the reader against
-                print(f'  form {idx}: ' + ' ¦ '.join(tok)[:5200])
         except Exception as e:  # noqa: BLE001
             print(f'  {idx}: {e}', file=sys.stderr)
             bad += 1
