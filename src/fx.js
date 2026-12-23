@@ -18,7 +18,7 @@
   window.FXCCY = CCY;
 
   // World currencies vs USD: % change of the currency's value in USD (positive = stronger)
-  dash.calc('wcrs', { inputs: ['fxq1', 'fxq2', 'fxh1', 'fxh2', 'fxh3', 'fi_policy', 'gq1'], title: 'wcrs', fn: (q1, q2, h1, h2, h3, pol, g1) => {
+  dash.calc('wcrs', { inputs: ['fxq1', 'fxq2', 'fxh1', 'fxh2', 'fxh3', 'fi_policy', 'gq1', 'watch'], title: 'wcrs', fn: (q1, q2, h1, h2, h3, pol, g1, wt) => {
     const q = (q1 || []).concat(q2 || []), h = (h1 || []).concat(h2 || [], h3 || []);
     const us3m = ((g1 || []).find((x) => x.symbol === '^IRX') || {}).current_price;
     return CCY.map(([code, name, region, sym, inv, bis]) => {
@@ -28,13 +28,15 @@
       const chg = (b) => b ? R2((v0 / b - 1) * 100) : null;
       const rets = []; for (let i = 1; i < s.length; i++) rets.push(Math.log(val(s[i].close) / val(s[i - 1].close)));
       const vol = rets.length > 4 ? R2(std(rets) * Math.sqrt(52) * 100) : null;
+      // previous close: the daily bars of the market board where it has the pair (as in FXC 4), else the quote's own
+      const wb = (wt || []).find((x) => x.sym === sym || x.sym === sym.slice(3)), pc = wb && isN(wb.prev) ? wb.prev : r.prev_close;
       const p = bis ? (pol || []).find((x) => x.code === bis) : null;
       // TRY: the CBRT's effective funding rate (AWFC), which is what TRY deposits and repo actually earn; it has sat
       // well above the policy rate whenever the one-week repo auctions are paused
       const aw = code === 'TRY' ? (((dash.data('rates').data || {}).rows || dash.data('rates').data || []).filter ? (((dash.data('rates').data || {}).rows || dash.data('rates').data || []).filter((x) => x && isN(x.aofm)).slice(-1)[0] || {}).aofm : null) : null, rate = isN(aw) ? aw : p ? p.rate : null;
       const carry = isN(rate) && isN(us3m) ? R2(rate - us3m) : null;
       const lo = inv ? r.week_52_low : 1 / r.week_52_high, hi = inv ? r.week_52_high : 1 / r.week_52_low; // in value terms
-      return { code, name, region, sym, quote: r.current_price, inv, d1: isN(r.prev_close) && r.prev_close > 0 && Math.abs(r.current_price / r.prev_close - 1) < 0.15 ? R2((v0 / val(r.prev_close) - 1) * 100) : null, w1: chg(back('w1')), m1: chg(back('m1')), m3: chg(back('m3')), m6: chg(back('m6')), vol, policy: rate, awfc: isN(aw), carry, carry_vol: carry != null && vol ? R2(carry / vol) : null, pos52: hi > lo ? R2((v0 - lo) / (hi - lo) * 100) : null, spark: s.map((x) => val(x.close)) };
+      return { code, name, region, sym, quote: r.current_price, inv, d1: isN(pc) && pc > 0 && Math.abs(r.current_price / pc - 1) < 0.15 ? R2((v0 / val(pc) - 1) * 100) : null, w1: chg(back('w1')), m1: chg(back('m1')), m3: chg(back('m3')), m6: chg(back('m6')), vol, policy: rate, awfc: isN(aw), carry, carry_vol: carry != null && vol ? R2(carry / vol) : null, pos52: hi > lo ? R2((v0 - lo) / (hi - lo) * 100) : null, spark: s.map((x) => val(x.close)) };
     }).filter(Boolean);
   } });
 
