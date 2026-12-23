@@ -15,25 +15,29 @@
   const tryZero = (T) => { const c = curveFor('TRY-TLREF'); return c ? c.zero(Math.max(T, 1 / 365)) * 100 : 38; };
   const usdZero = (T) => { const c = curveFor('USD-SOFR'); return c ? c.zero(Math.max(T, 1 / 365)) * 100 : 4; };
   const etPx = (s) => { const r = rows('et_tbl').find((x) => x.sym === s); return r ? r.px : null; };
-  const etVol = (s) => { const r = rows('et_tbl').find((x) => x.sym === s); return r && isN(r.vol) ? r.vol : null; };
+  // default volatility: listed options at the money, the expiry nearest to the chosen one (src/pricing4.js); otherwise the last year's daily closes
+  const chVol = (s, T) => { const o = window.TTopt, u = o && o.chains().und[s]; if (!u) return null; const e = u.exps.slice().sort((a, b) => Math.abs(a.T - T) - Math.abs(b.T - T))[0], v = e && o.ivAt(o.smile(e), e.F); return isN(v) ? v * 100 : null; };
+  let RHc = null; const hs = (s) => { const raw = (window.TT_RAW || {}).risk_hist || ''; if (!RHc || RHc.k !== raw.length) { let v = {}; try { v = JSON.parse(raw).series || {}; } catch (e) { v = {}; } RHc = { k: raw.length, v }; } return RHc.v[s] || []; };
+  const hLast = (s) => { const h = hs(s); return h.length ? h[h.length - 1][1] : null; }, hVol = (s) => { const h = hs(s); if (h.length < 60) return null; const r = []; for (let i = 1; i < h.length; i++) r.push(Math.log(h[i][1] / h[i - 1][1])); return d3.deviation(r) * Math.sqrt(252) * 100; };
+  const wPx = (s) => { const r = rows('watch').find((x) => x.sym === s); return r && isN(r.last) ? r.last : r && isN(r.px) ? r.px : hLast(s); };
 
   // ---------- OVME ----------
   const UND = {
     usdtry: { n: 'USD/TRY (OVML · Garman-Kohlhagen)', S: () => meta('fx_fwd', 'spot_usdtry'), r: tryZero, q: usdZero, vol: () => Math.max(meta('fx_fwd', 'vol1y') || 0, 8), qn: 'USD rate %' },
     eurtry: { n: 'EUR/TRY (OVML)', S: () => meta('fx_fwd', 'spot_eurtry'), r: tryZero, q: () => 2, vol: () => Math.max(meta('fx_fwd', 'eur_vol90') || 0, 9), qn: 'EUR rate %' },
-    eurusd: { n: 'EUR/USD (OVML)', S: () => { const r = rows('fx_tbl').find((x) => /EUR\/USD/.test(x.name || x.pair || '')); return r ? (r.px || r.last) : 1.08; }, r: usdZero, q: () => 2, vol: () => 7, qn: 'EUR rate %' },
-    gram: { n: 'Gram gold (TRY)', S: () => { const g = rows('cm_gold_try')[0]; return g ? g.gram : null; }, r: tryZero, q: () => 0, vol: () => 18, qn: 'lease rate %' },
-    xu100: { n: 'BIST 100', S: () => { const b = dash.data('bist'); const v = b.status === 'ok' && b.data ? parseFloat(b.data.value) : null; return isN(v) ? v : null; }, r: tryZero, q: () => 2, vol: () => 30, qn: 'dividend yield %' },
-    spy: { n: 'SPY (S&P 500 ETF)', S: () => etPx('SPY'), r: usdZero, q: () => 1.2, vol: () => etVol('SPY') || 18, qn: 'dividend yield %' },
-    qqq: { n: 'QQQ (Nasdaq-100 ETF)', S: () => etPx('QQQ'), r: usdZero, q: () => 0.6, vol: () => etVol('QQQ') || 22, qn: 'dividend yield %' },
-    gld: { n: 'GLD (gold ETF)', S: () => etPx('GLD'), r: usdZero, q: () => 0, vol: () => etVol('GLD') || 16, qn: 'lease rate %' },
+    eurusd: { n: 'EUR/USD (OVML)', S: () => { const r = rows('fx_tbl').find((x) => /EUR\/USD/.test(x.name || x.pair || '')); return r && isN(r.px || r.last) ? (r.px || r.last) : wPx('EURUSD=X') || 1.08; }, r: usdZero, q: () => 2, vol: () => hVol('EURUSD=X') || 7, qn: 'EUR rate %' },
+    gram: { n: 'Gram gold (TRY)', S: () => { const g = rows('cm_gold_try')[0]; return g ? g.gram : null; }, r: tryZero, q: () => 0, vol: (T) => chVol('GLD', T) || hVol('GLD') || 18, qn: 'lease rate %' },
+    xu100: { n: 'BIST 100', S: () => { const b = dash.data('bist'); const v = b.status === 'ok' && b.data ? parseFloat(b.data.value) : null; return isN(v) ? v : wPx('XU100.IS'); }, r: tryZero, q: () => 2, vol: () => hVol('XU100.IS') || 30, qn: 'dividend yield %' },
+    spy: { n: 'SPY (S&P 500 ETF)', S: () => etPx('SPY'), r: usdZero, q: () => 1.2, vol: (T) => chVol('SPY', T) || 18, qn: 'dividend yield %' },
+    qqq: { n: 'QQQ (Nasdaq-100 ETF)', S: () => etPx('QQQ'), r: usdZero, q: () => 0.6, vol: (T) => chVol('QQQ', T) || 22, qn: 'dividend yield %' },
+    gld: { n: 'GLD (gold ETF)', S: () => etPx('GLD'), r: usdZero, q: () => 0, vol: (T) => chVol('GLD', T) || 16, qn: 'lease rate %' },
     custom: { n: 'Custom', S: () => 100, r: () => 5, q: () => 0, vol: () => 20, qn: 'q %' },
   };
   const O = { und: 'usdtry', S: null, K: null, days: 90, vol: null, r: null, q: null, cp: 'call', ex: 'european', pay: 'vanilla', btype: 'uo', H: '', model: 'bs',
     v0: '', kappa: 2, theta: '', sv: 0.3, rho: -0.5, paths: 20000, init: false };
   const def = (keepK) => {
     const u = UND[O.und], T = O.days / 365, S = u.S(); O.S = isN(S) ? +S.toFixed(S > 1000 ? 2 : 4) : 100;
-    O.r = +(u.r(T) || 0).toFixed(3); O.q = +(u.q(T) || 0).toFixed(3); O.vol = +(u.vol() || 20).toFixed(2);
+    O.r = +(u.r(T) || 0).toFixed(3); O.q = +(u.q(T) || 0).toFixed(3); O.vol = +(u.vol(T) || 20).toFixed(2);
     if (!keepK) { const F = O.S * Math.exp((O.r - O.q) / 100 * T); const st = O.S > 1000 ? 100 : O.S > 100 ? 1 : O.S > 10 ? 0.5 : 0.005; O.K = +(Math.round(F / st) * st).toFixed(4); }
   };
   const hp = () => { const v = O.vol / 100; return { v0: num(O.v0, v * v), kappa: num(O.kappa, 2), theta: num(O.theta, v * v), sigma: Math.max(num(O.sv, 0.5), 1e-4), rho: Math.max(-0.999, Math.min(0.999, num(O.rho, -0.5))) }; };
@@ -57,14 +61,17 @@
     const vu = value(Object.assign({}, b, { vol: O.vol + 1 }), model), th = value(Object.assign({}, b, { T: T - 1 / 365 }), model);
     return { pv: v0.pv, se: v0.se, delta: up && dn ? (up.pv - dn.pv) / (2 * h) : null, gamma: up && dn ? (up.pv - 2 * v0.pv + dn.pv) / (h * h) : null, vega: vu ? vu.pv - v0.pv : null, theta: th ? th.pv - v0.pv : null };
   };
+  window.TTovme = () => O;
   const MODELS = [['bs', 'Black-Scholes(-Merton)'], ['crr', 'Binomial (CRR)'], ['heston', 'Heston'], ['mc', 'Monte Carlo (GBM)'], ['mch', 'Monte Carlo (Heston)']];
-  const redraw = () => ['ovme-out', 'ovme-cmp', 'ovme-chart', 'ovsm-grid', 'ovme-k'].forEach((n) => dash.draw(n));
+  const redraw = () => ['ovme-out', 'ovme-cmp', 'ovme-chart', 'ovsm-grid', 'ovme-k'].forEach((n) => dash.draw(n)) || (window.TTstr && window.TTstr());
   dash.draw('ovme-ctl', (box) => {
     if (box.dataset.built) return; box.dataset.built = '1'; if (!O.init) { def(); O.init = true; }
     const inputs = {};
+    // option chains load after the page: take the priced volatility over as soon as it is there, unless one was typed in
+    document.addEventListener('tt-data', () => { if (O.tv) return; const v = UND[O.und].vol(O.days / 365); if (isN(v) && +v.toFixed(2) !== O.vol) { O.vol = +v.toFixed(2); if (inputs.vol) inputs.vol.value = O.vol; redraw(); } });
     const f = (lbl, key, ch, ph) => { let inp; if (ch) { inp = el('select'); ch.forEach(([v, t]) => inp.appendChild(el('option', { value: v, text: t }))); } else inp = el('input', { type: 'text', placeholder: ph || '' });
       inp.value = O[key] == null ? '' : O[key]; inputs[key] = inp; const lab = el('label', { text: lbl }, [inp]);
-      inp.addEventListener('change', () => { O[key] = ch ? inp.value : (inp.value === '' ? '' : num(inp.value, O[key])); if (key === 'und' || key === 'days') { def(key === 'days'); ['S', 'K', 'r', 'q', 'vol'].forEach((k) => { inputs[k].value = O[k]; }); qL(); } redraw(); });
+      inp.addEventListener('change', () => { O[key] = ch ? inp.value : (inp.value === '' ? '' : num(inp.value, O[key])); if (key === 'vol') O.tv = true; if (key === 'und') O.tv = false; if (key === 'und' || key === 'days') { def(key === 'days'); ['S', 'K', 'r', 'q', 'vol'].forEach((k) => { inputs[k].value = O[k]; }); qL(); } redraw(); });
       box.appendChild(lab); return lab; };
     f('Underlying', 'und', Object.entries(UND).map(([k, u]) => [k, u.n])); f('Spot', 'S'); f('Strike', 'K'); f('Days to expiry', 'days'); f('Vol % (BS/CRR/MC; Heston ATM)', 'vol');
     f('Domestic rate % (cont.)', 'r'); const ql = f('q %', 'q'); const qL = () => { ql.firstChild.textContent = UND[O.und].qn + ' (cont.)'; }; qL();
@@ -79,7 +86,7 @@
     const g = greeks(O.model); const note = O.pay !== 'vanilla' && !/^mc/.test(O.model) ? 'Exotic payoffs need Monte Carlo.' : O.ex === 'american' && O.model !== 'crr' ? 'American exercise needs the binomial tree.' : null;
     if (!g) { box.textContent = note || 'Check the inputs.'; return; }
     kvGrid(box, [['Value', N(g.pv, dp()) + (isN(g.se) ? ' ± ' + N(g.se, dp()) : '')], ['% of spot', N(g.pv / O.S * 100, 3) + '%'], ['Delta', N(g.delta, 4)], ['Gamma', N(g.gamma, 6)], ['Vega (1 vol pt)', N(g.vega, dp())], ['Theta (1 day)', N(g.theta, dp())],
-      ['Forward', N(O.S * Math.exp((O.r - O.q) / 100 * O.days / 365), dp())], ['Model', (MODELS.find((m) => m[0] === O.model) || [])[1]]]);
+      ['Forward', N(O.S * Math.exp((O.r - O.q) / 100 * O.days / 365), dp())], ['Model', (MODELS.find((m) => m[0] === O.model) || [])[1]], ...(() => { const mk = O.und === 'usdtry' && window.TThorz && window.TThorz.usdAt ? window.TThorz.usdAt('fwd', O.days) : null; return isN(mk) ? [['VİOP future, same day', N(mk, dp())]] : []; })()]);
   });
   dash.draw('ovme-cmp', (tb) => {
     tb.replaceChildren(); if (!O.init) return; const T = O.days / 365, b = { S: O.S, vol: O.vol, T };

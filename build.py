@@ -166,6 +166,7 @@ def main():
 <script>{read('src/alerts.js')}</script>
 <script>{read('src/fxpath.js')}</script>
 <script>{read('src/mmx.js')}</script>
+<script>{read('src/dvx.js')}</script>
 <script>{read('src/views.js')}</script>
 <script>{read('src/trade.js')}</script>
 <script>{read('src/fill.js')}</script>

@@ -14,7 +14,7 @@
   const mo = (s) => { const m = /(\d{4})-(\d{2})/.exec(String(s)); return m ? ['', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2]] + ' ' + m[1].slice(2) : s; };
   kv('vx-k-f', (r) => N(r.price, 2)); kv('vx-k-f-c', (r) => r.code + ' · ' + mo(r.expiry) + ' · ' + r.days + ' days · day ' + PC(r.change));
   kv('vx-k-b', (r) => (r.basis > 0 ? '+' : '') + N(r.basis, 2)); kv('vx-k-b-c', (r) => 'spot ' + N(r.spot, 2) + ' · ' + PC(r.basis_pct) + (r.basis < 0 ? ' · futures at a discount' : ''));
-  kv('vx-k-c', (r) => N(r.carry_pct, 1) + '%'); kv('vx-k-c-c', (r) => 'TLREF ' + N(+meta('tlref'), 2) + '% · gap ' + PP(r.carry_vs_tlref) + ' pp' + (r.carry_vs_tlref < -3 ? ' · cheap' : r.carry_vs_tlref > 3 ? ' · rich' : ''));
+  // vx-k-c (cost of rolling) is drawn by src/dvx.js: index futures trade after the index closes, so future minus index says little about the rate
   kv('vx-k-v', (r) => 'TRY ' + N(r.volume_tl / 1e9, 2) + ' bn'); kv('vx-k-v-c', () => 'front XU030 contract, daily volume · ' + (meta('updated') || '—'));
   dash.draw('vx-tbl', (tb) => {
     tb.replaceChildren(); const r = rows();

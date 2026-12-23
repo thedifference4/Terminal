@@ -24,7 +24,7 @@
     Object.entries(o.und).forEach(([s, u]) => {
       const q = (DIV[s] || 0) / 100;
       out.und[s] = { spot: u.spot, q, asof: u.asof || o.asof, exps: u.exps.map((e) => {
-        const T = Math.max((Date.parse(e.exp + 'T21:00:00Z') - Date.now()) / 864e5 / 365, 1 / 365), r = usdR(T), D = Math.exp(-r * T);
+        const tq = Date.parse(String(u.asof || o.asof).replace(' ', 'T') + ':00+03:00'), T = Math.max((Date.parse(e.exp + 'T21:00:00Z') - (isFinite(tq) ? tq : Date.now())) / 864e5 / 365, 1 / 365), r = usdR(T), D = Math.exp(-r * T);
         // forward implied by put-call parity on the strikes nearest the spot (median), instead of an assumed dividend yield
         const mid = (x) => x && x[1] > 0 && x[2] > 0 ? (x[1] + x[2]) / 2 : null;
         const pm = new Map((e.p || []).map((x) => [x[0], mid(x)]));
@@ -59,6 +59,7 @@
     s3.addEventListener('change', () => { OM.range = +s3.value; dash.draw('omon-tbl'); });
     box.append(el('label', { text: 'Underlying' }, [s1]), el('label', { text: 'Expiry' }, [s2]), el('label', { text: 'Strikes' }, [s3]));
   });
+  window.TTopt = { chains, smile, ivAt, ivAtDelta };
   const curExp = () => { const c = chains(), u = c.und[OM.und]; return u ? { u, e: u.exps.find((x) => x.exp === OM.exp) || u.exps[0] } : null; };
   dash.draw('omon-k', (box) => {
     const x = curExp(); if (!x) { box.replaceChildren(); return; } const { u, e } = x, sm = smile(e), atm = ivAt(sm, e.F);
@@ -75,6 +76,7 @@
       const itmC = k < u.spot, itmP = k > u.spot;
       [[c.bid, 2], [c.ask, 2], [c.iv != null ? c.iv * 100 : null, 1], [c.delta, 2], [c.oi, 0]].forEach(([v, d]) => cell(tr, N(v, d), 'r' + (itmC ? ' yl' : '')));
       cell(tr, N(k, k < 100 ? 1 : 0), 'hi'); [[p.bid, 2], [p.ask, 2], [p.iv != null ? p.iv * 100 : null, 1], [p.delta, 2], [p.oi, 0]].forEach(([v, d]) => cell(tr, N(v, d), 'r' + (itmP ? ' yl' : ''))); });
+    const bx = tb.closest('.tw'), ar = [...tb.rows].find((r) => r.style.background); if (bx && ar) bx.scrollTop = Math.max(0, ar.offsetTop - bx.clientHeight / 2); // open at the money
   });
 
   // ---------- OVDV ----------
