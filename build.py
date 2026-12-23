@@ -142,6 +142,7 @@ def main():
 <script>{read('src/bonddesk.js')}</script>
 <script>{read('src/today.js')}</script>
 <script>{read('src/corpbond.js')}</script>
+<script>{read('src/corpeuro.js')}</script>
 <script>{read('src/pricing4.js')}</script>
 <script>{read('src/treasury.js')}</script>
 <script>{read('src/mmdesk.js')}</script>

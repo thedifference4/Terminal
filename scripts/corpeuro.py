@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Eurobonds of Turkish banks, companies and municipalities for FIXED INCOME > CORP.
+"""Eurobonds of Turkish banks, companies and municipalities for FIXED INCOME > EUCO.
 
 Source: the "Anleihen / Global Bonds" price list DenizBank AG (Vienna) publishes as a PDF for its customers: indicative clean bid and ask,
 mid yield, maturity, call type and rating per ISIN. The file name changes with every edition, so the link is read from the bank's public
