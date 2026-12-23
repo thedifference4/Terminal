@@ -236,7 +236,8 @@
       const tr = tb.insertRow(); cell(tr, r.sym, 'yl'); cell(tr, r.name, 'hi'); cell(tr, N(r.px, 2), 'r');
       ['1w', '1m', '3m', 'ytd', '1y'].forEach((w) => { const v = r[p + w]; const td = cell(tr, PC(v), 'r'); td.style.background = heat(v, w === '1w' ? 6 : w === '1m' ? 12 : 30); });
       rangeBar(tr.insertCell(), r.lo, r.hi, r.px); tone(cell(tr, PC(r.from_hi), 'r'), r.from_hi);
-      cell(tr, r.pe == null ? '—' : N(r.pe, 1), 'r'); cell(tr, r.dy == null ? '—' : N(r.dy, 2) + '%', 'r');
+      cell(tr, r.pe == null || r.pe < 6 || ['VXUS'].includes(r.sym) ? '—' : N(r.pe, 1), 'r'); // the feed mixes currencies for emerging-market funds (EWZ 0.2, EEM 4)
+      cell(tr, r.dy == null ? '—' : N(r.dy, 2) + '%', 'r');
     });
   });
 

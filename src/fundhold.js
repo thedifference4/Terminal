@@ -5,11 +5,12 @@
   const P = window.TTparse;
   dash.loader('fund_hold_top', { description: '', fn: P.tsv });
   const isN = (v) => typeof v === 'number' && isFinite(v);
-  const N = (v, d) => isN(v) ? v.toLocaleString('tr-TR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }) : '—';
-  const BN = (v) => !isN(v) ? '—' : Math.abs(v) >= 1e9 ? N(v / 1e9, 2) + ' mr' : Math.abs(v) >= 1e6 ? N(v / 1e6, 1) + ' mn' : N(v / 1e3, 0) + ' bin';
+  const N = (v, d) => isN(v) ? v.toLocaleString('en-US', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }) : '—';
+  const BN = (v) => !isN(v) ? '—' : Math.abs(v) >= 1e9 ? N(v / 1e9, 2) + 'bn' : Math.abs(v) >= 1e6 ? N(v / 1e6, 1) + 'm' : N(v / 1e3, 0) + 'k';
   const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
   const CLS_EN = { 'Hisse': 'Equities', 'Yabancı menkul': 'Foreign securities', 'Fon': 'Funds', 'BYF': 'ETFs', 'Devlet borçlanma': 'Government debt', 'Özel sektör borçlanma': 'Corporate debt', 'Kira sertifikası': 'Lease certificates', 'Eurobond': 'Eurobonds', 'Para piyasası': 'Money market', 'Döviz': 'FX', 'Değerli maden': 'Precious metals', 'Türev': 'Derivatives', 'Ödünç verilen': 'Securities lent', 'Diğer': 'Other' };
-  const EN = (k) => CLS_EN[k] || k;
+  const EN = (k) => ({ Mevduat: 'Deposits', Repo: 'Repo' })[k] || CLS_EN[k] || k;
+  const per = (p) => String(p || '—').replace(/^(\d{4}) (\d+)\. Ay$/, (_, y, m) => window.TTmY(y + '-' + String(m).padStart(2, '0'))).replace(/^(\d{4}) (\d+)\. Hafta$/, 'week $2, $1');
   const COL = { 'Hisse': '#ffa028', 'Yabancı menkul': '#ff6b9a', 'Fon': '#c86bff', 'BYF': '#a78bfa', 'Devlet borçlanma': '#3cc8f0', 'Özel sektör borçlanma': '#2ea8d8', 'Kira sertifikası': '#5fd3c4', 'Eurobond': '#6aa8ff',
     'Repo': '#8a8a8a', 'Mevduat': '#2ee66b', 'Para piyasası': '#9bd85f', 'Değerli maden': '#ffd23c', 'Türev': '#e8e8e8', 'Döviz': '#7fe0ff', 'Ödünç verilen': '#666', 'Diğer': '#555' };
   const st = { data: null, loading: false, err: '', fund: '', stock: '', cls: '' };
@@ -44,8 +45,8 @@
     const t = rows('fund_hold_top')[0];
     const set = (k, v) => { const x = el.querySelector('[data-k="' + k + '"]'); if (x) x.textContent = v; };
     set('n', st.data ? N(ok.length) : st.loading ? '…' : '—');
-    set('nc', st.data ? 'okunan rapor · ' + N(all.length) + ' fon tarandı' : st.err ? 'could not be loaded: ' + st.err : 'loading');
-    set('top', t ? t.symbol : '—'); set('topc', t ? N(t.funds) + ' fonda · ' + BN(t.value) + ' TL' : '—');
+    set('nc', st.data ? 'reports read · ' + N(all.length) + ' funds checked' : st.err ? 'could not be loaded: ' + st.err : 'loading');
+    set('top', t ? t.symbol : '—'); set('topc', t ? N(t.funds) + ' funds · ' + BN(t.value) + ' TL' : '—');
     set('scan', st.data ? N(all.filter((f) => f.status !== 'ok').length) : '—');
     set('upd', st.data ? String(st.data.updated || '').replace(/^\d{4}-(\d{2})-(\d{2})/, '$2.$1') : '—');
   });
@@ -72,8 +73,8 @@
     const b = document.createElement('div'); b.style.cssText = 'display:flex;flex-wrap:wrap;gap:14px;align-items:baseline';
     const add = (l, v, cls) => { const s = document.createElement('span'); s.innerHTML = '<span class="mu">' + l + '</span> '; const x = document.createElement('b'); x.textContent = v; if (cls) x.className = cls; s.appendChild(x); b.appendChild(s); };
     add('', c + ' · ' + (meta.name || f.title || ''), 'yl');
-    add('Kategori', meta.category || '—'); add('Rapor', (f.period || '—') + ' · ' + String(f.date || '').slice(0, 10));
-    add('Fund total value', BN(f.nav || +meta.size) + ' TL'); add('Kalem', N((f.rows || []).length));
+    add('Category', window.TTfcat(meta.category) || '—'); add('Report', per(f.period) + ' · ' + String(f.date || '').slice(0, 10));
+    add('Fund total value', BN(f.nav || +meta.size) + ' TL'); add('Lines', N((f.rows || []).length));
     if (isN(f.sum)) add('Total weight', N(f.sum, 1) + '%', Math.abs(f.sum - 100) > 8 ? 'dn' : 'mu');
     el.appendChild(b);
     if (f.status !== 'ok') { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'This fund’s latest report could not be read (' + f.status + (f.file ? ', ' + f.file : '') + '). It may have been uploaded to KAP as an image or use a different template.'; el.appendChild(p); }
@@ -121,11 +122,11 @@
     const s = st.stock || (rows('fund_hold_top')[0] || {}).symbol; if (!s) return; const nm = names(); const out = [];
     okFunds().forEach(([c, f]) => { let w = 0, v = 0; f.rows.forEach((r) => { if (r[1] === s && r[0] === 'Hisse') { w += r[4] || 0; v += r[5] || 0; } }); if (w > 0) out.push({ c, w, v, f }); });
     out.sort((a, b) => b.v - a.v);
-    if (!out.length) { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.className = 'mu'; td.textContent = s + ' okunan fon raporlarının hiçbirinde yok.'; return; }
+    if (!out.length) { const td = tb.insertRow().insertCell(); td.colSpan = 6; td.className = 'mu'; td.textContent = s + ' is in none of the fund reports read.'; return; }
     out.slice(0, 150).forEach((x) => {
       const tr = tb.insertRow(); const m = nm.get(x.c) || {};
       const c = cell(tr, x.c, 'hi'); c.style.cursor = 'pointer'; c.onclick = () => { st.fund = x.c; st.cls = ''; redraw(); const p = document.querySelector('[data-draw="fh-tbl"]'); if (p) p.closest('.pn').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-      cell(tr, (m.name || x.f.title || '').slice(0, 64), ''); cell(tr, m.category || '—', 'mu');
+      cell(tr, (m.name || x.f.title || '').slice(0, 64), ''); cell(tr, window.TTfcat(m.category) || '—', 'mu').style.whiteSpace = 'normal';
       cell(tr, N(x.w, 2) + '%', 'r'); cell(tr, BN(x.v), 'r'); cell(tr, String(x.f.date || '').slice(0, 10), 'mu');
     });
   });

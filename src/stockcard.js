@@ -11,7 +11,7 @@
   const LABEL = (s) => !isN(s) ? '—' : s > 0.5 ? 'Strong positive' : s >= 0.1 ? 'Positive' : s <= -0.5 ? 'Strong negative' : s <= -0.1 ? 'Negative' : 'Neutral';
   const COLOR = (s) => !isN(s) ? '#2a2a2a' : s > 0.5 ? '#0f8a3c' : s >= 0.3 ? '#16723a' : s >= 0.1 ? '#22543a' : s > -0.1 ? '#3a3a3a' : s > -0.3 ? '#5c2a2a' : s > -0.5 ? '#8a2626' : '#c42020';
   const VOTES = [['v_sma20', 'SMA20'], ['v_sma50', 'SMA50'], ['v_sma200', 'SMA200'], ['v_st', 'Supertrend'], ['v_adx', 'ADX/DMI'], ['v_ichi', 'Ichimoku'], ['v_psar', 'Parabolic SAR'],
-    ['v_rsi', 'RSI(14)'], ['v_stoch', 'Stokastik'], ['v_cci', 'CCI(20)'], ['v_macd', 'MACD'], ['v_mom', 'Momentum'], ['v_mfi', 'MFI(14)'], ['v_obv', 'OBV']];
+    ['v_rsi', 'RSI(14)'], ['v_stoch', 'Stochastic'], ['v_cci', 'CCI(20)'], ['v_macd', 'MACD'], ['v_mom', 'Momentum'], ['v_mfi', 'MFI(14)'], ['v_obv', 'OBV']];
   const HEAT = { hb: ['heat_bist', 'BIST 100', 'bist'], hx: ['heat_bistx', 'BIST ex-100', 'bist'], hn: ['heat_ndx', 'Nasdaq-100', 'us'], hu: ['heat_usx', 'US · ex-NDX', 'us'] };
   const rows = (id) => { const d = dash.data(id); return d && d.status === 'ok' && Array.isArray(d.data) ? d.data : []; };
   const find = (id, s) => rows(id).find((r) => String(r.symbol) === s);
@@ -59,7 +59,7 @@
       '<div class="sc-top"><div class="sc-px">' + N(price) + ' <small>' + (cur === '$' ? 'USD' : 'TL') + '</small></div>' +
       [['1D', t.chg1d], ['1W', t.chg1w], ['1M', t.chg1m]].map(([l, v]) => '<div class="sc-ch"><span>' + l + '</span><b class="' + ud(v) + '">' + PC(v) + '</b></div>').join('') +
       (isN(f.mcap) ? '<div class="sc-ch"><span>Market cap</span><b>' + BN(f.mcap, cur) + '</b></div>' : '') +
-      (isN(t.hi52) ? '<div class="sc-ch"><span>52H zirveden</span><b class="' + ud(t.hi52) + '">' + PC(t.hi52) + '</b></div>' : '') + '</div>' +
+      (isN(t.hi52) ? '<div class="sc-ch"><span>From 52W high</span><b class="' + ud(t.hi52) + '">' + PC(t.hi52) + '</b></div>' : '') + '</div>' +
       '<div class="sc-gs">' + gauge(comb, 'Combined (½ technical + ½ fundamental)') + gauge(tech, 'Technical rating') + gauge(fund, 'Fundamental score ' + (isN(f.fscore) ? N(f.fscore, 0) + '/100' : '')) + '</div><div class="sc-chart"></div>';
     // technical
     let L1 = '<div><h3>TECHNICAL</h3>';
@@ -67,19 +67,19 @@
       L1 += '<div class="sc-votes">' + VOTES.filter(([k]) => isN(t[k])).map(([k, n]) => '<span class="' + (t[k] > 0 ? 'up' : t[k] < 0 ? 'dn' : 'mu') + '">' + (t[k] > 0 ? '▲' : t[k] < 0 ? '▼' : '•') + ' ' + n + '</span>').join('') + '</div>' +
         tbl([['Trend / oscillator rating', S(t.ma_rating) + ' / ' + S(t.osc_rating)],
           ['RSI(14)', N(t.rsi, 1) + (isN(t.rsi) ? (t.rsi >= 70 ? ' · overbought' : t.rsi <= 30 ? ' · oversold' : '') : ''), isN(t.rsi) ? (t.rsi >= 70 ? 'dn' : t.rsi <= 30 ? 'up' : '') : ''],
-          ['Stokastik %K · CCI · MFI', N(t.stoch_k, 0) + ' · ' + N(t.cci, 0) + ' · ' + N(t.mfi, 0)],
+          ['Stochastic %K · CCI · MFI', N(t.stoch_k, 0) + ' · ' + N(t.cci, 0) + ' · ' + N(t.mfi, 0)],
           ['ADX (+DI / −DI)', isN(t.adx) ? N(t.adx, 0) + ' (' + N(t.pdi, 0) + ' / ' + N(t.mdi, 0) + ')' + (t.adx >= 25 ? (t.pdi > t.mdi ? ' · strong uptrend' : ' · strong downtrend') : '') : '—'],
           ['MACD histogram', N(t.macd_hist, 3), ud(t.macd_hist)],
           ['Distance to the 20/50/200-day averages', PC(vs(t.ma20)) + ' / ' + PC(vs(t.ma50)) + ' / ' + PC(vs(t.ma200))],
           ['Ichimoku · Supertrend · SAR', (isN(t.ichimoku) ? (t.ichimoku > 0 ? 'above cloud' : t.ichimoku < 0 ? 'below cloud' : 'in cloud') : '—') + ' · ' + (isN(t.supertrend) ? (t.supertrend > 0 ? '▲' : '▼') : '—') + ' · ' + (isN(t.psar) ? (t.price > t.psar ? '▲ ' : '▼ ') + N(t.psar) : '—')],
           ['Bollinger %B · ATR %', N(t.bbp, 2) + ' · ' + N(t.atrp, 1)],
-          ['Hacim (20G ortalamaya)', isN(t.relvol) ? N(t.relvol, 1) + '×' : '—', isN(t.relvol) && t.relvol >= 2 ? 'yl' : ''],
+          ['Volume (against 20-day average)', isN(t.relvol) ? N(t.relvol, 1) + '×' : '—', isN(t.relvol) && t.relvol >= 2 ? 'yl' : ''],
           ['SMA50 / SMA200 cross', t.cross === 'golden' ? 'Golden cross (last 10 days)' : t.cross === 'death' ? 'Death cross (last 10 days)' : '—', t.cross === 'golden' ? 'up' : t.cross === 'death' ? 'dn' : ''],
-          ['Trend', esc(t.trend || '—')]]);
+          ['Trend', esc({ 'yükseliş': 'rising', 'düşüş': 'falling', yatay: 'flat' }[t.trend] || t.trend || '—')]]);
     } else L1 += '<p class="note">This stock is not in the technical heat-map universe.</p>';
     L1 += '</div>';
     // fundamentals
-    let R1 = '<div><h3>TEMEL' + (f.fsrc === 'K' ? ' · KAP ' + PER(f.fper) + ' · trailing 12 months' : f.fsrc === 'T' ? ' · TradingView' : '') + '</h3>';
+    let R1 = '<div><h3>FUNDAMENTAL' + (f.fsrc === 'K' ? ' · KAP ' + PER(f.fper) + ' · trailing 12 months' : f.fsrc === 'T' ? ' · TradingView' : '') + '</h3>';
     if (o.fa) {
       R1 += '<div class="sc-ps">' + pill(f.s_val, 'Valuation') + pill(f.s_prof, 'Profitability') + pill(f.s_growth, 'Growth') + pill(f.s_health, 'Health') + pill(f.s_cash, 'Cash flow') + '</div>' +
         '<table class="tb"><thead><tr><th></th><th class="r">Stock</th><th class="r">Sector median</th></tr></thead>' +

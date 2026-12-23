@@ -35,7 +35,7 @@
     if (!st.d) { load(); el.innerHTML = '<div><div class="l">ETF</div><div class="v">' + (st.err ? 'no data' : 'loading…') + '</div><div class="c">' + (st.err || 'data/etfall.json') + '</div></div>'; return; }
     const R = st.d.rows, us = R.filter((x) => x.m === 'etf'), tr = R.filter((x) => x.m === 'bist'), f = followed(), nw = us.filter((x) => !f.has(x.s)).length;
     const aum = d3.sum(us, (x) => x.aum || 0), best = R.filter((x) => isN(x.ytd)).sort((a, b) => b.ytd - a.ytd)[0];
-    el.innerHTML = [['ETFS', N(R.length, 0), us.length + ' US · ' + tr.length + ' BIST'], ['NOT IN MONITOR', N(nw, 0), 'US ETFs outside the ETF monitor'], ['TOTAL AUM (US)', BN(aum), 'ETFs on this list'], ['BEST YTD', best ? best.s : '—', best ? PC(best.ytd) + ' · ' + String(best.n || '').slice(0, 30) : ''], ['UPDATED', String(st.d.asof || '').slice(5).replace(/^(\d\d)-(\d\d)/, '$2.$1'), 'TradingView · İstanbul saati']]
+    el.innerHTML = [['ETFS', N(R.length, 0), us.length + ' US · ' + tr.length + ' BIST'], ['NOT IN MONITOR', N(nw, 0), 'US ETFs outside the ETF monitor'], ['TOTAL AUM (US)', BN(aum), 'ETFs on this list'], ['BEST YTD', best ? best.s : '—', best ? PC(best.ytd) + ' · ' + String(best.n || '').slice(0, 30) : ''], ['UPDATED', String(st.d.asof || '').slice(5).replace(/^(\d\d)-(\d\d)/, '$2.$1'), 'TradingView · Istanbul time']]
       .map(([l, v, c]) => `<div><div class="l">${l}</div><div class="v">${v}</div><div class="c">${c}</div></div>`).join('');
   });
   dash.draw('ea-ctl', (el) => {
