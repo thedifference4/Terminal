@@ -22,9 +22,9 @@
   // normal CDF (Abramowitz–Stegun 26.2.17)
   const Phi = (x) => { const t = 1 / (1 + 0.2316419 * Math.abs(x)); const d = 0.3989423 * Math.exp(-x * x / 2); const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; };
   const PhiInv = (p) => { let lo = -8, hi = 8; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (Phi(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; };
-  const st = { vol: 'vol1y', custom: 10, mat: null, step: 100, K: null };
-  const VOLS = [['vol30', '30D'], ['vol90', '90D'], ['vol1y', '1Y'], ['vol_ewma', 'EWMA'], ['stress', 'Stress 15%'], ['custom', 'Custom']];
-  const sigma = () => { if (st.vol === 'stress') return 15; if (st.vol === 'custom') return st.custom; const v = meta('fx_fwd', st.vol); return isN(v) ? v : null; };
+  const st = { vol: 'long', custom: 10, mat: null, step: 100, K: null };
+  const VOLS = [['long', 'Since 2004'], ['vol30', '30D'], ['vol90', '90D'], ['vol1y', '1Y'], ['vol_ewma', 'EWMA'], ['stress', 'Stress 15%'], ['custom', 'Custom']];
+  const sigma = () => { if (st.vol === 'stress') return 15; if (st.vol === 'custom') return st.custom; if (st.vol === 'long') { const l = window.TTfxVol && window.TTfxVol(); return isN(l) ? l : 15; } const v = meta('fx_fwd', st.vol); return isN(v) ? v : null; };
   const pAbove = (F, K, s, T) => { if (!(F > 0 && K > 0 && s > 0 && T > 0)) return null; const sv = s / 100 * Math.sqrt(T); return Phi((Math.log(F / K) - sv * sv / 2) / sv); };
   const quant = (F, s, T, p) => { const sv = s / 100 * Math.sqrt(T); return F * Math.exp(-sv * sv / 2 + sv * PhiInv(p)); };
   const redrawAll = () => ['fp-prob', 'fp-fan', 'fp-k-vol', 'fp-k-vol-c', 'fp-ppk', 'fp-ppk-bars', 'fp-k-ppk', 'fp-k-ppk-c'].forEach((n) => window.TTredraw(n));
@@ -37,12 +37,14 @@
   kv('fp-k-front-c', () => { const r = usd()[0]; return r ? r.code + ' · ' + r.days + ' days · premium ' + PC(r.prem_pct, 2) : null; });
   kv('fp-k-dep', () => { const r = usd().find((x) => x.days >= 330) || usd().slice(-1)[0]; return r ? PC(r.ann_dep_pct) : null; });
   kv('fp-k-dep-c', () => { const r = usd().find((x) => x.days >= 330) || usd().slice(-1)[0]; return r ? 'implied annual TRY depreciation · ' + lab(r) + ' contract ' + N(r.price, 2) : null; });
-  kv('fp-k-y', () => { const r = usd()[0]; return r && isN(r.implied_try_yield) ? N(r.implied_try_yield, 1) + '%' : null; });
-  kv('fp-k-y-c', () => { const t = meta('fx_path', 'tlref'); const r = usd()[0]; return r ? 'front-month implied TRY yield · TLREF ' + N(t, 2) + '%' + (isN(t) ? ' (gap ' + BP((r.implied_try_yield - t) * 100) + ')' : '') : null; });
+  const nearC = () => usd().find((r) => r.days >= 20) || usd()[0]; // the last weeks of a contract turn one kuruş into hundreds of bp
+  kv('fp-k-y', () => { const r = nearC(); return r && isN(r.implied_try_yield) ? N(r.implied_try_yield, 1) + '%' : null; });
+  kv('fp-k-y-c', () => { const t = meta('fx_path', 'tlref'); const r = nearC(); return r ? 'implied TRY yield, ' + lab(r) + ' contract · TLREF ' + N(t, 2) + '%' + (isN(t) ? ' (gap ' + BP((r.implied_try_yield - t) * 100) + ')' : '') : null; });
   const stepOf = (m) => m.change_bp; // step measured from today's effective funding (TLREF ≈ AWFC), then meeting to meeting
-  kv('fp-k-ppk', () => { const m = rows('fx_path')[0]; return m ? BP(stepOf(m)) : null; });
+  const onFx = () => { const p = document.getElementById('fx'); return p && !p.hidden; }, priced = () => { const o = rows('ois_path')[0]; return o && o.now && o.now.meets[0]; };
+  kv('fp-k-ppk', () => { const om = onFx() && priced(); if (om) return N(om.policy, 2) + '%'; const m = rows('fx_path')[0]; return m ? BP(stepOf(m)) : null; });
   kv('fp-k-ppk-c', () => { const m = rows('fx_path')[0]; if (!m) return null; const pr = probs(stepOf(m), st.step); if (document.getElementById('fx') && !document.getElementById('fx').hidden) { const o = rows('ois_path')[0]; const om = o && o.now && o.now.meets[0]; const pol = meta('fx_path', 'policy');
-    return 'VİOP: funding ' + N(m.rate_after - stepOf(m) / 100, 2) + '% → ' + N(m.rate_after, 2) + '% · policy rate ' + N(pol, 2) + '%' + (om ? ' · bills/bonds (PPK 2) ' + N(om.policy, 2) + '%' : ''); }
+    return 'rate after ' + dtx(m.meeting) + ' in bills and bonds · policy rate ' + N(pol, 2) + '% · VİOP fit ' + N(m.rate_after, 2) + '% (error ' + N(meta('fx_path', 'rmse_bp'), 0) + ' bp)'; }
     return dtx(m.meeting) + ' MPC · vs current funding rate · ' + pr.map((x) => N(x.p * 100, 0) + '%' + ' ' + x.lab).join(' / '); });
   kv('fp-k-vol', () => { const s = sigma(); return isN(s) ? N(s, 1) + '%' : null; });
   kv('fp-k-vol-c', () => { const j = meta('fx_fwd', 'jump_days_pct'); return 'annualised volatility (' + (VOLS.find((v) => v[0] === st.vol) || [0, ''])[1] + ') · 1Y realised ' + N(meta('fx_fwd', 'vol1y'), 1) + '%' + (isN(j) ? ' · days with |move| > 2%: ' + N(j, 1) + '%' : ''); });

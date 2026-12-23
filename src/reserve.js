@@ -68,13 +68,18 @@
       const o = { date: r.tarih, assets: f(r.AB_A02), fxl: f(r.AB_A10), ext: f(r.AB_A11), kamu: f(r.AB_A13), banks: f(r.AB_A14), usd: u };
       o.other = o.fxl - (o.ext || 0) - (o.kamu || 0) - (o.banks || 0);
       o.net = o.assets - o.fxl;
-      const k = K.filter((x) => Date.UTC(+x.tarih.slice(0, 4), +x.tarih.slice(5, 7), 0) <= Date.parse(r.tarih)).pop(); /* the template gives the position at the end of the month */ o.swapfwd = k ? k.DOVVARNC_K14 / 1000 : null; o.swapMonth = k ? k.tarih : null;
+      const w = swapAt(K, O, r.tarih); o.swapfwd = w.v; o.swapMonth = w.m;
       o.exswap = isN(o.swapfwd) ? o.net + o.swapfwd : null;
       const sw = O.filter((x) => x.date <= r.tarih).pop(); o.cbswap = sw ? sw.swap_buy : null;
       if (prev) { o.d_net = o.net - prev.net; o.c_assets = o.assets - prev.assets; o.c_ext = -(o.ext - prev.ext); o.c_banks = -(o.banks - prev.banks); o.c_kamu = -(o.kamu - prev.kamu); o.c_other = -(o.other - prev.other); }
       prev = o; return o;
     }).filter(Boolean);
   } });
+  // swaps and forwards: the monthly template, carried forward with the daily stock of CBRT swaps with banks (their change over November 2026,
+  // $14.05 bn, is the change of the template, $14.02 bn)
+  const swapAt = (K, O, d) => { const e = (x) => new Date(Date.UTC(+x.tarih.slice(0, 4), +x.tarih.slice(5, 7), 0)).toISOString().slice(0, 10), k = K.filter((x) => e(x) <= d).pop(); if (!k) return { v: null, m: null }; const s = (t) => { const x = O.filter((q) => q.date <= t && isN(q.swap_buy)).pop(); return x ? x.swap_buy : null; }, a = s(d), b = s(e(k)); return { v: k.DOVVARNC_K14 / 1000 - (isN(a) && isN(b) ? a - b : 0), m: k.tarih }; };
+  // day by day since November 2026 (Fridays from the weekly rows)
+  dash.calc('rz_d', { inputs: ['cb_bs', 'usd_w', 'res_liq', 'fx_ops'], title: 'rz_d', fn: (bs, uw, rl, ops) => { const U = new Map(A(uw).map((r) => [r.tarih, r.DK_USD_A_YTL])), K = byT(A(rl).filter((r) => isN(r.DOVVARNC_K14))), O = A(ops), d0 = (byT(A(bs)).find((r) => !r.YEARWEEK) || {}).tarih; if (!d0) return []; return window.TTdays(A(bs), (r) => r.tarih >= d0 && isN(r.AB_A02) && isN(r.AB_A10) && isN(U.get(r.tarih))).map((r) => { const u = U.get(r.tarih) * 1e6, assets = r.AB_A02 / u, net = assets - r.AB_A10 / u, w = swapAt(K, O, r.tarih); return { date: r.tarih, assets, net, ex: isN(w.v) ? net + w.v : null }; }); } });
   const RZ = () => rows('rz_w'), RZL = () => { const r = RZ(); return r[r.length - 1]; };
   const COMP = [['c_assets', 'Foreign assets (gross)', '#3cc8f0'], ['c_banks', 'Banks’ FX deposits', '#ffa028'], ['c_kamu', 'Public FX deposits', '#c86bff'], ['c_ext', 'External liabilities', '#ff6b9a'], ['c_other', 'Other FX liabilities', '#8a8a8a']];
   const sumN = (k, n) => d3.sum(RZ().slice(-n), (x) => x[k] || 0);
@@ -83,7 +88,7 @@
   kv('rz-k-net', () => { const x = RZL(); return x && { text: '$' + NE(x.net, 1) + 'bn' }; });
   kv('rz-k-net-c', () => { const x = RZL(); return x && { text: 'net reserves · w/w ' + SGE(x.d_net, 1) + ' · 4W ' + SGE(sumN('d_net', 4), 1), tone: x.d_net }; });
   kv('rz-k-ex', () => { const x = RZL(); return x && isN(x.exswap) && { text: SGE(x.exswap, 1) + ' bn $', tone: x.exswap }; });
-  kv('rz-k-ex-c', () => { const x = RZL(); return x && { text: 'net ex-swaps · swap/forward short position $' + NE(Math.abs(x.swapfwd || 0), 1) + 'bn (' + (x.swapMonth ? mlabE(x.swapMonth) : '—') + ')' }; });
+  kv('rz-k-ex-c', () => { const x = RZL(); return x && { text: 'net ex-swaps · swap/forward short position $' + NE(Math.abs(x.swapfwd || 0), 1) + 'bn (' + (x.swapMonth ? mlabE(x.swapMonth) + ' plus swaps since' : '—') + ')' }; });
   kv('rz-k-peak', () => { const r = RZ().filter((x) => x.date >= RZL().date.slice(0, 4) + '-01-01'); if (!r.length) return null; const pk = d3.max(r, (x) => x.net); return { text: SGE(RZL().net - pk, 1) + ' bn $', tone: RZL().net - pk }; });
   kv('rz-k-peak-c', () => { const r = RZ().filter((x) => x.date >= RZL().date.slice(0, 4) + '-01-01'); if (!r.length) return null; const p = r.reduce((a, b) => (b.net > a.net ? b : a)); return { text: 'net reserves vs year high (' + dlabE(p.date) + ', $' + NE(p.net, 1) + 'bn)' }; });
   kv('rz-k-src', () => { const x = RZL(); if (!x || !isN(x.d_net)) return null; const c = COMP.map(([k, n]) => [n, x[k]]).sort((a, b) => a[1] - b[1])[0]; const SH = { 'Foreign assets (gross)': 'Foreign assets', 'Banks’ FX deposits': 'Banks’ FX dep.', 'Public FX deposits': 'Public FX dep.', 'External liabilities': 'External liab.', 'Other FX liabilities': 'Other liab.' }; return { text: c[1] < 0 ? SH[c[0]] || c[0] : 'rise', tone: c[1] }; });
@@ -114,7 +119,7 @@
   dash.draw('rz-swap', (el) => { const r = rows('rz_mix').filter((x) => isN(x.swapfwd)).slice(-36); if (!r.length) return empty(el, 'No data.');
     TT.bars(el, r.map((x) => ({ x: D(x.date), y: x.swapfwd })), { label: 'Swap + forward net short position, $ bn (negative = CBRT owes FX at maturity)', signColor: true, height: 170, yFmt: (v) => NE(v, 0), tipFmt: (v) => SGE(v, 1, ' bn $') }); });
   dash.draw('rz-tbl', (tb) => { tb.replaceChildren();
-    RZ().slice().reverse().slice(0, 12).forEach((x) => { const c = trow(tb); c(dlabE(x.date) + ' ' + x.date.slice(0, 4), 'hi'); c(NE(x.assets, 1), 'r'); c(NE(x.fxl, 1), 'r'); c(NE(x.net, 1), 'r yl'); c(isN(x.exswap) ? SGE(x.exswap, 1) : '—', 'r');
+    RZ().slice().reverse().slice(0, 18).forEach((x) => { const c = trow(tb); c(dlabE(x.date) + ' ' + x.date.slice(0, 4), 'hi'); c(NE(x.assets, 1), 'r'); c(NE(x.fxl, 1), 'r'); c(NE(x.net, 1), 'r yl'); c(isN(x.exswap) ? SGE(x.exswap, 1) : '—', 'r');
       tone(c(SGE(x.d_net, 2), 'r'), x.d_net); COMP.forEach(([k]) => tone(c(SGE(x[k], 2), 'r mu'), x[k])); }); });
 
   // ---------- LIKT ----------
