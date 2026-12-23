@@ -19,6 +19,7 @@ data/ holds the raw connector answers, written verbatim:
 """
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
@@ -31,6 +32,18 @@ LAZY = ['portwatch', 'fund_all', 'fa_bist', 'options', 'kap_api', 'mm_on', 'hazi
 
 def read(p):
     return (ROOT / p).read_text(encoding='utf-8')
+
+
+def twice():
+    """Two scripts that register the same dash.draw name overwrite each other without a word: stop the build."""
+    seen = {}
+    for f in sorted((ROOT / 'src').glob('*.js')):
+        for n in re.findall(r"dash\.draw\('([^']+)', *(?:\(|[a-zA-Z_]+ *=>)", f.read_text(encoding='utf-8')):
+            if n in seen: raise SystemExit(f'dash.draw name used twice: {n} in {seen[n]} and {f.name}')
+            seen[n] = f.name
+
+
+twice()
 
 
 def main():
@@ -151,6 +164,7 @@ def main():
 <script>{read('src/hztest.js')}</script>
 <script>{read('src/book.js')}</script>
 <script>{read('src/alerts.js')}</script>
+<script>{read('src/views.js')}</script>
 <script>{read('src/trade.js')}</script>
 <script>{read('src/fill.js')}</script>
 <script>{read('src/nav.js')}</script>
