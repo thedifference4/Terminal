@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-23 17:03 Istanbul
+updated: 2026-12-23 17:11 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-23	ZOREN	Finansman	TRSZORN42725 ISIN Kodlu Tahvilin 9. Kupon Dönemine İlişkin Faiz Oranı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715944
+2026-12-23	KATVK	Finansman	TRDKTLM72712 Yurtiçi Kira Sertifikası İhracının 2. Kupon Oranı Belirlenmesi Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715943
 2026-12-23	ATAVK	Finansman	TRDATAV32711 ISIN Kodlu Kira Sertifikası İhracının 1.Getiri Oranının Belirlenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715940
 2026-12-23	DOGVY	Özel durum	QNB Bank A.Ş. Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1715939
 2026-12-23	YKB	Finansman	Özkaynak hesaplamasına dahil edilebilir nitelikte yurtiçinde ihraç edilen borçlanma aracının kupon oranı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715935
@@ -42,11 +44,9 @@ date	code	type	summary	source	url
 2026-12-23	BRGFK	Finansman	TRFBUFKA2615 ISIN Kodlu Bono 2.Kupon ve Anapara Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715628
 2026-12-23	ATAGY	Özel durum	Kilis Ata Corner Projesi İnşaat Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715621
 2026-12-23	HALKF	Finansman	TRFHLFK92714 ISIN Kodlu Finansman Bonosu 1.Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1715604
-2026-12-23	TVB	Finansman	GMTN Programı Çerçevesinde Türkiye Dışında Sürdürülebilir Borçlanma Aracı İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1715587
 2026-12-23	BORSK	Özel durum	İcra Kurulu Başkanı Emir Haktan Dişli?nin Pay Alım İşlemi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715583
 2026-12-23	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1715575
 2026-12-23	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1715570
-2026-12-23	AKM	Finansman	23.12.2026 Vadeli Borçlanma Aracının İtfası (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715539
 2026-12-23	MIATK	Özel durum	BIST Pay Endeksleri Dönemsel Değişikliklerine İlişkin Başvurumuz Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715518
 2026-12-23	LINK	Özel durum	Kent Güvenlik Yönetim Sistemi (KGYS) Genişleme Projesinin Başarıyla Tamamlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715515
 2026-12-23	GPO	Ortak işlemi	Pay Alım Satım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1715507
