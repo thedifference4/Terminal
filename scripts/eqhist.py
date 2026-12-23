@@ -2,6 +2,7 @@
 """History tables for the Equities page (.github/workflows/eqhist.yml, after the BIST close and after the night price run).
 
   data/eq_idx.txt    closes, 5 years: the 24 world indices of WEI, gold and the dollar rates of their currencies   Yahoo Finance
+  data/cm_long.txt   month-end prices of 28 commodity futures, 15 years                                       Yahoo Finance
   data/eq_sec.txt    BIST 100 and sector indices: high, low and close per session                                      data/bsq*
   data/eq_br.txt     daily breadth of the BIST 100 members, one year                                                data/px
   data/eq_val.txt    one row a day: BIST 100 multiples from the KAP statements, against TLREF                       data/fa_bist
@@ -60,6 +61,22 @@ def idx():
     days = sorted(set(keep.values()) | set(g.index[-34:]) | set(near))
     rows = [[i.strftime('%Y-%m-%d')] + [sig(v) for v in g.loc[i].values] for i in days]
     return write('eq_idx.txt', ['date'] + got, 'Yahoo Finance (BIST 100: Borsa İstanbul); last session of each week and month, daily for the last seven weeks', rows)
+
+
+CM = 'BZ=F CL=F NG=F TTF=F RB=F HO=F GC=F SI=F PL=F PA=F HG=F ALI=F ZW=F ZC=F ZS=F KC=F SB=F CC=F CT=F LE=F KE=F ZO=F ZR=F ZL=F ZM=F OJ=F GF=F HE=F'.split()
+
+
+def cm():
+    import pandas as pd
+    import yfinance as yf
+    df = yf.download(CM, period='max', interval='1mo', auto_adjust=False, threads=True, progress=False)['Close']
+    df.index = pd.to_datetime(df.index).tz_localize(None).normalize()
+    df = df[df.index >= pd.Timestamp(NOW.year - 15, 1, 1)]
+    df = df.groupby([df.index.year, df.index.month]).last()
+    got = [c for c in CM if c in df and df[c].notna().sum() > 60]
+    if len(got) < 20:
+        raise RuntimeError(f'only {len(got)} commodities')
+    return write('cm_long.txt', ['month'] + got, 'Yahoo Finance; front-month futures, month-end closes, last row = latest price', [[f'{y}-{m:02d}'] + [sig(v) for v in df.loc[(y, m), got].values] for y, m in df.index])
 
 
 def sec():
@@ -152,7 +169,7 @@ def val():
 
 if __name__ == '__main__':
     ok = 0
-    for name, fn in (('idx', idx), ('sec', sec), ('br', br), ('val', val)):
+    for name, fn in (('idx', idx), ('cm', cm), ('sec', sec), ('br', br), ('val', val)):
         if ONLY and name not in ONLY:
             continue
         try:
