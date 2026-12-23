@@ -219,7 +219,7 @@
       .forEach((r) => add('low', 'GÜNDEM', r.headline + ' (' + (r.source || r.category) + ')', 'haber', r.url));
     ['cal_this', 'cal_global'].forEach((id) => rows(id).filter((r) => String(r.date) === today && r.importance === 'high' && r.actual != null && String(r.actual) !== '').slice(0, 4)
       .forEach((r) => add('medium', 'VERİ', (CTRY[r.country] || r.country + ':') + ' ' + String(r.event).replace(/\s*\(-\)\s*$/, '').replace(/\s+/g, ' ') + ' ' + r.actual + ' olarak açıklandı' + (r.forecast != null && String(r.forecast) !== '' ? '; beklenti ' + r.forecast + ' idi' : '') + (r.previous != null && String(r.previous) !== '' ? ', önceki değer ' + r.previous : '') + '.', 'takvim')));
-    const o = { high: 0, medium: 1, low: 2 }; return a.sort((p, q) => o[p.lv] - o[q.lv]);
+    const o = { high: 0, medium: 1, low: 2 }; const mine = window.TTmyAlerts ? window.TTmyAlerts() : []; return mine.concat(a.sort((p, q) => o[p.lv] - o[q.lv])); // the reader's own alerts first (src/alerts.js)
   }
   window.TTalerts = alerts;
   const notifyOn = () => { try { return localStorage.getItem('tl-notify') === '1'; } catch (e) { return false; } };

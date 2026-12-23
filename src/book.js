@@ -73,7 +73,7 @@
     v.pay = []; V.forEach((o) => { const s = (o.k === 'dep' ? 1 : o.h.q / 100) * (o.fxr || 1); o.fl.forEach((f) => { const it = f.cf * s, tx = (f.cf + (f.gain || 0)) * s * o.tax / 100; v.pay.push({ t: f.t, o, it, pr: (f.pr || 0) * s, tx, net: it + (f.pr || 0) * s - tx, est: !!f.est || o.ccy !== 'TRY' }); }); }); v.pay.sort((a, b) => a.t - b.t);
     memo = { key: C0, v }; return v; };
   document.addEventListener('tt-data', () => { memo = null; });
-  const PAN = ['bo-sum', 'bo-tbl', 'bo-card', 'bo-pay', 'bo-mon', 'bo-risk', 'bo-kr', 'bo-kr-n', 'bo-day', 'bo-day-n', 'bo-pl', 'bo-pl-n'], redraw = () => PAN.forEach((n) => dash.draw(n));
+  const PAN = ['bo-sum', 'bo-tbl', 'bo-card', 'bo-pay', 'bo-mon', 'bo-risk', 'bo-kr', 'bo-kr-n', 'bo-day', 'bo-day-n', 'bo-pl', 'bo-pl-n'], redraw = () => { PAN.forEach((n) => dash.draw(n)); if (window.TTalertRules) window.TTalertRules.check(); };
 
   // ---------- entry ----------
   const num = (s) => { s = String(s || '').replace(/[\s%₺$€]/g, ''); if (!s) return null; if (/^\d{1,3}([.,]\d{3})+$/.test(s) && !/^\d{1,3}[.,]\d{3}$/.test(s)) s = s.replace(/[.,]/g, ''); else if (/,/.test(s) && /\./.test(s)) s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, ''); else s = s.replace(',', '.'); const v = +s; return isN(v) ? v : null; };
@@ -169,5 +169,5 @@
     const W = 640, H = 120, x0 = 8, lim = Math.max(d3.quantile(r.one, 0.99, (x) => Math.abs(x.v)), 1), x = d3.scaleLinear([-lim, lim], [x0, W - x0]), k = 31, w = 2 * lim / k, B = d3.range(k).map((i) => ({ a: -lim + i * w, n: 0 })); r.one.forEach((o) => { B[Math.max(0, Math.min(k - 1, Math.floor((o.v + lim) / w)))].n++; }); const y = d3.scaleLinear([0, d3.max(B, (o) => o.n)], [0, H - 34]), s = d3.create('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'Number of days by daily gain or loss').style('width', '100%').style('margin-top', '6px').style('display', 'block');
     s.selectAll('rect').data(B).join('rect').attr('x', (o) => x(o.a) + 1).attr('width', x(w) - x(0) - 2).attr('y', (o) => H - 20 - y(o.n)).attr('height', (o) => y(o.n)).attr('fill', (o, i) => i === (k - 1) / 2 ? '#8a8a8a' : i < k / 2 ? '#ff4545' : '#2ee66b').attr('opacity', 0.7).append('title').text((o) => o.n + ' days between TRY ' + SN(o.a, 0) + ' and ' + SN(o.a + w, 0)); const tx = (v, t2, an, c, yy) => s.append('text').attr('x', x(v)).attr('y', yy || H - 6).attr('text-anchor', an).attr('fill', c || '#8a8a8a').attr('font-size', 11).text(t2);
     s.append('line').attr('x1', x(r.q1)).attr('x2', x(r.q1)).attr('y1', 14).attr('y2', H - 20).attr('stroke', '#ffd23c').attr('stroke-dasharray', '3 3'); tx(r.q1, 'bad day', 'end', '#ffd23c', 11); tx(-lim, SN(-lim, 0) + ' or worse', 'start'); tx(0, '0', 'middle'); tx(lim, SN(lim, 0) + ' or better', 'end'); box.append(s.node()); });
-  window.TTbook = { parse, model: M, ladder, replay, explain };
+  window.TTbook = { real: () => st.demo ? [] : st.L, parse, model: M, ladder, replay, explain };
 })();

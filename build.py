@@ -150,6 +150,7 @@ def main():
 <script>{read('src/horizon.js')}</script>
 <script>{read('src/hztest.js')}</script>
 <script>{read('src/book.js')}</script>
+<script>{read('src/alerts.js')}</script>
 <script>{read('src/trade.js')}</script>
 <script>{read('src/fill.js')}</script>
 <script>{read('src/nav.js')}</script>
