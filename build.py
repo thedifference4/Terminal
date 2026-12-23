@@ -170,6 +170,7 @@ def main():
 <script>{read('src/ecx.js')}</script>
 <script>{read('src/eqd.js')}</script>
 <script>{read('src/fux.js')}</script>
+<script>{read('src/crx.js')}</script>
 <script>{read('src/views.js')}</script>
 <script>{read('src/trade.js')}</script>
 <script>{read('src/fill.js')}</script>
