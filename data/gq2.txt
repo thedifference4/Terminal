@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: LQD, BWX, BNDX, TIP, AGG, IGOV, JNK, VWOB, DX-Y.NYB, ^VIX
-timestamp: 2026-12-24T18:02:24.408563
+timestamp: 2026-12-24T18:16:57.267374
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	prev_close	volume	dividend_yield	week_52_high	week_52_low	avg_volume
-LQD	iShares iBoxx $ Investment Grad	us	USD	103.045		6861707	4.85	111.93	101.2	31163406
-BWX	State Street SPDR Bloomberg Int	us	USD	20.805		703881	2.5	23.12	20.67	906638
-BNDX	Vanguard Total International Bo	us	USD	46.96		3484551	4.63	49.23	46.63	5827909
-TIP	iShares TIPS Bond ETF	us	USD	104.115		859641	4.27	111.98	103.76	2223384
-AGG	iShares Core U.S. Aggregate Bon	us	USD	95.39		7295857	4.14	101.46	93.84	12495479
-IGOV	iShares International Treasury 	us	USD	37.9		232297	1.48	43.12	37.66	198182
-JNK	State Street SPDR Bloomberg Hig	us	USD	91.475		800942	6.9	98.03	90.81	4624061
-VWOB	Vanguard Emerging Markets Gover	us	USD	62.51		529799	6.16	68.41	62.21	714752
-DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	106.07	106.365			106.65	95.55	
-^VIX	CBOE Volatility Index	us	USD	15.01	15.68			40.03	13.52	
+symbol	name	market	currency	current_price	prev_close	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
+LQD	iShares iBoxx $ Investment Grad	us	USD	103.05		6861701	31.16	0.76	4.85	111.93	101.2	31163406
+BWX	State Street SPDR Bloomberg Int	us	USD	20.8063		703880			2.5	23.12	20.67	906638
+BNDX	Vanguard Total International Bo	us	USD	46.96		3484562			4.63	49.23	46.63	5827909
+TIP	iShares TIPS Bond ETF	us	USD	104.125		859635	11.7	0.83	4.27	111.98	103.76	2223384
+AGG	iShares Core U.S. Aggregate Bon	us	USD	95.3799		7295853	121.66	0.83	4.14	101.46	93.84	12495479
+IGOV	iShares International Treasury 	us	USD	37.9		232297			1.48	43.12	37.66	198182
+JNK	State Street SPDR Bloomberg Hig	us	USD	91.4585		800616	19.16	0.84	6.9	98.03	90.81	4624061
+VWOB	Vanguard Emerging Markets Gover	us	USD	62.51		529799			6.16	68.41	62.21	714752
+DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	106.038	106.365					106.65	95.55	
+^VIX	CBOE Volatility Index	us	USD	14.72	15.68					40.03	13.52	
 ```

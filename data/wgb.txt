@@ -1,6 +1,6 @@
 ## metadata
 source: CNBC benchmark quotes; Bundesbank, Bank of Canada, RBA, Bank of England where CNBC has none (scripts/wgb.py)
-fetched: 2026-12-24 21:14 Istanbul
+fetched: 2026-12-24 21:16 Istanbul
 fresh_rows: 149
 ## data
 ```tsv
@@ -8,13 +8,13 @@ country	group	tenor	yield	prev	date	src
 United States	US	3M	4.442	4.449	2026-12-24	CNBC
 United States	US	6M	4.672	4.671	2026-12-24	CNBC
 United States	US	1Y	4.755	4.752	2026-12-24	CNBC
-United States	US	2Y	4.855	4.865	2026-12-24	CNBC
+United States	US	2Y	4.853	4.865	2026-12-24	CNBC
 United States	US	3Y	4.851	4.864	2026-12-24	CNBC
-United States	US	5Y	4.862	4.869	2026-12-24	CNBC
+United States	US	5Y	4.860	4.869	2026-12-24	CNBC
 United States	US	7Y	4.930	4.932	2026-12-24	CNBC
 United States	US	10Y	5.028	5.028	2026-12-24	CNBC
 United States	US	20Y	5.464	5.460	2026-12-24	CNBC
-United States	US	30Y	5.433	5.427	2026-12-24	CNBC
+United States	US	30Y	5.432	5.427	2026-12-24	CNBC
 United Kingdom	DM	3M	4.272	4.272	2026-12-24	CNBC
 United Kingdom	DM	6M	4.434	4.434	2026-12-24	CNBC
 United Kingdom	DM	1Y	4.275	4.275	2026-12-24	CNBC
@@ -215,7 +215,7 @@ Romania	EM	10Y	7.230	7.230	2026-11-27	snapshot
 Turkey	EM	3M	31.772	32.000	2026-11-27	snapshot
 Turkey	EM	2Y	38.330	36.780	2026-12-24	CNBC
 Turkey	EM	5Y	38.945	35.640	2026-11-27	snapshot
-Turkey	EM	10Y	34.630	34.760	2026-12-24	CNBC
+Turkey	EM	10Y	34.630	34.630	2026-12-24	CNBC
 Egypt	EM	3M	25.043	25.043	2026-12-24	CNBC
 Egypt	EM	1Y	26.476	26.476	2026-12-24	CNBC
 Egypt	EM	2Y	24.940	24.940	2026-11-27	snapshot
