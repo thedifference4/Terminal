@@ -41,8 +41,9 @@
 
   function animate(root) {
     if (!root || !TT.motion()) return;
+    // the entry animation starts by itself when a hidden panel is shown again: no forced layout of the old content here
     // the delay counts the panels in sight only: counting hidden ones left the last tabs blank for seconds
-    const L = Array.from(root.querySelectorAll('.pn')).filter((p) => p.offsetParent !== null); L.forEach((p) => p.classList.remove('enter')); void root.offsetWidth; L.forEach((p, i) => { p.style.animationDelay = Math.min(i, 5) * 30 + 'ms'; p.classList.add('enter'); });
+    const L = Array.from(root.querySelectorAll('.pn')).filter((p) => !p.closest('[hidden]')); L.forEach((p, i) => { p.style.animationDelay = Math.min(i, 5) * 30 + 'ms'; p.classList.add('enter'); });
   }
   function applyFn(page) {
     const fns = fnsIn(page); if (!fns.length) return;
@@ -62,7 +63,7 @@
   const lastIn = (g) => { const L = Array.from(document.querySelectorAll('.fnbar [data-g="' + g + '"]')), b = L.find((x) => x.dataset.fn === grpOf[g]) || L[0]; return b ? b.dataset.fn : null; };
   function render(root) {
     animate(root);
-    TT.anim = true; if (window.TTrun) window.TTrun(); TT.anim = false;
+    TT.anim = true; if (window.TTrun) window.TTrun(true); TT.anim = false;
   }
   function show(page, fn) {
     const want = String(fn || '').toUpperCase();

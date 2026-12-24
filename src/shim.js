@@ -1,13 +1,22 @@
 // Minimal offline runtime: runs the terminal's loaders, calculations and drawings on embedded data.
 (function () {
   const RAW = window.TT_RAW || {};
+  // Modules that read window.TT_RAW directly go through this proxy, so their reads count as dependencies too.
+  window.TT_RAW = new Proxy(RAW, { get: (o, k) => { if (typeof k === 'string') into(k); return o[k]; } });
+  // window.TTjson(id) → the file parsed as JSON (null when missing or broken). Parsed once per text: callers must not change it.
+  const js = {};
+  window.TTjson = (id) => { const t = window.TT_RAW[id]; if (!t) return null; let m = js[id]; if (!m || m.t !== t) { let v = null; try { v = JSON.parse(t); } catch (e) { v = null; } m = js[id] = { t, v }; } return m.v; };
   const loaders = {}, calcs = {}, draws = {}, ondata = [], cache = {};
   // Large files (window.TT_LAZY, build.py) are not in the page: the first read returns '' and starts the download; when it
   // arrives the panels redraw. window.TTneed(id) → promise of the text.
   const pend = {}, arrived = {}; let batch = null;
-  const flush = () => { batch = null; const f = Object.assign({}, arrived); Object.keys(arrived).forEach((k) => { delete arrived[k]; }); fresh(Object.keys(f)); (window.TTswap || window.TTupdate)(f); };
+  const flush = () => { batch = null; const f = Object.assign({}, arrived); Object.keys(arrived).forEach((k) => { delete arrived[k]; }); 
+    const hot = Object.keys(f).filter((k) => asked[k]); if (!hot.length) return;   // fetched ahead (below) and read by nobody yet: nothing on the page depends on it
+    fresh(hot); (window.TTswap || window.TTupdate)(f); };
+  const asked = {};
   window.TTlazy = {};   // id -> true while it has not been downloaded
-  window.TTneed = (id) => {
+  window.TTneed = (id, ahead) => {
+    if (!ahead) asked[id] = true;
     if (!window.TTlazy[id]) return Promise.resolve(RAW[id] || '');
     return pend[id] || (pend[id] = fetch('data/' + id + '.txt?v=' + ((window.TT_MAN && window.TT_MAN.files[id]) || Date.now()))
       .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
@@ -17,6 +26,15 @@
   (window.TT_LAZY || []).forEach((id) => { window.TTlazy[id] = true;
     Object.defineProperty(RAW, id, { configurable: true, enumerable: true, get: () => { into(id); window.TTneed(id); return ''; },
       set: (v) => { delete window.TTlazy[id]; Object.defineProperty(RAW, id, { configurable: true, enumerable: true, writable: true, value: v }); } }); });
+  // Desktop: once the page is up, fetch the large files one by one while the browser is idle, so opening a tab does not have to wait
+  // for its file and draw itself twice.
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+  function ahead() {
+    const c = navigator.connection; if (window.innerWidth < 900 || (c && (c.saveData || /2g/.test(c.effectiveType || '')))) return;
+    const q = (window.TT_LAZY || []).slice(), next = () => { while (q.length && !window.TTlazy[q[0]]) q.shift(); if (q.length) window.TTneed(q.shift(), true).then(() => idle(next)); };
+    next();
+  }
+  window.addEventListener('load', () => setTimeout(() => idle(ahead), 1500));
   // which raw files each result and each panel was built from (window.TTpatch redraws only what a changed file feeds)
   const deps = {}, ddeps = {}, stack = [];
   const into = (id) => { const top = stack[stack.length - 1]; if (top) { top.add(id); (deps[id] || []).forEach((x) => top.add(x)); } };
@@ -50,8 +68,16 @@
     data: get,
     refresh: () => {}, params: () => ({}), setParams: () => {}, resetParams: () => {}, setLink: () => {}
   };
+  // A panel already drawn in the current state (same data, no click or input since) is left as it is when its tab is opened again.
+  let ver = 1, at = Date.now();
+  const bump = () => { ver += 1; at = Date.now(); };
+  const nav = (e) => e.target && e.target.closest && e.target.closest('.tabs, .fnbar');
+  ['click', 'pointerup', 'input', 'change', 'keydown'].forEach((t) => document.addEventListener(t, (e) => { if (!nav(e) && (t !== 'keydown' || /input|select|textarea/i.test(e.target.tagName))) bump(); }, true));
+  const KEEP = 12e4;   // panels with a clock or a stream: at most two minutes old
+  let drawn = 0;
   function drawOne(n, el) {
     const d = draws[n]; if (!d) return;
+    el.__ver = ver; const fs = el.closest('.fsub') || el.closest('section'); if (fs) fs.__dr = ++drawn; // fill.js: this sub-page has to be levelled again
     if (el.__cls === undefined) { el.__cls = el.className; el.__blank = !el.childElementCount; }
     const mine = ddeps[n] || (ddeps[n] = new Set()); stack.push(mine);
     try {
@@ -61,13 +87,14 @@
   }
   // only panels on screen are drawn: hidden tabs / sub-functions are drawn when they are opened (TTshow / FIfn call run)
   const shown = (el) => !el.closest('[hidden]');
-  function redraw(n) { document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => { if (shown(el)) drawOne(n, el); }); }
+  function redraw(n) { document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => { if (shown(el)) drawOne(n, el); else el.__ver = 0; }); }
   window.TTredraw = redraw;
-  function run() {
+  function run(keep) {
+    if (keep === true && Date.now() - at > KEEP) bump();
     ondata.forEach((f) => { try { f(); } catch (e) { console.error(e); } });
     const by = {};
     document.querySelectorAll('[data-draw]').forEach((el) => { if (shown(el)) (by[el.dataset.draw] = by[el.dataset.draw] || []).push(el); });
-    Object.keys(draws).forEach((n) => { if (by[n]) by[n].forEach((el) => drawOne(n, el)); });
+    Object.keys(draws).forEach((n) => { if (by[n]) by[n].forEach((el) => { if (keep !== true || el.__ver !== ver) drawOne(n, el); }); });
     document.dispatchEvent(new Event('tt-run'));
   }
   window.TTrun = run;
@@ -75,10 +102,14 @@
   // that were drawn without it, so that the next draw builds them again.
   function fresh(keys) {
     Object.keys(ddeps).filter((n) => typeof draws[n] === 'function' && keys.some((k) => ddeps[n].has(k))).forEach((n) => document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => {
-      if (el.__blank && !el.contains(document.activeElement)) { el.replaceChildren(); delete el.dataset.built; delete el.__m; if (el.__cls !== undefined) el.className = el.__cls; } })); // the "no data" state may have changed the class
+      el.__ver = 0; if (el.__blank && !el.contains(document.activeElement)) { el.replaceChildren(); delete el.dataset.built; delete el.__m; if (el.__cls !== undefined) el.className = el.__cls; } })); // the "no data" state may have changed the class
   }
   // live updates: replace raw file texts, forget every parsed / calculated result, redraw
-  window.TTupdate = (files) => { Object.keys(files || {}).forEach((k) => { RAW[k] = files[k]; }); Object.keys(cache).forEach((k) => { delete cache[k]; });
+  let asof = window.TT_ASOF;
+  window.TTupdate = (files) => { const ks = Object.keys(files || {}); bump(); ks.forEach((k) => { RAW[k] = files[k]; });
+    // only results built from the changed files are calculated again; a new page date changes everything
+    const all = asof !== window.TT_ASOF || !ks.length; asof = window.TT_ASOF;
+    Object.keys(cache).forEach((k) => { if (all || ks.includes(k) || !deps[k] || ks.some((x) => deps[k].has(x))) delete cache[k]; });
     document.dispatchEvent(new CustomEvent('tt-data', { detail: Object.keys(files || {}) })); run(); }; // tt-data: modules drop what they derived from the old texts
   // light live patch (src/fxstream.js): swap raw texts and redraw only the visible tab's tables and KPIs (charts are skipped)
   window.TTpatch = (files) => {
@@ -86,7 +117,7 @@
     ks.forEach((k) => { RAW[k] = files[k]; }); Object.keys(cache).forEach((k) => { if (ks.includes(k) || hit(deps[k])) delete cache[k]; });
     const sec = document.querySelector('section.page:not([hidden])');
     Object.keys(draws).filter((n) => hit(ddeps[n])).forEach((n) => document.querySelectorAll('[data-draw="' + n + '"]').forEach((el) => {
-      if (el.classList.contains('tt-chart') || !(sec && sec.contains(el)) && !el.closest('.kv')) return;
+      if (el.classList.contains('tt-chart') || !(sec && sec.contains(el)) && !el.closest('.kv')) { el.__ver = 0; return; }
       drawOne(n, el);
     }));
     document.dispatchEvent(new Event('tt-run'));
@@ -95,7 +126,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     run();
     let w = window.innerWidth, t;
-    window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (window.innerWidth !== w) { w = window.innerWidth; run(); } }, 150); });
+    window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { if (window.innerWidth !== w) { w = window.innerWidth; bump(); run(); } }, 150); });
   });
 })();
 

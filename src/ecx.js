@@ -14,7 +14,7 @@
   const re = (...a) => a.forEach((n) => window.TTredraw(n)), say = (n, f) => dash.draw(n, (e) => { e.replaceChildren(); try { f(e); } catch (x) { console.warn(n, x); } });
   const ud = (v, inv) => !isN(v) || v === 0 ? '' : (inv ? -v : v) > 0 ? ' up' : ' dn', mY = (s) => window.TTmY(s), last = (id, k) => rows(id).filter((r) => isN(r[k])).pop(), D = (m) => new Date(m.slice(0, 7) + '-01T00:00:00Z');
   const mAdd = (m, k) => { const x = new Date(m.slice(0, 7) + '-01T00:00:00Z'); x.setUTCMonth(x.getUTCMonth() + k); return x.toISOString().slice(0, 7); };
-  const TG = () => { try { return JSON.parse((window.TT_RAW || {}).cbrt_targets || 'null'); } catch (e) { return null; } }; window.TTcbrt = TG;
+  const TG = () => { try { return window.TTjson('cbrt_targets'); } catch (e) { return null; } }; window.TTcbrt = TG;
   let S = {}; try { S = JSON.parse(localStorage.getItem('tt-ec')) || {}; } catch (e) { S = {}; } const keep = () => { try { localStorage.setItem('tt-ec', JSON.stringify(S)); } catch (e) { /* storage blocked */ } };
 
   // ---------- ECST 2: what moved ----------

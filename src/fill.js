@@ -42,9 +42,11 @@
     try {
       ROOTS.forEach((sel) => {
         const root = document.querySelector(sel); if (!root || !vis(root)) return;
+        const subs = [...root.querySelectorAll('.fsub')].filter(vis).concat(root); if (subs.every((s) => s.__fl === s.__dr)) return; // nothing drawn here since the last pass
         const old = [...root.querySelectorAll('[data-fillh]')]; old.forEach((e) => { delete e.dataset.fillh; }); redraw(old);
         root.querySelectorAll('tr[data-padh]').forEach((r) => { r.style.height = ''; delete r.dataset.padh; });
         for (let i = 0; i < 3; i++) { const ch = pass(root); if (!ch.size) break; redraw(ch); }
+        subs.forEach((s) => { s.__fl = s.__dr; });
       });
     } finally { busy = false; }
   }

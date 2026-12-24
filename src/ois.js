@@ -173,7 +173,7 @@
   // market prices (step path between meetings), with survey and economist-poll markers. Raw bills / 1M ago are toggles.
   const PX = { raw: false, ago: false };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-ppkx]'); if (!b) return; PX[b.dataset.ppkx] = !PX[b.dataset.ppkx]; b.setAttribute('aria-pressed', String(PX[b.dataset.ppkx])); dash.draw('ois-path'); });
-  const polls = () => { try { const j = JSON.parse((window.TT_RAW || {}).ppk_poll || 'null'); return (j && j.polls) || []; } catch (e) { return []; } };
+  const polls = () => { try { const j = window.TTjson('ppk_poll'); return (j && j.polls) || []; } catch (e) { return []; } };
   window.OISpolls = polls;
   dash.draw('ois-path', (el) => {
     d3.select(el).selectAll('*').remove();
