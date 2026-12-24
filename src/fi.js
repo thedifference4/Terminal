@@ -24,6 +24,12 @@ window.FI = (function () {
   const pv = (y, fl, t0) => fl.reduce((s, f) => s + f.cf / Math.pow(1 + y, (f.t - t0) / DAY / 365), 0);
   function ytm(price, fl, t0) {
     if (!fl.length || !(price > 0)) return null;
+    // Newton with fixed discount times first (6-8 steps); the slow halving below stays for prices it cannot solve
+    const T = fl.map((f) => (f.t - t0) / DAY / 365); let y = 0.3;
+    for (let i = 0; i < 40; i++) {
+      let p = 0, d = 0; for (let k = 0; k < T.length; k++) { const v = fl[k].cf * Math.pow(1 + y, -T[k]); p += v; d -= T[k] * v; }
+      d /= 1 + y; const s = (p - price) / d; y -= s; if (!(y > -0.5 && y < 5)) break; if (Math.abs(s) < 1e-13) return y;
+    }
     let lo = -0.5, hi = 5;
     for (let i = 0; i < 100; i++) { const mid = (lo + hi) / 2; if (pv(mid, fl, t0) > price) lo = mid; else hi = mid; }
     return (lo + hi) / 2;
@@ -218,7 +224,7 @@ window.FI = (function () {
     }).filter(Boolean).map((r) => {
       // BIS daily policy rates (scripts/mmdesk.py, WS_CBPOL D) replace the monthly reading when newer, so a decision taken
       // after the last month-end shows up (e.g. a Bank of England move in the current month)
-      let d = null; try { d = JSON.parse((window.TT_RAW || {}).mmdesk || 'null'); } catch (e) { d = null; }
+      let d = null; try { d = window.TTjson('mmdesk'); } catch (e) { d = null; }
       const A2 = { USA: 'US', GBR: 'GB', XM: 'XM', JPN: 'JP', CAN: 'CA', AUS: 'AU', CHE: 'CH', SWE: 'SE', NOR: 'NO', NZL: 'NZ', TUR: 'TR', BRA: 'BR', MEX: 'MX', ZAF: 'ZA', IND: 'IN', KOR: 'KR', POL: 'PL', CZE: 'CZ', HUN: 'HU', IDN: 'ID', CHL: 'CL', COL: 'CO' };
       const x = d && d.us && d.us.policy && A2[r.code] ? d.us.policy[A2[r.code]] : null;
       if (x && typeof x.rate === 'number' && String(x.asof) >= String(r.as_of)) {

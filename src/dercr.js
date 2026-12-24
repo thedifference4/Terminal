@@ -41,7 +41,7 @@
   // Same-minute snapshot of CME futures (front and next quarterly) and cash from scripts/options.py. Calendar-spread carry
   // (next ÷ front) uses two futures quoted together, so it is free of the stale-cash problem; basis against cash is shown
   // only when the cash print is within 15 minutes of the futures print.
-  const FB = () => { try { return JSON.parse((window.TT_RAW || {}).futbasis || 'null') || {}; } catch (e) { return {}; } };
+  const FB = () => { try { return window.TTjson('futbasis') || {}; } catch (e) { return {}; } };
   const futRows = (roots, fxMode, extra) => { const fb = FB(), px = fb.px || {}, con = fb.contracts || {}; const t0 = Date.parse((fb.asof || '').replace(' ', 'T') + ':00+03:00');
     return roots.map(([root, name, dv, pc]) => { const c = con[root]; if (!c || !c.legs || c.legs.length < 2) return null;
       const [l1, l2] = c.legs, p1 = px[l1[0]], p2 = px[l2[0]], cs = px[c.cash]; if (!p1) return null;
@@ -54,7 +54,7 @@
   dash.calc('df_eq', { inputs: ['gq1'], title: 'df_eq', fn: (g) => { const tb = ((g || []).find((r) => r.symbol === '^IRX') || {}).current_price;
     return futRows([['ES', 'E-mini S&P 500', 1.2], ['NQ', 'E-mini Nasdaq 100', 0.7], ['YM', 'E-mini Dow', 1.7], ['RTY', 'E-mini Russell 2000', 1.3], ['NKD', 'Nikkei 225 (USD)', 1.6]], false, (dv) => ({ dy: dv, tbill: tb }))
       .map((r) => Object.assign(r, { fair: isN(r.S) && isN(tb) ? R2(r.S * (tb - r.dy) / 100 * r.d1 / 360) : null, div_implied: isN(tb) && isN(r.carry) ? R2(tb - r.carry) : null })); } });
-  dash.calc('df_fx', { inputs: ['fi_policy'], title: 'df_fx', fn: (pol) => { const bis = (() => { try { return JSON.parse((window.TT_RAW || {}).mmdesk || 'null').us.policy; } catch (e) { return {}; } })(), P2 = (c) => c === 'CHE' ? (bis.CH || {}).rate : ((pol || []).find((r) => r.code === c) || {}).rate; const us = P2('USA');
+  dash.calc('df_fx', { inputs: ['fi_policy'], title: 'df_fx', fn: (pol) => { const bis = (() => { try { return window.TTjson('mmdesk').us.policy; } catch (e) { return {}; } })(), P2 = (c) => c === 'CHE' ? (bis.CH || {}).rate : ((pol || []).find((r) => r.code === c) || {}).rate; const us = P2('USA');
     return futRows([['6E', 'EUR/USD', 0, 'XM'], ['6B', 'GBP/USD', 0, 'GBR'], ['6S', 'CHF/USD', 0, 'CHE'], ['6A', 'AUD/USD', 0, 'AUS'], ['6C', 'CAD/USD', 0, 'CAN']], true, (dv, pc) => ({ policy: isN(us) && isN(P2(pc)) ? R2(us - P2(pc)) : null })); } });
 
   // ---- Credit (Türkiye) ----
@@ -94,7 +94,7 @@
   const spark = (td, s, color) => { s = (s || []).filter(isN); if (s.length < 2) return; const w = 70, h = 16; const x = d3.scaleLinear().domain([0, s.length - 1]).range([1, w - 1]); const e = d3.extent(s); const y = d3.scaleLinear().domain(e[0] === e[1] ? [e[0] - 1, e[0] + 1] : e).range([h - 2, 2]); d3.select(td).append('svg').attr('width', w).attr('height', h).attr('aria-hidden', 'true').append('path').attr('d', d3.line().x((v, i) => x(i)).y((v) => y(v))(s)).style('fill', 'none').style('stroke', color || '#ffa028').style('stroke-width', 1.3); };
   const pctBar = (td, p) => { if (!isN(p)) { td.textContent = '—'; return; } const w = 70; const s = d3.select(td).append('svg').attr('width', w).attr('height', 12).attr('aria-hidden', 'true'); s.append('rect').attr('x', 2).attr('y', 4).attr('width', w - 4).attr('height', 4).style('fill', '#2a2a2a'); s.append('rect').attr('x', 2).attr('y', 4).attr('width', (w - 4) * Math.max(0, Math.min(100, p)) / 100).attr('height', 4).style('fill', p > 75 ? '#ff4545' : p > 40 ? '#ffa028' : '#2ee66b'); };
   const V = (s) => rows('dv_tbl').find((r) => r.sym === s);
-  const FBs = () => { try { return JSON.parse((window.TT_RAW || {}).futbasis || 'null') || {}; } catch (e) { return {}; } };
+  const FBs = () => { try { return window.TTjson('futbasis') || {}; } catch (e) { return {}; } };
   const line = (name, id, specs, o) => dash.draw(name, (el) => { const s = rows(id); if (!s.length) return; TT.chart(el, specs.map(([lbl, k, color, w, dash2]) => ({ name: lbl, color, width: w || 1.8, dash: dash2, values: s.filter((r) => isN(r[k])).map((r) => ({ x: D(r.date), y: r[k] })) })).filter((x) => x.values.length), Object.assign({ height: 220, yFmt: (v) => N(v, 0) + '%', tipFmt: (v) => N(v, 2) + '%' }, o || {})); });
 
   // ===== Derivatives KPIs =====
@@ -114,7 +114,7 @@
     rows('dv_rv').forEach((r) => { const tr = tb.insertRow(); cell(tr, r.name, 'hi'); cell(tr, r.implied_sym.replace('^', '') + ' ' + N(r.implied, 2), 'r yl'); cell(tr, N(r.rv10, 1) + '%', 'r'); cell(tr, N(r.rv20, 1) + '%', 'r'); tone(cell(tr, SN(r.vrp, 1), 'r'), r.vrp); cell(tr, '±' + N(r.move1d, 2) + '%', 'r'); cell(tr, N(r.maxmove, 2) + '%', 'r mu'); });
   });
   dash.draw('dv-rvc', (el) => {
-    let rh = null; try { rh = JSON.parse((window.TT_RAW || {}).risk_hist || 'null'); } catch (e) { rh = null; } const S = (rh && rh.series) || {};
+    let rh = null; try { rh = window.TTjson('risk_hist'); } catch (e) { rh = null; } const S = (rh && rh.series) || {};
     const rv20 = (px) => { const out = []; for (let i = 21; i < px.length; i++) { const r = []; for (let j = i - 19; j <= i; j++) r.push(Math.log(px[j][1] / px[j - 1][1])); const m = d3.mean(r); out.push({ x: D(px[i][0]), y: Math.sqrt(d3.sum(r.map((v) => (v - m) ** 2)) / 19) * Math.sqrt(252) * 100 }); } return out; };
     const lv = (k) => (S[k] || []).map((p) => ({ x: D(p[0]), y: p[1] }));
     if (S['^VIX'] && S.SPY) { TT.chart(el, [{ name: 'VIX', color: '#ffa028', width: 2, values: lv('^VIX') }, { name: 'S&P 500 realised 20D', color: '#ffa028', width: 1.4, dash: true, values: rv20(S.SPY) },

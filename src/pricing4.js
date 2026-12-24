@@ -11,7 +11,7 @@
   const cell = (tr, t, c) => { const td = tr.insertCell(); td.textContent = t; if (c) td.className = c; return td; };
   const num = (v, d) => { const x = parseFloat(String(v).replace(',', '.')); return isN(x) ? x : d; };
   const kvGrid = (box, items) => box.replaceChildren(...items.map(([a, b, t]) => el('div', {}, [el('div', { cls: 'l', text: a }), el('div', { cls: 'v' + (t > 0 ? ' up' : t < 0 ? ' dn' : ''), text: b })])));
-  const json = (id) => { try { return JSON.parse((window.TT_RAW || {})[id] || 'null'); } catch (e) { return null; } };
+  const json = (id) => window.TTjson(id);
   const DIV = { SPY: 1.2, QQQ: 0.6, IWM: 1.3, GLD: 0, TLT: 3.8 };
   const today = () => { const t = new Date(); return Date.UTC(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate()); };
   const usdR = (T) => { const c = window.PRC && window.PRC.curve('USD-SOFR'); return c ? c.zero(Math.max(T, 1 / 365)) : 0.04; };

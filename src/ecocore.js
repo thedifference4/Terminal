@@ -128,7 +128,7 @@
   // ---------- INFL 13: scenarios. Inputs: cpi.scen of data/eco_core.txt ----------
   // m/m = seasonally adjusted trend + the month's seasonal factor + any one-off; y/y is chained from the last published y/y
   // forecast for the running year, interim targets after it: data/cbrt_targets.txt (scripts/cbrtrep.py reads every new Inflation Report)
-  const CBRT = (() => { let t = null; try { t = JSON.parse((window.TT_RAW || {}).cbrt_targets || 'null'); } catch (e) { t = null; } if (!t || !t.target) return { asof: '12 Nov 2026', ye: { 2026: 29.5, 2027: 21, 2028: 13.5 } }; const y = {}; Object.entries(Object.assign({}, t.target, t.fc)).forEach(([k, v]) => { y[k] = v; }); return { asof: TT.dt(t.date), ye: y }; })();
+  const CBRT = (() => { let t = null; try { t = window.TTjson('cbrt_targets'); } catch (e) { t = null; } if (!t || !t.target) return { asof: '12 Nov 2026', ye: { 2026: 29.5, 2027: 21, 2028: 13.5 } }; const y = {}; Object.entries(Object.assign({}, t.target, t.fc)).forEach(([k, v]) => { y[k] = v; }); return { asof: TT.dt(t.date), ye: y }; })();
   const sc = { a: null, b: null, k: 0, m: null };
   const scBase = () => { const c = get('cpi'), b = c && c.scen; if (!b || !b.mom || b.mom.length < 13) return null;
     const y0 = +b.last.slice(0, 4), m0 = +b.last.slice(5, 7), H = 24 - m0; // to December of next year

@@ -21,13 +21,14 @@
   }
   const visible = () => document.querySelector('section.page:not([hidden])');
   function targets() {
-    const out = [], sec = visible();
+    const out = [], sec = visible(), used = {};
     const kv = (root, pre) => root && root.querySelectorAll('.kv .v[data-draw]').forEach((el) => { if (el.offsetParent) out.push([pre + el.dataset.draw, el]); });
     kv(sec, 'k:');
     if (sec) sec.querySelectorAll('tbody[data-draw]').forEach((tb) => {
       if (!tb.offsetParent) return;
       Array.from(tb.rows).forEach((tr, ri) => {
-        const rk = tr.cells[0] ? tr.cells[0].textContent.trim().slice(0, 40) || String(ri) : String(ri);
+        let rk = tr.cells[0] ? tr.cells[0].textContent.trim().slice(0, 40) || String(ri) : String(ri);
+        const u = tb.dataset.draw + ':' + rk; used[u] = (used[u] || 0) + 1; if (used[u] > 1) rk += '#' + used[u]; // rows that start with the same date or name are different rows
         Array.from(tr.cells).forEach((td, ci) => { if (ci && /\d/.test(td.textContent) && td.textContent.length < 40) out.push(['t:' + tb.dataset.draw + ':' + rk + ':' + ci, td]); });
       });
     });
@@ -37,7 +38,6 @@
   function mark(el, oldT, newT) {
     const a = num(oldT), b = num(newT); if (a == null || b == null || a === b) return;
     const up = b > a;
-    el.classList.remove('tkf-up', 'tkf-dn'); void el.offsetWidth; // restart the flash
     el.classList.add(up ? 'tkf-up' : 'tkf-dn');
     // colour only the changed tail of the number, like a ticker board
     if (el.childNodes.length === 1 && el.firstChild.nodeType === 3) {
@@ -51,8 +51,9 @@
     setTimeout(() => el.classList.remove('tkf-up', 'tkf-dn'), HOLD);
   }
   function scan() {
-    const seen = {};
-    targets().forEach(([k, el]) => { const t = el.textContent.trim(); seen[k] = t; if (k in prev && prev[k] !== t) mark(el, prev[k], t); });
+    const seen = {}, ch = [];
+    targets().forEach(([k, el]) => { const t = el.textContent.trim(); seen[k] = t; if (k in prev && prev[k] !== t) ch.push([el, prev[k], t]); });
+    if (ch.length) { ch.forEach(([el]) => el.classList.remove('tkf-up', 'tkf-dn')); void document.body.offsetWidth; ch.forEach((x) => mark(...x)); } // one layout for all flashes
     Object.assign(prev, seen);
     try { sessionStorage.setItem(SKEY, JSON.stringify(prev)); } catch (e) { prev = seen; }
   }
