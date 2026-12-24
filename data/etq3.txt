@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: XLRE, SMH, IBIT, GLD, SLV, USO, VUG, VTV, SCHD, MTUM
-timestamp: 2026-12-24T15:03:46.754560
+timestamp: 2026-12-24T15:00:38.784986
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-XLRE	State Street Real Estate Select	us	USD	44.8272	857754	29.93		3.3	46.455	39.9	7683188
-SMH	VanEck Semiconductor ETF	us	USD	453.57	594462	24.49		0.25	671.83	359.86	10363593
-IBIT	iShares Bitcoin Trust ETF	us	USD	27.825	21330775			0	55.6	24.02	57777080
-GLD	SPDR Gold Shares	us	USD	333.66	886774		1.96	0	509.7	313.96	9278309
-SLV	iShares Silver Trust	us	USD	38.485	2952118			0	109.83	34.48	20279985
-USO	United States Oil Fund	us	USD	136.14	576376			0	171.82	67.35	4143369
-VUG	Vanguard Morningstar Growth ETF	us	USD	83.575	1479415	27.14		0.42	93	69.6333	8095626
-VTV	Vanguard Morningstar Value ETF	us	USD	222.765	706902	18.73	2.94	1.87	231.99	190.47	3150844
-SCHD	Schwab US Dividend Equity ETF	us	USD	34.7297	3051609	18.68		2.98	36.38	27.28	26142082
-MTUM	iShares MSCI USA Momentum Facto	us	USD	67.6417	643600	25.08		0.71	86.3975	57.355	4148623
+XLRE	State Street Real Estate Select	us	USD	44.8199	840541	29.93		3.3	46.455	39.9	7683188
+SMH	VanEck Semiconductor ETF	us	USD	453.75	564208	24.5		0.25	671.83	359.86	10363593
+IBIT	iShares Bitcoin Trust ETF	us	USD	27.78	20604784			0	55.6	24.02	57777080
+GLD	SPDR Gold Shares	us	USD	333.4	818650		1.96	0	509.7	313.96	9278309
+SLV	iShares Silver Trust	us	USD	38.425	2832197			0	109.83	34.48	20279985
+USO	United States Oil Fund	us	USD	136.07	567952			0	171.82	67.35	4143369
+VUG	Vanguard Morningstar Growth ETF	us	USD	83.54	1247086	27.13		0.42	93	69.6333	8095626
+VTV	Vanguard Morningstar Value ETF	us	USD	222.66	500400	18.73	2.94	1.87	231.99	190.47	3150844
+SCHD	Schwab US Dividend Equity ETF	us	USD	34.705	2879268	18.67		2.98	36.38	27.28	26142082
+MTUM	iShares MSCI USA Momentum Facto	us	USD	67.64	616818	25.07		0.71	86.3975	57.355	4148623
 ```
