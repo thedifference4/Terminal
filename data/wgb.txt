@@ -1,20 +1,20 @@
 ## metadata
 source: CNBC benchmark quotes; Bundesbank, Bank of Canada, RBA, Bank of England where CNBC has none (scripts/wgb.py)
-fetched: 2026-12-24 21:46 Istanbul
+fetched: 2026-12-24 22:01 Istanbul
 fresh_rows: 149
 ## data
 ```tsv
 country	group	tenor	yield	prev	date	src
-United States	US	3M	4.442	4.449	2026-12-24	CNBC
-United States	US	6M	4.672	4.671	2026-12-24	CNBC
-United States	US	1Y	4.755	4.752	2026-12-24	CNBC
+United States	US	3M	4.455	4.449	2026-12-24	CNBC
+United States	US	6M	4.669	4.671	2026-12-24	CNBC
+United States	US	1Y	4.769	4.752	2026-12-24	CNBC
 United States	US	2Y	4.855	4.865	2026-12-24	CNBC
-United States	US	3Y	4.851	4.864	2026-12-24	CNBC
-United States	US	5Y	4.862	4.869	2026-12-24	CNBC
-United States	US	7Y	4.931	4.932	2026-12-24	CNBC
-United States	US	10Y	5.028	5.028	2026-12-24	CNBC
-United States	US	20Y	5.465	5.460	2026-12-24	CNBC
-United States	US	30Y	5.432	5.427	2026-12-24	CNBC
+United States	US	3Y	4.854	4.864	2026-12-24	CNBC
+United States	US	5Y	4.864	4.869	2026-12-24	CNBC
+United States	US	7Y	4.933	4.932	2026-12-24	CNBC
+United States	US	10Y	5.030	5.028	2026-12-24	CNBC
+United States	US	20Y	5.468	5.460	2026-12-24	CNBC
+United States	US	30Y	5.434	5.427	2026-12-24	CNBC
 United Kingdom	DM	3M	4.272	4.272	2026-12-24	CNBC
 United Kingdom	DM	6M	4.434	4.434	2026-12-24	CNBC
 United Kingdom	DM	1Y	4.275	4.275	2026-12-24	CNBC
@@ -24,7 +24,7 @@ United Kingdom	DM	5Y	4.681	4.681	2026-12-24	CNBC
 United Kingdom	DM	7Y	4.837	4.837	2026-12-24	CNBC
 United Kingdom	DM	10Y	5.036	5.036	2026-12-24	CNBC
 United Kingdom	DM	20Y	5.510	5.510	2026-12-24	CNBC
-United Kingdom	DM	30Y	5.561	5.567	2026-12-24	CNBC
+United Kingdom	DM	30Y	5.559	5.567	2026-12-24	CNBC
 Germany	EZ	6M	3.004	3.004	2026-12-23	CNBC
 Germany	EZ	1Y	3.067	3.067	2026-12-23	CNBC
 Germany	EZ	2Y	3.102	3.102	2026-12-24	CNBC
@@ -207,7 +207,7 @@ Czech Republic	EM	5Y	4.821	4.821	2026-11-27	snapshot
 Czech Republic	EM	10Y	5.391	5.401	2026-11-27	snapshot
 Hungary	EM	1Y	4.700	4.700	2026-12-23	CNBC
 Hungary	EM	3Y	5.497	5.496	2026-12-24	CNBC
-Hungary	EM	5Y	5.425	5.471	2026-12-24	CNBC
+Hungary	EM	5Y	5.422	5.471	2026-12-24	CNBC
 Hungary	EM	10Y	5.416	5.417	2026-12-24	CNBC
 Romania	EM	2Y	6.780	6.780	2026-11-27	snapshot
 Romania	EM	5Y	7.110	7.110	2026-11-27	snapshot

@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-24 21:02 Istanbul
+updated: 2026-12-24 22:02 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-24	MERKO	Geri alım	Pay Geri Alım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716930
+2026-12-24	BTCIM	Birleşme	Bağlı Ortaklığımız Batıbeton Sanayi A.Ş. Tarafından Grey Beton Paylarının Devralınmasının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1716928
+2026-12-24	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1716926
 2026-12-24	MNGFA	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1716925
 2026-12-24	AKSGY	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1716924
 2026-12-24	TRATE	Finansal	Kredi Derecelendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1716922
@@ -35,8 +38,6 @@ date	code	type	summary	source	url
 2026-12-24	OYAYO	Özel durum	Eşik Değer Değişikliği KAP Duyurusu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716890
 2026-12-24	CVKMD	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1716889
 2026-12-24	LMKDC	Geri alım	24.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716888
-2026-12-24	ULUFA	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716886
-2026-12-24	KPEKS	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1716885
 2026-12-24	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1716882
 2026-12-24	GSDHO	Özel durum	GSD Varlık Yönetim A.Ş. tarafından Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1716878
 2026-12-24	KRTEK	Satış	Taşınmaz Satışı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716876
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-23	PBT	Yönetim	23 Aralık 2026 tarihli Olağanüstü Genel Kurul Toplantısında Alınan Kararlar	KAP	https://www.kap.org.tr/tr/Bildirim/1715763
 2026-12-23	EGSER	Özel durum	Toplu İş Sözleşmesi Görüşmelerine Başlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715721
 2026-12-23	DCTTR	Yatırım	Bağlı Ortaklık GES Yatırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715716
-2026-12-23	OTKAR	Sermaye	Tahsisli Sermaye Artırımına İlişkin Borsa İstanbul A.Ş. Başvurusu Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715714
 ```
