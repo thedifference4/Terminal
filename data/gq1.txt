@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ^IRX, ^FVX, ^TNX, ^TYX, TLT, IEF, SHY, EMB, EMLC, HYG
-timestamp: 2026-12-24T15:32:16.200177
+timestamp: 2026-12-24T15:47:28.230492
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	prev_close	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-^IRX	13 WEEK TREASURY BILL	us	USD	4.332	4.335					4.34	3.507	
-^FVX	Treasury Yield 5 Years	us	USD	4.86	4.869					5.153	3.507	
-^TNX	10-Year Bond	us	USD	5.024	5.028					5.364	3.956	
-^TYX	Treasury Yield 30 Years	us	USD	5.423	5.426					5.732	4.627	
-TLT	iShares 20+ Year Treasury Bond 	us	USD	79.8		4226283		0.54	4.8	90.86	76.43	40803630
-IEF	iShares 7-10 Year Treasury Bond	us	USD	90.745		779118		0.77	4.06	98.05	88.64	11685880
-SHY	iShares 1-3 Year Treasury Bond 	us	USD	81.125		1159103	3687.5	0.94	3.6	83.2	80.95	5007296
-EMB	iShares J.P. Morgan USD Emergin	us	USD	90.005		355443			5.41	97.8	89.54	7761161
-EMLC	VanEck J. P. Morgan EM Local Cu	us	USD	23.986		203558			6.13	26.63	23.75	2405328
-HYG	iShares iBoxx $ High Yield Corp	us	USD	76.29		3391470	10.49	0.87	6.12	81.24	75.84	49180952
+symbol	name	market	currency	current_price	prev_close	volume	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
+^IRX	13 WEEK TREASURY BILL	us	USD	4.332	4.335				4.34	3.507	
+^FVX	Treasury Yield 5 Years	us	USD	4.862	4.869				5.153	3.507	
+^TNX	10-Year Bond	us	USD	5.026	5.028				5.364	3.956	
+^TYX	Treasury Yield 30 Years	us	USD	5.427	5.426				5.732	4.627	
+TLT	iShares 20+ Year Treasury Bond 	us	USD	79.805		5129093	0.54	4.8	90.86	76.43	40803630
+IEF	iShares 7-10 Year Treasury Bond	us	USD	90.745		908075		4.06	98.05	88.64	11685880
+SHY	iShares 1-3 Year Treasury Bond 	us	USD	81.125		1291787		3.6	83.2	80.95	5007296
+EMB	iShares J.P. Morgan USD Emergin	us	USD	90.0196		423174		5.41	97.8	89.54	7761161
+EMLC	VanEck J. P. Morgan EM Local Cu	us	USD	23.9899		254161		6.13	26.63	23.75	2405328
+HYG	iShares iBoxx $ High Yield Corp	us	USD	76.315		4131997		6.12	81.24	75.84	49180952
 ```
