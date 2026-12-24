@@ -1,7 +1,7 @@
 ## metadata
 market: fund
 symbols: AFT
-timestamp: 2026-12-23T17:09:04
+timestamp: 2026-12-24T11:14:36
 source: TEFAS (tefas.gov.tr)
 successful_count: 1
 failed_count: 0
@@ -10,21 +10,21 @@ code: AFT
 name: AK PORTFÖY YENİ TEKNOLOJİLER YABANCI HİSSE SENEDİ FONU
 category: Hisse Senedi Fonu
 company: 
-price: 0.845045
-total_assets: 13669639041.08
-investor_count: 121079
-daily_return: -3.2961
-weekly_return: 6.373
-return_1m: 7.6656
-return_3m: -20.0422
-return_6m: -13.2035
-return_ytd: -1.366
-return_1y: -0.2327
-return_3y: 150.3971
-return_5y: 448.1468
-category_rank: 104
+price: 0.8453
+total_assets: 13653306061.42
+investor_count: 120943
+daily_return: 0.0302
+weekly_return: 5.8941
+return_1m: 3.1205
+return_3m: -19.7381
+return_6m: -10.5259
+return_ytd: -1.3362
+return_1y: -0.1054
+return_3y: 150.4726
+return_5y: 489.4659
+category_rank: 103
 category_fund_count: 202
-market_share: 10.19
+market_share: 10.18
 isin: TRYAKBK00144
 kap_link: https://www.kap.org.tr/tr/fon-bilgileri/genel/aft-ak-portfoy-yeni-teknolojiler-yabanci-hisse-senedi-fonu
 order_cutoff_time: 17:45
@@ -32,22 +32,22 @@ order_open_time: 09:00
 buy_valor_days: 1
 sell_valor_days: 2
 ## portfolio
-date: 2026-12-23
+date: 2026-12-24
 ### allocation
 ```tsv
 code	label	weight
-yhs	Yabancı Hisse Senedi	99.49
-tr	Ters-Repo	0.38
+yhs	Yabancı Hisse Senedi	99.71
+tr	Ters-Repo	0.16
 yyf	Yatırım Fonları Katılma Payları	0.13
 ```
 ## recent_prices
 ```tsv
 date	price
+2026-12-24	0.8453
 2026-12-23	0.845045
 2026-12-22	0.873848
 2026-12-21	0.847549
 2026-12-18	0.834358
 2026-12-17	0.79825
 2026-12-16	0.794417
-2026-12-15	0.806588
 ```
