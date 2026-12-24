@@ -1,13 +1,22 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-24 16:12 Istanbul
+updated: 2026-12-24 17:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-24	YONGA	Özel durum	Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716740
+2026-12-24	BEYAZ	Finansman	TRFBFOK32717 ISIN Kodlu Finansman Bonosunun Kupon Oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1716717
+2026-12-24	DERHL	Yatırım	Yatırımcı İlişkileri Yöneticisi Ataması İçin Ek Süre Talebi	KAP	https://www.kap.org.tr/tr/Bildirim/1716714
+2026-12-24	TUCLK	Yönetim	Yönetim Kurulu Üyesi İstifası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716700
+2026-12-24	DNYVA	Yönetim	Genel Müdür Atanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716697
+2026-12-24	ZGYO	Yönetim	Bağımsız Denetim Kuruluşunun Belirlenmesi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716669
+2026-12-24	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1716662
+2026-12-24	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1716661
+2026-12-24	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1716660
+2026-12-24	ZGYO	Temettü	Kar Payı Dağıtım İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1716648
+2026-12-24	VAKVK	Finansman	TRDVVRK22737 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716645
 2026-12-24	SEKUR	Yönetim	Yönetim Kurulu Komitelerinin Üyelik ve Görev Dağılımlarının Yeniden Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716638
-2026-12-24	ZGYO	Yönetim	Genel Kurul İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1716633
 2026-12-24	TURGG	Finansman	Borçlanma Aracı İhracına İlişkin Yönetim Kurulu Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1716632
-2026-12-24	VAKVK	Finansman	TRDVVRK22737 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716628
 2026-12-24	YKR	Finansman	Borçlanma Aracının İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1716625
 2026-12-24	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ	KAP	https://www.kap.org.tr/tr/Bildirim/1716624
 2026-12-24	ENPRA	Satış	Takipteki Kredi Portföyünden Satış	KAP	https://www.kap.org.tr/tr/Bildirim/1716619
@@ -42,7 +51,6 @@ date	code	type	summary	source	url
 2026-12-24	KGYO	Yönetim	Yönetim Kurulu Görev Değişikliği Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716412
 2026-12-24	ZOREN	Finansman	TRSZORN82713 ISIN Kodlu Tahvilin 5. Kupon Dönemine İlişkin Faiz Ödemesi Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716408
 2026-12-24	ATAVK	Finansman	TRDATAV32711 ISIN Kodlu Kira Sertifikasının 1.Dönemsel Getiri Ödemesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716407
-2026-12-24	YKB	Finansman	Özkaynak hesaplamasına dahil edilebilir nitelikte yurtiçinde ihraç edilen borçlanma aracının kupon ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1716396
 2026-12-24	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1716331
 2026-12-24	EUPWR	Yeni iş	İhale Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716328
 2026-12-24	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1716313
@@ -147,9 +155,7 @@ date	code	type	summary	source	url
 2026-12-22	TSK	Yönetim	Yönetim Kurulu Üyesi Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1715429
 2026-12-22	DZY	Özel durum	Polisan Holding A.Ş. Zorunlu Pay Alım Teklifine İlişkin 22.12.2026 tarihindeki Günlük Pay Alım Teklifleri ve sona eren Pay Alım Teklifi toplam sonuçları	KAP	https://www.kap.org.tr/tr/Bildirim/1715428
 2026-12-22	HEKTS	Özel durum	Şirketimizin HEKTAŞ Markasının TURQUALITY/Marka Destek Programı Kapsamına Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1715423
-2026-12-22	COSMO	Yönetim	Bağımsız Denetim Şirketi Önerisi Genel Kurul Toplantısında Kabul Edilmiştir. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715420
 2026-12-22	ALARK	Satış	Sınırlı Hisse Edindirme Prim Planı Çerçevesinde Hisse Devri.	KAP	https://www.kap.org.tr/tr/Bildirim/1715419
-2026-12-22	JANTS	Yönetim	Sürdürülebilirlik Denetim Şirketinin Seçimi	KAP	https://www.kap.org.tr/tr/Bildirim/1715418
 2026-12-22	COSMO	Sermaye	KSS Tavanı ve Süre Uzatımı Kabul edilmiştir.	KAP	https://www.kap.org.tr/tr/Bildirim/1715415
 2026-12-22	COSMO	Temettü	Temettü Ödenmemesi Kararlaştırılmıştır.	KAP	https://www.kap.org.tr/tr/Bildirim/1715414
 2026-12-22	NUGYO	Özel durum	Büyükçekmece'de Yeni Proje Geliştirilmesine Yönelik Arsa Payı Karşılığı İnşaat Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715398
@@ -158,10 +164,4 @@ date	code	type	summary	source	url
 2026-12-22	ALKA	Halka arz	İzahname (SPK Onayına Sunulan)	KAP	https://www.kap.org.tr/tr/Bildirim/1715384
 2026-12-22	BORSK	Temettü	Yönetim Kurulu'nun kâr payı dağıtım tarihine ilişkin kararı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715379
 2026-12-22	KARCL	Yatırım	KRD Cankurtaran GES-1, GES-2, GES-3 ve GES-4 Santrallerinin Geçici Kabul İşlemlerinin Tamamlanması ve Elektrik Üretimine Başlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715372
-2026-12-22	VBTYZ	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715367
-2026-12-22	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1715359
-2026-12-22	EUKYO	Ortak işlemi	Pay Alım Bildirimi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715357
-2026-12-22	ETYAT	Ortak işlemi	Pay Alım Bildirimi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715354
-2026-12-22	EUYO	Ortak işlemi	Pay Alım Bildirimi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715350
-2026-12-22	GLCVY	Özel durum	İhale sonrası Devir ve Temlik İşlemlerinin tamamlanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715325
 ```
