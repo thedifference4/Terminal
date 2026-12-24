@@ -1,9 +1,10 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-24 17:03 Istanbul
+updated: 2026-12-24 17:11 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-24	AFB	Halka arz	Sermaye Piyasası Aracı Notu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716764
 2026-12-24	YONGA	Özel durum	Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716740
 2026-12-24	BEYAZ	Finansman	TRFBFOK32717 ISIN Kodlu Finansman Bonosunun Kupon Oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1716717
 2026-12-24	DERHL	Yatırım	Yatırımcı İlişkileri Yöneticisi Ataması İçin Ek Süre Talebi	KAP	https://www.kap.org.tr/tr/Bildirim/1716714
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-22	ALKA	Sermaye	Fon Kullanım Yeri Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715385
 2026-12-22	ALKA	Halka arz	İzahname (SPK Onayına Sunulan)	KAP	https://www.kap.org.tr/tr/Bildirim/1715384
 2026-12-22	BORSK	Temettü	Yönetim Kurulu'nun kâr payı dağıtım tarihine ilişkin kararı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715379
-2026-12-22	KARCL	Yatırım	KRD Cankurtaran GES-1, GES-2, GES-3 ve GES-4 Santrallerinin Geçici Kabul İşlemlerinin Tamamlanması ve Elektrik Üretimine Başlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715372
 ```
