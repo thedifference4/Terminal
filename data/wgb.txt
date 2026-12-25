@@ -1,6 +1,6 @@
 ## metadata
 source: CNBC benchmark quotes; Bundesbank, Bank of Canada, RBA, Bank of England where CNBC has none (scripts/wgb.py)
-fetched: 2026-12-25 10:46 Istanbul
+fetched: 2026-12-25 11:01 Istanbul
 fresh_rows: 149
 ## data
 ```tsv
@@ -117,7 +117,7 @@ Japan	DM	3Y	2.011	2.010	2026-12-25	CNBC
 Japan	DM	5Y	2.151	2.154	2026-12-25	CNBC
 Japan	DM	10Y	2.723	2.721	2026-12-25	CNBC
 Japan	DM	20Y	3.651	3.650	2026-12-25	CNBC
-Japan	DM	30Y	4.001	3.985	2026-12-25	CNBC
+Japan	DM	30Y	3.999	3.985	2026-12-25	CNBC
 Australia	DM	1Y	4.829	4.829	2026-12-24	CNBC
 Australia	DM	2Y	4.593	4.593	2026-12-24	CNBC
 Australia	DM	3Y	4.516	4.508	2026-12-25	CNBC
@@ -207,7 +207,7 @@ Czech Republic	EM	5Y	4.821	4.821	2026-11-27	snapshot
 Czech Republic	EM	10Y	5.391	5.401	2026-11-27	snapshot
 Hungary	EM	1Y	4.700	4.700	2026-12-23	CNBC
 Hungary	EM	3Y	5.497	5.496	2026-12-25	CNBC
-Hungary	EM	5Y	5.442	5.471	2026-12-25	CNBC
+Hungary	EM	5Y	5.434	5.471	2026-12-25	CNBC
 Hungary	EM	10Y	5.416	5.417	2026-12-25	CNBC
 Romania	EM	2Y	6.780	6.780	2026-11-27	snapshot
 Romania	EM	5Y	7.110	7.110	2026-11-27	snapshot
