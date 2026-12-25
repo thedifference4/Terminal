@@ -675,6 +675,7 @@ p.dd a { color: var(--am); text-decoration: none; } p.dd a:hover { text-decorati
 </details>
 </div>
 <div class="fsub" data-fn="TRAD" hidden>
+<div class="sw" data-sw="trad"><div class="swv" data-v="Two bonds">
 <div class="bk-bar" data-draw="td-ctl"></div>
 <p class="news" data-draw="td-say" style="margin:0 0 4px"></p>
 <div class="bk-desk"><div class="col"><div class="pn"><h2><span class="n">TRAD 1</span>Unusual gaps between neighbours<span class="s">fixed-coupon bonds within 1.6 years of each other · click to build the trade</span></h2><div class="bd"><div class="tw" style="max-height:330px;overflow:auto"><table class="tb sticky bk-t" data-draw="td-idea"></table></div><p class="note" data-td-n></p>
@@ -684,6 +685,16 @@ p.dd a { color: var(--am); text-decoration: none; } p.dd a:hover { text-decorati
 <div class="pn"><h2><span class="n">TRAD 3</span>History of the gap<span class="s" data-td-s>with target and stop</span></h2><div class="bd"><div class="tt-chart" data-draw="td-hist" aria-label="Yield gap"></div></div></div></div></div>
 <div class="pn" style="margin-top:4px"><h2><span class="n">TRAD 5</span>Lira bonds for a dollar investor<span class="s">green: more than US Treasuries over the same period</span></h2><div class="bd"><p class="bk-v" data-draw="td-fxs" style="margin-top:0"></p><div class="tw"><table class="tb bk-t" data-draw="td-fx"></table></div>
 <details class="nt"><summary>Method &amp; sources</summary><p class="note">Dollars are changed into lira today, invested, and changed back at the end; yields of the bonds do not change. Hedged: the expected amount is sold forward at VİOP futures prices (15 minutes late). Banks abroad hedge with currency swaps and forwards in London, whose price can differ from VİOP, sometimes a lot; margin calls and dealing costs are left out. Most VİOP trading is in the nearest contracts. US yields: Treasury curve of WB. Before tax.</p></details></div></div>
+</div>
+<div class="swv" data-v="Curve trades">
+<div class="pn"><h2><span class="n">TRAD 6</span>Level, slope and butterfly trades<span class="s">one shock, different bets · results in bp of the body’s risk</span></h2><div class="bd"><div class="bk-bar" data-draw="fl-ctl"></div><p class="news" data-draw="fl-say" style="margin:0 0 4px"></p></div></div>
+<div class="bk-desk"><div class="col"><div class="pn"><h2><span class="n">TRAD 7</span>Ways to weight it<span class="s">click a row to use it</span></h2><div class="bd"><div class="tw"><table class="tb bk-t" data-draw="fl-way"></table></div>
+<details class="nt"><summary>Method &amp; sources</summary><p class="note">Risk is what a bond loses when its yield rises by 1 bp (DV01). Results are quoted per unit of the body’s risk, so trades of different size compare. Butterfly in bp: yield of the body minus the weighted yields of the wings; with 50/50 weights twice this number is the usual quote (2 × body − wings). Regression and PCA use overlapping five-day changes of the last 252 sessions and fit the past: outside it the weights may hedge less well. Regression weights need not add up to 1, so some bet on the level can remain. Yields between bonds are estimated (constant maturity); sizes and carry use the lira bond nearest to each tenor. Carry is before tax and dealing costs, both sides financed at the overnight path, no lending fee. There is no lira bond of ten years, so 2s5s10s is shown for the United States (Treasury par yields). Not investment advice.</p></details></div></div>
+<div class="pn"><h2><span class="n">TRAD 9</span>One shock, five trades<span class="s">equal-risk weights · click to open a trade</span></h2><div class="bd" data-draw="fl-shock"></div></div>
+<div class="pn"><h2><span class="n">TRAD 11</span>What moves the curve<span class="s" data-fl-p>principal components</span></h2><div class="bd"><div class="tw"><table class="tb bk-t" data-draw="fl-pca"></table></div></div></div></div>
+<div class="col"><div class="pn"><h2><span class="n">TRAD 8</span>Ticket<span class="s">bonds, money, risk</span></h2><div class="bd"><div class="tw"><table class="tb bk-t" data-draw="fl-tix"></table></div></div></div>
+<div class="pn"><h2><span class="n">TRAD 10</span>History of the weighted gap<span class="s">last year</span></h2><div class="bd"><div class="tt-chart" data-draw="fl-hist" aria-label="Weighted yield gap"></div></div></div></div></div>
+</div></div>
 </div>
 <div class="fsub" data-fn="BOOK" hidden>
 <div data-draw="bo-ctl"></div>
