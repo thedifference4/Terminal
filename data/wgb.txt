@@ -1,6 +1,6 @@
 ## metadata
 source: CNBC benchmark quotes; Bundesbank, Bank of Canada, RBA, Bank of England where CNBC has none (scripts/wgb.py)
-fetched: 2026-12-25 09:16 Istanbul
+fetched: 2026-12-25 09:31 Istanbul
 fresh_rows: 149
 ## data
 ```tsv
@@ -110,14 +110,14 @@ Denmark	DM	10Y	3.203	3.176	2026-11-27	snapshot
 Denmark	DM	30Y	3.316	3.311	2026-11-27	snapshot
 Norway	DM	5Y	4.621	4.619	2026-11-27	snapshot
 Norway	DM	10Y	4.483	4.508	2026-11-27	snapshot
-Japan	DM	3M	1.417	1.447	2026-12-25	CNBC
+Japan	DM	3M	1.421	1.447	2026-12-25	CNBC
 Japan	DM	6M	1.564	1.564	2026-12-25	CNBC
 Japan	DM	2Y	1.903	1.898	2026-12-25	CNBC
 Japan	DM	3Y	2.009	2.010	2026-12-25	CNBC
-Japan	DM	5Y	2.151	2.154	2026-12-25	CNBC
-Japan	DM	10Y	2.723	2.721	2026-12-25	CNBC
-Japan	DM	20Y	3.650	3.650	2026-12-25	CNBC
-Japan	DM	30Y	3.994	3.985	2026-12-25	CNBC
+Japan	DM	5Y	2.153	2.154	2026-12-25	CNBC
+Japan	DM	10Y	2.725	2.721	2026-12-25	CNBC
+Japan	DM	20Y	3.652	3.650	2026-12-25	CNBC
+Japan	DM	30Y	4.000	3.985	2026-12-25	CNBC
 Australia	DM	1Y	4.829	4.829	2026-12-24	CNBC
 Australia	DM	2Y	4.593	4.593	2026-12-24	CNBC
 Australia	DM	3Y	4.516	4.508	2026-12-25	CNBC
@@ -148,9 +148,9 @@ Israel	EM	2Y	3.312	3.311	2026-11-27	snapshot
 Israel	EM	5Y	3.759	3.757	2026-11-27	snapshot
 Israel	EM	10Y	4.067	4.062	2026-11-27	snapshot
 Israel	EM	30Y	4.610	4.615	2026-11-27	snapshot
-China	EM	2Y	1.159	1.151	2026-12-25	CNBC
+China	EM	2Y	1.157	1.151	2026-12-25	CNBC
 China	EM	5Y	1.347	1.356	2026-11-27	snapshot
-China	EM	10Y	1.542	1.542	2026-12-25	CNBC
+China	EM	10Y	1.541	1.542	2026-12-25	CNBC
 China	EM	30Y	2.070	2.079	2026-11-27	snapshot
 South Korea	EM	2Y	3.750	3.741	2026-11-27	snapshot
 South Korea	EM	5Y	3.543	3.543	2026-12-24	CNBC
