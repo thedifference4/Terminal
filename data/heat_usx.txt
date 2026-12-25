@@ -1,11 +1,11 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: Nasdaq-100 dışı ABD · hacimle öne çıkanlar
-updated: 2026-12-25 13:32 Istanbul
+updated: 2026-12-25 13:47 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
-BEP	Brookfield Renewable Partners L	34.61	-3.5933	-0.3455	15.7274	57.02	1.2959	1.3172	-0.0213	34.3653	31.324	31.8118	59.9123	75.3231	56.8185	37.5937	29.7492	19.0117	1.17	1	0.5475	-67.6316	6.4366	-7.0162	3.1916	1	37.18	38.3021		1	1	1	1	0	1	-1	0	0	0	-1	-1	0	-1	0.5714	-0.4286	0.0714	yatay	336793377	6.4366
+BEP	Brookfield Renewable Partners L	34.61	-3.5933	-0.3455	15.7274	57.02	1.2959	1.3172	-0.0213	34.3653	31.324	31.8118	59.9123	75.3231	56.8185	37.5938	29.7492	19.0117	1.17	1	0.5475	-67.6316	6.4366	-7.0162	3.1916	1	37.18	38.3021		1	1	1	1	0	1	-1	0	0	0	-1	-1	0	-1	0.5714	-0.4286	0.0714	yatay	336793377	6.4366
 AGLT	Agility Robotics, Inc.	17.86	22.8336	40.2985	231.3544	75.7793	1.9262	1.0937	0.8326	10.9325	9.7436	11.606	84.7479	88.8459	174.7811	39.6588	34.9446	5.6305	8.73	1	1.0714	-4.0634	2.4104	-9.2941	9.3849	1	13.4466	82.932		1	1	1	1	1	1	1	0	-1	0	1	1	0	1	1	0.2857	0.6429	yatay	231865672	2.4104
 MP	MP Materials Corp.	41.56	3.6926	25.1807	15.7338	60.5987	0.1905	-0.5484	0.739	37.2445	37.4858	50.516	72.894	62.7998	81.08	20.0112	30.3051	19.2528	5.27	1	0.8763	-27.8343	2.2109	-45.8854	7.7868	0	32.388	65.1842		1	1	-1	1	1	0	1	0	0	0	1	1	0	1	0.5714	0.4286	0.5	yatay	961860516	2.2109
 ```
