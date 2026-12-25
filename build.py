@@ -174,6 +174,7 @@ def main():
 <script>{read('src/cmx.js')}</script>
 <script>{read('src/views.js')}</script>
 <script>{read('src/trade.js')}</script>
+<script>{read('src/fly.js')}</script>
 <script>{read('src/fill.js')}</script>
 <script>{read('src/nav.js')}</script>
 </body>
