@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-25 12:02 Istanbul
+updated: 2026-12-25 12:57 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-25	DFKTR	Finansman	Finansman Bonosu İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1717101
+2026-12-25	ISYAT	Özel durum	Risk Yönetimi Sistemleri Hizmet Sözleşmesi'nin süresinin uzatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1717091
 2026-12-25	ICUGS	Sermaye	Kayıtlı Sermaye Tavanı Tescil ve ilanı	KAP	https://www.kap.org.tr/tr/Bildirim/1717070
 2026-12-25	HDFYB	Finansman	TRFHYBAA2629 ISIN Kodlu Finansman Bonosu Kupon Ödemesi ve İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1717064
 2026-12-25	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1717063
@@ -96,7 +98,6 @@ date	code	type	summary	source	url
 2026-12-24	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1716661
 2026-12-24	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1716660
 2026-12-24	ZGYO	Temettü	Kar Payı Dağıtım İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1716648
-2026-12-24	VAKVK	Finansman	TRDVVRK22737 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716645
 2026-12-24	SEKUR	Yönetim	Yönetim Kurulu Komitelerinin Üyelik ve Görev Dağılımlarının Yeniden Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716638
 2026-12-24	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ	KAP	https://www.kap.org.tr/tr/Bildirim/1716624
 2026-12-24	ENPRA	Satış	Takipteki Kredi Portföyünden Satış	KAP	https://www.kap.org.tr/tr/Bildirim/1716619
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-23	AYES	Birleşme	İplik Üretim Tesisi ve İlgili Varlıkların Satın Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1715951
 2026-12-23	DOGVY	Özel durum	QNB Bank A.Ş. Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1715939
 2026-12-23	INTET	Yeni iş	PRIMUS Trafik Sinyal Denetleyicisi ve Trafik Yönetim Yazılımımıza İlişkin Sipariş Alınması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715903
-2026-12-23	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1715889
 ```
