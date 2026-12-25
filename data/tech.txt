@@ -1,7 +1,7 @@
 ## metadata
 market: bist
 symbols: XU100, THYAO, GARAN, AKBNK, YKBNK, ASELS, KCHOL, BIMAS, TUPRS, SISE
-timestamp: 2026-12-25T16:06:37
+timestamp: 2026-12-25T17:06:42
 source: mixed
 successful_count: 10
 failed_count: 0
@@ -9,16 +9,16 @@ tickers: XU100, THYAO, GARAN, AKBNK, YKBNK, ASELS, KCHOL, BIMAS, TUPRS, SISE
 ## data
 ```tsv
 symbol	timeframe	current_price	moving_averages	indicators	signals
-XU100	1d	11078.7695	{"sma_20": 10916.678466796875, "ema_20": 10990.583503922066, "ema_50": 11347.866472167032}	{"rsi_14": 51.12166267092281, "macd": -63.636519082010636, "macd_signal": -121.75527115947983, "macd_histogram": 58.118752077469196}	{"trend": "yatay", "rsi_signal": "NÖTR", "macd_signal": "AL"}
-THYAO	1d	337.5	{"sma_20": 326.125, "ema_20": 328.0853014583256, "ema_50": 315.18524982204434}	{"rsi_14": 61.446107473449466, "macd": 8.225725667741642, "macd_signal": 7.816376923280129, "macd_histogram": 0.40934874446151337}	{"trend": "yükseliş", "rsi_signal": "NÖTR", "macd_signal": "AL"}
-GARAN	1d	140.1	{"sma_20": 139.0250015258789, "ema_20": 139.55590004386394, "ema_50": 138.56274718489018}	{"rsi_14": 51.53579715520118, "macd": -0.050485503551641386, "macd_signal": -0.2638992938990822, "macd_histogram": 0.2134137903474408}	{"trend": "yükseliş", "rsi_signal": "NÖTR", "macd_signal": "AL"}
-AKBNK	1d	59.0	{"sma_20": 57.579999923706055, "ema_20": 58.64032655349458, "ema_50": 61.782519661718844}	{"rsi_14": 47.92639586322154, "macd": -1.349242757430659, "macd_signal": -1.9671585202464257, "macd_histogram": 0.6179157628157668}	{"trend": "yatay", "rsi_signal": "NÖTR", "macd_signal": "AL"}
-YKBNK	1d	33.0	{"sma_20": 31.7289999961853, "ema_20": 32.292645295082124, "ema_50": 33.629276191492885}	{"rsi_14": 52.813019279108616, "macd": -0.6569069860028627, "macd_signal": -1.000651562655058, "macd_histogram": 0.3437445766521954}	{"trend": "yatay", "rsi_signal": "NÖTR", "macd_signal": "AL"}
-ASELS	1d	365.0	{"sma_20": 346.6875, "ema_20": 349.94982324249946, "ema_50": 347.5548801590901}	{"rsi_14": 62.95192608089804, "macd": 6.470263208888866, "macd_signal": 3.9729818215365977, "macd_histogram": 2.4972813873522686}	{"trend": "yükseliş", "rsi_signal": "NÖTR", "macd_signal": "AL"}
-KCHOL	1d	179.9	{"sma_20": 182.9750015258789, "ema_20": 183.25115336277153, "ema_50": 190.9110583761464}	{"rsi_14": 40.602985660262746, "macd": -3.925800463594868, "macd_signal": -4.496766320155534, "macd_histogram": 0.5709658565606661}	{"trend": "düşüş", "rsi_signal": "NÖTR", "macd_signal": "AL"}
-BIMAS	1d	392.75	{"sma_20": 381.7125, "ema_20": 385.29397276191145, "ema_50": 384.2062163968121}	{"rsi_14": 56.37511803159674, "macd": 4.521255264199624, "macd_signal": 2.888980147984719, "macd_histogram": 1.6322751162149052}	{"trend": "yükseliş", "rsi_signal": "NÖTR", "macd_signal": "AL"}
-TUPRS	1d	345.0	{"sma_20": 336.65, "ema_20": 339.1502190365824, "ema_50": 343.5237844401439}	{"rsi_14": 53.54403560568678, "macd": 1.6670804018079366, "macd_signal": -1.3282049135697047, "macd_histogram": 2.9952853153776413}	{"trend": "yatay", "rsi_signal": "NÖTR", "macd_signal": "AL"}
-SISE	1d	31.14	{"sma_20": 30.70399980545044, "ema_20": 31.003535373066743, "ema_50": 32.8486519169423}	{"rsi_14": 48.320124678161015, "macd": -0.5949444679718638, "macd_signal": -0.8632235063774536, "macd_histogram": 0.26827903840558975}	{"trend": "yatay", "rsi_signal": "NÖTR", "macd_signal": "AL"}
+XU100	1d	11070.5498	{"sma_20": 10916.26748046875, "ema_20": 10989.800672820875, "ema_50": 11347.544129948896}	{"rsi_14": 50.85761294875971, "macd": -64.29222376506004, "macd_signal": -121.88641209608971, "macd_histogram": 57.59418833102967}	{"trend": "yatay", "rsi_signal": "NÖTR", "macd_signal": "AL"}
+THYAO	1d	336.75	{"sma_20": 326.0875, "ema_20": 328.013872886897, "ema_50": 315.1558380573384}	{"rsi_14": 60.7182899727022, "macd": 8.1658966079126, "macd_signal": 7.80441111131432, "macd_histogram": 0.3614854965982799}	{"trend": "yükseliş", "rsi_signal": "NÖTR", "macd_signal": "AL"}
+GARAN	1d	140.0	{"sma_20": 139.02000122070314, "ema_20": 139.54637565305293, "ema_50": 138.5588253769092}	{"rsi_14": 51.284141937245515, "macd": -0.05846319841899117, "macd_signal": -0.26549483287255216, "macd_histogram": 0.207031634453561}	{"trend": "yükseliş", "rsi_signal": "NÖTR", "macd_signal": "AL"}
+AKBNK	1d	58.95	{"sma_20": 57.57749996185303, "ema_20": 58.63556472139358, "ema_50": 61.78055890732431}	{"rsi_14": 47.70045107735829, "macd": -1.3532313005579937, "macd_signal": -1.9679562288718926, "macd_histogram": 0.6147249283138989}	{"trend": "yatay", "rsi_signal": "NÖTR", "macd_signal": "AL"}
+YKBNK	1d	32.98	{"sma_20": 31.72799997329712, "ema_20": 32.29074048958082, "ema_50": 33.628491859815874}	{"rsi_14": 52.66016807875401, "macd": -0.6585024641150667, "macd_signal": -1.0009706582774989, "macd_histogram": 0.3424681941624321}	{"trend": "yatay", "rsi_signal": "NÖTR", "macd_signal": "AL"}
+ASELS	1d	363.75	{"sma_20": 346.625, "ema_20": 349.8307756234518, "ema_50": 347.50586055124694}	{"rsi_14": 61.86419269624498, "macd": 6.370548109173683, "macd_signal": 3.953038801593561, "macd_histogram": 2.4175093075801217}	{"trend": "yükseliş", "rsi_signal": "NÖTR", "macd_signal": "AL"}
+KCHOL	1d	179.8	{"sma_20": 182.9700019836426, "ema_20": 183.24163042517853, "ema_50": 190.9071371665493}	{"rsi_14": 40.47247009706904, "macd": -3.9337769412368573, "macd_signal": -4.4983616156839314, "macd_histogram": 0.5645846744470742}	{"trend": "düşüş", "rsi_signal": "NÖTR", "macd_signal": "AL"}
+BIMAS	1d	393.25	{"sma_20": 381.7375, "ema_20": 385.3415918095305, "ema_50": 384.2258242399494}	{"rsi_14": 56.75685769897191, "macd": 4.561141304085709, "macd_signal": 2.896957355961936, "macd_histogram": 1.6641839481237728}	{"trend": "yükseliş", "rsi_signal": "NÖTR", "macd_signal": "AL"}
+TUPRS	1d	345.5	{"sma_20": 336.675, "ema_20": 339.1978380842015, "ema_50": 343.5433922832812}	{"rsi_14": 53.86734942643052, "macd": 1.7069664416939077, "macd_signal": -1.3202277055925105, "macd_histogram": 3.0271941472864183}	{"trend": "yatay", "rsi_signal": "NÖTR", "macd_signal": "AL"}
+SISE	1d	31.18	{"sma_20": 30.705999851226807, "ema_20": 31.00734498406935, "ema_50": 32.850220580296316}	{"rsi_14": 48.580353150596224, "macd": -0.5917535117474628, "macd_signal": -0.8625853151325733, "macd_histogram": 0.2708318033851105}	{"trend": "yatay", "rsi_signal": "NÖTR", "macd_signal": "AL"}
 ```
 successful_count: 10
 failed_count: 0
