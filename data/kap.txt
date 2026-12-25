@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-25 13:03 Istanbul
+updated: 2026-12-25 13:56 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-25	BETAE	Yeni iş	İhale Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717139
+2026-12-25	ZOREN	Finansman	TRSZORN92720 ISIN Kodlu Tahvilin 3. Kupon Dönemine İlişkin Faiz Ödemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717138
+2026-12-25	DAPGM	Özel durum	Ataşehir 173 STG Artışı	KAP	https://www.kap.org.tr/tr/Bildirim/1717137
+2026-12-25	EKGYO	Özel durum	Senfoni Etiler STG Artışı (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1717136
+2026-12-25	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1717120
 2026-12-25	DFKTR	Finansman	Finansman Bonosu İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1717101
 2026-12-25	ISYAT	Özel durum	Risk Yönetimi Sistemleri Hizmet Sözleşmesi'nin süresinin uzatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1717091
 2026-12-25	ICUGS	Sermaye	Kayıtlı Sermaye Tavanı Tescil ve ilanı	KAP	https://www.kap.org.tr/tr/Bildirim/1717070
@@ -89,7 +94,6 @@ date	code	type	summary	source	url
 2026-12-24	KARSN	Yatırım	Yatırımcı İlişkileri Bölümü Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716771
 2026-12-24	AFB	Halka arz	Özet Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716768
 2026-12-24	YONGA	Özel durum	Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716740
-2026-12-24	BEYAZ	Finansman	TRFBFOK32717 ISIN Kodlu Finansman Bonosunun Kupon Oranı	KAP	https://www.kap.org.tr/tr/Bildirim/1716717
 2026-12-24	DERHL	Yatırım	Yatırımcı İlişkileri Yöneticisi Ataması İçin Ek Süre Talebi	KAP	https://www.kap.org.tr/tr/Bildirim/1716714
 2026-12-24	TUCLK	Yönetim	Yönetim Kurulu Üyesi İstifası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716700
 2026-12-24	DNYVA	Yönetim	Genel Müdür Atanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716697
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-12-23	PBT	Özel durum	Üst Yönetim Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1715989
 2026-12-23	PBT	Sermaye	Sermaye artırımına ilişkin bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1715987
 2026-12-23	AYES	Satış	Bağlı Ortaklık Paylarının Devri	KAP	https://www.kap.org.tr/tr/Bildirim/1715970
-2026-12-23	MARBL	Özel durum	Yeni Şube Açılışı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715964
-2026-12-23	AYES	Birleşme	İplik Üretim Tesisi ve İlgili Varlıkların Satın Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1715951
-2026-12-23	DOGVY	Özel durum	QNB Bank A.Ş. Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1715939
-2026-12-23	INTET	Yeni iş	PRIMUS Trafik Sinyal Denetleyicisi ve Trafik Yönetim Yazılımımıza İlişkin Sipariş Alınması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715903
 ```
