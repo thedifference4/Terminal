@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-25 11:03 Istanbul
+updated: 2026-12-25 11:59 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-25	ICUGS	Sermaye	Kayıtlı Sermaye Tavanı Tescil ve ilanı	KAP	https://www.kap.org.tr/tr/Bildirim/1717070
+2026-12-25	HDFYB	Finansman	TRFHYBAA2629 ISIN Kodlu Finansman Bonosu Kupon Ödemesi ve İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1717064
+2026-12-25	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1717063
+2026-12-25	ICUGS	Yönetim	Sermaye Tavanının Tescil ve İlanı.	KAP	https://www.kap.org.tr/tr/Bildirim/1717060
+2026-12-25	FROTO	Yönetim	Olağanüstü Genel Kurul Tescili Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717052
+2026-12-25	PBT	Sermaye	Sermaye artırımına ilişkin bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1717051
+2026-12-25	SDTTR	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717036
 2026-12-25	AKBNK	Finansman	Nitelikli Yatırımcılara Yapılan Tahvil İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1716993
 2026-12-25	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1716992
 2026-12-25	FIN	Finansman	QNB Bank A.Ş Bono İtfasına İlişkin Kamuoyuna Duyuru (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716983
@@ -91,7 +98,6 @@ date	code	type	summary	source	url
 2026-12-24	ZGYO	Temettü	Kar Payı Dağıtım İşlemlerine İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1716648
 2026-12-24	VAKVK	Finansman	TRDVVRK22737 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716645
 2026-12-24	SEKUR	Yönetim	Yönetim Kurulu Komitelerinin Üyelik ve Görev Dağılımlarının Yeniden Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716638
-2026-12-24	TURGG	Finansman	Borçlanma Aracı İhracına İlişkin Yönetim Kurulu Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1716632
 2026-12-24	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ	KAP	https://www.kap.org.tr/tr/Bildirim/1716624
 2026-12-24	ENPRA	Satış	Takipteki Kredi Portföyünden Satış	KAP	https://www.kap.org.tr/tr/Bildirim/1716619
 2026-12-24	BALSU	Özel durum	Şili Projesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716618
@@ -149,8 +155,6 @@ date	code	type	summary	source	url
 2026-12-23	ARCLK	Özel durum	Üst Düzey Yönetici Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1716109
 2026-12-23	GLCVY	Özel durum	İhale sonrası Devir ve Temlik İşlemlerinin tamamlanması hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716101
 2026-12-23	SARKY	Özel durum	Revize Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716094
-2026-12-23	TNZTP	Yönetim	Bağımsız Yönetim Kurulu Üyeliği hk	KAP	https://www.kap.org.tr/tr/Bildirim/1716055
-2026-12-23	NETGL	Yönetim	Yönetim Kurulu Üyesi Ataması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716045
 2026-12-23	YIGIT	Özel durum	Şube Kapatılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1715991
 2026-12-23	PBT	Özel durum	Üst Yönetim Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1715989
 2026-12-23	PBT	Sermaye	Sermaye artırımına ilişkin bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1715987
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-12-23	DOGVY	Özel durum	QNB Bank A.Ş. Tahsili Gecikmiş Alacak Portföyü Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1715939
 2026-12-23	INTET	Yeni iş	PRIMUS Trafik Sinyal Denetleyicisi ve Trafik Yönetim Yazılımımıza İlişkin Sipariş Alınması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715903
 2026-12-23	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1715889
-2026-12-23	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1715884
-2026-12-23	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1715883
-2026-12-23	CEMAS	Özel durum	İştirakimizin Pay Alımı hk.da	KAP	https://www.kap.org.tr/tr/Bildirim/1715868
-2026-12-23	IEYHO	Satış	İştirakimizin Pay satışı hk.da	KAP	https://www.kap.org.tr/tr/Bildirim/1715852
 ```
