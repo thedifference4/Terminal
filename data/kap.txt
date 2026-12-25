@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-25 18:54 Istanbul
+updated: 2026-12-25 19:02 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-25	BULGS	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1717481
+2026-12-25	MAVI	Geri alım	25.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1717479
 2026-12-25	KZGYO	Geri alım	25.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1717478
 2026-12-25	ZGYO	Yönetim	Yönetim Kurulu Komitelerinde Görev Alacak Üyelerin Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1717476
 2026-12-25	TRALT	Özel durum	Yönetici Sorumluluk Sigortasının Yenilenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717475
@@ -28,8 +30,6 @@ date	code	type	summary	source	url
 2026-12-25	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1717449
 2026-12-25	AYGAZ	Özel durum	Üst Düzey Yönetici Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1717448
 2026-12-25	BAHKM	Geri alım	25 Aralık 2026 Tarihinde Geri Alınan Paylar Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717447
-2026-12-25	GEDIK	Geri alım	25.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1717445
-2026-12-25	OMD	Geri alım	25.12.2026 Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1717444
 2026-12-25	FROTO	Özel durum	Üst Düzey Yönetici Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1717443
 2026-12-25	BAYRK	Özel durum	Merkez Adres Değişikliği Taşınma İşlemleri Hakkında Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1717441
 2026-12-25	KPEKS	Yatırım	Manisa ANFO Üretim ve Patlayıcı Madde Depolama Tesis Projesine İlişkin Kapasite Artışı ÇED Olumlu Kararı Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1717437
