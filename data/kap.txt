@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-25 15:02 Istanbul
+updated: 2026-12-25 16:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-25	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1717320
+2026-12-25	PETUN	Finansman	TRFPTUNA2628 ISIN Kodlu Finansman Bonosu İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1717314
+2026-12-25	AVHOL	Yönetim	2025 yılı Olağan Genel Kurul Toplantısı Sonrası, Yönetim Kurulu ve Komiteleri Görev Dağılımı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1717305
+2026-12-25	AVHOL	Temettü	2025 Yılı Kar Payı Dağıtımına İlişkin Olağan Genel Kurul Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1717298
+2026-12-25	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1717272
 2026-12-25	EUREN	Özel durum	Teşvik Belgesi Kapama Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1717255
 2026-12-25	MARBL	Birleşme	Ocak ruhsatı devralımı	KAP	https://www.kap.org.tr/tr/Bildirim/1717250
 2026-12-25	ERGLI	Finansman	Finansman Bonosunun İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1717247
@@ -86,7 +91,6 @@ date	code	type	summary	source	url
 2026-12-24	BAKAB	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1716866
 2026-12-24	ENDAE	Yönetim	Görev Değişikliği ve Atama Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716864
 2026-12-24	BVSAN	Özel durum	İzmir Şubesinin Kapatılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716863
-2026-12-24	YKB	Finansman	Nitelikli yatırımcılara borçlanma aracı ihracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716861
 2026-12-24	ALFAS	Yönetim	Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1716860
 2026-12-24	GPO	Ortak işlemi	Fiili Dolaşım Oranına Göre Pay Sahipliği Bildirimi-TEFAS Fonları (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716857
 2026-12-24	TABGD	Özel durum	Rekabet Kurulu Soruşturması	KAP	https://www.kap.org.tr/tr/Bildirim/1716855
@@ -156,12 +160,8 @@ date	code	type	summary	source	url
 2026-12-23	KCAER	Özel durum	Çelikhane ve Haddehane Entegre Projesi Hakkında ÇED Olumlu Kararı Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1716182
 2026-12-23	RNPOL	Özel durum	GREENDEKS ESG SERTİFİKASI ALINMASI	KAP	https://www.kap.org.tr/tr/Bildirim/1716179
 2026-12-23	IMASM	Yeni iş	Yeni Siparişin Alınması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716177
-2026-12-23	ISSEN	Yönetim	Ortaklık Aleyhine Açılmış Davaya İlişkin Gelişmeler (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716176
 2026-12-23	ISSEN	Birleşme	Sermaye Piyasası Kurulu Onayı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716174
 2026-12-23	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1716160
 2026-12-23	YKB	Özel durum	Bankasürans iş birliğine ilişkin ihale sürecinin başlatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1716119
 2026-12-23	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716118
-2026-12-23	KRDMA	Satış	Satış Duyurusu Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1716117
-2026-12-23	KCHOL	Özel durum	Organizasyonel Değişiklik	KAP	https://www.kap.org.tr/tr/Bildirim/1716110
-2026-12-23	ARCLK	Özel durum	Üst Düzey Yönetici Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1716109
 ```
