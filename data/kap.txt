@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-25 19:02 Istanbul
+updated: 2026-12-25 19:54 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-25	TDGYO	Yönetim	Yönetim Kurulu Üyeleri Görev Dağılımı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1717493
+2026-12-25	DAGI	Geri alım	25 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1717490
+2026-12-25	BORSK	Özel durum	İcra Kurulu Başkanı Emir Haktan Dişli nin Pay Alım İşlemi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717487
+2026-12-25	KPEKS	Özel durum	Şok Tüp Ürünümüzün CE Sertifikasyon Sürecinin Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1717486
+2026-12-25	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1717485
 2026-12-25	BULGS	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1717481
 2026-12-25	MAVI	Geri alım	25.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1717479
 2026-12-25	KZGYO	Geri alım	25.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1717478
@@ -29,7 +34,6 @@ date	code	type	summary	source	url
 2026-12-25	SDTTR	Özel durum	Cey Savunma ve Simülasyon Sistemleri Sanayi ve Ticaret Anonim Şirketi'nin Tasfiyesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717452
 2026-12-25	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1717449
 2026-12-25	AYGAZ	Özel durum	Üst Düzey Yönetici Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1717448
-2026-12-25	BAHKM	Geri alım	25 Aralık 2026 Tarihinde Geri Alınan Paylar Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717447
 2026-12-25	FROTO	Özel durum	Üst Düzey Yönetici Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1717443
 2026-12-25	BAYRK	Özel durum	Merkez Adres Değişikliği Taşınma İşlemleri Hakkında Bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1717441
 2026-12-25	KPEKS	Yatırım	Manisa ANFO Üretim ve Patlayıcı Madde Depolama Tesis Projesine İlişkin Kapasite Artışı ÇED Olumlu Kararı Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1717437
@@ -154,14 +158,10 @@ date	code	type	summary	source	url
 2026-12-24	TSPOR	Yeni iş	Richarlison de Andrade İle Sözleşme İmzalanması Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1716562
 2026-12-24	TSPOR	Özel durum	Richarlison de Andrade Kesin Transferi Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1716561
 2026-12-24	GSRAY	Yönetim	Bağımsız Yönetim Kurulu Üyesi İstifası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716540
-2026-12-24	DYBNK	Yönetim	Olağanüstü Genel Kurul Toplantısı Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716538
 2026-12-24	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1716536
 2026-12-24	USAK	Özel durum	KONKORDATO GEÇİCİ MÜHLET SÜRESİNİN UZATILMASI HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1716530
 2026-12-24	DURKN	Özel durum	Finansal Yeniden Yapılandırma Başvurusu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716528
 2026-12-24	TDGYO	Temettü	2025 Yılı Kar Payı dağıtımına ilişkin yönetim kurulu önerisinin onaylanması	KAP	https://www.kap.org.tr/tr/Bildirim/1716526
 2026-12-24	TGSAS	Sermaye	Kayıtlı Sermaye Tavanının Artırılması ve Geçerlilik Süresinin Uzatılmasına İlişkin Yönetim Kurulu Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1716519
 2026-12-24	ATAGY	Özel durum	Kilis Ata Corner Projesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716509
-2026-12-24	VSNMD	Özel durum	Bağlı Ortaklığımız Vişne Chem?in Gana?da Yeni Şirket Kuruluşu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716490
-2026-12-24	BIENY	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1716440
-2026-12-24	ENDAE	Yatırım	Yatırımcı Sunumu	KAP	https://www.kap.org.tr/tr/Bildirim/1716433
 ```
