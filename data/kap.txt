@@ -1,10 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-25 10:03 Istanbul
+updated: 2026-12-25 10:22 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
-2026-12-25	FIN	Finansman	QNB Bank A.Ş. Borçlanma Aracı Satışın Tamamlanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716970
+2026-12-25	AKBNK	Finansman	Nitelikli Yatırımcılara Yapılan Tahvil İhracı	KAP	https://www.kap.org.tr/tr/Bildirim/1716993
+2026-12-25	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1716992
+2026-12-25	FIN	Finansman	QNB Bank A.Ş Bono İtfasına İlişkin Kamuoyuna Duyuru (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716983
 2026-12-25	YYLGD	Yönetim	Yönetim Kurulu Üyesi İstifası ve yerine atama yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1716967
 2026-12-25	AHSGY	Yatırım	İŞTİRAKİMİZ SOUR TURİZM A.Ş. TURİZM TESİSİ PROJESİ HAKK.	KAP	https://www.kap.org.tr/tr/Bildirim/1716966
 2026-12-25	SARKY	Ortak işlemi	DMSAS Payları Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716963
@@ -90,7 +92,6 @@ date	code	type	summary	source	url
 2026-12-24	VAKVK	Finansman	TRDVVRK22737 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716645
 2026-12-24	SEKUR	Yönetim	Yönetim Kurulu Komitelerinin Üyelik ve Görev Dağılımlarının Yeniden Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716638
 2026-12-24	TURGG	Finansman	Borçlanma Aracı İhracına İlişkin Yönetim Kurulu Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1716632
-2026-12-24	YKR	Finansman	Borçlanma Aracının İtfası	KAP	https://www.kap.org.tr/tr/Bildirim/1716625
 2026-12-24	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ	KAP	https://www.kap.org.tr/tr/Bildirim/1716624
 2026-12-24	ENPRA	Satış	Takipteki Kredi Portföyünden Satış	KAP	https://www.kap.org.tr/tr/Bildirim/1716619
 2026-12-24	BALSU	Özel durum	Şili Projesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716618
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-23	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1715883
 2026-12-23	CEMAS	Özel durum	İştirakimizin Pay Alımı hk.da	KAP	https://www.kap.org.tr/tr/Bildirim/1715868
 2026-12-23	IEYHO	Satış	İştirakimizin Pay satışı hk.da	KAP	https://www.kap.org.tr/tr/Bildirim/1715852
-2026-12-23	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1715843
 ```

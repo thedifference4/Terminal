@@ -1,5 +1,5 @@
 ## metadata
-window: 2025-12-24 .. 2026-12-24
+window: 2025-12-25 .. 2026-12-25
 base_currency: USD
 fx_series: USD (borsapy/canlidoviz)
 resolved: ARCC=us, OBDC=us, BXSL=us, FSK=us, MAIN=us, HTGC=us, GBDC=us, PSEC=us, BIZD=us, PSP=us
@@ -7,14 +7,14 @@ resolved: ARCC=us, OBDC=us, BXSL=us, FSK=us, MAIN=us, HTGC=us, GBDC=us, PSEC=us,
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
 MAIN	us	USD	last	2025-12-24	2026-12-24	55.3182	59.56	0.297	0.0767
-ARCC	us	USD	last	2025-12-24	2026-12-24	18.0438	18.29	0.221	0.0136
+ARCC	us	USD	last	2025-12-24	2026-12-24	18.0438	18.29	0.2211	0.0136
 GBDC	us	USD	last	2025-12-24	2026-12-24	12.0604	11.82	0.1806	-0.0199
-HTGC	us	USD	last	2025-12-24	2026-12-24	16.4213	16.04	0.1766	-0.0232
-OBDC	us	USD	last	2025-12-24	2026-12-24	11.1222	10.68	0.1567	-0.0398
+HTGC	us	USD	last	2025-12-24	2026-12-24	16.4213	16.04	0.1767	-0.0232
+OBDC	us	USD	last	2025-12-24	2026-12-24	11.1222	10.68	0.1568	-0.0398
 BIZD	us	USD	last	2025-12-24	2026-12-24	12.7538	12.24	0.1561	-0.0403
 BXSL	us	USD	last	2025-12-24	2026-12-24	23.8943	22.47	0.1328	-0.0596
-FSK	us	USD	last	2025-12-24	2026-12-24	12.0685	11.07	0.1049	-0.0827
-PSP	us	USD	last	2025-12-24	2026-12-24	65.1586	58.56	0.0826	-0.1013
+FSK	us	USD	last	2025-12-24	2026-12-24	12.0685	11.07	0.105	-0.0827
+PSP	us	USD	last	2025-12-24	2026-12-24	65.1586	58.56	0.0827	-0.1013
 PSEC	us	USD	last	2025-12-24	2026-12-24	2.0188	1.25	-0.2541	-0.3808
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.
