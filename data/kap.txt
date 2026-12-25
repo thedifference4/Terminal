@@ -1,9 +1,18 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-25 09:02 Istanbul
+updated: 2026-12-25 10:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-25	FIN	Finansman	QNB Bank A.Ş. Borçlanma Aracı Satışın Tamamlanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716970
+2026-12-25	YYLGD	Yönetim	Yönetim Kurulu Üyesi İstifası ve yerine atama yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1716967
+2026-12-25	AHSGY	Yatırım	İŞTİRAKİMİZ SOUR TURİZM A.Ş. TURİZM TESİSİ PROJESİ HAKK.	KAP	https://www.kap.org.tr/tr/Bildirim/1716966
+2026-12-25	SARKY	Ortak işlemi	DMSAS Payları Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716963
+2026-12-25	EUPWR	Yeni iş	İhale Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716962
+2026-12-25	EGEEN	Sermaye	Bağlı Ortaklığımızın sermaye artırımına iştirak kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1716960
+2026-12-25	ONCSM	Özel durum	COVID-19 Antijen Test Kiti ve Yeni İş Fırsatlarının Takibi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716958
+2026-12-25	KCAER	Geri alım	Pay Geri Alım Programı Başlatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1716957
+2026-12-25	ARDYZ	Yeni iş	Yapay Zekâ Destekli Yazılım ve Donanım Ürünleri Sözleşme İmzalanması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716955
 2026-12-25	SMRTG	Yatırım	Hücre Üretim Kapasitesi Artışı	KAP	https://www.kap.org.tr/tr/Bildirim/1716945
 2026-12-25	ENDAE	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716940
 2026-12-25	BALAT	Özel durum	Dörtel Fren Sistemleri Sanayi ve Ticaret A.Ş. Olağanüstü Genel Kurul Toplantısı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716938
@@ -35,7 +44,6 @@ date	code	type	summary	source	url
 2026-12-24	GLYHO	Sermaye	Bağlı ortaklığımızın sermaye artırımına iştirak edilmesi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716904
 2026-12-24	MARTI	Özel durum	Bağlı ortaklığımız Nova Sol?un Hyatt ile stratejik iş birliği anlaşması imzalaması	KAP	https://www.kap.org.tr/tr/Bildirim/1716903
 2026-12-24	OYAYO	Sermaye	Kayıtlı Sermaye Tavanı Süre Uzatımı Başvurumuz Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1716901
-2026-12-24	GLYHO	Geri alım	24.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1716900
 2026-12-24	TCELL	Özel durum	Kira Sertifikası İhraç Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1716897
 2026-12-24	MAALT	Finansman	Kredi Kullanımı	KAP	https://www.kap.org.tr/tr/Bildirim/1716894
 2026-12-24	ARDYZ	Temettü	2025 Yılı Kar Payı Dağıtımına İlişkin Genel Kurul Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1716893
@@ -87,7 +95,6 @@ date	code	type	summary	source	url
 2026-12-24	ENPRA	Satış	Takipteki Kredi Portföyünden Satış	KAP	https://www.kap.org.tr/tr/Bildirim/1716619
 2026-12-24	BALSU	Özel durum	Şili Projesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1716618
 2026-12-24	ALBRK	Finansal	Fitch Ratings Kredi Derecelendirme Notları Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1716617
-2026-12-24	KATVK	Finansman	TRDKTLM72712 Yurtiçi Kira Sertifikası İhracının 2. Kupon Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1716603
 2026-12-24	DENFA	Yönetim	DENİZ FAKTORİNG A.Ş. ADRES DEĞİŞİKLİĞİ	KAP	https://www.kap.org.tr/tr/Bildirim/1716591
 2026-12-24	DOHOL	Sermaye	Bağlı Ortaklığımız D Yatırım Bankası A.Ş.?nin Sermaye Artışına İştirak Edilmesi.	KAP	https://www.kap.org.tr/tr/Bildirim/1716565
 2026-12-24	PEKGY	Özel durum	2026 Yılı Gayrimenkul Değerleme Şirketlerinin Seçimi (Güncelleme)	KAP	https://www.kap.org.tr/tr/Bildirim/1716564
@@ -157,11 +164,4 @@ date	code	type	summary	source	url
 2026-12-23	CEMAS	Özel durum	İştirakimizin Pay Alımı hk.da	KAP	https://www.kap.org.tr/tr/Bildirim/1715868
 2026-12-23	IEYHO	Satış	İştirakimizin Pay satışı hk.da	KAP	https://www.kap.org.tr/tr/Bildirim/1715852
 2026-12-23	BETAE	Yeni iş	Yeni İş İlişkisi	KAP	https://www.kap.org.tr/tr/Bildirim/1715843
-2026-12-23	TAVHL	Yatırım	Almatı Havalimanı Pay Alımının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1715834
-2026-12-23	MAVI	Sermaye	Sermaye Azaltımına İlişkin SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1715828
-2026-12-23	INTET	Özel durum	Ankara-Kırıkkale-Delice Otoyolu Projesi İşlerinin Kapsamının Genişletilmesine İlişkin Teklifimizin Onaylanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715810
-2026-12-23	IEYHO	Sermaye	Dolaylı iştirakimizin sermaye artırımı hk.da	KAP	https://www.kap.org.tr/tr/Bildirim/1715808
-2026-12-23	EUPWR	Özel durum	Ortaklığımızın Yeni İş Gelişmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1715805
-2026-12-23	PA1	Ortak işlemi	Pay Alım Satım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1715790
-2026-12-23	MOGAN	Özel durum	GÜRİŞ İnşaat ve Mühendislik A.Ş. Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1715785
 ```
