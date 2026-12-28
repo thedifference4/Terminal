@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: SR3Z26.CME, SR3H27.CME, SR3M27.CME, SR3U27.CME, SR3Z27.CME, SR3H28.CME, SR3M28.CME, SR3U28.CME, SR3Z28.CME, ZT=F
-timestamp: 2026-12-28T18:02:39.128044
+timestamp: 2026-12-28T18:17:30.552399
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	prev_close	volume	week_52_high	week_52_low	avg_volume
-SR3Z26.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.6875	95.6825	94200	95.6925	95.6825	
-SR3H27.CME	Three-Month SOFR Futures,Mar-20	us	USD	95.355	95.36	130982	95.38	95.355	
-SR3M27.CME	Three-Month SOFR Futures,Jun-20	us	USD	95.19	95.2	127869	95.225	95.185	
-SR3U27.CME	Three-Month SOFR Futures,Sep-20	us	USD	95.175	95.185	92904	95.22	95.17	
-SR3Z27.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.235	95.245	117269	95.285	95.23	
-SR3H28.CME	Three-Month SOFR Futures,Mar-20	us	USD	95.32	95.335	79708	95.375	95.315	
-SR3M28.CME	Three-Month SOFR Futures,Jun-20	us	USD	95.405	95.415	80622	95.46	95.4	
-SR3U28.CME	Three-Month SOFR Futures,Sep-20	us	USD	95.46	95.47	58291	95.515	95.455	
-SR3Z28.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.49	95.5	53336	95.545	95.49	
-ZT=F	2-Year T-Note Futures,Mar-2027	us	USD	101.7227		322800	104.5391	101.5469	924272
+SR3Z26.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.69	95.6825	97918	95.6925	95.6825	
+SR3H27.CME	Three-Month SOFR Futures,Mar-20	us	USD	95.36	95.36	134319	95.38	95.355	
+SR3M27.CME	Three-Month SOFR Futures,Jun-20	us	USD	95.19	95.2	130306	95.225	95.185	
+SR3U27.CME	Three-Month SOFR Futures,Sep-20	us	USD	95.175	95.185	96578	95.22	95.17	
+SR3Z27.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.235	95.245	120666	95.285	95.23	
+SR3H28.CME	Three-Month SOFR Futures,Mar-20	us	USD	95.32	95.335	82350	95.375	95.31	
+SR3M28.CME	Three-Month SOFR Futures,Jun-20	us	USD	95.4	95.415	82785	95.46	95.395	
+SR3U28.CME	Three-Month SOFR Futures,Sep-20	us	USD	95.455	95.47	60599	95.515	95.45	
+SR3Z28.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.49	95.5	55175	95.545	95.48	
+ZT=F	2-Year T-Note Futures,Mar-2027	us	USD	101.7188		340810	104.5391	101.5469	924272
 ```
