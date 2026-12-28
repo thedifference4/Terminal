@@ -229,9 +229,9 @@ AFL	AFLAC Incorporated	NYSE	Finance	large
 LITE	Lumentum Holdings Inc.	NASDAQ	Producer Manufacturing	large
 O	Realty Income Corporation	NYSE	Finance	large
 PCAR	PACCAR Inc.	NASDAQ	Producer Manufacturing	large
+MDLN	Medline Inc.	NASDAQ	Health Technology	large
 RBLX	Roblox Corporation	NYSE	Technology Services	large
 DAL	Delta Air Lines, Inc.	NYSE	Transportation	large
-MDLN	Medline Inc.	NASDAQ	Health Technology	large
 AME	AMETEK, Inc.	NYSE	Producer Manufacturing	large
 HONA	Honeywell Aerospace Inc.	NASDAQ	Electronic Technology	large
 GRMN	Garmin Ltd.	NYSE	Electronic Technology	large
@@ -276,10 +276,10 @@ BIIB	Biogen Inc.	NASDAQ	Health Technology	large
 XYZ	Block, Inc.	NYSE	Commercial Services	large
 VEEV	Veeva Systems Inc.	NYSE	Technology Services	large
 ROP	Roper Technologies, Inc.	NASDAQ	Technology Services	large
-ED	Consolidated Edison, Inc.	NYSE	Utilities	large
 RKT	Rocket Companies, Inc.	NYSE	Finance	large
 ROK	Rockwell Automation, Inc.	NYSE	Producer Manufacturing	large
 SKYD	Skydance Corporation	NYSE	Consumer Services	large
+ED	Consolidated Edison, Inc.	NYSE	Utilities	large
 EBAY	eBay Inc.	NASDAQ	Retail Trade	large
 STT	State Street Corporation	NYSE	Finance	large
 VIK	Viking Holdings Ltd	NYSE	Consumer Services	large
@@ -582,6 +582,7 @@ MAS	Masco Corporation	NYSE	Producer Manufacturing	large
 LEN	Lennar Corporation	NYSE	Consumer Durables	large
 EG	Everest Group, Ltd.	NYSE	Finance	large
 SUI	Sun Communities, Inc.	NYSE	Finance	large
+KYMR	Kymera Therapeutics, Inc.	NASDAQ	Health Technology	large
 TIGO	Millicom International Cellular S.A.	NASDAQ	Communications	large
 JBS	JBS N.V.	NYSE	Consumer Non-Durables	large
 DOC	Healthpeak Properties, Inc.	NYSE	Finance	large
@@ -627,7 +628,6 @@ CCK	Crown Holdings, Inc.	NYSE	Process Industries	large
 PNFP	Pinnacle Financial Partners, Inc.	NYSE	Finance	large
 CG	The Carlyle Group Inc.	NASDAQ	Finance	large
 TEM	Tempus AI, Inc.	NASDAQ	Technology Services	large
-KYMR	Kymera Therapeutics, Inc.	NASDAQ	Health Technology	large
 RPM	RPM International Inc.	NYSE	Process Industries	large
 DTM	DT Midstream, Inc.	NYSE	Industrial Services	large
 MKC	McCormick & Company, Incorporated	NYSE	Consumer Non-Durables	large
@@ -994,8 +994,8 @@ RNG	RingCentral, Inc.	NYSE	Technology Services	mid
 VICR	Vicor Corporation	NASDAQ	Electronic Technology	mid
 FTDR	Frontdoor, Inc.	NASDAQ	Consumer Durables	mid
 MGY	Magnolia Oil & Gas Corporation	NYSE	Energy Minerals	mid
-GVA	Granite Construction Incorporated	NYSE	Industrial Services	mid
 SWX	Southwest Gas Holdings, Inc.	NYSE	Utilities	mid
+GVA	Granite Construction Incorporated	NYSE	Industrial Services	mid
 MWH	SOLV Energy, Inc.	NASDAQ	Industrial Services	mid
 SGHC	Super Group (SGHC) Limited	NYSE	Consumer Services	mid
 SBRA	Sabra Health Care REIT, Inc.	NASDAQ	Finance	mid
@@ -1416,6 +1416,7 @@ COTY	Coty Inc.	NYSE	Consumer Non-Durables	mid
 ABM	ABM Industries Incorporated	NYSE	Commercial Services	mid
 SLDE	Slide Insurance Holdings, Inc.	NASDAQ	Finance	mid
 GPI	Group 1 Automotive, Inc.	NYSE	Retail Trade	mid
+ADBT	Advasa Holdings, Inc.	NASDAQ	Technology Services	mid
 SKYW	SkyWest, Inc.	NASDAQ	Transportation	mid
 CXT	Crane NXT, Co.	NYSE	Producer Manufacturing	mid
 HIMS	Hims & Hers Health, Inc.	NYSE	Health Services	mid
@@ -1626,6 +1627,7 @@ DXC	DXC Technology Company	NYSE	Technology Services	mid
 REPL	Replimune Group, Inc.	NASDAQ	Health Technology	mid
 FTRE	Fortrea Holdings Inc.	NASDAQ	Commercial Services	mid
 MD	Pediatrix Medical Group, Inc.	NYSE	Health Services	mid
+SLS	SELLAS Life Sciences Group, Inc.	NASDAQ	Health Technology	mid
 VECO	Veeco Instruments Inc.	NASDAQ	Electronic Technology	mid
 VSTS	Vestis Corporation	NYSE	Consumer Non-Durables	mid
 SHOO	Steven Madden, Ltd.	NASDAQ	Consumer Non-Durables	mid
@@ -1662,7 +1664,6 @@ CLOV	Clover Health Investments, Corp.	NASDAQ	Finance	mid
 INFQ	Infleqtion, Inc.	NYSE	Electronic Technology	mid
 OUST	Ouster, Inc.	NASDAQ	Electronic Technology	mid
 BLKB	Blackbaud, Inc.	NASDAQ	Technology Services	mid
-SLS	SELLAS Life Sciences Group, Inc.	NASDAQ	Health Technology	mid
 PPTA	Perpetua Resources Corp.	NASDAQ	Non-Energy Minerals	mid
 CNXN	PC Connection, Inc.	NASDAQ	Technology Services	mid
 FRME	First Merchants Corporation	NASDAQ	Finance	mid
@@ -2483,9 +2484,9 @@ TATT	TAT Technologies Ltd.	NASDAQ	Electronic Technology	small
 AII	American Integrity Insurance Group, Inc.	NYSE	Finance	small
 AVR	Anteris Technologies Global Corp.	NASDAQ	Health Technology	small
 HIFS	Hingham Institution for Savings	NASDAQ	Finance	small
+FVR	FrontView REIT, Inc.	NYSE	Finance	small
 DC	Dakota Gold Corp.	AMEX	Non-Energy Minerals	small
 CIM	Chimera Investment Corporation	NYSE	Finance	small
-FVR	FrontView REIT, Inc.	NYSE	Finance	small
 TCBX	Third Coast Bancshares, Inc.	NYSE	Finance	small
 CARE	Carter Bankshares, Inc.	NASDAQ	Finance	small
 SOPH	SOPHiA GENETICS SA	NASDAQ	Technology Services	small
@@ -2518,8 +2519,10 @@ VTS	Vitesse Energy Inc.	NYSE	Energy Minerals	small
 MSIF	MSC Income Fund, Inc.	NYSE	Miscellaneous	small
 BWB	Bridgewater Bancshares, Inc.	NASDAQ	Finance	small
 AVBP	ArriVent BioPharma, Inc.	NASDAQ	Health Technology	small
+DMAC	DiaMedica Therapeutics Inc.	NASDAQ	Health Technology	small
 RMR	The RMR Group Inc.	NASDAQ	Finance	small
 UNTY	Unity Bancorp, Inc.	NASDAQ	Finance	small
+TDTH	Trident Digital Tech Holdings Ltd	NASDAQ	Commercial Services	small
 SPT	Sprout Social, Inc	NASDAQ	Technology Services	small
 UHT	Universal Health Realty Income Trust	NYSE	Finance	small
 FDMT	4D Molecular Therapeutics, Inc.	NASDAQ	Health Technology	small
@@ -2642,7 +2645,6 @@ BTGO	BitGo Holdings, Inc.	NYSE	Technology Services	small
 RMNI	Rimini Street, Inc.	NASDAQ	Technology Services	small
 RLGT	Radiant Logistics, Inc.	AMEX	Transportation	small
 KBON	Karbon Capital Partners Corp.	NASDAQ	Finance	small
-DMAC	DiaMedica Therapeutics Inc.	NASDAQ	Health Technology	small
 TLWR	Talawar Tx Inc.	NASDAQ	Health Technology	small
 ACCO	Acco Brands Corporation	NYSE	Producer Manufacturing	small
 MBVI	M3-Brigade Acquisition VI Corp.	NASDAQ	Finance	small
@@ -2958,6 +2960,7 @@ JLHL	Julong Holding Limited	NASDAQ	Commercial Services	small
 GENC	Gencor Industries, Inc.	AMEX	Producer Manufacturing	small
 GPAC	General Purpose Acquisition Corp.	NASDAQ	Finance	micro
 RXST	RxSight, Inc.	NASDAQ	Electronic Technology	micro
+TCRX	TScan Therapeutics, Inc.	NASDAQ	Health Technology	micro
 IRHO	Iron Horse Acquisitions II Corp.	NASDAQ	Finance	micro
 ADV	Advantage Solutions Inc.	NASDAQ	Commercial Services	micro
 INFU	InfuSystems Holdings, Inc.	AMEX	Commercial Services	micro
@@ -2973,9 +2976,9 @@ MRAM	Everspin Technologies, Inc.	NASDAQ	Electronic Technology	micro
 LWAY	Lifeway Foods, Inc.	NASDAQ	Consumer Non-Durables	micro
 ACGC	ACP Holdings Acquisition Corp.	NASDAQ	Finance	micro
 BCML	BayCom Corp	NASDAQ	Finance	micro
+ENVX	Enovix Corporation	NASDAQ	Producer Manufacturing	micro
 III	Information Services Group, Inc.	NASDAQ	Commercial Services	micro
 WSBF	Waterstone Financial, Inc.	NASDAQ	Finance	micro
-ENVX	Enovix Corporation	NASDAQ	Producer Manufacturing	micro
 MTNE	CH4 Natural Solutions Corporation	NYSE	Finance	micro
 IMSR	Terrestrial Energy Inc.	NASDAQ	Industrial Services	micro
 OCGN	Ocugen, Inc.	NASDAQ	Health Technology	micro
@@ -3144,6 +3147,7 @@ WNEB	Western New England Bancorp, Inc.	NASDAQ	Finance	micro
 BIOA	BioAge Labs, Inc.	NASDAQ	Health Technology	micro
 TWLV	Twelve Seas Investment Company III	NASDAQ	Finance	micro
 HLP	Hongli Group Inc.	NASDAQ	Producer Manufacturing	micro
+TDAC	Translational Development Acquisition Corp.	NASDAQ	Finance	micro
 AUDC	AudioCodes Ltd.	NASDAQ	Electronic Technology	micro
 FBLA	FB Bancorp, Inc.	NASDAQ	Finance	micro
 RFAI	RF Acquisition Corp II	NASDAQ	Finance	micro
@@ -3158,11 +3162,11 @@ SVCO	Silvaco Group, Inc.	NASDAQ	Technology Services	micro
 FXNC	First National Corporation	NASDAQ	Finance	micro
 BBW	Build-A-Bear Workshop, Inc.	NYSE	Retail Trade	micro
 NGEN	NervGen Pharma Corp.	NASDAQ	Health Technology	micro
+RBBN	Ribbon Communications Inc.	NASDAQ	Technology Services	micro
 BETR	Better Home & Finance Holding Company	NASDAQ	Finance	micro
 MNRO	Monro, Inc.	NASDAQ	Retail Trade	micro
 GLSI	Greenwich LifeSciences, Inc.	NASDAQ	Health Technology	micro
 SNFCA	Security National Financial Corporation	NASDAQ	Finance	micro
-RBBN	Ribbon Communications Inc.	NASDAQ	Technology Services	micro
 IRAB	Iris Acquisition Corp II	NYSE	Finance	micro
 STRT	STRATTEC SECURITY CORPORATION	NASDAQ	Producer Manufacturing	micro
 CRAC	Crown Reserve Acquisition Corp. I	NASDAQ	Finance	micro
@@ -3175,6 +3179,7 @@ MRCO	Mercator Acquisition Corp.	NASDAQ	Finance	micro
 BKTI	BK Technologies Corporation	AMEX	Electronic Technology	micro
 KCHV	Kochav Defense Acquisition Corp.	NASDAQ	Finance	micro
 SPOK	Spok Holdings, Inc.	NASDAQ	Communications	micro
+NIVF	NewGen Global Limited	NASDAQ	Health Services	micro
 HCAC	Hall Chadwick Acquisition Corp.	NASDAQ	Finance	micro
 RMBI	Richmond Mutual Bancorporation, Inc.	NASDAQ	Finance	micro
 HLXC	Helix Acquisition Corp. III	NASDAQ	Finance	micro
@@ -3215,7 +3220,6 @@ PALO	Paloma Acquisition Corp I	NASDAQ	Finance	micro
 TMS	Teamshares Inc.	NASDAQ	Finance	micro
 COPL	Copley Acquisition Corp	NYSE	Finance	micro
 OMSE	OMS Energy Technologies Inc.	NASDAQ	Industrial Services	micro
-TDAC	Translational Development Acquisition Corp.	NASDAQ	Finance	micro
 DBI	Designer Brands Inc.	NYSE	Retail Trade	micro
 SVAQ	Silicon Valley Acquisition Corp.	NASDAQ	Finance	micro
 IKT	Inhibikase Therapeutics, Inc.	NASDAQ	Health Technology	micro
@@ -3365,6 +3369,7 @@ GRRR	Gorilla Technology Group Inc.	NASDAQ	Technology Services	micro
 QRED	QuasarEdge Acquisition Corporation	NYSE	Finance	micro
 GLED	GalaxyEdge Acquisition Corporation	NYSE	Finance	micro
 LKSP	Lake Superior Acquisition Corp.	NASDAQ	Finance	micro
+TE	T1 Energy Inc.	NYSE	Producer Manufacturing	micro
 WENC	West Enclave Merger Corp.	NYSE	Finance	micro
 PAMT	PAMT CORP	NASDAQ	Transportation	micro
 CURI	CuriosityStream Inc.	NASDAQ	Consumer Services	micro
@@ -3379,7 +3384,6 @@ BSET	Bassett Furniture Industries, Incorporated	NASDAQ	Consumer Durables	micro
 RPGL	Republic Power Group Limited	NASDAQ	Technology Services	micro
 KRMD	KORU Medical Systems, Inc.	NASDAQ	Health Technology	micro
 PAXG	Pine Tree Acquisition Corp.	NASDAQ	Finance	micro
-TE	T1 Energy Inc.	NYSE	Producer Manufacturing	micro
 GPRO	GoPro, Inc.	NASDAQ	Consumer Durables	micro
 STIM	Neuronetics, Inc.	NASDAQ	Health Technology	micro
 OCAC	Ocean Capital Acquisition Corporation	NYSE	Finance	micro
@@ -3408,6 +3412,7 @@ KVHI	KVH Industries, Inc.	NASDAQ	Electronic Technology	micro
 ABR	Arbor Realty Trust	NYSE	Finance	micro
 SCQC	SPACCircle Acquisition Corp.	NASDAQ	Finance	micro
 CHCI	Comstock Holding Companies, Inc.	NASDAQ	Consumer Durables	micro
+VTGN	Vistagen Therapeutics, Inc.	NASDAQ	Health Technology	micro
 VLN	Valens Semiconductor Ltd.	NYSE	Electronic Technology	micro
 HUMA	Humacyte, Inc.	NASDAQ	Health Technology	micro
 OSS	One Stop Systems, Inc.	NASDAQ	Electronic Technology	micro
@@ -3633,6 +3638,7 @@ SRI	Stoneridge, Inc.	NYSE	Producer Manufacturing	micro
 RACD	Research Alliance Corporation IV	NASDAQ	Finance	micro
 UFI	Unifi, Inc. New	NYSE	Process Industries	micro
 NXTT	Next Technology Holding Inc.	NASDAQ	Technology Services	micro
+GOW	GOWell Energy Technology	NASDAQ	Finance	micro
 AMAN	Amanat Acquisition Corp	NASDAQ	Finance	micro
 BKKT	Bakkt, Inc.	NYSE	Commercial Services	micro
 CCLD	CareCloud, Inc.	NASDAQ	Technology Services	micro
@@ -3911,7 +3917,6 @@ TNXP	Tonix Pharmaceuticals Holding Corp.	NASDAQ	Health Technology	micro
 USGO	U.S. GoldMining Inc.	NASDAQ	Non-Energy Minerals	micro
 EVTL	Vertical Aerospace Ltd.	NYSE	Electronic Technology	micro
 AATD	Serapha Bio, Inc.	NASDAQ	Health Technology	micro
-ADBT	Advasa Holdings, Inc.	NASDAQ	Technology Services	micro
 AERT	Aeries Technology, Inc. Class A	NASDAQ	Technology Services	micro
 ARM	ARM Holdings PLC Sponsored ADR	NASDAQ	Electronic Technology	large
 ASML	ASML Holding NV Sponsored ADR	NASDAQ	Electronic Technology	mega
