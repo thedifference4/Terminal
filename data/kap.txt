@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-28 20:02 Istanbul
+updated: 2026-12-28 21:02 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-28	DOFER	Geri alım	Payların Geri Alınması İşlemi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718282
+2026-12-28	SMRVA	Yönetim	GENEL MÜDÜR ATAMASI HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1718281
+2026-12-28	KLYPV	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718280
+2026-12-28	EGPRO	Geri alım	28.12.2026 Tarihli Pay Geri Alım İşlemleri Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1718279
+2026-12-28	EKIM	Özel durum	Pay Piyasası İşlemlerine İlişkin Hukuki Süreç Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718278
+2026-12-28	TTKOM	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718277
 2026-12-28	EKIM	Geri alım	28 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718276
 2026-12-28	MACKO	Yatırım	Finansal Duran Varlık Edinimi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718275
 2026-12-28	MCARD	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1718270
@@ -24,12 +30,8 @@ date	code	type	summary	source	url
 2026-12-28	TUPRS	Yatırım	İzmit Rafinerisi Fuel Oil Dönüşüm Tesisi Bakım Duruşu	KAP	https://www.kap.org.tr/tr/Bildirim/1718247
 2026-12-28	ETILR	Yatırım	Adıyaman Kuruyemiş Paketleme ve İşleme Tesisimizin Kapasite Raporunun Yenilenmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718246
 2026-12-28	MAVI	Geri alım	28.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718245
-2026-12-28	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1718244
 2026-12-28	BORSK	Özel durum	İcra Kurulu Başkanı Emir Haktan Dişli nin Pay Alım İşlemi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718243
 2026-12-28	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718242
-2026-12-28	ISATR	Geri alım	Pay Geri Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1718241
-2026-12-28	GEDIK	Geri alım	28.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718240
-2026-12-28	BULGS	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718239
 2026-12-28	TOASO	Özel durum	Yıl sonu envanter sayımı ve bakım çalışmaları nedeniyle üretime geçici olarak ara verilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718238
 2026-12-28	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1718236
 2026-12-28	ALFAS	Özel durum	2027 Yılı Geleceğe Yönelik Değerlendirmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1718235
@@ -135,7 +137,6 @@ date	code	type	summary	source	url
 2026-12-25	ISMEN	Sermaye	İştirak sermaye artırımına katılım kararı.	KAP	https://www.kap.org.tr/tr/Bildirim/1717426
 2026-12-25	MIATK	Özel durum	MİA Kampüs360 Ar-Ge ve Yazılım Projesinin Onaylanması Hak.	KAP	https://www.kap.org.tr/tr/Bildirim/1717415
 2026-12-25	BOSSA	Satış	Ana Ortaklar Pay Satış Başvurusunun İptali hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1717406
-2026-12-25	SDTTR	Yönetim	Yönetim Kurulu Üyesi İstifası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717405
 2026-12-25	AKMGY	Özel durum	Davaya İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1717404
 2026-12-25	KFILO	Özel durum	TRFKYTRA2633 ISIN İTFA/KUPON ÖDEMESİNİN GERÇEKLEŞMEMESİ	KAP	https://www.kap.org.tr/tr/Bildirim/1717385
 2026-12-25	CWENE	Yeni iş	Hücre, Alüminyum Çerçeve ve Eva satışı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717375
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-25	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1717120
 2026-12-25	ISYAT	Özel durum	Risk Yönetimi Sistemleri Hizmet Sözleşmesi'nin süresinin uzatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1717091
 2026-12-25	ICUGS	Sermaye	Kayıtlı Sermaye Tavanı Tescil ve ilanı	KAP	https://www.kap.org.tr/tr/Bildirim/1717070
-2026-12-25	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1717063
 ```
