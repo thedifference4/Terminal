@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ARCC, OBDC, BXSL, FSK, MAIN, HTGC, GBDC, PSEC, BIZD, PSP
-timestamp: 2026-12-29T18:47:18.279858
+timestamp: 2026-12-29T19:05:22.226359
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	market_cap	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume	roe	beta	forward_pe
-ARCC	Ares Capital Corporation	us	USD	18.205	4827719	13147558912	14.92	0.94	10.43	21.14	17.4	4846922	0.0619	0.64	9.36
-OBDC	Blue Owl Capital Corporation	us	USD	10.68	2725668	5233516544	15.71	0.75	12.41	12.84	9.813	4611395	0.0466	0.67	7.84
-BXSL	Blackstone Secured Lending Fund	us	USD	22.315	1711514	5205745664	18.6	0.88	13.81	27.33	21.5	1855158	0.0457	0.45	8.81
-FSK	FS KKR Capital Corp.	us	USD	10.95	1537483	2995183872		0.6	16.09	15.09	9.72	2423582	-0.0913	0.91	7.4
-MAIN	Main Street Capital Corporation	us	USD	60.08	231805	5638303744	12.39	1.76	7.35	65.23	48.95	496308	0.1448	0.72	15.73
-HTGC	Hercules Capital, Inc.	us	USD	16.09	516629	3049840128	8.47	1.3	11.63	19.03	13.7	1316246	0.1582	0.75	8.26
-GBDC	Golub Capital BDC, Inc.	us	USD	11.695	1415903	3018624256	31.61	0.84	11.27	13.99	11.19	1510945	0.0251	0.44	9.21
-PSEC	Prospect Capital Corporation	us	USD	1.185	2949835	674103872		0.22	33.47	3.13	1.03	8127074	0.012	0.88	3.82
-BIZD	VanEck BDC Income ETF	us	USD	11.84	3007556		12.83		12.65	14.67	11.54	2817853			
-PSP	Invesco Global Listed Private E	us	USD	57.93	11210		13.99		5.25	70.49	54.12	38704			
+symbol	name	market	currency	current_price	volume	week_52_high	week_52_low
+ARCC	ARCC	us	USD	18.245	5013350	21.14	17.4
+OBDC	OBDC	us	USD	10.71	2936155	12.84	9.813
+BXSL	BXSL	us	USD	22.385	1803399	27.33	21.5
+FSK	FSK	us	USD	10.975	1614838	15.09	9.72
+MAIN	MAIN	us	USD	60.16	243174	65.23	48.95
+HTGC	HTGC	us	USD	16.1	599260	19.03	13.7
+GBDC	GBDC	us	USD	11.715	1491130	13.99	11.19
+PSEC	PSEC	us	USD	1.185	3080197	3.13	1.03
+BIZD	BIZD	us	USD	11.85	3398830	14.67	11.54
+PSP	PSP	us	USD	57.93	12073	70.49	54.12
 ```
