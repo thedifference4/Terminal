@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-29 14:07 Istanbul
+updated: 2026-12-29 15:06 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-29	GGBVK	Finansman	TRDGLVK92627 ISIN Kodlu Kira Sertifikasının 15. Kupon Oranının Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718612
+2026-12-29	ULAS	Sermaye	Sermaye Artırımından Elde Edilecek Fonun Kullanım Yerlerine İlişkin Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1718597
+2026-12-29	METEN	Özel durum	R26-Sivas RES Yarışması Kapsamında Yükümlülüklerin Yerine Getirilmesinin Ardından Sözleşmenin İmzalanmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1718593
+2026-12-29	MOGAN	Özel durum	GÜRİŞ İnşaat ve Mühendislik A.Ş. Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1718592
+2026-12-29	ARMGD	Geri alım	29.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718591
+2026-12-29	ATAKP	Özel durum	Yönetici Sorumluluk Sigortası	KAP	https://www.kap.org.tr/tr/Bildirim/1718579
+2026-12-29	TABGD	Özel durum	Yönetici Sorumluluk Sigortası	KAP	https://www.kap.org.tr/tr/Bildirim/1718578
 2026-12-29	ZKBVK	Finansman	TRDZKVKA2637 ISIN kodlu Yurtiçi Kira Sertifikalarının İtfa ve Getiri Ödeme İşlemlerinin Tamamlanması Hk (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718573
 2026-12-29	MEDTR	Satış	Güneş Enerjisi Santrali (GES) İlave Yatırımının Devreye Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1718564
 2026-12-29	ATEKS	Yönetim	Genel Kurul Çağrısı	KAP	https://www.kap.org.tr/tr/Bildirim/1718503
@@ -52,7 +59,6 @@ date	code	type	summary	source	url
 2026-12-28	IZMDC	Finansal	JCR Avrasya Derecelendirme A.Ş. Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1718265
 2026-12-28	KRVGD	Geri alım	28.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718263
 2026-12-28	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1718262
-2026-12-28	GUBRF	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1718260
 2026-12-28	VBTYZ	Yeni iş	Yeni İş İlişkisi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718258
 2026-12-28	KGYO	Satış	Bağımsız Bölüm Satışı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718248
 2026-12-28	TUPRS	Yatırım	İzmit Rafinerisi Fuel Oil Dönüşüm Tesisi Bakım Duruşu	KAP	https://www.kap.org.tr/tr/Bildirim/1718247
@@ -89,7 +95,6 @@ date	code	type	summary	source	url
 2026-12-28	LYDHO	Sermaye	İştirak Sermaye Artırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718101
 2026-12-28	MANAS	Özel durum	Olağanüstü Genel Kurul Toplantısı Yapılması Talebi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718087
 2026-12-28	BUCIM	Sermaye	Rüçhan haklarının kullanımından sonra kalan payların Borsada satışı	KAP	https://www.kap.org.tr/tr/Bildirim/1718085
-2026-12-28	DGGYO	Finansman	Nexent Bank N.V. (önceki ünvanı Credit Europe Bank N.V.) Kredisi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718083
 2026-12-28	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1718074
 2026-12-28	HLGYO	Yönetim	Esas Sözleşme	KAP	https://www.kap.org.tr/tr/Bildirim/1718072
 2026-12-28	HLGYO	Sermaye	Bedelsiz Sermaye Artırımına İlişkin Esas Sözleşme Değişikliğinin Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1718064
@@ -159,9 +164,4 @@ date	code	type	summary	source	url
 2026-12-25	YKR	Satış	Otokar Otomotiv ve Savunma Sanayi A.Ş. - Toptan Alış Satış İşlem Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1717358
 2026-12-25	SURGY	Özel durum	Sur Tatil Evleri Antalya Projesinin İlk Etabının Tamamlanması ve Teslimatı Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1717339
 2026-12-25	METEN	Özel durum	R26-Sivas RES Yarışması Kapsamında Teminat Mektubunun Sunulması ve Sözleşmenin İmzalanma Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717327
-2026-12-25	EKGYO	Özel durum	Van Edremit Eminpaşa İhalesi 2. Oturum Tarihi (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1717326
-2026-12-25	BUCIM	Satış	Tasarruf Sahiplerine Satış Duyurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1717325
-2026-12-25	MEDTR	Yeni iş	İstanbul İl Sağlık Müdürlüğü İhalesinin Sonucu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717324
-2026-12-25	BUCIM	Sermaye	Kullanılmayan Rüçhan Hakkı Tutarına İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1717323
-2026-12-25	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1717322
 ```
