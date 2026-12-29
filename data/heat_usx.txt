@@ -1,10 +1,10 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: Nasdaq-100 dışı ABD · hacimle öne çıkanlar
-updated: 2026-12-29 17:34 Istanbul
+updated: 2026-12-29 17:47 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
-DVA	DaVita Inc.	165.46	0.1756	2.5536	1.6526	51.5866	-1.7924	-3.1188	1.3264	161.5385	171.574	183.2625	80.1874	68.9971	145.5986	22.8265	22.9377	25.5424	4.95	-1	0.8836	-7.1802	0.6905	-33.1448	2.7089	-1	153.05	62.9705		1	-1	-1	-1	-1	-1	1	0	0	0	1	1	0	1	-0.4286	0.4286	0	düşüş	65025783	2.762
-GL	Globe Life Inc.	142.92	0.028	3.2659	-8.2081	36.3025	-4.2479	-4.2932	0.0453	146.963	154.7006	161.3125	24.2254	19.8026	-52.0224	39.1717	11.7247	28.279	-4.43	-1	0.3359	-73.5632	0.5876	-25.2387	2.3209	-1	138.1908	29.3		-1	-1	-1	-1	0	-1	1	0	0	0	1	1	0	-1	-0.5714	0.1429	-0.2143	düşüş	60826751	2.3506
+USAR	USA Rare Earth, Inc.	7.5511	9.5156	45.2135	12.6189	57.9886	-0.3825	-0.6851	0.3026	6.2858	7.4956	16.1314	81.3772	62.4192	83.7898	26.3424	35.3491	24.2912	2.1411	1	0.7918	-2.4203	0.6417	-76.9784	10.5663	-1	4.5808	73.2822		1	1	-1	1	0	-1	1	0	0	0	1	1	0	1	0.2857	0.4286	0.3571	yatay	196004818	2.5667
+IONQ	IonQ, Inc.	33.4109	12.9892	-7.7811	33.8042	55.2937	0.7711	0.6673	0.1039	31.39	29.8408	40.3168	33.6908	32.3242	64.0039	16.8047	34.0039	26.0404	5.0109	1	0.7102	-46.2195	0.5384	-54.6356	8.5973	0	37.2092	57.0507		1	1	-1	1	0	0	-1	0	0	0	1	1	0	-1	0.1429	0.1429	0.1429	yatay	568099901	2.1536
 ```

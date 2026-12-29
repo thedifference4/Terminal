@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ^IRX, ^FVX, ^TNX, ^TYX, TLT, IEF, SHY, EMB, EMLC, HYG
-timestamp: 2026-12-29T14:34:36.697629
+timestamp: 2026-12-29T14:47:43.263918
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	prev_close	volume	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-^IRX	13 WEEK TREASURY BILL	us	USD	4.345	4.31					4.353	3.507	
-^FVX	Treasury Yield 5 Years	us	USD	4.895	4.87					5.153	3.507	
-^TNX	10-Year Bond	us	USD	5.062	5.036					5.364	3.956	
-^TYX	Treasury Yield 30 Years	us	USD	5.463	5.438					5.732	4.627	
-TLT	iShares 20+ Year Treasury Bond 	us	USD	79.315		3525537		0.53	4.8	90.86	76.43	38794669
-IEF	iShares 7-10 Year Treasury Bond	us	USD	90.51		263783		0.77	4.06	98.05	88.64	11356956
-SHY	iShares 1-3 Year Treasury Bond 	us	USD	81.115		114146	3687.05	0.94	3.6	83.2	80.95	4909845
-EMB	iShares J.P. Morgan USD Emergin	us	USD	89.61		127178			5.41	97.8	89.54	7390954
-EMLC	VanEck J. P. Morgan EM Local Cu	us	USD	23.715		50467			6.13	26.63	23.71	2385279
-HYG	iShares iBoxx $ High Yield Corp	us	USD	76.22		475848	10.48	0.87	6.12	81.24	75.84	45446127
+symbol	name	market	currency	current_price	prev_close	volume	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
+^IRX	13 WEEK TREASURY BILL	us	USD	4.343	4.31				4.353	3.507	
+^FVX	Treasury Yield 5 Years	us	USD	4.9	4.87				5.153	3.507	
+^TNX	10-Year Bond	us	USD	5.068	5.036				5.364	3.956	
+^TYX	Treasury Yield 30 Years	us	USD	5.47	5.438				5.732	4.627	
+TLT	iShares 20+ Year Treasury Bond 	us	USD	79.3504		4416112	0.53	4.8	90.86	76.43	38794669
+IEF	iShares 7-10 Year Treasury Bond	us	USD	90.5201		740408		4.06	98.05	88.64	11356956
+SHY	iShares 1-3 Year Treasury Bond 	us	USD	81.125		207731		3.6	83.2	80.95	4909845
+EMB	iShares J.P. Morgan USD Emergin	us	USD	89.6788		230507		5.41	97.8	89.54	7390954
+EMLC	VanEck J. P. Morgan EM Local Cu	us	USD	23.715		88417		6.13	26.63	23.71	2385279
+HYG	iShares iBoxx $ High Yield Corp	us	USD	76.22		979151		6.12	81.24	75.84	45446127
 ```
