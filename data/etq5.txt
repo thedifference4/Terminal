@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ARKK, XBI, ITA, KRE, XHB, TAN, ICLN, URA, LIT, COPX
-timestamp: 2026-12-29T11:33:34.916545
+timestamp: 2026-12-29T11:47:30.833453
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	pe_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-ARKK	ARK Innovation ETF	us	USD	76.01	2238751	49.06	0	94.82	62.685	5005430
+ARKK	ARK Innovation ETF	us	USD	76.01	2238751	40.13	0	94.82	62.685	4982967
 XBI	State Street SPDR S&P Biotech E	us	USD	155.3	6001238		0.34	169.89	118.19	8870074
-ITA	iShares U.S. Aerospace & Defens	us	USD	75.52	1345817	31.03	0.26	85.5333	65.7867	2326122
+ITA	iShares U.S. Aerospace & Defens	us	USD	75.52	1345817	31.03	0.26	85.5333	65.7867	2306872
 KRE	State Street SPDR S&P Regional 	us	USD	61.48	9220427	10.41	2.32	78.35	59.88	18597325
-XHB	State Street SPDR S&P Homebuild	us	USD	95.73	1807626	18.52	1.06	123.13	91.87	2087361
-TAN	Invesco Solar ETF	us	USD	38.45	712822	15.53	0	75.6	33.15	1411991
+XHB	State Street SPDR S&P Homebuild	us	USD	95.73	1807626	18.52	1.06	123.13	91.87	2092479
+TAN	Invesco Solar ETF	us	USD	38.45	712822	15.53	0	75.6	33.15	1417820
 ICLN	iShares Global Clean Energy ETF	us	USD	14.92	4504300	18.93	1.23	23.78	13.7	5261193
-URA	Global X Uranium ETF	us	USD	30.42	3927939	19.35	6.98	62.28	25.97	4465133
-LIT	Global X Lithium & Battery Tech	us	USD	55.19	232177	13.74	0.89	91.98	50.77	199046
-COPX	Global X Copper Miners ETF	us	USD	60.69	2377437	10.74	3.09	99.99	54.62	3146143
+URA	Global X Uranium ETF	us	USD	30.42	3927939	19.35	6.98	62.28	25.97	4486259
+LIT	Global X Lithium & Battery Tech	us	USD	55.19	232177	13.74	0.89	91.98	50.77	200454
+COPX	Global X Copper Miners ETF	us	USD	60.69	2377437	10.74	3.09	99.99	54.62	3157372
 ```
