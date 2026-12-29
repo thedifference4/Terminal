@@ -1,11 +1,58 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-29 18:03 Istanbul
+updated: 2026-12-29 19:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
-2026-12-29	OYLUM	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1718872
-2026-12-29	AYES	Geri alım	Pay Geri Alım Programı Kapsamında Pay Miktarı ve Fon Tutarının Artırılması.	KAP	https://www.kap.org.tr/tr/Bildirim/1718869
+2026-12-29	DAGI	Geri alım	29 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718949
+2026-12-29	IMASM	Yeni iş	Yeni Siparişin Alınması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718948
+2026-12-29	ZERGY	Geri alım	Pay Geri Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1718947
+2026-12-29	UNLU	Özel durum	Yönetici Sorumluluk Sigortası	KAP	https://www.kap.org.tr/tr/Bildirim/1718946
+2026-12-29	KRONT	Sermaye	Bağlı ortaklık sermaye artırımı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718945
+2026-12-29	EGPRO	Geri alım	29.12.2026 Tarihli Pay Geri Alım İşlemleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718944
+2026-12-29	VAKKO	Yeni iş	GES Projesi Kapsamında Sözleşme İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1718943
+2026-12-29	ECZYT	Ortak işlemi	EİS Eczacıbaşı İlaç, Sınai ve Finansal Yatırımlar Sanayi ve Ticaret A.Ş. Pay Alımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718942
+2026-12-29	EGEPO	Özel durum	Gayrimenkul Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1718941
+2026-12-29	TSPOR	Özel durum	Metehan Mimaroğlu İle Olan Sözleşmenin Feshi Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1718940
+2026-12-29	OPET	Finansal	JCR-ER Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1718939
+2026-12-29	ENERY	Geri alım	29.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718938
+2026-12-29	AHGAZ	Geri alım	29.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718937
+2026-12-29	PEKGY	Yönetim	Ünvan Değişikliğine İlişkin Esas Sözleşme Tadili Başvurusunun Geri Çekilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718936
+2026-12-29	KMPUR	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1718935
+2026-12-29	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1718932
+2026-12-29	QUICK	Geri alım	Pay Geri Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1718931
+2026-12-29	KZGYO	Geri alım	29.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718930
+2026-12-29	CITAS	Geri alım	29.12.2026 Tarihli Geri Alım İşlemi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718928
+2026-12-29	KCAER	Geri alım	Pay Geri Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1718927
+2026-12-29	ISATR	Geri alım	Pay Geri Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1718926
+2026-12-29	MNDRS	Finansal	JCR-ER Kredi Derecelendirme Notu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718923
+2026-12-29	SANFM	Özel durum	İlişkili Taraftan Kiralama İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1718922
+2026-12-29	BAHKM	Geri alım	29 Aralık 2026 Tarihinde Geri Alınan Paylar Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718920
+2026-12-29	UFUK	Yönetim	Yönetim Kurulu Üye Seçimi ve Görev Dağılımının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718918
+2026-12-29	VEYAS	Sermaye	Bağlı Ortaklığımızın Sermaye Artırımı	KAP	https://www.kap.org.tr/tr/Bildirim/1718917
+2026-12-29	ATATP	Özel durum	Yönetici Sorumluluk Sigortası	KAP	https://www.kap.org.tr/tr/Bildirim/1718914
+2026-12-29	FROTO	Finansal	JCR-ER Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1718913
+2026-12-29	AGHOL	Özel durum	2026 Yıllık Finansal ve Operasyonel Sonuç Açıklama Takvimi	KAP	https://www.kap.org.tr/tr/Bildirim/1718912
+2026-12-29	RYSAS	Ortak işlemi	RYGYO Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1718910
+2026-12-29	LYDYE	Yönetim	Yönetim Kurulu Üye Seçimi ve Görev Dağılımının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718909
+2026-12-29	ISSEN	Özel durum	Fransa'da Kurulması Planan Şirket Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718907
+2026-12-29	RNPOL	Geri alım	Pay Geri Alım48	KAP	https://www.kap.org.tr/tr/Bildirim/1718906
+2026-12-29	HUBVC	Özel durum	2026 Yılı Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Rapor Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1718905
+2026-12-29	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+6 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718903
+2026-12-29	LYDHO	Yönetim	Yönetim Kurulu Üye Seçimi ve Görev Dağılımının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718901
+2026-12-29	OMD	Geri alım	29.12.2026 Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718899
+2026-12-29	HDFFL	Finansman	TRSHDAKK2725 ISIN Kodlu Tahvilin 1. Kupon Oranının Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718897
+2026-12-29	EREGL	Sermaye	Kayıtlı Sermaye Tavanının Artırılması ve Geçerlilik Süresinin Uzatılması için SPK'ya Başvuru Yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1718890
+2026-12-29	BESTE	Sermaye	Bağlı Ortaklık Sermaye Artırımı	KAP	https://www.kap.org.tr/tr/Bildirim/1718888
+2026-12-29	GARAN	Finansman	Yurtdışı Piyasalara Tahvil İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1718887
+2026-12-29	TURSG	Yönetim	Genel Müdür Yardımcısı Ayrılışı	KAP	https://www.kap.org.tr/tr/Bildirim/1718886
+2026-12-29	OTKAR	Sermaye	Sermaye Artırımından Elde Edilen Fonun Kullanımına İlişkin Rapor (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718885
+2026-12-29	GEDIK	Geri alım	29.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718884
+2026-12-29	LMKDC	Geri alım	29.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718882
+2026-12-29	A1CAP	Özel durum	İrtibat Bürosunun Kapatılması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718879
+2026-12-29	A1CAP	Halka arz	ARFYE Halka Arz Fiyat Tespit Raporuna İlişkin 2. Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1718878
+2026-12-29	KARCL	Finansal	Bağlı Ortaklığımız Kardemir Dış Ticaret A.Ş.?nin Kredi Derecelendirmesi Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1718877
+2026-12-29	PIT	Özel durum	Likidite Sağlayıcılık İşlemlerinin Sonlandırılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718876
 2026-12-29	AEFES	Özel durum	Finansal Rapor İlan Tarihi - 4Ç2026	KAP	https://www.kap.org.tr/tr/Bildirim/1718848
 2026-12-29	AKBNK	Finansman	Yurtdışı Piyasalara Tahvil İhracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718846
 2026-12-29	INVEO	Finansman	Finansman Bonosu Kupon Faiz Oranı Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718842
@@ -22,7 +69,6 @@ date	code	type	summary	source	url
 2026-12-29	GUBRF	Satış	Bağlı Ortaklığın Satış Sürecinin Devamına Yönelik Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1718765
 2026-12-29	ENJSA	Finansman	TRSENSA62915 ISIN kodlu tahvilin 2.Kupon Faiz Ödemesi.	KAP	https://www.kap.org.tr/tr/Bildirim/1718758
 2026-12-29	CEMTS	Satış	Arazi dahil Mardin Güneş Enerjisi Santrali yatırımı devreye alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1718743
-2026-12-29	BLCYT	Geri alım	29.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718740
 2026-12-29	VAKVK	Finansman	TRDVVRKA2683 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının İtfa ve Kupon Ödemesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718729
 2026-12-29	KATVK	Finansman	TRDKTLM32724 Yurtiçi Kira Sertifikası İhracının 3. Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718728
 2026-12-29	BETAE	Özel durum	Konsolide Finansal Tablo Düzenlenmesine Geçilmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718727
@@ -33,12 +79,10 @@ date	code	type	summary	source	url
 2026-12-29	VRGYO	Özel durum	İstanbul İli, Kartal İlçesi, Çavuşoğlu Mahallesi 2796 Ada 366 Parsel'de Yer Alan Taşınmaza İlişkin Başlatılan İcra Takibi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718668
 2026-12-29	GGBVK	Finansman	TRDGLVK92627 ISIN Kodlu Kira Sertifikasının 15. Kupon Ödemesinin Tamamlanması Hk. (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718659
 2026-12-29	VKFYO	Özel durum	Şirketimizin BİAŞ'da oluşan ağırlıklı ortalama fiyatın, pay başına net aktif değerin 2 katını aşması sebebiyle yapılan açıklamadır.	KAP	https://www.kap.org.tr/tr/Bildirim/1718655
-2026-12-29	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ	KAP	https://www.kap.org.tr/tr/Bildirim/1718649
 2026-12-29	TAC	Halka arz	Halka Arz İşlemlerinde Sermaye Piyasası Aracının %5 inden Fazlasını Satın Alanlara İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1718647
 2026-12-29	ULAS	Sermaye	Sermaye Artırımından Elde Edilecek Fonun Kullanım Yerlerine İlişkin Rapor	KAP	https://www.kap.org.tr/tr/Bildirim/1718597
 2026-12-29	METEN	Özel durum	R26-Sivas RES Yarışması Kapsamında Yükümlülüklerin Yerine Getirilmesinin Ardından Sözleşmenin İmzalanmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1718593
 2026-12-29	MOGAN	Özel durum	GÜRİŞ İnşaat ve Mühendislik A.Ş. Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1718592
-2026-12-29	ARMGD	Geri alım	29.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718591
 2026-12-29	ATAKP	Özel durum	Yönetici Sorumluluk Sigortası	KAP	https://www.kap.org.tr/tr/Bildirim/1718579
 2026-12-29	TABGD	Özel durum	Yönetici Sorumluluk Sigortası	KAP	https://www.kap.org.tr/tr/Bildirim/1718578
 2026-12-29	ZKBVK	Finansman	TRDZKVKA2637 ISIN kodlu Yurtiçi Kira Sertifikalarının İtfa ve Getiri Ödeme İşlemlerinin Tamamlanması Hk (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718573
@@ -50,34 +94,21 @@ date	code	type	summary	source	url
 2026-12-29	NRBNK	Finansman	TRFNURLA2624 ISIN Kodlu Finansman Bonosunun İtfasının Gerçekleştirilmesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718474
 2026-12-29	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1718456
 2026-12-29	TEBFA	Finansman	TRFTEBF62716 ISIN Kodlu İhracın 2. Kupon Ödemesinin Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718442
-2026-12-29	BIENY	Finansman	TRFBNYP62716 Finansman Bonosu 2. Kupon Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718434
 2026-12-29	ECOGR	Özel durum	YEKA GES-2026: G26-Elazığ GES Projesi Sözleşmesinin İmzalanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718429
-2026-12-29	DENIZ	Finansman	EMTN Programı kapsamında Yurtdışı Borçlanma Aracı 1.Kupon Ödemesi- XS3427515716	KAP	https://www.kap.org.tr/tr/Bildirim/1718427
 2026-12-29	ZERGY	Özel durum	Projemiz hakkında bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1718340
 2026-12-29	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1718339
 2026-12-29	MOPAS	Yatırım	Yeni Mağaza Açılışlarına İlişkin Yatırım Planı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718338
 2026-12-29	AKSEN	Yatırım	Gabon Santrallerinin Ticari İşletmeye Geçişleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718334
 2026-12-29	ARDYZ	Yeni iş	Elektronik Haberleşme ve İletişim Teknolojileri Altyapı Hizmet Sözleşmesi İmzalanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718321
 2026-12-29	ARDYZ	Sermaye	Kayıtlı Sermaye Tavanı Artışı ve Yetki Süresi Uzatımının Tescili Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718315
-2026-12-29	ENDAE	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718313
 2026-12-29	ARDYZ	Yönetim	2025 Yılı Olağan Genel Kurul Toplantısının Tescili Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718312
-2026-12-29	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1718311
-2026-12-29	TEZOL	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718308
 2026-12-28	DMRGD	Yatırım	Alta Gıda Sanayi Turizm ve Ticaret Ltd. Şti.'nin Şirketimize Devrinin Tescil ve İlan Edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718297
 2026-12-28	OBAMS	Sermaye	Halka Arzdan Elde Edilen Fonun Kullanımının Tamamlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718291
 2026-12-28	KTLEV	Yönetim	Yönetim Kurulu Görev Dağılımı ve Genel Müdür Ataması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718287
-2026-12-28	SANKO	Geri alım	28.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718285
-2026-12-28	MERKO	Geri alım	Pay Geri Alım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718284
 2026-12-28	SARAE	Yeni iş	Gaz İzoleli Yüksek Gerilim Trafo Merkezi Yapımı Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1718283
-2026-12-28	DOFER	Geri alım	Payların Geri Alınması İşlemi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718282
 2026-12-28	SMRVA	Yönetim	GENEL MÜDÜR ATAMASI HAKKINDA	KAP	https://www.kap.org.tr/tr/Bildirim/1718281
-2026-12-28	KLYPV	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718280
-2026-12-28	EGPRO	Geri alım	28.12.2026 Tarihli Pay Geri Alım İşlemleri Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1718279
 2026-12-28	EKIM	Özel durum	Pay Piyasası İşlemlerine İlişkin Hukuki Süreç Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718278
-2026-12-28	TTKOM	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718277
-2026-12-28	EKIM	Geri alım	28 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718276
 2026-12-28	MACKO	Yatırım	Finansal Duran Varlık Edinimi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718275
-2026-12-28	MCARD	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1718270
 2026-12-28	PLTUR	Yeni iş	Yeni İş İlişkisi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718269
 2026-12-28	KLGYO	Özel durum	İştirakimiz Lignadecor Kağıt Üretim ve Depolama A.Ş.'nin Yapı Kullanma İzin Belgesinin Alınması ve Kiralama Faaliyetlerine Başlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718267
 2026-12-28	IZMDC	Finansal	JCR Avrasya Derecelendirme A.Ş. Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1718265
@@ -133,35 +164,4 @@ date	code	type	summary	source	url
 2026-12-28	NETCD	Özel durum	Teknolojik Gelişmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1717765
 2026-12-28	DAGI	Özel durum	Aralık 2026 Dönemi Mağaza Sayısı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717695
 2026-12-28	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1717691
-2026-12-28	DNFIN	Yönetim	DENİZ FİNANSAL KİRALAMA A.Ş. ADRES DEĞİŞİKLİĞİ	KAP	https://www.kap.org.tr/tr/Bildirim/1717676
-2026-12-28	SNICA	Yeni iş	Radyatör Ürünlerinin Yurtdışı Satışına İlişkin Sözleşme İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1717659
-2026-12-28	ZERGY	Yatırım	Portföyde Yatırım Amaçlı Gayrimenkullerin Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1717640
-2026-12-28	MOPAS	Özel durum	YENİ ŞUBE AÇILIŞI	KAP	https://www.kap.org.tr/tr/Bildirim/1717593
-2026-12-28	BALSU	Yatırım	HENDEX Aktif Karbon Yatırımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717592
-2026-12-28	FZLGY	Özel durum	Şirketimizin Büyüme Stratejisi ve Portföy Çeşitlendirme Çalışmaları Kapsamında Yeni Proje İşbirliği Bilgilendirmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1717566
-2026-12-28	AKSEN	Birleşme	Yeni Elektrik Üretim A.Ş. ile İmzalanan Varlık Satın Alma Sözleşmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717562
-2026-12-28	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1717559
-2026-12-28	ARDYZ	Yeni iş	Yazılım, Donanım ve Bilişim Sistemlerinin Tedarikine İlişkin Sözleşme İmzalanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717557
-2026-12-28	KLYPV	Özel durum	Öztüketim GES Kurulum Çalışmalarının Tamamlanması ve Kabul Başvurularının Yapılması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717551
-2026-12-28	NATEN	Yönetim	Bağımsız Yönetim Kurulu Üyesi İstifası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717547
-2026-12-28	ESEN	Yönetim	Bağımsız Yönetim Kurulu Üyesi İstifası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717544
-2026-12-28	MAGEN	Yönetim	Bağımsız Yönetim Kurulu Üyesi İstifası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717540
-2026-12-28	ASELS	Yeni iş	Sözleşme İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1717528
-2026-12-28	FORTE	Yeni iş	Yeni Sözleşme İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1717526
-2026-12-28	UMPAS	Finansal	Faaliyet Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1717522
-2026-12-26	DYBNK	Sermaye	Sermaye Artırımı Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1717520
-2026-12-25	DMRGD	Yönetim	Bağımsız Yönetim Kurulu Üyesi İstifası	KAP	https://www.kap.org.tr/tr/Bildirim/1717514
-2026-12-25	KARTN	Satış	Şirket Çoğunluk Paylarının Satışı Hakkında Pay Alım Satım Sözleşmesi İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1717509
-2026-12-25	KARTN	Yönetim	Genel Müdürün Görevinden Ayrılması	KAP	https://www.kap.org.tr/tr/Bildirim/1717506
-2026-12-25	GATEG	Yönetim	Yönetim Kurulu Üye Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717505
-2026-12-25	BEYAZ	Özel durum	Edremit Yeni Plaza Binasının Faaliyete Başlaması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717504
-2026-12-25	KOCMT	Yatırım	Osmaniye Üretim Tesisinde Üretim Faaliyetlerinin Yeniden Başlaması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717500
-2026-12-25	TDGYO	Yönetim	Yönetim Kurulu Üyeleri Görev Dağılımı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1717493
-2026-12-25	BORSK	Özel durum	İcra Kurulu Başkanı Emir Haktan Dişli nin Pay Alım İşlemi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717487
-2026-12-25	KPEKS	Özel durum	Şok Tüp Ürünümüzün CE Sertifikasyon Sürecinin Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1717486
-2026-12-25	DOFRB	Ortak işlemi	Yönetim Kurulu Başkanı Mustafa Mertcan'ın Pay Alım işlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1717485
-2026-12-25	TRALT	Özel durum	Yönetici Sorumluluk Sigortasının Yenilenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717475
-2026-12-25	RNPOL	Yatırım	İLİŞKİLİ TARAF ŞİRKET DEVİR ALINMASI	KAP	https://www.kap.org.tr/tr/Bildirim/1717470
-2026-12-25	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1717466
-2026-12-25	AVPGY	Özel durum	Artaş Ticaret ve Sanayi Merkezi 2 Adet Bağımsız Bölüm Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1717461
 ```
