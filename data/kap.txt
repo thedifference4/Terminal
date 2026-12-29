@@ -1,9 +1,13 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-29 10:33 Istanbul
+updated: 2026-12-29 11:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-29	BIENY	Finansman	TRFBNYP62716 Finansman Bonosu 2. Kupon Ödemesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718434
+2026-12-29	NRBNK	Finansman	TRFNURL62735 ISIN Kodlu Finansman Bonosunun Satışının Tamamlanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718433
+2026-12-29	ECOGR	Özel durum	YEKA GES-2026: G26-Elazığ GES Projesi Sözleşmesinin İmzalanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718429
+2026-12-29	DENIZ	Finansman	EMTN Programı kapsamında Yurtdışı Borçlanma Aracı 1.Kupon Ödemesi- XS3427515716	KAP	https://www.kap.org.tr/tr/Bildirim/1718427
 2026-12-29	CAGFA	Finansman	TRFCGDFA2629 ISIN Kodlu İhracın 2. Kupon Ödemesi ve İtfasının Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718398
 2026-12-29	ISATR	Finansman	Yurtiçi TL cinsi katkı sermaye hesaplamasına dahil edilecek borçlanma aracı kupon ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718342
 2026-12-29	TMKS	Finansman	TMKŞ Fair Finansman İkinci Varlık Finansmanı Fonu (TRPTMF2A2622) Kısmi Ödeme Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1718341
@@ -19,7 +23,6 @@ date	code	type	summary	source	url
 2026-12-29	ARDYZ	Yönetim	2025 Yılı Olağan Genel Kurul Toplantısının Tescili Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718312
 2026-12-29	DGATE	Geri alım	Geri Alım Kararı Kapsamında Pay Alımı	KAP	https://www.kap.org.tr/tr/Bildirim/1718311
 2026-12-29	TEZOL	Geri alım	Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718308
-2026-12-29	BIENY	Finansman	TRFBNYP62716 Finansman Bonosu 2. Kupon Oranı Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718303
 2026-12-28	DMRGD	Yatırım	Alta Gıda Sanayi Turizm ve Ticaret Ltd. Şti.'nin Şirketimize Devrinin Tescil ve İlan Edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718297
 2026-12-28	OBAMS	Sermaye	Halka Arzdan Elde Edilen Fonun Kullanımının Tamamlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718291
 2026-12-28	KTLEV	Yönetim	Yönetim Kurulu Görev Dağılımı ve Genel Müdür Ataması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718287
@@ -86,12 +89,10 @@ date	code	type	summary	source	url
 2026-12-28	HLGYO	Sermaye	Bedelsiz Sermaye Artırımına İlişkin Esas Sözleşme Değişikliğinin Tescili	KAP	https://www.kap.org.tr/tr/Bildirim/1718064
 2026-12-28	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1718060
 2026-12-28	EUYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1718056
-2026-12-28	CAGFA	Finansman	TRFCGDF62721 ISIN Kodlu 29/06/2027 Vadeli Bono İhracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718045
 2026-12-28	RTALB	Özel durum	Olağan Dışı Fiyat ve Miktar Hareketleri Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717976
 2026-12-28	OZYSR	Yeni iş	Amerika Birleşik Devletleri ("ABD") Pazarındaki Ticari Faaliyetlerimiz, 2027 Yılı Sipariş Beklentilerimiz ve Stratejik Yatırım Planlarımız Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717918
 2026-12-28	ANGEN	Özel durum	Olağan Dışı Fiyat ve Miktar Hareketleri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717913
 2026-12-28	ATAKP	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1717900
-2026-12-28	TVB	Finansman	GMTN Programı Çerçevesinde Türkiye Dışında Sürdürülebilir Borçlanma Aracı İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1717894
 2026-12-28	HALKI	Halka arz	Empa Elektronik Sanayi ve Ticaret A.Ş. Fiyat Tespit Raporuna İlişkin 2. Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1717887
 2026-12-28	ALBRK	Sermaye	Esas Sözleşme Değişikliğine İlişkin SPK Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717857
 2026-12-28	TABGD	Finansal	JCR Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1717851
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-25	AVHOL	Temettü	2025 Yılı Kar Payı Dağıtımına İlişkin Olağan Genel Kurul Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1717298
 2026-12-25	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1717272
 2026-12-25	EUREN	Özel durum	Teşvik Belgesi Kapama Başvurusu	KAP	https://www.kap.org.tr/tr/Bildirim/1717255
-2026-12-25	MARBL	Birleşme	Ocak ruhsatı devralımı	KAP	https://www.kap.org.tr/tr/Bildirim/1717250
 ```
