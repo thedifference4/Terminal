@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-29 20:03 Istanbul
+updated: 2026-12-29 21:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-29	ALTNY	Yeni iş	Sözleşme İmzalanması	KAP	https://www.kap.org.tr/tr/Bildirim/1718983
+2026-12-29	VERUS	Geri alım	Geri alınan payların elden çıkarılması hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718981
+2026-12-29	INVES	Ortak işlemi	Verusa Holding A.Ş. paylarının satın alınması hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718980
+2026-12-29	INVES	Geri alım	Geri alınan payların elden çıkarılması hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718979
+2026-12-29	TCZ	Ortak işlemi	Ziraat Gayrimenkul Yatırım Ortaklığı A.Ş. Paylarının Alımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718978
+2026-12-29	ZPY	Ortak işlemi	Pay Alım Satım Bildirimi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718977
+2026-12-29	FRMPL	Finansal	JCR-ER Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1718976
 2026-12-29	MERKO	Geri alım	Pay Geri Alım Hk (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718974
 2026-12-29	ENJSA	Finansman	TRSENSA92912 ISIN Kodlu Tahvilin 1. Kupon Faiz Oranının Belirlenmesi. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718970
 2026-12-29	TMKS	Finansman	TMKŞ Fair Finansman İkinci Varlık Finansmanı Fonu (TRPTMF2A2622) Kısmi Ödeme Bildirimi (+9 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718969
@@ -37,7 +44,6 @@ date	code	type	summary	source	url
 2026-12-29	ISATR	Geri alım	Pay Geri Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1718926
 2026-12-29	MNDRS	Finansal	JCR-ER Kredi Derecelendirme Notu Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718923
 2026-12-29	SANFM	Özel durum	İlişkili Taraftan Kiralama İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1718922
-2026-12-29	BAHKM	Geri alım	29 Aralık 2026 Tarihinde Geri Alınan Paylar Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718920
 2026-12-29	UFUK	Yönetim	Yönetim Kurulu Üye Seçimi ve Görev Dağılımının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718918
 2026-12-29	VEYAS	Sermaye	Bağlı Ortaklığımızın Sermaye Artırımı	KAP	https://www.kap.org.tr/tr/Bildirim/1718917
 2026-12-29	ATATP	Özel durum	Yönetici Sorumluluk Sigortası	KAP	https://www.kap.org.tr/tr/Bildirim/1718914
@@ -46,7 +52,6 @@ date	code	type	summary	source	url
 2026-12-29	RYSAS	Ortak işlemi	RYGYO Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1718910
 2026-12-29	LYDYE	Yönetim	Yönetim Kurulu Üye Seçimi ve Görev Dağılımının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718909
 2026-12-29	ISSEN	Özel durum	Fransa'da Kurulması Planan Şirket Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718907
-2026-12-29	RNPOL	Geri alım	Pay Geri Alım48	KAP	https://www.kap.org.tr/tr/Bildirim/1718906
 2026-12-29	HUBVC	Özel durum	2026 Yılı Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Rapor Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1718905
 2026-12-29	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+6 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718903
 2026-12-29	LYDHO	Yönetim	Yönetim Kurulu Üye Seçimi ve Görev Dağılımının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718901
@@ -159,9 +164,4 @@ date	code	type	summary	source	url
 2026-12-28	ATAKP	Finansal	Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1717900
 2026-12-28	HALKI	Halka arz	Empa Elektronik Sanayi ve Ticaret A.Ş. Fiyat Tespit Raporuna İlişkin 2. Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1717887
 2026-12-28	ALBRK	Sermaye	Esas Sözleşme Değişikliğine İlişkin SPK Onayı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1717857
-2026-12-28	TABGD	Finansal	JCR Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1717851
-2026-12-28	ISVEA	Yönetim	Bağımsız Denetim Kuruluşunun Genel Kurul Tarafından Onaylanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1717830
-2026-12-28	CWENE	Yeni iş	Bayi ve Satış Noktaları ile 2027 Yılı Alımlarına İlişkin Sözleşme İmzalanması Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1717795
-2026-12-28	VESTL	Özel durum	Finansal Yeniden Yapılandırma Müzakerelerinin Tamamlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717787
-2026-12-28	TKNSA	Yönetim	Olağanüstü Genel Kurul Toplantısı Tescil Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717778
 ```
