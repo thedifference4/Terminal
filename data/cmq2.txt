@@ -1,16 +1,16 @@
 ## metadata
 market: us
 symbols: ZC=F, ZW=F, ZS=F, KC=F, SB=F, CC=F, CT=F, LE=F, ALI=F, TTF=F
-timestamp: 2026-12-29T08:18:13.769350
+timestamp: 2026-12-29T08:35:02.349822
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	week_52_high	week_52_low
-ZC=F	ZC=F	us	USX	441.5	12799	544.5	398.5
-ZW=F	ZW=F	us	USX	542.5	3567	775.75	501.5
-ZS=F	ZS=F	us	USX	1256.25	12141	1332.25	1022
+ZC=F	ZC=F	us	USX	441	13055	544.5	398.5
+ZW=F	ZW=F	us	USX	543	3647	775.75	501.5
+ZS=F	ZS=F	us	USX	1256.25	12360	1332.25	1022
 KC=F	KC=F	us	USX	287.6		383.85	242.7
 SB=F	SB=F	us	USX	17.09		21.29	13.22
 CC=F	CC=F	us	USD	5647		5800	5645
