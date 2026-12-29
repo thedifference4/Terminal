@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: SR3Z26.CME, SR3H27.CME, SR3M27.CME, SR3U27.CME, SR3Z27.CME, SR3H28.CME, SR3M28.CME, SR3U28.CME, SR3Z28.CME, ZT=F
-timestamp: 2026-12-29T14:17:32.283078
+timestamp: 2026-12-29T14:34:36.695981
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	prev_close	volume	week_52_high	week_52_low	avg_volume
-SR3Z26.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.6925	95.6875	56746	95.695	95.69	
-SR3H27.CME	Three-Month SOFR Futures,Mar-20	us	USD	95.365	95.365	88341	95.37	95.36	
-SR3M27.CME	Three-Month SOFR Futures,Jun-20	us	USD	95.2	95.2	82972	95.21	95.185	
-SR3U27.CME	Three-Month SOFR Futures,Sep-20	us	USD	95.185	95.19	77076	95.2	95.16	
-SR3Z27.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.24	95.25	76562	95.26	95.21	
-SR3H28.CME	Three-Month SOFR Futures,Mar-20	us	USD	95.32	95.33	62541	95.345	95.29	
-SR3M28.CME	Three-Month SOFR Futures,Jun-20	us	USD	95.395	95.41	65391	95.425	95.36	
-SR3U28.CME	Three-Month SOFR Futures,Sep-20	us	USD	95.445	95.465	50518	95.48	95.405	
-SR3Z28.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.475	95.495	50467	95.51	95.435	
-ZT=F	2-Year T-Note Futures,Mar-2027	us	USD	101.7344		234395	104.5391	101.5469	924256
+SR3Z26.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.695	95.6875	56920	95.695	95.69	
+SR3H27.CME	Three-Month SOFR Futures,Mar-20	us	USD	95.365	95.365	92866	95.37	95.36	
+SR3M27.CME	Three-Month SOFR Futures,Jun-20	us	USD	95.2	95.2	88614	95.21	95.185	
+SR3U27.CME	Three-Month SOFR Futures,Sep-20	us	USD	95.18	95.19	79925	95.2	95.16	
+SR3Z27.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.24	95.25	81648	95.26	95.21	
+SR3H28.CME	Three-Month SOFR Futures,Mar-20	us	USD	95.32	95.33	65362	95.345	95.29	
+SR3M28.CME	Three-Month SOFR Futures,Jun-20	us	USD	95.4	95.41	69064	95.425	95.36	
+SR3U28.CME	Three-Month SOFR Futures,Sep-20	us	USD	95.445	95.465	52748	95.48	95.405	
+SR3Z28.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.475	95.495	53579	95.51	95.435	
+ZT=F	2-Year T-Note Futures,Mar-2027	us	USD	101.7305		246172	104.5391	101.5469	924256
 ```
