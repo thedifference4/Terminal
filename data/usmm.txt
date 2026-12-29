@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: BIL, SGOV, SHV, USFR, TFLO, MINT, JPST, ICSH, GBIL, TBLL
-timestamp: 2026-12-29T13:36:56.230627
+timestamp: 2026-12-29T13:47:19.929526
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	week_52_high	week_52_low
-BIL	BIL	us	USD	91.34	13687800	91.71	91.27
-SGOV	SGOV	us	USD	100.37	26526400	100.74	100.28
-SHV	SHV	us	USD	109.97	4146400	110.45	109.86
-USFR	USFR	us	USD	50.35	9688700	50.54	50.3
-TFLO	TFLO	us	USD	50.48	5120200	50.71	50.42
-MINT	MINT	us	USD	100.63	1571400	100.82	100.23
-JPST	JPST	us	USD	50.34	6022500	50.79	50.18
-ICSH	ICSH	us	USD	50.2	2609700	50.75	50.15
-GBIL	GBIL	us	USD	100.13	950700	100.26	99.82
-TBLL	TBLL	us	USD	105.42	293200	105.86	105.33
+symbol	name	market	currency	current_price	volume	dividend_yield	week_52_high	week_52_low	avg_volume
+BIL	State Street SPDR Bloomberg 1-3	us	USD	91.34	13553277	3.66	91.71	91.27	12562709
+SGOV	iShares 0-3 Month Treasury Bond	us	USD	100.37	26388240	3.62	100.74	100.28	25693474
+SHV	iShares 0-1 Year Treasury Bond 	us	USD	109.97	4143029	3.64	110.45	109.86	3816169
+USFR	WisdomTree Floating Rate Treasu	us	USD	50.35	9677207	3.73	50.54	50.3	6986980
+TFLO	iShares Treasury Floating Rate 	us	USD	50.48	5115044	3.73	50.71	50.42	2368880
+MINT	PIMCO Enhanced Short Maturity A	us	USD	100.63	1570870	4.06	100.82	100.23	2012179
+JPST	JPMorgan Ultra-Short Income ETF	us	USD	50.34	6021010	4.13	50.79	50.18	7934535
+ICSH	iShares Ultra Short Duration Bo	us	USD	50.2	2609534	4.11	50.75	50.15	1903437
+GBIL	Goldman Sachs Access Treasury 0	us	USD	100.13	950408	3.57	100.26	99.82	939796
+TBLL	Invesco Short Term Treasury ETF	us	USD	105.42	293151	3.6	105.86	105.33	387585
 ```
