@@ -1,10 +1,10 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: Nasdaq-100 dışı ABD · hacimle öne çıkanlar
-updated: 2026-12-29 21:32 Istanbul
+updated: 2026-12-29 21:47 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
-USAR	USA Rare Earth, Inc.	7.1701	3.9899	37.8865	6.9366	55.2889	-0.4129	-0.6912	0.2783	6.2668	7.488	16.1295	75.5946	60.4917	80.1889	26.5366	36.6534	23.8011	1.7601	1	0.7121	-19.7679	2.7505	-78.1399	11.3569	-1	4.5808	76.7655		1	-1	-1	1	0	-1	1	0	0	0	1	1	0	1	0	0.4286	0.2143	düşüş	797797354	3.5473
-IONQ	IonQ, Inc.	31.81	7.5752	-12.1998	27.3929	52.2776	0.6434	0.6417	0.0017	31.31	29.8088	40.3088	28.53	30.6039	48.806	16.8657	34.3954	25.8859	3.41	1	0.5529	-61.7021	1.5889	-56.8092	9.0838	0	37.2092	60.8841		1	1	-1	1	0	0	-1	0	0	0	1	1	0	1	0.1429	0.4286	0.2857	yatay	1596173796	2.0491
+USAR	USA Rare Earth, Inc.	7.0495	2.2408	35.5673	5.138	54.3605	-0.4225	-0.6931	0.2706	6.2607	7.4856	16.1288	74.4427	60.1078	77.2535	26.5366	36.6534	23.8011	1.6395	1	0.686	-23.2235	2.8453	-78.5076	11.5512	-1	4.5808	76.8771		1	-1	-1	1	0	-1	1	0	0	0	1	1	0	1	0	0.4286	0.2143	düşüş	811401439	3.4983
+IONQ	IonQ, Inc.	31.835	7.6598	-12.1308	27.493	52.3278	0.6454	0.6421	0.0033	31.3112	29.8093	40.3089	28.6106	30.6308	48.5232	16.8657	34.3954	25.8859	3.435	1	0.5554	-61.4604	1.6328	-56.7753	9.0767	0	37.2092	61.0293		1	1	-1	1	0	0	-1	0	0	0	1	1	0	1	0.1429	0.4286	0.2857	yatay	1641627439	2.0076
 ```
