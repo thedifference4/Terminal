@@ -1,6 +1,6 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-29 23:02 Istanbul
+updated: 2026-12-29 23:53 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
@@ -37,6 +37,6 @@ breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %57 kadarı 200 günlük
 fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde TUPRS, ANSGR ve BRSAN yer alıyor.	skor	heat	TEMEL	2	
 fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: ALBRK, AEFES, TURSG, AGHOL. Bu hisselerde temel skor 100 üzerinden 71 puana kadar çıkıyor.	skor	heat	TEMEL	1	
 fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,7 medyan F/K ile Finans, en pahalısı 22,0 F/K ile Metal ve madencilik oldu.	skor	heat	TEMEL	1	
-funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında BIH (%42), değişken fonlarında DGF (%51), katılım fonlarında CVL (%51), serbest fonlarında BHO (%1.260).	tefas	funds		1	
+funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%67), değişken fonlarında SGT (%73), katılım fonlarında ZA2 (%57), serbest fonlarında BHO (%1.260).	tefas	funds		1	
 fmm	PARA PİYASASI FONU	Para piyasası fonlarında son bir ayın lideri %4,31 getiriyle BVF oldu; bu tempo yıllık yaklaşık %66'ya denk geliyor.	tefas	funds		1	
 ```
