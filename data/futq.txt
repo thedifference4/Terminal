@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ES=F, NQ=F, YM=F, RTY=F, NKD=F, 6E=F, 6S=F, 6B=F, 6A=F, 6C=F
-timestamp: 2026-12-29T11:05:11.132047
+timestamp: 2026-12-29T11:17:07.995980
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	week_52_high	week_52_low
-ES=F	ES=F	us	USD	7474.5	74080	7897.5	6353.25
-NQ=F	NQ=F	us	USD	28130.5	66030	31616.5	22961.5
-YM=F	YM=F	us	USD	50748	6265	54884	45052
-RTY=F	RTY=F	us	USD	2703.1001	9829	3079.8999	2409.3999
-NKD=F	NKD=F	us	USD	60980	1183	73830	50360
-6E=F	6E=F	us	USD	1.0712	53055	1.2076	1.0674
-6S=F	6S=F	us	USD	1.1657	6088	1.3219	1.1542
-6B=F	6B=F	us	USD	1.2796	16245	1.3857	1.2728
-6A=F	6A=F	us	USD	0.651	31901	0.7266	0.6381
-6C=F	6C=F	us	USD	0.6983	19938	0.742	0.6914
+symbol	name	market	currency	current_price	volume	week_52_high	week_52_low	avg_volume
+ES=F	E-Mini S&P 500 Mar 27	us	USD	7470.75	75247	7897.5	6353.25	1771519
+NQ=F	Nasdaq 100 Mar 27	us	USD	28104.5	66848	31616.5	22961.5	715958
+YM=F	Mini Dow Jones Indus.-$5 Mar 27	us	USD	50746	6389	54884	45052	89174
+RTY=F	E-mini Russell 2000 Index Futur	us	USD	2702	9988	3079.9	2409.4	200606
+NKD=F	Nikkei/USD Futures,Mar-2027	us	USD	60930	1195	73830	50355	6396
+6E=F	Euro FX Futures,Mar-2027	us	USD	1.0714	54253	1.2075	1.0674	84021
+6S=F	Swiss Franc Futures,Mar-2027	us	USD	1.1663	6378	1.3219	1.1542	33939
+6B=F	British Pound Futures,Mar-2027	us	USD	1.2794	16827	1.3857	1.2728	30935
+6A=F	Australian Dollar Futures,Mar-2	us	USD	0.6511	32362	0.7267	0.6381	40255
+6C=F	Canadian Dollar Futures,Mar-202	us	USD	0.6986	20425	0.742	0.6914	31891
 ```
