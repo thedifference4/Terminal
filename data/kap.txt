@@ -1,9 +1,14 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-29 19:03 Istanbul
+updated: 2026-12-29 19:34 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-29	PGSUS	Geri alım	Günlük Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718958
+2026-12-29	TEHOL	Temettü	Bedelsiz sermaye artırımının yapılmaması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718957
+2026-12-29	TSGYO	Yönetim	Bağımsız Yönetim Kurulu Üye İstifası ve Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1718953
+2026-12-29	HLVKS	Finansman	Yurtiçi Kira Sertifikası İhracı Nitelikli Yatırımcıya Satışın Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718951
+2026-12-29	ATATR	Özel durum	Yaygın ve süreklilik arz eden ilişkili taraf işlemlerine ilişkin raporun sonuç bölümü	KAP	https://www.kap.org.tr/tr/Bildirim/1718950
 2026-12-29	DAGI	Geri alım	29 Aralık 2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718949
 2026-12-29	IMASM	Yeni iş	Yeni Siparişin Alınması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718948
 2026-12-29	ZERGY	Geri alım	Pay Geri Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1718947
@@ -48,7 +53,6 @@ date	code	type	summary	source	url
 2026-12-29	TURSG	Yönetim	Genel Müdür Yardımcısı Ayrılışı	KAP	https://www.kap.org.tr/tr/Bildirim/1718886
 2026-12-29	OTKAR	Sermaye	Sermaye Artırımından Elde Edilen Fonun Kullanımına İlişkin Rapor (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718885
 2026-12-29	GEDIK	Geri alım	29.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718884
-2026-12-29	LMKDC	Geri alım	29.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1718882
 2026-12-29	A1CAP	Özel durum	İrtibat Bürosunun Kapatılması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718879
 2026-12-29	A1CAP	Halka arz	ARFYE Halka Arz Fiyat Tespit Raporuna İlişkin 2. Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1718878
 2026-12-29	KARCL	Finansal	Bağlı Ortaklığımız Kardemir Dış Ticaret A.Ş.?nin Kredi Derecelendirmesi Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1718877
@@ -93,7 +97,6 @@ date	code	type	summary	source	url
 2026-12-29	MEDTR	Özel durum	Avrupa Birliği MDR 2017/745 Sertifikası Kapsamının Genişletilmesi ve Güncellenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718480
 2026-12-29	NRBNK	Finansman	TRFNURLA2624 ISIN Kodlu Finansman Bonosunun İtfasının Gerçekleştirilmesi (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718474
 2026-12-29	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1718456
-2026-12-29	TEBFA	Finansman	TRFTEBF62716 ISIN Kodlu İhracın 2. Kupon Ödemesinin Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718442
 2026-12-29	ECOGR	Özel durum	YEKA GES-2026: G26-Elazığ GES Projesi Sözleşmesinin İmzalanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718429
 2026-12-29	ZERGY	Özel durum	Projemiz hakkında bilgilendirme	KAP	https://www.kap.org.tr/tr/Bildirim/1718340
 2026-12-29	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1718339
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-28	VESTL	Özel durum	Finansal Yeniden Yapılandırma Müzakerelerinin Tamamlanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717787
 2026-12-28	TKNSA	Yönetim	Olağanüstü Genel Kurul Toplantısı Tescil Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717778
 2026-12-28	FORMT	Özel durum	Proline A.Ş. şirket hisselerinin tamamının alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1717769
-2026-12-28	NETCD	Özel durum	Teknolojik Gelişmeler	KAP	https://www.kap.org.tr/tr/Bildirim/1717765
-2026-12-28	DAGI	Özel durum	Aralık 2026 Dönemi Mağaza Sayısı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1717695
-2026-12-28	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1717691
 ```

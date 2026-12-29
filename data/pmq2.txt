@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ARCC, OBDC, BXSL, FSK, MAIN, HTGC, GBDC, PSEC, BIZD, PSP
-timestamp: 2026-12-29T16:33:09.046245
+timestamp: 2026-12-29T16:35:43.401258
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	market_cap	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume	forward_pe
-ARCC	Ares Capital Corporation	us	USD	18.2551	2756282	13183740928	14.96	0.95	10.43	21.14	17.4	4846922	9.39
-OBDC	Blue Owl Capital Corporation	us	USD	10.7	1464881	5243316736	15.74	0.75	12.41	12.84	9.813	4611395	7.85
-BXSL	Blackstone Secured Lending Fund	us	USD	22.395	818266	5224408576	18.66	0.89	13.81	27.33	21.5	1855158	8.84
-FSK	FS KKR Capital Corp.	us	USD	10.9801	841179	3003417088		0.6	16.09	15.09	9.72	2423582	7.42
-MAIN	Main Street Capital Corporation	us	USD	60.0971	152818	5639908352	12.39	1.76	7.35	65.23	48.95	496308	15.74
-HTGC	Hercules Capital, Inc.	us	USD	16.0644	244698	3044987648	8.45	1.29	11.63	19.03	13.7	1316246	8.25
-GBDC	Golub Capital BDC, Inc.	us	USD	11.755	504078	3034110976	31.77	0.84	11.27	13.99	11.19	1510945	9.26
-PSEC	Prospect Capital Corporation	us	USD	1.198	1965929	681499136		0.22	33.47	3.13	1.03	8127074	3.86
-BIZD	VanEck BDC Income ETF	us	USD	11.84	843756		12.83		12.65	14.67	11.54	2817853	
-PSP	Invesco Global Listed Private E	us	USD	58.085	2754		14.03		5.25	70.49	54.12	38704	
+symbol	name	market	currency	current_price	volume	market_cap	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low	avg_volume	roe	beta	forward_pe
+ARCC	Ares Capital Corporation	us	USD	18.255	2801104	13183668224	14.96	0.95	10.43	21.14	17.4	4846922	0.0619	0.64	9.39
+OBDC	Blue Owl Capital Corporation	us	USD	10.7002	1545890	5243415040	15.74	0.75	12.41	12.84	9.813	4611395	0.0466	0.67	7.85
+BXSL	Blackstone Secured Lending Fund	us	USD	22.39	840504	5223241728	18.66	0.89	13.81	27.33	21.5	1855158	0.0457	0.45	8.84
+FSK	FS KKR Capital Corp.	us	USD	10.985	847523	3004757248		0.6	16.09	15.09	9.72	2423582	-0.0913	0.91	7.42
+MAIN	Main Street Capital Corporation	us	USD	60.13	153617	5642996224	12.4	1.76	7.35	65.23	48.95	496308	0.1448	0.72	15.74
+HTGC	Hercules Capital, Inc.	us	USD	16.055	251345	3043206144	8.59	1.29	11.63	19.03	13.7	1316246	0.1582	0.75	8.25
+GBDC	Golub Capital BDC, Inc.	us	USD	11.745	521557	3031529984	31.74	0.84	11.27	13.99	11.19	1510945	0.0251	0.44	9.13
+PSEC	Prospect Capital Corporation	us	USD	1.195	1970179	679792576		0.22	33.47	3.13	1.03	8127074	0.012	0.88	3.85
+BIZD	VanEck BDC Income ETF	us	USD	11.845	850681		12.79		12.65	14.67	11.54	2817853			
+PSP	Invesco Global Listed Private E	us	USD	58.085	2754		14.61		5.25	70.49	54.12	38704			
 ```
