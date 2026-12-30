@@ -1,6 +1,6 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-30 17:24 Istanbul
+updated: 2026-12-30 18:08 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
@@ -14,7 +14,7 @@ gdp	BÜYÜME	Türkiye ekonomisi 2026 yılının 3. çeyreğinde yıllık %3,0 b�
 ca	CARİ DENGE	Cari işlemler hesabı Ekim'de 1,04 milyar dolar fazla verdi. Yıllıklandırılmış cari açık 38,4 milyar dolar oldu.	evds	eco	BOP	2	2026-10
 res	TCMB REZERV	TCMB brüt rezervleri 18 Aralık ile biten haftada 1,0 milyar dolar azalarak 143,3 milyar dolara indi. Son dört haftadaki değişim +1,3 milyar dolar.	evds	fx	REZV	2	2026-12-18
 nonres	YABANCI	Yurt dışı yerleşikler 18 Aralık ile biten haftada devlet tahvillerinde 16 milyon dolarlık net satış yaptı. Son dört haftada net çıkış 2.071 milyon dolar.	evds	fx	FLOW	2	2026-12-18
-tlref	PARA PİYASASI	Gecelik referans faiz TLREF bir haftada 0 baz puan düşerek %38,99'a geriledi. Piyasa faizi %36,00 olan politika faizinin 299 baz puan üzerinde oluşuyor.	evds	mm		2	2026-12-28
+tlref	PARA PİYASASI	Gecelik referans faiz TLREF bir haftada 0 baz puan düşerek %38,99'a geriledi. Piyasa faizi %36,00 olan politika faizinin 299 baz puan üzerinde oluşuyor.	evds	mm		2	2026-12-29
 real	REEL FAİZ	Politika faizi %36,00, yıllık enflasyon %30,08 ile reel faiz %4,5 seviyesinde pozitif bölgede.	evds	fixed		2	2026-11
 cb	MERKEZ BANKALARI	Küresel politika faizlerinde son tablo: Fed %3,88, ECB %2,50, İngiltere Merkez Bankası %4,00, Brezilya %13,75, Meksika %6,25.	evds	eco	CB	1	2026-11
 lrates	KREDİ FAİZİ	Bankaların ihtiyaç kredisi faizi son dört haftada 1,60 puan düşerek %60,08'e geriledi. Ticari kredide faiz %50,56, TL mevduatta %44,07.	evds	credit		2	2026-12-18
@@ -30,13 +30,13 @@ bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı Ekim'de %3,24, 
 fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Aralık 2026 vadesinde 51,682'den, Aralık 2027 vadesinde 68,778'den işlem görüyor.	piyasa	deriv	VPPK	2	
 metal_gold	EMTİA	Altın vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %4,37 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
 metal_silver	EMTİA	Gümüş vadeli piyasasında kontango sürüyor: bir yıl vadeli kontrat spot fiyatın %3,10 üzerinde işlem görüyor.	piyasa	cmdty	KMCV	1	
-vix	OYNAKLIK	Wall Street'in korku endeksi VIX 15,6'da bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
+vix	OYNAKLIK	Wall Street'in korku endeksi VIX 15,7'de bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
 cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 279 baz puan seviyesinde; son bir aydaki değişim %6,3.	piyasa	credit		2	
-breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %18 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 53, teknik görünümü olumlu hisse sayısı 42.	ısı	heat	BIST	2	
-breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %57 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
-fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde TUPRS, ENJSA ve BIMAS yer alıyor.	skor	heat	TEMEL	2	
-fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: KRDMD, TRALT. Bu hisselerde temel skor 100 üzerinden 66 puana kadar çıkıyor.	skor	heat	TEMEL	1	
+breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %17 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 53, teknik görünümü olumlu hisse sayısı 41.	ısı	heat	BIST	2	
+breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %55 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
+fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde TUPRS, AHGAZ ve ENJSA yer alıyor.	skor	heat	TEMEL	2	
+fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: AEFES, KRDMD, TRALT. Bu hisselerde temel skor 100 üzerinden 69 puana kadar çıkıyor.	skor	heat	TEMEL	1	
 fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,9 medyan F/K ile Finans, en pahalısı 23,2 F/K ile Metal ve madencilik oldu.	skor	heat	TEMEL	1	
-funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%67), değişken fonlarında SGT (%73), katılım fonlarında ZA2 (%57), serbest fonlarında BHO (%1.260).	tefas	funds		1	
-fmm	PARA PİYASASI FONU	Para piyasası fonlarında son bir ayın lideri %4,31 getiriyle BVF oldu; bu tempo yıllık yaklaşık %66'ya denk geliyor.	tefas	funds		1	
+funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında BIH (%41), değişken fonlarında BHF (%51), katılım fonlarında CPU (%54), serbest fonlarında BHO (%1.248).	tefas	funds		1	
+fmm	PARA PİYASASI FONU	Para piyasası fonlarında son bir ayın lideri %4,43 getiriyle BVF oldu; bu tempo yıllık yaklaşık %68'e denk geliyor.	tefas	funds		1	
 ```
