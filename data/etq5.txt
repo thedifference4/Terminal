@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ARKK, XBI, ITA, KRE, XHB, TAN, ICLN, URA, LIT, COPX
-timestamp: 2026-12-30T14:47:47.365667
+timestamp: 2026-12-30T15:04:38.803121
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	volume	pe_ratio	dividend_yield	week_52_high	week_52_low	avg_volume
-ARKK	ARK Innovation ETF	us	USD	76.02	269085	49.06	0	94.82	62.685	4970762
-XBI	State Street SPDR S&P Biotech E	us	USD	154.72	511705		0.34	169.89	118.19	8794629
-ITA	iShares U.S. Aerospace & Defens	us	USD	75.335	56367	30.96	0.26	85.5333	65.7867	2287524
-KRE	State Street SPDR S&P Regional 	us	USD	60.66	876780	10.27	2.32	78.35	59.88	18216279
-XHB	State Street SPDR S&P Homebuild	us	USD	94.85	39530	18.35	1.06	123.13	91.87	2088688
-TAN	Invesco Solar ETF	us	USD	38.835	14294	15.69	0	75.6	33.15	1417688
-ICLN	iShares Global Clean Energy ETF	us	USD	14.88	195172	18.88	1.23	23.78	13.7	5169446
-URA	Global X Uranium ETF	us	USD	29.95	309709	19.05	6.98	62.28	25.97	4505667
-LIT	Global X Lithium & Battery Tech	us	USD	55.48	27258	13.81	0.89	91.98	50.77	200188
-COPX	Global X Copper Miners ETF	us	USD	59.4701	129899	10.52	3.09	99.99	54.62	3169179
+symbol	name	market	currency	current_price	volume	week_52_high	week_52_low
+ARKK	ARKK	us	USD	75.87	448616	94.82	62.685
+XBI	XBI	us	USD	153.8	679935	169.89	118.19
+ITA	ITA	us	USD	75.22	84623	85.5333	65.7867
+KRE	KRE	us	USD	60.715	2040734	78.35	59.88
+XHB	XHB	us	USD	94.625	104993	123.13	91.87
+TAN	TAN	us	USD	38.57	18292	75.6	33.15
+ICLN	ICLN	us	USD	14.875	267135	23.78	13.7
+URA	URA	us	USD	29.96	432515	62.28	25.97
+LIT	LIT	us	USD	55.3709	31856	91.98	50.77
+COPX	COPX	us	USD	59.47	201478	99.99	54.62
 ```

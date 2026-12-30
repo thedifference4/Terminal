@@ -1,8 +1,10 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: Nasdaq-100 dışı ABD · hacimle öne çıkanlar
-updated: 2026-12-30 17:47 Istanbul
+updated: 2026-12-30 18:03 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
+BB	BlackBerry Limited	14.085	8.7645	7.6012	47.4869	77.0137	1.0751	0.9274	0.1477	11.7928	10.0151	8.2364	85.5795	83.918	133.4965	40.2975	39.4355	9.5364	2.925	1	0.9764	-5.611	0.641	-1.5723	5.0688	1	12.62	80.5703		1	1	1	1	1	1	1	0	0	0	1	1	0	1	1	0.4286	0.7143	yükseliş	163300828	2.564
+USAR	USA Rare Earth, Inc.	6.7231	-7.1395	20.4857	-0.3985	51.0707	-0.3305	-0.6181	0.2877	6.2419	7.4221	16.066	78.9093	72.4752	42.4097	25.5906	34.2889	26.2424	2.0331	1	0.6148	-32.5759	0.5366	-79.5027	12.0224	-1	4.7776	74.9492		1	-1	-1	1	0	-1	1	0	0	0	1	1	0	1	0	0.4286	0.2143	düşüş	170247990	2.1464
 ```
