@@ -1,12 +1,12 @@
 ## metadata
 market: us
 symbols: ^NDX
-timestamp: 2026-12-30T19:17:24.796308
+timestamp: 2026-12-30T21:29:23.285191
 source: yfinance
 successful_count: 1
 failed_count: 0
 ## data
 ```tsv
-symbol	name	market	currency	current_price	prev_close	volume	week_52_high	week_52_low	avg_volume
-^NDX	NASDAQ-100	us	USD	27466.387	27755.77	615453391	31361.37	22841.42	8954934354
+symbol	name	market	currency	current_price	volume	week_52_high	week_52_low
+^NDX	^NDX	us	USD	27555.1836	1048233000	31361.3691	22841.4199
 ```

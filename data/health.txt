@@ -1,13 +1,10 @@
 ## metadata
 source: GitHub Actions run history (scripts/health.py)
-updated: 2026-12-30 17:24 Istanbul
+updated: 2026-12-31 00:32 Istanbul
 checked: 23
 ## data
 ```tsv
 name	state	last_ok	note
-KAP, VİOP ve piyasa geçmişi	eski	29.12 23:03	beklenen sürede yenilenmedi
-Dünya tahvilleri ve CDS	eski	30.12 01:50	beklenen sürede yenilenmedi
-TEFAS fonları	eski	29.12 11:24	beklenen sürede yenilenmedi
 FRED makro	anahtar		GitHub secret bekliyor: FRED_API_KEY
 ABD uzun bilançolar	anahtar		GitHub secret bekliyor: SEC_USER_AGENT
 ```
