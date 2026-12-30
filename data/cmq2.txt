@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: ZC=F, ZW=F, ZS=F, KC=F, SB=F, CC=F, CT=F, LE=F, ALI=F, TTF=F
-timestamp: 2026-12-30T14:33:04.495350
+timestamp: 2026-12-30T14:47:47.301586
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	week_52_high	week_52_low	avg_volume
-ZC=F	Corn Futures,Mar-2027	us	USX	446	14074	544.5	398.5	186399
+ZC=F	Corn Futures,Mar-2027	us	USX	444.75	21551	544.5	398.5	186399
 ZW=F	Chicago SRW Wheat Futures,Mar-2	us	USX	548.75		775.75	501.5	66315
 ZS=F	Soybean Futures,Mar-2027	us	USX	1263.75		1332.25	1022	117301
-KC=F	Coffee May 27	us	USX	282	4124	383.85	242.7	10688
-SB=F	Sugar #11 Mar 27	us	USX	17.13	11091	21.29	13.22	69668
-CC=F	Cocoa May 27	us	USD	5279	10132	6675	2798	11902
+KC=F	Coffee May 27	us	USX	282.15	4481	383.85	242.7	10688
+SB=F	Sugar #11 Mar 27	us	USX	17.19	13412	21.29	13.22	69668
+CC=F	Cocoa May 27	us	USD	5276	10686	6675	2798	11902
 CT=F	Cotton Mar 27	us	USX	83.37	9567	92.85	60.71	20490
-LE=F	Live Cattle Futures,Feb-2027	us	USX	222.825	15912	258.725	209.575	9820
-ALI=F	Aluminum Futures,Mar-2027	us	USD	2594.5	85	4195	2570.25	
-TTF=F	Dutch TTF Natural Gas Calendar 	us	EUR	63.7	14	103.944	27.15	203
+LE=F	Live Cattle Futures,Feb-2027	us	USX	223.3	9	258.725	209.575	9820
+ALI=F	Aluminum Futures,Mar-2027	us	USD	2592.75	93	4195	2570.25	
+TTF=F	Dutch TTF Natural Gas Calendar 	us	EUR	63.7	18	103.944	27.15	203
 ```
