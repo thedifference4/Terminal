@@ -1,10 +1,17 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-30 20:03 Istanbul
+updated: 2026-12-30 21:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
-2026-12-30	ZPY	Ortak işlemi	(II-15.1) Özel Durumlar Tebliği'nin 12-(1).a Maddesi Kapsamında Yapılan Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1719750
+2026-12-30	EKIM	Geri alım	30 Aralık 2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1719796
+2026-12-30	EGEGY	Geri alım	Pay Geri Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1719791
+2026-12-30	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1719773
+2026-12-30	KZGYO	Finansman	İlişkili taraf kredi geri ödemesi hk	KAP	https://www.kap.org.tr/tr/Bildirim/1719772
+2026-12-30	KONTR	Özel durum	Özel Durum Açıklaması	KAP	https://www.kap.org.tr/tr/Bildirim/1719771
+2026-12-30	KONTR	Finansal	30.09.2026 Faaliyet Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719770
+2026-12-30	ANELE	Özel durum	Finansal sektöre olan borçların yeniden yapılandırılması hakkında,	KAP	https://www.kap.org.tr/tr/Bildirim/1719754
+2026-12-30	ZPY	Ortak işlemi	(II-15.1) Özel Durumlar Tebliği'nin 12-(1).a Maddesi Kapsamında Yapılan Açıklama (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719752
 2026-12-30	KUYAS	Özel durum	Katılım Finansı İlkeleri Bilgi Formu	KAP	https://www.kap.org.tr/tr/Bildirim/1719749
 2026-12-30	CRFSA	Yönetim	Esas Sözleşme tadiline ilişkin Ticaret Bakanlığı izni	KAP	https://www.kap.org.tr/tr/Bildirim/1719748
 2026-12-30	QUICK	Yönetim	Genel Müdür Yardımcısı Ayrılığı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719747
@@ -52,13 +59,11 @@ date	code	type	summary	source	url
 2026-12-30	RYSAS	Ortak işlemi	RYGYO Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1719646
 2026-12-30	PAGYO	Özel durum	Yönetici Sorumluluk Sigortası hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719645
 2026-12-30	KLKIM	Satış	Irak'taki Operasyonel Yapılanma Hakkında Güncelleme	KAP	https://www.kap.org.tr/tr/Bildirim/1719644
-2026-12-30	ALBTN	Geri alım	30.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1719641
 2026-12-30	BTCIM	Yönetim	Yönetim Kurulu Komite Üyeliklerinin Belirlenmesine İlişkin	KAP	https://www.kap.org.tr/tr/Bildirim/1719635
 2026-12-30	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719632
 2026-12-30	YKB	Finansman	Nitelikli yatırımcılara borçlanma aracı ihracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719630
 2026-12-30	ISATR	Halka arz	- (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719629
 2026-12-30	BSOKE	Yönetim	Yönetim Kurulu Komite Üyeliklerinin Belirlenmesine İlişkin	KAP	https://www.kap.org.tr/tr/Bildirim/1719628
-2026-12-30	OMD	Geri alım	30.12.2026 Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1719623
 2026-12-30	ISATR	Finansman	Yurtiçinde Yapılandırılmış Borçlanma Aracı İhraç Limiti SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1719621
 2026-12-30	RNPOL	Yönetim	Yönetim Kurulu, üst yönetim ve komite görev değişiklikleri hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719616
 2026-12-30	BAYRK	Özel durum	Bilgi Güvenliği Politikası Güncellenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1719613
@@ -66,7 +71,6 @@ date	code	type	summary	source	url
 2026-12-30	BFREN	Yatırım	Ticari Araç Sistemleri Yatırımı Kapsamında Final Montaj Hattı Seri Üretim ve Sevkiyatlarının Başlaması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719607
 2026-12-30	TMKS	Finansman	TMKŞ Koçfinans İkinci Varlık Finansmanı Fonu VDMK İtfası (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719606
 2026-12-30	BYDNR	Yatırım	Kırmızı Et İşleme ve Tereyağı Üretim Tesisi Yatırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719605
-2026-12-30	GEDIK	Geri alım	30.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1719604
 2026-12-30	ISMEN	Yatırım	Finansal Duran Varlık Edinimi Tescil İşlemi.	KAP	https://www.kap.org.tr/tr/Bildirim/1719594
 2026-12-30	PCILT	Özel durum	Yönetici Sorumluluk Sigortası Yenileme	KAP	https://www.kap.org.tr/tr/Bildirim/1719592
 2026-12-30	FORMT	Yatırım	Finansal Duran Varlık Edinimi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719586
@@ -109,7 +113,6 @@ date	code	type	summary	source	url
 2026-12-30	AKSEN	Özel durum	Sürdürülebilirlik Komitesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719297
 2026-12-30	EUPWR	Yeni iş	İhale Sonucu Hakkında (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719296
 2026-12-30	MEDTR	Yeni iş	Sakarya İl Sağlık Müdürlüğü İhalesine Katılım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719271
-2026-12-30	ZOREN	Finansman	TRSZORN62715 ISIN Kodlu Tahvilin 7. Kupon Dönemine İlişkin Faiz Ödemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719269
 2026-12-30	DEVA	Yatırım	Yatırım teşvik belgesi kapatılması.	KAP	https://www.kap.org.tr/tr/Bildirim/1719258
 2026-12-30	MAVI	Sermaye	Sermaye Azaltımına İlişkin Ticaret Bakanlığı Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1719257
 2026-12-30	KARSN	Özel durum	2026 Yılı Öngörülen Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1719248
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-29	HUBVC	Özel durum	2026 Yılı Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Rapor Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1718905
 2026-12-29	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+6 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718903
 2026-12-29	LYDHO	Yönetim	Yönetim Kurulu Üye Seçimi ve Görev Dağılımının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718901
-2026-12-29	EREGL	Sermaye	Kayıtlı Sermaye Tavanının Artırılması ve Geçerlilik Süresinin Uzatılması için SPK'ya Başvuru Yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1718890
-2026-12-29	BESTE	Sermaye	Bağlı Ortaklık Sermaye Artırımı	KAP	https://www.kap.org.tr/tr/Bildirim/1718888
-2026-12-29	OTKAR	Sermaye	Sermaye Artırımından Elde Edilen Fonun Kullanımına İlişkin Rapor (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718885
 ```
