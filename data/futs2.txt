@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: SR3Z26.CME, SR3H27.CME, SR3M27.CME, SR3U27.CME, SR3Z27.CME, SR3H28.CME, SR3M28.CME, SR3U28.CME, SR3Z28.CME, ZT=F
-timestamp: 2026-12-30T13:17:11.310545
+timestamp: 2026-12-30T13:33:39.674966
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	prev_close	volume	week_52_high	week_52_low	avg_volume
-SR3Z26.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.695	95.6925		95.6975	95.6925	
-SR3H27.CME	Three-Month SOFR Futures,Mar-20	us	USD	95.37	95.37		95.375	95.365	
-SR3M27.CME	Three-Month SOFR Futures,Jun-20	us	USD	95.21	95.21		95.215	95.205	
-SR3U27.CME	Three-Month SOFR Futures,Sep-20	us	USD	95.195	95.19		95.2	95.18	
-SR3Z27.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.245	95.24		95.255	95.23	
-SR3H28.CME	Three-Month SOFR Futures,Mar-20	us	USD	95.32	95.32		95.335	95.305	
-SR3M28.CME	Three-Month SOFR Futures,Jun-20	us	USD	95.39	95.395		95.41	95.38	
-SR3U28.CME	Three-Month SOFR Futures,Sep-20	us	USD	95.435	95.445		95.46	95.425	
-SR3Z28.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.46	95.47	27516	95.485	95.455	
-ZT=F	2-Year T-Note Futures,Mar-2027	us	USD	101.7383			104.5391	101.5469	896339
+SR3Z26.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.695	95.6925	39671	95.6975	95.6925	
+SR3H27.CME	Three-Month SOFR Futures,Mar-20	us	USD	95.375	95.37	48707	95.375	95.365	
+SR3M27.CME	Three-Month SOFR Futures,Jun-20	us	USD	95.21	95.21	69124	95.215	95.205	
+SR3U27.CME	Three-Month SOFR Futures,Sep-20	us	USD	95.19	95.19	51193	95.2	95.18	
+SR3Z27.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.24	95.24	53208	95.255	95.23	
+SR3H28.CME	Three-Month SOFR Futures,Mar-20	us	USD	95.315	95.32	43010	95.335	95.305	
+SR3M28.CME	Three-Month SOFR Futures,Jun-20	us	USD	95.385	95.395	37833	95.41	95.38	
+SR3U28.CME	Three-Month SOFR Futures,Sep-20	us	USD	95.43	95.445	31517	95.46	95.425	
+SR3Z28.CME	Three-Month SOFR Futures,Dec-20	us	USD	95.455	95.47	30098	95.485	95.455	
+ZT=F	2-Year T-Note Futures,Mar-2027	us	USD	101.7305		101339	104.5391	101.5469	896339
 ```
