@@ -1,10 +1,10 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: Nasdaq-100 dışı ABD · hacimle öne çıkanlar
-updated: 2026-12-30 19:17 Istanbul
+updated: 2026-12-30 19:33 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
-BB	BlackBerry Limited	14.5177	12.1058	10.9068	52.0178	78.7768	1.1096	0.9343	0.1753	11.8144	10.0238	8.2385	86.2881	84.1542	146.6359	40.4881	41.541	9.2048	3.3577	1	1.0419	-3.4851	1.2541	-1.0382	5.0949	1	12.62	81.4836		1	1	1	1	1	1	1	0	0	0	1	1	0	1	1	0.4286	0.7143	yükseliş	329312238	2.9119
-S	SentinelOne, Inc.	40.71	11.2903	19.6649	57.2422	83.8887	2.9228	2.4575	0.4654	32.713	27.2878	20.5405	97.5551	95.1986	229.0708	34.3221	48.0609	10.4907	8.88	1	1.1394	-2.4358	0.8926	-0.671	4.3949	1	31.5779	73.4073		1	1	1	1	1	1	1	0	0	0	1	1	0	1	1	0.4286	0.7143	yükseliş	506459542	2.0724
+BB	BlackBerry Limited	14.5174	12.1035	10.9045	52.0147	78.7757	1.1096	0.9343	0.1753	11.8144	10.0237	8.2385	86.2858	84.1535	146.631	40.4881	41.541	9.2048	3.3574	1	1.0419	-3.492	1.2946	-1.0402	5.095	1	12.62	81.5397		1	1	1	1	1	1	1	0	0	0	1	1	0	1	1	0.4286	0.7143	yükseliş	339925192	2.7592
+S	SentinelOne, Inc.	41.0099	12.1102	20.5464	58.4005	84.2134	2.9468	2.4623	0.4845	32.728	27.2938	20.542	98.1909	95.4105	232.2024	34.3369	48.2365	10.4552	9.1799	1	1.154	-0.5284	0.9798	-0.1463	4.3776	1	31.5779	73.6937		1	1	1	1	1	1	1	0	0	0	1	1	0	1	1	0.4286	0.7143	yükseliş	560055625	2.0883
 ```
