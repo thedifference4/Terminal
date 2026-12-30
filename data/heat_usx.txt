@@ -1,7 +1,7 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: Nasdaq-100 dışı ABD · hacimle öne çıkanlar
-updated: 2026-12-30 16:02 Istanbul
+updated: 2026-12-30 16:17 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
@@ -10,5 +10,5 @@ FLYW	Flywire Corporation - Voting	21.8	-2.8521	-2.4609	-8.1719	45.895	0.036	0.20
 RELY	Remitly Global, Inc.	26.81	-0.9239	-2.4736	22.7564	60.7843	1.0824	0.8972	0.1852	25.3265	24.0431	22.3478	73.6995	79.0955	85.1885	20.3618	31.4979	19.0551	1.48	1	0.7615	-31.8074	2.6132	-5.6252	4.2006	1	26.0623	57.8023		1	1	1	1	1	1	1	0	0	0	1	-1	0	1	1	0.1429	0.5714	yükseliş	274306510	2.6132
 ET	Energy Transfer LP	19.47	-0.5618	1.3007	2.6899	55.7161	0.0448	-0.0624	0.1072	19.1055	19.2965	19.3147	92.5675	88.0248	60.1068	16.6883	28.2298	24.3574	0.74	1	0.7353	-14.8649	2.3292	-9.2292	1.8025	-1	18.3951	50.0452	death	1	1	1	1	0	-1	1	0	0	0	1	-1	0	-1	0.5714	-0.1429	0.2143	yatay	353682273	2.3292
 IONQ	IonQ, Inc.	32.05	8.3869	-11.5374	28.354	52.7554	0.6626	0.6456	0.017	31.322	29.8136	40.31	29.3037	30.8618	50.1616	16.8657	34.3954	25.8859	3.65	1	0.577	-59.381	2.1201	-56.4834	9.0158	0	37.2092	62.3857		1	1	-1	1	0	0	-1	0	0	0	1	1	0	1	0.1429	0.4286	0.2857	yatay	2151115824	2.1201
-BEP	Brookfield Renewable Partners I	37.07	6.9224	2.1493	19.6038	68.4332	1.2618	1.2837	-0.0219	34.7778	31.6308	31.8758	54.3649	52.8485	124.3033	34.7557	35.8497	20.4016	2.07	1	1.0426	-3.3943	2.1069	-0.4071	3.3414	1	33.37	46.0695		1	1	1	1	0	1	1	0	0	0	-1	1	0	-1	0.8571	-0.1429	0.3571	yatay	159059955	2.1069
+BEP	Brookfield Renewable Partners I	37.07	6.9224	2.1493	19.6038	68.4332	1.2618	1.2837	-0.0219	34.7778	31.6308	31.8758	54.3649	52.8485	124.3033	34.7556	35.8497	20.4016	2.07	1	1.0426	-3.3943	2.1069	-0.4071	3.3414	1	33.37	46.0695		1	1	1	1	0	1	1	0	0	0	-1	1	0	-1	0.8571	-0.1429	0.3571	yatay	159059955	2.1069
 ```
