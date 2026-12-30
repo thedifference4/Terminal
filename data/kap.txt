@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-30 10:03 Istanbul
+updated: 2026-12-30 11:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-30	KOCFN	Finansman	TRSKCTF72812 ISIN kodlu Tahvil 1.Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1719142
+2026-12-30	AKCVR	Finansman	BASK Sonucu Taksitli İtfa ve Kupon Tarihlerinin Revize Edilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1719131
+2026-12-30	YKFIN	Finansman	TRSYKFK72716 ISIN Kodlu Tahvilin Kupon Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1719124
+2026-12-30	NURVK	Finansman	TRDNVKAA2641 ISIN Kodlu Kira Sertifikasının İtfasının Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1719110
+2026-12-30	CAGFA	Finansman	TRFCGDF42715 ISIN Kodlu İhracın 1.Kupon Ödemesinin Gerçekleştirilmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1719087
+2026-12-30	EUPWR	Yeni iş	Yeni Sipariş Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1719082
 2026-12-30	VAKVK	Finansman	TRDVVRK12811 ISIN Kodlu Yurtiçi Kira Sertifikası İhracının Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1719068
 2026-12-30	KNTFA	Finansman	Finansman Bonosu İhracı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719064
 2026-12-30	EMVAR	Finansman	TRDEMVK62789 ISIN Kodlu Kira Sertifikası İhracının Nitelikli Yatırımcıya Satışının Tamamlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719061
@@ -78,7 +84,6 @@ date	code	type	summary	source	url
 2026-12-29	HDFFL	Finansman	TRSHDAKK2725 ISIN Kodlu Tahvilin 1. Kupon Oranının Belirlenmesi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718897
 2026-12-29	EREGL	Sermaye	Kayıtlı Sermaye Tavanının Artırılması ve Geçerlilik Süresinin Uzatılması için SPK'ya Başvuru Yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1718890
 2026-12-29	BESTE	Sermaye	Bağlı Ortaklık Sermaye Artırımı	KAP	https://www.kap.org.tr/tr/Bildirim/1718888
-2026-12-29	GARAN	Finansman	Yurtdışı Piyasalara Tahvil İhracı SPK Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1718887
 2026-12-29	TURSG	Yönetim	Genel Müdür Yardımcısı Ayrılışı	KAP	https://www.kap.org.tr/tr/Bildirim/1718886
 2026-12-29	OTKAR	Sermaye	Sermaye Artırımından Elde Edilen Fonun Kullanımına İlişkin Rapor (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718885
 2026-12-29	A1CAP	Özel durum	İrtibat Bürosunun Kapatılması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718879
@@ -86,11 +91,7 @@ date	code	type	summary	source	url
 2026-12-29	KARCL	Finansal	Bağlı Ortaklığımız Kardemir Dış Ticaret A.Ş.?nin Kredi Derecelendirmesi Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1718877
 2026-12-29	PIT	Özel durum	Likidite Sağlayıcılık İşlemlerinin Sonlandırılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718876
 2026-12-29	AEFES	Özel durum	Finansal Rapor İlan Tarihi - 4Ç2026	KAP	https://www.kap.org.tr/tr/Bildirim/1718848
-2026-12-29	AKBNK	Finansman	Yurtdışı Piyasalara Tahvil İhracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718846
-2026-12-29	INVEO	Finansman	Finansman Bonosu Kupon Faiz Oranı Hk. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718842
-2026-12-29	AEFES	Finansman	Euro Tahvil Kupon Ödemesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718838
 2026-12-29	FORMT	Özel durum	MKF Mobilya Ltd.Şti'nin % 100 hissesinin alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1718811
-2026-12-29	KOCFN	Finansman	TRSKCTF72812 ISIN Kodlu Tahvil'in 1. Kupon Faiz Oranının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718806
 2026-12-29	ATEKS	Temettü	Olağan Genel Kurul Onayına Sunulacak Kar Dağıtım Tablosu	KAP	https://www.kap.org.tr/tr/Bildirim/1718789
 2026-12-29	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1718784
 2026-12-29	SEGYO	Sermaye	Sermaye Arttırımına İlişkin SPK tarafından onaylanan İzahname	KAP	https://www.kap.org.tr/tr/Bildirim/1718781
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-28	KAYSE	Özel durum	Baladna Grubu ile Yürütülen İş Birliği Süreci Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718163
 2026-12-28	BORLS	Temettü	Kâr Payı Dağıtımına İlişkin 2025 yılı Olağan Genel Kurul Kararı	KAP	https://www.kap.org.tr/tr/Bildirim/1718151
 2026-12-28	RYGYO	Özel durum	Maddi Duran Varlık Tevhid İşlemi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718141
-2026-12-28	KORDS	Yatırım	PT Indo Kordsa tesisimizde yaşanan sel baskını hakkında güncelleme	KAP	https://www.kap.org.tr/tr/Bildirim/1718116
 ```
