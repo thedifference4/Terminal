@@ -1,21 +1,21 @@
 ## metadata
 market: us
 symbols: LQD, BWX, BNDX, TIP, AGG, IGOV, JNK, VWOB, DX-Y.NYB, ^VIX
-timestamp: 2026-12-30T17:32:58.553061
+timestamp: 2026-12-30T17:47:29.262252
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	prev_close	volume	dividend_yield	week_52_high	week_52_low	avg_volume
-LQD	iShares iBoxx $ Investment Grad	us	USD	102.7467		10326452	4.85	111.93	101.2	29162062
-BWX	State Street SPDR Bloomberg Int	us	USD	20.5985		501552	2.5	23.12	20.57	968945
-BNDX	Vanguard Total International Bo	us	USD	46.895		2574695	4.63	49.23	46.63	5814769
-TIP	iShares TIPS Bond ETF	us	USD	103.9948		559049	4.27	111.98	103.76	2175164
-AGG	iShares Core U.S. Aggregate Bon	us	USD	95.245		5921761	4.14	101.46	93.84	12216980
-IGOV	iShares International Treasury 	us	USD	37.47		139616	1.48	43.12	37.39	200312
-JNK	State Street SPDR Bloomberg Hig	us	USD	91.185		1170392	6.9	98.03	90.81	4068435
-VWOB	Vanguard Emerging Markets Gover	us	USD	62.245		319849	6.16	68.41	62.195	716108
-DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	106.985	106.806			107.02	95.55	
-^VIX	CBOE Volatility Index	us	USD	16.32	15.55			40.03	13.8	
+LQD	iShares iBoxx $ Investment Grad	us	USD	102.705		10384917	4.85	111.93	101.2	29162062
+BWX	State Street SPDR Bloomberg Int	us	USD	20.5951		551089	2.5	23.12	20.57	968945
+BNDX	Vanguard Total International Bo	us	USD	46.9		2696386	4.63	49.23	46.63	5814769
+TIP	iShares TIPS Bond ETF	us	USD	103.98		599210	4.27	111.98	103.76	2175164
+AGG	iShares Core U.S. Aggregate Bon	us	USD	95.22		6167128	4.14	101.46	93.84	12216980
+IGOV	iShares International Treasury 	us	USD	37.49		150926	1.48	43.12	37.39	200312
+JNK	State Street SPDR Bloomberg Hig	us	USD	91.1426		1211852	6.9	98.03	90.81	4068435
+VWOB	Vanguard Emerging Markets Gover	us	USD	62.215		330451	6.16	68.41	62.195	716108
+DX-Y.NYB	ICE US Dollar Index - Index - C	us	USD	106.975	106.806			107.02	95.55	
+^VIX	CBOE Volatility Index	us	USD	16.36	15.55			40.03	13.8	
 ```
