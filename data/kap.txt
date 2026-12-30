@@ -1,9 +1,21 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-30 19:03 Istanbul
+updated: 2026-12-30 20:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-30	ZPY	Ortak işlemi	(II-15.1) Özel Durumlar Tebliği'nin 12-(1).a Maddesi Kapsamında Yapılan Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1719750
+2026-12-30	KUYAS	Özel durum	Katılım Finansı İlkeleri Bilgi Formu	KAP	https://www.kap.org.tr/tr/Bildirim/1719749
+2026-12-30	CRFSA	Yönetim	Esas Sözleşme tadiline ilişkin Ticaret Bakanlığı izni	KAP	https://www.kap.org.tr/tr/Bildirim/1719748
+2026-12-30	QUICK	Yönetim	Genel Müdür Yardımcısı Ayrılığı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719747
+2026-12-30	KARTN	Finansman	TRSKRTNA3019 Isın Kodlu Kıymetin Geri Alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1719746
+2026-12-30	NUGYO	Özel durum	Ek Protokol İmzalanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719745
+2026-12-30	THYAO	Yeni iş	Ortaklığımızın Stratejik Planı Çerçevesindeki Uçak Siparişleri	KAP	https://www.kap.org.tr/tr/Bildirim/1719744
+2026-12-30	PEKGY	Birleşme	DIGH Maslak ile Kolaylaştırılmış Usulde Birleşme İşlemine İlişkin Duyuru Metninin SPK Tarafından Onaylanması	KAP	https://www.kap.org.tr/tr/Bildirim/1719743
+2026-12-30	KLGYO	Yönetim	Genel Müdür Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1719742
+2026-12-30	BLKOM	Finansman	Nitelikli yatırımcılara finansman bonosu ihracı	KAP	https://www.kap.org.tr/tr/Bildirim/1719740
+2026-12-30	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1719738
+2026-12-30	QUICK	Geri alım	Pay Geri Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1719737
 2026-12-30	ECILC	Yatırım	Bağlı Ortaklığımız Gensenta İlaç Sanayi ve Ticaret A.Ş.'nin Yatırımına İlişkin Güncel Bilgi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719734
 2026-12-30	FORTE	Yeni iş	Bilişim Ürünleri Tedarikine İlişkin Sözleşme İmzalanması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719733
 2026-12-30	EKGYO	Özel durum	İstanbul Eyüpsultan Kemerburgaz 3. Etap Yapı Ruhsatı Alınması (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719730
@@ -55,7 +67,6 @@ date	code	type	summary	source	url
 2026-12-30	TMKS	Finansman	TMKŞ Koçfinans İkinci Varlık Finansmanı Fonu VDMK İtfası (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719606
 2026-12-30	BYDNR	Yatırım	Kırmızı Et İşleme ve Tereyağı Üretim Tesisi Yatırımı Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719605
 2026-12-30	GEDIK	Geri alım	30.12.2026 tarihli pay geri alım işlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1719604
-2026-12-30	OYLUM	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1719601
 2026-12-30	ISMEN	Yatırım	Finansal Duran Varlık Edinimi Tescil İşlemi.	KAP	https://www.kap.org.tr/tr/Bildirim/1719594
 2026-12-30	PCILT	Özel durum	Yönetici Sorumluluk Sigortası Yenileme	KAP	https://www.kap.org.tr/tr/Bildirim/1719592
 2026-12-30	FORMT	Yatırım	Finansal Duran Varlık Edinimi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719586
@@ -102,8 +113,6 @@ date	code	type	summary	source	url
 2026-12-30	DEVA	Yatırım	Yatırım teşvik belgesi kapatılması.	KAP	https://www.kap.org.tr/tr/Bildirim/1719258
 2026-12-30	MAVI	Sermaye	Sermaye Azaltımına İlişkin Ticaret Bakanlığı Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1719257
 2026-12-30	KARSN	Özel durum	2026 Yılı Öngörülen Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1719248
-2026-12-30	HLVKS	Finansman	Yurtiçi Kira Sertifikası İtfa ve Getiri Ödemesi	KAP	https://www.kap.org.tr/tr/Bildirim/1719235
-2026-12-30	YKR	Finansman	Borçlanma Aracı İhracı Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1719231
 2026-12-30	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1719188
 2026-12-30	KZBGY	Özel durum	Danıştay 6. Dairesi E:2025/7572 (Yapı Ruhsatları ve İmar Durum Belgesi Hakkında Şirketimiz Lehine Karar)	KAP	https://www.kap.org.tr/tr/Bildirim/1719151
 2026-12-30	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1719046
@@ -154,14 +163,5 @@ date	code	type	summary	source	url
 2026-12-29	LYDHO	Yönetim	Yönetim Kurulu Üye Seçimi ve Görev Dağılımının Belirlenmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1718901
 2026-12-29	EREGL	Sermaye	Kayıtlı Sermaye Tavanının Artırılması ve Geçerlilik Süresinin Uzatılması için SPK'ya Başvuru Yapılması	KAP	https://www.kap.org.tr/tr/Bildirim/1718890
 2026-12-29	BESTE	Sermaye	Bağlı Ortaklık Sermaye Artırımı	KAP	https://www.kap.org.tr/tr/Bildirim/1718888
-2026-12-29	TURSG	Yönetim	Genel Müdür Yardımcısı Ayrılışı	KAP	https://www.kap.org.tr/tr/Bildirim/1718886
 2026-12-29	OTKAR	Sermaye	Sermaye Artırımından Elde Edilen Fonun Kullanımına İlişkin Rapor (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1718885
-2026-12-29	A1CAP	Özel durum	İrtibat Bürosunun Kapatılması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718879
-2026-12-29	A1CAP	Halka arz	ARFYE Halka Arz Fiyat Tespit Raporuna İlişkin 2. Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1718878
-2026-12-29	KARCL	Finansal	Bağlı Ortaklığımız Kardemir Dış Ticaret A.Ş.?nin Kredi Derecelendirmesi Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1718877
-2026-12-29	PIT	Özel durum	Likidite Sağlayıcılık İşlemlerinin Sonlandırılması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1718876
-2026-12-29	AEFES	Özel durum	Finansal Rapor İlan Tarihi - 4Ç2026	KAP	https://www.kap.org.tr/tr/Bildirim/1718848
-2026-12-29	FORMT	Özel durum	MKF Mobilya Ltd.Şti'nin % 100 hissesinin alınması	KAP	https://www.kap.org.tr/tr/Bildirim/1718811
-2026-12-29	ATEKS	Temettü	Olağan Genel Kurul Onayına Sunulacak Kar Dağıtım Tablosu	KAP	https://www.kap.org.tr/tr/Bildirim/1718789
-2026-12-29	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1718784
 ```
