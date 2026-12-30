@@ -1,10 +1,10 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: Nasdaq-100 dışı ABD · hacimle öne çıkanlar
-updated: 2026-12-30 21:02 Istanbul
+updated: 2026-12-30 21:17 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
-BB	BlackBerry Limited	14.465	11.6988	10.5042	51.466	78.5767	1.1054	0.9334	0.172	11.8118	10.0227	8.2383	85.8861	84.0202	145.774	40.4881	41.541	9.2048	3.305	1	1.0343	-4.6911	1.5938	-1.3974	5.1134	1	12.62	81.9422		1	1	1	1	1	1	1	0	0	0	1	1	0	1	1	0.4286	0.7143	yükseliş	416986422	2.2794
-AVPT	AvePoint, Inc.	22.2885	14.7709	16.3283	26.1375	78.6968	0.8118	0.6045	0.2073	18.7224	17.519	13.2386	89.3179	82.4685	316.6052	29.027	46.7812	10.0815	4.4985	1	1.3795	-0.2192	1.4752	-0.0516	3.4172	1	17.6444	71.4578		1	1	1	1	1	1	1	0	0	0	1	1	0	1	1	0.4286	0.7143	yükseliş	71124319	2.1097
+BB	BlackBerry Limited	14.4299	11.4278	10.2361	51.0984	78.4413	1.1026	0.9329	0.1697	11.81	10.022	8.2381	85.6184	83.931	145.199	40.4881	41.541	9.2048	3.2699	1	1.0292	-5.4943	1.6399	-1.6367	5.1259	1	12.62	82.0013		1	1	1	1	1	1	1	0	0	0	1	1	0	1	1	0.4286	0.7143	yükseliş	428016293	2.2255
+AVPT	AvePoint, Inc.	22.24	14.5211	16.0752	25.863	78.5515	0.8079	0.6037	0.2042	18.72	17.518	13.2383	89.0096	82.3658	315.3039	29.027	46.7812	10.0815	4.45	1	1.3755	-1.1439	1.5451	-0.2691	3.4247	1	17.6444	71.6073		1	1	1	1	1	1	1	0	0	0	1	1	0	1	1	0.4286	0.7143	yükseliş	74333552	2.0968
 ```
