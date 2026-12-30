@@ -1,10 +1,11 @@
 ## metadata
 source: Yahoo Finance günlük OHLCV, göstergeler scripts/heatmap.py ile hesaplandı (TradingView Technical Ratings kuralları)
 universe: Nasdaq-100 dışı ABD · hacimle öne çıkanlar
-updated: 2026-12-30 18:32 Istanbul
+updated: 2026-12-30 18:47 Istanbul
 ## data
 ```tsv
 symbol	name	price	chg1d	chg1w	chg1m	rsi	macd	macd_signal	macd_hist	ma20	ma50	ma200	stoch_k	stoch_d	cci	adx	pdi	mdi	mom10	supertrend	bbp	wr	relvol	hi52	atrp	ichimoku	psar	mfi	cross	v_sma20	v_sma50	v_sma200	v_st	v_adx	v_ichi	v_psar	v_rsi	v_stoch	v_cci	v_macd	v_mom	v_mfi	v_obv	ma_rating	osc_rating	rating	trend	turnover	relvol_adj
-BB	BlackBerry Limited	14.3899	11.1189	9.9305	50.6796	78.2849	1.0994	0.9322	0.1672	11.808	10.0212	8.2379	86.4222	84.1989	142.074	40.4119	40.6818	9.3401	3.2299	1	1.0233	-3.0829	0.9418	-0.896	5.0657	1	12.62	81.0293		1	1	1	1	1	1	1	0	0	0	1	1	0	1	1	0.4286	0.7143	yükseliş	245136037	2.9973
-USAR	USA Rare Earth, Inc.	6.76	-6.6298	21.147	0.1482	51.3822	-0.3275	-0.6175	0.29	6.2438	7.4228	16.0662	79.2618	72.5927	43.2748	25.5906	34.2889	26.2424	2.07	1	0.6231	-31.5186	0.6798	-79.3902	11.9568	-1	4.7776	74.2775		1	-1	-1	1	0	-1	1	0	0	0	1	1	0	1	0	0.4286	0.2143	düşüş	216863092	2.1634
+BB	BlackBerry Limited	14.4525	11.6023	10.4087	51.3351	78.5286	1.1044	0.9332	0.1712	11.8111	10.0224	8.2382	86.8414	84.3387	143.2657	40.417	40.7381	9.3313	3.2925	1	1.0325	-1.8252	1.0224	-0.5313	5.0485	1	12.62	81.1481		1	1	1	1	1	1	1	0	0	0	1	1	0	1	1	0.4286	0.7143	yükseliş	267265984	2.9017
+USAR	USA Rare Earth, Inc.	6.7799	-6.355	21.5036	0.443	51.5518	-0.3259	-0.6172	0.2913	6.2447	7.4232	16.0662	79.4518	72.6561	43.7408	25.5906	34.2889	26.2424	2.0899	1	0.6275	-30.9484	0.7286	-79.3296	11.9217	-1	4.7776	74.0496		1	-1	-1	1	0	-1	1	0	0	0	1	1	0	1	0	0.4286	0.2143	düşüş	233110233	2.0678
+S	SentinelOne, Inc.	40.69	11.2356	19.6061	57.1649	83.8665	2.9212	2.4571	0.4641	32.712	27.2874	20.5404	98.2462	95.429	226.8202	34.2769	47.5267	10.5986	8.86	1	1.1384	-0.3625	0.7167	-0.0982	4.3523	1	31.5779	72.8262		1	1	1	1	1	1	1	0	0	0	1	1	0	1	1	0.4286	0.7143	yükseliş	406457157	2.034
 ```
