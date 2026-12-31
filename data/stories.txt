@@ -1,17 +1,17 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2026-12-31 18:22 Istanbul
+updated: 2027-01-01 00:27 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
-cpi	ENFLASYON	Yıllık enflasyon Kasım'da %29,77'den %30,08'e yükseldi. Aylık bazda fiyatlar %1,11 arttı.	evds	eco	INFL	3	2026-11
+cpi	ENFLASYON	Yıllık enflasyon 2026 Kasım'da %29,77'den %30,08'e yükseldi. Aylık bazda fiyatlar %1,11 arttı.	evds	eco	INFL	3	2026-11
 pka	BEKLENTİ	TCMB Piyasa Katılımcıları Anketi'nde yıl sonu enflasyon beklentisi %30,04'ten %29,93'e geriledi. Katılımcılar 12 ay sonra doların 61,89 lira olmasını bekliyor.	evds	eco	ECO	2	2026-12
-unemp	İSTİHDAM	İşsizlik oranı Kasım'da %9,3'e yükseldi; bir önceki ay %8,4 seviyesindeydi.	tuik	eco	ACT	2	2026-11
-ip	SANAYİ	Sanayi üretimi Ekim'de aylık %0,5 azaldı; yıllık bazda değişim %2,9 oldu.	evds	eco	ACT	2	2026-10
-kko	KAPASİTE	İmalat sanayinde kapasite kullanım oranı Aralık'ta %73,3 oldu; önceki ay %74,1 seviyesindeydi.	evds	eco	ACT	1	2026-12
-conf	GÜVEN	Tüketici güven endeksi Aralık'ta 86,8'den 85,6'ya geriledi. Endeksin 100'ün altında kalması tüketicilerin kötümser olduğuna işaret ediyor.	evds	eco	ACT	1	2026-12
+unemp	İSTİHDAM	İşsizlik oranı 2026 Kasım'da %9,3'e yükseldi; bir önceki ay %8,4 seviyesindeydi.	tuik	eco	ACT	2	2026-11
+ip	SANAYİ	Sanayi üretimi 2026 Ekim'de aylık %0,5 azaldı; yıllık bazda değişim %2,9 oldu.	evds	eco	ACT	2	2026-10
+kko	KAPASİTE	İmalat sanayinde kapasite kullanım oranı 2026 Aralık'ta %73,3 oldu; önceki ay %74,1 seviyesindeydi.	evds	eco	ACT	1	2026-12
+conf	GÜVEN	Tüketici güven endeksi 2026 Aralık'ta 86,8'den 85,6'ya geriledi. Endeksin 100'ün altında kalması tüketicilerin kötümser olduğuna işaret ediyor.	evds	eco	ACT	1	2026-12
 gdp	BÜYÜME	Türkiye ekonomisi 2026 yılının 3. çeyreğinde yıllık %3,0 büyüdü. Mevsim etkisinden arındırılmış çeyreklik değişim %0,6 oldu.	tuik	eco	GDP	2	2026-Q3
-ca	CARİ DENGE	Cari işlemler hesabı Ekim'de 1,04 milyar dolar fazla verdi. Yıllıklandırılmış cari açık 38,4 milyar dolar oldu.	evds	eco	BOP	2	2026-10
+ca	CARİ DENGE	Cari işlemler hesabı 2026 Ekim'de 1,04 milyar dolar fazla verdi. Yıllıklandırılmış cari açık 38,4 milyar dolar oldu.	evds	eco	BOP	2	2026-10
 res	TCMB REZERV	TCMB brüt rezervleri 25 Aralık ile biten haftada 3,2 milyar dolar artarak 146,4 milyar dolara çıktı. Son dört haftadaki değişim +9,8 milyar dolar.	evds	fx	REZV	2	2026-12-25
 nonres	YABANCI	Yurt dışı yerleşikler 25 Aralık ile biten haftada devlet tahvillerinde 46 milyon dolarlık net alım yaptı. Son dört haftada net çıkış 840 milyon dolar.	evds	fx	FLOW	2	2026-12-25
 tlref	PARA PİYASASI	Gecelik referans faiz TLREF bir haftada 0 baz puan yükselerek %38,99'a çıktı. Piyasa faizi %36,00 olan politika faizinin 299 baz puan üzerinde oluşuyor.	evds	mm		2	2026-12-30
@@ -19,20 +19,20 @@ real	REEL FAİZ	Politika faizi %36,00, yıllık enflasyon %30,08 ile reel faiz %
 cb	MERKEZ BANKALARI	Küresel politika faizlerinde son tablo: Fed %3,88, ECB %2,50, İngiltere Merkez Bankası %4,00, Brezilya %13,75, Meksika %6,25.	evds	eco	CB	1	2026-11
 lrates	KREDİ FAİZİ	Bankaların ihtiyaç kredisi faizi son dört haftada 2,85 puan düşerek %58,85'e geriledi. Ticari kredide faiz %50,23, TL mevduatta %44,19.	evds	credit		2	2026-12-25
 lgrow	KREDİ HACMİ	Toplam kredi hacmi bir yılda %32,2 büyüdü. Bireysel kredi kartı borçlarındaki artış %44,0'e ulaştı.	evds	credit		2	2026-12-25
-house	KONUT	Konut satışları Kasım'da geçen yılın aynı ayına göre %11,4 azalarak 130.167 adet oldu. İpotekli satışların payı %18,0.	evds	eco	HOUS	1	2026-11
-kfe	KONUT FİYATI	Konut fiyatları Kasım'da yıllık %19,5 arttı.	evds	eco	INFL	1	2026-11
-reer	REEL KUR	TÜFE bazlı reel efektif döviz kuru Kasım'da 107,3'e yükseldi; TL bir yılda reel olarak 7,5 puan değer kazandı.	evds	fx		1	2026-11
+house	KONUT	Konut satışları 2026 Kasım'da geçen yılın aynı ayına göre %11,4 azalarak 130.167 adet oldu. İpotekli satışların payı %18,0.	evds	eco	HOUS	1	2026-11
+kfe	KONUT FİYATI	Konut fiyatları 2026 Kasım'da yıllık %19,5 arttı.	evds	eco	INFL	1	2026-11
+reer	REEL KUR	TÜFE bazlı reel efektif döviz kuru 2026 Kasım'da 107,3'e yükseldi; TL bir yılda reel olarak 7,5 puan değer kazandı.	evds	fx		1	2026-11
 bddk_loans	BDDK	BDDK haftalık bültenine göre bankacılık sektörünün kredi hacmi 27 Kasım haftasında %1,06 artarak 29,60 trilyon liraya yükseldi. Yıllık büyüme %34,0.	bddk	data	BDDK	2	2026-11-27
 bddk_dep	BDDK	Toplam mevduat 33,08 trilyon lira oldu. Döviz mevduatının payı dört haftada %38,2'den %38,4'e çıktı.	bddk	data	BDDK	2	2026-11-27
 bddk_npl	BDDK	Bankacılıkta takipteki alacakların toplam kredilere oranı haftalık verilerle %3,36'ya ulaştı. Takibe düşen bireysel kredi kartı borcu 220,6 milyar lira.	bddk	data	BDDK	2	2026-11-27
-bddk_ratios	BANKACILIK	Bankacılık sektörünün özkaynak kârlılığı Ekim'de %21,0 oldu; bir yıl önce %25,5 seviyesindeydi. Sermaye yeterlilik oranı %16,8.	bddk	data	BDDK	2	2026-10
-bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı Ekim'de %3,24, kredilerin mevduata oranı %92,8 oldu.	bddk	data	BDDK	1	2026-10
-fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Ocak 2027 vadesinde 52,878'den, Aralık 2027 vadesinde 68,750'ten işlem görüyor.	piyasa	deriv	VPPK	2	
-vix	OYNAKLIK	Wall Street'in korku endeksi VIX 18,0'de bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
+bddk_ratios	BANKACILIK	Bankacılık sektörünün özkaynak kârlılığı 2026 Ekim'de %21,0 oldu; bir yıl önce %25,5 seviyesindeydi. Sermaye yeterlilik oranı %16,8.	bddk	data	BDDK	2	2026-10
+bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı 2026 Ekim'de %3,24, kredilerin mevduata oranı %92,8 oldu.	bddk	data	BDDK	1	2026-10
+fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Ocak 2027 vadesinde 53,001'den, Aralık 2027 vadesinde 68,799'dan işlem görüyor.	piyasa	deriv	VPPK	2	
+vix	OYNAKLIK	Wall Street'in korku endeksi VIX 17,6'da bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
 cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 278 baz puan seviyesinde; son bir aydaki değişim %6,2.	piyasa	credit		2	
-breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %20 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 57, teknik görünümü olumlu hisse sayısı 53.	ısı	heat	BIST	2	
-breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %51 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
-fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde TUPRS, AYGAZ ve ANSGR yer alıyor.	skor	heat	TEMEL	2	
+breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %20 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 56, teknik görünümü olumlu hisse sayısı 52.	ısı	heat	BIST	2	
+breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %49 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
+fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde TUPRS, GRSEL ve AYGAZ yer alıyor.	skor	heat	TEMEL	2	
 fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: MAVI, KRDMD. Bu hisselerde temel skor 100 üzerinden 70 puana kadar çıkıyor.	skor	heat	TEMEL	1	
 fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,9 medyan F/K ile Finans, en pahalısı 22,5 F/K ile Metal ve madencilik oldu.	skor	heat	TEMEL	1	
 funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%74), değişken fonlarında SGT (%81), katılım fonlarında ZA2 (%56), serbest fonlarında BHO (%1.254).	tefas	funds		1	

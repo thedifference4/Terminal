@@ -1,18 +1,18 @@
 ## metadata
-window: 2025-12-28 .. 2026-12-31
+window: 2026-01-01 .. 2027-01-01
 base_currency: USD
 fx_series: USD (borsapy/canlidoviz)
 resolved: VNQ=us, REET=us, IGF=us, IPO=us, ARKK=us, PAVE=us, VNQI=us, SRVR=us
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-VNQ	us	USD	last	2025-12-26	2026-12-31	85.6868	95.49	0.3479	0.1144
-REET	us	USD	last	2025-12-26	2026-12-31	24.1787	26.565	0.3289	0.0987
-IGF	us	USD	last	2025-12-26	2026-12-31	59.8203	64.63	0.3068	0.0804
-PAVE	us	USD	last	2025-12-26	2026-12-31	48.4819	51.83	0.2931	0.0691
-IPO	us	USD	last	2025-12-26	2026-12-30	46.4898	47.76	0.2392	0.0273
-SRVR	us	USD	last	2025-12-26	2026-12-31	27.8535	27.99	0.2155	0.0049
-ARKK	us	USD	last	2025-12-26	2026-12-31	79.7	74.68	0.1334	-0.063
-VNQI	us	USD	last	2025-12-26	2026-12-31	44.4074	41.52	0.1309	-0.065
+VNQ	us	USD	last	2025-12-31	2026-12-31	85.33	94.81	0.3408	0.1111
+REET	us	USD	last	2025-12-31	2026-12-31	24.0918	26.39	0.3219	0.0954
+PAVE	us	USD	last	2025-12-31	2026-12-31	47.3523	51.47	0.3117	0.087
+IGF	us	USD	last	2025-12-31	2026-12-31	59.3656	64.18	0.3046	0.0811
+IPO	us	USD	last	2025-12-31	2026-12-31	45.591	46.99	0.2438	0.0307
+SRVR	us	USD	last	2025-12-31	2026-12-31	27.7801	27.72	0.2041	-0.0022
+ARKK	us	USD	last	2025-12-31	2026-12-31	76.92	74.13	0.163	-0.0363
+VNQI	us	USD	last	2025-12-31	2026-12-31	44.1474	41.36	0.1306	-0.0631
 ```
 > Not: Returns are PRICE returns and exclude dividends. Splits are adjusted.
