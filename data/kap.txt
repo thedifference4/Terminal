@@ -1,9 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-31 19:02 Istanbul
+updated: 2026-12-31 20:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-31	ZERGY	Geri alım	Pay Geri Alım İşlemi	KAP	https://www.kap.org.tr/tr/Bildirim/1720506
+2026-12-31	ISVEA	Finansal	Kredi Derecelendirme Notu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1720505
+2026-12-31	MDIAZ	Ortak işlemi	Pay Alım Satım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1720499
+2026-12-31	QUICK	Ortak işlemi	Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1720492
+2026-12-31	QUICK	Geri alım	Pay Geri Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1720489
+2026-12-31	BETAE	Geri alım	31.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1720482
+2026-12-31	ISATR	Geri alım	Pay Geri Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1720480
 2026-12-31	ETILR	Satış	Operasyonel Şubenin Devri ve Franchise Şube Statüsüne Dönüştürülmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1720472
 2026-12-31	PCILT	Geri alım	31.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1720471
 2026-12-31	MAVI	Geri alım	31.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1720467
@@ -38,17 +45,13 @@ date	code	type	summary	source	url
 2026-12-31	GZNMI	Satış	Bağlı Ortaklık Paylarının Satışı	KAP	https://www.kap.org.tr/tr/Bildirim/1720399
 2026-12-31	BAHKM	Geri alım	31 Aralık 2026 Tarihinde Geri Alınan Paylar Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720397
 2026-12-31	RYSAS	Ortak işlemi	RYGYO Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1720393
-2026-12-31	MAGEN	Geri alım	Geri Alınan Payların Elden Çıkarılması	KAP	https://www.kap.org.tr/tr/Bildirim/1720391
-2026-12-31	KRVGD	Geri alım	31.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1720390
 2026-12-31	SOHOE	Satış	Finansal Duran Varlık Satışı	KAP	https://www.kap.org.tr/tr/Bildirim/1720387
 2026-12-31	GEDIK	Özel durum	Şube Organizasyonel Yapısında Değişiklik (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1720380
 2026-12-31	BRLSM	Yönetim	Yönetim Kurulu Üyesi Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1720375
 2026-12-31	OZGYO	Özel durum	Yönetici Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1720371
 2026-12-31	INFO	Yönetim	Yönetim Kurulu Üyesi İstifası hk	KAP	https://www.kap.org.tr/tr/Bildirim/1720369
 2026-12-31	DERHL	Yönetim	Yönetim Kurulu Üye Değişikliği	KAP	https://www.kap.org.tr/tr/Bildirim/1720368
-2026-12-31	BLUME	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1720364
 2026-12-31	ISMEN	Yatırım	Finansal Duran Varlık Edinimi	KAP	https://www.kap.org.tr/tr/Bildirim/1720361
-2026-12-31	OYLUM	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1720360
 2026-12-31	THYAO	Yatırım	Air Europa Yatırım Süreci Güncellemesi - 6	KAP	https://www.kap.org.tr/tr/Bildirim/1720349
 2026-12-31	VAKFA	Yatırım	Yatırımcı İlişkileri Yöneticisinin Görevden Ayrılması	KAP	https://www.kap.org.tr/tr/Bildirim/1720340
 2026-12-31	TRGYO	Özel durum	Samsun'da geliştirilen projeye ilişkin ruhsat alımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720336
@@ -161,7 +164,4 @@ date	code	type	summary	source	url
 2026-12-30	TCKRC	Yatırım	Bursa Başköy Üretim Tesisi Yatırımında İnşaat Çalışmalarının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1719515
 2026-12-30	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1719485
 2026-12-30	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1719484
-2026-12-30	TRGYO	Birleşme	Şirketimizin %100 hissedarı olduğu Bağlı Ortaklıkları ile kolaylaştırılmış usulde birleşmesine ilişkin SPK onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1719468
-2026-12-30	MASFN	Yeni iş	Güneş Enerjisi Santrallerinin (GES) Satışına İlişkin Anlaşma Sağlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719449
-2026-12-30	GLYHO	Finansal	JCR Eurasia Rating derecelendirme notu hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719444
 ```
