@@ -1,9 +1,15 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-31 12:03 Istanbul
+updated: 2026-12-31 13:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-31	YKR	Finansman	Borçlanma Aracı İhracı Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1720009
+2026-12-31	PSDTC	Yönetim	Yönetim Kurulu Üyelerinin İstifası ve Yeni Üye Atanması	KAP	https://www.kap.org.tr/tr/Bildirim/1720001
+2026-12-31	MOGAN	Özel durum	Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Raporunun Sonuç Bölümü	KAP	https://www.kap.org.tr/tr/Bildirim/1719997
+2026-12-31	KUVVA	Sermaye	Bedelsiz sermaye artırımı SPK onayı Ana sözleşme tadili ve ihraç belgesi hk	KAP	https://www.kap.org.tr/tr/Bildirim/1719980
+2026-12-31	PEKGY	Birleşme	DIGH Maslak ile Kolaylaştırılmış Usulde Birleşme İşlemine İlişkin Birleşme Sözleşmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1719976
+2026-12-31	ISATR	Finansman	Nitelikli Yatırımcılara Özel Sektör Tahvili Satışının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1719956
 2026-12-31	IZFAS	Yönetim	Yönetim Kurulu üyesi istifası yeni üye ataması ve komitelerdeki görevlerin devamı hk	KAP	https://www.kap.org.tr/tr/Bildirim/1719952
 2026-12-31	KOTON	Özel durum	GCC/Körfez Bölgesi'nde Genişleme Planı Kapsamında Açılan Mağazalar	KAP	https://www.kap.org.tr/tr/Bildirim/1719947
 2026-12-31	DARDL	Özel durum	Dardanel GES Basın Bülteni Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719943
@@ -110,13 +116,11 @@ date	code	type	summary	source	url
 2026-12-30	EUPWR	Özel durum	Ortaklığımızın Yeni İş Gelişmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1719518
 2026-12-30	ISVEA	Yönetim	Bağımsız Denetim Kuruluşu Seçiminin Tescili (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719517
 2026-12-30	TCKRC	Yatırım	Bursa Başköy Üretim Tesisi Yatırımında İnşaat Çalışmalarının Tamamlanması	KAP	https://www.kap.org.tr/tr/Bildirim/1719515
-2026-12-30	AKFK	Finansman	TRFAKFK42716 ISIN Kodlu Finansman Bonosunun Kupon Faiz Oranının Belirlenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719495
 2026-12-30	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1719485
 2026-12-30	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1719484
 2026-12-30	TRGYO	Birleşme	Şirketimizin %100 hissedarı olduğu Bağlı Ortaklıkları ile kolaylaştırılmış usulde birleşmesine ilişkin SPK onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1719468
 2026-12-30	MASFN	Yeni iş	Güneş Enerjisi Santrallerinin (GES) Satışına İlişkin Anlaşma Sağlanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719449
 2026-12-30	GLYHO	Finansal	JCR Eurasia Rating derecelendirme notu hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719444
-2026-12-30	FIGOF	Finansman	İhraç belgesinin SPK tarafından onaylanması	KAP	https://www.kap.org.tr/tr/Bildirim/1719438
 2026-12-30	SONME	Özel durum	İştirak Olağanüstü Genel Kurul Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1719407
 2026-12-30	SNPAM	Özel durum	İştirak Olağanüstü Genel Kurul Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1719406
 2026-12-30	ISSEN	Birleşme	Şirketimizin İnter Tekstil Ambalaj Sanayi ve Ticaret A.Ş. ile Kolaylaştırılmış Usulde Birleşmesine İlişkin Ticaret Sicil Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1719387
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-12-29	FRMPL	Finansal	JCR-ER Kredi Derecelendirme Notu	KAP	https://www.kap.org.tr/tr/Bildirim/1718976
 2026-12-29	YATVK	Yönetim	Yönetim Kurulu Üyesi İstifası	KAP	https://www.kap.org.tr/tr/Bildirim/1718959
 2026-12-29	TEHOL	Temettü	Bedelsiz sermaye artırımının yapılmaması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718957
-2026-12-29	TSGYO	Yönetim	Bağımsız Yönetim Kurulu Üye İstifası ve Ataması	KAP	https://www.kap.org.tr/tr/Bildirim/1718953
-2026-12-29	ATATR	Özel durum	Yaygın ve süreklilik arz eden ilişkili taraf işlemlerine ilişkin raporun sonuç bölümü	KAP	https://www.kap.org.tr/tr/Bildirim/1718950
-2026-12-29	IMASM	Yeni iş	Yeni Siparişin Alınması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1718948
-2026-12-29	UNLU	Özel durum	Yönetici Sorumluluk Sigortası	KAP	https://www.kap.org.tr/tr/Bildirim/1718946
 ```
