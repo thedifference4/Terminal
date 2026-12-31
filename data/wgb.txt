@@ -1,20 +1,20 @@
 ## metadata
 source: CNBC benchmark quotes; Bundesbank, Bank of Canada, RBA, Bank of England where CNBC has none (scripts/wgb.py)
-fetched: 2026-12-31 22:16 Istanbul
+fetched: 2027-01-01 00:31 Istanbul
 fresh_rows: 149
 ## data
 ```tsv
 country	group	tenor	yield	prev	date	src
-United States	US	3M	4.442	4.426	2026-12-31	CNBC
-United States	US	6M	4.695	4.658	2026-12-31	CNBC
-United States	US	1Y	4.825	4.727	2026-12-31	CNBC
-United States	US	2Y	4.992	4.839	2026-12-31	CNBC
-United States	US	3Y	5.010	4.842	2026-12-31	CNBC
-United States	US	5Y	5.040	4.870	2026-12-31	CNBC
-United States	US	7Y	5.117	4.954	2026-12-31	CNBC
-United States	US	10Y	5.208	5.056	2026-12-31	CNBC
-United States	US	20Y	5.624	5.497	2026-12-31	CNBC
-United States	US	30Y	5.586	5.472	2026-12-31	CNBC
+United States	US	3M	4.424	4.426	2026-12-31	CNBC
+United States	US	6M	4.693	4.658	2026-12-31	CNBC
+United States	US	1Y	4.817	4.727	2026-12-31	CNBC
+United States	US	2Y	4.983	4.839	2026-12-31	CNBC
+United States	US	3Y	5.001	4.842	2026-12-31	CNBC
+United States	US	5Y	5.031	4.870	2026-12-31	CNBC
+United States	US	7Y	5.110	4.954	2026-12-31	CNBC
+United States	US	10Y	5.200	5.056	2026-12-31	CNBC
+United States	US	20Y	5.619	5.497	2026-12-31	CNBC
+United States	US	30Y	5.581	5.472	2026-12-31	CNBC
 United Kingdom	DM	3M	4.276	4.276	2026-12-31	CNBC
 United Kingdom	DM	6M	4.448	4.457	2026-12-31	CNBC
 United Kingdom	DM	1Y	4.294	4.294	2026-12-31	CNBC
@@ -104,7 +104,7 @@ Switzerland	DM	30Y	0.491	0.482	2026-11-27	snapshot
 Sweden	DM	2Y	2.719	2.720	2026-12-30	CNBC
 Sweden	DM	5Y	2.947	2.941	2026-11-27	snapshot
 Sweden	DM	10Y	3.040	3.040	2026-12-30	CNBC
-Denmark	DM	2Y	2.839	2.839	2026-12-31	CNBC
+Denmark	DM	2Y	2.811	2.839	2026-12-31	CNBC
 Denmark	DM	5Y	3.050	3.043	2026-11-27	snapshot
 Denmark	DM	10Y	3.203	3.176	2026-11-27	snapshot
 Denmark	DM	30Y	3.316	3.311	2026-11-27	snapshot
@@ -223,7 +223,7 @@ Egypt	EM	5Y	23.780	23.780	2026-11-27	snapshot
 Egypt	EM	10Y	23.490	23.490	2026-11-27	snapshot
 Nigeria	EM	2Y	16.116	16.116	2026-11-27	snapshot
 Nigeria	EM	5Y	16.468	16.468	2026-11-27	snapshot
-Nigeria	EM	10Y	16.527	16.525	2026-12-31	CNBC
+Nigeria	EM	10Y	16.527	16.527	2026-12-31	CNBC
 Kenya	EM	2Y	9.110	9.110	2026-11-27	snapshot
 Kenya	EM	5Y	9.230	9.240	2026-11-27	snapshot
 Kenya	EM	10Y	12.530	12.530	2026-11-27	snapshot
