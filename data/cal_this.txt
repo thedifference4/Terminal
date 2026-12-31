@@ -2,7 +2,7 @@
 market: fx
 symbols: calendar
 source: doviz.com ekonomik takvim (borsapy)
-timestamp: 2026-12-31T03:31:15
+timestamp: 2026-12-31T17:36:22
 period: this_week
 country_filter: TR
 importance: mid ve üstü
@@ -12,9 +12,9 @@ date	time	country	event	importance	actual	forecast	previous
 2026-12-28	2026-12-28 10:00:00	TR	Ekonomik Güven Endeksi	mid	95,9		98,4
 2026-12-30	2026-12-30 10:00:00	TR	İşgücüne Katılım Oranı	mid	%53,6		%52,9
 2026-12-30	2026-12-30 10:00:00	TR	İşsizlik Oranı	high	%9,3		%8,4
-2026-12-31	2026-12-31 10:00:00	TR	Dış Ticaret Dengesi (Final)	high			-6,71
-2026-12-31	2026-12-31 10:00:00	TR	İhracat (Final)	mid			25,8736
-2026-12-31	2026-12-31 10:00:00	TR	İthalat (Final)	mid			32,58
-2026-12-31	2026-12-31 14:30:00	TR	Döviz Rezervleri	mid			57,08
+2026-12-31	2026-12-31 10:00:00	TR	Dış Ticaret Dengesi (Final)	high	-10,42		-6,71
+2026-12-31	2026-12-31 10:00:00	TR	İhracat (Final)	mid	24,5646		25,8736
+2026-12-31	2026-12-31 10:00:00	TR	İthalat (Final)	mid	34,9857		32,58
+2026-12-31	2026-12-31 14:30:00	TR	Döviz Rezervleri	mid	60,38		57,08
 ```
 period: this_week

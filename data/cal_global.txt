@@ -2,13 +2,13 @@
 market: fx
 symbols: calendar
 source: doviz.com ekonomik takvim (borsapy)
-timestamp: 2026-12-31T03:31:15
+timestamp: 2026-12-31T17:36:22
 period: this_week
 country_filter: US, EU, DE, GB, JP, CN
 importance: high ve üstü
 ## events
 ```tsv
 date	time	country	event	importance	actual	forecast	previous
-2026-12-31	2026-12-31 04:30:00	CN	NBS İmalat PMI	high			49,4
+2026-12-31	2026-12-31 04:30:00	CN	NBS İmalat PMI	high	49,5		49,4
 ```
 period: this_week
