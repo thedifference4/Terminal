@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-31 16:02 Istanbul
+updated: 2026-12-31 17:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2026-12-31	A1CAP	Halka arz	EKDMR Halka Arz Fiyat Tespit Raporuna İlişkin 1. Değerlendirme Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1720194
+2026-12-31	LXGYO	Özel durum	İstanbul İli, Zeytinburnu İlçesi Sümer Mahallesi 1782 Ada 47 Parselde bulunan arsanın Yapı Ruhsatlarının Alınması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720188
 2026-12-31	HRKET	Yönetim	Üst Düzey Yönetici Ataması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720117
 2026-12-31	TRGYO	Birleşme	Şirketimizin, %100 Hissedarı Olduğu Bağlı Ortaklığı ile Kolaylaştırılmış Usulde Birleşmesine İlişkin Ticaret Sicil Onayı	KAP	https://www.kap.org.tr/tr/Bildirim/1720103
 2026-12-31	AYTEM	Özel durum	Görevin Sona Ermesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720101
@@ -162,6 +164,4 @@ date	code	type	summary	source	url
 2026-12-30	MGROS	Özel durum	Finansal Takvim	KAP	https://www.kap.org.tr/tr/Bildirim/1719017
 2026-12-30	KLKIM	Yatırım	Niğde'de Yeni Üretim Tesisi Yatırımı	KAP	https://www.kap.org.tr/tr/Bildirim/1719008
 2026-12-30	KLKIM	Özel durum	Mersin Tarsus OSB Arazi Tahsisinden Vazgeçilmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719007
-2026-12-29	PAGYO	Sermaye	Kayıtlı sermaye tavanı süre uzatımına ilişkin yönetim kurulu kararı hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719005
-2026-12-29	PAGYO	Özel durum	Şirketimizin mülkiyetinde bulunan arsa üzerinde proje geliştirme imkanlarının değerlendirilmesine yönelik çalışmalara başlanması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1719004
 ```
