@@ -1,6 +1,6 @@
 ## metadata
 source: CNBC benchmark quotes; Bundesbank, Bank of Canada, RBA, Bank of England where CNBC has none (scripts/wgb.py)
-fetched: 2026-12-31 11:31 Istanbul
+fetched: 2026-12-31 11:46 Istanbul
 fresh_rows: 149
 ## data
 ```tsv
@@ -8,23 +8,23 @@ country	group	tenor	yield	prev	date	src
 United States	US	3M	4.447	4.426	2026-12-31	CNBC
 United States	US	6M	4.690	4.658	2026-12-31	CNBC
 United States	US	1Y	4.752	4.727	2026-12-30	CNBC
-United States	US	2Y	4.889	4.839	2026-12-31	CNBC
-United States	US	3Y	4.902	4.842	2026-12-31	CNBC
-United States	US	5Y	4.941	4.870	2026-12-31	CNBC
-United States	US	7Y	5.033	4.954	2026-12-31	CNBC
-United States	US	10Y	5.136	5.056	2026-12-31	CNBC
-United States	US	20Y	5.580	5.497	2026-12-31	CNBC
-United States	US	30Y	5.551	5.472	2026-12-31	CNBC
+United States	US	2Y	4.894	4.839	2026-12-31	CNBC
+United States	US	3Y	4.906	4.842	2026-12-31	CNBC
+United States	US	5Y	4.945	4.870	2026-12-31	CNBC
+United States	US	7Y	5.036	4.954	2026-12-31	CNBC
+United States	US	10Y	5.138	5.056	2026-12-31	CNBC
+United States	US	20Y	5.582	5.497	2026-12-31	CNBC
+United States	US	30Y	5.552	5.472	2026-12-31	CNBC
 United Kingdom	DM	3M	4.263	4.264	2026-12-31	CNBC
-United Kingdom	DM	6M	4.452	4.442	2026-12-31	CNBC
-United Kingdom	DM	1Y	4.299	4.250	2026-12-31	CNBC
-United Kingdom	DM	2Y	4.719	4.660	2026-12-31	CNBC
-United Kingdom	DM	3Y	4.754	4.694	2026-12-31	CNBC
-United Kingdom	DM	5Y	4.755	4.693	2026-12-31	CNBC
-United Kingdom	DM	7Y	4.950	4.875	2026-12-31	CNBC
-United Kingdom	DM	10Y	5.149	5.074	2026-12-31	CNBC
-United Kingdom	DM	20Y	5.646	5.572	2026-12-31	CNBC
-United Kingdom	DM	30Y	5.710	5.635	2026-12-31	CNBC
+United Kingdom	DM	6M	4.454	4.442	2026-12-31	CNBC
+United Kingdom	DM	1Y	4.308	4.250	2026-12-31	CNBC
+United Kingdom	DM	2Y	4.728	4.660	2026-12-31	CNBC
+United Kingdom	DM	3Y	4.763	4.694	2026-12-31	CNBC
+United Kingdom	DM	5Y	4.763	4.693	2026-12-31	CNBC
+United Kingdom	DM	7Y	4.954	4.875	2026-12-31	CNBC
+United Kingdom	DM	10Y	5.153	5.074	2026-12-31	CNBC
+United Kingdom	DM	20Y	5.655	5.572	2026-12-31	CNBC
+United Kingdom	DM	30Y	5.719	5.635	2026-12-31	CNBC
 Germany	EZ	6M	2.992	2.992	2026-12-30	CNBC
 Germany	EZ	1Y	2.998	2.998	2026-12-30	CNBC
 Germany	EZ	2Y	3.068	3.072	2026-12-31	CNBC
@@ -158,8 +158,8 @@ South Korea	EM	10Y	3.681	3.681	2026-12-30	CNBC
 South Korea	EM	30Y	4.168	4.165	2026-11-27	snapshot
 India	EM	2Y	6.714	6.849	2026-11-27	snapshot
 India	EM	5Y	7.378	7.359	2026-11-27	snapshot
-India	EM	10Y	7.309	7.271	2026-12-31	CNBC
-India	EM	30Y	7.748	7.723	2026-12-31	CNBC
+India	EM	10Y	7.310	7.271	2026-12-31	CNBC
+India	EM	30Y	7.747	7.723	2026-12-31	CNBC
 Indonesia	EM	5Y	7.364	7.364	2026-11-27	snapshot
 Indonesia	EM	10Y	8.132	8.131	2026-12-30	CNBC
 Indonesia	EM	30Y	7.453	7.453	2026-11-27	snapshot
@@ -195,10 +195,10 @@ Peru	EM	2Y	3.950	3.950	2026-11-27	snapshot
 Peru	EM	5Y	4.500	4.500	2026-11-27	snapshot
 Peru	EM	30Y	6.840	6.840	2026-11-27	snapshot
 South Africa	EM	3M	6.650	6.550	2026-12-31	CNBC
-South Africa	EM	5Y	8.145	8.100	2026-12-31	CNBC
-South Africa	EM	10Y	8.715	8.675	2026-12-31	CNBC
-South Africa	EM	20Y	9.260	9.225	2026-12-31	CNBC
-South Africa	EM	30Y	9.105	9.075	2026-12-31	CNBC
+South Africa	EM	5Y	8.155	8.100	2026-12-31	CNBC
+South Africa	EM	10Y	8.725	8.675	2026-12-31	CNBC
+South Africa	EM	20Y	9.270	9.225	2026-12-31	CNBC
+South Africa	EM	30Y	9.115	9.075	2026-12-31	CNBC
 Poland	EM	2Y	4.807	4.807	2026-11-27	snapshot
 Poland	EM	5Y	5.955	5.955	2026-11-27	snapshot
 Poland	EM	10Y	6.418	6.418	2026-11-27	snapshot
