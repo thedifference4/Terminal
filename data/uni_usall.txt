@@ -86,9 +86,9 @@ BX	Blackstone Inc.	NYSE	Finance	large
 NET	Cloudflare, Inc.	NYSE	Technology Services	large
 MRVL	Marvell Technology, Inc.	NASDAQ	Electronic Technology	large
 CB	Chubb Limited	NYSE	Finance	large
-IBKR	Interactive Brokers Group, Inc.	NASDAQ	Finance	large
 STX	Seagate Technology Holdings PLC	NASDAQ	Electronic Technology	large
 SPGI	S&P Global Inc.	NYSE	Commercial Services	large
+IBKR	Interactive Brokers Group, Inc.	NASDAQ	Finance	large
 ACN	Accenture plc	NYSE	Technology Services	large
 PGR	Progressive Corporation (The)	NYSE	Finance	large
 VRTX	Vertex Pharmaceuticals Incorporated	NASDAQ	Health Technology	large
@@ -275,10 +275,10 @@ BIIB	Biogen Inc.	NASDAQ	Health Technology	large
 VYLR	Vylor Inc.	NYSE	Commercial Services	large
 NTRA	Natera, Inc.	NASDAQ	Health Technology	large
 YUM	Yum! Brands, Inc.	NYSE	Consumer Services	large
+ED	Consolidated Edison, Inc.	NYSE	Utilities	large
 ROK	Rockwell Automation, Inc.	NYSE	Producer Manufacturing	large
 XYZ	Block, Inc.	NYSE	Commercial Services	large
 SKYD	Skydance Corporation	NYSE	Consumer Services	large
-ED	Consolidated Edison, Inc.	NYSE	Utilities	large
 EBAY	eBay Inc.	NASDAQ	Retail Trade	large
 RKT	Rocket Companies, Inc.	NYSE	Finance	large
 STT	State Street Corporation	NYSE	Finance	large
@@ -577,10 +577,10 @@ DOCU	DocuSign, Inc.	NASDAQ	Technology Services	large
 LEN	Lennar Corporation	NYSE	Consumer Durables	large
 OWL	Blue Owl Capital Inc.	NYSE	Finance	large
 NWS	News Corporation	NASDAQ	Consumer Services	large
+IONQ	IonQ, Inc.	NYSE	Electronic Technology	large
 HAS	Hasbro, Inc.	NASDAQ	Consumer Durables	large
 CNH	CNH Industrial N.V.	NYSE	Producer Manufacturing	large
 MAS	Masco Corporation	NYSE	Producer Manufacturing	large
-IONQ	IonQ, Inc.	NYSE	Electronic Technology	large
 SUI	Sun Communities, Inc.	NYSE	Finance	large
 TSEM	Tower Semiconductor Ltd.	NASDAQ	Electronic Technology	large
 OHI	Omega Healthcare Investors, Inc.	NYSE	Finance	large
@@ -703,8 +703,8 @@ EGP	EastGroup Properties, Inc.	NYSE	Finance	large
 COO	The Cooper Companies, Inc.	NASDAQ	Health Technology	large
 GL	Globe Life Inc.	NYSE	Finance	large
 GRAB	Grab Holdings Limited	NASDAQ	Transportation	large
-EQX	Equinox Gold Corp.	AMEX	Non-Energy Minerals	large
 HNGE	Hinge Health, Inc.	NYSE	Technology Services	large
+EQX	Equinox Gold Corp.	AMEX	Non-Energy Minerals	large
 GWRE	Guidewire Software, Inc.	NYSE	Technology Services	large
 FLS	Flowserve Corporation	NYSE	Producer Manufacturing	large
 MOG.A	Moog Inc.	NYSE	Electronic Technology	large
@@ -1283,6 +1283,7 @@ KD	Kyndryl Holdings, Inc.	NYSE	Technology Services	mid
 MANU	Manchester	NYSE	Consumer Services	mid
 FULT	Fulton Financial Corporation	NASDAQ	Finance	mid
 PIPR	Piper Sandler Companies	NYSE	Finance	mid
+ATEN	A10 Networks, Inc.	NYSE	Technology Services	mid
 FLG	Flagstar Bank, N.A.	NYSE	Finance	mid
 IRT	Independence Realty Trust, Inc.	NYSE	Finance	mid
 AVNT	Avient Corporation	NYSE	Process Industries	mid
@@ -1309,7 +1310,6 @@ TDS	Telephone and Data Systems, Inc.	NYSE	Communications	mid
 CORZ	Core Scientific, Inc.	NASDAQ	Technology Services	mid
 PSUS	Pershing Square USA, Ltd.	NYSE	Miscellaneous	mid
 USAC	USA Compression Partners, LP	AMEX	Industrial Services	mid
-ATEN	A10 Networks, Inc.	NYSE	Technology Services	mid
 IBOC	International Bancshares Corporation	AMEX	Finance	mid
 FA	First Advantage Corporation	NASDAQ	Technology Services	mid
 CRC	California Resources Corporation	NYSE	Energy Minerals	mid
@@ -2214,8 +2214,8 @@ ASC	Ardmore Shipping Corporation	NYSE	Transportation	small
 SKYH	Sky Harbour Group Corporation	NYSE	Finance	small
 MCBS	MetroCity Bankshares, Inc.	NASDAQ	Finance	small
 UPWK	Upwork Inc.	NASDAQ	Commercial Services	small
-TSAT	Telesat Corporation	NASDAQ	Communications	small
 HIPO	Hippo Holdings Inc.	NYSE	Finance	small
+TSAT	Telesat Corporation	NASDAQ	Communications	small
 PAYS	Paysign, Inc.	NASDAQ	Commercial Services	small
 GTN	Gray Media, Inc.	NYSE	Consumer Services	small
 BBDC	Barings BDC, Inc.	NYSE	Miscellaneous	small
@@ -2461,8 +2461,8 @@ VINP	Vinci Compass Investments Ltd.	NASDAQ	Finance	small
 ACNB	ACNB Corporation	NASDAQ	Finance	small
 BCAX	Bicara Therapeutics Inc.	NASDAQ	Health Technology	small
 BNED	Barnes & Noble Education, Inc	NYSE	Retail Trade	small
-ASTL	Algoma Steel Group Inc.	NASDAQ	Producer Manufacturing	small
 CXII	Churchill Capital Corp XII	NASDAQ	Finance	small
+ASTL	Algoma Steel Group Inc.	NASDAQ	Producer Manufacturing	small
 HIFS	Hingham Institution for Savings	NASDAQ	Finance	small
 KOP	Koppers Holdings Inc.	NYSE	Process Industries	small
 OIO	OIO Group	NASDAQ	Finance	small
@@ -2653,8 +2653,8 @@ WTI	W&T Offshore, Inc.	NYSE	Energy Minerals	small
 BALY	Bally's Corporation	NYSE	Consumer Services	small
 DBCA	D. Boral Acquisition I Corp.	NASDAQ	Finance	small
 RZLT	Rezolute, Inc.	NASDAQ	Health Technology	small
-SGML	Sigma Lithium Corporation	NASDAQ	Non-Energy Minerals	small
 ALMS	Alumis Inc.	NASDAQ	Health Technology	small
+SGML	Sigma Lithium Corporation	NASDAQ	Non-Energy Minerals	small
 PBAM	Private Bancorp of America, Inc.	NASDAQ	Finance	small
 CZNC	Citizens & Northern Corp	NASDAQ	Finance	small
 FOSL	Fossil Group, Inc.	NASDAQ	Consumer Durables	small
@@ -2672,9 +2672,9 @@ ITIC	Investors Title Company	NASDAQ	Finance	small
 FMAO	Farmers & Merchants Bancorp, Inc.	NASDAQ	Finance	small
 OIS	Oil States International, Inc.	NYSE	Industrial Services	small
 WTBA	West Bancorporation	NASDAQ	Finance	small
-LAC	Lithium Americas Corp.	NYSE	Non-Energy Minerals	small
 PBFS	Pioneer Bancorp, Inc.	NASDAQ	Finance	small
 TRC	Tejon Ranch Co	NYSE	Finance	small
+LAC	Lithium Americas Corp.	NYSE	Non-Energy Minerals	small
 BTGO	BitGo Holdings, Inc.	NYSE	Technology Services	small
 IPI	Intrepid Potash, Inc	NYSE	Non-Energy Minerals	small
 ILPT	Industrial Logistics Properties Trust	NASDAQ	Finance	small
@@ -3072,10 +3072,10 @@ EAF	GrafTech International Ltd.	NYSE	Producer Manufacturing	micro
 ALCO	Alico, Inc.	NASDAQ	Process Industries	micro
 QNBC	QNB Corp.	NASDAQ	Finance	micro
 RM	Regional Management Corp.	NYSE	Finance	micro
-ELLO	Ellomay Capital Ltd	AMEX	Utilities	micro
 MVBF	MVB Financial Corp.	NASDAQ	Finance	micro
 CAMP	CAMP4 Therapeutics Corporation	NASDAQ	Health Technology	micro
 OVLY	Oak Valley Bancorp (CA)	NASDAQ	Finance	micro
+ELLO	Ellomay Capital Ltd	AMEX	Utilities	micro
 INO	Inovio Pharmaceuticals, Inc.	NASDAQ	Health Technology	micro
 SCII	SC II Acquisition Corp.	NASDAQ	Finance	micro
 ALTI	AlTi Global, Inc.	NASDAQ	Finance	micro
@@ -3165,8 +3165,8 @@ CRAC	Crown Reserve Acquisition Corp. I	NASDAQ	Finance	micro
 IRAB	Iris Acquisition Corp II	NYSE	Finance	micro
 TVIV	Texas Ventures Acquisition IV Corp	NASDAQ	Finance	micro
 BRRK	Bluerock Acquisition Corp. II	NASDAQ	Finance	micro
-TRX	TRX Gold Corporation	AMEX	Non-Energy Minerals	micro
 FLXS	Flexsteel Industries, Inc.	NASDAQ	Consumer Durables	micro
+TRX	TRX Gold Corporation	AMEX	Non-Energy Minerals	micro
 AZ	A2Z Cust2Mate Solutions Corp.	NASDAQ	Finance	micro
 BKTI	BK Technologies Corporation	AMEX	Electronic Technology	micro
 RFAI	RF Acquisition Corp II	NASDAQ	Finance	micro
@@ -3307,7 +3307,6 @@ KLTR	Kaltura, Inc.	NASDAQ	Technology Services	micro
 BAFN	BayFirst Financial Corp.	NASDAQ	Finance	micro
 RAIL	Freightcar America, Inc.	NASDAQ	Producer Manufacturing	micro
 MRBK	Meridian Corporation	NASDAQ	Finance	micro
-EIGQ	EigenQ Holdings, Inc.	NASDAQ	Miscellaneous	micro
 INBK	First Internet Bancorp	NASDAQ	Finance	micro
 SBMT	Silver Bow Mining Corp.	AMEX	Non-Energy Minerals	micro
 ACOG	Alpha Cognition Inc.	NASDAQ	Finance	micro
@@ -3459,6 +3458,7 @@ TLAC	Three Lions Acquisition Corp.	NASDAQ	Finance	micro
 VLN	Valens Semiconductor Ltd.	NYSE	Electronic Technology	micro
 MGYR	Magyar Bancorp, Inc.	NASDAQ	Finance	micro
 FTHA	Forefront Tech Holdings Acquisition Corp	NASDAQ	Finance	micro
+EIGQ	EigenQ Holdings, Inc.	NASDAQ	Miscellaneous	micro
 AMPY	Amplify Energy Corp.	NYSE	Energy Minerals	micro
 HUCK	Huckleberry.ai, Inc.	NASDAQ	Technology Services	micro
 INTT	inTest Corporation	AMEX	Electronic Technology	micro
