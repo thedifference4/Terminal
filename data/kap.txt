@@ -1,10 +1,16 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2026-12-31 17:34 Istanbul
+updated: 2026-12-31 18:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
-2026-12-31	TSPOR	Özel durum	Mehmet Umut Nayir Kesin Transferi Hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1720308
+2026-12-31	ISMEN	Yatırım	Finansal Duran Varlık Edinimi	KAP	https://www.kap.org.tr/tr/Bildirim/1720361
+2026-12-31	OYLUM	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1720360
+2026-12-31	THYAO	Yatırım	Air Europa Yatırım Süreci Güncellemesi - 6	KAP	https://www.kap.org.tr/tr/Bildirim/1720349
+2026-12-31	VAKFA	Yatırım	Yatırımcı İlişkileri Yöneticisinin Görevden Ayrılması	KAP	https://www.kap.org.tr/tr/Bildirim/1720340
+2026-12-31	TRGYO	Özel durum	Samsun'da geliştirilen projeye ilişkin ruhsat alımı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720336
+2026-12-31	TMKS	Finansman	TMKŞ Tarfin Birinci Varlık Finansmanı Fonu'nun TRPTMKT12723 ISIN kodlu ihracının derecelendirme notu "kısmi temerrüt (FD)" olarak güncellenmiştir. (+4 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1720325
+2026-12-31	TSPOR	Özel durum	Mehmet Umut Nayir İle Olan Sözleşmenin Feshi Hakkında. (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1720318
 2026-12-31	EUKYO	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1720238
 2026-12-31	ETYAT	Özel durum	BİAŞ'da oluşan ağırlıklı ortalama fiyatın,pay başına net aktif değerin 2 katını aşması	KAP	https://www.kap.org.tr/tr/Bildirim/1720237
 2026-12-31	EMVAR	Finansman	TRDEMVK72838 ISIN Kodlu Kira Sertifikası İhracının 2. Kupon Oranının Belirlenmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720217
@@ -89,7 +95,6 @@ date	code	type	summary	source	url
 2026-12-30	ENERY	Geri alım	30.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1719720
 2026-12-30	AHGAZ	Geri alım	30.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1719717
 2026-12-30	RGYAS	Yatırım	Burgazada İnşaat Yatırım Sanayi ve Ticaret A.Ş. Paylarının Alımı Hk	KAP	https://www.kap.org.tr/tr/Bildirim/1719712
-2026-12-30	GLYHO	Geri alım	30.12.2026 Tarihli Pay Geri Alım İşlemleri	KAP	https://www.kap.org.tr/tr/Bildirim/1719711
 2026-12-30	KRPLS	Özel durum	Rekabet Kurumu Tarafından Açılan Soruşturmaya İlişkin Gerekçeli Kararın İptali İstemiyle Dava Açılması hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719702
 2026-12-30	BALSU	Yönetim	Yönetim Kurulu ve Üst Yönetim Yapılanması Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719701
 2026-12-30	GLYHO	Özel durum	Hong Kong Kai Tak Kruvaziyer Terminali Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719700
@@ -123,7 +128,6 @@ date	code	type	summary	source	url
 2026-12-30	ISMEN	Yatırım	Finansal Duran Varlık Edinimi Tescil İşlemi.	KAP	https://www.kap.org.tr/tr/Bildirim/1719594
 2026-12-30	PCILT	Özel durum	Yönetici Sorumluluk Sigortası Yenileme	KAP	https://www.kap.org.tr/tr/Bildirim/1719592
 2026-12-30	FORMT	Yatırım	Finansal Duran Varlık Edinimi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719586
-2026-12-30	TTKOM	Finansman	XS3194824747 ISIN Kodlu Yeşil Tahvile İlişkin Fon Kullanımı ve Etki Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1719585
 2026-12-30	GEREL	Özel durum	Sponsorlu ADR Programı ve SEC Form F-6 Başvurusu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719557
 2026-12-30	GLRMK	Yeni iş	Lodz Demiryolu İhalesi	KAP	https://www.kap.org.tr/tr/Bildirim/1719552
 2026-12-30	IEYHO	Yönetim	2025 Yılı Olağan Genel Kurul Toplantı Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1719522
@@ -160,8 +164,4 @@ date	code	type	summary	source	url
 2026-12-30	OYAYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1719188
 2026-12-30	KZBGY	Özel durum	Danıştay 6. Dairesi E:2025/7572 (Yapı Ruhsatları ve İmar Durum Belgesi Hakkında Şirketimiz Lehine Karar)	KAP	https://www.kap.org.tr/tr/Bildirim/1719151
 2026-12-30	GRNYO	Özel durum	Paylarının BİAŞ'ta oluşan ağırlıklı ortalama fiyatının, pay başına net aktif değerinin 2 katını aşması hakkında.	KAP	https://www.kap.org.tr/tr/Bildirim/1719046
-2026-12-30	ONCSM	Özel durum	COVID-19 Kapsamında Üretim ve Tedarik Hazırlıklarına İlişkin Açıklama	KAP	https://www.kap.org.tr/tr/Bildirim/1719042
-2026-12-30	RYGYO	Özel durum	Depo Kira Sözleşmesi Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719041
-2026-12-30	CCOLA	Özel durum	2026 4. Çeyrek Finansal ve Operasyonel Sonuç Açıklama Takvimi	KAP	https://www.kap.org.tr/tr/Bildirim/1719038
-2026-12-30	PATEK	Özel durum	Kritik Bilişim Altyapılarına Yönelik 2027 Yılı Bakım ve Destek Hizmetleri Sözleşmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719037
 ```
