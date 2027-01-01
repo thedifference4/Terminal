@@ -2,7 +2,7 @@
 market: fx
 symbols: calendar
 source: doviz.com ekonomik takvim (borsapy)
-timestamp: 2027-01-01T18:00:53
+timestamp: 2027-01-02T00:44:28
 period: next_week
 country_filter: TR
 importance: mid ve üstü
@@ -19,5 +19,6 @@ date	time	country	event	importance	actual	forecast	previous
 2027-01-07	2027-01-07 14:30:00	TR	Döviz Rezervleri	mid			
 2027-01-07	2027-01-07 17:30:00	TR	Hazine Nakit Bakiyesi	mid			27,17
 2027-01-08	2027-01-08 10:00:00	TR	Sanayi Üretimi (Yıllık)	high			%2,6
+2027-01-08	2027-01-08 10:00:00	TR	Sanayi Üretimi (Aylık)	mid			%-0,5
 ```
 period: next_week
