@@ -1,14 +1,14 @@
 ## metadata
 market: bist
 symbols: GUBRF, ISCTR, KCHOL, KRDMD, MGROS, PETKM, PGSUS, SAHOL, SASA, SISE
-timestamp: 2027-01-01T09:32:29.905798
+timestamp: 2027-01-01T09:47:55.763320
 source: yfinance
 successful_count: 10
 failed_count: 0
 ## data
 ```tsv
 symbol	name	market	currency	current_price	volume	market_cap	pe_ratio	pb_ratio	dividend_yield	week_52_high	week_52_low
-GUBRF	GUBRF	bist	TRY	279.25	3000032	93269499904	10.33	2.2	1.61	625.5	244.3
+GUBRF	GUBRF	bist	TRY	279.25	3000032	93269499904	10.22	2.2	1.61	625.5	244.3
 ISCTR	ISCTR	bist	TRY	14.25	1395044092	356249993216	5.54	0.78	3.79	18.21	10.95
 KCHOL	KCHOL	bist	TRY	186.7	21104283	473285885952	7.3	0.56	3.66	232.5	169.3
 KRDMD	KRDMD	bist	TRY	33.26	45937448	37916397568	6.43	0.33	0	48.44	25.38
