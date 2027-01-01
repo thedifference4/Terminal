@@ -1,14 +1,14 @@
 ## metadata
 source: COMEX/NYMEX vadeli (Yahoo Finance, ~10-15 dk gecikmeli), VİOP kıymetli maden vadeli (İş Yatırım), spot borsapy
-updated: 2027-01-01 03:43 Istanbul
+updated: 2027-01-01 17:59 Istanbul
 usd_rate: 4.307
 ## data
 ```tsv
 metal	name	venue	code	expiry	days	price	spot	prem_pct	ann_pct	step_ann_pct	lease_pct	front_pct
-gold_try	Altın (VİOP, TL/gram)	VİOP	F_XAUTRYM0227	2027-02-26	56	6300.0000	5951.0600	5.8635				0.0000
-gold_try	Altın (VİOP, TL/gram)	VİOP	F_XAUTRYM0427	2027-04-30	119	6709.8000	5951.0600	12.7497	44.0677	44.0677		6.5048
-gold_viop	Altın (VİOP, $/oz)	VİOP	F_XAUUSD0227	2027-02-26	56	3620.3000	3574.1059	1.2925				0.0000
-gold_viop	Altın (VİOP, $/oz)	VİOP	F_XAUUSD0427	2027-04-30	119	3657.2000	3574.1059	2.3249	6.0513	6.0513	-1.7443	1.0193
+gold_try	Altın (VİOP, TL/gram)	VİOP	F_XAUTRYM0227	2027-02-26	56	6300.0000	5981.1796	5.3304				0.0000
+gold_try	Altın (VİOP, TL/gram)	VİOP	F_XAUTRYM0427	2027-04-30	119	6709.8000	5981.1796	12.1819	44.0677	44.0677		6.5048
+gold_viop	Altın (VİOP, $/oz)	VİOP	F_XAUUSD0227	2027-02-26	56	3620.3000	3588.8966	0.8750				0.0000
+gold_viop	Altın (VİOP, $/oz)	VİOP	F_XAUUSD0427	2027-04-30	119	3657.2000	3588.8966	1.9032	6.0513	6.0513	-1.7443	1.0193
 palladium_viop	Paladyum (VİOP, $/oz)	VİOP	F_XPDUSD0227	2027-02-26	56	995.7000						0.0000
 palladium_viop	Paladyum (VİOP, $/oz)	VİOP	F_XPDUSD0427	2027-04-30	119	1016.1000			12.4683	12.4683	-8.1613	2.0488
 platinum_viop	Platin (VİOP, $/oz)	VİOP	F_XPTUSD0227	2027-02-26	56	1501.0000						0.0000

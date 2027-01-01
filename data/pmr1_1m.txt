@@ -4,7 +4,7 @@ base_currency: USD
 ## comparison
 ```tsv
 asset	market	currency	price_basis	start_date	end_date	start_price	end_price	return_try	return_usd
-III.L	us	USD	last	2026-12-01	2026-12-30	2721	2695	0.0073	-0.0096
+III.L	us	USD	last	2026-12-01	2026-12-31	2721	2657	-0.0051	-0.0235
 OWL	us	USD	last	2026-12-01	2026-12-31	9.61	9.14	-0.0309	-0.0489
 KKR	us	USD	last	2026-12-01	2026-12-31	96.32	90	-0.048	-0.0656
 ARES	us	USD	last	2026-12-01	2026-12-31	135.5286	126.26	-0.0508	-0.0684

@@ -1,6 +1,6 @@
 ## metadata
 source: scripts/stories.py — data/*.txt ve makro/bddk bültenlerinden üretilmiş başlıklar
-updated: 2027-01-01 03:45 Istanbul
+updated: 2027-01-01 18:01 Istanbul
 ## data
 ```tsv
 id	tag	headline	src	page	fn	weight	asof
@@ -30,11 +30,11 @@ bddk_ltd	BANKACILIK	BDDK verilerine göre takipteki kredi oranı 2026 Ekim'de %3
 fxfwd	VADELİ KUR	VİOP'ta dolar/TL kontratları Ocak 2027 vadesinde 53,001'den, Aralık 2027 vadesinde 68,799'dan işlem görüyor.	piyasa	deriv	VPPK	2	
 vix	OYNAKLIK	Wall Street'in korku endeksi VIX 17,7'de bulunuyor. Vade yapısı normal seyrediyor, piyasada belirgin bir stres yok.	piyasa	deriv		1	
 cds	RİSK PRİMİ	Türkiye'nin 5 yıllık kredi risk primi (CDS) 277 baz puan seviyesinde; son bir aydaki değişim %5,8.	piyasa	credit		2	
-breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %20 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 56, teknik görünümü olumlu hisse sayısı 52.	ısı	heat	BIST	2	
-breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %49 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
+breadth	BIST GENİŞLİK	Borsa İstanbul'da BIST 100 hisselerinin yalnızca %20 kadarı 200 günlük ortalamasının üzerinde. Ortalama RSI 57, teknik görünümü olumlu hisse sayısı 57.	ısı	heat	BIST	2	
+breadth_ndx	NASDAQ GENİŞLİK	Nasdaq-100'de hisselerin %51 kadarı 200 günlük ortalamasının üzerinde işlem görüyor.	ısı	heat	NDX	1	
 fa_top	TEMEL+TEKNİK	Temel ve teknik analizi birleştiren skorda BIST 100'ün zirvesinde TUPRS, GRSEL ve AYGAZ yer alıyor.	skor	heat	TEMEL	2	
 fa_div	TEMEL+TEKNİK	Bilançosu güçlü ama fiyatı zayıf seyreden hisseler: MAVI, KRDMD. Bu hisselerde temel skor 100 üzerinden 70 puana kadar çıkıyor.	skor	heat	TEMEL	1	
-fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,9 medyan F/K ile Finans, en pahalısı 22,5 F/K ile Metal ve madencilik oldu.	skor	heat	TEMEL	1	
+fa_pe	DEĞERLEME	BIST 100'de en ucuz sektör 4,9 medyan F/K ile Finans, en pahalısı 38,2 F/K ile Elektronik teknoloji oldu.	skor	heat	TEMEL	1	
 funds	FONLAR	Son bir yılın en çok kazandıran fonları: hisse senedi fonlarında PTO (%74), değişken fonlarında SGT (%81), katılım fonlarında ZA2 (%56), serbest fonlarında BHO (%1.254).	tefas	funds		1	
 fmm	PARA PİYASASI FONU	Para piyasası fonlarında son bir ayın lideri %4,53 getiriyle BVF oldu; bu tempo yıllık yaklaşık %70'e denk geliyor.	tefas	funds		1	
 ```
