@@ -1,9 +1,12 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2027-01-01 21:02 Istanbul
+updated: 2027-01-01 22:02 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2027-01-01	METEN	Geri alım	Payların Geri Alınmasına İlişkin Bildirim	KAP	https://www.kap.org.tr/tr/Bildirim/1720559
+2027-01-01	AKYHO	Yatırım	Yatırımcı İlişkileri Yöneticisi Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1720555
+2027-01-01	AKYHO	Yönetim	Bağımsız Yönetim Kurulu Üyesi Değişikliği Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1720554
 2027-01-01	AKYHO	Özel durum	Bağlı Ortaklığımız Milya Endüstri Plastik Sanayi ve Ticaret A.Ş.'nin Üretim Faaliyetlerine Geçici Olarak Ara Verilmesi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1720553
 2027-01-01	KSTUR	Yatırım	Muhasabe Müdürü ve Yatırımcı İlişkileri Bölümü Yöneticisi Değişikliği Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720550
 2027-01-01	KSTUR	Yönetim	Genel Koordinatör ve Genel Müdür Atanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720549
@@ -44,7 +47,6 @@ date	code	type	summary	source	url
 2026-12-31	OYAYO	Özel durum	Özel durum açıklaması (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1720428
 2026-12-31	ERCB	Özel durum	2026 Yılı Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Raporu Sonuç Kısmı Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720423
 2026-12-31	TABGD	Özel durum	Popeyes Markası Ana Franchise ve Geliştirme Sözleşmesinin Süresinin Uzatılması	KAP	https://www.kap.org.tr/tr/Bildirim/1720422
-2026-12-31	CITAS	Geri alım	31.12.2026 Tarihli Geri Alım İşlemi Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1720421
 2026-12-31	USHOL	Yönetim	Bağımsız Yönetim Kurulu Üyesinin İstifası Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1720418
 2026-12-31	AKFGY	Yatırım	Aylık Yatırımcı Raporu	KAP	https://www.kap.org.tr/tr/Bildirim/1720409
 2026-12-31	KLSER	Özel durum	Planlı Bakım ve Revizyon Çalışmaları Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1720408
@@ -147,7 +149,6 @@ date	code	type	summary	source	url
 2026-12-30	ZEDUR	Satış	Bağlı Ortaklık, Diyar Batarya Sis. ve Yen. Enerji Yatırımları A.Ş. Paylarının Devri Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719657
 2026-12-30	GARAN	Özel durum	Sentetik seküritizasyon işlemi JCR derecelendirmesi hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719656
 2026-12-30	KAREL	Sermaye	Tahsisli Sermaye Artırımından Sağlanacak Fonların Kullanım Yeri Raporu (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719653
-2026-12-30	TEKTU	Yönetim	Bağımsız Denetim Kuruluşu seçiminin tescil ve TTSG'de ilanı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719652
 2026-12-30	RYSAS	Ortak işlemi	RYGYO Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1719646
 2026-12-30	PAGYO	Özel durum	Yönetici Sorumluluk Sigortası hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719645
 2026-12-30	KLKIM	Satış	Irak'taki Operasyonel Yapılanma Hakkında Güncelleme	KAP	https://www.kap.org.tr/tr/Bildirim/1719644
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-30	PCILT	Özel durum	Yönetici Sorumluluk Sigortası Yenileme	KAP	https://www.kap.org.tr/tr/Bildirim/1719592
 2026-12-30	FORMT	Yatırım	Finansal Duran Varlık Edinimi (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719586
 2026-12-30	GEREL	Özel durum	Sponsorlu ADR Programı ve SEC Form F-6 Başvurusu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719557
-2026-12-30	GLRMK	Yeni iş	Lodz Demiryolu İhalesi	KAP	https://www.kap.org.tr/tr/Bildirim/1719552
 ```
