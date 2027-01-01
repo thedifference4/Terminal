@@ -1,9 +1,11 @@
 ## metadata
 source: KAP bildirimleri (kap.org.tr), scripts/kapnews.py; özet KAP'taki bildirim özetidir
-updated: 2027-01-01 14:03 Istanbul
+updated: 2027-01-01 15:03 Istanbul
 ## data
 ```tsv
 date	code	type	summary	source	url
+2027-01-01	KSTUR	Yatırım	Muhasabe Müdürü ve Yatırımcı İlişkileri Bölümü Yöneticisi Değişikliği Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720550
+2027-01-01	KSTUR	Yönetim	Genel Koordinatör ve Genel Müdür Atanması Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720549
 2026-12-31	KLYPV	Yönetim	Yönetim Kurulu ve Komite Üyeliklerinde Değişiklik Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720526
 2026-12-31	MERKO	Geri alım	Pay Geri Alım Hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720525
 2026-12-31	MACKO	Yatırım	MynetSPV Yeni Medya ve Teknoloji Yatırımları A.Ş. Paylarının Şirketimize Devredilmesi hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1720524
@@ -148,7 +150,6 @@ date	code	type	summary	source	url
 2026-12-30	RYSAS	Ortak işlemi	RYGYO Pay Alım Bildirimi	KAP	https://www.kap.org.tr/tr/Bildirim/1719646
 2026-12-30	PAGYO	Özel durum	Yönetici Sorumluluk Sigortası hk.	KAP	https://www.kap.org.tr/tr/Bildirim/1719645
 2026-12-30	KLKIM	Satış	Irak'taki Operasyonel Yapılanma Hakkında Güncelleme	KAP	https://www.kap.org.tr/tr/Bildirim/1719644
-2026-12-30	BTCIM	Yönetim	Yönetim Kurulu Komite Üyeliklerinin Belirlenmesine İlişkin	KAP	https://www.kap.org.tr/tr/Bildirim/1719635
 2026-12-30	JCRAV	Finansal	KREDİ DERECELENDİRME BİLDİRİMİ (+3 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719632
 2026-12-30	YKB	Finansman	Nitelikli yatırımcılara borçlanma aracı ihracı (+1 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719630
 2026-12-30	ISATR	Halka arz	- (+2 bildirim)	KAP	https://www.kap.org.tr/tr/Bildirim/1719629
@@ -163,5 +164,4 @@ date	code	type	summary	source	url
 2026-12-30	GEREL	Özel durum	Sponsorlu ADR Programı ve SEC Form F-6 Başvurusu Hakkında	KAP	https://www.kap.org.tr/tr/Bildirim/1719557
 2026-12-30	GLRMK	Yeni iş	Lodz Demiryolu İhalesi	KAP	https://www.kap.org.tr/tr/Bildirim/1719552
 2026-12-30	SKYLP	Özel durum	2026 Yılı Yaygın ve Süreklilik Arz Eden İlişkili Taraf İşlemleri Rapor Sonucu	KAP	https://www.kap.org.tr/tr/Bildirim/1719520
-2026-12-30	EUPWR	Özel durum	Ortaklığımızın Yeni İş Gelişmesi	KAP	https://www.kap.org.tr/tr/Bildirim/1719518
 ```
